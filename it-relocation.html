@@ -218,6 +218,56 @@
       </div>
     </section>
 
+
+    <!-- 3.8 Real Relocation Field Videos (Cropped 16:9, Muted Loop) -->
+    <section class="space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-3">
+        <div>
+          <p class="font-mono uppercase tracking-widest text-xs text-zinc-400 mb-1" data-i18n="vidEyebrow"></p>
+          <h2 class="text-xl sm:text-2xl font-bold" data-i18n="vidH2"></h2>
+        </div>
+        <span class="text-xs font-mono text-teal-700" data-i18n="vidBadge"></span>
+      </div>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="border border-zinc-200 bg-white flex flex-col">
+          <div class="aspect-video bg-black border-b border-zinc-200 overflow-hidden">
+            <video autoplay loop muted playsinline poster="./media/relocate-packing-poster.webp" class="w-full h-full object-cover">
+              <source src="./media/relocate-packing.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="p-4 space-y-1">
+            <span class="text-xs font-mono text-teal-700">Clip 01 · 364 KB</span>
+            <h3 class="font-semibold text-sm" data-i18n="v1T"></h3>
+            <p class="text-xs text-zinc-500" data-i18n="v1D"></p>
+          </div>
+        </div>
+        <div class="border border-zinc-200 bg-white flex flex-col">
+          <div class="aspect-video bg-black border-b border-zinc-200 overflow-hidden">
+            <video autoplay loop muted playsinline poster="./media/relocate-transit-poster.webp" class="w-full h-full object-cover">
+              <source src="./media/relocate-transit.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="p-4 space-y-1">
+            <span class="text-xs font-mono text-teal-700">Clip 02 · 312 KB</span>
+            <h3 class="font-semibold text-sm" data-i18n="v2T"></h3>
+            <p class="text-xs text-zinc-500" data-i18n="v2D"></p>
+          </div>
+        </div>
+        <div class="border border-zinc-200 bg-white flex flex-col">
+          <div class="aspect-video bg-black border-b border-zinc-200 overflow-hidden">
+            <video autoplay loop muted playsinline poster="./media/relocate-staging-poster.webp" class="w-full h-full object-cover">
+              <source src="./media/relocate-staging.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="p-4 space-y-1">
+            <span class="text-xs font-mono text-teal-700">Clip 03 · 288 KB</span>
+            <h3 class="font-semibold text-sm" data-i18n="v3T"></h3>
+            <p class="text-xs text-zinc-500" data-i18n="v3D"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 4. Content Cluster Links -->
     <section class="p-6 bg-zinc-50 border border-zinc-200 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -257,7 +307,7 @@
         cs1Desc: '旧址杂乱跳线按端口台账逐一记录，搬迁至新机房后完成理线槽整理、色标区分与双路电源核验。',
         cs2Title: '新址弱电拉线 & 空白毛坯场勘交付', cs2L: 'CommScope 综合布线放线', cs2R: '新址现场基础设施交付',
         cs2Desc: '涵盖毛坯阶段弱电进场、CommScope 线缆敷设与测试，确保搬迁割接前新址链路 100% 就绪。',
-        clTitle: '内容簇关联导航（搬迁前后全周期闭环）', clSub: '旧址退租 ITAD → 搬迁实施 → 新址现场调度与维保',
+        vidEyebrow: '现场短视频实拍', vidH2: '防震打包与楼宇转运现场演示（16:9 剪辑压缩版）', vidBadge: 'H.264 静音极速加载 (<370KB)', v1T: '防静电缓冲与定制箱打包', v1D: '服务器与精密设备采用定制泡棉与缠绕膜防震封装。', v2T: '封箱推车转运至货梯', v2D: '贴标封箱后由平板推车平稳转运至指定装车区。', v3T: '进场保护包材与团队协同', v3D: '提前铺设通道保护材料与纸箱物料，保护物业墙面地面。',, clTitle: '内容簇关联导航（搬迁前后全周期闭环）', clSub: '旧址退租 ITAD → 搬迁实施 → 新址现场调度与维保',
         types: [
           { id: 'office', label: '办公室工位与会议室搬迁', sub: '含工位/Wi-Fi/AV' },
           { id: 'dc', label: '服务器与数据中心机柜迁移', sub: '含断接/防震/上电' },
@@ -309,7 +359,7 @@
         cs1Desc: 'Legacy patch cords mapped port-by-port before un-racking, then dressed with color-coded cabling and dual-power checks.',
         cs2Title: 'New Site CommScope Pull & Greenfield Fit-Out', cs2L: 'CommScope Structured Pull', cs2R: 'Greenfield Site Delivery',
         cs2Desc: 'Covers greenfield weak-current entry, CommScope cable pulling, and testing so links are 100% live before cutover.',
-        clTitle: 'Connected Service Cluster (End-to-End Lifecycle)', clSub: 'Site Exit ITAD → Relocation → Day-1 Dispatch & TPM',
+        vidEyebrow: 'Field Video Clips', vidH2: 'Shockproof Packing & Building Transit in Action (16:9 Cropped)', vidBadge: 'Muted H.264 Fast-Start (<370KB)', v1T: 'Anti-Static Foam & Crate Packing', v1D: 'Precision servers cushioned with custom foam and stretch wrap.', v2T: 'Sealed Dolly Transit Along Corridor', v2D: 'Labelled crates moved smoothly on dollies to the loading bay.', v3T: 'Staging Protective Materials Onsite', v3D: 'Floor/wall protection and packing supplies staged before cutover.',, clTitle: 'Connected Service Cluster (End-to-End Lifecycle)', clSub: 'Site Exit ITAD → Relocation → Day-1 Dispatch & TPM',
         types: [
           { id: 'office', label: 'Office Desks & Meeting Rooms', sub: 'Workstations / Wi-Fi / AV' },
           { id: 'dc', label: 'Server & Data Centre Racks', sub: 'Un-rack / Shockproof / Power-up' },
@@ -361,7 +411,7 @@
         cs1Desc: '舊址雜亂跳線按埠位台帳逐一記錄，搬遷至新機房後完成理線槽整理、色標區分與雙路電源核驗。',
         cs2Title: '新址弱電拉線 & 空白毛坯場勘交付', cs2L: 'CommScope 綜合佈線放線', cs2R: '新址現場基礎設施交付',
         cs2Desc: '涵蓋毛坯階段弱電進場、CommScope 線纜敷設與測試，確保搬遷割接前新址鏈路 100% 就緒。',
-        clTitle: '內容簇關聯導航（搬遷前後全週期閉環）', clSub: '舊址退租 ITAD → 搬遷實施 → 新址現場調度與維保',
+        vidEyebrow: '現場短視頻實拍', vidH2: '防震打包與樓宇轉運現場演示（16:9 剪輯壓縮版）', vidBadge: 'H.264 靜音極速載入 (<370KB)', v1T: '防靜電緩衝與定制箱打包', v1D: '伺服器與精密設備採用定制泡棉與纏繞膜防震封裝。', v2T: '封箱推車轉運至貨梯', v2D: '貼標封箱後由平板推車平穩轉運至指定裝車區。', v3T: '進場保護包材與團隊協同', v3D: '提前鋪設通道保護材料與紙箱物料，保護物業牆面地面。',, clTitle: '內容簇關聯導航（搬遷前後全週期閉環）', clSub: '舊址退租 ITAD → 搬遷實施 → 新址現場調度與維保',
         types: [
           { id: 'office', label: '辦公室工位與會議室搬遷', sub: '含工位/Wi-Fi/AV' },
           { id: 'dc', label: '伺服器與資料中心機櫃遷移', sub: '含斷接/防震/上電' },
@@ -413,7 +463,7 @@
         cs1Desc: '旧拠点の複雑な配線をポート単位で台帳化してから撤去し、新拠点で整線・色別ラベル・冗長電源確認を実施。',
         cs2Title: '新拠点 CommScope 配線 ＆ スケルトン現場立上げ', cs2L: 'CommScope 幹線敷設', cs2R: '新拠点インフラ初期構築',
         cs2Desc: 'スケルトン段階からの弱電工事・CommScope ケーブル敷設と導通試験により、切替前に回線品質を100%担保。',
-        clTitle: '関連サービス・コンテンツクラスター', clSub: '旧拠点 ITAD 処分 → 移転実施 → 新拠点オンサイト支援・保守',
+        vidEyebrow: '現場ショート動画', vidH2: '耐震梱包・ビル内搬出作業の現場映像（16:9 圧縮最適化）', vidBadge: 'H.264 無音高速再生 (<370KB)', v1T: '緩衝材・専用箱への耐震梱包', v1D: 'サーバーや精密機器を専用フォームとストレッチフィルムで保護。', v2T: '台車による廊下・搬出ルート移送', v2D: 'ラベリング・封印済みの機材を台車で搬出エリアへ安全に移送。', v3T: '養生資材・梱包材の現地搬入', v3D: '作業前に通路養生材と梱包資材を搬入し、ビル共用部を保護。',, clTitle: '関連サービス・コンテンツクラスター', clSub: '旧拠点 ITAD 処分 → 移転実施 → 新拠点オンサイト支援・保守',
         types: [
           { id: 'office', label: 'オフィス席・会議室移転', sub: 'PC / Wi-Fi / AV 含む' },
           { id: 'dc', label: 'サーバー・DC ラック移設', sub: '撤去 / 耐震輸送 / 通電' },
