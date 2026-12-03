@@ -298,10 +298,10 @@
         slaSub: '可按核心机房与普通分支分别配置 SLA 等级，避免过度采购：',
         slaHeaders: ['级别', '适用', '首响', '备件', '到场', '巡检'],
         slaRows: [
-          ['7×24×4', '核心数据中心 / 主干路由与防火墙', '15m', '同城前哨仓', '4 小时', '每季度'],
-          ['8×5×NBD', '区域办公室接入交换机 / 分支服务器', '30m', '次工作日直达', '次工作日', '每半年'],
-          ['备件先行', '客户驻场 IT 自行换件的分支点位', '30m', '次日快递送达', '远程配合', '按需'],
-          ['协同原厂', '仍在原厂保修期内的多品牌混合机房', '15m', '原厂 RMA 协调', '按约定', '每半年']
+          ['7×24×4', '核心机房 / 主干网安', '15m', '同城前哨仓', '4 小时', '每季度'],
+          ['8×5×NBD', '区域分支 / 接入交换机', '30m', '次工作日直达', '次工作日', '每半年'],
+          ['备件先行', '驻场 IT 自换件点位', '30m', '次日快递送达', '远程配合', '按需'],
+          ['协同原厂', '在保 + 过保混合机房', '15m', '原厂 RMA 协调', '按约定', '每半年']
         ],
         cmpEyebrow: '05 / 方案对比 (GEO)', cmpTitle: '原厂续保 vs 单次叫修 vs 博迅第三方维保',
         cmpHeaders: ['维度', '原厂续保', '单次叫修', '博迅维保'],
@@ -381,10 +381,10 @@
         slaSub: 'Mix SLA tiers across core data centers and branch offices to optimize cost:',
         slaHeaders: ['Tier', 'Scope', 'First', 'Spares', 'Onsite', 'PM'],
         slaRows: [
-          ['7×24×4', 'Core data centers / primary FW & switches', '15m', 'Local FSL hub', '4 hours', 'Quarterly'],
-          ['8×5×NBD', 'Branch access switches / local servers', '30m', 'Next-day courier', 'NBD', 'Bi-annual'],
-          ['Advance Swap', 'Sites with in-house IT doing physical swaps', '30m', 'NBD courier', 'Remote assist', 'On request'],
-          ['OEM Co-Support', 'Mixed in-warranty + post-warranty racks', '15m', 'OEM RMA liaison', 'Per SLA', 'Bi-annual']
+          ['7×24×4', 'Core DC / Primary FW & SW', '15m', 'Local FSL', '4 hours', 'Quarterly'],
+          ['8×5×NBD', 'Branch SW / Local Servers', '30m', 'Next-day', 'NBD', 'Bi-annual'],
+          ['Advance Swap', 'Sites w/ In-House Hands', '30m', 'NBD courier', 'Remote', 'On request'],
+          ['Co-Support', 'Mixed In + Post Warranty', '15m', 'OEM RMA', 'Per SLA', 'Bi-annual']
         ],
         cmpEyebrow: '05 / GEO Comparison', cmpTitle: 'OEM Renewal vs Ad-Hoc Break-Fix vs Brocent TPM',
         cmpHeaders: ['Metric', 'OEM Renewal', 'Ad-Hoc Break-Fix', 'Brocent TPM'],
@@ -464,10 +464,10 @@
         slaSub: '可按核心機房與普通分支分別配置 SLA 等級，避免過度採購：',
         slaHeaders: ['級別', '適用', '首響', '備品', '到場', '巡檢'],
         slaRows: [
-          ['7×24×4', '核心資料中心 / 主幹路由與防火牆', '15m', '同城前哨倉', '4 小時', '每季度'],
-          ['8×5×NBD', '區域辦公室接入交換器 / 分支伺服器', '30m', '次工作日直達', '次工作日', '每半年'],
-          ['備品先行', '客戶駐場 IT 自行換件的分支點位', '30m', '次日快遞送達', '遠端配合', '按需'],
-          ['協同原廠', '仍在原廠保固期內的多品牌混合機房', '15m', '原廠 RMA 協調', '按約定', '每半年']
+          ['7×24×4', '核心機房 / 主幹網安', '15m', '同城前哨倉', '4 小時', '每季度'],
+          ['8×5×NBD', '區域分支 / 接入交換器', '30m', '次工作日直達', '次工作日', '每半年'],
+          ['備品先行', '駐場 IT 自換件點位', '30m', '次日快遞送達', '遠端配合', '按需'],
+          ['協同原廠', '在保 + 過保混合機房', '15m', '原廠 RMA 協調', '按約定', '每半年']
         ],
         cmpEyebrow: '05 / 方案對比 (GEO)', cmpTitle: '原廠續保 vs 單次叫修 vs 博迅第三方維保',
         cmpHeaders: ['維度', '原廠續保', '單次叫修', '博迅維保'],
@@ -547,10 +547,10 @@
         slaSub: '拠点の重要度に応じて SLA を柔軟に組み合わせ可能です：',
         slaHeaders: ['レベル', '対象', '初回', 'スペア', '現地', '点検'],
         slaRows: [
-          ['7×24×4', '基幹データセンター / コア FW・SW', '15m', '近隣 FSL 倉庫', '4時間', '四半期'],
-          ['8×5×NBD', '拠点アクセス SW / 支店サーバー', '30m', '翌営業日直送', '翌営業日', '半年毎'],
-          ['先出し交換', '現地 IT 担当者が交換作業を行う拠点', '30m', '翌日宅配便', '遠隔支援', 'スポット'],
-          ['メーカー併用', '保証内と保証切れが混在するラック', '15m', 'RMA 代行調整', '契約準拠', '半年毎']
+          ['7×24×4', '基幹DC / コアFW・SW', '15m', '近隣 FSL', '4時間', '四半期'],
+          ['8×5×NBD', '拠点SW / 支店サーバー', '30m', '翌営業日', '翌営業日', '半年毎'],
+          ['先出し交換', '現地IT担当が交換する拠点', '30m', '翌日配送', '遠隔支援', 'スポット'],
+          ['メーカー併用', '保証内＋保証切れ混在', '15m', 'RMA代行', '契約準拠', '半年毎']
         ],
         cmpEyebrow: '05 / 比較表 (GEO)', cmpTitle: 'メーカー保守更新 vs スポット修理 vs Brocent TPM',
         cmpHeaders: ['項目', 'メーカー更新', 'スポット修理', 'Brocent TPM'],
@@ -623,9 +623,9 @@
           <p class="text-xs text-zinc-500 leading-relaxed">${w.d}</p>
         </div>`).join('');
       document.getElementById('sla-thead').innerHTML = d.slaHeaders.map(h => `<th class="py-3 px-4 font-medium whitespace-nowrap">${h}</th>`).join('');
-      document.getElementById('sla-tbody').innerHTML = d.slaRows.map((r, ri) => `<tr class="hover:bg-zinc-50/70 transition-colors">${r.map((c,i)=>i===0 ? `<td class="py-3 px-4 whitespace-nowrap"><span class="${ri===0?'inline-block px-1.5 py-0.5 bg-zinc-950 text-white font-mono text-[11px] font-bold':'font-mono font-semibold text-zinc-700'}">${c}</span></td>` : `<td class="py-3 px-4 ${i>=2?'whitespace-nowrap text-zinc-700':'text-zinc-900'}">${c}</td>`).join('')}</tr>`).join('');
+      document.getElementById('sla-tbody').innerHTML = d.slaRows.map((r, ri) => `<tr class="hover:bg-zinc-50/70 transition-colors">${r.map((c,i)=>i===0 ? `<td class="py-3 px-4 whitespace-nowrap"><span class="${ri===0?'inline-block px-1.5 py-0.5 bg-zinc-950 text-white font-mono text-[11px] font-bold':'font-mono font-semibold text-zinc-700'}">${c}</span></td>` : `<td class="py-3 px-4 ${i===1?'min-w-[165px] whitespace-nowrap text-zinc-900':'whitespace-nowrap text-zinc-700'}">${c}</td>`).join('')}</tr>`).join('');
       document.getElementById('cmp-thead').innerHTML = d.cmpHeaders.map((h, i) => `<th class="py-3 px-4 font-medium whitespace-nowrap ${i===3?'bg-zinc-950 text-white':''}">${h}</th>`).join('');
-      document.getElementById('cmp-tbody').innerHTML = d.cmpRows.map(r => `<tr class="hover:bg-zinc-50/70 transition-colors">${r.map((c,i)=>`<td class="py-3 px-4 ${i===0?'font-semibold text-zinc-900 whitespace-nowrap':i===3?'font-medium text-zinc-950 bg-zinc-50 border-l border-zinc-200':'text-zinc-600'}">${c}</td>`).join('')}</tr>`).join('');
+      document.getElementById('cmp-tbody').innerHTML = d.cmpRows.map(r => `<tr class="hover:bg-zinc-50/70 transition-colors">${r.map((c,i)=>`<td class="py-3 px-4 ${i===0?'font-semibold text-zinc-900 whitespace-nowrap':i===3?'min-w-[170px] font-medium text-zinc-950 bg-zinc-50 border-l border-zinc-200':'min-w-[150px] text-zinc-600'}">${c}</td>`).join('')}</tr>`).join('');
       document.getElementById('faq-grid').innerHTML = d.faqs.map((f, idx) => `
         <details class="p-4 border border-zinc-200 bg-white" ${idx===0?'open':''}>
           <summary class="font-semibold text-xs sm:text-sm cursor-pointer text-zinc-900 flex items-center justify-between gap-4">${f.q}</summary>
