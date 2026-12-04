@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>行业研究报告栏目设计预览 (/resources) | Brocent</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #fafafa;
+      --card: #ffffff;
+      --card-border: #e4e4e7;
+      --border: #d4d4d8;
+      --foreground: #09090b;
+      --muted-foreground: #52525b;
+      --primary: #09090b;
+      --primary-foreground: #ffffff;
+      --link: #0f766e;
+      --success: #047857;
+    }
+    body {
+      font-family: "Inter", "PingFang SC", "PingFang TC", "Hiragino Sans", "Noto Sans SC", system-ui, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+    }
+    .lang-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .hub-tab[aria-selected="true"] {
+      border-bottom-color: var(--primary);
+      color: var(--foreground);
+      font-weight: 600;
+    }
+    .chip-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body class="antialiased m-0 p-0">
+
+  <!-- ========================================================= -->
+  <!-- SIMULATED BROCENT TOP NAVBAR (SHOWING NEW MENU ENTRY)     -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-zinc-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-zinc-950 text-white font-bold text-sm">B</span>
+        <span class="font-bold tracking-tight text-sm">BROCENT</span>
+      </div>
+
+      <!-- Simulated 6 Top-Level Menu Items -->
+      <nav class="hidden md:flex items-center gap-6 text-xs font-medium text-zinc-600">
+        <span class="hover:text-zinc-950 cursor-default" data-i18n="nav_mit">托管 IT</span>
+        <span class="hover:text-zinc-950 cursor-default" data-i18n="nav_pricing">定价</span>
+        <span class="hover:text-zinc-950 cursor-default" data-i18n="nav_services">服务</span>
+        <span class="hover:text-zinc-950 cursor-default" data-i18n="nav_regions">区域</span>
+        <span class="hover:text-zinc-950 cursor-default" data-i18n="nav_company">公司</span>
+        <!-- Resources Dropdown Trigger (Interactive!) -->
+        <div class="relative">
+          <button id="res-menu-btn" onclick="toggleNavDropdown()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-zinc-100 text-zinc-950 font-semibold border border-zinc-300">
+            <span data-i18n="nav_resources">资源</span>
+            <span class="text-[10px]">▾</span>
+          </button>
+          <!-- Dropdown Preview showing the renamed #1 item -->
+          <div id="res-dropdown" class="hidden absolute right-0 mt-2 w-72 bg-white border border-zinc-200 rounded-xl shadow-xl p-2 z-50">
+            <div class="px-2.5 py-1.5 text-[10px] font-mono uppercase tracking-wider text-zinc-400" data-i18n="dd_hint">Resources 下拉（顶部菜单第 1 顺位 · 零链接膨胀）</div>
+            <button onclick="toggleNavDropdown()" class="w-full text-left flex items-start gap-2.5 px-2.5 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-zinc-950">
+              <span class="mt-0.5 text-emerald-700 font-bold text-xs">★</span>
+              <div>
+                <div class="text-xs font-bold flex items-center gap-1.5">
+                  <span data-i18n="menu_research">行业研究报告</span>
+                  <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-emerald-700 text-white">NEW</span>
+                </div>
+                <div class="text-[11px] text-zinc-500">/resources（原“下载中心与样例报告”升级）</div>
+              </div>
+            </button>
+            <div class="mt-1 space-y-0.5 text-xs text-zinc-600">
+              <div class="px-2.5 py-1.5 rounded hover:bg-zinc-50 flex items-center justify-between">
+                <span data-i18n="menu_blog">博客 / Blog</span>
+                <span class="text-[10px] font-mono text-zinc-400">/blog</span>
+              </div>
+              <div class="px-2.5 py-1.5 rounded hover:bg-zinc-50 flex items-center justify-between">
+                <span data-i18n="menu_fin">金融服务业</span>
+                <span class="text-[10px] font-mono text-zinc-400">/industries/financial-services</span>
+              </div>
+              <div class="px-2.5 py-1.5 rounded hover:bg-zinc-50 flex items-center justify-between">
+                <span data-i18n="menu_law">律师事务所</span>
+                <span class="text-[10px] font-mono text-zinc-400">/industries/law-firms</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Right: Language Switcher + Menu Demo Trigger -->
+      <div class="flex items-center gap-2">
+        <button onclick="toggleNavDropdown()" class="md:hidden px-2 py-1 text-[11px] font-medium rounded border border-zinc-300 bg-zinc-50" data-i18n="nav_preview_btn">查看菜单效果</button>
+        <div class="flex items-center gap-1" role="group" aria-label="Language switcher">
+          <button class="lang-btn px-2 py-1 text-xs font-medium rounded border border-zinc-300 transition" data-lang="zh" aria-pressed="true" onclick="setLang('zh')">中</button>
+          <button class="lang-btn px-2 py-1 text-xs font-medium rounded border border-zinc-300 transition" data-lang="en" aria-pressed="false" onclick="setLang('en')">EN</button>
+          <button class="lang-btn px-2 py-1 text-xs font-medium rounded border border-zinc-300 transition" data-lang="zh-tw" aria-pressed="false" onclick="setLang('zh-tw')">繁</button>
+          <button class="lang-btn px-2 py-1 text-xs font-medium rounded border border-zinc-300 transition" data-lang="ja" aria-pressed="false" onclick="setLang('ja')">日</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Design Note Banner -->
+  <div class="bg-zinc-950 text-white text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[11px]">DESIGN PREVIEW</span>
+        <span data-i18n="banner_note">顶部菜单「资源 → 行业研究报告」直达本页（/resources），默认激活「行业研究报告」首屏栏目，全站总链接数维持 71 不变（零权重稀释）。</span>
+      </div>
+      <button onclick="toggleNavDropdown()" class="underline text-emerald-300 hover:text-white transition" data-i18n="banner_try">点此预览顶部菜单下拉效果 ↗</button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- PAGE HERO (/resources)                                    -->
+  <!-- ========================================================= -->
+  <section class="bg-white border-b border-zinc-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-xs font-medium text-zinc-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+          <span data-i18n="hero_pill">BROCENT RESEARCH &amp; RESOURCES HUB · /resources</span>
+        </span>
+        <span class="text-xs font-mono text-zinc-500">SEO 100 · GEO 100 · CollectionPage Schema</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 max-w-3xl leading-tight" data-i18n="hero_h1">
+        行业研究报告与亚太企业 IT 实战资源中心
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-zinc-600 max-w-2xl leading-relaxed" data-i18n="hero_p">
+        聚焦香港、新加坡及亚太跨国企业与受监管金融机构。每份研究报告均基于可公开核验的一手数据与博迅自 2007 年以来的跨国托管 IT 实战沉淀，同步提供样例报告下载与架构评估工具。
+      </p>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- STICKY TAB BAR (NEW TAB #1: INDUSTRY RESEARCH REPORTS)    -->
+  <!-- ========================================================= -->
+  <div class="sticky top-16 z-30 bg-white border-b border-zinc-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex overflow-x-auto gap-1 -mb-px" role="tablist">
+        <button class="hub-tab shrink-0 px-5 py-3.5 text-sm border-b-2 border-transparent text-zinc-500 hover:text-zinc-900 transition flex items-center gap-2" role="tab" aria-selected="true" data-tab="research" onclick="switchHubTab('research')">
+          <span data-i18n="tab_research">行业研究报告</span>
+          <span class="px-1.5 py-0.5 text-[10px] font-mono rounded-full bg-zinc-950 text-white">6</span>
+        </button>
+        <button class="hub-tab shrink-0 px-5 py-3.5 text-sm border-b-2 border-transparent text-zinc-500 hover:text-zinc-900 transition flex items-center gap-2" role="tab" aria-selected="false" data-tab="downloads" onclick="switchHubTab('downloads')">
+          <span data-i18n="tab_downloads">样例报告与下载中心</span>
+          <span class="px-1.5 py-0.5 text-[10px] font-mono rounded-full bg-zinc-100 text-zinc-600 border border-zinc-200">PDF</span>
+        </button>
+        <button class="hub-tab shrink-0 px-5 py-3.5 text-sm border-b-2 border-transparent text-zinc-500 hover:text-zinc-900 transition" role="tab" aria-selected="false" data-tab="tools" onclick="switchHubTab('tools')" data-i18n="tab_tools">
+          架构蓝图与评估工具
+        </button>
+        <button class="hub-tab shrink-0 px-5 py-3.5 text-sm border-b-2 border-transparent text-zinc-500 hover:text-zinc-900 transition" role="tab" aria-selected="false" data-tab="insights" onclick="switchHubTab('insights')" data-i18n="tab_insights">
+          全部博客洞察
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TAB PANEL 1: INDUSTRY RESEARCH REPORTS (NEW FEATURED HUB) -->
+  <!-- ========================================================= -->
+  <main id="panel-research" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-10">
+
+    <!-- Flagship Report Spotlight Card -->
+    <section class="bg-white border-2 border-zinc-950 rounded-xl overflow-hidden shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left Content -->
+        <div class="lg:col-span-8 p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2 py-0.5 rounded bg-zinc-950 text-white font-mono font-semibold" data-i18n="feat_badge">本周旗舰研究报告 · #25</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-medium" data-i18n="feat_tag1">金融服务 · 家族办公室 · 对冲基金</span>
+              <span class="text-zinc-400 font-mono">2026-12-04 · 5,000+ 字 · 4 语种</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950 leading-snug" data-i18n="feat_title">
+              超越“邮箱接AI”：家族办公室、精品对冲基金与数字金融公司如何构建自有AI+IT业务运营底座
+            </h2>
+            <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed" data-i18n="feat_desc">
+              深度调研三类小型金融机构 8–15 套第三方 SaaS 拼图现状，围绕“数据怎么产生、存放在哪、如何管理存取、流动如何控制”四大根本问题，拆解七层 AI+IT 参考架构、受限多模型网关与博迅 3,000+ 场景可复用底座及受控数字人实践。
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <a href="./boutique-finance-ai-it.html" class="px-4 py-2.5 rounded-lg bg-zinc-950 text-white text-xs font-semibold hover:opacity-90 transition" data-i18n="feat_cta1">
+              阅读完整研究报告（高保真页）→
+            </a>
+            <a id="feat-arch-link" href="https://www.brocent.com/zh/industries/financial-services/ai-architecture" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg border border-zinc-300 text-xs font-semibold text-zinc-800 hover:border-zinc-950 transition" data-i18n="feat_cta2">
+              配套：金融服务七层 AI 架构图
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Key Verified Data Panel -->
+        <div class="lg:col-span-4 bg-zinc-50 border-t lg:border-t-0 lg:border-l border-zinc-200 p-6 flex flex-col justify-center space-y-4">
+          <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-500" data-i18n="feat_data_hdr">报告核心一手数据摘要</div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="bg-white border border-zinc-200 rounded-lg p-3">
+              <div class="text-lg font-bold font-mono text-zinc-950">$4.99M</div>
+              <div class="text-[11px] text-zinc-500 mt-0.5" data-i18n="fd1">全球泄露均价 · 影子AI 43% (IBM 2026)</div>
+            </div>
+            <div class="bg-white border border-zinc-200 rounded-lg p-3">
+              <div class="text-lg font-bold font-mono text-zinc-950">75%</div>
+              <div class="text-[11px] text-zinc-500 mt-0.5" data-i18n="fd2">家办仍手工整合报告 (UBS 2026)</div>
+            </div>
+            <div class="bg-white border border-zinc-200 rounded-lg p-3">
+              <div class="text-lg font-bold font-mono text-zinc-950">57%</div>
+              <div class="text-[11px] text-zinc-500 mt-0.5" data-i18n="fd3">缺内部专业能力 (Citi 2026)</div>
+            </div>
+            <div class="bg-white border border-zinc-200 rounded-lg p-3">
+              <div class="text-lg font-bold font-mono text-emerald-700">3,000+</div>
+              <div class="text-[11px] text-zinc-500 mt-0.5" data-i18n="fd4">博迅可复用场景底座</div>
+            </div>
+          </div>
+          <div class="text-[11px] text-zinc-500 pt-1 border-t border-zinc-200" data-i18n="feat_reg">
+            监管对齐：香港 SFC (2024/2026) · 新加坡 MAS AI 风险指引 (2026.10)
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Bar (Theme + Market) -->
+    <section class="space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-zinc-200">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-mono uppercase tracking-wider text-zinc-500 mr-1" data-i18n="filter_lbl">按主题筛选：</span>
+          <button class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-zinc-300 bg-white transition" aria-pressed="true" data-filter="all" onclick="filterReports('all')" data-i18n="f_all">全部报告</button>
+          <button class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-zinc-300 bg-white transition" aria-pressed="false" data-filter="finance" onclick="filterReports('finance')" data-i18n="f_fin">金融与 AI 架构</button>
+          <button class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-zinc-300 bg-white transition" aria-pressed="false" data-filter="security" onclick="filterReports('security')" data-i18n="f_sec">网络安全与合规</button>
+          <button class="chip-btn px-3 py-1.5 rounded-full text-xs font-medium border border-zinc-300 bg-white transition" aria-pressed="false" data-filter="cost" onclick="filterReports('cost')" data-i18n="f_cost">IT 成本与外包市场</button>
+        </div>
+        <span class="text-xs text-zinc-500 font-mono" id="report-count">Showing 6 reports</span>
+      </div>
+
+      <!-- Dynamic Research Reports Grid (Auto-synced from Sanity category: industry-research) -->
+      <div id="reports-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- E-E-A-T Methodology & Conversion Strip -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-4">
+      <div class="lg:col-span-7 bg-white border border-zinc-200 rounded-xl p-6 space-y-2.5">
+        <div class="text-xs font-mono font-semibold text-teal-700 uppercase tracking-wider" data-i18n="meth_kicker">BROCENT RESEARCH STANDARD · 严苛溯源标准</div>
+        <h3 class="text-base font-bold text-zinc-950" data-i18n="meth_title">为什么机构决策层信任博迅行业研究报告？</h3>
+        <p class="text-xs text-zinc-600 leading-relaxed" data-i18n="meth_desc">
+          不同于营销软文，博迅每一份行业研究报告均遵循“零杜撰数据”准则：所有外部统计均附带可公开核验的一手出处与样本量（如 SFC、MAS、IBM、UBS、Citi），所有内部运营基准均明确标注为博迅自 2007 年以来跨北京、香港、新加坡及亚太一线交付的真实数据。
+        </p>
+      </div>
+      <div class="lg:col-span-5 bg-zinc-950 text-white rounded-xl p-6 flex flex-col justify-between space-y-4">
+        <div>
+          <div class="text-xs font-mono text-emerald-400 mb-1" data-i18n="conv_kicker">NEXT STEP · 免费架构咨询</div>
+          <h3 class="text-base font-bold" data-i18n="conv_title">需要针对贵司的 AI+IT 安全基线评估？</h3>
+          <p class="text-xs text-zinc-300 mt-1.5 leading-relaxed" data-i18n="conv_desc">
+            预约只读 Microsoft 365 安全审计（US$450起），或直接获取香港/新加坡托管 IT 与自有底座方案报价。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a id="hub-audit-cta" href="https://www.brocent.com/zh/pricing/microsoft-365-security-audit" target="_blank" rel="noopener" class="px-3.5 py-2 rounded bg-white text-zinc-950 text-xs font-semibold hover:bg-zinc-200 transition" data-i18n="conv_btn1">预约 M365 安全审计 →</a>
+          <a id="hub-quote-cta" href="https://www.brocent.com/zh/?market=hk#quote" target="_blank" rel="noopener" class="px-3.5 py-2 rounded border border-zinc-700 text-xs font-semibold hover:border-white transition" data-i18n="conv_btn2">获取月度方案报价</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- TAB PANEL 2: DOWNLOAD CENTER (EXISTING SAMPLE REPORTS)    -->
+  <!-- ========================================================= -->
+  <section id="panel-downloads" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <div class="border-b border-zinc-200 pb-4">
+      <h2 class="text-xl font-bold" data-i18n="dl_title">样例报告与下载中心（原 /resources 下载区完整保留）</h2>
+      <p class="text-xs sm:text-sm text-zinc-600 mt-1" data-i18n="dl_desc">所有现有的运维月报样例、SLA 服务协议 PDF 与安全审计清单完整保留在此标签页，原有 URL 零中断。</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="bg-white border border-zinc-200 rounded-xl p-5 space-y-2">
+        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-100 text-zinc-700">SAMPLE REPORT · PDF</span>
+        <h3 class="text-sm font-bold">Report Central 托管 IT 月度运营样例报告</h3>
+        <p class="text-xs text-zinc-500">展示工单 SLA 达标率、终端补丁覆盖、安全事件响应与资产台账的标准月度交付物。</p>
+      </div>
+      <div class="bg-white border border-zinc-200 rounded-xl p-5 space-y-2">
+        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-100 text-zinc-700">AUDIT CHECKLIST · PDF</span>
+        <h3 class="text-sm font-bold">Microsoft 365 安全审计交付样例</h3>
+        <p class="text-xs text-zinc-500">覆盖 Entra ID MFA、外部共享权限、DLP 策略与高危邮箱规则的只读诊断报告模板。</p>
+      </div>
+      <div class="bg-white border border-zinc-200 rounded-xl p-5 space-y-2">
+        <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-100 text-zinc-700">LEGAL · AGREEMENT</span>
+        <h3 class="text-sm font-bold">Brocent Managed IT 标准服务协议与 SLA</h3>
+        <p class="text-xs text-zinc-500">香港、新加坡及亚太区企业托管 IT 服务的标准条款与 P1–P4 响应时间承诺。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- TAB PANEL 3: TOOLS & BLUEPRINTS                           -->
+  <!-- ========================================================= -->
+  <section id="panel-tools" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <div class="border-b border-zinc-200 pb-4">
+      <h2 class="text-xl font-bold" data-i18n="tl_title">交互式架构蓝图与成本评估工具</h2>
+      <p class="text-xs sm:text-sm text-zinc-600 mt-1" data-i18n="tl_desc">把高权重研究报告流量直接转化为高意向线索的核心工具矩阵。</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <a href="https://www.brocent.com/zh/industries/financial-services/ai-architecture" target="_blank" rel="noopener" class="block bg-white border border-zinc-200 hover:border-zinc-950 rounded-xl p-5 space-y-2 transition">
+        <div class="text-xs font-mono text-teal-700 font-semibold">INTERACTIVE BLUEPRINT</div>
+        <h3 class="text-sm font-bold">金融服务七层 AI+IT 参考架构</h3>
+        <p class="text-xs text-zinc-500">含香港/新加坡 6 类金融机构映射、5 阶段演进路线与 AI 就绪度自测表。</p>
+      </a>
+      <a href="https://www.brocent.com/zh/?market=hk#quote" target="_blank" rel="noopener" class="block bg-white border border-zinc-200 hover:border-zinc-950 rounded-xl p-5 space-y-2 transition">
+        <div class="text-xs font-mono text-teal-700 font-semibold">QUOTE CALCULATOR</div>
+        <h3 class="text-sm font-bold">托管 IT 月度方案报价计算器</h3>
+        <p class="text-xs text-zinc-500">按香港、新加坡、美国与中国市场快速测算 Startup / Established / Growth 套餐月费。</p>
+      </a>
+      <a href="https://www.brocent.com/zh/pricing/microsoft-365-security-audit" target="_blank" rel="noopener" class="block bg-white border border-zinc-200 hover:border-zinc-950 rounded-xl p-5 space-y-2 transition">
+        <div class="text-xs font-mono text-teal-700 font-semibold">FIXED-PRICE AUDIT</div>
+        <h3 class="text-sm font-bold">Microsoft 365 安全审计（US$450起）</h3>
+        <p class="text-xs text-zinc-500">接入 AI 前的 Stage 0 必修体检，48 小时交付可执行权限与安全整改清单。</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- TAB PANEL 4: ALL INSIGHTS (LINKS TO /blog)                -->
+  <!-- ========================================================= -->
+  <section id="panel-insights" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-4">
+    <div class="bg-white border border-zinc-200 rounded-xl p-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h2 class="text-lg font-bold" data-i18n="in_title">全部博客文章与技术指南（1,000+ 篇四语种内容）</h2>
+        <p class="text-xs sm:text-sm text-zinc-600 mt-1" data-i18n="in_desc">涵盖 How-To 实操指南、AI 工具集成、托管 IT 场景与跨国合规解析，持续通过 Sanity 自动同步。</p>
+      </div>
+      <a id="all-blog-link" href="https://www.brocent.com/zh/blog" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-zinc-950 text-white text-xs font-semibold hover:opacity-90 transition" data-i18n="in_btn">前往博客总览 (/blog) →</a>
+    </div>
+  </section>
+
+  <script>
+    const REPORTS = [
+      {
+        id: 'r1', cat: 'finance', date: '2026-12-04', market: 'HK / SG / Global', badge: '5,000+ 字 · 4 语种',
+        href: './boutique-finance-ai-it.html',
+        zh: ['超越“邮箱接AI”：家族办公室、精品对冲基金与数字金融公司如何构建自有AI+IT业务运营底座', '基于三类小金融软件栈调研与七层架构，解析数据主权、受控多模型与博迅3,000+场景底座实践。'],
+        en: ['Beyond Email Plugins: Sovereign AI+IT Operational Foundations for Family Offices & Boutique Funds', 'Software stack research across 3 boutique finance segments, 7-layer AI+IT architecture, and Brocent’s 3,000+ scenario core.'],
+        'zh-tw': ['超越「電郵接AI」：家族辦公室、精品對沖基金與數字金融公司如何構建自有AI+IT業務營運底座', '基於三類小金融軟件棧調研與七層架構，解析數據主權、受控多模型與博迅3,000+場景底座實踐。'],
+        ja: ['メール連携の先へ：ファミリーオフィス・ブティックヘッジファンド向け自律型AI+IT業務基盤', '3セクターのソフトウェア調査と7層AI+IT設計、ブロセント3,000+シナリオ基盤と統制デジタル社員を解説。']
+      },
+      {
+        id: 'r2', cat: 'cost', date: '2026-11-20', market: 'HK / SG / APAC', badge: 'Industry Research',
+        href: 'https://www.brocent.com/blog/posts/who-actually-delivers-your-it-asia-subcontracting-layer',
+        zh: ['亚洲企业 IT 真正由谁交付？剖析跨国托管 IT 行业的隐性转包层与 SLA 风险', '拆解亚太区多国 IT 服务商的层层转包链条，对比直营工程师团队与转包模式在响应时效与安全合规上的真实差异。'],
+        en: ['Who Actually Delivers Your IT in Asia? Inside the Subcontracting Layer', 'An empirical breakdown of multi-tier MSP subcontracting across APAC and its impact on P1 SLAs and compliance.'],
+        'zh-tw': ['亞洲企業 IT 真正由誰交付？剖析跨國託管 IT 行業的隱性轉包層與 SLA 風險', '拆解亞太區多國 IT 服務商的層層轉包鏈條，對比直營工程師團隊與轉包模式在響應時效與安全合規上的真實差異。'],
+        ja: ['アジアの企業ITは誰が実際に運用しているのか？多重下請け構造とSLAリスク分析', 'APACのMSPにおける下請け構造を解剖し、直営エンジニア体制との応答速度・コンプライアンス差を検証。']
+      },
+      {
+        id: 'r3', cat: 'cost', date: '2026-11-06', market: 'Singapore', badge: 'Industry Research',
+        href: 'https://www.brocent.com/blog/posts/singapore-data-center-landscape',
+        zh: ['新加坡数据中心市场格局与托管成本研究报告（2026）', '分析新加坡机柜供给约束、绿色电力配额与跨境灾备架构，为金融机构和区域总部提供选型基准。'],
+        en: ['Singapore Data Center Landscape & Colocation Economics (2026)', 'Capacity constraints, green power allocations, and cross-border DR benchmarks for regional headquarters and FIs.'],
+        'zh-tw': ['新加坡數據中心市場格局與託管成本研究報告（2026）', '分析新加坡機櫃供給約束、綠色電力配額與跨境災備架構，為金融機構和區域總部提供選型基準。'],
+        ja: ['シンガポール・データセンター市場構造とコロケーションコスト調査（2026）', '電力制約・グリーン枠・越境DR構成を分析し、金融機関と地域統括拠点向けの選定基準を提示。']
+      },
+      {
+        id: 'r4', cat: 'security', date: '2026-10-23', market: 'HK / SG', badge: 'Security & Compliance',
+        href: 'https://www.brocent.com/industries/financial-services/ai-architecture',
+        zh: ['香港 SFC 与新加坡 MAS 2026 人工智能与网络安全监管对照研究', '系统梳理 SFC 生成式 AI 通函、外部电子数据存储规则与 MAS 2026年10月 AI 风险管理指引的落地时间表。'],
+        en: ['HK SFC & Singapore MAS 2026 AI and Cybersecurity Regulatory Benchmark', 'Side-by-side compliance roadmap covering SFC GenAI & EEDS circulars alongside MAS’s Oct 2026 AI Risk Management Guidelines.'],
+        'zh-tw': ['香港 SFC 與新加坡 MAS 2026 人工智能與網絡安全監管對照研究', '系統梳理 SFC 生成式 AI 通函、外部電子數據存儲規則與 MAS 2026年10月 AI 風險管理指引的落地時間表。'],
+        ja: ['香港SFC・シンガポールMAS 2026年AIおよびサイバーセキュリティ規制比較調査', 'SFC生成AI通達・外部データ保存要件とMAS 2026年10月AIリスク管理ガイドラインの対応ロードマップ。']
+      },
+      {
+        id: 'r5', cat: 'cost', date: '2026-10-09', market: 'China / APAC', badge: 'Industry Research',
+        href: 'https://www.brocent.com/blog/posts/what-drives-data-center-costs-in-china',
+        zh: ['中国大陆企业数据中心与混合云运维成本核心驱动因素研究', '对比一线城市机房电力、带宽合规、跨境专线与第三方硬件维保对年度 IT TCO 的真实影响。'],
+        en: ['What Drives Data Center & Hybrid Cloud Costs in China', 'Benchmarking Tier-1 facility power, compliant cross-border links, and third-party hardware maintenance economics.'],
+        'zh-tw': ['中國大陸企業數據中心與混合雲維運成本核心驅動因素研究', '對比一線城市機房電力、頻寬合規、跨境專線與第三方硬件維保對年度 IT TCO 的真實影響。'],
+        ja: ['中国本土におけるデータセンターおよびハイブリッドクラウド運用コスト構造調査', '主要都市の電力・越境回線・サードパーティ保守が年間IT総保有コストに与える影響を分析。']
+      },
+      {
+        id: 'r6', cat: 'security', date: '2026-09-25', market: 'HK / SG / US', badge: 'Security & Compliance',
+        href: 'https://www.brocent.com/pricing/microsoft-365-security-audit',
+        zh: ['中小型金融机构 Microsoft 365 权限失控与影子 AI 暴露面基线研究', '总结接入 Copilot 及外部大模型前最常见的 7 类高危权限配置缺陷与 48 小时修复清单。'],
+        en: ['Microsoft 365 Permission Sprawl & Shadow AI Exposure in Boutique Financial Firms', 'Seven recurring M365 misconfigurations uncovered prior to AI rollout and a 48-hour remediation checklist.'],
+        'zh-tw': ['中小型金融機構 Microsoft 365 權限失控與影子 AI 暴露面基線研究', '總結接入 Copilot 及外部大模型前最常見的 7 類高危權限配置缺陷與 48 小時修復清單。'],
+        ja: ['小規模金融機関におけるMicrosoft 365権限逸脱とシャドーAI露出ベースライン調査', 'AI導入前に頻発する7つの権限設定不備と48時間是正チェックリストを体系化。']
+      }
+    ];
+
+    const UI = {
+      zh: {
+        nav_mit: '托管 IT', nav_pricing: '定价', nav_services: '服务', nav_regions: '区域', nav_company: '公司', nav_resources: '资源',
+        dd_hint: 'Resources 下拉（顶部菜单第 1 顺位 · 零链接膨胀）',
+        menu_research: '行业研究报告', menu_blog: '博客 / Blog', menu_fin: '金融服务业', menu_law: '律师事务所', nav_preview_btn: '查看菜单效果',
+        banner_note: '顶部菜单「资源 → 行业研究报告」直达本页（/resources），默认激活「行业研究报告」首屏栏目，全站总链接数维持 71 不变（零权重稀释）。',
+        banner_try: '点此预览顶部菜单下拉效果 ↗',
+        hero_pill: 'BROCENT RESEARCH & RESOURCES HUB · /resources',
+        hero_h1: '行业研究报告与亚太企业 IT 实战资源中心',
+        hero_p: '聚焦香港、新加坡及亚太跨国企业与受监管金融机构。每份研究报告均基于可公开核验的一手数据与博迅自 2007 年以来的跨国托管 IT 实战沉淀，同步提供样例报告下载与架构评估工具。',
+        tab_research: '行业研究报告', tab_downloads: '样例报告与下载中心', tab_tools: '架构蓝图与评估工具', tab_insights: '全部博客洞察',
+        feat_badge: '本周旗舰研究报告 · #25', feat_tag1: '金融服务 · 家族办公室 · 对冲基金',
+        feat_title: '超越“邮箱接AI”：家族办公室、精品对冲基金与数字金融公司如何构建自有AI+IT业务运营底座',
+        feat_desc: '深度调研三类小型金融机构 8–15 套第三方 SaaS 拼图现状，围绕“数据怎么产生、存放在哪、如何管理存取、流动如何控制”四大根本问题，拆解七层 AI+IT 参考架构、受限多模型网关与博迅 3,000+ 场景可复用底座及受控数字人实践。',
+        feat_cta1: '阅读完整研究报告（高保真页）→', feat_cta2: '配套：金融服务七层 AI 架构图',
+        feat_data_hdr: '报告核心一手数据摘要', fd1: '全球泄露均价 · 影子AI 43% (IBM 2026)', fd2: '家办仍手工整合报告 (UBS 2026)', fd3: '缺内部专业能力 (Citi 2026)', fd4: '博迅可复用场景底座',
+        feat_reg: '监管对齐：香港 SFC (2024/2026) · 新加坡 MAS AI 风险指引 (2026.10)',
+        filter_lbl: '按主题筛选：', f_all: '全部报告', f_fin: '金融与 AI 架构', f_sec: '网络安全与合规', f_cost: 'IT 成本与外包市场',
+        meth_kicker: 'BROCENT RESEARCH STANDARD · 严苛溯源标准', meth_title: '为什么机构决策层信任博迅行业研究报告？',
+        meth_desc: '不同于营销软文，博迅每一份行业研究报告均遵循“零杜撰数据”准则：所有外部统计均附带可公开核验的一手出处与样本量（如 SFC、MAS、IBM、UBS、Citi），所有内部运营基准均明确标注为博迅自 2007 年以来跨北京、香港、新加坡及亚太一线交付的真实数据。',
+        conv_kicker: 'NEXT STEP · 免费架构咨询', conv_title: '需要针对贵司的 AI+IT 安全基线评估？',
+        conv_desc: '预约只读 Microsoft 365 安全审计（US$450起），或直接获取香港/新加坡托管 IT 与自有底座方案报价。',
+        conv_btn1: '预约 M365 安全审计 →', conv_btn2: '获取月度方案报价',
+        dl_title: '样例报告与下载中心（原 /resources 下载区完整保留）', dl_desc: '所有现有的运维月报样例、SLA 服务协议 PDF 与安全审计清单完整保留在此标签页，原有 URL 零中断。',
+        tl_title: '交互式架构蓝图与成本评估工具', tl_desc: '把高权重研究报告流量直接转化为高意向线索的核心工具矩阵。',
+        in_title: '全部博客文章与技术指南（1,000+ 篇四语种内容）', in_desc: '涵盖 How-To 实操指南、AI 工具集成、托管 IT 场景与跨国合规解析，持续通过 Sanity 自动同步。', in_btn: '前往博客总览 (/blog) →',
+        read_more: '阅读完整报告 →', prefix: '/zh'
+      },
+      en: {
+        nav_mit: 'Managed IT', nav_pricing: 'Pricing', nav_services: 'Services', nav_regions: 'Regions', nav_company: 'Company', nav_resources: 'Resources',
+        dd_hint: 'Resources dropdown (#1 slot · zero link inflation)',
+        menu_research: 'Industry Research Reports', menu_blog: 'Blog', menu_fin: 'Financial services', menu_law: 'Law firms', nav_preview_btn: 'Preview Menu',
+        banner_note: 'Top menu "Resources → Industry Research Reports" routes directly to /resources with the new Research tab active by default (total nav links unchanged at 71).',
+        banner_try: 'Preview top dropdown ↗',
+        hero_pill: 'BROCENT RESEARCH & RESOURCES HUB · /resources',
+        hero_h1: 'Industry Research Reports & APAC Enterprise IT Resources',
+        hero_p: 'Built for Hong Kong, Singapore, and APAC regulated financial firms and multinationals. Every report pairs verifiable primary sources with Brocent’s first-party operational data since 2007.',
+        tab_research: 'Industry Research Reports', tab_downloads: 'Sample Reports & Downloads', tab_tools: 'Blueprints & Calculators', tab_insights: 'All Blog Insights',
+        feat_badge: 'FLAGSHIP REPORT · #25', feat_tag1: 'Financial Services · Family Offices · Hedge Funds',
+        feat_title: 'Beyond Email Plugins: How Family Offices, Boutique Hedge Funds, and Digital Finance Firms Build a Sovereign AI+IT Operational Foundation',
+        feat_desc: 'Maps the 8–15 SaaS tool stacks across boutique finance segments, answers the 4 core data sovereignty questions, and details Brocent’s 7-layer AI+IT architecture and 3,000+ scenario reusable core.',
+        feat_cta1: 'Read Full Report (High-Fi Page) →', feat_cta2: 'Companion: 7-Layer AI Blueprint',
+        feat_data_hdr: 'VERIFIED PRIMARY BENCHMARKS', fd1: 'Avg breach · 43% Shadow AI (IBM 2026)', fd2: 'In-house wealth reporting (UBS 2026)', fd3: 'Cite expertise gap (Citi 2026)', fd4: 'Brocent reusable core scenarios',
+        feat_reg: 'Aligned with HK SFC (2024/2026) · SG MAS AI Risk Guidelines (Oct 2026)',
+        filter_lbl: 'Filter by topic:', f_all: 'All Reports', f_fin: 'Finance & AI Architecture', f_sec: 'Cybersecurity & Compliance', f_cost: 'IT Cost & MSP Market',
+        meth_kicker: 'BROCENT RESEARCH STANDARD · ZERO INVENTED STATS', meth_title: 'Why Institutional Decision-Makers Trust Brocent Research',
+        meth_desc: 'Every external figure links to an openable primary source with sample size and date (SFC, MAS, IBM, UBS, Citi). Every operational benchmark is explicitly labeled as Brocent’s first-party delivery data across Beijing, Hong Kong, Singapore, and APAC since 2007.',
+        conv_kicker: 'NEXT STEP · ARCHITECTURE ASSESSMENT', conv_title: 'Need an AI+IT Security Baseline for Your Firm?',
+        conv_desc: 'Start with a read-only Microsoft 365 Security Audit (from US$450) or scope a fixed monthly Managed IT & sovereign core roadmap.',
+        conv_btn1: 'Book M365 Security Audit →', conv_btn2: 'Get Monthly Quote',
+        dl_title: 'Sample Reports & Download Center (Preserved)', dl_desc: 'All existing Report Central samples, SLA agreements, and audit checklists remain intact under this tab with zero broken links.',
+        tl_title: 'Interactive Architecture Blueprints & Calculators', tl_desc: 'High-intent conversion tools directly linked from every research report.',
+        in_title: 'All Blog Insights & Technical Guides (1,000+ Multilingual Posts)', in_desc: 'How-to guides, AI tool integrations, managed IT playbooks, and APAC compliance updates synced from Sanity.', in_btn: 'Browse All Blog Posts (/blog) →',
+        read_more: 'Read report →', prefix: ''
+      },
+      'zh-tw': {
+        nav_mit: '託管 IT', nav_pricing: '定價', nav_services: '服務', nav_regions: '區域', nav_company: '公司', nav_resources: '資源',
+        dd_hint: 'Resources 下拉（頂部選單第 1 順位 · 零連結膨脹）',
+        menu_research: '行業研究報告', menu_blog: '博客 / Blog', menu_fin: '金融服務業', menu_law: '律師行', nav_preview_btn: '查看選單效果',
+        banner_note: '頂部選單「資源 → 行業研究報告」直達本頁（/resources），預設啟用「行業研究報告」首屏欄目，全站總連結數維持 71 不變（零權重稀釋）。',
+        banner_try: '點此預覽頂部選單下拉效果 ↗',
+        hero_pill: 'BROCENT RESEARCH & RESOURCES HUB · /resources',
+        hero_h1: '行業研究報告與亞太企業 IT 實戰資源中心',
+        hero_p: '聚焦香港、新加坡及亞太跨國企業與受監管金融機構。每份研究報告均基於可公開核驗的一手數據與博迅自 2007 年以來的跨國託管 IT 實戰沉澱，同步提供樣例報告下載與架構評估工具。',
+        tab_research: '行業研究報告', tab_downloads: '樣例報告與下載中心', tab_tools: '架構藍圖與評估工具', tab_insights: '全部博客洞察',
+        feat_badge: '本週旗艦研究報告 · #25', feat_tag1: '金融服務 · 家族辦公室 · 對沖基金',
+        feat_title: '超越「電郵接AI」：家族辦公室、精品對沖基金與數字金融公司如何構建自有AI+IT業務營運底座',
+        feat_desc: '深度調研三類小型金融機構 8–15 套第三方 SaaS 拼圖現狀，圍繞「數據怎麼產生、存放在哪、如何管理訪問權限、流動如何控制」四大根本問題，拆解七層 AI+IT 參考架構、受限多模型網關與博迅 3,000+ 場景可複用底座及受控數字人實踐。',
+        feat_cta1: '閱讀完整研究報告（高保真頁）→', feat_cta2: '配套：金融服務七層 AI 架構圖',
+        feat_data_hdr: '報告核心一手數據摘要', fd1: '全球洩露均價 · 影子AI 43% (IBM 2026)', fd2: '家辦仍手工整合報告 (UBS 2026)', fd3: '缺內部專業能力 (Citi 2026)', fd4: '博迅可複用場景底座',
+        feat_reg: '監管對齊：香港 SFC (2024/2026) · 新加坡 MAS AI 風險指引 (2026.10)',
+        filter_lbl: '按主題篩選：', f_all: '全部報告', f_fin: '金融與 AI 架構', f_sec: '網絡安全與合規', f_cost: 'IT 成本與外判市場',
+        meth_kicker: 'BROCENT RESEARCH STANDARD · 嚴苛溯源標準', meth_title: '為什麼機構決策層信任博迅行業研究報告？',
+        meth_desc: '不同於營銷軟文，博迅每一份行業研究報告均遵循「零杜撰數據」準則：所有外部統計均附帶可公開核驗的一手出處與樣本量（如 SFC、MAS、IBM、UBS、Citi），所有內部營運基準均明確標註為博迅自 2007 年以來跨北京、香港、新加坡及亞太一線交付的真實數據。',
+        conv_kicker: 'NEXT STEP · 免費架構諮詢', conv_title: '需要針對貴司的 AI+IT 安全基線評估？',
+        conv_desc: '預約只讀 Microsoft 365 安全審計（US$450起），或直接獲取香港/新加坡託管 IT 與自有底座方案報價。',
+        conv_btn1: '預約 M365 安全審計 →', conv_btn2: '獲取月度方案報價',
+        dl_title: '樣例報告與下載中心（原 /resources 下載區完整保留）', dl_desc: '所有現有的維運月報樣例、SLA 服務協議 PDF 與安全審計清單完整保留在此標籤頁，原有 URL 零中斷。',
+        tl_title: '交互式架構藍圖與成本評估工具', tl_desc: '把高權重研究報告流量直接轉化為高意向線索的核心工具矩陣。',
+        in_title: '全部博客文章與技術指南（1,000+ 篇四語種內容）', in_desc: '涵蓋 How-To 實操指南、AI 工具集成、託管 IT 場景與跨國合規解析，持續透過 Sanity 自動同步。', in_btn: '前往博客總覽 (/blog) →',
+        read_more: '閱讀完整報告 →', prefix: '/zh-tw'
+      },
+      ja: {
+        nav_mit: 'マネージドIT', nav_pricing: '料金', nav_services: 'サービス', nav_regions: '地域', nav_company: '会社情報', nav_resources: 'リソース',
+        dd_hint: 'Resources メニュー（最上位枠 · リンク数増加ゼロ）',
+        menu_research: '業界調査レポート', menu_blog: 'ブログ', menu_fin: '金融サービス', menu_law: '法律事務所', nav_preview_btn: 'メニュー確認',
+        banner_note: '上部メニュー「リソース → 業界調査レポート」から /resources へ直結し、新設の「業界調査レポート」タブを初期表示（全站リンク数71を維持）。',
+        banner_try: '上部メニューの展開を確認 ↗',
+        hero_pill: 'BROCENT RESEARCH & RESOURCES HUB · /resources',
+        hero_h1: '業界調査レポート・APAC 企業 IT リソースセンター',
+        hero_p: '香港・シンガポールおよびAPACの規制金融機関・多国籍企業向け。検証済み一次データと2007年以降のブロセント自社運用実績に基づく調査レポートとサンプル資料を提供します。',
+        tab_research: '業界調査レポート', tab_downloads: 'サンプル資料・ダウンロード', tab_tools: '設計図・見積ツール', tab_insights: '全ブログ記事',
+        feat_badge: '今週の旗艦調査レポート · #25', feat_tag1: '金融サービス · ファミリーオフィス · ヘッジファンド',
+        feat_title: 'メール連携の先へ：ファミリーオフィス・ブティックヘッジファンド・デジタル金融企業が構築する自律型AI+IT業務基盤',
+        feat_desc: '3セクターの8〜15種SaaS構成を徹底調査し、データ生成・保存・権限・流通の4課題、7層AI+IT設計、3,000+シナリオの再利用基盤と統制デジタル社員を詳解。',
+        feat_cta1: '調査レポート全文を読む（高精細頁）→', feat_cta2: '関連：金融7層AIアーキテクチャ',
+        feat_data_hdr: '検証済み一次データ要約', fd1: '平均侵害額・シャドーAI 43% (IBM 2026)', fd2: '社内集計を実施 (UBS 2026)', fd3: '社内知見不足が最大障壁 (Citi 2026)', fd4: 'ブロセント再利用基盤シナリオ',
+        feat_reg: '規制整合：香港 SFC (2024/2026) · シンガポール MAS AIガイドライン (2026.10)',
+        filter_lbl: 'テーマで絞り込み：', f_all: 'すべて', f_fin: '金融・AI設計', f_sec: 'セキュリティ・規制', f_cost: 'ITコスト・MSP市場',
+        meth_kicker: 'BROCENT RESEARCH STANDARD · 厳格な出典基準', meth_title: '経営層がブロセント業界調査レポートを信頼する理由',
+        meth_desc: 'すべての外部統計に検証可能な一次出典とサンプル数を明記（SFC、MAS、IBM、UBS、Citi）。自社運用データは2007年以降の北京・香港・シンガポール実務に基づく一次知見として明確に区別しています。',
+        conv_kicker: 'NEXT STEP · アーキテクチャ診断', conv_title: '貴社の AI+IT セキュリティ基盤診断をご希望ですか？',
+        conv_desc: '読み取り専用の Microsoft 365 セキュリティ監査（US$450〜）または香港・シンガポール向けマネージドIT見積をご利用ください。',
+        conv_btn1: 'M365 セキュリティ監査を予約 →', conv_btn2: '月額見積ツールへ',
+        dl_title: 'サンプル資料・ダウンロードセンター（既存資産を維持）', dl_desc: '既存の月次レポートサンプル、SLA規約PDF、監査チェックリストをURL変更なしでそのまま保持します。',
+        tl_title: 'インタラクティブ設計図・見積ツール', tl_desc: '調査レポート読者を商談・診断へつなぐ高転換ツール群。',
+        in_title: '全ブログ記事・技術ガイド（4言語 1,000本以上）', in_desc: 'How-Toガイド、AIツール統合、マネージドIT事例、APACコンプライアンス解説をSanityより自動同期。', in_btn: 'ブログ一覧へ (/blog) →',
+        read_more: 'レポートを読む →', prefix: '/ja'
+      }
+    };
+
+    let lang = 'zh';
+    let activeFilter = 'all';
+
+    function toggleNavDropdown() {
+      document.getElementById('res-dropdown').classList.toggle('hidden');
+    }
+
+    function switchHubTab(tab) {
+      document.querySelectorAll('.hub-tab').forEach(b => {
+        b.setAttribute('aria-selected', b.dataset.tab === tab ? 'true' : 'false');
+      });
+      ['research', 'downloads', 'tools', 'insights'].forEach(id => {
+        document.getElementById(`panel-${id}`).classList.toggle('hidden', id !== tab);
+      });
+    }
+
+    function filterReports(cat) {
+      activeFilter = cat;
+      document.querySelectorAll('.chip-btn').forEach(b => {
+        b.setAttribute('aria-pressed', b.dataset.filter === cat ? 'true' : 'false');
+      });
+      renderReports();
+    }
+
+    function renderReports() {
+      const list = activeFilter === 'all' ? REPORTS : REPORTS.filter(r => r.cat === activeFilter);
+      document.getElementById('report-count').textContent = `${list.length} / ${REPORTS.length}`;
+      const grid = document.getElementById('reports-grid');
+      grid.innerHTML = list.map(r => {
+        const [title, desc] = r[lang];
+        const ext = r.href.startsWith('http') ? 'target="_blank" rel="noopener"' : '';
+        return `
+          <a href="${r.href}" ${ext} class="group bg-white border border-zinc-200 hover:border-zinc-950 rounded-xl p-5 flex flex-col justify-between space-y-4 transition shadow-sm hover:shadow">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-500">
+                <span class="px-2 py-0.5 rounded bg-zinc-100 text-zinc-700 font-medium">${r.market}</span>
+                <span>${r.date}</span>
+              </div>
+              <h3 class="text-sm font-bold text-zinc-950 leading-snug group-hover:text-teal-700 transition">${title}</h3>
+              <p class="text-xs text-zinc-600 leading-relaxed">${desc}</p>
+            </div>
+            <div class="pt-3 border-t border-zinc-100 flex items-center justify-between text-xs">
+              <span class="font-mono text-[11px] text-zinc-400">${r.badge}</span>
+              <span class="font-semibold text-teal-700">${UI[lang].read_more}</span>
+            </div>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function setLang(l) {
+      lang = l;
+      document.documentElement.lang = l === 'zh' ? 'zh-CN' : l === 'zh-tw' ? 'zh-HK' : l;
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.setAttribute('aria-pressed', b.dataset.lang === l ? 'true' : 'false');
+      });
+      const dict = UI[l];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (dict[k] !== undefined) el.textContent = dict[k];
+      });
+      const p = dict.prefix;
+      document.getElementById('feat-arch-link').href = `https://www.brocent.com${p}/industries/financial-services/ai-architecture`;
+      document.getElementById('hub-audit-cta').href = `https://www.brocent.com${p}/pricing/microsoft-365-security-audit`;
+      document.getElementById('hub-quote-cta').href = `https://www.brocent.com${p}/?market=hk#quote`;
+      document.getElementById('all-blog-link').href = `https://www.brocent.com${p}/blog`;
+      renderReports();
+    }
+
+    setLang('zh');
+  </script>
+</body>
+</html>
