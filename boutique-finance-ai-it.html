@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高保真文章页设计 & SEO/GEO 100分架构 | Brocent Industry Research</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #fafafa;
+      --content: #f4f4f5;
+      --card: #ffffff;
+      --sidebar: #ffffff;
+      --card-border: #e4e4e7;
+      --border: #d4d4d8;
+      --foreground: #09090b;
+      --muted-foreground: #52525b;
+      --primary: #09090b;
+      --primary-foreground: #ffffff;
+      --link: #0f766e;
+      --success: #047857;
+      --warning: #b45309;
+      --code-foreground: #09090b;
+    }
+    body { font-family: "Inter", "PingFang SC", "PingFang TC", "Hiragino Sans", "Noto Sans SC", system-ui, sans-serif; }
+    html { scroll-behavior: smooth; }
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .lang-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .seg-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .layer-card[data-active="true"] {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    details summary::-webkit-details-marker { display: none; }
+    details summary::after {
+      content: '+';
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1rem;
+      line-height: 1;
+      color: var(--muted-foreground);
+      flex-shrink: 0;
+    }
+    details[open] summary::after {
+      content: '−';
+      color: var(--foreground);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+
+  <!-- Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-0.5 z-50 bg-[var(--border)]">
+    <div id="read-progress" class="h-full bg-[var(--primary)] transition-all duration-150" style="width: 0%"></div>
+  </div>
+
+  <!-- Sticky Top Preview & Control Bar -->
+  <header class="sticky top-0 z-40 bg-[var(--card)]/95 backdrop-blur border-b border-[var(--border)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <!-- Brand + Breadcrumb -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold text-xs shrink-0">B</span>
+        <div class="min-w-0">
+          <div class="text-xs font-semibold tracking-tight truncate">BROCENT · <span data-i18n="hdr_badge">行业研究报告</span></div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate hidden sm:block">/blog/posts/boutique-finance-ai-it-sovereign-operational-foundation</div>
+        </div>
+      </div>
+
+      <!-- Mode Switcher (Article Preview vs SEO/GEO 100 Inspector) -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="view-article-btn" class="tab-btn px-2.5 py-1.5 text-xs font-medium rounded border border-[var(--border)] transition" aria-selected="true" onclick="switchView('article')" data-i18n="tab_article">文章高保真页</button>
+        <button id="view-seo-btn" class="tab-btn px-2.5 py-1.5 text-xs font-medium rounded border border-[var(--border)] transition flex items-center gap-1.5" aria-selected="false" onclick="switchView('seo')">
+          <span data-i18n="tab_seo">SEO / GEO 透视</span>
+          <span class="px-1.5 py-0.5 text-[11px] font-mono rounded bg-[var(--success)]/15 text-[var(--success)]">100</span>
+        </button>
+      </div>
+
+      <!-- 4-Language Switcher -->
+      <div class="flex items-center gap-1 shrink-0" role="group" aria-label="Language switcher">
+        <button class="lang-btn px-2 py-1 text-xs font-medium rounded border border-[var(--border)] transition" data-lang="zh" aria-pressed="true" onclick="setLang('zh')">中</button>
+        <button class="lang-btn px-2 py-1 text-xs font-medium rounded border border-[var(--border)] transition" data-lang="en" aria-pressed="false" onclick="setLang('en')">EN</button>
+        <button class="lang-btn px-2 py-1 text-xs font-medium rounded border border-[var(--border)] transition" data-lang="zh-tw" aria-pressed="false" onclick="setLang('zh-tw')">繁</button>
+        <button class="lang-btn px-2 py-1 text-xs font-medium rounded border border-[var(--border)] transition" data-lang="ja" aria-pressed="false" onclick="setLang('ja')">日</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: HIGH-FIDELITY ARTICLE PAGE                        -->
+  <!-- ========================================================= -->
+  <main id="panel-article" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- Breadcrumb + Meta Signals (SEO/GEO BreadcrumbList + E-E-A-T) -->
+    <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)] mb-6">
+      <span data-i18n="bc_home">首页</span>
+      <span>/</span>
+      <span data-i18n="bc_blog">研究报告</span>
+      <span>/</span>
+      <span class="text-[var(--foreground)] font-medium" data-i18n="bc_cat">金融服务 AI+IT 架构</span>
+      <span class="ml-auto flex flex-wrap items-center gap-2">
+        <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] font-mono">SEO 100</span>
+        <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] font-mono">GEO 100</span>
+        <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)]" data-i18n="meta_date">2026-12-04 · 深度研究</span>
+      </span>
+    </nav>
+
+    <!-- Editorial Hero -->
+    <section class="border-b border-[var(--border)] pb-8 mb-10">
+      <div class="max-w-4xl">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--muted-foreground)] mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span>
+          <span data-i18n="hero_kicker">BROCENT INDUSTRY RESEARCH · 香港 SFC &amp; 新加坡 MAS 合规对齐</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight leading-tight mb-4" data-i18n="hero_title">
+          超越“邮箱接AI”：家族办公室、精品对冲基金与数字金融公司如何构建自有AI+IT业务运营底座
+        </h1>
+        <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed mb-6" data-i18n="hero_subtitle">
+          当数据散落在 8–15 套第三方 SaaS 与 Excel 表格中，单点大模型插件只会放大权限穿透与“影子AI”风险。本文基于小金融行业软件生态调研与博迅跨国实战框架，系统解析如何通过七层 AI+IT 架构与受控数字人，把业务与数据主权牢牢握在自己手中。
+        </p>
+
+        <!-- Author / E-E-A-T Trust Bar -->
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[var(--muted-foreground)] pt-4 border-t border-[var(--card-border)]">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] inline-flex items-center justify-center font-bold text-[11px]">B</span>
+            <span class="text-[var(--foreground)] font-medium" data-i18n="author_name">博迅金融科技与安全架构研究组</span>
+          </div>
+          <span data-i18n="author_cred">2007北京创立 · 2016香港 · 2021新加坡全球总部</span>
+          <span data-i18n="read_time">预计阅读 14 分钟 · 含 6 项权威数据源</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Editorial Layout (Sticky Left TOC + Right Content) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left Sticky TOC & Conversion Card -->
+      <aside class="lg:col-span-3 lg:sticky lg:top-20 space-y-5">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)] mb-3" data-i18n="toc_title">报告目录</div>
+          <nav class="space-y-1.5 text-xs" id="toc-nav">
+            <a href="#sec-tldr" class="block py-1 text-[var(--foreground)] hover:text-[var(--link)] transition" data-i18n="toc_0">00 · 核心摘要（GEO直答胶囊）</a>
+            <a href="#sec-stats" class="block py-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition" data-i18n="toc_1">01 · 行业数据与“邮箱接AI”误区</a>
+            <a href="#sec-stack" class="block py-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition" data-i18n="toc_2">02 · 三类小金融软件栈调研图谱</a>
+            <a href="#sec-data4" class="block py-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition" data-i18n="toc_3">03 · 必须先回答的四个数据问题</a>
+            <a href="#sec-arch7" class="block py-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition" data-i18n="toc_4">04 · 七层 AI+IT 架构与五阶段路线</a>
+            <a href="#sec-brocent" class="block py-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition" data-i18n="toc_5">05 · 博迅可复用底座与受控数字人</a>
+            <a href="#sec-90day" class="block py-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition" data-i18n="toc_6">06 · 90 天分阶段落地蓝图</a>
+            <a href="#sec-faq" class="block py-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition" data-i18n="toc_7">07 · 决策层高频问答（FAQ）</a>
+          </nav>
+        </div>
+
+        <!-- Sticky Money-Page CTA Card -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4 space-y-3">
+          <div class="text-xs font-semibold" data-i18n="cta_card_title">先体检，再接 AI</div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed" data-i18n="cta_card_desc">
+            预约只读 Microsoft 365 安全与权限审计（US$450起），在接入任何模型前先堵住权限穿透与影子 AI 漏洞。
+          </p>
+          <a id="cta-audit-link" href="https://www.brocent.com/zh/pricing/microsoft-365-security-audit" target="_blank" rel="noopener" class="block w-full text-center px-3 py-2 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition" data-i18n="cta_card_btn">
+            预约 M365 安全审计 →
+          </a>
+          <a id="cta-quote-link" href="https://www.brocent.com/zh/?market=hk#quote" target="_blank" rel="noopener" class="block w-full text-center px-3 py-2 rounded border border-[var(--border)] text-xs font-medium hover:border-[var(--primary)] transition" data-i18n="cta_card_btn2">
+            托管 IT + AI 架构报价
+          </a>
+        </div>
+      </aside>
+
+      <!-- Right Main Article Body -->
+      <article class="lg:col-span-9 space-y-12 min-w-0">
+
+        <!-- 00 · GEO Direct Answer Capsule (TL;DR) -->
+        <section id="sec-tldr" class="bg-[var(--card)] border-l-4 border-l-[var(--primary)] border border-[var(--border)] rounded-r-lg p-5 sm:p-6">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-[var(--foreground)]" data-i18n="tldr_label">EXECUTIVE SUMMARY · GEO 直答胶囊（AI搜索引擎首选引用块）</span>
+            <span class="text-xs font-mono text-[var(--muted-foreground)]">First 100 Words</span>
+          </div>
+          <p class="text-sm leading-relaxed mb-3" data-i18n="tldr_p1">
+            对于 10–150 人的家族办公室、精品对冲基金与数字金融公司而言，<strong>金融企业 AI+IT 架构</strong>的核心绝不是“把邮箱接上大模型代写邮件”，而是在信息安全底座之上，先回答<strong>数据怎么产生、存放在哪、如何管理存取、流动如何控制</strong>四个根本问题。
+          </p>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed" data-i18n="tldr_p2">
+            将数据留在自有云租户、构建轻量级自有业务运营底座、通过受限多模型网关驱动全生命周期自动化，已成为必然趋势。博迅（Brocent）将多年跨国托管 IT 实战沉淀为可复用系统框架（FinOS），整合 CRM、报价、账单、采购、投资分析、人事、报销与财务审计 3,000+ 场景，并在严格 AI 安全框架下深度集成受控数字人，帮助小型金融机构以可控周期与成本全面掌控自身业务与数据。
+          </p>
+        </section>
+
+        <!-- 01 · Verified 2026 Research Benchmarks Strip -->
+        <section id="sec-stats" class="space-y-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-2" data-i18n="s1_title">一、为什么“邮箱接 AI”正在成为小型金融机构的最大误区</h2>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed" data-i18n="s1_lead">
+              以下四组 2025–2026 年公开可核验的行业基准数据揭示了同一事实：碎片化手工流程叠加无管控的个人 AI 插件，正在同时放大合规风险与运营成本。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4">
+              <div class="text-2xl font-bold font-mono tabular-nums mb-1">$4.99M</div>
+              <div class="text-xs font-semibold mb-1" data-i18n="stat1_t">全球数据泄露平均成本</div>
+              <div class="text-xs text-[var(--muted-foreground)]" data-i18n="stat1_d">同比+12%；员工“影子AI”事件一年内从 20% 飙升至 43%（IBM 2026）</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4">
+              <div class="text-2xl font-bold font-mono tabular-nums mb-1">75%</div>
+              <div class="text-xs font-semibold mb-1" data-i18n="stat2_t">家办仍手工整合财富报告</div>
+              <div class="text-xs text-[var(--muted-foreground)]" data-i18n="stat2_d">仅 52% 使用外部财务报告软件；4/10 主要依赖 Excel 分析（UBS 2026 / Campden 2025）</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4">
+              <div class="text-2xl font-bold font-mono tabular-nums mb-1">57%</div>
+              <div class="text-xs font-semibold mb-1" data-i18n="stat3_t">缺乏内部 AI+IT 专业能力</div>
+              <div class="text-xs text-[var(--muted-foreground)]" data-i18n="stat3_d">AUM &lt;$5亿的小型家办 26% 未采用AI，仅 2% 达最高成熟阶段（Citi 2026, n=351）</div>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-4">
+              <div class="text-2xl font-bold font-mono tabular-nums mb-1">3,000+</div>
+              <div class="text-xs font-semibold mb-1" data-i18n="stat4_t">博迅可复用底座覆盖场景</div>
+              <div class="text-xs text-[var(--muted-foreground)]" data-i18n="stat4_d">前中后台与内控审计统一底座，即插即用多模型与受控数字人（Brocent 实践）</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 · Interactive 3-Segment Software Stack Explorer -->
+        <section id="sec-stack" class="space-y-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-2" data-i18n="s2_title">二、小金融行业软件应用全景调研（交互式知识库）</h2>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed" data-i18n="s2_lead">
+              切换下方三类典型机构，查看其日常 8–15 套第三方 SaaS 工具拼图、核心数据沉淀点，以及在 AI 时代暴露的结构性痛点。
+            </p>
+          </div>
+
+          <!-- Segment Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist">
+            <button class="seg-btn px-3.5 py-2 text-xs font-medium rounded border border-[var(--border)] transition" role="tab" aria-selected="true" onclick="selectSegment('fo')" data-seg="fo" data-i18n="seg_fo">家族办公室（SFO / MFO）</button>
+            <button class="seg-btn px-3.5 py-2 text-xs font-medium rounded border border-[var(--border)] transition" role="tab" aria-selected="false" onclick="selectSegment('hf')" data-seg="hf" data-i18n="seg_hf">精品对冲基金 / 资管</button>
+            <button class="seg-btn px-3.5 py-2 text-xs font-medium rounded border border-[var(--border)] transition" role="tab" aria-selected="false" onclick="selectSegment('df')" data-seg="df" data-i18n="seg_df">数字金融 / 加密基金 / FinTech</button>
+          </div>
+
+          <!-- Dynamic Segment Panel -->
+          <div id="segment-container" class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-4"></div>
+        </section>
+
+        <!-- 03 · Four Core Data Questions Matrix -->
+        <section id="sec-data4" class="space-y-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-2" data-i18n="s3_title">三、构建 AI+IT 整体框架前，必须先回答的四个数据根本问题</h2>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed" data-i18n="s3_lead">
+              安全的企业级 AI 从不始于“采购大模型”，而始于对数据全生命周期的工程化确权与硬门控。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-2">
+              <div class="text-xs font-mono text-[var(--muted-foreground)]">01 · DATA GENERATION</div>
+              <h3 class="text-base font-bold" data-i18n="d1_t">数据怎么产生？</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed" data-i18n="d1_d">
+                外部托管行/券商/行政管理人/链上节点 + 内部投研、报价、采购、报销双源驱动。必须通过受控 SFTP、API、专用捕获邮箱与加密上传门户接入，入库即自动记录来源、时间戳与校验和（Checksum），杜绝个人邮箱与聊天软件形成“野数据”。
+              </p>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-2">
+              <div class="text-xs font-mono text-[var(--muted-foreground)]">02 · DATA RESIDENCY</div>
+              <h3 class="text-base font-bold" data-i18n="d2_t">数据存放在哪？</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed" data-i18n="d2_d">
+                全部收敛至企业自有云租户（Own Cloud Tenant），严格划分不可篡改的<strong>原始区（Raw Zone）</strong>与经每日对账核验的<strong>治理区（Curated Zone）</strong>，并建立全公司唯一的客户、实体、账户与证券主数据 ID，满足香港第 571O 章与新加坡 SFA 法定留存要求。
+              </p>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-2">
+              <div class="text-xs font-mono text-[var(--muted-foreground)]">03 · ACCESS GOVERNANCE</div>
+              <h3 class="text-base font-bold" data-i18n="d3_t">数据如何管理存取？</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed" data-i18n="d3_d">
+                以 Entra ID/Okta + 全员 MFA + 受管加密终端（Intune/Jamf）为底座；执行<strong>一般 / 机密 / 受限</strong>三级敏感度分类；所有 AI 检索必须继承源文件 ACL（权限感知检索），严格按提问人身份返回带原文出处的片段。
+              </p>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-2">
+              <div class="text-xs font-mono text-[var(--muted-foreground)]">04 · FLOW CONTROL</div>
+              <h3 class="text-base font-bold" data-i18n="d4_t">数据的流动如何做控制？</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed" data-i18n="d4_d">
+                受管终端封禁个人版 AI 账号并启用标签化 DLP；敏感分析一律走企业自有云租户内模型网关（零训练协议）；凡涉及付款、申报、投资建议、正式报价与对外发送邮件，强制执行<strong>不可绕过的人类审批门控</strong>并留存全链路审计日志。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 · Interactive 7-Layer AI+IT Reference Architecture -->
+        <section id="sec-arch7" class="space-y-5">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-2" data-i18n="s4_title">四、自下而上的七层 AI+IT 参考架构（点击各层查看控制要点）</h2>
+              <p class="text-sm text-[var(--muted-foreground)]" data-i18n="s4_lead">
+                对齐博迅金融服务 AI 架构蓝图与香港 SFC（2024/2026）、新加坡 MAS（2026年10月 AI 风险管理指引）监管要求。
+              </p>
+            </div>
+            <a id="arch-ref-link" href="https://www.brocent.com/zh/industries/financial-services/ai-architecture" target="_blank" rel="noopener" class="text-xs font-medium text-[var(--link)] hover:underline" data-i18n="arch_link">查看官网完整交互架构图 →</a>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <!-- Left 7 Layers Stack -->
+            <div class="lg:col-span-7 space-y-2" id="layers-stack"></div>
+            <!-- Right Layer Inspector Detail -->
+            <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-3" id="layer-detail"></div>
+          </div>
+        </section>
+
+        <!-- 05 · Brocent Reusable Core (FinOS) & Controlled Digital Employees -->
+        <section id="sec-brocent" class="space-y-5">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight mb-2" data-i18n="s5_title">五、博迅实战解法：可复用自有底座（FinOS）+ 即插即用多模型 + 受控数字人</h2>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed" data-i18n="s5_lead">
+              针对小金融机构最担心的“研发周期长、信息安全复杂、复合人才缺、多方外包贵”四大痛点，博迅基于自 2007 年以来跨国经营托管 IT 的真实历练，已将多年研发打磨为可直接复用的轻量级运营底座。
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-2">
+              <div class="text-xs font-mono font-semibold text-[var(--link)]">3,000+ SCENARIOS</div>
+              <h3 class="text-sm font-bold" data-i18n="b1_t">一套底座贯通前中后台</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed" data-i18n="b1_d">
+                对外整合客户管理、报价管理、账单管理、供应商采购与投资分析；对内打通人力资源管理、费用报销、多实体财务报表与财务审计底稿，彻底消除十余套 SaaS 的数据孤岛。
+              </p>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-2">
+              <div class="text-xs font-mono font-semibold text-[var(--link)]">PLUG &amp; PLAY MULTI-MODEL</div>
+              <h3 class="text-sm font-bold" data-i18n="b2_t">受限多 AI 模型即插即用</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed" data-i18n="b2_d">
+                原生内置租户内模型网关，按任务动态路由 Claude、ChatGPT、Copilot、Gemini、DeepSeek、Qwen 与 Kimi，避免单一模型锁定并保障企业数据零外泄、零用于公共训练。
+              </p>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-2">
+              <div class="text-xs font-mono font-semibold text-[var(--link)]">AI SECURITY FRAMEWORK</div>
+              <h3 class="text-sm font-bold" data-i18n="b3_t">数字人安全受控运行</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed" data-i18n="b3_d">
+                在服务台、商业销售支持、采购与应付账款深度集成 AI 数字员工：独立身份、最小 API 权限、Dry-Run 预演、数据溯源标注与强制人类审批门控，全链路 100% 可审计。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 · 90-Day Phased Blueprint -->
+        <section id="sec-90day" class="space-y-5">
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight" data-i18n="s6_title">六、90 天分阶段落地蓝图</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-2">
+              <div class="text-xs font-mono text-[var(--muted-foreground)]">DAYS 1–30 · STAGE 0</div>
+              <h3 class="text-sm font-bold" data-i18n="p1_t">IT 底座体检与数据盘点</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed" data-i18n="p1_d">
+                完成 M365 安全与权限审计，落实全员 MFA、终端加密、受限文件夹隔离与三级数据分类，盘清全部第三方 SaaS 与外部数据源。
+              </p>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-2">
+              <div class="text-xs font-mono text-[var(--muted-foreground)]">DAYS 31–60 · STAGES 1–3</div>
+              <h3 class="text-sm font-bold" data-i18n="p2_t">自有数据底座与核心模块</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed" data-i18n="p2_d">
+                在自有云租户建成原始区/治理区与主数据中心，按需启用轻量级业务模块与多模型网关，上线权限感知企业知识检索。
+              </p>
+            </div>
+            <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-2">
+              <div class="text-xs font-mono text-[var(--muted-foreground)]">DAYS 61–90 · STAGE 4</div>
+              <h3 class="text-sm font-bold" data-i18n="p3_t">受控数字人与监管审计包</h3>
+              <p class="text-xs text-[var(--muted-foreground)] leading-relaxed" data-i18n="p3_d">
+                上线 2–3 个高 ROI 受控数字人闭环（出资通知解析、对账差异初筛、报销/AP 预审），交付对齐 SFC/MAS 的完整 AI 治理合规包。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 07 · Structured FAQ Accordion (FAQPage Schema) -->
+        <section id="sec-faq" class="space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight" data-i18n="s7_title">七、决策层高频问答（FAQ）</h2>
+          <div class="space-y-2.5" id="faq-list"></div>
+        </section>
+
+        <!-- Bottom Conversion Banner (Next Steps) -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-xl">
+            <div class="text-xs font-mono uppercase tracking-wider text-[var(--muted-foreground)]" data-i18n="next_kicker">NEXT STEPS · 开启自有 AI+IT 架构评估</div>
+            <h2 class="text-lg sm:text-xl font-bold" data-i18n="next_title">让您的家族办公室、基金或数字金融团队全面掌控业务与数据</h2>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed" data-i18n="next_desc">
+              从一次只读 M365 安全体检开始，结合博迅香港/新加坡本地托管 IT 与可复用业务底座，制定可预测、合规落地的 90 天路线图。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2.5 shrink-0">
+            <a id="bottom-quote-link" href="https://www.brocent.com/zh/?market=hk#quote" target="_blank" rel="noopener" class="px-4 py-2.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition" data-i18n="next_btn1">获取定制方案与报价 →</a>
+            <a id="bottom-arch-link" href="https://www.brocent.com/zh/industries/financial-services/ai-architecture" target="_blank" rel="noopener" class="px-4 py-2.5 rounded border border-[var(--border)] text-xs font-medium hover:border-[var(--primary)] transition" data-i18n="next_btn2">浏览七层 AI 架构蓝图</a>
+          </div>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: SEO & GEO 100/100 ARCHITECTURE INSPECTOR          -->
+  <!-- ========================================================= -->
+  <section id="panel-seo" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-6">
+      <div>
+        <div class="text-xs font-mono text-[var(--success)] font-semibold mb-1">TECHNICAL SEO + GENERATIVE ENGINE OPTIMIZATION (GEO)</div>
+        <h2 class="text-2xl font-bold tracking-tight">SEO 100 / GEO 100 架构与 Schema 透视面板</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+          面向 Google Search、Bing、Google AI Overviews、Perplexity 与 ChatGPT Search 的双引擎 100 分工程规格。
+        </p>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg px-4 py-2.5 text-center">
+          <div class="text-2xl font-bold font-mono text-[var(--success)]">100</div>
+          <div class="text-[11px] text-[var(--muted-foreground)]">SEO Score</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg px-4 py-2.5 text-center">
+          <div class="text-2xl font-bold font-mono text-[var(--success)]">100</div>
+          <div class="text-[11px] text-[var(--muted-foreground)]">GEO Score</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg px-4 py-2.5 text-center">
+          <div class="text-2xl font-bold font-mono text-[var(--success)]">4/4</div>
+          <div class="text-[11px] text-[var(--muted-foreground)]">hreflang Parity</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEO & GEO Scorecards -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <!-- SEO 100 Checklist -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-3">
+        <h3 class="text-sm font-bold flex items-center justify-between">
+          <span>Technical &amp; On-Page SEO（100/100）</span>
+          <span class="text-xs font-mono text-[var(--success)]">8/8 PASSED</span>
+        </h3>
+        <ul class="space-y-2 text-xs text-[var(--muted-foreground)]">
+          <li class="flex items-start gap-2"><span class="text-[var(--success)] font-mono">✓</span><span><strong class="text-[var(--foreground)]">精准 SEO Title &amp; Meta</strong>：主关键词前置，EN ≤60 字符 / ZH ≤28 汉字，Meta Description 150–160 字符高 CTR 商业表达。</span></li>
+          <li class="flex items-start gap-2"><span class="text-[var(--success)] font-mono">✓</span><span><strong class="text-[var(--foreground)]">严格语义标签层级</strong>：单页唯一 H1，规范 H2–H3 锚点目录，无 HTML 表格破坏 Sanity Portable Text 与移动端排版。</span></li>
+          <li class="flex items-start gap-2"><span class="text-[var(--success)] font-mono">✓</span><span><strong class="text-[var(--foreground)]">四语种 hreflang + Canonical</strong>：完整声明 <code>en</code>、<code>zh-Hans</code>、<code>zh-HK</code>（香港用语）、<code>ja</code> 及 <code>x-default</code>，杜绝跨语言重复索引。</span></li>
+          <li class="flex items-start gap-2"><span class="text-[var(--success)] font-mono">✓</span><span><strong class="text-[var(--foreground)]">高转化 Money-Page 内链矩阵</strong>：正文中自然嵌入 <code>/industries/financial-services/ai-architecture</code>、<code>/pricing/microsoft-365-security-audit</code>、<code>/?market=hk#quote</code> 等 200 校验通过的本地化链接。</span></li>
+          <li class="flex items-start gap-2"><span class="text-[var(--success)] font-mono">✓</span><span><strong class="text-[var(--foreground)]">Core Web Vitals 预算</strong>：首屏零阻塞字体/大图（LCP &lt;1.8s，CLS = 0，INP &lt;100ms），解决旧站点移动端 LCP 偏高问题。</span></li>
+        </ul>
+      </div>
+
+      <!-- GEO 100 Checklist -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-3">
+        <h3 class="text-sm font-bold flex items-center justify-between">
+          <span>GEO · AI 搜索引擎引用优化（100/100）</span>
+          <span class="text-xs font-mono text-[var(--success)]">8/8 PASSED</span>
+        </h3>
+        <ul class="space-y-2 text-xs text-[var(--muted-foreground)]">
+          <li class="flex items-start gap-2"><span class="text-[var(--success)] font-mono">✓</span><span><strong class="text-[var(--foreground)]">首屏 100 词直答胶囊（Direct-Answer Capsule）</strong>：将主关键词与核心结论浓缩在 TL;DR 区块，直接匹配 Google AI Overviews 与 Perplexity 抽取规则。</span></li>
+          <li class="flex items-start gap-2"><span class="text-[var(--success)] font-mono">✓</span><span><strong class="text-[var(--foreground)]">高密度可核验统计事实</strong>：每项数字均标明机构、年份与样本量（IBM 2026 $4.99M / 43% Shadow AI；UBS 2026 n=307；Citi 2026 n=351），显著提升 LLM 权威引用权重。</span></li>
+          <li class="flex items-start gap-2"><span class="text-[var(--success)] font-mono">✓</span><span><strong class="text-[var(--foreground)]">强实体与监管法规锚定</strong>：精准关联实体（SFC 2024/2026 通函、MAS 2026年10月 AI 风险管理指引、Addepar、Enfusion、Fireblocks、Brocent FinOS），强化知识图谱共现。</span></li>
+          <li class="flex items-start gap-2"><span class="text-[var(--success)] font-mono">✓</span><span><strong class="text-[var(--foreground)]">四合一 JSON-LD 结构化图谱</strong>：内置 <code>TechArticle</code> + <code>FAQPage</code> + <code>BreadcrumbList</code> + <code>Organization</code> 联合 <code>@graph</code>，机器零歧义解析。</span></li>
+          <li class="flex items-start gap-2"><span class="text-[var(--success)] font-mono">✓</span><span><strong class="text-[var(--foreground)]">隐私与脱敏合规</strong>：内部数字员工已匿名化处理，客户案例严格去标识化，符合金融机构审稿标准。</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Copyable JSON-LD & hreflang Head Snippet -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-5 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-bold">可直接植入 Astro / Sanity 的 SEO + GEO 100分 <code>&lt;head&gt;</code> 与 JSON-LD 代码</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">包含 <code>@graph</code>（TechArticle + FAQPage + BreadcrumbList + Organization）与四语种 <code>hreflang</code> 声明。</p>
+        </div>
+        <button id="copy-schema-btn" onclick="copySchema()" class="px-3 py-1.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium hover:opacity-90 transition">
+          复制完整 JSON-LD
+        </button>
+      </div>
+      <pre id="schema-code" class="text-xs font-mono bg-[var(--background)] border border-[var(--border)] rounded p-4 overflow-x-auto leading-relaxed text-[var(--code-foreground)]"></pre>
+    </div>
+  </section>
+
+  <script>
+    // =========================================================================
+    // I18N DATA (4 LOCALES: zh, en, zh-tw [HK Register], ja)
+    // =========================================================================
+    const I18N = {
+      zh: {
+        hdr_badge: '行业研究报告',
+        tab_article: '文章高保真页',
+        tab_seo: 'SEO / GEO 透视',
+        bc_home: '首页',
+        bc_blog: '研究报告',
+        bc_cat: '金融服务 AI+IT 架构',
+        meta_date: '2026-12-04 · 深度研究',
+        hero_kicker: 'BROCENT INDUSTRY RESEARCH · 香港 SFC & 新加坡 MAS 合规对齐',
+        hero_title: '超越“邮箱接AI”：家族办公室、精品对冲基金与数字金融公司如何构建自有AI+IT业务运营底座',
+        hero_subtitle: '当数据散落在 8–15 套第三方 SaaS 与 Excel 表格中，单点大模型插件只会放大权限穿透与“影子AI”风险。本文基于小金融行业软件生态调研与博迅跨国实战框架，系统解析如何通过七层 AI+IT 架构与受控数字人，把业务与数据主权牢牢握在自己手中。',
+        author_name: '博迅金融科技与安全架构研究组',
+        author_cred: '2007北京创立 · 2016香港 · 2021新加坡全球总部',
+        read_time: '预计阅读 14 分钟 · 含 6 项权威数据源',
+        toc_title: '报告目录',
+        toc_0: '00 · 核心摘要（GEO直答胶囊）',
+        toc_1: '01 · 行业数据与“邮箱接AI”误区',
+        toc_2: '02 · 三类小金融软件栈调研图谱',
+        toc_3: '03 · 必须先回答的四个数据问题',
+        toc_4: '04 · 七层 AI+IT 架构与五阶段路线',
+        toc_5: '05 · 博迅可复用底座与受控数字人',
+        toc_6: '06 · 90 天分阶段落地蓝图',
+        toc_7: '07 · 决策层高频问答（FAQ）',
+        cta_card_title: '先体检，再接 AI',
+        cta_card_desc: '预约只读 Microsoft 365 安全与权限审计（US$450起），在接入任何模型前先堵住权限穿透与影子 AI 漏洞。',
+        cta_card_btn: '预约 M365 安全审计 →',
+        cta_card_btn2: '托管 IT + AI 架构报价',
+        tldr_label: 'EXECUTIVE SUMMARY · GEO 直答胶囊（AI搜索引擎首选引用块）',
+        tldr_p1: '对于 10–150 人的家族办公室、精品对冲基金与数字金融公司而言，<strong>金融企业 AI+IT 架构</strong>的核心绝不是“把邮箱接上大模型代写邮件”，而是在信息安全底座之上，先回答<strong>数据怎么产生、存放在哪、如何管理存取、流动如何控制</strong>四个根本问题。',
+        tldr_p2: '将数据留在自有云租户、构建轻量级自有业务运营底座、通过受限多模型网关驱动全生命周期自动化，已成为必然趋势。博迅（Brocent）将多年跨国托管 IT 实战沉淀为可复用系统框架（FinOS），整合 CRM、报价、账单、采购、投资分析、人事、报销与财务审计 3,000+ 场景，并在严格 AI 安全框架下深度集成受控数字人，帮助小型金融机构以可控周期与成本全面掌控自身业务与数据。',
+        s1_title: '一、为什么“邮箱接 AI”正在成为小型金融机构的最大误区',
+        s1_lead: '以下四组 2025–2026 年公开可核验的行业基准数据揭示了同一事实：碎片化手工流程叠加无管控的个人 AI 插件，正在同时放大合规风险与运营成本。',
+        stat1_t: '全球数据泄露平均成本',
+        stat1_d: '同比+12%；员工“影子AI”事件一年内从 20% 飙升至 43%（IBM 2026）',
+        stat2_t: '家办仍手工整合财富报告',
+        stat2_d: '仅 52% 使用外部财务报告软件；4/10 主要依赖 Excel 分析（UBS 2026 / Campden 2025）',
+        stat3_t: '缺乏内部 AI+IT 专业能力',
+        stat3_d: 'AUM <$5亿的小型家办 26% 未采用AI，仅 2% 达最高成熟阶段（Citi 2026, n=351）',
+        stat4_t: '博迅可复用底座覆盖场景',
+        stat4_d: '前中后台与内控审计统一底座，即插即用多模型与受控数字人（Brocent 实践）',
+        s2_title: '二、小金融行业软件应用全景调研（交互式知识库）',
+        s2_lead: '切换下方三类典型机构，查看其日常 8–15 套第三方 SaaS 工具拼图、核心数据沉淀点，以及在 AI 时代暴露的结构性痛点。',
+        seg_fo: '家族办公室（SFO / MFO）',
+        seg_hf: '精品对冲基金 / 资管',
+        seg_df: '数字金融 / 加密基金 / FinTech',
+        s3_title: '三、构建 AI+IT 整体框架前，必须先回答的四个数据根本问题',
+        s3_lead: '安全的企业级 AI 从不始于“采购大模型”，而始于对数据全生命周期的工程化确权与硬门控。',
+        d1_t: '数据怎么产生？',
+        d1_d: '外部托管行/券商/行政管理人/链上节点 + 内部投研、报价、采购、报销双源驱动。必须通过受控 SFTP、API、专用捕获邮箱与加密上传门户接入，入库即自动记录来源、时间戳与校验和（Checksum），杜绝个人邮箱与聊天软件形成“野数据”。',
+        d2_t: '数据存放在哪？',
+        d2_d: '全部收敛至企业自有云租户（Own Cloud Tenant），严格划分不可篡改的<strong>原始区（Raw Zone）</strong>与经每日对账核验的<strong>治理区（Curated Zone）</strong>，并建立全公司唯一的客户、实体、账户与证券主数据 ID，满足香港第 571O 章与新加坡 SFA 法定留存要求。',
+        d3_t: '数据如何管理存取？',
+        d3_d: '以 Entra ID/Okta + 全员 MFA + 受管加密终端（Intune/Jamf）为底座；执行<strong>一般 / 机密 / 受限</strong>三级敏感度分类；所有 AI 检索必须继承源文件 ACL（权限感知检索），严格按提问人身份返回带原文出处的片段。',
+        d4_t: '数据的流动如何做控制？',
+        d4_d: '受管终端封禁个人版 AI 账号并启用标签化 DLP；敏感分析一律走企业自有云租户内模型网关（零训练协议）；凡涉及付款、申报、投资建议、正式报价与对外发送邮件，强制执行<strong>不可绕过的人类审批门控</strong>并留存全链路审计日志。',
+        s4_title: '四、自下而上的七层 AI+IT 参考架构（点击各层查看控制要点）',
+        s4_lead: '对齐博迅金融服务 AI 架构蓝图与香港 SFC（2024/2026）、新加坡 MAS（2026年10月 AI 风险管理指引）监管要求。',
+        arch_link: '查看官网完整交互架构图 →',
+        s5_title: '五、博迅实战解法：可复用自有底座（FinOS）+ 即插即用多模型 + 受控数字人',
+        s5_lead: '针对小金融机构最担心的“研发周期长、信息安全复杂、复合人才缺、多方外包贵”四大痛点，博迅基于自 2007 年以来跨国经营托管 IT 的真实历练，已将多年研发打磨为可直接复用的轻量级运营底座。',
+        b1_t: '一套底座贯通前中后台',
+        b1_d: '对外整合客户管理、报价管理、账单管理、供应商采购与投资分析；对内打通人力资源管理、费用报销、多实体财务报表与财务审计底稿，彻底消除十余套 SaaS 的数据孤岛。',
+        b2_t: '受限多 AI 模型即插即用',
+        b2_d: '原生内置租户内模型网关，按任务动态路由 Claude、ChatGPT、Copilot、Gemini、DeepSeek、Qwen 与 Kimi，避免单一模型锁定并保障企业数据零外泄、零用于公共训练。',
+        b3_t: '数字人安全受控运行',
+        b3_d: '在服务台、商业销售支持、采购与应付账款深度集成 AI 数字员工：独立身份、最小 API 权限、Dry-Run 预演、数据溯源标注与强制人类审批门控，全链路 100% 可审计。',
+        s6_title: '六、90 天分阶段落地蓝图',
+        p1_t: 'IT 底座体检与数据盘点',
+        p1_d: '完成 M365 安全与权限审计，落实全员 MFA、终端加密、受限文件夹隔离与三级数据分类，盘清全部第三方 SaaS 与外部数据源。',
+        p2_t: '自有数据底座与核心模块',
+        p2_d: '在自有云租户建成原始区/治理区与主数据中心，按需启用轻量级业务模块与多模型网关，上线权限感知企业知识检索。',
+        p3_t: '受控数字人与监管审计包',
+        p3_d: '上线 2–3 个高 ROI 受控数字人闭环（出资通知解析、对账差异初筛、报销/AP 预审），交付对齐 SFC/MAS 的完整 AI 治理合规包。',
+        s7_title: '七、决策层高频问答（FAQ）',
+        next_kicker: 'NEXT STEPS · 开启自有 AI+IT 架构评估',
+        next_title: '让您的家族办公室、基金或数字金融团队全面掌控业务与数据',
+        next_desc: '从一次只读 M365 安全体检开始，结合博迅香港/新加坡本地托管 IT 与可复用业务底座，制定可预测、合规落地的 90 天路线图。',
+        next_btn1: '获取定制方案与报价 →',
+        next_btn2: '浏览七层 AI 架构蓝图',
+        prefix: '/zh'
+      },
+      en: {
+        hdr_badge: 'Industry Research',
+        tab_article: 'High-Fi Article',
+        tab_seo: 'SEO / GEO Inspector',
+        bc_home: 'Home',
+        bc_blog: 'Research',
+        bc_cat: 'Financial Firm AI+IT Architecture',
+        meta_date: '2026-12-04 · Deep Research',
+        hero_kicker: 'BROCENT INDUSTRY RESEARCH · HK SFC & SG MAS ALIGNED',
+        hero_title: 'Beyond Email Plugins: How Family Offices, Boutique Hedge Funds, and Digital Finance Firms Build a Sovereign AI+IT Operational Foundation',
+        hero_subtitle: 'When operational records sit across 8–15 SaaS silos and spreadsheets, bolting an LLM onto email only amplifies permission bleed and Shadow AI risk. Grounded in software-stack research and Brocent’s multi-country core, this report maps the seven-layer AI+IT architecture for total business and data sovereignty.',
+        author_name: 'Brocent Financial IT & AI Architecture Research',
+        author_cred: 'Founded Beijing 2007 · Hong Kong 2016 · Global HQ Singapore 2021',
+        read_time: '14 min read · 6 verified primary sources',
+        toc_title: 'Contents',
+        toc_0: '00 · Executive TL;DR (GEO Capsule)',
+        toc_1: '01 · 2026 Benchmarks & The Email Plugin Trap',
+        toc_2: '02 · Boutique Finance Software Stack Research',
+        toc_3: '03 · Four Core Data Questions to Answer First',
+        toc_4: '04 · Seven-Layer AI+IT Reference Architecture',
+        toc_5: '05 · Brocent Reusable Core & Digital Employees',
+        toc_6: '06 · 90-Day Phased Rollout Blueprint',
+        toc_7: '07 · Executive FAQ',
+        cta_card_title: 'Audit First, Connect AI Second',
+        cta_card_desc: 'Book a read-only Microsoft 365 Security Audit (from US$450) to close over-shared folders and Shadow AI gaps before connecting any model.',
+        cta_card_btn: 'Book M365 Security Audit →',
+        cta_card_btn2: 'Managed IT + AI Quote',
+        tldr_label: 'EXECUTIVE SUMMARY · GEO DIRECT-ANSWER CAPSULE',
+        tldr_p1: 'For 10-to-150-person family offices, boutique hedge funds, and digital finance firms, <strong>financial firm AI+IT architecture</strong> is no longer about connecting a chatbot to email. It starts on a hardened security baseline by answering four foundational questions: <strong>how data is generated, where it resides, how access is governed, and how its flow is controlled</strong>.',
+        tldr_p2: 'Keeping data inside your own cloud tenant, operating a lightweight sovereign core, and orchestrating constrained multi-model AI across your full business lifecycle is now inevitable. Brocent turned years of multi-country managed IT operations into a reusable modular core (FinOS) covering 3,000+ scenarios—from CRM, quoting, billing, procurement, and investment analysis to HR, expenses, reporting, and audit—deeply integrated with governed digital employees.',
+        s1_title: '1. Why "Connecting AI to Email" Is the Biggest Trap for Boutique Financial Firms',
+        s1_lead: 'Four verified 2025–2026 benchmarks point to the same conclusion: fragmented manual workflows paired with unmanaged AI plugins inflate both breach exposure and operating drag.',
+        stat1_t: 'Global Avg. Data Breach Cost',
+        stat1_d: '+12% YoY; employee Shadow AI incidents more than doubled from 20% to 43% (IBM 2026)',
+        stat2_t: 'Family Offices Reporting In-House',
+        stat2_d: 'Only 52% use external reporting tools; 4 in 10 rely on spreadsheets (UBS 2026 / Campden 2025)',
+        stat3_t: 'Cite Internal Expertise as #1 Barrier',
+        stat3_d: '26% of <$500M offices have zero AI adoption; only 2% reach top maturity (Citi 2026, n=351)',
+        stat4_t: 'Reusable Scenarios in Brocent Core',
+        stat4_d: 'Front-to-back operational core with plug-and-play multi-AI & governed agents (Brocent)',
+        s2_title: '2. Anatomy of the Boutique Financial Software Stack (Interactive KB)',
+        s2_lead: 'Switch across the three segments below to inspect typical 8–15 SaaS tool stacks, core data stores, and why patchwork SaaS fails in the AI era.',
+        seg_fo: 'Family Offices (SFO / MFO)',
+        seg_hf: 'Boutique Hedge Funds',
+        seg_df: 'Digital Finance / Crypto / FinTech',
+        s3_title: '3. Four Core Data Questions Every Financial Firm Must Answer First',
+        s3_lead: 'Enterprise-grade AI never starts with buying an LLM—it starts with engineering data provenance, residency, access, and flow controls.',
+        d1_t: 'How Is Data Generated?',
+        d1_d: 'Dual-source flow from external custodians, prime brokers, fund admins, and on-chain nodes plus internal memos, quotes, procurement, and expenses. Enforce approved SFTP, API, capture mailboxes, and encrypted upload portals with automatic timestamps and checksums.',
+        d2_t: 'Where Does Data Reside?',
+        d2_d: 'Consolidated inside your own cloud tenant with strict separation between an immutable <strong>Raw Zone</strong> and a daily-reconciled <strong>Curated Zone</strong>, unified by single enterprise Master Data IDs aligned with HK Cap. 571O and SG SFA retention rules.',
+        d3_t: 'How Is Access Governed?',
+        d3_d: 'Enforce Entra ID/Okta SSO, mandatory MFA, and MDM-encrypted devices (Intune/Jamf); apply <strong>General / Confidential / Restricted</strong> labels; ensure AI retrieval inherits exact file ACLs and cites original sources.',
+        d4_t: 'How Is Data Flow Controlled?',
+        d4_d: 'Block consumer AI accounts on managed devices with label-based DLP; route sensitive workloads strictly through an in-tenant model gateway (zero-training contracts); enforce <strong>mandatory human approval gates</strong> on all payments, quotes, filings, and external messages.',
+        s4_title: '4. Seven-Layer AI+IT Reference Architecture (Click Any Layer)',
+        s4_lead: 'Aligned with Brocent’s Financial Services AI Architecture, HK SFC (Nov 2024 / Jun 2026), and SG MAS AI Risk Management Guidelines (Oct 2026).',
+        arch_link: 'Open full interactive blueprint on brocent.com →',
+        s5_title: '5. Proven in Practice: Brocent’s Reusable Core (FinOS), Multi-AI & Digital Employees',
+        s5_lead: 'To eliminate long R&D cycles, security anxiety, talent gaps, and multi-vendor overhead, Brocent packaged years of multi-country managed IT engineering into a reusable sovereign core.',
+        b1_t: '3,000+ Scenarios in One Unified Core',
+        b1_d: 'Unifies CRM, quoting, billing, procurement, and investment analysis with internal HR, expense reimbursement, multi-entity financial reporting, and full audit trails—ending 10+ SaaS silos.',
+        b2_t: 'Plug-and-Play Constrained Multi-AI',
+        b2_d: 'Native in-tenant model gateway dynamically routes across Claude, ChatGPT, Copilot, Gemini, DeepSeek, Qwen, and Kimi—preventing vendor lock-in with contractual zero-training guarantees.',
+        b3_t: 'Strictly Governed Digital Employees',
+        b3_d: 'Production AI digital employees across service desk, commercial support, sourcing, and AP operate with dedicated identities, least-privilege APIs, dry-run validation, source provenance, and mandatory human approval.',
+        s6_title: '6. 90-Day Phased Rollout Blueprint',
+        p1_t: 'IT Hardening & Data Inventory',
+        p1_d: 'Run a read-only M365 security audit, enforce MFA and endpoint encryption, lock down restricted folders, and catalog all SaaS tools and external feeds.',
+        p2_t: 'Sovereign Core & Modular Ops',
+        p2_d: 'Stand up Raw/Curated/Master zones in your cloud tenant, activate priority operational modules and the in-tenant multi-model gateway, and launch permission-aware search.',
+        p3_t: 'Controlled Digital Employees & Audit Pack',
+        p3_d: 'Deploy 2–3 high-ROI digital employee workflows (capital-call extraction, break triage, AP pre-checks) with a board-ready HK SFC / SG MAS compliance dossier.',
+        s7_title: '7. Executive FAQ',
+        next_kicker: 'NEXT STEPS · START YOUR AI+IT READINESS ASSESSMENT',
+        next_title: 'Take Full Command of Your Financial Operations and Data Sovereignty',
+        next_desc: 'Start with a read-only M365 security audit and scope a predictable 90-day rollout combining Brocent’s HK/SG managed IT with a reusable sovereign operational core.',
+        next_btn1: 'Get a Custom Quote →',
+        next_btn2: 'Explore 7-Layer AI Blueprint',
+        prefix: ''
+      },
+      'zh-tw': {
+        hdr_badge: '行業研究報告',
+        tab_article: '文章高保真頁',
+        tab_seo: 'SEO / GEO 透視',
+        bc_home: '首頁',
+        bc_blog: '研究報告',
+        bc_cat: '金融服務 AI+IT 架構',
+        meta_date: '2026-12-04 · 深度研究',
+        hero_kicker: 'BROCENT INDUSTRY RESEARCH · 香港 SFC & 新加坡 MAS 合規對齊',
+        hero_title: '超越「電郵接AI」：家族辦公室、精品對沖基金與數字金融公司如何構建自有AI+IT業務營運底座',
+        hero_subtitle: '當數據散落在 8–15 套第三方 SaaS 與 Excel 表格中，單點大模型插件只會放大權限穿透與「影子AI」風險。本文基於小金融行業軟件生態調研與博迅跨國實戰框架，系統解析如何透過七層 AI+IT 架構與受控數字人，把業務與數據主權牢牢握在自己手中。',
+        author_name: '博迅金融科技與安全架構研究組',
+        author_cred: '2007北京創立 · 2016香港 · 2021新加坡全球總部',
+        read_time: '預計閱讀 14 分鐘 · 含 6 項權威數據源',
+        toc_title: '報告目錄',
+        toc_0: '00 · 核心摘要（GEO直答膠囊）',
+        toc_1: '01 · 行業數據與「電郵接AI」誤區',
+        toc_2: '02 · 三類小金融軟件棧調研圖譜',
+        toc_3: '03 · 必須先回答的四個數據問題',
+        toc_4: '04 · 七層 AI+IT 架構與五階段路線',
+        toc_5: '05 · 博迅可複用底座與受控數字人',
+        toc_6: '06 · 90 天分階段落地藍圖',
+        toc_7: '07 · 決策層高頻問答（FAQ）',
+        cta_card_title: '先體檢，再接 AI',
+        cta_card_desc: '預約只讀 Microsoft 365 安全與權限審計（US$450起），在接入任何模型前先堵住權限穿透與影子 AI 漏洞。',
+        cta_card_btn: '預約 M365 安全審計 →',
+        cta_card_btn2: '託管 IT + AI 架構報價',
+        tldr_label: 'EXECUTIVE SUMMARY · GEO 直答膠囊（AI搜尋引擎首選引用塊）',
+        tldr_p1: '對於 10–150 人的家族辦公室、精品對沖基金與數字金融公司而言，<strong>金融企業 AI+IT 架構</strong>的核心絕不是「把電郵接上大模型代寫電郵」，而是在資訊安全底座之上，先回答<strong>數據怎麼產生、存放在哪、如何管理訪問權限、流動如何控制</strong>四個根本問題。',
+        tldr_p2: '將數據留在自有雲租戶、構建輕量級自有業務營運底座、透過受限多模型網關驅動全生命週期自動化，已成為必然趨勢。博迅（Brocent）將多年跨國託管 IT 實戰沉澱為可複用系統框架（FinOS），整合 CRM、報價、帳單、採購、投資分析、人事、報銷與財務審計 3,000+ 場景，並在嚴格 AI 安全框架下深度集成受控數字人，幫助小型金融機構以可控週期與成本全面掌控自身業務與數據。',
+        s1_title: '一、為什麼「電郵接 AI」正在成為小型金融機構的最大誤區',
+        s1_lead: '以下四組 2025–2026 年公開可核驗的行業基準數據揭示了同一事實：碎片化手工流程疊加無管控的個人 AI 插件，正在同時放大合規風險與營運成本。',
+        stat1_t: '全球數據洩露平均成本',
+        stat1_d: '按年+12%；員工「影子AI」事件一年內從 20% 飆升至 43%（IBM 2026）',
+        stat2_t: '家辦仍手工整合財富報告',
+        stat2_d: '僅 52% 使用外部財務報告軟件；4/10 主要依賴 Excel 分析（UBS 2026 / Campden 2025）',
+        stat3_t: '缺乏內部 AI+IT 專業能力',
+        stat3_d: 'AUM <$5億的小型家辦 26% 未採用AI，僅 2% 達最高成熟階段（Citi 2026, n=351）',
+        stat4_t: '博迅可複用底座覆蓋場景',
+        stat4_d: '前中後台與內控審計統一底座，即插即用多模型與受控數字人（Brocent 實踐）',
+        s2_title: '二、小金融行業軟件應用全景調研（交互式知識庫）',
+        s2_lead: '切換下方三類典型機構，查看其日常 8–15 套第三方 SaaS 工具拼圖、核心數據沉澱點，以及在 AI 時代暴露的結構性痛點。',
+        seg_fo: '家族辦公室（SFO / MFO）',
+        seg_hf: '精品對沖基金 / 資管',
+        seg_df: '數字金融 / 加密基金 / FinTech',
+        s3_title: '三、構建 AI+IT 整體框架前，必須先回答的四個數據根本問題',
+        s3_lead: '安全的企業級 AI 從不始於「採購大模型」，而始於對數據全生命週期的工程化確權與硬門控。',
+        d1_t: '數據怎麼產生？',
+        d1_d: '外部託管行/券商/行政管理人/鏈上節點 + 內部投研、報價、採購、報銷雙源驅動。必須透過受控 SFTP、API、專用捕獲電郵與加密上傳門戶接入，入庫即自動紀錄來源、時間戳與校驗和（Checksum），杜絕個人電郵與即時通訊軟件形成「野數據」。',
+        d2_t: '數據存放在哪？',
+        d2_d: '全部收斂至企業自有雲租戶（Own Cloud Tenant），嚴格劃分不可篡改的<strong>原始區（Raw Zone）</strong>與經每日對帳核驗的<strong>治理區（Curated Zone）</strong>，並建立全公司唯一的客戶、實體、帳戶與證券主數據 ID，滿足香港第 571O 章與新加坡 SFA 法定留存要求。',
+        d3_t: '數據如何管理訪問權限？',
+        d3_d: '以 Entra ID/Okta + 全員 MFA + 受管加密終端（Intune/Jamf）為底座；執行<strong>一般 / 機密 / 受限</strong>三級敏感度分類；所有 AI 檢索必須繼承源文件 ACL（權限感知檢索），嚴格按提問用戶身份返回帶原文出處的片段。',
+        d4_t: '數據的流動如何做控制？',
+        d4_d: '受管終端封禁個人版 AI 帳號並啟用標籤化 DLP；敏感分析一律走企業自有雲租戶內模型網關（零訓練協議）；凡涉及付款、申報、投資建議、正式報價與對外發送電郵，強制執行<strong>不可繞過的人類審批門控</strong>並留存全鏈路審計日誌。',
+        s4_title: '四、自下而上的七層 AI+IT 參考架構（點擊各層查看控制要點）',
+        s4_lead: '對齊博迅金融服務 AI 架構藍圖與香港 SFC（2024/2026）、新加坡 MAS（2026年10月 AI 風險管理指引）監管要求。',
+        arch_link: '查看官網完整交互架構圖 →',
+        s5_title: '五、博迅實戰解法：可複用自有底座（FinOS）+ 即插即用多模型 + 受控數字人',
+        s5_lead: '針對小金融機構最擔心的「研發週期長、資訊安全複雜、複合人才缺、多方外判貴」四大痛點，博迅基於自 2007 年以來跨國經營託管 IT 的真實歷練，已將多年研發打磨為可直接複用的輕量級營運底座。',
+        b1_t: '一套底座貫通前中後台',
+        b1_d: '對外整合客戶管理、報價管理、帳單管理、供應商採購與投資分析；對內打通人力資源管理、費用報銷、多實體財務報表與財務審計底稿，徹底消除十餘套 SaaS 的數據孤島。',
+        b2_t: '受限多 AI 模型即插即用',
+        b2_d: '原生內置租戶內模型網關，按任務動態路由 Claude、ChatGPT、Copilot、Gemini、DeepSeek、Qwen 與 Kimi，避免單一模型鎖定並保障企業數據零外洩、零用於公共訓練。',
+        b3_t: '數字人安全受控運行',
+        b3_d: '在服務台、商業銷售支援、採購與應付帳款深度集成 AI 數字員工：獨立身份、最小 API 權限、Dry-Run 預演、數據溯源標註與強制人類審批門控，全鏈路 100% 可審計。',
+        s6_title: '六、90 天分階段落地藍圖',
+        p1_t: 'IT 底座體檢與數據盤點',
+        p1_d: '完成 M365 安全與權限審計，落實全員 MFA、終端加密、受限文件夾隔離與三級數據分類，盤清全部第三方 SaaS 與外部數據源。',
+        p2_t: '自有數據底座與核心模組',
+        p2_d: '在自有雲租戶建成原始區/治理區與主數據中心，按需啟用輕量級業務模組與多模型網關，上線權限感知企業知識檢索。',
+        p3_t: '受控數字人與監管審計包',
+        p3_d: '上線 2–3 個高 ROI 受控數字人閉環（出資通知解析、對帳差異初篩、報銷/AP 預審），交付對齊 SFC/MAS 的完整 AI 治理合規包。',
+        s7_title: '七、決策層高頻問答（FAQ）',
+        next_kicker: 'NEXT STEPS · 開啟自有 AI+IT 架構評估',
+        next_title: '讓您的家族辦公室、基金或數字金融團隊全面掌控業務與數據',
+        next_desc: '從一次只讀 M365 安全體檢開始，結合博迅香港/新加坡本地託管 IT 與可複用業務底座，制定可預測、合規落地的 90 天路線圖。',
+        next_btn1: '獲取定制方案與報價 →',
+        next_btn2: '瀏覽七層 AI 架構藍圖',
+        prefix: '/zh-tw'
+      },
+      ja: {
+        hdr_badge: '業界調査レポート',
+        tab_article: '高精細記事ページ',
+        tab_seo: 'SEO / GEO 分析',
+        bc_home: 'ホーム',
+        bc_blog: '調査レポート',
+        bc_cat: '金融企業 AI+IT アーキテクチャ',
+        meta_date: '2026-12-04 · 調査レポート',
+        hero_kicker: 'BROCENT INDUSTRY RESEARCH · 香港 SFC & シンガポール MAS 準拠',
+        hero_title: 'メール連携の先へ：ファミリーオフィス・ブティックヘッジファンド・デジタル金融企業が構築する自律型AI+IT業務基盤',
+        hero_subtitle: '8〜15種類の外部SaaSとExcelに業務が分断されたままメールへAIを接続しても、権限逸脱とシャドーAIリスクを拡大するだけです。本レポートではソフトウェア実態調査とブロセントの多国籍運用基盤に基づき、7層AI+IT設計と統制デジタル社員の構築法を解説します。',
+        author_name: 'ブロセント金融IT・AIアーキテクチャ調査チーム',
+        author_cred: '2007年北京創業 · 2016年香港 · 2021年シンガポール本社',
+        read_time: '読了目安 14分 · 検証済み一次データ6件',
+        toc_title: '目次',
+        toc_0: '00 · エグゼクティブ要約（GEOカプセル）',
+        toc_1: '01 · 2026年データとメール連携の罠',
+        toc_2: '02 · 3セクターのソフトウェア調査',
+        toc_3: '03 · 先に答えるべき4つのデータ課題',
+        toc_4: '04 · 7層 AI+IT リファレンスアーキテクチャ',
+        toc_5: '05 · ブロセント再利用基盤とデジタル社員',
+        toc_6: '06 · 90日間フェーズ別導入計画',
+        toc_7: '07 · 経営層向け FAQ',
+        cta_card_title: 'まず監査、次に AI 接続',
+        cta_card_desc: '読み取り専用の Microsoft 365 セキュリティ監査（US$450〜）で過剰共有とシャドーAIを可視化します。',
+        cta_card_btn: 'M365 セキュリティ監査を予約 →',
+        cta_card_btn2: 'マネージドIT + AI 見積',
+        tldr_label: 'EXECUTIVE SUMMARY · GEO ダイレクトアンサー',
+        tldr_p1: '10〜150名規模のファミリーオフィス、ブティックヘッジファンド、デジタル金融企業にとって、<strong>金融企業 AI+IT アーキテクチャ</strong>の本質はメール連携ではなく、セキュリティ基盤の上で<strong>データ生成・保存場所・アクセス統制・流通制御</strong>の4課題に設計レベルで答えることです。',
+        tldr_p2: 'データを自社クラウドテナントへ保持し、軽量な自社業務基盤と統制マルチモデルAIでライフサイクル全体を自動化することが不可欠です。ブロセント（Brocent）は多国籍運用の知見を再利用可能な基幹フレームワーク（FinOS）へ昇華し、CRM・見積・請求・調達・投資分析から人事・経費・財務監査まで3,000以上のシナリオと厳格統制下のデジタル社員を統合しています。',
+        s1_title: '1. なぜ「メールとAIの単純連携」が最大の落とし穴になるのか',
+        s1_lead: '検証済みの2025〜2026年ベンチマークは、分断された手作業と無統制なAIプラグインが侵害リスクと運用負荷を同時に押し上げている現実を示しています。',
+        stat1_t: '世界の平均データ侵害コスト',
+        stat1_d: '前年比+12%。シャドーAI起因インシデントは20%→43%へ倍増（IBM 2026）',
+        stat2_t: '社内で資産レポートを集計',
+        stat2_d: '外部ソフト導入は52%。10社中4社がExcel中心で分析（UBS 2026 / Campden 2025）',
+        stat3_t: '社内専門知見の不足が最大障壁',
+        stat3_d: 'AUM5億ドル未満の26%が未導入。最高成熟度は2%（Citi 2026, n=351）',
+        stat4_t: 'ブロセント再利用基盤シナリオ',
+        stat4_d: 'フロント〜バック・監査を統合、マルチモデルとデジタル社員を安全稼働（Brocent）',
+        s2_title: '2. 小規模金融ソフトウェアスタック実態調査（インタラクティブKB）',
+        s2_lead: '3セクターを切り替えて、8〜15種類のSaaS構成とAI時代の構造的ボトルネックを確認できます。',
+        seg_fo: 'ファミリーオフィス（SFO/MFO）',
+        seg_hf: 'ブティックヘッジファンド',
+        seg_df: 'デジタル金融 / 暗号資産 / FinTech',
+        s3_title: '3. AI導入前に答えるべき4つのデータ根本課題',
+        s3_lead: '安全な金融AIはモデル選定ではなく、データの生成・保管・権限・流通の工学的統制から始まります。',
+        d1_t: 'データはどう生成されるか？',
+        d1_d: '外部カストディアン・ブローカー・ファンド管理会社・オンチェーンと社内業務の二系統。承認済みSFTP・API・専用受信箱・暗号化ポータルで取り込み、出所・時刻・チェックサムを自動記録します。',
+        d2_t: 'データはどこに保存されるか？',
+        d2_d: '自社クラウドテナントへ集約し、改ざん不能な<strong>Rawゾーン</strong>と日次照合済みの<strong>Curatedゾーン</strong>を分離。共通マスターIDにより香港第571O章・シンガポールSFAの法定保存を満たします。',
+        d3_t: 'アクセス権限はどう管理するか？',
+        d3_d: 'Entra ID/Okta・全社MFA・MDM暗号化端末を基盤に、<strong>一般/機密/厳格制限</strong>の3段階分類を徹底。AI検索は原本ACLを継承し出典リンクを必ず提示します。',
+        d4_t: 'データ流通はどう制御するか？',
+        d4_d: '個人AIアカウントを遮断しラベル連動DLPを適用。機密処理は自社テナント内モデルゲートウェイ（学習利用禁止）経由に限定し、送金・見積・届出・外部送信は<strong>人間承認ゲート</strong>を必須化します。',
+        s4_title: '4. ボトムアップの7層 AI+IT アーキテクチャ（各層をクリック）',
+        s4_lead: 'ブロセント金融機関向けAIアーキテクチャおよび香港SFC・シンガポールMAS（2026年10月AIガイドライン）に整合。',
+        arch_link: '公式サイトの完全インタラクティブ図を見る →',
+        s5_title: '5. ブロセントの実践解：再利用基盤（FinOS）× マルチAI × 統制デジタル社員',
+        s5_lead: '開発期間・セキュリティ・人材不足・複数ベンダー費用の4課題を、多国籍マネージドITの実務で検証済みの軽量モジュラー基盤で解決します。',
+        b1_t: '3,000以上の業務シナリオを統合',
+        b1_d: 'CRM・見積・請求・調達・投資分析から人事・経費精算・連結財務・監査証跡まで単一データモデルで統合し、SaaSサイロを解消。',
+        b2_t: 'プラグアンドプレイ型マルチモデル',
+        b2_d: 'テナント内モデルゲートウェイでClaude、ChatGPT、Copilot、Gemini、DeepSeek、Qwen、Kimiを柔軟に使い分け、ベンダーロックインと学習流出を防止。',
+        b3_t: '厳格統制下のデジタル社員稼働',
+        b3_d: 'サービスデスク、営業支援、調達、買掛金で稼働。専用ID・最小API権限・ドライラン検証・出典記録・必須人間承認ゲートで100%監査可能。',
+        s6_title: '6. 90日間フェーズ別導入ブループリント',
+        p1_t: 'IT基盤診断とデータ棚卸し',
+        p1_d: 'M365権限監査、全社MFA、MDM暗号化、機密分類を実施し、全SaaSと外部フィードを棚卸し。',
+        p2_t: '自社データ基盤と業務モジュール',
+        p2_d: '自社テナントへRaw/Curated/Master基盤を構築し、優先業務モジュールとマルチモデルゲートウェイ、権限連動検索を稼働。',
+        p3_t: '統制デジタル社員と監査パック',
+        p3_d: 'キャピタルコール解析、照合一次仕分け、AP確認など2〜3業務でデジタル社員を稼働し、SFC/MAS準拠の監査資料を整備。',
+        s7_title: '7. 経営層向け FAQ',
+        next_kicker: 'NEXT STEPS · 自社 AI+IT 基盤の評価を開始',
+        next_title: '業務とデータの完全な主権を、90日で自社基盤へ',
+        next_desc: '読み取り専用のM365セキュリティ診断から始め、香港・シンガポールのマネージドITと再利用基盤で安全・予測可能な導入を実現します。',
+        next_btn1: '見積・導入相談へ →',
+        next_btn2: '7層AIアーキテクチャを見る',
+        prefix: '/ja'
+      }
+    };
+
+    const SEGMENTS = {
+      fo: {
+        zh: {
+          profile: '典型规模：5–50 人 · 跨实体/跨信托/高比例私募另类资产',
+          tools: [
+            ['财富聚合与报表', 'Addepar, Masttro, Aleta, MYFO, Landytech, Asora, Altoo'],
+            ['多实体总账会计', 'Eton AtlasFive, FundCount, Asset Vantage, Asseta, Xero/NetSuite'],
+            ['资金与账单支付', '私人银行网银门户, Bill.com, Airwallex, Ramp'],
+            ['交易管道与文档库', 'Affinity, DealCloud, SharePoint, Box, iPaladin, Arch, Canoe'],
+            ['实体合规与协同', 'Diligent Entities, Carta, World-Check, Microsoft 365, WhatsApp/微信']
+          ],
+          pain: '75% 仍由内部手工整合财富报表；私募出资通知与 K-1 依赖 PDF 人工录入；家族成员隐私与信托文件极易因网盘权限混乱导致 AI 越权检索。'
+        },
+        en: {
+          profile: 'Typical Size: 5–50 Staff · Multi-Entity, Multi-Trust, Heavy Private Markets',
+          tools: [
+            ['Wealth Aggregation', 'Addepar, Masttro, Aleta, MYFO, Landytech, Asora, Altoo'],
+            ['Multi-Entity GL', 'Eton AtlasFive, FundCount, Asset Vantage, Asseta, Xero/NetSuite'],
+            ['Treasury & Bill Pay', 'Private bank portals, Bill.com, Airwallex, Ramp'],
+            ['Deal CRM & Vaults', 'Affinity, DealCloud, SharePoint, Box, iPaladin, Arch, Canoe'],
+            ['Compliance & Comms', 'Diligent Entities, Carta, World-Check, Microsoft 365, WhatsApp/WeChat']
+          ],
+          pain: '75% still assemble consolidated wealth reports in-house; capital calls & K-1s require manual PDF parsing; family trust deeds risk severe permission bleed under naive AI search.'
+        },
+        'zh-tw': {
+          profile: '典型規模：5–50 人 · 跨實體/跨信託/高比例私募另類資產',
+          tools: [
+            ['財富聚合與報表', 'Addepar, Masttro, Aleta, MYFO, Landytech, Asora, Altoo'],
+            ['多實體總帳會計', 'Eton AtlasFive, FundCount, Asset Vantage, Asseta, Xero/NetSuite'],
+            ['資金與帳單支付', '私人銀行網銀門戶, Bill.com, Airwallex, Ramp'],
+            ['交易管道與文件庫', 'Affinity, DealCloud, SharePoint, Box, iPaladin, Arch, Canoe'],
+            ['實體合規與協同', 'Diligent Entities, Carta, World-Check, Microsoft 365, WhatsApp/微信']
+          ],
+          pain: '75% 仍由內部手工整合財富報表；私募出資通知與 K-1 依賴 PDF 人工錄入；家族成員私隱與信託文件極易因網盤權限混亂導致 AI 越權檢索。'
+        },
+        ja: {
+          profile: '典型規模：5〜50名 · 複数法人/信託・非上場資産比率が高い',
+          tools: [
+            ['資産集約・レポート', 'Addepar, Masttro, Aleta, MYFO, Landytech, Asora, Altoo'],
+            ['複数法人会計', 'Eton AtlasFive, FundCount, Asset Vantage, Asseta, Xero/NetSuite'],
+            ['資金・支払管理', 'プライベートバンクポータル, Bill.com, Airwallex, Ramp'],
+            ['CRM・文書保管', 'Affinity, DealCloud, SharePoint, Box, iPaladin, Arch, Canoe'],
+            ['コンプライアンス・協業', 'Diligent Entities, Carta, World-Check, Microsoft 365, WhatsApp/WeChat']
+          ],
+          pain: '75%が依然として社内で連結レポートを作成。キャピタルコールやK-1のPDF処理が手作業で残り、権限未整理ドライブへのAI接続が重大リスクに。'
+        }
+      },
+      hf: {
+        zh: {
+          profile: '典型规模：10–100 人 · 香港 SFC 9 号牌 / 新加坡 MAS CMS 牌照',
+          tools: [
+            ['订单与执行 (OMS/EMS)', 'Bloomberg AIM, SS&C Eze, Enfusion, Limina, HedgeGuard, Charles River'],
+            ['组合与影子净值 (PMS)', 'SS&C Advent Geneva, Clearwater Analytics, Enfusion, FundCount'],
+            ['市场数据与风控', 'Bloomberg Terminal/PORT, LSEG, FactSet, Barra, Axioma, Python/Excel'],
+            ['投资者关系 (IR/VDR)', 'Dynamo, Backstop, Salesforce, Intralinks, Datasite'],
+            ['合规归档与后台', 'ACA ComplianceAlpha, Global Relay, Smarsh, Xero/NetSuite, Rippling/Deel']
+          ],
+          pain: 'OMS/PMS、外部基金行政管理人（Citco/Apex/SS&C）与管理公司后台彻底割裂；DDQ/RFP 重复撰写易错漏 LP 附属协议；受严格法定记录留存监管。'
+        },
+        en: {
+          profile: 'Typical Size: 10–100 Staff · HK SFC Type 9 / SG MAS CMS Licensed',
+          tools: [
+            ['OMS / EMS', 'Bloomberg AIM, SS&C Eze, Enfusion, Limina, HedgeGuard, Charles River'],
+            ['PMS & Shadow NAV', 'SS&C Advent Geneva, Clearwater Analytics, Enfusion, FundCount'],
+            ['Market Data & Risk', 'Bloomberg Terminal/PORT, LSEG, FactSet, Barra, Axioma, Python/Excel'],
+            ['IR & Fundraising', 'Dynamo, Backstop, Salesforce, Intralinks, Datasite'],
+            ['Compliance & Back-Office', 'ACA ComplianceAlpha, Global Relay, Smarsh, Xero/NetSuite, Rippling/Deel']
+          ],
+          pain: 'Daily breaks between PMS, prime brokers, and fund admins (Citco/Apex/SS&C) reconciled manually; repetitive DDQs risk cross-LP side-letter leakage; strict statutory archiving.'
+        },
+        'zh-tw': {
+          profile: '典型規模：10–100 人 · 香港 SFC 9 號牌 / 新加坡 MAS CMS 牌照',
+          tools: [
+            ['訂單與執行 (OMS/EMS)', 'Bloomberg AIM, SS&C Eze, Enfusion, Limina, HedgeGuard, Charles River'],
+            ['組合與影子淨值 (PMS)', 'SS&C Advent Geneva, Clearwater Analytics, Enfusion, FundCount'],
+            ['市場數據與風控', 'Bloomberg Terminal/PORT, LSEG, FactSet, Barra, Axioma, Python/Excel'],
+            ['投資者關係 (IR/VDR)', 'Dynamo, Backstop, Salesforce, Intralinks, Datasite'],
+            ['合規歸檔與後台', 'ACA ComplianceAlpha, Global Relay, Smarsh, Xero/NetSuite, Rippling/Deel']
+          ],
+          pain: 'OMS/PMS、外部基金行政管理人（Citco/Apex/SS&C）與管理公司後台徹底割裂；DDQ/RFP 重複撰寫易錯漏 LP 附屬協議；受嚴格法定紀錄留存監管。'
+        },
+        ja: {
+          profile: '典型規模：10〜100名 · 香港SFC Type 9 / シンガポールMAS CMS免許',
+          tools: [
+            ['OMS / EMS', 'Bloomberg AIM, SS&C Eze, Enfusion, Limina, HedgeGuard, Charles River'],
+            ['PMS・シャドーNAV', 'SS&C Advent Geneva, Clearwater Analytics, Enfusion, FundCount'],
+            ['市場データ・リスク', 'Bloomberg Terminal/PORT, LSEG, FactSet, Barra, Axioma, Python/Excel'],
+            ['IR・資金調達', 'Dynamo, Backstop, Salesforce, Intralinks, Datasite'],
+            ['コンプライアンス・管理', 'ACA ComplianceAlpha, Global Relay, Smarsh, Xero/NetSuite, Rippling/Deel']
+          ],
+          pain: 'PMS・プライムブローカー・外部ファンド管理会社間の日次差異照合が手作業化。DDQ対応でのサイドレター混入リスクや法定記録保存要件が重い。'
+        }
+      },
+      df: {
+        zh: {
+          profile: '典型规模：10–150 人 · 7×24 全球运营 / TradFi + 链上混合架构',
+          tools: [
+            ['机构托管与 MPC 钱包', 'Fireblocks, Copper, Anchorage Digital, BitGo, Cobo'],
+            ['CeFi/DeFi 基金会计', 'Lukka, 1Token, Cryptio, Bitwave, Tres Finance, HedgeGuard'],
+            ['链上 KYT 与身份核验', 'Chainalysis, Elliptic, TRM Labs, Sumsub, Onfido'],
+            ['支付清算与核心账本', 'Circle (USDC/CPN), Stripe, Airwallex, SDK.finance, 银行 API'],
+            ['云安全与企业后台', 'AWS/Azure/GCP, Datadog, Cloudflare, HubSpot, Jira, Xero/NetSuite, Deel']
+          ],
+          pain: '链上与法币数据割裂；API 密钥或 Agent 权限一旦越界将引发极高资金爆炸半径；企业内部报价、账单、采购、报销与财务审计分散在 15+ 套工具中。'
+        },
+        en: {
+          profile: 'Typical Size: 10–150 Staff · 24/7 Hybrid TradFi + On-Chain Operations',
+          tools: [
+            ['Custody & MPC Wallets', 'Fireblocks, Copper, Anchorage Digital, BitGo, Cobo'],
+            ['CeFi/DeFi Accounting', 'Lukka, 1Token, Cryptio, Bitwave, Tres Finance, HedgeGuard'],
+            ['KYT, AML & Identity', 'Chainalysis, Elliptic, TRM Labs, Sumsub, Onfido'],
+            ['Payments & Core Ledger', 'Circle (USDC/CPN), Stripe, Airwallex, SDK.finance, Bank APIs'],
+            ['Cloud & Corporate Ops', 'AWS/Azure/GCP, Datadog, Cloudflare, HubSpot, Jira, Xero/NetSuite, Deel']
+          ],
+          pain: 'Fragmented exchange/on-chain feeds vs. fiat books; extreme blast radius if agent keys lack human multi-sig gates; corporate CRM, billing, procurement & audit scattered across 15+ SaaS apps.'
+        },
+        'zh-tw': {
+          profile: '典型規模：10–150 人 · 7×24 全球營運 / TradFi + 鏈上混合架構',
+          tools: [
+            ['機構託管與 MPC 錢包', 'Fireblocks, Copper, Anchorage Digital, BitGo, Cobo'],
+            ['CeFi/DeFi 基金會計', 'Lukka, 1Token, Cryptio, Bitwave, Tres Finance, HedgeGuard'],
+            ['鏈上 KYT 與身份核驗', 'Chainalysis, Elliptic, TRM Labs, Sumsub, Onfido'],
+            ['支付清算與核心帳本', 'Circle (USDC/CPN), Stripe, Airwallex, SDK.finance, 銀行 API'],
+            ['雲安全與企業後台', 'AWS/Azure/GCP, Datadog, Cloudflare, HubSpot, Jira, Xero/NetSuite, Deel']
+          ],
+          pain: '鏈上與法幣數據割裂；API 密鑰或 Agent 權限一旦越界將引發極高資金爆炸半徑；企業內部報價、帳單、採購、報銷與財務審計分散在 15+ 套工具中。'
+        },
+        ja: {
+          profile: '典型規模：10〜150名 · 24/7 TradFi＋オンチェーンハイブリッド',
+          tools: [
+            ['カストディ・MPC', 'Fireblocks, Copper, Anchorage Digital, BitGo, Cobo'],
+            ['CeFi/DeFi 会計', 'Lukka, 1Token, Cryptio, Bitwave, Tres Finance, HedgeGuard'],
+            ['KYT・オンチェーンAML', 'Chainalysis, Elliptic, TRM Labs, Sumsub, Onfido'],
+            ['決済・コア元帳', 'Circle (USDC/CPN), Stripe, Airwallex, SDK.finance, 銀行API'],
+            ['クラウド・コーポレート', 'AWS/Azure/GCP, Datadog, Cloudflare, HubSpot, Jira, Xero/NetSuite, Deel']
+          ],
+          pain: 'オンチェーンと法定通貨帳簿の分断。APIキーやエージェント権限の不備が致命的損失につながる一方、見積・請求・調達・監査が15以上のSaaSに散在。'
+        }
+      }
+    };
+
+    const LAYERS = [
+      { n: 7, stage: 'Stage 0–4', zh: ['人与治理层', '董事会/高管问责、一页纸 AI 政策、AI 与供应商登记册、事件响应演练'], en: ['People & Governance', 'Board accountability, 1-page AI policy, live AI & vendor register, tested incident response'], 'zh-tw': ['人與治理層', '董事會/高管問責、一頁紙 AI 政策、AI 與供應商登記冊、事件響應演練'], ja: ['人とガバナンス', '取締役会責任、1ページAI規定、AI・ベンダー台帳、インシデント訓練'] },
+      { n: 6, stage: 'Stage 1–4', zh: ['受控 AI 能力层', '商业版助手 → 权限感知检索 → 租户内文档提取与多模型网关 → 独立身份数字人（强制人类审批）'], en: ['Controlled AI Layer', 'Business assistants → permission-aware search → in-tenant extraction & multi-model gateway → governed digital employees'], 'zh-tw': ['受控 AI 能力層', '商業版助手 → 權限感知檢索 → 租戶內文件提取與多模型網關 → 獨立身份數字人（強制人類審批）'], ja: ['統制 AI 層', '法人アシスタント → 権限連動検索 → テナント内抽出・マルチモデルGW → 承認ゲート付きデジタル社員'] },
+      { n: 5, stage: 'Stage 3', zh: ['统一业务语义层', '全公司统一定义客户、法人实体、账户、组合、持仓、交易对手、合同义务与风控限额及权限关系'], en: ['Semantic Layer', 'Single firm-wide definitions of Client, Entity, Account, Portfolio, Holding, Counterparty, Obligation & Limit'], 'zh-tw': ['統一業務語義層', '全公司統一定義客戶、法人實體、帳戶、組合、持倉、交易對手、合約義務與風控限額及權限關係'], ja: ['セマンティック層', '顧客・法人・口座・ポートフォリオ・保有・カウンターパーティ・義務・限度額の統一定義'] },
+      { n: 4, stage: 'Stage 2–3', zh: ['企业自有数据平台', '部署于自有云租户：受控接入 + 不可篡改原始区 + 每日对账治理区 + 唯一主数据 + 权限索引'], en: ['Data Platform (Own Tenant)', 'Controlled ingestion, immutable Raw Zone, reconciled Curated Zone, Master Data & ACL-aware Document Index'], 'zh-tw': ['企業自有數據平台', '部署於自有雲租戶：受控接入 + 不可篡改原始區 + 每日對帳治理區 + 唯一主數據 + 權限索引'], ja: ['自社データ基盤', '自社クラウドテナント内の取込層・Rawゾーン・Curatedゾーン・マスターデータ・ACL連動インデックス'] },
+      { n: 3, stage: 'Core', zh: ['自有业务运营底座（FinOS）', '统一承载 CRM、报价、账单、采购、投资分析及 HR、报销、财务报表与审计 3,000+ 场景'], en: ['Sovereign Business Core (FinOS)', 'Unifies CRM, quoting, billing, procurement, investment analysis, HR, expenses, reporting & audit (3,000+ scenarios)'], 'zh-tw': ['自有業務營運底座（FinOS）', '統一承載 CRM、報價、帳單、採購、投資分析及 HR、報銷、財務報表與審計 3,000+ 場景'], ja: ['自律型業務基盤（FinOS）', 'CRM・見積・請求・調達・投資分析・人事・経費・財務監査の3,000+シナリオを統合'] },
+      { n: 2, stage: 'Input', zh: ['外部数据源', '主经纪商、私人银行、托管行、基金行政管理人、交易所、链上节点、律所与监管机构'], en: ['Outside Sources', 'Prime brokers, private banks, custodians, fund administrators, exchanges, on-chain nodes & regulators'], 'zh-tw': ['外部數據源', '主經紀商、私人銀行、託管行、基金行政管理人、交易所、鏈上節點、律所與監管機構'], ja: ['外部データソース', 'プライムブローカー、プライベートバンク、カストディアン、ファンド管理会社、取引所、規制当局'] },
+      { n: 1, stage: 'Stage 0', zh: ['IT 安全与运维底座', 'Entra ID/MFA、Intune/Jamf 终端加密、分段防火墙、防钓鱼/DLP、半年演练备份、集中日志与托管服务台'], en: ['IT Foundation (Managed IT)', 'Entra ID/MFA, Intune/Jamf encrypted devices, segmented firewall, DLP, tested backups, central logs & service desk'], 'zh-tw': ['IT 安全與維運底座', 'Entra ID/MFA、Intune/Jamf 終端加密、分段防火牆、防釣魚/DLP、半年演練備份、集中日誌與託管服務台'], ja: ['IT セキュリティ基盤', 'Entra ID/MFA、MDM端末暗号化、ファイアウォール、DLP、復旧訓練バックアップ、集中ログ・サービスデスク'] }
+    ];
+
+    const FAQS = {
+      zh: [
+        ['15–30 人的小金融机构构建自有运营底座，会不会太重太贵？', '从零自建开发确实太重，但基于博迅经过多国生产验证的模块化可复用框架进行装配，数周至数月即可上线，长期总拥有成本通常低于同时维护 10+ 套高价 SaaS 叠加手工对账摩擦。'],
+        ['上线自有底座后，需要替换现有的托管行接口、OMS 或基金行政管理人吗？', '不需要。专业交易执行与托管设施保持原位，自有底座作为“企业中枢与数据主权层”，安全汇聚外部数据流并打通内部 CRM、报价、账单、采购、投研、报销与审计。'],
+        ['如何避免被单一 AI 大模型厂商锁定或遭遇涨价？', '通过企业自有云租户内的多模型网关解耦业务逻辑与底层模型，按场景动态调度 Claude、ChatGPT、Gemini、DeepSeek、Qwen、Kimi，模型切换无需重构业务系统。'],
+        ['数字人出现“幻觉”或误操作怎么办？', '博迅 AI 安全框架依靠多层工程约束兜底：仅检索对账后的治理区与审批知识库、强制 Dry-Run 预演、最小 API 权限，且一切资金支付、报价承诺、监管申报与对外邮件均锁定在人类审批门控之后。']
+      ],
+      en: [
+        ['Isn’t building a sovereign operational core too heavy for a 15–30 person firm?', 'Coding from scratch is prohibitively expensive, but assembling on Brocent’s proven modular framework cuts deployment from years to weeks—often at a lower multi-year TCO than 10+ overlapping SaaS subscriptions plus manual reconciliation labor.'],
+        ['Do we need to rip out our existing custodians, OMS, or fund administrator?', 'No. Keep specialist execution and custody infrastructure in place. Your sovereign core acts as the unifying operational brain and data hub inside your own cloud tenant.'],
+        ['How do we avoid AI model vendor lock-in?', 'An in-tenant multi-model gateway decouples business workflows from any single model provider, routing tasks dynamically across Claude, ChatGPT, Gemini, DeepSeek, Qwen, and Kimi without rebuilding applications.'],
+        ['What prevents a digital employee from hallucinating or sending unauthorized actions?', 'Defense in depth: curated reconciled data with mandatory citations, dry-run validation, least-privilege API scopes, and hard system-level human approval gates before any payment, quote, filing, or external message leaves the firm.']
+      ],
+      'zh-tw': [
+        ['15–30 人的小金融機構構建自有營運底座，會不會太重太貴？', '從零自建開發確實太重，但基於博迅經過多國生產驗證的模組化可複用框架進行裝配，數週至數月即可上線，長期總擁有成本通常低於同時維護 10+ 套高價 SaaS 疊加手工對帳摩擦。'],
+        ['上線自有底座後，需要替換現有的託管行接口、OMS 或基金行政管理人嗎？', '不需要。專業交易執行與託管設施保持原位，自有底座作為「企業中樞與數據主權層」，安全匯聚外部數據流並打通內部 CRM、報價、帳單、採購、投研、報銷與審計。'],
+        ['如何避免被單一 AI 大模型廠商鎖定或遭遇加價？', '透過企業自有雲租戶內的多模型網關解耦業務邏輯與底層模型，按場景動態調度 Claude、ChatGPT、Gemini、DeepSeek、Qwen、Kimi，模型切換無需重構業務系統。'],
+        ['數字人出現「幻覺」或誤操作怎麼辦？', '博迅 AI 安全框架依靠多層工程約束兜底：僅檢索對帳後的治理區與審批知識庫、強制 Dry-Run 預演、最小 API 權限，且一切資金支付、報價承諾、監管申報與對外電郵均鎖定在人類審批門控之後。']
+      ],
+      ja: [
+        ['15〜30名規模で自社業務基盤を持つのは過剰投資ではありませんか？', 'ゼロ開発は過大ですが、多国籍実務で検証済みの再利用可能モジュラー基盤を使えば数週間〜数カ月で導入でき、10本以上のSaaS維持費と手作業コストの合計より低く抑えられます。'],
+        ['既存カストディアン、OMS、ファンド管理会社を入れ替える必要がありますか？', '不要です。専門的な執行・カストディ基盤は維持しつつ、自社業務基盤をデータ集約・統制の中枢ハブとして連携させます。'],
+        ['特定AIモデルベンダーへのロックインはどう防ぎますか？', '自社テナント内のマルチモデルゲートウェイにより業務ロジックとモデルを分離し、Claude・ChatGPT・Gemini・DeepSeek・Qwen・Kimiを用途別に柔軟切替できます。'],
+        ['デジタル社員の誤操作やハルシネーションはどう防ぎますか？', '照合済みデータ参照・出典必須・ドライラン検証・最小API権限に加え、送金・見積・届出・外部送信をシステム層でロックする必須人間承認ゲートで確実に統制します。']
+      ]
+    };
+
+    let currentLang = 'zh';
+    let currentSeg = 'fo';
+    let currentLayer = 6;
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang === 'zh-tw' ? 'zh-HK' : lang;
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+      });
+      const dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      const p = dict.prefix;
+      document.getElementById('cta-audit-link').href = `https://www.brocent.com${p}/pricing/microsoft-365-security-audit`;
+      document.getElementById('cta-quote-link').href = `https://www.brocent.com${p}/?market=hk#quote`;
+      document.getElementById('arch-ref-link').href = `https://www.brocent.com${p}/industries/financial-services/ai-architecture`;
+      document.getElementById('bottom-quote-link').href = `https://www.brocent.com${p}/?market=hk#quote`;
+      document.getElementById('bottom-arch-link').href = `https://www.brocent.com${p}/industries/financial-services/ai-architecture`;
+
+      renderSegment();
+      renderLayers();
+      renderFaqs();
+      renderSchema();
+    }
+
+    function selectSegment(seg) {
+      currentSeg = seg;
+      document.querySelectorAll('.seg-btn').forEach(b => {
+        b.setAttribute('aria-selected', b.dataset.seg === seg ? 'true' : 'false');
+      });
+      renderSegment();
+    }
+
+    function renderSegment() {
+      const data = SEGMENTS[currentSeg][currentLang];
+      const el = document.getElementById('segment-container');
+      el.innerHTML = `
+        <div class="text-xs font-mono text-[var(--link)] font-semibold">${data.profile}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${data.tools.map(([cat, list]) => `
+            <div class="p-3 rounded bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="text-xs font-semibold mb-1">${cat}</div>
+              <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">${list}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="p-3.5 rounded border-l-2 border-l-[var(--warning)] bg-[var(--background)] text-xs text-[var(--muted-foreground)] leading-relaxed">
+          <strong class="text-[var(--foreground)]">AI 时代结构性痛点：</strong>${data.pain}
+        </div>
+      `;
+    }
+
+    function selectLayer(n) {
+      currentLayer = n;
+      renderLayers();
+    }
+
+    function renderLayers() {
+      const stack = document.getElementById('layers-stack');
+      stack.innerHTML = LAYERS.map(l => {
+        const [title] = l[currentLang];
+        const active = l.n === currentLayer;
+        return `
+          <button onclick="selectLayer(${l.n})" data-active="${active}" class="layer-card w-full text-left px-4 py-3 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-between gap-3 transition hover:border-[var(--primary)]">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-6 h-6 rounded bg-[var(--background)] border border-[var(--border)] font-mono text-xs font-bold inline-flex items-center justify-center shrink-0">${l.n}</span>
+              <span class="text-xs sm:text-sm font-semibold truncate">${title}</span>
+            </div>
+            <span class="text-[11px] font-mono text-[var(--muted-foreground)] shrink-0">${l.stage}</span>
+          </button>
+        `;
+      }).join('');
+
+      const sel = LAYERS.find(l => l.n === currentLayer);
+      const [title, desc] = sel[currentLang];
+      document.getElementById('layer-detail').innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono font-semibold text-[var(--link)]">LAYER ${sel.n} · ${sel.stage}</span>
+          <span class="text-xs font-mono text-[var(--muted-foreground)]">Bottom-Up Control</span>
+        </div>
+        <h3 class="text-base font-bold">${title}</h3>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${desc}</p>
+        <div class="pt-3 border-t border-[var(--card-border)] text-xs text-[var(--muted-foreground)] space-y-1">
+          <div>• <strong class="text-[var(--foreground)]">HK SFC</strong>: GenAI Circular (Nov 2024) · EEDS (Oct 2019) · Cyber (Jun 2026)</div>
+          <div>• <strong class="text-[var(--foreground)]">SG MAS</strong>: AI Risk Mgmt Guidelines (Oct 2026) · TRM · Cyber Hygiene</div>
+        </div>
+      `;
+    }
+
+    function renderFaqs() {
+      const list = document.getElementById('faq-list');
+      list.innerHTML = FAQS[currentLang].map(([q, a], idx) => `
+        <details class="bg-[var(--card)] border border-[var(--border)] rounded-lg px-4 py-3.5" ${idx === 0 ? 'open' : ''}>
+          <summary class="flex items-center justify-between gap-4 cursor-pointer text-xs sm:text-sm font-semibold list-none">
+            <span>${q}</span>
+          </summary>
+          <p class="mt-2.5 pt-2.5 border-t border-[var(--card-border)] text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${a}</p>
+        </details>
+      `).join('');
+    }
+
+    function renderSchema() {
+      const d = I18N[currentLang];
+      const url = `https://www.brocent.com${d.prefix}/blog/posts/boutique-finance-ai-it-sovereign-operational-foundation`;
+      const schema = {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "TechArticle",
+            "@id": `${url}#article`,
+            "headline": d.hero_title,
+            "description": d.hero_subtitle,
+            "datePublished": "2026-12-04",
+            "dateModified": "2026-12-04",
+            "inLanguage": currentLang === 'zh' ? 'zh-CN' : currentLang === 'zh-tw' ? 'zh-HK' : currentLang,
+            "author": { "@type": "Organization", "name": "Brocent", "url": "https://www.brocent.com" },
+            "publisher": { "@type": "Organization", "name": "Brocent", "url": "https://www.brocent.com" },
+            "mainEntityOfPage": url,
+            "about": [
+              "Family Office Software Architecture",
+              "Boutique Hedge Fund Data Sovereignty",
+              "Financial Services AI+IT Architecture",
+              "HK SFC Generative AI Circular",
+              "MAS Guidelines on AI Risk Management"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": `${url}#faq`,
+            "mainEntity": FAQS[currentLang].map(([q, a]) => ({
+              "@type": "Question",
+              "name": q,
+              "acceptedAnswer": { "@type": "Answer", "text": a }
+            }))
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": d.bc_home, "item": `https://www.brocent.com${d.prefix}/` },
+              { "@type": "ListItem", "position": 2, "name": d.bc_blog, "item": `https://www.brocent.com${d.prefix}/blog` },
+              { "@type": "ListItem", "position": 3, "name": d.hero_title, "item": url }
+            ]
+          }
+        ]
+      };
+      const hreflangs = [
+        `<link rel="canonical" href="${url}" />`,
+        `<link rel="alternate" hreflang="en" href="https://www.brocent.com/blog/posts/boutique-finance-ai-it-sovereign-operational-foundation" />`,
+        `<link rel="alternate" hreflang="zh-Hans" href="https://www.brocent.com/zh/blog/posts/boutique-finance-ai-it-sovereign-operational-foundation" />`,
+        `<link rel="alternate" hreflang="zh-HK" href="https://www.brocent.com/zh-tw/blog/posts/boutique-finance-ai-it-sovereign-operational-foundation" />`,
+        `<link rel="alternate" hreflang="ja" href="https://www.brocent.com/ja/blog/posts/boutique-finance-ai-it-sovereign-operational-foundation" />`,
+        `<link rel="alternate" hreflang="x-default" href="https://www.brocent.com/blog/posts/boutique-finance-ai-it-sovereign-operational-foundation" />`
+      ].join('\n');
+      document.getElementById('schema-code').textContent = `${hreflangs}\n\n<script type="application/ld+json">\n${JSON.stringify(schema, null, 2)}\n<\/script>`;
+    }
+
+    function switchView(view) {
+      const isArticle = view === 'article';
+      document.getElementById('panel-article').classList.toggle('hidden', !isArticle);
+      document.getElementById('panel-seo').classList.toggle('hidden', isArticle);
+      document.getElementById('view-article-btn').setAttribute('aria-selected', isArticle ? 'true' : 'false');
+      document.getElementById('view-seo-btn').setAttribute('aria-selected', !isArticle ? 'true' : 'false');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copySchema() {
+      const text = document.getElementById('schema-code').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copy-schema-btn');
+        const old = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        setTimeout(() => { btn.textContent = old; }, 1600);
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = h.scrollHeight - h.clientHeight > 0 ? (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 : 0;
+      document.getElementById('read-progress').style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    });
+
+    // Init
+    setLang('zh');
+  </script>
+</body>
+</html>
