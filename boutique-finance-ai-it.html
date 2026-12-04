@@ -105,9 +105,9 @@
     <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)] mb-6">
       <span data-i18n="bc_home">首页</span>
       <span>/</span>
-      <span data-i18n="bc_blog">研究报告</span>
+      <span data-i18n="bc_blog">博客</span>
       <span>/</span>
-      <span class="text-[var(--foreground)] font-medium" data-i18n="bc_cat">金融服务 AI+IT 架构</span>
+      <span class="text-[var(--foreground)] font-medium" data-i18n="bc_cat">行业研究</span>
       <span class="ml-auto flex flex-wrap items-center gap-2">
         <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] font-mono">SEO 100</span>
         <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] font-mono">GEO 100</span>
@@ -479,8 +479,8 @@
         tab_article: '文章高保真页',
         tab_seo: 'SEO / GEO 透视',
         bc_home: '首页',
-        bc_blog: '研究报告',
-        bc_cat: '金融服务 AI+IT 架构',
+        bc_blog: '博客',
+        bc_cat: '行业研究',
         meta_date: '2026-12-04 · 深度研究',
         hero_kicker: 'BROCENT INDUSTRY RESEARCH · 香港 SFC & 新加坡 MAS 合规对齐',
         hero_title: '超越“邮箱接AI”：家族办公室、精品对冲基金与数字金融公司如何构建自有AI+IT业务运营底座',
@@ -560,8 +560,8 @@
         tab_article: 'High-Fi Article',
         tab_seo: 'SEO / GEO Inspector',
         bc_home: 'Home',
-        bc_blog: 'Research',
-        bc_cat: 'Financial Firm AI+IT Architecture',
+        bc_blog: 'Blog',
+        bc_cat: 'Industry Research',
         meta_date: '2026-12-04 · Deep Research',
         hero_kicker: 'BROCENT INDUSTRY RESEARCH · HK SFC & SG MAS ALIGNED',
         hero_title: 'Beyond Email Plugins: How Family Offices, Boutique Hedge Funds, and Digital Finance Firms Build a Sovereign AI+IT Operational Foundation',
@@ -641,8 +641,8 @@
         tab_article: '文章高保真頁',
         tab_seo: 'SEO / GEO 透視',
         bc_home: '首頁',
-        bc_blog: '研究報告',
-        bc_cat: '金融服務 AI+IT 架構',
+        bc_blog: '博客',
+        bc_cat: '行業研究',
         meta_date: '2026-12-04 · 深度研究',
         hero_kicker: 'BROCENT INDUSTRY RESEARCH · 香港 SFC & 新加坡 MAS 合規對齊',
         hero_title: '超越「電郵接AI」：家族辦公室、精品對沖基金與數字金融公司如何構建自有AI+IT業務營運底座',
@@ -722,8 +722,8 @@
         tab_article: '高精細記事ページ',
         tab_seo: 'SEO / GEO 分析',
         bc_home: 'ホーム',
-        bc_blog: '調査レポート',
-        bc_cat: '金融企業 AI+IT アーキテクチャ',
+        bc_blog: 'ブログ',
+        bc_cat: '業界調査',
         meta_date: '2026-12-04 · 調査レポート',
         hero_kicker: 'BROCENT INDUSTRY RESEARCH · 香港 SFC & シンガポール MAS 準拠',
         hero_title: 'メール連携の先へ：ファミリーオフィス・ブティックヘッジファンド・デジタル金融企業が構築する自律型AI+IT業務基盤',
@@ -1121,7 +1121,8 @@
             "itemListElement": [
               { "@type": "ListItem", "position": 1, "name": d.bc_home, "item": `https://www.brocent.com${d.prefix}/` },
               { "@type": "ListItem", "position": 2, "name": d.bc_blog, "item": `https://www.brocent.com${d.prefix}/blog` },
-              { "@type": "ListItem", "position": 3, "name": d.hero_title, "item": url }
+              { "@type": "ListItem", "position": 3, "name": d.bc_cat, "item": `https://www.brocent.com${d.prefix}/blog/categories/industry-research` },
+              { "@type": "ListItem", "position": 4, "name": d.hero_title, "item": url }
             ]
           }
         ]
