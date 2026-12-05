@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3小时夺回控制权：博迅（Brocent）M365 安全实战复盘与亚太中小企业安全白皮书</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: "Inter", "PingFang SC", "Noto Sans SC", "Hiragino Sans", system-ui, sans-serif; }
+    .lang-btn.active { background: #09090b; color: #ffffff; border-color: #09090b; }
+    .node-btn { transition: all 0.15s ease; }
+    .node-btn:hover { transform: translateY(-2px); }
+    .node-btn.active-red { border-color: #dc2626; background: #fef2f2; box-shadow: 0 0 0 2px rgba(220,38,38,0.18); }
+    .node-btn.active-green { border-color: #0d9488; background: #f0fdfa; box-shadow: 0 0 0 2px rgba(13,148,136,0.18); }
+  </style>
+</head>
+<body class="bg-white text-zinc-900 antialiased">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="./index.html" class="inline-flex items-center justify-center w-8 h-8 bg-black text-white font-bold text-sm shrink-0">B</a>
+        <div class="min-w-0">
+          <div class="text-sm font-bold truncate" data-i18n="brandTitle"></div>
+          <div class="text-xs text-zinc-500 truncate" data-i18n="brandSub"></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5" role="tablist">
+        <button onclick="setLang('zh')" id="btn-zh" class="lang-btn active px-2.5 py-1 rounded border border-zinc-300 text-xs font-medium cursor-pointer">简体中文</button>
+        <button onclick="setLang('zh-tw')" id="btn-zh-tw" class="lang-btn px-2.5 py-1 rounded border border-zinc-300 text-xs font-medium cursor-pointer">繁體中文</button>
+        <button onclick="setLang('en')" id="btn-en" class="lang-btn px-2.5 py-1 rounded border border-zinc-300 text-xs font-medium cursor-pointer">English</button>
+        <button onclick="setLang('ja')" id="btn-ja" class="lang-btn px-2.5 py-1 rounded border border-zinc-300 text-xs font-medium cursor-pointer">日本語</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+    <!-- Hero Section -->
+    <section class="space-y-6">
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <span class="px-2.5 py-1 bg-zinc-900 text-white uppercase tracking-wider" data-i18n="heroBadge"></span>
+          <span class="px-2.5 py-1 bg-teal-50 text-teal-800 border border-teal-200" data-i18n="heroMeta"></span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-zinc-950" data-i18n="heroTitle"></h1>
+        <p class="text-base sm:text-lg text-zinc-600 leading-relaxed max-w-4xl" data-i18n="heroLead"></p>
+      </div>
+
+      <figure class="overflow-hidden rounded-xl border border-zinc-200 shadow-sm bg-zinc-950">
+        <img src="./media/smb-m365-incident/cover-hk-defense.jpg" alt="Brocent Hong Kong Zero Trust Defense" class="w-full h-auto object-cover" />
+      </figure>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="p-4 rounded-xl border border-zinc-200 bg-zinc-50">
+          <div class="text-xs text-zinc-500" data-i18n="kpi1L"></div>
+          <div class="text-lg sm:text-xl font-extrabold mt-1 text-zinc-950" data-i18n="kpi1V"></div>
+        </div>
+        <div class="p-4 rounded-xl border border-red-200 bg-red-50/50">
+          <div class="text-xs text-red-700" data-i18n="kpi2L"></div>
+          <div class="text-lg sm:text-xl font-extrabold mt-1 text-red-700" data-i18n="kpi2V"></div>
+        </div>
+        <div class="p-4 rounded-xl border border-zinc-200 bg-zinc-50">
+          <div class="text-xs text-zinc-500" data-i18n="kpi3L"></div>
+          <div class="text-lg sm:text-xl font-extrabold mt-1 text-zinc-950" data-i18n="kpi3V"></div>
+        </div>
+        <div class="p-4 rounded-xl border border-teal-200 bg-teal-50/60">
+          <div class="text-xs text-teal-800" data-i18n="kpi4L"></div>
+          <div class="text-lg sm:text-xl font-extrabold mt-1 text-teal-800" data-i18n="kpi4V"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Interactive Dual-Track Infographic + Static High-Res Visual -->
+    <section class="space-y-6">
+      <div class="border-l-4 border-zinc-950 pl-4 space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold" data-i18n="sec1Title"></h2>
+        <p class="text-sm text-zinc-600" data-i18n="sec1Sub"></p>
+      </div>
+
+      <!-- High-res Swiss Grid Diagram -->
+      <figure class="overflow-hidden rounded-xl border border-zinc-200 shadow-sm bg-slate-50">
+        <img src="./media/smb-m365-incident/attack-vs-containment.jpg" alt="6-Stage Attack Path vs 3-Hour Containment Path" class="w-full h-auto object-cover" />
+      </figure>
+
+      <!-- Interactive Explorer -->
+      <div class="rounded-xl border border-zinc-200 bg-zinc-50/70 p-4 sm:p-6 space-y-5">
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-sm font-bold text-red-700">
+              <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span>
+              <span data-i18n="atkTrack"></span>
+            </div>
+            <span class="text-xs text-zinc-500" data-i18n="clickTip"></span>
+          </div>
+          <div id="atk-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <div class="flex justify-center">
+          <div class="px-4 py-1.5 rounded-full bg-zinc-950 text-white text-xs font-semibold tracking-wide" data-i18n="pivotBanner"></div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-sm font-bold text-teal-800">
+              <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+              <span data-i18n="defTrack"></span>
+            </div>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-teal-100 text-teal-900" data-i18n="windowTag"></span>
+          </div>
+          <div id="def-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Inspector Box -->
+        <div class="rounded-xl bg-white border-2 border-zinc-900 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-200">
+            <div class="flex items-center gap-2.5">
+              <span id="ins-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+              <h3 id="ins-title" class="text-base sm:text-lg font-bold text-zinc-950"></h3>
+            </div>
+            <span id="ins-time" class="text-xs font-mono text-zinc-500"></span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div class="space-y-1">
+              <div class="text-xs font-bold uppercase tracking-wider text-zinc-400" data-i18n="insL1"></div>
+              <p id="ins-desc" class="text-zinc-800 leading-relaxed"></p>
+            </div>
+            <div class="space-y-1">
+              <div class="text-xs font-bold uppercase tracking-wider text-zinc-400" data-i18n="insL2"></div>
+              <p id="ins-tech" class="text-zinc-600 leading-relaxed"></p>
+            </div>
+            <div class="space-y-1">
+              <div class="text-xs font-bold uppercase tracking-wider text-teal-700" data-i18n="insL3"></div>
+              <p id="ins-ctrl" class="text-teal-900 font-medium leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: First-Person Consultant Field Story & SMB Dilemma -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 space-y-4">
+        <div class="border-l-4 border-zinc-950 pl-4">
+          <h2 class="text-xl sm:text-2xl font-bold" data-i18n="sec2Title"></h2>
+        </div>
+        <div id="story-blocks" class="space-y-4 text-sm sm:text-base text-zinc-700 leading-relaxed"></div>
+      </div>
+      <aside class="rounded-xl border border-zinc-200 bg-zinc-50 p-5 space-y-4 h-fit">
+        <div class="text-xs font-bold uppercase tracking-wider text-zinc-500" data-i18n="quoteTag"></div>
+        <blockquote class="text-sm sm:text-base font-semibold text-zinc-900 leading-relaxed border-l-2 border-teal-600 pl-3.5" data-i18n="quoteText"></blockquote>
+        <div class="pt-3 border-t border-zinc-200 text-xs text-zinc-600 space-y-1.5" id="sidebar-facts"></div>
+      </aside>
+    </section>
+
+    <!-- Section 3: Five Systemic Security Gaps -->
+    <section class="space-y-6">
+      <div class="border-l-4 border-red-600 pl-4 space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold" data-i18n="sec3Title"></h2>
+        <p class="text-sm text-zinc-600" data-i18n="sec3Sub"></p>
+      </div>
+
+      <figure class="overflow-hidden rounded-xl border border-zinc-200 shadow-sm bg-slate-100">
+        <img src="./media/smb-m365-incident/five-security-gaps.jpg" alt="Five Systemic Security Gaps vs Zero Trust" class="w-full h-auto object-cover" />
+      </figure>
+
+      <div class="overflow-x-auto rounded-xl border border-zinc-200">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead class="bg-zinc-950 text-white">
+            <tr>
+              <th class="py-3 px-4 font-semibold" data-i18n="th1"></th>
+              <th class="py-3 px-4 font-semibold" data-i18n="th2"></th>
+              <th class="py-3 px-4 font-semibold" data-i18n="th3"></th>
+              <th class="py-3 px-4 font-semibold" data-i18n="th4"></th>
+            </tr>
+          </thead>
+          <tbody id="gaps-tbody" class="divide-y divide-zinc-200 bg-white"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Two-Step Governance Roadmap & Verified Live Pricing -->
+    <section class="space-y-6">
+      <div class="border-l-4 border-teal-700 pl-4 space-y-1">
+        <h2 class="text-xl sm:text-2xl font-bold" data-i18n="sec4Title"></h2>
+        <p class="text-sm text-zinc-600" data-i18n="sec4Sub"></p>
+      </div>
+
+      <figure class="overflow-hidden rounded-xl border border-zinc-200 shadow-sm bg-slate-950">
+        <img src="./media/smb-m365-incident/governance-roadmap.jpg" alt="Brocent Two-Step Governance Roadmap" class="w-full h-auto object-cover" />
+      </figure>
+
+      <!-- Pricing Grid: Step 1 & Step 2 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Step 1: M365 CIS Audit -->
+        <div class="rounded-xl border-2 border-zinc-900 p-5 sm:p-6 space-y-4 bg-white">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold" data-i18n="s1Badge"></span>
+            <span class="text-xs font-mono text-zinc-500">CISSP Reviewed · 5–7 Days</span>
+          </div>
+          <h3 class="text-lg font-bold" data-i18n="s1Title"></h3>
+          <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed" data-i18n="s1Desc"></p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-zinc-200 text-zinc-500">
+                  <th class="py-2 text-left" data-i18n="pBand"></th>
+                  <th class="py-2 text-right" data-i18n="pList"></th>
+                  <th class="py-2 text-right text-teal-700" data-i18n="pPromo"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-100 font-medium">
+                <tr><td class="py-2">1 – 10 users</td><td class="py-2 text-right">US$450</td><td class="py-2 text-right font-bold text-teal-700">US$382.50</td></tr>
+                <tr class="bg-teal-50/50"><td class="py-2 font-bold">11 – 25 users ★</td><td class="py-2 text-right">US$990</td><td class="py-2 text-right font-bold text-teal-700">US$841.50</td></tr>
+                <tr><td class="py-2">26 – 75 users</td><td class="py-2 text-right">US$1,800</td><td class="py-2 text-right font-bold text-teal-700">US$1,530.00</td></tr>
+                <tr><td class="py-2">76 – 150 users</td><td class="py-2 text-right">US$2,900</td><td class="py-2 text-right font-bold text-teal-700">US$2,465.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-zinc-500" data-i18n="s1Foot"></p>
+          <div class="pt-1 flex flex-wrap gap-2">
+            <a href="https://www.brocent.com/pricing/microsoft-365-security-audit" target="_blank" class="px-4 py-2 bg-zinc-950 text-white text-xs font-semibold rounded-lg hover:bg-zinc-800" data-i18n="s1Cta"></a>
+            <a href="https://www.brocent.com/it-security-assessment" target="_blank" class="px-4 py-2 border border-zinc-300 text-zinc-900 text-xs font-semibold rounded-lg hover:bg-zinc-50" data-i18n="s1Self"></a>
+          </div>
+        </div>
+
+        <!-- Step 2: Managed IT -->
+        <div class="rounded-xl border-2 border-teal-700 p-5 sm:p-6 space-y-4 bg-white">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 bg-zinc-900 text-white text-xs font-bold" data-i18n="s2Badge"></span>
+            <span class="text-xs font-mono text-zinc-500">ISO/IEC 27001:2022</span>
+          </div>
+          <h3 class="text-lg font-bold" data-i18n="s2Title"></h3>
+          <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed" data-i18n="s2Desc"></p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="border-b border-zinc-200 text-zinc-500">
+                  <th class="py-2 text-left" data-i18n="mMarket"></th>
+                  <th class="py-2 text-right">Essentials</th>
+                  <th class="py-2 text-right text-teal-700">Business ★</th>
+                  <th class="py-2 text-right">Premium</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-100 font-medium">
+                <tr class="bg-teal-50/40"><td class="py-2 font-bold">Hong Kong</td><td class="py-2 text-right">HK$195</td><td class="py-2 text-right font-bold text-teal-700">HK$295</td><td class="py-2 text-right">HK$430</td></tr>
+                <tr><td class="py-2">Mainland China</td><td class="py-2 text-right">RMB¥165</td><td class="py-2 text-right font-bold text-teal-700">RMB¥250</td><td class="py-2 text-right">RMB¥365</td></tr>
+                <tr><td class="py-2">Taiwan</td><td class="py-2 text-right">NT$910</td><td class="py-2 text-right font-bold text-teal-700">NT$1,370</td><td class="py-2 text-right">NT$2,000</td></tr>
+                <tr><td class="py-2">Singapore</td><td class="py-2 text-right">S$100</td><td class="py-2 text-right font-bold text-teal-700">S$150</td><td class="py-2 text-right">S$220</td></tr>
+                <tr><td class="py-2">Japan</td><td class="py-2 text-right">¥5,500</td><td class="py-2 text-right font-bold text-teal-700">¥8,300</td><td class="py-2 text-right">¥12,100</td></tr>
+                <tr><td class="py-2">United States</td><td class="py-2 text-right">US$125</td><td class="py-2 text-right font-bold text-teal-700">US$190</td><td class="py-2 text-right">US$275</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-zinc-500" data-i18n="s2Foot"></p>
+          <div class="pt-1 flex flex-wrap gap-2">
+            <a href="https://www.brocent.com/managed-it-support" target="_blank" class="px-4 py-2 bg-teal-700 text-white text-xs font-semibold rounded-lg hover:bg-teal-800" data-i18n="s2Cta"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Interactive 7-Question Executive Self-Check -->
+    <section class="rounded-xl border border-zinc-200 bg-zinc-50 p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold" data-i18n="chkTitle"></h2>
+          <p class="text-xs sm:text-sm text-zinc-600 mt-0.5" data-i18n="chkSub"></p>
+        </div>
+        <div id="chk-score" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold border"></div>
+      </div>
+      <div id="chk-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-200 pt-6 pb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-zinc-500">
+      <div>
+        <div class="font-bold text-zinc-900">博迅 Brocent · Serving businesses globally since 2007 · ISO/IEC 27001:2022</div>
+        <div class="mt-0.5">WhatsApp HK: +852 6741 7227 · Email: accounts@brocent.com · www.brocent.com</div>
+      </div>
+      <a href="./index.html" class="text-teal-700 font-semibold hover:underline">← 返回博迅设计预览中心</a>
+    </footer>
+  </main>
+
+  <script>
+    const I18N = {
+      zh: {
+        brandTitle: "博迅 Brocent · 资深安全顾问实战白皮书",
+        brandSub: "支持桌面浏览器、手机 Safari 与微信直接打开 · 四语交互版",
+        heroBadge: "一线应急响应实录 · 2026年12月",
+        heroMeta: "香港中小企业 (<20人) · 价格已核验自 brocent.com",
+        heroTitle: "3小时夺回控制权：一名博迅资深信息安全顾问的 Microsoft 365 实战复盘",
+        heroLead: "12月3日晚18:30，前任IT服务商破产失联、老板邮箱遭劫持对外群发数千封异常邮件且完全无法收信。我们搁置一切商务条款，10分钟建群、3小时从黑客手里抢回整个 M365 租户控制权，并彻底复盘亚太中小企业最致命的五大安全盲区。",
+        kpi1L: "客户规模与环境", kpi1V: "<20人 · M365",
+        kpi2L: "异常外发起始", kpi2V: "08:00 · 数千封",
+        kpi3L: "应急建群响应", kpi3V: "10 分钟极速就位",
+        kpi4L: "完整阻断与恢复", kpi4V: "3 小时 (18:30–21:30)",
+        sec1Title: "一、攻防双轨全景：黑客如何步步接管 vs. 我们如何3小时斩断控制链",
+        sec1Sub: "上方为高清总览信息图，下方支持点击任意节点（A1–A6 / R1–R6）查看一线技术取证与基线防御映射。",
+        atkTrack: "黑客入侵与持久化路径（Attack Kill Chain）",
+        defTrack: "博迅 3小时紧急阻断与控制权夺回路径（Containment & Recovery）",
+        clickTip: "点击任意步骤卡片展开深度分析",
+        pivotBanner: "▼ 18:30 HKT 客户紧急致电博迅 — 先止血、后谈服务协议 ▼",
+        windowTag: "总耗时 180 分钟",
+        insL1: "现场现象 / 执行动作", insL2: "底层技术根因与取证", insL3: "博迅长期防御对策",
+        atkTag: "攻击阶段", defTag: "阻断阶段",
+        sec2Title: "二、为什么20人以下的亚太企业，往往在出事那一刻才发现自己在裸奔？",
+        quoteTag: "博迅资深信息安全顾问手记",
+        quoteText: "“三个小时，对客户来说漫长而艰难，因为信息安全不是他们的专业技能；对我们来说，这只是日常高峰期（Peak Time）应急处置能力的专业重复。但应急止血只是起点，距离真正的企业信息安全基线，还有很长的路要走。”",
+        story: [
+          "我是博迅（Brocent）的资深信息安全顾问。12月3日晚接到这通来自香港的求助电话时，我第一时间就判断这是一起严重的账户接管（ATO）与商业邮件妥协（BEC）事件。我没有和客户谈合同、也没有报价，直接建议先作为紧急个案止血。",
+          "在亚太区——无论是香港、中国大陆、台湾、日本还是新加坡——员工数不超过20人的企业占据极高比例。它们普遍没有专职 IT 负责人，平时只能靠“能连网、能发信”来评价外包商，根本无力检验对方是否做了最小权限隔离、MFA 强制策略、终端防护或文档交接。",
+          "而中小企业最害怕的，往往不只是数据丢失，更是多年在市场中辛辛苦苦建立起来的商业声誉。当你的下游客户陆续收到来自老板真实邮箱的莫名其妙的邮件，信任裂痕就在潜移默化中产生了。"
+        ],
+        facts: [
+          "• 核实标准：全部价格于 2026年12月4日 核对自 brocent.com",
+          "• 隐私保护：客户名称与域名已按博迅规范严格匿名化",
+          "• 认证资质：博迅通过 ISO/IEC 27001:2022 信息安全认证",
+          "• 服务经验：自 2007 年起覆盖全球 100+ 国家与地区"
+        ],
+        sec3Title: "三、止血之后暴露的五大深层次安全隐患",
+        sec3Sub: "恢复收发邮件只解决了表象；以下 5 项空白才是攻击者能够长驱直入的根本原因。",
+        th1: "安全域", th2: "现场暴露的真实缺口", th3: "业务与声誉风险", th4: "对应博迅解决方案",
+        sec4Title: "四、博迅两步走治理路线图与核实官方价目（brocent.com 2026-12 实测）",
+        sec4Sub: "先做权威体检摸清家底，再通过标准化托管服务筑牢长期防线。以下价格均不含当地税费。",
+        s1Badge: "STEP 1 · 先体检摸清家底",
+        s1Title: "博迅 Microsoft 365 CIS 安全基准评估",
+        s1Desc: "由 Jack Zhang (CISSP) 与 Rogue Yu (CISSP) 复核把关。覆盖 CIS Level 1 & 2 全部控制项（含免费 Secure Score 无法检测的人工项），15分钟只读授权、无需密码、不读邮件正文，5–7个工作日交付报告、修复路线图及网络保险核保取证包。",
+        pBand: "用户规模", pList: "标准固定价", pPromo: "年底85折 (YE26-M365AUDIT)",
+        s1Foot: "优惠有效期至 2026年12月31日。可选持续监控（Managed Monitoring）：US$6.00–$10.00/人/月（含季度复审）；另提供 Hardening & Compliance 加固至 Secure Score 80+。",
+        s1Cta: "查看 M365 评估详情 →", s1Self: "免费46题在线自测",
+        s2Badge: "STEP 2 · 长期托管防线",
+        s2Title: "博迅 Managed IT 托管服务套餐",
+        s2Desc: "年度合约按月计费（无合约月付为 ×1.2），无最低人数限制。Business 版起标配托管 EDR、50GB/人云备份、MFA 与条件访问及每月1次上门；Premium 版升级 24×7 15分钟响应、MDR、托管防火墙、DMARC 邮件安全与特权账号管理。",
+        mMarket: "服务市场（每用户/月）",
+        s2Foot: "价格核验自 brocent.com/managed-it-support（有效期至 2026年12月31日）。以15人香港公司为例，Business 版月费仅 HK$4,425，Premium 顶配月费仅 HK$6,450。",
+        s2Cta: "在线自助测算托管报价 →",
+        chkTitle: "五、企业负责人 60 秒自测：您是否正面临同类高危风险？（勾选您已确认做到的项）",
+        chkSub: "勾选以下 7 项中您能立刻拿出证据确认已落实的安全基线：",
+        checks: [
+          "1. 即使现有 IT 服务商明天停业，我手里也掌握 M365 超管账号与域名密码",
+          "2. 我们的全局超级管理员（Global Admin）绝不是员工日常收发邮件的账号",
+          "3. 我能立刻导出报表，确认全员 MFA 处于强制启用状态而非被关闭",
+          "4. 系统已配置地理围栏（Geo-IP），自动拦截无业务往来国家的异常登录",
+          "5. 企业邮箱域名已完整配置 SPF、DKIM 与 DMARC 防伪记录",
+          "6. 全公司每台 Windows/Mac 均已部署受托管的企业级防病毒 / EDR",
+          "7. 若今晚 18:30 发生邮箱被劫持，IT 团队能在 10 分钟内建群、3 小时内完成阻断"
+        ],
+        attack: [
+          { k:"A1", tm:"事前潜伏期", t:"前任IT商破产 + 终端裸奔", s:"零防毒/EDR、零交接文档", d:"前任IT服务商破产失联，客户对自身M365权限一无所知；全员电脑连基础防病毒软件都未安装。", tech:"缺乏终端防护导致窃密木马或钓鱼凭证窃取毫无阻力，外包断档造成长期“无人值守”。", ctrl:"博迅 Managed IT（Business/Premium 标配托管 EDR + 完整资产台账与文档主权）。" },
+          { k:"A2", tm:"权限沦陷", t:"普通员工电脑失陷 → 超管被盗", s:"日常账号错误绑定 Global Admin", d:"一名普通员工的日常工作账号被直接赋予 M365 超级管理员权限，其电脑疑似遭黑客攻破。", tech:"严重违反最小权限原则，日常终端失陷直接导致整个云租户最高控制权旁落。", ctrl:"M365 CIS 评估强制剥离日常超管，建立不占用许可的独立云端应急超管账号。" },
+          { k:"A3", tm:"防御瓦解", t:"全租户 MFA 被蓄意关闭", s:"客户以为全员已开，实则全员关闭", d:"黑客利用窃取的超管权限进入后台，将全公司所有员工的 MFA 统一关闭，畅通无阻。", tech:"缺乏条件访问策略与安全告警监控，全员 MFA 被关闭竟无人知晓。", ctrl:"Entra ID 条件访问强制 MFA + Managed Monitoring（US$6–10/人/月）防配置漂移。" },
+          { k:"A4", tm:"12月3日 08:00", t:"劫持老板真实邮箱对外群发", s:"早8点起对外群发数千封异常邮件", d:"自当天早晨 08:00 起，黑客控制老板真实邮箱，向陌生人及下游客户疯狂外发数千封邮件。", tech:"缺乏基于地理位置的访问控制（Geo-IP）及风险登录拦截，境外直接登录外发。", ctrl:"Geo-IP 条件访问策略 + 异常登录自动阻断 + 高管账号重点保护。" },
+          { k:"A5", tm:"隐蔽持久化", t:"植入隐藏收件箱规则", s:"所有来信自动归档隐藏夹，老板收不到信", d:"黑客设置恶意 Inbox Rule，将所有进站邮件（含退信、安全提醒与客户质询）自动移至冷门隐藏夹。", tech:"经典 BEC 隐匿手法：让受害者以为“邮箱坏了收不到信”，拖延发现被盗的时间窗口。", ctrl:"Exchange 收件箱规则监控 + M365 CIS 基准定期深度扫描。" },
+          { k:"A6", tm:"次生灾害", t:"商业声誉与客户信任受损", s:"缺失 DKIM/DMARC，客户陆续收到异常信", d:"下游客户陆续收到来自老板真实邮箱的莫名邮件，多年积累的商业信誉面临隐形重创。", tech:"域名缺失 DKIM/DMARC，既无法防仿冒，又面临被全球反垃圾组织拉黑的风险。", ctrl:"SPF / DKIM / DMARC 强制配置 + Premium 套餐标配 DMARC 与邮件安全。" }
+        ],
+        defense: [
+          { k:"R1", tm:"18:30–18:40", t:"定性严重事件 + 10分钟建群", s:"先止血不谈费用，高级顾问无缝接入", d:"第一时间定性为严重信息安全事件，明确暂不讨论协议与费用，10分钟拉起博迅应急群。", tech:"P1 安全应急铁律：黄金第一小时消除商业流程摩擦，优先阻断损失扩散。", ctrl:"博迅 Managed IT 书面 SLA：Premium 版提供 24×7 15分钟极速响应。" },
+          { k:"R2", tm:"18:40–18:50", t:"外部 DNS 域名快速反查", s:"确认 M365，识别 DKIM/DMARC 缺失但排除主因", d:"反查域名确认 M365 托管，瞬间发现 DKIM/DMARC 缺失，但果断判断其非收发瘫痪主因。", tech:"资深顾问排障定力：不被次要漏洞带偏节奏，直奔 M365 后台权限核心。", ctrl:"M365 CIS 评估全面覆盖 Exchange Online 邮件流及全部域名防伪记录。" },
+          { k:"R3", tm:"18:50–20:00", t:"1小时溯源夺回超管后台", s:"定位影子超管员工，短信验证突破登录", d:"在零交接文档下排查1个多小时，揪出普通员工挂超管；验证码不通后用短信验证突破登录。", tech:"暴露中小企业最致命的盲区：核心数字钥匙完全交由外部供应商保管且无备份。", ctrl:"博迅标准交付：100% 客户自有的架构文档与资产台账，永不被供应商锁死。" },
+          { k:"R4", tm:"20:00–20:35", t:"全员重置密码 + 强启MFA + 权限剥离", s:"三大硬核阻断动作斩断黑客控制通道", d:"① 全员强制重置密码；② 揭穿全员 MFA 被关并强制全员重绑；③ 剥离普通员工超管，新建无许可独立超管。", tech:"零信任应急隔离：踢出全部活跃会话，彻底切断失陷终端与最高管理权的绑定。", ctrl:"Hardening & Compliance 服务：按 CIS 基准加固至 Secure Score 80+。" },
+          { k:"R5", tm:"20:35–21:05", t:"Message Trace 取证与封禁核查", s:"锁定 08:00 起数千封异常外发，查自动转发与屏蔽", d:"邮件追踪还原早8点起数千封异常外发并截图核实；排查自动转发，确认微软尚未封禁发件。", tech:"精准界定受损范围，为后续向客户澄清提供客观证据并确认发件信誉可挽回。", ctrl:"Managed IT 持续监控 + Defender 异常外发告警联动。" },
+          { k:"R6", tm:"21:05–21:30", t:"清除隐藏归档规则，3小时恢复", s:"找回隐藏夹全部业务邮件，收发验证通过", d:"反查日志确认收发正常，深挖收件箱规则揪出恶意自动归档后门并清除，老板找回全部重要来信。", tech:"完成3小时紧急闭环止血，并向管理层披露5大深层隐患，推动基线治理升级。", ctrl:"立即启动：Step 1 M365 CIS 评估（US$990，年底85折）→ Step 2 Managed IT 托管。" }
+        ],
+        gaps: [
+          ["1. 域名与邮件防伪", "缺失 DKIM 与 DMARC 记录", "极易遭仿冒钓鱼，域名面临拉黑风险", "M365 CIS 评估 + Managed IT Premium（含 DMARC）"],
+          ["2. 租户治理与主权", "未做规范实名与管理台账，商破产即失控", "紧急时刻连自家云端最高权限都找不回", "Managed IT（客户自有完整资产台账与文档）"],
+          ["3. 终端安全防护", "全员电脑零防护，连基础防病毒软件都无", "单点中招即可直接演变为全租户沦陷", "Managed IT Business/Premium（标配托管 EDR）"],
+          ["4. M365 云端基线", "零条件访问、零地理围栏、普通员工挂超管、零DLP", "从任意单点切入均可长驱直入夺取全局权", "M365 CIS 基准评估（US$450起）+ Hardening 加固"],
+          ["5. 外包监督与应急", "无专职IT，无法评估服务商能力与应急预案", "平时看似省钱，出事时才发现毫无防线", "博迅 Managed IT（Business HK$295 / Premium HK$430）"]
+        ]
+      },
+      "zh-tw": {
+        brandTitle: "博迅 Brocent · 資深安全顧問實戰白皮書",
+        brandSub: "支援桌面瀏覽器、手機 Safari 與微信直接開啟 · 四語互動版",
+        heroBadge: "一線應急響應實錄 · 2026年12月",
+        heroMeta: "香港中小企業 (<20人) · 價格已核驗自 brocent.com",
+        heroTitle: "3小時奪回控制權：一名博迅資深資訊安全顧問的 Microsoft 365 實戰復盤",
+        heroLead: "12月3日晚18:30，前任IT服務商破產失聯、老闆電郵遭劫持對外群發數千封異常郵件且完全無法收信。我們擱置一切商務條款，10分鐘建群、3小時從駭客手裡搶回整個 M365 租戶控制權。",
+        kpi1L: "客戶規模與環境", kpi1V: "<20人 · M365",
+        kpi2L: "異常外發起始", kpi2V: "08:00 · 數千封",
+        kpi3L: "應急建群回應", kpi3V: "10 分鐘極速就位",
+        kpi4L: "完整阻斷與恢復", kpi4V: "3 小時 (18:30–21:30)",
+        sec1Title: "一、攻防雙軌全景：駭客如何步步接管 vs. 我們如何3小時斬斷控制鏈",
+        sec1Sub: "上方為高清總覽資訊圖表，下方支援點擊任意節點（A1–A6 / R1–R6）檢視技術鑑識與防禦對照。",
+        atkTrack: "駭客入侵與持久化路徑（Attack Kill Chain）",
+        defTrack: "博迅 3小時緊急阻斷與控制權奪回路徑（Containment & Recovery）",
+        clickTip: "點擊任意步驟卡片展開深度分析",
+        pivotBanner: "▼ 18:30 HKT 客戶緊急致電博迅 — 先止血、後談服務協議 ▼",
+        windowTag: "總耗時 180 分鐘",
+        insL1: "現場現象 / 執行動作", insL2: "底層技術根因與鑑識", insL3: "博迅長期防禦對策",
+        atkTag: "攻擊階段", defTag: "阻斷階段",
+        sec2Title: "二、為何20人以下的亞太企業，往往在出事那一刻才發現自己在裸奔？",
+        quoteTag: "博迅資深資訊安全顧問手記",
+        quoteText: "「三個小時，對客戶來說漫長而艱難，因為資訊安全不是他們的專業技能；對我們來說，這只是日常高峰期（Peak Time）應急處置能力的專業重複。但應急止血只是起點，距離真正的企業資訊安全基線，還有很長的路要走。」",
+        story: [
+          "我是博迅（Brocent）的資深資訊安全顧問。12月3日晚接到這通來自香港的求助電話時，我第一時間就判斷這是一起嚴重的帳戶接管（ATO）與商業電郵詐騙（BEC）事件。我沒有和客戶談合約與報價，直接建議先作為緊急個案全力止血。",
+          "在亞太區——無論是香港、台灣、中國大陸、日本還是新加坡——員工數不超過20人的企業佔據極高比例。它們普遍沒有專職 IT 負責人，平時無法檢驗外包商的安全配置與應急能力。",
+          "而中小企業最害怕的，往往不只是資料遺失，更是多年在市場中建立起來的商業商譽。當下游客戶陸續收到來自老闆真實電郵的莫名郵件，信任裂痕就在潛移默化中產生了。"
+        ],
+        facts: [
+          "• 核實標準：全部價格於 2026年12月4日 核對自 brocent.com",
+          "• 隱私保護：客戶名稱與網域已按博迅規範嚴格匿名化",
+          "• 認證資質：博迅通過 ISO/IEC 27001:2022 資訊安全認證",
+          "• 服務經驗：自 2007 年起覆蓋全球 100+ 國家與地區"
+        ],
+        sec3Title: "三、止血之後暴露的五大深層次安全隱患",
+        sec3Sub: "恢復收發電郵只解決了表象；以下 5 項空白才是攻擊者得以長驅直入的根本原因。",
+        th1: "安全領域", th2: "現場暴露的真實缺口", th3: "業務與商譽風險", th4: "對應博迅解決方案",
+        sec4Title: "四、博迅兩步走治理路線圖與核實官方價目（brocent.com 2026-12 實測）",
+        sec4Sub: "先做權威體檢摸清家底，再透過標準化託管服務築牢長期防線。以下價格均不含當地稅費。",
+        s1Badge: "STEP 1 · 先體檢摸清家底",
+        s1Title: "博迅 Microsoft 365 CIS 安全基準評估",
+        s1Desc: "由 Jack Zhang (CISSP) 與 Rogue Yu (CISSP) 複核把關。覆蓋 CIS Level 1 & 2 全部控制項，15分鐘唯讀授權、無需密碼、不讀郵件正文，5–7個工作天交付報告、修復路線圖及網路保險核保取證包。",
+        pBand: "用戶規模", pList: "標準固定價", pPromo: "年底85折 (YE26-M365AUDIT)",
+        s1Foot: "優惠有效期至 2026年12月31日。可選持續監控（Managed Monitoring）：US$6.00–$10.00/人/月（含季度複審）。",
+        s1Cta: "檢視 M365 評估詳情 →", s1Self: "免費46題線上自測",
+        s2Badge: "STEP 2 · 長期託管防線",
+        s2Title: "博迅 Managed IT 託管服務方案",
+        s2Desc: "年度合約按月計費（無合約月付為 ×1.2），無最低人數限制。Business 版起標配託管 EDR、50GB/人雲備份、MFA 與條件式存取及每月1次上門；Premium 版升級 24×7 15分鐘回應、MDR、託管防火牆、DMARC 與特權管理。",
+        mMarket: "服務市場（每用戶/月）",
+        s2Foot: "價格核驗自 brocent.com/managed-it-support（有效期至 2026年12月31日）。以15人香港公司為例，Business 版月費僅 HK$4,425，Premium 頂配月費僅 HK$6,450。",
+        s2Cta: "線上自助試算託管報價 →",
+        chkTitle: "五、企業負責人 60 秒自測：您是否正面臨同類高危風險？",
+        chkSub: "勾選以下 7 項中您能立刻拿出證據確認已落實的安全基線：",
+        checks: [
+          "1. 即使現有 IT 服務商明天停業，我手裡也掌握 M365 超管帳號與網域密碼",
+          "2. 我們的全局超級管理員（Global Admin）絕不是員工日常收發電郵的帳號",
+          "3. 我能立刻匯出報表，確認全員 MFA 處於強制啟用狀態而非被關閉",
+          "4. 系統已配置地理圍欄（Geo-IP），自動攔截無業務往來國家的異常登入",
+          "5. 企業電郵網域已完整配置 SPF、DKIM 與 DMARC 防偽紀錄",
+          "6. 全公司每台 Windows/Mac 均已部署受託管的企業級防毒 / EDR",
+          "7. 若今晚 18:30 發生電郵遭劫持，IT 團隊能在 10 分鐘內建群、3 小時內完成阻斷"
+        ],
+        attack: [
+          { k:"A1", tm:"事前潛伏期", t:"前任IT商破產 + 終端裸奔", s:"零防毒/EDR、零交接文件", d:"前任IT服務商破產失聯，客戶對自身M365權限一無所知；全員電腦未裝任何防毒軟體。", tech:"缺乏終端防護導致竊密木馬毫無阻力，外包斷檔造成長期無人值守。", ctrl:"博迅 Managed IT（Business/Premium 標配託管 EDR + 資產清冊）。" },
+          { k:"A2", tm:"權限淪陷", t:"普通員工電腦失陷 → 超管被盜", s:"日常帳號錯誤綁定 Global Admin", d:"一名普通員工日常帳號被直接賦予 M365 超級管理員權限，電腦疑似遭攻破。", tech:"違反最小權限原則，終端失陷直接導致整個雲端租戶最高控制權旁落。", ctrl:"M365 CIS 評估強制剝離日常超管，建立無授權獨立雲端應急超管。" },
+          { k:"A3", tm:"防禦瓦解", t:"全租戶 MFA 被蓄意關閉", s:"客戶以為全員已開，實則全員關閉", d:"駭客利用竊取的超管權限進入後台，將全公司所有員工的 MFA 統一關閉。", tech:"缺乏條件式存取與告警監控，全員 MFA 被關閉竟無人察覺。", ctrl:"Entra ID 條件式存取強制 MFA + Managed Monitoring 季度複審。" },
+          { k:"A4", tm:"12月3日 08:00", t:"劫持老闆真實電郵對外群發", s:"早8點起對外群發數千封異常郵件", d:"自早晨 08:00 起，駭客控制老闆真實電郵，向陌生人與客戶瘋狂外發數千封郵件。", tech:"缺乏地理位置存取控制（Geo-IP）及異常登入攔截。", ctrl:"Geo-IP 條件式存取 + 異常登入自動阻斷 + 高管帳號重點保護。" },
+          { k:"A5", tm:"隱蔽持久化", t:"植入隱藏收件匣規則", s:"所有來信自動歸檔隱藏夾，老闆收不到信", d:"駭客設定惡意 Inbox Rule，將所有來信自動移至冷門隱藏資料夾。", tech:"典型 BEC 隱匿手法，讓受害者誤以為「電郵故障收不到信」。", ctrl:"Exchange 收件匣規則監控 + M365 CIS 基準定期深度掃描。" },
+          { k:"A6", tm:"次生災害", t:"商業商譽與客戶信任受損", s:"缺失 DKIM/DMARC，客戶陸續收到異常信", d:"下游客戶陸續收到來自老闆真實電郵的莫名郵件，多年商譽遭受重創。", tech:"網域缺失 DKIM/DMARC，無法防仿冒且面臨遭全球反垃圾組織封鎖風險。", ctrl:"SPF / DKIM / DMARC 強制配置 + Premium 標配 DMARC 與郵件安全。" }
+        ],
+        defense: [
+          { k:"R1", tm:"18:30–18:40", t:"定性嚴重事件 + 10分鐘建群", s:"先止血不談費用，資深顧問無縫接入", d:"第一時間定性為嚴重資安事件，暫不談合約費用，10分鐘建立博迅應急群組。", tech:"P1 安全應急鐵律：黃金第一小時優先阻斷損失擴散。", ctrl:"博迅 Managed IT 書面 SLA：Premium 提供 24×7 15分鐘極速回應。" },
+          { k:"R2", tm:"18:40–18:50", t:"外部 DNS 網域快速反查", s:"確認 M365，識別 DKIM/DMARC 缺失但排除主因", d:"反查網域確認 M365 託管並發現 DKIM/DMARC 缺失，但判斷非收發癱瘓主因。", tech:"資深顧問排障定力：直奔 M365 後台權限核心。", ctrl:"M365 CIS 評估全面覆蓋 Exchange Online 與全部網域防偽紀錄。" },
+          { k:"R3", tm:"18:50–20:00", t:"1小時溯源奪回超管後台", s:"定位影子超管員工，簡訊驗證突破登入", d:"零交接文件下排查1個多小時锁定普通員工掛超管，以簡訊驗證突破登入。", tech:"暴露中小企業最致命盲區：核心數位鑰匙無自主備份。", ctrl:"博迅標準交付：100% 客戶自有的架構文件與資產清冊。" },
+          { k:"R4", tm:"20:00–20:35", t:"全員重設密碼 + 強啟MFA + 權限剝離", s:"三大硬核阻斷動作斬斷駭客控制通道", d:"全員強制重設密碼、強制恢復並重綁 MFA、剝離普通員工超管並新建無授權獨立超管。", tech:"零信任應急隔離，切斷失陷終端與最高管理權的綁定。", ctrl:"Hardening & Compliance 服務：依 CIS 基準加固至 Secure Score 80+。" },
+          { k:"R5", tm:"20:35–21:05", t:"Message Trace 鑑識與封禁核查", s:"鎖定 08:00 起數千封異常外發，查自動轉發與封禁", d:"還原早8點起數千封異常外發並截圖核實，確認無自動轉發且微軟尚未封禁發件。", tech:"精準界定受損範圍，確認網域發件信譽尚可挽回。", ctrl:"Managed IT 持續監控 + Defender 異常外發告警聯動。" },
+          { k:"R6", tm:"21:05–21:30", t:"清除隱藏歸檔規則，3小時恢復", s:"找回隱藏夾全部業務郵件，收發驗證通過", d:"反查日誌確認收發正常，清除惡意自動歸檔規則，老闆找回全部重要來信。", tech:"完成3小時緊急閉環止血，向管理層完整揭露5大深層隱患。", ctrl:"立即啟動：Step 1 M365 CIS 評估（US$990，年底85折）→ Step 2 Managed IT 託管。" }
+        ],
+        gaps: [
+          ["1. 網域與電郵防偽", "缺失 DKIM 與 DMARC 紀錄", "極易遭仿冒釣魚，網域面臨封鎖風險", "M365 CIS 評估 + Managed IT Premium（含 DMARC）"],
+          ["2. 租戶治理與主權", "未做規範實名與管理清冊，商破產即失控", "緊急時刻連自家雲端最高權限都找不回", "Managed IT（客戶自有完整資產清冊與文件）"],
+          ["3. 終端安全防護", "全員電腦零防護，連基礎防毒軟體皆無", "單點中招即可直接演變為全租戶淪陷", "Managed IT Business/Premium（標配託管 EDR）"],
+          ["4. M365 雲端基線", "零條件式存取、零地理圍欄、員工掛超管、零DLP", "從任意單點切入均可長驅直入奪取全局權", "M365 CIS 基準評估（US$450起）+ Hardening 加固"],
+          ["5. 外包監督與應急", "無專職IT，無法評估服務商能力與應急預案", "平時看似省錢，出事時才發現毫無防線", "博迅 Managed IT（Business HK$295 / Premium HK$430）"]
+        ]
+      },
+      en: {
+        brandTitle: "Brocent · Senior Security Consultant Field Whitepaper",
+        brandSub: "Desktop, Mobile Safari & WeChat Ready · 4-Language Interactive Edition",
+        heroBadge: "Live Incident Forensics · December 2026",
+        heroMeta: "Hong Kong SMB (<20 Users) · Live Pricing Verified on brocent.com",
+        heroTitle: "Reclaiming Control in 3 Hours: A Brocent Senior Information Security Consultant's M365 Field Report",
+        heroLead: "At 18:30 HKT on December 3, a Hong Kong SMB called in crisis: their IT vendor had gone bankrupt, and the CEO's Microsoft 365 mailbox was hijacked to blast thousands of rogue emails while all incoming mail vanished. We paused all commercial talk, launched a war room in 10 minutes, and reclaimed full tenant control in 3 hours.",
+        kpi1L: "Client Profile", kpi1V: "<20 Staff · M365",
+        kpi2L: "Rogue Outbound", kpi2V: "08:00 · Thousands Sent",
+        kpi3L: "War Room Launch", kpi3V: "Within 10 Minutes",
+        kpi4L: "Full Containment", kpi4V: "3 Hours (18:30–21:30)",
+        sec1Title: "1. Dual-Track Forensics: 6-Stage Attack Chain vs. Our 3-Hour Containment Path",
+        sec1Sub: "Review the executive visual overview above, then click any node (A1–A6 / R1–R6) below to inspect technical root causes and baseline controls.",
+        atkTrack: "Adversary Attack & Persistence Path (Attack Kill Chain)",
+        defTrack: "Brocent 3-Hour Emergency Containment & Recovery Path",
+        clickTip: "Click any step card for forensic details",
+        pivotBanner: "▼ 18:30 HKT Emergency Call to Brocent — Contain First, Commercials Later ▼",
+        windowTag: "180 Minutes Total",
+        insL1: "Observed Event / Action Taken", insL2: "Technical Root Cause & Forensics", insL3: "Brocent Baseline Control",
+        atkTag: "Attack Stage", defTag: "Response Stage",
+        sec2Title: "2. Why APAC SMBs Under 20 Staff Only Discover Their Exposure When Crisis Strikes",
+        quoteTag: "Senior Security Consultant's Note",
+        quoteText: "“Three hours felt overwhelming to the client because cybersecurity isn't their core craft. For our team at Brocent, it is the disciplined execution of daily peak-time readiness. Yet emergency containment only stops the bleeding—reaching a true enterprise security baseline takes structured governance.”",
+        story: [
+          "As a Senior Information Security Consultant at Brocent, I immediately recognized this December 3 emergency call as an active Microsoft 365 Account Takeover (ATO) and Business Email Compromise (BEC). I told the client to put contracts and fees completely aside so we could stop the damage first.",
+          "Across Hong Kong, Mainland China, Taiwan, Japan, and Singapore, businesses with fewer than 20 employees form the backbone of commerce. Without an in-house IT lead, founders judge IT vendors by basic uptime—with no way to verify whether least-privilege controls, MFA enforcement, or endpoint protection were ever configured.",
+          "For an SMB, the deepest wound isn't just lost data—it is watching years of hard-won market reputation erode as trusted clients receive fraudulent emails from the CEO's real corporate address."
+        ],
+        facts: [
+          "• Verified Pricing: Live-checked on brocent.com on Dec 4, 2026",
+          "• Client Confidentiality: Fully anonymized per Brocent policy",
+          "• Certification: Brocent is ISO/IEC 27001:2022 certified",
+          "• Global Footprint: Serving 100+ countries since 2007"
+        ],
+        sec3Title: "3. Five Deep Systemic Security Gaps Uncovered After Containment",
+        sec3Sub: "Restoring email only treated the symptom; these five baseline omissions allowed the breach to succeed.",
+        th1: "Security Domain", th2: "Gap Found Onsite", th3: "Business & Reputation Risk", th4: "Brocent Remediation",
+        sec4Title: "4. Brocent Two-Step Governance Roadmap & Verified Live Pricing (Dec 2026)",
+        sec4Sub: "Step 1 establishes full CIS visibility; Step 2 sustains protection with transparent per-user Managed IT plans (all prices excl. local tax).",
+        s1Badge: "STEP 1 · VISIBILITY FIRST",
+        s1Title: "Brocent Microsoft 365 CIS Benchmark Audit",
+        s1Desc: "Reviewed by Jack Zhang, CISSP & Rogue Yu, CISSP. Covers full CIS Level 1 & 2 (including manual controls Secure Score misses) via 15-minute read-only consent—no passwords shared, no mail/files read. Written report, fix roadmap & cyber-insurance evidence pack in 5–7 business days.",
+        pBand: "User Band", pList: "List Price", pPromo: "15% Off (YE26-M365AUDIT)",
+        s1Foot: "Year-end discount valid through Dec 31, 2026. Optional Managed Monitoring: US$6.00–$10.00/user/mo (quarterly re-audit). Hardening & Compliance to Secure Score 80+ quoted separately.",
+        s1Cta: "Explore M365 Audit →", s1Self: "Free 46-Question Self-Check",
+        s2Badge: "STEP 2 · ONGOING PROTECTION",
+        s2Title: "Brocent Managed IT Support Plans",
+        s2Desc: "Annual commitment billed monthly (no-commitment monthly ×1.2), no minimum users. Business adds Managed EDR, 50GB/user cloud backup, MFA & Conditional Access & 1 on-site visit/mo; Premium adds 24×7 15-min SLA, MDR, Managed Firewall, DMARC & PAM.",
+        mMarket: "Market (per user / mo)",
+        s2Foot: "Verified live on brocent.com/managed-it-support (valid through Dec 31, 2026). For a 15-person HK firm: Business is HK$4,425/mo; Premium is HK$6,450/mo.",
+        s2Cta: "Build Instant Managed IT Quote →",
+        chkTitle: "5. 60-Second Executive Self-Check: Are You Exposed to the Same Attack?",
+        chkSub: "Check every baseline control you can prove with evidence today:",
+        checks: [
+          "1. If our IT vendor vanished tomorrow, I hold our M365 Global Admin & DNS credentials",
+          "2. Our Global Admin role is strictly separated from everyday employee email accounts",
+          "3. I can export a report today proving MFA is enforced for 100% of users",
+          "4. Geo-IP Conditional Access blocks logins from countries where we don't operate",
+          "5. SPF, DKIM, and DMARC records are fully configured on every company domain",
+          "6. Every Windows & Mac endpoint runs managed enterprise Antivirus / EDR",
+          "7. If our CEO's mailbox is hijacked at 18:30 tonight, our IT team can mobilize in 10 mins and contain in 3 hours"
+        ],
+        attack: [
+          { k:"A1", tm:"Pre-Incident", t:"Vendor Collapse + Bare PCs", s:"Zero AV/EDR, zero handover docs", d:"Former IT vendor bankrupted and vanished; all company laptops had zero antivirus or EDR.", tech:"Unprotected endpoints invite infostealers; vendor bankruptcy left zero monitoring.", ctrl:"Brocent Managed IT (Managed EDR & complete asset register from Business tier)." },
+          { k:"A2", tm:"Privilege Breach", t:"Staff PC Hit → Global Admin Stolen", s:"Daily staff account held Global Admin", d:"An ordinary employee's everyday mailbox held Global Administrator privileges.", tech:"Severe Least-Privilege violation turned one endpoint breach into full tenant takeover.", ctrl:"M365 CIS Audit: strip daily admins, create dedicated unlicensed Break-Glass admin." },
+          { k:"A3", tm:"Defense Disabled", t:"Tenant-Wide MFA Turned Off", s:"Client thought MFA was on; all users off", d:"Attacker used stolen Global Admin access to disable MFA for every single employee.", tech:"No Conditional Access or audit alerting meant MFA removal went completely unnoticed.", ctrl:"Enforced Entra ID Conditional Access MFA + Managed Monitoring quarterly re-audit." },
+          { k:"A4", tm:"Dec 3 · 08:00", t:"CEO Mailbox Hijacked", s:"Thousands of rogue emails sent since 08:00", d:"Starting at 08:00 HKT, attacker blasted thousands of unauthorized emails from the CEO's real address.", tech:"Zero Geo-IP restrictions or risky sign-in blocking allowed unrestricted remote abuse.", ctrl:"Geo-IP Conditional Access + Identity Protection + VIP executive monitoring." },
+          { k:"A5", tm:"Stealth", t:"Hidden Inbox Rule Planted", s:"All incoming mail diverted to hidden folder", d:"Malicious Inbox Rule auto-archived every incoming message (including bounce-backs and client warnings).", tech:"Classic BEC evasion making the victim think 'email is broken' while maximizing dwell time.", ctrl:"Exchange Inbox Rule monitoring + scheduled CIS Benchmark security audits." },
+          { k:"A6", tm:"Fallout", t:"Brand & Client Trust Eroded", s:"Missing DKIM/DMARC; clients received rogue mail", d:"Downstream clients received suspicious emails from the CEO's real address, damaging credibility.", tech:"Missing DKIM/DMARC leaves the domain open to spoofing and RBL blacklisting.", ctrl:"Enforced SPF/DKIM/DMARC + Premium DMARC & Email Security." }
+        ],
+        defense: [
+          { k:"R1", tm:"18:30–18:40", t:"P1 Triage + 10-Min War Room", s:"Commercials paused; senior consultants live", d:"Classified immediately as a critical breach, deferred fee talk, mobilized war room in 10 minutes.", tech:"P1 IR discipline: eliminate commercial friction during the golden first hour.", ctrl:"Brocent Managed IT written SLA: 15-min 24×7 response on Premium." },
+          { k:"R2", tm:"18:40–18:50", t:"External DNS Reconnaissance", s:"M365 confirmed; DKIM/DMARC gap noted", d:"Reverse-checked domain confirming M365 and missing DKIM/DMARC, while ruling them out as root cause.", tech:"Experienced triage avoided wasting precious time on DNS while the attacker remained inside.", ctrl:"M365 CIS Audit systematically inspects Exchange Online & all domain auth records." },
+          { k:"R3", tm:"18:50–20:00", t:"1-Hour Admin Forensics & SMS", s:"Located shadow admin; recovered via SMS", d:"Traced admin ownership for over an hour with zero docs, found staff Global Admin, broke in via SMS.", tech:"Exposes SMBs' #1 governance risk: losing cloud sovereignty when a vendor disappears.", ctrl:"Brocent standard: 100% customer-owned architecture docs & credentials." },
+          { k:"R4", tm:"20:00–20:35", t:"Passwords, MFA & Admin Lock", s:"Three decisive actions severed attacker access", d:"Forced password resets for all staff, re-enabled & enforced MFA tenant-wide, created unlicensed Global Admin.", tech:"Zero-Trust containment: killed active sessions and decoupled root privileges from endpoints.", ctrl:"Hardening & Compliance: elevates tenant to Secure Score 80+." },
+          { k:"R5", tm:"20:35–21:05", t:"Message Trace & Block Check", s:"Verified thousands of rogue emails; checked blocks", d:"Exchange Message Trace proved mass outbound abuse from 08:00; verified no forwarding and no Microsoft block.", tech:"Defined exact blast radius for client notices and confirmed outbound reputation was recoverable.", ctrl:"Continuous Managed IT monitoring + Defender outbound anomaly alerts." },
+          { k:"R6", tm:"21:05–21:30", t:"Hidden Rule Purged & Restored", s:"Recovered all missing business mail in 3 hours", d:"Confirmed delivery via logs, purged hidden auto-archive rule, recovered all business mail, verified send/receive.", tech:"Closed acute containment in 3 hours and briefed leadership on 5 systemic gaps.", ctrl:"Next Step: M365 CIS Audit (US$990, 15% off) → Brocent Managed IT Support." }
+        ],
+        gaps: [
+          ["1. Domain & Email Auth", "Missing DKIM & DMARC records", "Spoofing abuse & RBL blacklisting risk", "M365 CIS Audit + Managed IT Premium (DMARC)"],
+          ["2. Tenant Sovereignty", "Unverified governance; zero vendor handover", "Loss of root control when vendor collapses", "Managed IT (100% Customer-Owned Docs & Register)"],
+          ["3. Endpoint Protection", "Zero antivirus or EDR on any company PC", "Single endpoint click compromises full cloud", "Managed IT Business/Premium (Managed EDR)"],
+          ["4. M365 Cloud Baseline", "No Conditional Access, Geo-IP, PAM or DLP", "Wide-open attack surface across tenant", "M365 CIS Audit (from US$450) + Hardening 80+"],
+          ["5. Vendor & IR Readiness", "No in-house IT; unable to vet vendor security", "Invisible risk buildup until breach hits trust", "Brocent Managed IT (Business HK$295 / Premium HK$430)"]
+        ]
+      },
+      ja: {
+        brandTitle: "博迅 Brocent · シニアセキュリティコンサルタント実戦白書",
+        brandSub: "PC・スマホ Safari・WeChat で直接閲覧可能 · 4言語インタラクティブ版",
+        heroBadge: "緊急対応現場実録 · 2026年12月",
+        heroMeta: "香港中小企業 (<20名) · 料金は brocent.com 検証済み",
+        heroTitle: "3時間で主導権を奪還：博迅シニア情報セキュリティコンサルタントの M365 実戦検証",
+        heroLead: "12月3日18:30、前ITベンダー倒産の最中に代表者のM365メールが乗っ取られ数千通の不正送信と受信不能が発生。契約協議を保留し10分で緊急体制を確立、3時間で完全復旧した全記録。",
+        kpi1L: "企業規模・環境", kpi1V: "<20名 · M365",
+        kpi2L: "不正送信開始", kpi2V: "08:00 · 数千通",
+        kpi3L: "緊急体制構築", kpi3V: "10分以内に稼働",
+        kpi4L: "完全遮断・復旧", kpi4V: "3時間 (18:30–21:30)",
+        sec1Title: "1. 攻防2トラック全景：6段階の侵入経路 vs. 3時間の緊急遮断プロセス",
+        sec1Sub: "上部の高解像度図解と合わせ、下部カード（A1–A6 / R1–R6）をクリックして技術詳細を確認できます。",
+        atkTrack: "攻撃者による侵入・永続化経路（Attack Kill Chain）",
+        defTrack: "博迅 3時間緊急遮断・制御権奪還プロセス",
+        clickTip: "各カードをクリックして詳細分析を表示",
+        pivotBanner: "▼ 18:30 HKT 博迅へ緊急通報 — 契約より被害遮断を最優先 ▼",
+        windowTag: "総所要時間 180分",
+        insL1: "現場事象 / 実施アクション", insL2: "技術的根本原因と検証", insL3: "博迅の長期防御対策",
+        atkTag: "攻撃フェーズ", defTag: "遮断フェーズ",
+        sec2Title: "2. なぜ20名未満の中小企業は、有事の瞬間に初めて無防備さに気づくのか",
+        quoteTag: "博迅シニア情報セキュリティコンサルタント所感",
+        quoteText: "「3時間はお客様にとって非常に長く困難な時間でしたが、私たち博迅にとっては日々のピークタイム対応の積み重ねです。しかし応急処置はあくまで出発点であり、真のセキュリティベースライン構築こそが不可欠です。」",
+        story: [
+          "私は博迅（Brocent）のシニア情報セキュリティコンサルタントです。12月3日夜の緊急通報を受けた瞬間、重大なアカウント侵害と断定し、費用協議を一切後回しにして即座に遮断対応に入りました。",
+          "日本、香港、シンガポール、台湾、中国本土において20名未満の中小企業は専任ITを持たず、ベンダーのセキュリティ設定品質を平時に見極める手段がありません。",
+          "そして中小企業にとって最も深刻なのは単なるデータ消失以上に、長年築いた取引先からの信頼と企業ブランドが静かに毀損されることです。"
+        ],
+        facts: [
+          "• 料金検証：2026年12月4日 brocent.com にて最新確認済み",
+          "• 機密保護：顧客名・ドメインは厳格に匿名化",
+          "• 認証取得：ISO/IEC 27001:2022 認証取得済み",
+          "• 実績：2007年より世界100以上の国と地域を支援"
+        ],
+        sec3Title: "3. 復旧後に露呈した5つの構造的セキュリティ欠陥",
+        sec3Sub: "送受信復旧は表面的な処置に過ぎず、以下の5つの欠如が侵害を許した真因です。",
+        th1: "セキュリティ領域", th2: "現場で発覚した欠陥", th3: "事業・信用リスク", th4: "対応する博迅ソリューション",
+        sec4Title: "4. 博迅の2段階ガバナンスと検証済み公式料金（brocent.com 2026-12 確認）",
+        sec4Sub: "まずCIS評価で現状を可視化し、次にマネージドITで継続防御を確立します（全料金税抜）。",
+        s1Badge: "STEP 1 · 現状の可視化",
+        s1Title: "博迅 Microsoft 365 CIS セキュリティ基準評価",
+        s1Desc: "CISSP保有専門家（Jack Zhang & Rogue Yu）監修。無料Secure Scoreでは見えない手動項目を含むCIS Level 1 & 2を15分の読み取り専用同意のみで診断（パスワード不要・本文非閲覧）。5〜7営業日で報告書とサイバー保険向けエビデンスを納品。",
+        pBand: "ユーザー規模", pList: "標準固定料金", pPromo: "年末15%引 (YE26-M365AUDIT)",
+        s1Foot: "年末割引は2026年12月31日まで。継続監視（Managed Monitoring）：US$6.00–$10.00/名/月（四半期再監査付）。",
+        s1Cta: "M365 評価の詳細を見る →", s1Self: "無料46問自己診断",
+        s2Badge: "STEP 2 · 継続的な防御体制",
+        s2Title: "博迅 Managed IT 運用代行プラン",
+        s2Desc: "年間契約・月次請求（契約期間なし月払いは×1.2）・最低人数なし。BusinessでマネージドEDR・50GBバックアップ・MFA/条件付きアクセス・月1回訪問を標準装備；Premiumで24×7・15分応答・MDR・FW・DMARC・特権管理を完備。",
+        mMarket: "対象市場（1名月額）",
+        s2Foot: "brocent.com/managed-it-support にて検証済み（2026年12月31日まで有効）。日本拠点は月額 ¥5,500 / ¥8,300 / ¥12,100。",
+        s2Cta: "Managed IT オンライン見積り →",
+        chkTitle: "5. 経営者向け60秒セルフチェック：自社は同じリスクに晒されていませんか？",
+        chkSub: "今日すぐに根拠を示せる対策にチェックを入れてください：",
+        checks: [
+          "1. 現ITベンダーが明日倒産しても、M365グローバル管理者とDNS権限を自社で保持している",
+          "2. グローバル管理者権限は一般社員の日常業務アカウントと完全に分離されている",
+          "3. 全社員のMFAが強制有効であることを今すぐレポート出力して証明できる",
+          "4. 取引のない海外からのログインを自動遮断する国別制限（Geo-IP）を設定済み",
+          "5. 自社ドメインすべてに SPF・DKIM・DMARC が適切に設定されている",
+          "6. 全社のWindows・Mac端末に管理型アンチウイルス／EDRが導入されている",
+          "7. 今夜18:30に社長メールが乗っ取られても、10分で体制構築・3時間で遮断できる"
+        ],
+        attack: [
+          { k:"A1", tm:"事前潜伏期", t:"前ベンダー倒産 + 無防備端末", s:"AV/EDRゼロ・資料ゼロ", d:"前ITベンダーが倒産・音信不通。全社PCにウイルス対策ソフト未導入。", tech:"無防備端末からの情報窃取とベンダー不在による無監視状態が重なった。", ctrl:"博迅 Managed IT（Business/Premium でマネージドEDR＋資産台帳標準）。" },
+          { k:"A2", tm:"権限奪取", t:"一般社員端末侵害 → 超管流出", s:"日常アカウントにGlobal Admin付与", d:"一般社員の通常業務メールにグローバル管理者権限が付与されていた。", tech:"最小権限違反により、端末1台の侵害がテナント全体の乗っ取りに直結。", ctrl:"M365 CIS 評価で特権を分離し、ライセンス不要の専用管理者を作成。" },
+          { k:"A3", tm:"防御無効化", t:"全社員MFAを意図的にオフ", s:"有効のはずが全員分無効状態", d:"奪取した管理者権限で全社員のMFAが意図的に無効化されていた。", tech:"条件付きアクセスや監査アラート未設定により変更が全く検知されなかった。", ctrl:"Entra ID 条件付きアクセス強制MFA＋四半期再監査（Managed Monitoring）。" },
+          { k:"A4", tm:"12月3日 08:00", t:"代表者メール乗っ取り・大量送信", s:"朝8時より数千通の不正送信", d:"朝8時から代表者の正規メールで取引先や不特定宛先へ数千通を一斉送信。", tech:"地域制限（Geo-IP）やリスクベース認証が一切未設定だった。", ctrl:"Geo-IP 条件付きアクセス＋不審サインイン自動ブロック。" },
+          { k:"A5", tm:"隠蔽潜伏", t:"悪意ある隠し受信規則を設置", s:"全受信を隠しフォルダへ自動隔離", d:"バウンス通知や取引先警告を含む全受信メールを隠しフォルダへ移動。", tech:"典型的なBEC隠蔽手口。「受信障害」と誤認させ発覚を遅らせる狙い。", ctrl:"Exchange 受信トレイ規則監視＋CISベンチマーク定期監査。" },
+          { k:"A6", tm:"二次被害", t:"企業信用・ブランドの毀損", s:"DKIM/DMARC未設定・取引先へ拡散", d:"取引先に代表者名義の不審メールが届き、長年築いた信頼が損なわれた。", tech:"DKIM/DMARC未設定でなりすまし防御がなくブラックリスト化の危機。", ctrl:"SPF/DKIM/DMARC完全実装＋Premium標準のDMARC・メール防御。" }
+        ],
+        defense: [
+          { k:"R1", tm:"18:30–18:40", t:"重大判定＋10分で緊急群構築", s:"費用協議保留・シニア技術者即合流", d:"即座に重大インシデントと判定し費用を後回しに。10分で緊急チャット群を開設。", tech:"P1緊急対応の鉄則：商務手続きの遅延を排除し初動を最大化。", ctrl:"博迅 Managed IT 書面SLA：Premium は 24×7・15分応答。" },
+          { k:"R2", tm:"18:40–18:50", t:"外部DNS迅速診断", s:"M365確認・DKIM欠如検出つつ真因切分", d:"ドメイン逆引きでM365とDKIM/DMARC欠如を確認、真因は別と判断し管理画面へ直行。", tech:"的確なトリアージで初動の浪費を回避。", ctrl:"M365 CIS 評価でExchange Onlineとドメイン認証を網羅診断。" },
+          { k:"R3", tm:"18:50–20:00", t:"1時間の権限追跡・SMS突破", s:"隠れ管理者を特定し管理画面へログイン", d:"資料ゼロから1時間以上かけて隠れ管理者を特定。SMS認証へ切替えログイン成功。", tech:"中小企業最大の弱点である「権限ブラックボックス化」を実証。", ctrl:"博迅標準：構成ドキュメント・認証情報は100%お客様帰属。" },
+          { k:"R4", tm:"20:00–20:35", t:"全員PWリセット・MFA強制・分離", s:"3大遮断措置で攻撃者の経路を切断", d:"全社員PW強制変更、MFA全員再強制、一般社員の管理者剥奪と無課金専用管理者作成。", tech:"ゼロトラスト封じ込めにより侵害端末と特権を完全分離。", ctrl:"Hardening & Compliance：CIS基準に基づきセキュアスコア80+へ強化。" },
+          { k:"R5", tm:"20:35–21:05", t:"メール追跡検証と制限確認", s:"朝8時からの不正送信を立証・ブロック確認", d:"Message Traceで数千通の不正送信をスクリーンショット確認。自動転送・制限なしを確認。", tech:"客観的な被害範囲を特定し、取引先対応の根拠を確保。", ctrl:"Managed IT継続監視＋Defender異常送信アラート連携。" },
+          { k:"R6", tm:"21:05–21:30", t:"隠し規則除去・3時間で完全復旧", s:"重要メールを全件回収し送受信検証完了", d:"正常受信をログで確認後、隠し自動移動ルールを発見・削除。重要メールを全回収。", tech:"3時間で応急収束を完了し、5つの構造欠陥を経営層へ報告。", ctrl:"次のステップ：M365 CIS 評価（US$990・年末15%引）→ Managed IT。" }
+        ],
+        gaps: [
+          ["1. ドメイン・メール認証", "DKIM・DMARC未設定", "なりすまし悪用・ブラックリスト化リスク", "M365 CIS 評価 + Managed IT Premium（DMARC付）"],
+          ["2. テナント所有権・統制", "管理台帳ゼロ、ベンダー倒産で制御不能", "有事に自社のクラウド権限を喪失", "Managed IT（100%お客様帰属の資産台帳）"],
+          ["3. エンドポイント防御", "全PCにウイルス対策ソフト未導入", "1台感染から全クラウド乗っ取りへ直結", "Managed IT Business/Premium（マネージドEDR）"],
+          ["4. M365 クラウド基準", "条件付きアクセス・地域制限・DLPすべてゼロ", "あらゆる経路から侵入可能な無防備状態", "M365 CIS 評価（US$450〜）+ 80+強化"],
+          ["5. ベンダー監督・緊急対応", "専任IT不在、設定漏れを見抜く術なし", "有事まで防御ゼロに気づけない構造", "博迅 Managed IT（日本 ¥8,300 / ¥12,100）"]
+        ]
+      }
+    };
+
+    let lang = 'zh', track = 'attack', idx = 0;
+    let checked = [false, false, false, false, false, false, false];
+
+    function render() {
+      const t = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (t[k]) el.textContent = t[k];
+      });
+
+      document.getElementById('atk-grid').innerHTML = t.attack.map((x, i) => `
+        <button onclick="pick('attack',${i})" class="node-btn text-left p-3.5 rounded-xl bg-white border border-zinc-200 cursor-pointer ${track==='attack'&&idx===i?'active-red':''}">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="px-2 py-0.5 rounded bg-red-100 text-red-700 font-bold">${x.k}</span>
+            <span class="font-mono text-zinc-400">${x.tm}</span>
+          </div>
+          <div class="text-sm font-bold text-zinc-900">${x.t}</div>
+          <div class="text-xs text-zinc-500 mt-0.5">${x.s}</div>
+        </button>
+      `).join('');
+
+      document.getElementById('def-grid').innerHTML = t.defense.map((x, i) => `
+        <button onclick="pick('defense',${i})" class="node-btn text-left p-3.5 rounded-xl bg-white border border-zinc-200 cursor-pointer ${track==='defense'&&idx===i?'active-green':''}">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800 font-bold">${x.k}</span>
+            <span class="font-mono text-zinc-400">${x.tm}</span>
+          </div>
+          <div class="text-sm font-bold text-zinc-900">${x.t}</div>
+          <div class="text-xs text-zinc-500 mt-0.5">${x.s}</div>
+        </button>
+      `).join('');
+
+      const item = t[track][idx];
+      const badge = document.getElementById('ins-badge');
+      if (track === 'attack') {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700';
+        badge.textContent = `${t.atkTag} ${item.k}`;
+      } else {
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800';
+        badge.textContent = `${t.defTag} ${item.k}`;
+      }
+      document.getElementById('ins-title').textContent = item.t;
+      document.getElementById('ins-time').textContent = item.tm;
+      document.getElementById('ins-desc').textContent = item.d;
+      document.getElementById('ins-tech').textContent = item.tech;
+      document.getElementById('ins-ctrl').textContent = item.ctrl;
+
+      document.getElementById('story-blocks').innerHTML = t.story.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('sidebar-facts').innerHTML = t.facts.map(f => `<div>${f}</div>`).join('');
+
+      document.getElementById('gaps-tbody').innerHTML = t.gaps.map(r => `
+        <tr>
+          <td class="py-3 px-4 font-bold text-zinc-900 whitespace-nowrap">${r[0]}</td>
+          <td class="py-3 px-4 text-zinc-600">${r[1]}</td>
+          <td class="py-3 px-4 text-red-700 font-medium">${r[2]}</td>
+          <td class="py-3 px-4 text-teal-800 font-semibold">${r[3]}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('chk-list').innerHTML = t.checks.map((label, i) => `
+        <label class="flex items-start gap-2.5 p-3 rounded-lg bg-white border ${checked[i]?'border-teal-600 bg-teal-50/40':'border-zinc-200'} cursor-pointer text-xs sm:text-sm">
+          <input type="checkbox" ${checked[i]?'checked':''} onchange="toggleChk(${i})" class="mt-0.5 accent-teal-700 w-4 h-4 shrink-0" />
+          <span class="text-zinc-800">${label}</span>
+        </label>
+      `).join('');
+
+      const score = checked.filter(Boolean).length;
+      const scoreEl = document.getElementById('chk-score');
+      if (score >= 6) {
+        scoreEl.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold border border-teal-300 bg-teal-50 text-teal-800';
+        scoreEl.textContent = `${score}/7 · ${lang==='en'?'Strong Baseline':lang==='ja'?'良好なベースライン':'基线良好'}`;
+      } else if (score >= 4) {
+        scoreEl.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold border border-amber-300 bg-amber-50 text-amber-800';
+        scoreEl.textContent = `${score}/7 · ${lang==='en'?'Medium Exposure':lang==='ja'?'中程度のリスク':'存在明显缺口'}`;
+      } else {
+        scoreEl.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold border border-red-300 bg-red-50 text-red-700';
+        scoreEl.textContent = `${score}/7 · ${lang==='en'?'High Risk (Audit Urgent)':lang==='ja'?'高リスク（早急な診断推奨）':'高危暴露（建议尽快评估）'}`;
+      }
+    }
+
+    function setLang(l) {
+      lang = l;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn-' + l).classList.add('active');
+      render();
+    }
+    function pick(t, i) { track = t; idx = i; render(); }
+    function toggleChk(i) { checked[i] = !checked[i]; render(); }
+    render();
+  </script>
+</body>
+</html>
