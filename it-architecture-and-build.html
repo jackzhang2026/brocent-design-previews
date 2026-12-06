@@ -89,35 +89,54 @@
       </div>
     </section>
 
-    <!-- S3: DUAL SCENARIO SWITCHER (OFFICE vs FACTORY) -->
+    <!-- S3: DUAL SCENARIO SWITCHER (OFFICE vs FACTORY) — 99/100 BALANCED BENTO -->
     <section class="border-b border-zinc-200 bg-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-6">
-        <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 pb-5 border-b border-zinc-200">
           <div class="max-w-2xl">
             <p class="text-xs mono uppercase tracking-widest text-teal-700 font-semibold">S3 · DUAL ENVIRONMENT BLUEPRINT</p>
-            <h2 class="mt-1 text-xl sm:text-2xl font-bold tracking-tight" data-i18n="s3Title"></h2>
+            <h2 class="mt-1.5 text-xl sm:text-2xl font-bold tracking-tight text-zinc-950" data-i18n="s3Title"></h2>
           </div>
-          <div class="inline-flex border border-zinc-300 bg-zinc-100 p-1">
-            <button id="sc-office" onclick="setScenario('office')" class="px-4 py-2 text-xs font-semibold bg-zinc-950 text-white" data-i18n="tabOffice"></button>
-            <button id="sc-factory" onclick="setScenario('factory')" class="px-4 py-2 text-xs font-semibold text-zinc-600 hover:text-zinc-950" data-i18n="tabFactory"></button>
+          <div class="inline-flex border border-zinc-950 bg-white p-1" role="tablist">
+            <button id="sc-office" onclick="setScenario('office')" class="px-4 py-2 text-xs font-semibold bg-zinc-950 text-white transition" data-i18n="tabOffice"></button>
+            <button id="sc-factory" onclick="setScenario('factory')" class="px-4 py-2 text-xs font-semibold text-zinc-700 hover:text-zinc-950 transition" data-i18n="tabFactory"></button>
           </div>
         </div>
-        <div class="grid lg:grid-cols-12 gap-6 items-start">
-          <div id="scenario-cards" class="lg:col-span-7 grid sm:grid-cols-2 gap-4"></div>
-          <div class="lg:col-span-5 grid grid-cols-2 gap-3" id="scenario-photos"></div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Left 7 cols: Spec KPI Strip + 2x2 Engineering Spec Cards + Acceptance Footer -->
+          <div class="lg:col-span-7 flex flex-col justify-between gap-4">
+            <div id="scenario-kpis" class="grid grid-cols-3 bg-zinc-950 text-white divide-x divide-zinc-800 border border-zinc-950"></div>
+            <div id="scenario-cards" class="grid sm:grid-cols-2 gap-4 flex-1"></div>
+            <div id="scenario-footer" class="px-4 py-3 bg-teal-50/70 border border-teal-200 flex flex-wrap items-center justify-between gap-2 text-xs text-teal-950"></div>
+          </div>
+
+          <!-- Right 5 cols: 1 Large Featured Photo + 2 Clean Supporting Photos (Zero Orphans) -->
+          <div class="lg:col-span-5 flex flex-col gap-3" id="scenario-photos"></div>
         </div>
       </div>
     </section>
 
-    <!-- S4: 7-STAGE TURNKEY LIFECYCLE -->
+    <!-- S4: 7-STAGE TURNKEY LIFECYCLE — 99/100 CONNECTED STEPPER & ENGINEERING DOSSIER -->
     <section id="lifecycle" class="border-b border-zinc-200 bg-zinc-50">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-6">
-        <div>
-          <p class="text-xs mono uppercase tracking-widest text-teal-700 font-semibold">S4 · 7-STAGE EPC LIFECYCLE</p>
-          <h2 class="mt-1 text-xl sm:text-2xl font-bold tracking-tight" data-i18n="s4Title"></h2>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-7">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <p class="text-xs mono uppercase tracking-widest text-teal-700 font-semibold">S4 · 7-STAGE EPC LIFECYCLE</p>
+            <h2 class="mt-1.5 text-xl sm:text-2xl font-bold tracking-tight text-zinc-950" data-i18n="s4Title"></h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="stepStage(-1)" class="px-3 py-1.5 border border-zinc-300 bg-white text-xs font-medium hover:border-zinc-950 transition">← 上一步</button>
+            <span id="stage-counter" class="mono text-xs text-zinc-500 px-1">01 / 07</span>
+            <button onclick="stepStage(1)" class="px-3 py-1.5 border border-zinc-300 bg-white text-xs font-medium hover:border-zinc-950 transition">下一步 →</button>
+          </div>
         </div>
-        <div id="stage-tabs" class="flex overflow-x-auto gap-2 pb-1"></div>
-        <div id="stage-panel" class="grid lg:grid-cols-12 gap-6 border border-zinc-300 bg-white p-5 sm:p-6"></div>
+
+        <!-- Connected 7-step progress rail -->
+        <div id="stage-tabs" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2"></div>
+
+        <!-- Rich Engineering Work-Package Dossier -->
+        <div id="stage-panel" class="grid lg:grid-cols-12 border-2 border-zinc-950 bg-white shadow-sm overflow-hidden"></div>
       </div>
     </section>
 
@@ -375,43 +394,53 @@
 
     const SCENARIOS = {
       office: {
-        cards: [
-          { k: "01 · 综合布线与高标准机房", v: "架空地板 Cat6A 万兆铜缆、冷热通道机柜布局、APC 双路 UPS 电源与温湿度/水浸动环监控。" },
-          { k: "02 · 高密 Wi-Fi 6E/7 与无线勘测", v: "Ekahau 3D 预测建模 + 竣工实测，确保开放工位、大型会议室无感漫游及办公/访客/IoT VLAN 隔离。" },
-          { k: "03 · 门禁考勤与合规视频监控", v: "前台与机房 HID/人脸门禁（支持对接 HR 系统自动赋权/撤权）、出入口高清 IP CCTV 与合规划留存。" },
-          { k: "04 · 智能会议室与工位 EUC", v: "Teams / Google Meet 董事会级音视频系统（AVIXA CTS 标准）、会议室门牌屏及工位双屏底座开箱即用。" }
+        kpis: [
+          { v: "Cat6A 10G", l: "ISO 11801 综合布线" },
+          { v: "≤ -65 dBm", l: "Ekahau 办公室漫游" },
+          { v: "4 – 8 周", l: "装修并行交钥匙周期" }
         ],
-        photos: [
-          { src: "./assets/turnkey-build/brocent-office-fitout-blueprint.webp", cap: "新办公室弱电点位与机房施工图纸会审" },
-          { src: "./assets/turnkey-build/case-office-ap-plan.webp", cap: "Ekahau 办公室无线热力图与 AP 点位设计" },
-          { src: "./assets/turnkey-build/brocent-office-day1-dual-monitors.webp", cap: "工位双屏 EUC 预装与 Day-1 交付实拍" },
-          { src: "./assets/turnkey-build/real-cisco-aruba-rack.webp", cap: "Cisco / Aruba 核心交换与防火墙机柜理线" }
+        footer: "验收基准：100% Fluke DSX-8000 点位认证 · Ekahau 实测热力图 · 符合 SFC / MAS 机房物理隔离审计",
+        cards: [
+          { tag: "ISO 11801", k: "01 · 综合布线与高标准机房", pts: ["架空地板 Cat6A 万兆铜缆与冷热机柜布局", "APC 双路 UPS 电源 + 温湿度/水浸 7×24 动环"] },
+          { tag: "Ekahau 3D", k: "02 · 高密 Wi-Fi 6E/7 无感漫游", pts: ["开放工位与大会议室 3D 射频预测与实测验收", "办公网 / 访客网 / IoT 独立 VLAN 安全隔离"] },
+          { tag: "HID / OSDP", k: "03 · 门禁考勤与合规视频监控", pts: ["前台与机房刷卡/人脸门禁，联动 HR 自动赋权", "出入口与机房高清 IP CCTV 覆盖图与合规留存"] },
+          { tag: "AVIXA CTS", k: "04 · 智能会议室与工位 EUC", pts: ["Teams / Meet 董事会级音视频与门牌屏联调", "工位双屏底座、网络电话与云打印 Day-1 就绪"] }
+        ],
+        featuredPhoto: { src: "./assets/turnkey-build/brocent-office-day1-dual-monitors.webp", tag: "DAY-1 交付实拍", cap: "新总部工位双屏 EUC 与桌面隐蔽走线竣工实拍" },
+        subPhotos: [
+          { src: "./assets/turnkey-build/case-office-ap-plan.webp", cap: "Ekahau 办公室无线热力图设计" },
+          { src: "./assets/turnkey-build/real-cisco-aruba-rack.webp", cap: "核心交换与防火墙机柜竣工理线" }
         ]
       },
       factory: {
-        cards: [
-          { k: "01 · 跨栋铠装光纤与工业机柜", v: "跨车间/办公楼 OS2 单模万兆光纤环网冗余，车间 IP55 防尘防潮工业弱电机柜与工业级 PoE 交换机。" },
-          { k: "02 · 高空立体仓无线全覆盖", v: "8–15 米高空剪叉车吊装 + 货架窄巷道定向天线设计，保障扫码枪 PDA、叉车终端与 AGV 零掉线漫游。" },
-          { k: "03 · 周界安防、月台监控与道闸", v: "厂区周界红外/AI 越界报警摄像机、装卸货月台高清取证监控、人员翼闸与车辆车牌识别联动。" },
-          { k: "04 · IT / OT 网络安全隔离", v: "下一代防火墙严格切分办公网、ERP/WMS 业务网与产线 PLC/OT 设备网，满足跨国集团安全审计。" }
+        kpis: [
+          { v: "OS2 10G", l: "跨栋铠装光纤环网" },
+          { v: "IP55 防护", l: "车间防尘防潮机柜" },
+          { v: "8 – 15 m", l: "高空剪叉车定向 AP" }
         ],
-        photos: [
-          { src: "./assets/turnkey-build/real-greenfield-site.webp", cap: "厂房/园区毛坯土建阶段弱电桥架与管井巡检" },
-          { src: "./assets/turnkey-build/real-warehouse-lift.webp", cap: "高架立体仓剪叉车高空 AP 吊装作业实拍" },
-          { src: "./assets/turnkey-build/factory-ap-design.webp", cap: "大型厂房与高货架 Ekahau 无线覆盖建模" },
-          { src: "./assets/turnkey-build/real-commscope-pull.webp", cap: "康普工业级综合布线与光纤主干敷设" }
+        footer: "验收基准：光纤 OTDR 熔接损耗测试 · 高架窄巷道 PDA 漫游压测 · IT/OT 防火墙安全分区审计",
+        cards: [
+          { tag: "OS2 Fibre", k: "01 · 跨栋铠装光纤与工业机柜", pts: ["跨车间/办公楼单模万兆光纤双路由冗余环网", "IP55 防尘防潮工业机柜与宽温工业 PoE 交换机"] },
+          { tag: "High-Bay RF", k: "02 · 高空立体仓无线零掉线", pts: ["8–15 米高空剪叉车吊装与货架窄巷道定向天线", "保障扫码枪 PDA、叉车终端与 AGV 无缝漫游"] },
+          { tag: "AI CCTV", k: "03 · 周界安防、月台监控与道闸", pts: ["厂区周界红外/AI 越界告警与装卸月台高清取证", "员工翼闸考勤联动与园区车牌识别道闸系统"] },
+          { tag: "IT/OT Zero-Trust", k: "04 · 办公网与产线 OT 隔离", pts: ["下一代防火墙切分办公网、ERP/WMS 与 PLC 产线", "阻断勒索软件横向扩散，满足跨国总部安全审计"] }
+        ],
+        featuredPhoto: { src: "./assets/turnkey-build/real-warehouse-lift.webp", tag: "高空厂房实拍", cap: "高架立体仓剪叉车 12 米高空工业级 AP 吊装作业" },
+        subPhotos: [
+          { src: "./assets/turnkey-build/factory-ap-design.webp", cap: "高货架厂房 Ekahau 射频建模" },
+          { src: "./assets/turnkey-build/real-commscope-pull.webp", cap: "康普工业级光纤与桥架敷设" }
         ]
       }
     };
 
     const STAGES = [
-      { n: "01", name: "IT 规划", role: "vCIO + PMP 项目经理", deliv: "容量与并发测算、双运营商专线申请排期（提前 45–60 天）、分项预算估算表 (ROM BOM) 与总控进度表。", img: "./assets/turnkey-build/brocent-office-fitout-blueprint.webp" },
-      { n: "02", name: "架构设计", role: "RCDD 布线设计师 + CCNP 架构师", deliv: "全套 CAD 弱电点位图、机柜 U 位立面图、UPS 配电载荷表、Ekahau 3D 无线预测图、VLAN/防火墙安全架构图。", img: "./assets/turnkey-build/case-office-ap-plan.webp" },
-      { n: "03", name: "工程监理", role: "驻场 PMP 弱电监理工程师", deliv: "装修与机电总包（MEP）图纸会审、线管桥架隐蔽工程封板前签字验收、强弱电间距核查与施工周报。", img: "./assets/turnkey-build/real-greenfield-site.webp" },
-      { n: "04", name: "采购供货", role: "区域原厂授权供应链 + 预配置中心", deliv: "Cisco / Fortinet / Aruba / Dell / APC / HID 本地授权渠道供货、原厂保修序列号清单、离岸预配置中心预刷固件与贴标。", img: "./assets/turnkey-build/real-cisco-aruba-rack.webp" },
-      { n: "05", name: "综合布线", role: "BICSI 认证综合布线施工队", deliv: "Cat6A 铜缆端接理线、跨层/跨栋 OS2/OM4 光纤熔接、机房配线架标签化施工、100% 信息点位 Fluke DSX 认证测试报告。", img: "./assets/turnkey-build/real-commscope-pull.webp" },
-      { n: "06", name: "智能安防", role: "安防系统与 AVIXA CTS 音视频工程师", deliv: "无死角 IP CCTV 监控与 NVR/云存储策略、门禁考勤访客与消防联动测试、机房动环告警、Teams/Meet 会议室 AV 联调。", img: "./assets/turnkey-build/real-warehouse-lift.webp" },
-      { n: "07", name: "交钥匙移交", role: "PMP 项目经理 + Day-1 护航工程师", deliv: "全套竣工图 (As-Built CAD)、Ekahau 实测验收报告、CMDB 资产台账与密码信封移交、入驻首周 Hypercare 驻场支持及转入日常托管 IT。", img: "./assets/turnkey-build/brocent-new-server-room-apc-commissioning.webp" }
+      { n: "01", week: "第 1 周", name: "IT 规划", role: "vCIO + PMP 项目经理", goal: "锁定并发容量、双专线前置工期与整体预算边界，避免装修启动后临时加项。", items: ["人员密度、无线并发与机房热负荷容量测算", "双运营商专线申办启动（提前 45–60 天锁死工期）", "分项预算估算表 (ROM BOM) 与总控里程碑排期"], gate: "签字确认《IT 建设需求书》与专线申办回执", img: "./assets/turnkey-build/real-greenfield-site.webp", cap: "新址毛坯现场踏勘与弱电井路由评估" },
+      { n: "02", week: "第 1–2 周", name: "架构设计", role: "RCDD 布线师 + CCNP 架构师", goal: "将业务需求转化为可直接指导施工与招采的 CAD 图纸与网络蓝图。", items: ["全套 CAD 弱电点位图、机柜 U 位立面图与配电载荷表", "Ekahau 3D 办公室/厂房无线预测热力图与 AP 清单", "核心网络拓扑、VLAN/IP 规划与防火墙安全策略蓝图"], gate: "完成装修与机电顾问（MEP）图纸会审签认", img: "./assets/turnkey-build/brocent-office-fitout-blueprint.webp", cap: "现场 CAD 弱电点位与机房施工蓝图会审" },
+      { n: "03", week: "第 2–5 周", name: "工程监理", role: "驻场 PMP 弱电监理工程师", goal: "在天花与隔墙封板前严守施工工艺红线，彻底杜绝隐蔽工程偷工减料。", items: ["弱电桥架、预埋线管路由与强弱电安全间距核查", "封板前逐点隐蔽工程拍照留证与签字验收单", "施工周报、进度偏差预警与包商变更签证审核"], gate: "签署《隐蔽工程封板放行单》后装修方可封顶", img: "./assets/turnkey-build/drive-mep-wall-penetration.webp", cap: "封板前墙体穿管与机柜预留点位监理验收" },
+      { n: "04", week: "第 2–4 周", name: "采购供货", role: "授权供应链 + 离岸预配置中心", goal: "100% 原厂本地授权渠道直采，并在预配置中心提前刷好配置，压缩现场工期 30%+。", items: ["Cisco / Fortinet / Aruba / Dell / APC / HID 正版供货", "逐台核验原厂序列号与本地质保注册台账", "离岸预配置中心完成固件升级、策略灌装与端口贴标"], gate: "设备到货验收单与预配置通电自检报告", img: "./assets/turnkey-build/real-cisco-aruba-rack.webp", cap: "预配置中心上架预刷配置与端口标签校验" },
+      { n: "05", week: "第 3–5 周", name: "综合布线", role: "BICSI 认证综合布线施工队", goal: "严格按 ISO 11801 / TIA-568 标准完成铜缆、光纤与机房配线架工艺交付。", items: ["Cat6A 铜缆端接、跨层/跨栋 OS2 & OM4 光纤熔接", "机房配线架、盲板与高密度理线槽标准化标签施工", "100% 信息点位 Fluke DSX-8000 认证测试出证"], gate: "提交全点位 Fluke PASS 测试 PDF 报告", img: "./assets/turnkey-build/drive-patch-panel-3m.webp", cap: "3M Cat6 配线架标签与机柜理线工艺实拍" },
+      { n: "06", week: "第 5–6 周", name: "智能安防", role: "安防与 AVIXA CTS 音视频工程师", goal: "打通门禁、视频监控、机房动环与董事会会议室音视频系统联调。", items: ["IP CCTV 覆盖视角校准、NVR/云存储合规留存配置", "门禁考勤访客联动与消防断电自动开锁联动测试", "Teams / Meet 会议室拾音扩声、投屏与门牌屏联调"], gate: "安防消防联动记录与会议室 AV 逐间 UAT 验收", img: "./assets/turnkey-build/drive-access-control-server.webp", cap: "16 读卡器门禁控制器与双电源服务器背板调测" },
+      { n: "07", week: "第 6–7 周", name: "交钥匙移交", role: "PMP 项目经理 + Day-1 护航组", goal: "全网压测合格、文档资产透明移交，并驻场护航入驻首周零中断办公。", items: ["全套 As-Built 竣工 CAD 图纸与 Ekahau 实测热力图", "APC UPS 满载备电实测与 CMDB 资产/密码信封移交", "入驻首周 Hypercare 驻场支持，无缝转入日常托管 IT"], gate: "签署《交钥匙竣工验收单》正式启用", img: "./assets/turnkey-build/drive-apc-ups-runtime.webp", cap: "APC UPS 满电备电 2h 22m 竣工实测验证" }
     ];
 
     const SUBSYSTEMS = [
@@ -477,48 +506,107 @@
         const k = el.dataset.i18n;
         if (dict[k]) el.textContent = dict[k];
       });
+      const vk = l === "zh" ? "zh" : l === "zh-tw" ? "zhtw" : "en";
+      const vid = document.getElementById("preview-factory-vid");
+      const src = document.getElementById("preview-factory-src");
+      if (vid && src) {
+        vid.poster = `./assets/turnkey-build/factory-network-${vk}-cover.jpg`;
+        src.src = `./assets/turnkey-build/factory-network-${vk}.mp4`;
+        vid.load();
+      }
     }
 
     function setScenario(sc) {
       curScenario = sc;
-      document.getElementById("sc-office").className = "px-4 py-2 text-xs font-semibold " + (sc === "office" ? "bg-zinc-950 text-white" : "text-zinc-600 hover:text-zinc-950");
-      document.getElementById("sc-factory").className = "px-4 py-2 text-xs font-semibold " + (sc === "factory" ? "bg-zinc-950 text-white" : "text-zinc-600 hover:text-zinc-950");
+      document.getElementById("sc-office").className = "px-4 py-2 text-xs font-semibold transition " + (sc === "office" ? "bg-zinc-950 text-white" : "text-zinc-700 hover:text-zinc-950");
+      document.getElementById("sc-factory").className = "px-4 py-2 text-xs font-semibold transition " + (sc === "factory" ? "bg-zinc-950 text-white" : "text-zinc-700 hover:text-zinc-950");
       const data = SCENARIOS[sc];
-      document.getElementById("scenario-cards").innerHTML = data.cards.map(c => `
-        <div class="p-4 border border-zinc-200 bg-zinc-50/70 space-y-1.5">
-          <h3 class="font-bold text-zinc-950 text-xs sm:text-sm">${c.k}</h3>
-          <p class="text-xs text-zinc-600 leading-relaxed">${c.v}</p>
+      document.getElementById("scenario-kpis").innerHTML = data.kpis.map(k => `
+        <div class="px-4 py-3">
+          <strong class="block mono text-sm sm:text-base text-teal-400">${k.v}</strong>
+          <span class="text-[11px] text-zinc-300">${k.l}</span>
         </div>
       `).join("");
-      document.getElementById("scenario-photos").innerHTML = data.photos.map(p => `
-        <figure class="border border-zinc-200 overflow-hidden bg-white">
-          <div class="aspect-[4/3] overflow-hidden bg-zinc-100">
-            <img src="${p.src}" alt="${p.cap}" class="w-full h-full object-cover" loading="lazy" />
+      document.getElementById("scenario-cards").innerHTML = data.cards.map(c => `
+        <div class="p-4 border border-zinc-200 bg-white hover:border-zinc-950 transition flex flex-col justify-between space-y-2.5">
+          <div class="space-y-1.5">
+            <span class="inline-block px-2 py-0.5 text-[10px] mono font-semibold bg-zinc-100 text-teal-800 border border-zinc-200">${c.tag}</span>
+            <h3 class="font-bold text-zinc-950 text-xs sm:text-sm">${c.k}</h3>
           </div>
-          <figcaption class="p-2 text-[11px] text-zinc-600 leading-snug">${p.cap}</figcaption>
-        </figure>
+          <ul class="space-y-1 text-xs text-zinc-600 leading-relaxed">
+            ${c.pts.map(pt => `<li class="flex gap-1.5"><span class="text-teal-700 font-bold">·</span><span>${pt}</span></li>`).join("")}
+          </ul>
+        </div>
       `).join("");
+      document.getElementById("scenario-footer").innerHTML = `
+        <span class="font-medium">${data.footer}</span>
+      `;
+      document.getElementById("scenario-photos").innerHTML = `
+        <figure class="relative border border-zinc-300 overflow-hidden bg-zinc-950 flex-1 min-h-[220px]">
+          <img src="${data.featuredPhoto.src}" alt="${data.featuredPhoto.cap}" class="w-full h-full object-cover" />
+          <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-3.5 text-white">
+            <span class="inline-block px-1.5 py-0.5 text-[10px] mono bg-teal-600 text-white mb-1">${data.featuredPhoto.tag}</span>
+            <p class="text-xs font-medium leading-snug">${data.featuredPhoto.cap}</p>
+          </figcaption>
+        </figure>
+        <div class="grid grid-cols-2 gap-3">
+          ${data.subPhotos.map(p => `
+            <figure class="border border-zinc-200 overflow-hidden bg-white">
+              <div class="aspect-[4/3] overflow-hidden bg-zinc-100">
+                <img src="${p.src}" alt="${p.cap}" class="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <figcaption class="px-2.5 py-2 text-[11px] font-medium text-zinc-700 truncate" title="${p.cap}">${p.cap}</figcaption>
+            </figure>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function stepStage(delta) {
+      setStage((curStage + delta + STAGES.length) % STAGES.length);
     }
 
     function setStage(idx) {
       curStage = idx;
+      document.getElementById("stage-counter").textContent = `${String(idx + 1).padStart(2, "0")} / 07`;
       document.getElementById("stage-tabs").innerHTML = STAGES.map((s, i) => `
-        <button onclick="setStage(${i})" class="shrink-0 px-3.5 py-2 border text-xs font-medium transition ${i === idx ? 'border-zinc-950 bg-zinc-950 text-white' : 'border-zinc-300 bg-white text-zinc-700 hover:border-zinc-950'}">
-          <span class="mono mr-1.5 opacity-75">${s.n}</span>${s.name}
+        <button onclick="setStage(${i})" class="p-2.5 border text-left transition flex flex-col justify-between gap-1 ${i === idx ? 'border-zinc-950 bg-zinc-950 text-white' : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-950'}">
+          <div class="flex items-center justify-between text-[10px] mono">
+            <span class="${i === idx ? 'text-teal-400 font-bold' : 'text-zinc-400'}">${s.n}</span>
+            <span class="${i === idx ? 'text-zinc-300' : 'text-zinc-400'}">${s.week}</span>
+          </div>
+          <span class="text-xs font-bold leading-tight">${s.name}</span>
         </button>
       `).join("");
       const st = STAGES[idx];
       document.getElementById("stage-panel").innerHTML = `
-        <div class="lg:col-span-7 flex flex-col justify-center space-y-3">
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <span class="px-2 py-0.5 bg-zinc-950 text-white mono font-bold">STAGE ${st.n}</span>
-            <span class="text-zinc-500">负责角色：<strong class="text-zinc-950">${st.role}</strong></span>
+        <div class="lg:col-span-7 p-6 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-2.5 py-0.5 bg-zinc-950 text-white mono font-bold">STAGE ${st.n} · ${st.week}</span>
+              <span class="px-2.5 py-0.5 bg-zinc-100 border border-zinc-200 text-zinc-700">负责角色：<strong class="text-zinc-950">${st.role}</strong></span>
+            </div>
+            <h3 class="text-xl font-bold text-zinc-950">${st.name}</h3>
+            <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">${st.goal}</p>
+            <div class="p-4 bg-zinc-50 border border-zinc-200 space-y-2">
+              <span class="block text-[11px] mono uppercase tracking-wider text-zinc-500 font-semibold">本阶段标准交付物（Deliverables）</span>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-800">
+                ${st.items.map(it => `<li class="flex items-start gap-2"><span class="text-teal-700 font-bold mt-0.5">✓</span><span>${it}</span></li>`).join("")}
+              </ul>
+            </div>
           </div>
-          <h3 class="text-lg font-bold text-zinc-950">${st.name}</h3>
-          <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed"><strong class="text-zinc-950">标准交付物：</strong>${st.deliv}</p>
+          <div class="pt-3 border-t border-zinc-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-teal-800 font-semibold">里程碑门禁：${st.gate}</span>
+          </div>
         </div>
-        <div class="lg:col-span-5 border border-zinc-200 overflow-hidden bg-zinc-100 aspect-[16/10]">
-          <img src="${st.img}" alt="${st.name}" class="w-full h-full object-cover" />
+        <div class="lg:col-span-5 bg-zinc-950 flex flex-col justify-between">
+          <div class="relative flex-1 min-h-[260px] overflow-hidden">
+            <img src="${st.img}" alt="${st.cap}" class="w-full h-full object-cover" />
+          </div>
+          <div class="px-4 py-3 bg-zinc-950 text-white border-t border-zinc-800 flex items-center justify-between gap-2 text-xs">
+            <span class="text-zinc-200 truncate">${st.cap}</span>
+            <span class="mono text-[11px] text-teal-400 shrink-0">${st.n}/07</span>
+          </div>
         </div>
       `;
     }
