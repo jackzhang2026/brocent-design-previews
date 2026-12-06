@@ -132,15 +132,26 @@
       </div>
     </section>
 
-    <!-- S6: FIELD GALLERY + GOOGLE DRIVE SLOT PREVIEW -->
+    <!-- S6: FIELD GALLERY + GOOGLE DRIVE FACTORY ARCHITECTURE VIDEO -->
     <section class="border-b border-zinc-200 bg-zinc-950 text-white">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-6">
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="max-w-2xl">
-            <p class="text-xs mono uppercase tracking-widest text-teal-400 font-semibold">S6 · REAL FIELD EVIDENCE GALLERY</p>
+            <p class="text-xs mono uppercase tracking-widest text-teal-400 font-semibold">S6 · REAL FIELD EVIDENCE &amp; ENGINEERING VIDEO (GOOGLE DRIVE)</p>
             <h2 class="mt-1 text-xl sm:text-2xl font-bold tracking-tight" data-i18n="s6Title"></h2>
           </div>
-          <span class="text-xs mono px-3 py-1 border border-zinc-700 text-zinc-300">100% 博迅真实工程实拍 · 零 AI 合成图</span>
+          <span class="text-xs mono px-3 py-1 border border-zinc-700 text-zinc-300">已接入 Google Drive 实拍图影 · 零 AI 合成图</span>
+        </div>
+        <div class="border border-zinc-800 bg-zinc-900 overflow-hidden">
+          <div class="px-4 py-2.5 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-white">工厂与新址冗余网络架构工程演示（评估准备 · 冗余网络 · 割接验证）</span>
+            <span class="mono text-[11px] text-teal-400">2D Engineering Diagram · 2m 28s</span>
+          </div>
+          <div class="aspect-video bg-black">
+            <video id="preview-factory-vid" controls playsinline preload="metadata" poster="./assets/turnkey-build/factory-network-zh-cover.jpg" class="w-full h-full object-contain">
+              <source id="preview-factory-src" src="./assets/turnkey-build/factory-network-zh.mp4" type="video/mp4" />
+            </video>
+          </div>
         </div>
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="gallery-grid"></div>
       </div>
@@ -413,10 +424,10 @@
     ];
 
     const GALLERY = [
-      { src: "./assets/turnkey-build/real-structured-cabling-rack.webp", tag: "机房竣工", title: "核心机柜高密度理线与配线架标签交付" },
-      { src: "./assets/turnkey-build/real-warehouse-lift.webp", tag: "厂房施工", title: "高架立体仓剪叉车高空无线 AP 吊装" },
-      { src: "./assets/turnkey-build/real-commscope-pull.webp", tag: "综合布线", title: "康普原厂线缆标准化桥架敷设实拍" },
-      { src: "./assets/turnkey-build/brocent-new-server-room-apc-commissioning.webp", tag: "配电调测", title: "新址机房 APC UPS 双路电源与机柜联调" }
+      { src: "./assets/turnkey-build/drive-mep-wall-penetration.webp", tag: "驻场监理", title: "装修封板前弱电墙体穿管与机柜预留点位实拍" },
+      { src: "./assets/turnkey-build/drive-patch-panel-3m.webp", tag: "综合布线", title: "3M Cat6 标准化配线架标签（IMM/LAN/SIP）与盲板理线" },
+      { src: "./assets/turnkey-build/drive-access-control-server.webp", tag: "门禁与服务器", title: "16 读卡器门禁控制器与双电源服务器背板标签布线" },
+      { src: "./assets/turnkey-build/drive-apc-ups-runtime.webp", tag: "UPS 竣工验收", title: "APC 机架式 UPS 实测联调（电量 100% · 备电 2h 22m）" }
     ];
 
     const MODELS = [
