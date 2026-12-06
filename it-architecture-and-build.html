@@ -57,10 +57,13 @@
             <div class="border border-zinc-300 bg-zinc-950 text-white overflow-hidden">
               <div class="px-4 py-2 flex items-center justify-between text-[11px] mono border-b border-zinc-800">
                 <span data-i18n="reelBar">REAL FIELD DELIVERY · 博迅工程实拍</span>
-                <span class="text-teal-400">Google Drive 视频槽位已预留</span>
+                <span class="text-teal-400">ISO 11801 · Fluke DSX · Ekahau</span>
               </div>
               <div class="relative aspect-[16/10] bg-zinc-900 overflow-hidden">
-                <img id="hero-main-img" src="./assets/turnkey-build/real-structured-cabling-rack.webp" alt="Brocent structured cabling and server rack build" class="w-full h-full object-cover transition duration-300" />
+                <video id="hero-main-video" autoplay loop muted playsinline poster="./assets/turnkey-build/real-structured-cabling-rack.webp" class="w-full h-full object-cover">
+                  <source src="./assets/turnkey-build/rack-cabling-v51-loop.mp4" type="video/mp4" />
+                </video>
+                <img id="hero-main-img" src="./assets/turnkey-build/real-structured-cabling-rack.webp" alt="Brocent structured cabling and server rack build" class="hidden w-full h-full object-cover transition duration-300" />
                 <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-4">
                   <p id="hero-img-cap" class="text-xs font-medium text-white">核心机房结构化布线与机柜理线竣工实拍（Fluke DSX 100% 认证）</p>
                 </div>
@@ -72,7 +75,6 @@
                 <button onclick="setHeroPhoto(3)" class="hero-thumb p-2 text-[11px] text-left text-zinc-400 hover:text-white">04 UPS 调测</button>
               </div>
             </div>
-            <p class="text-[11px] text-zinc-500 mono" data-i18n="driveNote"></p>
           </div>
         </div>
       </div>
@@ -488,7 +490,16 @@
 
     function setHeroPhoto(idx) {
       const p = HERO_PHOTOS[idx];
-      document.getElementById("hero-main-img").src = p.src;
+      const vid = document.getElementById("hero-main-video");
+      const img = document.getElementById("hero-main-img");
+      if (idx === 0 && vid && img) {
+        vid.classList.remove("hidden");
+        img.classList.add("hidden");
+      } else if (vid && img) {
+        vid.classList.add("hidden");
+        img.src = p.src;
+        img.classList.remove("hidden");
+      }
       document.getElementById("hero-img-cap").textContent = p.cap;
       document.querySelectorAll(".hero-thumb").forEach((b, i) => {
         b.className = "hero-thumb p-2 text-[11px] text-left " + (i < 3 ? "border-r border-zinc-800 " : "") + (i === idx ? "bg-zinc-800 text-white" : "text-zinc-400 hover:text-white");
