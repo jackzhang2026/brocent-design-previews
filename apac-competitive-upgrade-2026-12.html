@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>博迅 Brocent 港·新·中竞争反制升级预览台（周五 12-11 统一发布候选）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            paper: "#f4f1ea",
+            card: "#fffdf8",
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"PingFang SC"', '"Microsoft YaHei"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', '"SF Mono"', 'ui-monospace', 'Menlo', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-[#f4f1ea] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased transition-colors">
+
+  <!-- Sticky Control Header -->
+  <header class="sticky top-0 z-50 border-b border-zinc-300 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="./index.html" class="inline-flex items-center justify-center w-8 h-8 bg-black dark:bg-white text-white dark:text-black font-mono font-bold text-sm" title="返回预览中心">B</a>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold tracking-tight" data-i18n="headerTitle">港·新·中竞争反制全量升级预览台</h1>
+            <span class="hidden sm:inline-block font-mono text-[10px] font-semibold uppercase px-2 py-0.5 bg-teal-700 text-white">Release Batch · 2026-12-11</span>
+          </div>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400" data-i18n="headerSub">已全部压缩在本周完工 · 零推 master 构建消耗 · 周五晚一键上线</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="inline-flex border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 p-0.5 text-xs font-semibold">
+          <button type="button" class="lang-btn px-2.5 py-1 bg-zinc-900 text-white dark:bg-white dark:text-zinc-900" data-lang="zh">简体</button>
+          <button type="button" class="lang-btn px-2.5 py-1 text-zinc-600 dark:text-zinc-300" data-lang="zh-tw">繁體(HK)</button>
+          <button type="button" class="lang-btn px-2.5 py-1 text-zinc-600 dark:text-zinc-300" data-lang="en">EN</button>
+          <button type="button" class="lang-btn px-2.5 py-1 text-zinc-600 dark:text-zinc-300" data-lang="ja">日本語</button>
+        </div>
+        <button id="theme-btn" type="button" class="px-2.5 py-1.5 text-xs font-mono border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:border-zinc-900 dark:hover:border-white">
+          ◐ Dark/Light
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 flex overflow-x-auto gap-1 py-1.5 text-xs font-semibold">
+        <button type="button" class="tab-btn whitespace-nowrap px-3.5 py-1.5 bg-teal-700 text-white" data-tab="calc" data-i18n="tabCalc">01 · 亚太自聘 IT vs 托管计算器 v2（新增新加坡）</button>
+        <button type="button" class="tab-btn whitespace-nowrap px-3.5 py-1.5 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800" data-tab="fit" data-i18n="tabFit">02 · 零隐性收费 &amp; 客群分流模块（港/新/中）</button>
+        <button type="button" class="tab-btn whitespace-nowrap px-3.5 py-1.5 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800" data-tab="nav" data-i18n="tabNav">03 · 顶部导航「免费评估工具」矩阵</button>
+        <button type="button" class="tab-btn whitespace-nowrap px-3.5 py-1.5 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800" data-tab="manifest" data-i18n="tabManifest">04 · 周五晚（12-11）全量部署清单</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+
+    <!-- ================= TAB 1: APAC COST CALCULATOR V2 ================= -->
+    <section id="panel-calc" class="tab-panel space-y-6">
+      <div class="bg-zinc-950 text-white p-6 sm:p-8 border border-zinc-800">
+        <p class="font-mono text-xs uppercase tracking-widest text-teal-400 mb-2" data-i18n="calcEyebrow">CFO 与 IT 年度预算测算工具 · 2027 规划版（彻底去 EOR 表述）</p>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight" data-i18n="calcH1">亚太企业自聘 IT 工程师成本 vs. 托管 IT 对比计算器</h2>
+        <p class="mt-2.5 text-sm text-zinc-300 max-w-3xl leading-relaxed" data-i18n="calcLede">
+          新增新加坡（2026年1月 S$8,000 CPF 上限 + SDL），联动香港（2025年5月取消强积金对冲后现金遣散费）与中国内地（五险一金 + N+1/2N），并直接读取官网 PRICING_CARD 实时三档托管价同屏算账。
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Controls (5 cols) -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5">
+            <p class="font-mono text-xs uppercase tracking-widest text-zinc-500 mb-3" data-i18n="lblJurisdiction">1. 选择司法管辖区</p>
+            <div class="flex flex-wrap gap-1.5" id="c-tabs">
+              <button type="button" data-c="sg" class="c-btn px-3 py-1.5 text-xs font-semibold border bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 border-zinc-900">Singapore 新加坡</button>
+              <button type="button" data-c="hk" class="c-btn px-3 py-1.5 text-xs font-semibold border border-zinc-300 dark:border-zinc-700">Hong Kong 香港</button>
+              <button type="button" data-c="china" class="c-btn px-3 py-1.5 text-xs font-semibold border border-zinc-300 dark:border-zinc-700">China 中国内地</button>
+              <button type="button" data-c="taiwan" class="c-btn px-3 py-1.5 text-xs font-semibold border border-zinc-300 dark:border-zinc-700">Taiwan 台湾</button>
+              <button type="button" data-c="malaysia" class="c-btn px-3 py-1.5 text-xs font-semibold border border-zinc-300 dark:border-zinc-700">Malaysia 大马</button>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5">
+            <div class="flex items-center justify-between mb-2">
+              <label for="p-users" class="font-mono text-xs uppercase tracking-widest text-teal-700 dark:text-teal-400 font-semibold" data-i18n="lblTeamSize">2. 办公室员工人数（需 IT 支持用户）</label>
+              <input id="p-users" type="number" value="30" min="5" max="300" class="w-20 text-right font-mono font-bold border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-2 py-1 text-sm" />
+            </div>
+            <input id="p-users-range" type="range" value="30" min="5" max="150" step="5" class="w-full accent-teal-700" />
+            <div class="flex justify-between text-[11px] font-mono text-zinc-400 mt-1"><span>5</span><span>30</span><span>75</span><span>150+</span></div>
+          </div>
+
+          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-5 space-y-4">
+            <p class="font-mono text-xs uppercase tracking-widest text-zinc-500" data-i18n="lblEngProfile">3. 自聘全职 IT 工程师参数</p>
+            <div id="p-sg-res" class="space-y-1.5 text-xs">
+              <label class="flex items-center gap-2"><input type="radio" name="sgres" value="citizen" checked /> <span>Singapore Citizen / PR (Employer CPF 17% + SDL)</span></label>
+              <label class="flex items-center gap-2"><input type="radio" name="sgres" value="ep" /> <span>Employment Pass / Foreigner (0% CPF, SDL only)</span></label>
+            </div>
+            <div id="p-cn-city" class="hidden space-y-2">
+              <label class="block text-xs font-semibold">内地城市与公积金比例</label>
+              <select id="p-city" class="w-full border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-2.5 py-1.5 text-xs">
+                <option value="shanghai">上海 Shanghai (五险 25.5% + 公积金 7%)</option>
+                <option value="beijing">北京 Beijing (五险 26.3% + 公积金 12%)</option>
+                <option value="shenzhen">深圳 Shenzhen (五险 ~22.8% + 公积金 7%)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1"><span data-i18n="lblSalary">税前基本月薪</span> (<span id="p-curr">SGD</span>)</label>
+              <input id="p-salary" type="number" value="6500" step="250" class="w-full font-mono border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1" data-i18n="lblTenure">模拟在职月数（测算离职/裁员补偿负债）</label>
+              <input id="p-months" type="number" value="24" min="1" max="180" class="w-full font-mono border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3 py-2 text-sm" />
+            </div>
+            <label class="flex items-start gap-2 text-xs pt-1 cursor-pointer">
+              <input id="p-recruit" type="checkbox" checked class="mt-0.5 accent-teal-700" />
+              <span data-i18n="lblRecruit">计入猎头/招聘替换空窗成本摊销（年薪 15% ÷ 12 个月）</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Right Live Results (7 cols) -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Box A: Direct Hire Cost -->
+          <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6">
+            <div class="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-3 mb-4">
+              <h3 class="font-mono text-xs uppercase tracking-widest font-semibold text-zinc-600 dark:text-zinc-300" data-i18n="resATitle">A. 自聘 1 名内部 IT 的真实雇主月支出</h3>
+              <span id="p-badge" class="font-mono text-xs px-2 py-0.5 bg-zinc-100 dark:bg-zinc-800">SGD</span>
+            </div>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between"><span class="text-zinc-500" data-i18n="rowBase">税前基本月薪</span><span id="out-sal" class="font-mono">—</span></div>
+              <div class="flex justify-between"><span class="text-zinc-500" id="out-stat-lbl">雇主法定 CPF / MPF / 五险一金</span><span id="out-stat" class="font-mono">—</span></div>
+              <div class="flex justify-between" id="out-rec-row"><span class="text-zinc-500" data-i18n="rowRec">招聘与人员替换月摊销 (15%/yr)</span><span id="out-rec" class="font-mono">—</span></div>
+              <div class="flex justify-between border-t-2 border-zinc-300 dark:border-zinc-700 pt-3 font-bold text-base">
+                <span data-i18n="rowTotalMo">自聘单人雇主月总成本</span>
+                <span id="out-total" class="font-mono text-xl">—</span>
+              </div>
+              <div class="flex justify-between text-xs text-zinc-500">
+                <span data-i18n="rowAnnual">全年固定人力支出 (×12) + 潜在法定退场现金敞口</span>
+                <span id="out-annual-sev" class="font-mono">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Box B: Managed IT Live Comparison -->
+          <div class="border-2 border-teal-700 dark:border-teal-500 bg-[#fffdf8] dark:bg-zinc-900 p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 pb-3">
+              <h3 class="font-mono text-xs uppercase tracking-widest font-bold text-teal-800 dark:text-teal-300" data-i18n="resBTitle">B. 同屏对标：博迅官网三档实时托管方案 (PRICING_CARD)</h3>
+              <span class="font-mono text-[10px] font-semibold px-2 py-0.5 bg-teal-700 text-white">VALID UNTIL 2026-12-31</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
+                <thead>
+                  <tr class="bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] uppercase text-zinc-600 dark:text-zinc-300">
+                    <th class="px-3 py-2.5 text-left">Plan</th>
+                    <th class="px-3 py-2.5 text-left">SLA &amp; Onboarding</th>
+                    <th class="px-3 py-2.5 text-right">Monthly Total</th>
+                    <th class="px-3 py-2.5 text-right">vs. 1 In-House Hire</th>
+                  </tr>
+                </thead>
+                <tbody id="out-plans" class="divide-y divide-zinc-100 dark:divide-zinc-800"></tbody>
+              </table>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-2.5 pt-1 text-xs">
+              <div class="p-3 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+                <span class="font-bold text-teal-700 dark:text-teal-400">✓ 0 遣散赔偿负债</span>
+                <p class="mt-0.5 text-[11px] text-zinc-500">免除香港强积金不可对冲现金赔偿与内地 N+1/2N 风险</p>
+              </div>
+              <div class="p-3 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+                <span class="font-bold text-teal-700 dark:text-teal-400">✓ 0 请假/离职断层</span>
+                <p class="mt-0.5 text-[11px] text-zinc-500">L1–L3 完整多语种工程梯队，凭证与文档归客户所有</p>
+              </div>
+              <div class="p-3 bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800">
+                <span class="font-bold text-teal-700 dark:text-teal-400">✓ 免费包含初始化</span>
+                <p class="mt-0.5 text-[11px] text-zinc-500">免费含 2h/5h/10h+上门交接，超公平工时不追收</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: TRANSPARENT FIT & ROUTING BAND ================= -->
+    <section id="panel-fit" class="tab-panel hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-teal-700 dark:text-teal-400">Component Preview · TransparentFitAndToolsBand.astro</p>
+          <p class="text-xs text-zinc-500 mt-0.5">已挂载至 `/`, `/pricing`, `/hong-kong` (4语), `/en-sg/it-support` (4语), `/locations/china` (4语)</p>
+        </div>
+        <div class="flex gap-1.5 text-xs font-semibold">
+          <button type="button" class="m-btn px-3 py-1.5 bg-zinc-900 text-white dark:bg-white dark:text-zinc-900" data-m="SG">Singapore (S$100 / S$89/h)</button>
+          <button type="button" class="m-btn px-3 py-1.5 border border-zinc-300 dark:border-zinc-700" data-m="HK">Hong Kong (HK$195 / HK$543/h)</button>
+          <button type="button" class="m-btn px-3 py-1.5 border border-zinc-300 dark:border-zinc-700" data-m="CN">Mainland China (RMB¥165 / RMB¥379/h)</button>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 p-6 sm:p-10 space-y-8">
+        <div class="max-w-3xl">
+          <p class="font-mono text-xs uppercase tracking-widest text-teal-700 dark:text-teal-400 mb-2">透明条款 · 客群分流 · 免费自测工具</p>
+          <h2 id="fit-h2" class="text-2xl sm:text-3xl font-bold tracking-tight">博迅新加坡托管 IT：无隐性 Onboarding 收费，账单边界事前列明</h2>
+          <p id="fit-lede" class="mt-2.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">正面反制新加坡 Cloudeli（另收 US$30/人 Onboarding 费）与香港 Dickson（适合/不适合客群精准过滤），把犹豫客群分流至预付令牌包与 US$450 起 M365 CIS 审计。</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 border border-zinc-200 dark:border-zinc-800 bg-[#faf8f4] dark:bg-zinc-900 p-6 space-y-4">
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-teal-700 dark:text-teal-400">01 · 隐性成本透明拆解</span>
+            <h3 class="text-lg font-bold">行业常见的 4 项签约后附加费，博迅全部前置免除或写明</h3>
+            <ul class="space-y-3.5 divide-y divide-zinc-200 dark:divide-zinc-800 text-xs leading-relaxed">
+              <li class="pt-1"><strong class="block text-sm text-zinc-900 dark:text-white">✓ 免费包含环境交接（0 按人头开机费）</strong>Essentials 含 2h 远程、Business 含 5h 远程、Premium 含 10h 远程 + 1 次现场盘点，免收 US$30/人初始化费。</li>
+              <li class="pt-3"><strong class="block text-sm text-zinc-900 dark:text-white">✓ 公平使用工时，合约期内超量不追收</strong>参考均值 0.5 / 0.8 / 1.2 小时/用户/月，合约期内超量不额外加收。</li>
+              <li class="pt-3"><strong class="block text-sm text-zinc-900 dark:text-white">✓ 年约标准价或 1.2× 按月灵活签约</strong>支持 1.2× 按月无捆绑合约（30天通知退场，完整移交全部管理员凭据）。</li>
+              <li class="pt-3"><strong class="block text-sm text-zinc-900 dark:text-white">✓ 除外项签约前清晰列示</strong>硬件、第三方软件许可、当地税费（GST/VAT）及套餐外上门按公开费率独立列示。</li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-5">
+            <div class="border border-zinc-200 dark:border-zinc-800 p-6">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-zinc-500">02 · 最适合按月托管 IT 的企业</span>
+              <h3 class="mt-1.5 text-lg font-bold">哪些团队选择 Essentials / Business / Premium 回报最高</h3>
+              <ul id="fit-points" class="mt-3 space-y-2 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300"></ul>
+            </div>
+
+            <div class="border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 p-6">
+              <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400">03 · 轻需求或专属驻场替代通道（防跳出分流）</span>
+              <div class="mt-3 divide-y divide-zinc-200 dark:divide-zinc-800 text-xs sm:text-sm">
+                <div class="py-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p class="text-xs text-zinc-500">每月工单 &lt; 4 单、偶发机房维护，不想签固定月费</p>
+                    <p class="font-semibold">预付现场与远程令牌包（Token Pack）→</p>
+                  </div>
+                  <span id="fit-token-tag" class="font-mono text-xs font-semibold px-2.5 py-1 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">S$89/小时 · 12个月有效</span>
+                </div>
+                <div class="py-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p class="text-xs text-zinc-500">满足董事会、审计或网络保险要求的一次性 M365 租户体检</p>
+                    <p class="font-semibold">固定价 CIS Microsoft 365 安全审计 →</p>
+                  </div>
+                  <span class="font-mono text-xs font-semibold px-2.5 py-1 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">US$450 起（年底85折 US$382.50）</span>
+                </div>
+                <div class="pt-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p class="text-xs text-zinc-500">需要全职工程师每日固定驻守办公室/厂房（含次工作日替补）</p>
+                    <p class="font-semibold">全职/兼职专属驻场工程师（FTE / PTE）→</p>
+                  </div>
+                  <span class="font-mono text-xs font-semibold px-2.5 py-1 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700">包月服务合同 · 0 遣散负债</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: TOP NAVIGATION PREVIEW ================= -->
+    <section id="panel-nav" class="tab-panel hidden space-y-6">
+      <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 sm:p-8 space-y-6">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-teal-700 dark:text-teal-400">Navigation.astro · 4-Locale IA Upgrade</p>
+          <h2 class="text-xl sm:text-2xl font-bold mt-1">反制香港 PTS 首屏 8 工具矩阵：将博迅 3 款四语现成工具推上顶部主导航</h2>
+          <p class="text-xs sm:text-sm text-zinc-500 mt-1">零新增顶层菜单项（保持 1180px 单行不换行铁律），将「资源 Resources」升级为双栏分组下拉，并在「价格 Pricing」底部增加算账入口。</p>
+        </div>
+
+        <!-- Simulated Desktop Dropdown -->
+        <div class="border-2 border-zinc-900 dark:border-zinc-700 bg-white dark:bg-zinc-950 max-w-3xl shadow-xl">
+          <div class="px-4 py-2.5 bg-zinc-950 text-white flex items-center justify-between text-xs font-mono">
+            <span>BROCENT HEADER · [Resources / 资源] Dropdown Open</span>
+            <span class="text-teal-400">0 enOnly warnings · All 4 locales native</span>
+          </div>
+          <div class="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 dark:divide-zinc-800">
+            <div>
+              <div class="px-4 py-2 text-[11px] font-mono font-semibold uppercase tracking-widest text-zinc-500 bg-zinc-50 dark:bg-zinc-900">免费评估与算账工具 · Free Tools</div>
+              <div class="divide-y divide-zinc-100 dark:divide-zinc-800">
+                <div class="p-3.5 bg-teal-50/40 dark:bg-teal-950/20 flex items-center justify-between">
+                  <span class="text-sm font-semibold">💰 自聘 IT vs 托管成本计算器</span>
+                  <span class="font-mono text-[10px] px-2 py-0.5 bg-teal-700 text-white">免费 Free</span>
+                </div>
+                <div class="p-3.5 bg-teal-50/40 dark:bg-teal-950/20 flex items-center justify-between">
+                  <span class="text-sm font-semibold">🛡️ 46 题 IT 安全与 ODD 审计自测</span>
+                  <span class="font-mono text-[10px] text-teal-700 dark:text-teal-400">Featured</span>
+                </div>
+                <div class="p-3.5 bg-teal-50/40 dark:bg-teal-950/20 flex items-center justify-between">
+                  <span class="text-sm font-semibold">📋 亚太 MSP 服务商选型评分卡</span>
+                  <span class="font-mono text-[10px] text-teal-700 dark:text-teal-400">Featured</span>
+                </div>
+              </div>
+              <div class="px-4 py-2 text-[11px] font-mono font-semibold uppercase tracking-widest text-zinc-500 bg-zinc-50 dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800">研究与指南 · Research &amp; Guides</div>
+              <div class="divide-y divide-zinc-100 dark:divide-zinc-800 text-sm">
+                <div class="px-4 py-2.5">📚 行业研究报告 (/resources)</div>
+                <div class="px-4 py-2.5">📰 博客 (/blog)</div>
+                <div class="px-4 py-2.5">🧭 应用场景 · 拓展至亚洲 · 标准工具清单</div>
+              </div>
+            </div>
+            <div>
+              <div class="px-4 py-2 text-[11px] font-mono font-semibold uppercase tracking-widest text-zinc-500 bg-zinc-50 dark:bg-zinc-900">行业方案 · Industries</div>
+              <div class="divide-y divide-zinc-100 dark:divide-zinc-800 text-sm">
+                <div class="px-4 py-3">🏦 金融服务业 (/industries/financial-services)</div>
+                <div class="px-4 py-3">⚖️ 律师事务所 (/industries/law-firms)</div>
+                <div class="px-4 py-3">💼 专业服务业 (/industries/professional-services)</div>
+                <div class="px-4 py-3">🏭 制造业 (/industries/manufacturing)</div>
+                <div class="px-4 py-3">🏬 零售业 (/industries/retail)</div>
+                <div class="px-4 py-3 font-semibold text-teal-700 dark:text-teal-400">全部行业 → (/industries)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: FRIDAY NIGHT RELEASE MANIFEST ================= -->
+    <section id="panel-manifest" class="tab-panel hidden space-y-6">
+      <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800 pb-4">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-teal-700 dark:text-teal-400">Release SOP v2.0 · Pre-Flight Locked</p>
+            <h2 class="text-xl sm:text-2xl font-bold mt-1">周五晚（2026-12-11）单次零遗漏上线总表</h2>
+          </div>
+          <span class="font-mono text-xs px-3 py-1 bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 font-semibold">本周已消耗 master 构建：0 次 · 周五仅需 1 次</span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 border border-zinc-200 dark:border-zinc-800 space-y-2">
+            <p class="font-mono text-xs font-bold uppercase text-zinc-500">1. GitHub 代码 PR 合入清单（BROCENT-WEBSITE → master）</p>
+            <ul class="space-y-1.5">
+              <li>✅ <strong>PR #57</strong>：隐私政策 / 服务条款 / 开源许可 DPA 级重设计（4语）</li>
+              <li>✅ <strong>PR #58</strong>：全站四语博客正文顶部嵌入式转化条（<code>BlogMicroCta</code>）</li>
+              <li>✅ <strong>PR #59</strong>：2026-12 核验价格更新、高 CTR 标题及新加坡/香港办公室 Schema</li>
+              <li>✅ <strong>New PR (APAC Competitive Response)</strong>：亚太自聘 vs 托管成本计算器 v2（新增新加坡 + 去 EOR）+ 顶部导航免费工具矩阵 + 港/新/中/首页零隐性收费与客群分流带</li>
+            </ul>
+          </div>
+
+          <div class="p-4 border border-zinc-200 dark:border-zinc-800 space-y-2">
+            <p class="font-mono text-xs font-bold uppercase text-zinc-500">2. Sanity 内容发布清单（先发 Sanity 校验 → 再推 master）</p>
+            <ul class="space-y-1.5">
+              <li>✅ <strong>7 篇核心流量页 CTR 急救补丁</strong>（SLA P1–P4、中国 ICP、Claude 会议/M365、香港/中国数据中心、M365 自动转发阻断）</li>
+              <li>✅ <strong>10 篇 Batch 1 高展示低点击文章价值深耕</strong>（原 URL 不变，补齐首屏对比清单 + GSC 长尾 FAQ + 商业页内链）</li>
+              <li>✅ <strong>12 篇新增竞争反制四语旗舰指南</strong>（《2027 亚太 IT 预算与 OPEX 降本指南》《新加坡托管 IT 隐性成本与层级拆解》《驻新加坡区域总部 Co-Managed IT 协同指南》× 4语 + 3张专属瑞士社论风封面）</li>
+              <li>✅ <strong>4 篇后量子密码（PQC）企业安全研报</strong>（四语草稿就绪）</li>
+            </ul>
+          </div>
+
+          <div class="p-4 border border-zinc-200 dark:border-zinc-800 space-y-2">
+            <p class="font-mono text-xs font-bold uppercase text-zinc-500">3. 跨仓库协同交付（已就绪 PR）</p>
+            <ul class="space-y-1.5">
+              <li>✅ <strong>brocent-Sales PR #4</strong>：<code>reference/website-pricing-sla.md</code> 100% 同步官网 14 市场三档现行价格、M4 SLA 红线与 IOR 停办口径</li>
+              <li>✅ <strong>brocent-solutions PR #3</strong>：<code>frameworks/apac-tri-hub-managed-it/</code> 港·新·中三地统一托管标准技术方案框架（6 份完整文档）</li>
+            </ul>
+          </div>
+
+          <div class="p-4 border border-zinc-200 dark:border-zinc-800 space-y-2">
+            <p class="font-mono text-xs font-bold uppercase text-zinc-500">4. 周五晚（12-11）上线标准口令（SOP 阶段 3–5）</p>
+            <ol class="list-decimal pl-4 space-y-1 text-xs text-zinc-600 dark:text-zinc-300">
+              <li>运行 <code>publish-2026-12-11-friday-release.mjs</code> 一键发布本批次 Sanity 草稿并回查 0 跨语种引用；</li>
+              <li>推送已通过 <code>astro check</code> 验证的 <code>release/2026-12-11</code> 至 <code>origin/master</code>（唯一一次构建）；</li>
+              <li>抽检四语新 URL HTTP <code>200</code> 后执行 <code>indexnow_submit.py</code> + 分发三语 LinkedIn 轮播包与微信公众号同步。</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Dark / Light mode
+    document.getElementById("theme-btn").addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+    });
+
+    // Tab switcher
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => {
+          const active = b.dataset.tab === target;
+          b.className = active
+            ? "tab-btn whitespace-nowrap px-3.5 py-1.5 bg-teal-700 text-white"
+            : "tab-btn whitespace-nowrap px-3.5 py-1.5 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200/60 dark:hover:bg-zinc-800";
+        });
+        document.querySelectorAll(".tab-panel").forEach((p) => {
+          p.classList.toggle("hidden", p.id !== "panel-" + target);
+        });
+      });
+    });
+
+    // 4-locale UI strings for key headings
+    const I18N = {
+      zh: {
+        headerTitle: "港·新·中竞争反制全量升级预览台",
+        headerSub: "已全部压缩在本周完工 · 零推 master 构建消耗 · 周五晚一键上线",
+        tabCalc: "01 · 亚太自聘 IT vs 托管计算器 v2（新增新加坡）",
+        tabFit: "02 · 零隐性收费 & 客群分流模块（港/新/中）",
+        tabNav: "03 · 顶部导航「免费评估工具」矩阵",
+        tabManifest: "04 · 周五晚（12-11）全量部署清单",
+        calcEyebrow: "CFO 与 IT 年度预算测算工具 · 2027 规划版（彻底去 EOR 表述）",
+        calcH1: "亚太企业自聘 IT 工程师成本 vs. 托管 IT 对比计算器",
+      },
+      "zh-tw": {
+        headerTitle: "港·新·中競爭反制全量升級預覽台",
+        headerSub: "已全部壓縮在本週完工 · 零推 master 構建消耗 · 週五晚一鍵上線",
+        tabCalc: "01 · 亞太自聘 IT vs 託管試算器 v2（新增新加坡）",
+        tabFit: "02 · 零隱藏收費 & 客群分流模組（港/新/中）",
+        tabNav: "03 · 頂部導航「免費評估工具」矩陣",
+        tabManifest: "04 · 週五晚（12-11）全量部署清單",
+        calcEyebrow: "CFO 與 IT 年度預算決策工具 · 2027 規劃版（徹底移除舊 EOR 表述）",
+        calcH1: "亞太企業自聘 IT 工程師成本 vs. 託管 IT 對比試算器",
+      },
+      en: {
+        headerTitle: "APAC (HK · SG · CN) Competitive Response Interactive Preview",
+        headerSub: "All 4 weeks compressed & finished · 0 master builds used · Ready for Friday 12-11 deploy",
+        tabCalc: "01 · APAC In-House vs. Managed IT Calculator v2 (+Singapore)",
+        tabFit: "02 · Zero Hidden Fees & Fit Routing Band (HK/SG/CN)",
+        tabNav: "03 · Top Navigation Free Tools Dropdown",
+        tabManifest: "04 · Friday Night (12-11) Unified Release Manifest",
+        calcEyebrow: "CFO & IT Budget Decision Tool · 2027 Planning (Zero EOR Wording)",
+        calcH1: "APAC In-House IT Hiring Cost vs. Managed IT Calculator",
+      },
+      ja: {
+        headerTitle: "APAC（香港・シンガポール・中国）競争対抗アップグレード プレビュー",
+        headerSub: "全タスクを今週中に前倒し完了 · masterビルド消費ゼロ · 金曜夜（12/11）一括公開",
+        tabCalc: "01 · 社内IT採用 vs マネージドIT 計算ツール v2（SG追加）",
+        tabFit: "02 · 隠れコストゼロ＆最適プラン診断モジュール",
+        tabNav: "03 · トップナビ「無料診断・試算ツール」枠",
+        tabManifest: "04 · 金曜夜（12-11）一括リリース一覧",
+        calcEyebrow: "CFO・IT部門向け予算策定ツール · 2027年計画版（EOR表記完全排除）",
+        calcH1: "APAC 社内ITエンジニア直接採用コスト vs. マネージドIT 比較計算ツール",
+      }
+    };
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.lang;
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          b.className = b.dataset.lang === lang
+            ? "lang-btn px-2.5 py-1 bg-zinc-900 text-white dark:bg-white dark:text-zinc-900"
+            : "lang-btn px-2.5 py-1 text-zinc-600 dark:text-zinc-300";
+        });
+        const dict = I18N[lang] || I18N.zh;
+        Object.entries(dict).forEach(([k, v]) => {
+          const node = document.querySelector(`[data-i18n="${k}"]`);
+          if (node) node.textContent = v;
+        });
+      });
+    });
+
+    // Interactive Calculator Data (Exact live PRICING_CARD figures)
+    const MARKETS = {
+      sg: {
+        curr: "SGD", sym: "S$", defSal: 6500,
+        tiers: [
+          { name: "Essentials", unit: 100, sla: "8×5 Remote · 1h resp · 2h free onboarding" },
+          { name: "Business", unit: 150, sla: "8×5 + EDR/Backup · 30m resp · 1 onsite/mo" },
+          { name: "Premium", unit: 220, sla: "24×7 + MDR/FW · 15m resp · 2 onsite/mo + vCIO" }
+        ]
+      },
+      hk: {
+        curr: "HKD", sym: "HK$", defSal: 32000,
+        tiers: [
+          { name: "Essentials", unit: 195, sla: "8×5 Remote · 1h resp · 2h free onboarding" },
+          { name: "Business", unit: 295, sla: "8×5 + EDR/Backup · 30m resp · 1 onsite/mo" },
+          { name: "Premium", unit: 430, sla: "24×7 + MDR/FW · 15m resp · 2 onsite/mo + vCIO" }
+        ]
+      },
+      china: {
+        curr: "CNY", sym: "RMB¥", defSal: 25000,
+        tiers: [
+          { name: "Essentials", unit: 165, sla: "8×5 Remote · 1h resp · 2h free onboarding" },
+          { name: "Business", unit: 250, sla: "8×5 + EDR/Backup · 30m resp · 1 onsite/mo" },
+          { name: "Premium", unit: 365, sla: "24×7 + MDR/FW · 15m resp · 2 onsite/mo + vCIO" }
+        ]
+      },
+      taiwan: {
+        curr: "TWD", sym: "NT$", defSal: 75000,
+        tiers: [
+          { name: "Essentials", unit: 910, sla: "8×5 Remote · 1h resp · 2h free onboarding" },
+          { name: "Business", unit: 1370, sla: "8×5 + EDR/Backup · 30m resp · 1 onsite/mo" },
+          { name: "Premium", unit: 2000, sla: "24×7 + MDR/FW · 15m resp · 2 onsite/mo + vCIO" }
+        ]
+      },
+      malaysia: {
+        curr: "MYR", sym: "RM", defSal: 7500,
+        tiers: [
+          { name: "Essentials", unit: 100, sla: "8×5 Remote · 1h resp · 2h free onboarding" },
+          { name: "Business", unit: 150, sla: "8×5 + EDR/Backup · 30m resp · 1 onsite/mo" },
+          { name: "Premium", unit: 225, sla: "24×7 + MDR/FW · 15m resp · 2 onsite/mo + vCIO" }
+        ]
+      }
+    };
+
+    let curM = "sg";
+    const fmt = (sym, n) => sym + Math.round(n).toLocaleString("en-US");
+
+    function runCalc() {
+      const m = MARKETS[curM];
+      const sal = parseFloat(document.getElementById("p-salary").value) || 0;
+      const users = Math.max(1, parseInt(document.getElementById("p-users").value, 10) || 30);
+      const months = Math.max(1, parseInt(document.getElementById("p-months").value, 10) || 24);
+      const incRec = document.getElementById("p-recruit").checked;
+
+      let stat = 0, statLbl = "", sev = 0;
+      if (curM === "sg") {
+        const isCit = document.querySelector("input[name=sgres]:checked").value === "citizen";
+        const sdl = sal > 0 ? Math.min(Math.max(sal * 0.0025, 2), 11.25) : 0;
+        const cpf = isCit ? Math.min(sal, 8000) * 0.17 : 0;
+        stat = cpf + sdl;
+        statLbl = isCit ? "雇主 CPF (17%, S$8k上限) + SDL" : "EP 准证 (0% CPF, 仅 SDL)";
+        sev = (months >= 24 ? sal * 0.5 * (months / 12) : 0) + sal;
+      } else if (curM === "hk") {
+        stat = Math.min(sal * 0.05, 1500);
+        statLbl = "雇主强积金 MPF (5%, HK$1,500封顶)";
+        sev = (months >= 24 ? (2 / 3) * Math.min(sal, 22500) * (months / 12) : 0) + sal;
+      } else if (curM === "china") {
+        const city = document.getElementById("p-city").value;
+        const rate = city === "beijing" ? 0.383 : city === "shenzhen" ? 0.298 : 0.325;
+        const base = Math.min(Math.max(sal, 7000), 36921);
+        stat = base * rate;
+        statLbl = "雇主五险 + 住房公积金 (" + (rate * 100).toFixed(1) + "%)";
+        const N = Math.max(1, Math.round((months / 12) * 2) / 2);
+        sev = Math.min(sal, 36921) * N + sal;
+      } else if (curM === "taiwan") {
+        stat = Math.min(sal, 45800) * 0.07 + Math.min(sal, 219500) * 0.0611 + sal * 0.06;
+        statLbl = "雇主劳保 7% + 健保 6.11% + 劳退 6%";
+        sev = Math.min(sal * 0.5 * (months / 12), sal * 6) + sal * (20 / 30);
+      } else if (curM === "malaysia") {
+        const epf = sal * (sal <= 5000 ? 0.13 : 0.12);
+        const socso = Math.min(sal, 6000) * 0.0195 + sal * 0.01;
+        stat = epf + socso;
+        statLbl = "雇主 EPF (12%/13%) + SOCSO/EIS + HRD 1%";
+        sev = sal * 1.5;
+      }
+
+      const rec = incRec ? sal * 0.15 : 0;
+      const totalMo = sal + stat + rec;
+
+      document.getElementById("p-curr").textContent = m.curr;
+      document.getElementById("p-badge").textContent = m.curr;
+      document.getElementById("out-sal").textContent = fmt(m.sym, sal);
+      document.getElementById("out-stat-lbl").textContent = statLbl;
+      document.getElementById("out-stat").textContent = fmt(m.sym, stat);
+      document.getElementById("out-rec-row").classList.toggle("hidden", !incRec);
+      document.getElementById("out-rec").textContent = fmt(m.sym, rec);
+      document.getElementById("out-total").textContent = fmt(m.sym, totalMo);
+      document.getElementById("out-annual-sev").textContent =
+        fmt(m.sym, totalMo * 12) + " / yr  (退场敞口 " + fmt(m.sym, sev) + ")";
+
+      const tbody = document.getElementById("out-plans");
+      tbody.innerHTML = "";
+      m.tiers.forEach((t) => {
+        const pTot = t.unit * users;
+        const diff = totalMo - pTot;
+        const pct = totalMo > 0 ? Math.round((Math.abs(diff) / totalMo) * 100) : 0;
+        const tr = document.createElement("tr");
+        if (t.name === "Business") tr.className = "bg-teal-50/50 dark:bg-teal-950/30";
+        tr.innerHTML =
+          `<td class="px-3 py-3 font-bold">${t.name}<div class="font-mono text-[11px] font-normal text-zinc-500">${m.sym}${t.unit} × ${users} users</div></td>` +
+          `<td class="px-3 py-3 text-xs text-zinc-600 dark:text-zinc-300">${t.sla}</td>` +
+          `<td class="px-3 py-3 text-right font-mono font-bold">${fmt(m.sym, pTot)}</td>` +
+          `<td class="px-3 py-3 text-right font-mono text-xs">${diff >= 0 ? `<span class="text-teal-700 dark:text-teal-400 font-bold">省 ${fmt(m.sym, diff)} (-${pct}%)</span>` : `<span class="text-zinc-500">+${fmt(m.sym, -diff)}</span>`}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.querySelectorAll(".c-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        curM = btn.dataset.c;
+        document.querySelectorAll(".c-btn").forEach((b) => {
+          b.className = b.dataset.c === curM
+            ? "c-btn px-3 py-1.5 text-xs font-semibold border bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 border-zinc-900"
+            : "c-btn px-3 py-1.5 text-xs font-semibold border border-zinc-300 dark:border-zinc-700";
+        });
+        document.getElementById("p-salary").value = MARKETS[curM].defSal;
+        document.getElementById("p-sg-res").classList.toggle("hidden", curM !== "sg");
+        document.getElementById("p-cn-city").classList.toggle("hidden", curM !== "china");
+        runCalc();
+      });
+    });
+
+    const uNum = document.getElementById("p-users");
+    const uRng = document.getElementById("p-users-range");
+    uNum.addEventListener("input", () => { uRng.value = uNum.value; runCalc(); });
+    uRng.addEventListener("input", () => { uNum.value = uRng.value; runCalc(); });
+    ["p-salary", "p-months", "p-city", "p-recruit"].forEach((id) =>
+      document.getElementById(id).addEventListener("input", runCalc)
+    );
+    document.querySelectorAll("input[name=sgres]").forEach((r) => r.addEventListener("change", runCalc));
+    runCalc();
+
+    // Tab 2 Market switcher
+    const FIT_DATA = {
+      SG: {
+        h2: "博迅新加坡托管 IT：无隐性 Onboarding 收费，账单边界事前列明",
+        token: "S$89/小时 · 12个月有效",
+        pts: [
+          "• 15–300 人新加坡本地企业及跨国驻新区域总部（Regional Office），需要中英双语服务台并与欧美/亚太总部 Entra ID 标准协同。",
+          "• 需满足 MAS TRM、PDPA 或网络保险续保要求，重视自动化补丁、EDR/MDR 及员工离职账号与设备闭环回收。",
+          "• 以新加坡为枢纽统筹马来西亚、越南、泰国、香港及中国内地分支 IT，且各自以本地币种独立开票。"
+        ]
+      },
+      HK: {
+        h2: "博迅香港透明报价标准：零开机设置费，清晰界定适合方案",
+        token: "HK$543/小时 · 12个月有效",
+        pts: [
+          "• 15–300 人香港及大湾区办公室，无专职内部 IT 但依赖 M365、防火墙、NAS/服务器及粤/英/普三语支持的企业。",
+          "• 持牌金融（SFC）、律所、会计师楼、跨境贸易及驻港分支，需港币开票、PDPO 本地数据处理及观塘团队 4 工作小时现场响应。",
+          "• 希望将香港、内地与新加坡办公室纳入同一套 SLA 与月度报告体系的跨区域集团。"
+        ]
+      },
+      CN: {
+        h2: "外企在华与多城团队透明 IT 治理：告别单点离职风险与隐性加价",
+        token: "RMB¥379/小时 · 12个月有效",
+        pts: [
+          "• 在上海、北京、深圳、广州、杭州设有 WFOE 或代表处，需要中英双语支持并与海外总部安全策略对齐的外资企业。",
+          "• 希望替代“自聘单名运维工程师”（规避 32%–38% 雇主五险一金附加成本、休假空窗与 N+1 解除补偿风险）的 CFO 与 IT 负责人。",
+          "• 需要合规人民币增值税发票、PIPL/MLPS 边界治理及多城统一现场派单能力的企业。"
+        ]
+      }
+    };
+
+    function renderFit(mKey) {
+      const d = FIT_DATA[mKey];
+      document.getElementById("fit-h2").textContent = d.h2;
+      document.getElementById("fit-token-tag").textContent = d.token;
+      document.getElementById("fit-points").innerHTML = d.pts.map((p) => `<li>${p}</li>`).join("");
+    }
+    document.querySelectorAll(".m-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const m = btn.dataset.m;
+        document.querySelectorAll(".m-btn").forEach((b) => {
+          b.className = b.dataset.m === m
+            ? "m-btn px-3 py-1.5 bg-zinc-900 text-white dark:bg-white dark:text-zinc-900"
+            : "m-btn px-3 py-1.5 border border-zinc-300 dark:border-zinc-700";
+        });
+        renderFit(m);
+      });
+    });
+    renderFit("SG");
+  </script>
+</body>
+</html>
