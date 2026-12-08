@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITAD 頁面完善預覽：脫敏版 ISO 數據銷毀與環保回收證明 — 博迅 Brocent</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <style>
+    body { font-family: "Inter", "PingFang TC", "Noto Sans TC", "PingFang SC", system-ui, sans-serif; }
+  </style>
+</head>
+<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased transition-colors">
+  <!-- Top Preview Bar -->
+  <header class="sticky top-0 z-30 border-b border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="./index.html" class="inline-flex items-center justify-center w-8 h-8 bg-black dark:bg-white text-white dark:text-black font-bold text-sm">B</a>
+        <div>
+          <p class="text-sm font-bold leading-tight">ITAD 頁面增補預覽 · 脫敏銷毀與回收證明</p>
+          <p class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">/services/it-asset-disposal-services#sample-certificate</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="inline-flex border border-zinc-300 dark:border-zinc-700 text-xs" role="group" aria-label="Language switcher">
+          <button type="button" data-lang="zh-tw" class="lang-btn px-2.5 py-1.5 font-medium bg-black text-white dark:bg-white dark:text-black">繁體中文</button>
+          <button type="button" data-lang="zh" class="lang-btn px-2.5 py-1.5 font-medium bg-white text-zinc-700 dark:bg-zinc-950 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800">简体中文</button>
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1.5 font-medium bg-white text-zinc-700 dark:bg-zinc-950 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800">EN</button>
+          <button type="button" data-lang="ja" class="lang-btn px-2.5 py-1.5 font-medium bg-white text-zinc-700 dark:bg-zinc-950 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800">日本語</button>
+        </div>
+        <button type="button" id="theme-toggle" class="px-2.5 py-1.5 text-xs font-mono border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-100 dark:hover:bg-zinc-800">
+          Dark
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Redaction Audit Summary Strip -->
+  <div class="border-b border-zinc-200 dark:border-zinc-800 bg-teal-50/70 dark:bg-teal-950/30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 text-teal-900 dark:text-teal-200">
+        <span class="px-2 py-0.5 font-mono font-semibold bg-teal-700 text-white">PRIVACY QA PASS</span>
+        <span>已移除敏感資訊：客戶法人名稱（2處）、工單編號、簽署人姓名、手寫簽名、公司公章及稅號（M.S.D.N.）、iOS 截圖頂欄及 EXIF 詮釋資料。</span>
+      </div>
+      <span class="font-mono text-zinc-500 dark:text-zinc-400">4 語同步 · 點擊證書可放大</span>
+    </div>
+  </div>
+
+  <!-- Main Module Preview (Mirrors ItadUpgradeModules.astro #sample-certificate) -->
+  <main>
+    <section id="sample-certificate" class="bg-zinc-50 dark:bg-zinc-900/40">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-8">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-4">
+          <div>
+            <p id="c-eyebrow" class="text-xs font-mono uppercase tracking-widest text-zinc-400 dark:text-zinc-500 mb-2"></p>
+            <h1 id="c-title" class="text-2xl sm:text-3xl font-medium text-zinc-800 dark:text-zinc-100 tracking-tight"></h1>
+            <p id="c-sub" class="text-sm text-zinc-500 dark:text-zinc-400 mt-2 max-w-3xl leading-relaxed"></p>
+          </div>
+          <span id="c-badge" class="text-xs px-2.5 py-1 bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 font-mono text-teal-700 dark:text-teal-400 shrink-0"></span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: Redacted Certificate -->
+          <div class="lg:col-span-5">
+            <div class="border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 p-3 shadow-sm">
+              <button
+                type="button"
+                id="itad-cert-open"
+                class="group relative block w-full text-left cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+              >
+                <div class="border border-zinc-200 dark:border-zinc-800 bg-white overflow-hidden">
+                  <img
+                    src="./assets/brocent-itad-certificate-destruction-vietnam-redacted.webp"
+                    alt="Redacted Certificate of Destruction and Recycling"
+                    width="680"
+                    height="907"
+                    class="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.01]"
+                  />
+                </div>
+                <div class="mt-2.5 flex items-center justify-between gap-2 px-1 text-xs">
+                  <span id="c-caption" class="text-zinc-500 dark:text-zinc-400"></span>
+                  <span class="inline-flex items-center gap-1 font-medium text-teal-700 dark:text-teal-400 shrink-0 group-hover:underline">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6" />
+                    </svg>
+                    <span id="c-zoom"></span>
+                  </span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: Structured Audit Breakdown -->
+          <div class="lg:col-span-7 space-y-6">
+            <div id="c-meta" class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-zinc-200 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800"></div>
+
+            <div class="space-y-3">
+              <p id="c-hl-title" class="text-xs font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400"></p>
+              <div id="c-hl-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+
+            <div class="p-4 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 flex items-start gap-3">
+              <svg class="w-4 h-4 text-teal-700 dark:text-teal-400 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+              <p id="c-privacy" class="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed"></p>
+            </div>
+
+            <div>
+              <a
+                href="https://www.brocent.com/contact"
+                target="_blank"
+                rel="noopener"
+                id="c-cta"
+                class="inline-flex items-center px-5 py-3 text-xs font-medium text-white bg-black dark:bg-white dark:text-black hover:bg-zinc-700 dark:hover:bg-zinc-200 transition-colors"
+              ></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-Size Lightbox Dialog -->
+      <dialog
+        id="itad-cert-dialog"
+        class="m-auto max-w-3xl w-[92vw] max-h-[92vh] p-0 bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 shadow-2xl backdrop:bg-black/75"
+      >
+        <div class="flex items-center justify-between gap-4 px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900">
+          <span id="c-dialog-title" class="text-xs font-mono text-zinc-700 dark:text-zinc-200 truncate"></span>
+          <button
+            type="button"
+            id="itad-cert-close"
+            class="px-2.5 py-1 text-xs font-medium border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors shrink-0"
+          ></button>
+        </div>
+        <div class="p-3 sm:p-5 overflow-auto max-h-[calc(92vh-3.25rem)] bg-zinc-100 dark:bg-zinc-900/60">
+          <img
+            src="./assets/brocent-itad-certificate-destruction-vietnam-redacted.webp"
+            alt="Redacted Certificate of Destruction and Recycling Full Size"
+            width="680"
+            height="907"
+            class="w-full h-auto block mx-auto border border-zinc-200 dark:border-zinc-800 bg-white"
+          />
+        </div>
+      </dialog>
+    </section>
+  </main>
+
+  <script>
+    const COPY = {
+      "zh-tw": {
+        eyebrow: "真實審計交付樣本",
+        title: "脫敏樣本：ISO 認證數據銷毀與環保回收證明",
+        sub: "以下為博迅於越南胡志明市完成的真實企業 ITAD 項目交付證明（已嚴格移除客戶名稱、工單編號、簽署人姓名、手寫簽名及公章稅號），方便貴司合規、法務及採購團隊提前核對最終審計憑證格式。",
+        badge: "ISO 9001 · 14001 · 27001",
+        zoom: "點擊放大檢視完整證明",
+        close: "關閉預覽 ✕",
+        caption: "客戶名稱、工單號、簽署人及公章已作私隱脫敏處理",
+        meta: [
+          { label: "執行地點", value: "越南 · 胡志明市（當地合規處置）" },
+          { label: "處置規模", value: "32 部手提電腦 + 1 部投影機（共 33 部）" },
+          { label: "交付週期", value: "2026 年 11 月 11 日提貨 → 11 月 16–20 日完成銷毀" },
+          { label: "認證體系", value: "ISO 9001 / ISO 14001 / ISO 27001（SGS · UKAS）" },
+        ],
+        hlTitle: "內審與外部審計師重點核查的 4 項憑證要素",
+        highlights: [
+          { title: "完整時間鏈與資產數量核對", desc: "明確記錄提貨日期（11 Nov 2026）、集中銷毀處理窗口（16–20 Nov 2026）及設備明細數量，與隨附的設備序號（S/N）交接清單逐一對應。" },
+          { title: "不可恢復數據銷毀聲明", desc: "正式證明所有含數據儲存介質的組件均已按商業級數據恢復手段無法還原的標準完成永久銷毀，滿足企業資訊安全合規歸檔要求。" },
+          { title: "三重 ISO 管理體系背書", desc: "由具備 SGS / UKAS 認證的本地持牌合作夥伴（Crown Worldwide Ltd.）在 ISO 9001 品質、ISO 14001 環境及 ISO 27001 資訊安全體系下執行。" },
+          { title: "當地環保法規與持牌回收合規", desc: "銷毀後可回收物料按當地環保法規分類並移交具備有效許可證的電子廢棄物回收機構，避免跨國企業承擔非法棄置連帶責任。" },
+        ],
+        privacy: "私隱脫敏說明：公開樣本已移除客戶實體名稱、內部工單號、簽署人姓名與手寫簽名及機構公章稅號。實際交付時，貴司將收到完整未脫敏的正式蓋章正本及逐台 S/N 資產附件清單。",
+        cta: "獲取適用於貴司所在城市的 ITAD 方案與證明樣本 →",
+      },
+      "zh": {
+        eyebrow: "真实审计交付样本",
+        title: "脱敏样本：ISO 认证数据销毁与环保回收证书",
+        sub: "以下为博迅在越南胡志明市完成的真实企业 ITAD 项目交付证书（已严格移除客户名称、工单编号、签署人姓名、手写签名及公章税号），供贵司合规、法务及采购团队提前核对最终审计凭证格式。",
+        badge: "ISO 9001 · 14001 · 27001",
+        zoom: "点击放大查看完整证书",
+        close: "关闭预览 ✕",
+        caption: "客户名称、工单号、签署人及公章已做隐私脱敏处理",
+        meta: [
+          { label: "执行地点", value: "越南 · 胡志明市（当地合规处置）" },
+          { label: "处置规模", value: "32 台笔记本电脑 + 1 台投影仪（共 33 台）" },
+          { label: "交付周期", value: "2026 年 11 月 11 日提货 → 11 月 16–20 日完成销毁" },
+          { label: "认证体系", value: "ISO 9001 / ISO 14001 / ISO 27001（SGS · UKAS）" },
+        ],
+        hlTitle: "内审与外部审计师重点核查的 4 项凭证要素",
+        highlights: [
+          { title: "完整时间链与资产数量核对", desc: "明确记录提货日期（11 Nov 2026）、集中销毁处理窗口（16–20 Nov 2026）及设备明细数量，与随附的设备序列号（S/N）交接清单逐一对应。" },
+          { title: "不可恢复数据销毁声明", desc: "正式证明所有含数据存储介质的组件均已按商业级数据恢复手段无法还原的标准完成永久销毁，满足企业信息安全合规归档要求。" },
+          { title: "三重 ISO 管理体系背书", desc: "由具备 SGS / UKAS 认证的本地持牌合作伙伴（Crown Worldwide Ltd.）在 ISO 9001 质量、ISO 14001 环境及 ISO 27001 信息安全体系下执行。" },
+          { title: "当地环保法规与持牌回收合规", desc: "销毁后可回收物料按当地环保法规分类并移交具备有效许可证的电子废弃物回收机构，避免跨国企业承担非法弃置连带责任。" },
+        ],
+        privacy: "隐私脱敏说明：公开样本已移除客户实体名称、内部工单号、签署人姓名与手写签名及机构公章税号。实际交付时，贵司将收到完整未脱敏的正式盖章原件及逐台 S/N 资产附件清单。",
+        cta: "获取适用于贵司所在城市的 ITAD 方案与证书样本 →",
+      },
+      "en": {
+        eyebrow: "Verified Audit Deliverable",
+        title: "Redacted Sample: Certificate of Destruction & Recycling",
+        sub: "An actual completed Brocent ITAD engagement in Ho Chi Minh City, Vietnam (November 2026). Client legal name, work order number, signatory name, signature, and company chop have been redacted so compliance, legal, and procurement teams can inspect the exact audit format.",
+        badge: "ISO 9001 · 14001 · 27001",
+        zoom: "Click to enlarge full certificate",
+        close: "Close preview ✕",
+        caption: "Client name, work order no., signatory & company chop redacted for privacy",
+        meta: [
+          { label: "Location", value: "Ho Chi Minh City, Vietnam (In-country disposal)" },
+          { label: "Asset Volume", value: "32 Laptops + 1 Projector (33 units total)" },
+          { label: "Turnaround", value: "Collected 11 Nov 2026 → Processed 16–20 Nov 2026" },
+          { label: "Certifications", value: "ISO 9001 · ISO 14001 · ISO 27001 (SGS / UKAS)" },
+        ],
+        hlTitle: "4 Audit Controls Verified on This Certificate",
+        highlights: [
+          { title: "Documented Chain-of-Custody Timeline & Asset Count", desc: "Captures exact collection date (11 Nov 2026), destruction processing window (16–20 Nov 2026), and itemised unit counts tied directly to the attached serial-number inventory." },
+          { title: "Irreversible Data Destruction Attestation", desc: "Formally certifies that all data-bearing components were destroyed to prevent stored data from being reconstructed or retrieved using commercially available recovery methods." },
+          { title: "Triple-ISO Certified Execution (9001 / 14001 / 27001)", desc: "Issued under SGS / UKAS-accredited quality, environmental, and information security management systems through our licensed local partner (Crown Worldwide Ltd.)." },
+          { title: "Local Environmental & Licensed Recycler Compliance", desc: "Confirms segregated recyclable materials were transferred strictly under applicable Vietnamese environmental regulations and the authorised recycler's valid permits." },
+        ],
+        privacy: "Privacy Redaction Notice: Client entity name, internal work order number, authorised signatory name, handwritten signature, and company chop/tax ID have been removed from this public specimen. Clients receive the complete, unredacted countersigned original plus the per-device S/N inventory annex.",
+        cta: "Request an ITAD Proposal & Local Certificate Sample →",
+      },
+      "ja": {
+        eyebrow: "実際の監査証跡サンプル",
+        title: "機密情報マスク済みサンプル：ISO 認証 破壊・リサイクル証明書",
+        sub: "ベトナム・ホーチミン市で完了した実プロジェクトの証明書サンプルです（顧客法人名、作業指示番号、署名者氏名・直筆署名および社印・税務番号はプライバシー保護のためマスキング済み）。コンプライアンス・法務・購買部門の事前確認にご活用ください。",
+        badge: "ISO 9001 · 14001 · 27001",
+        zoom: "クリックして証明書を拡大表示",
+        close: "プレビューを閉じる ✕",
+        caption: "顧客名・作業番号・署名者・社印は機密保護のためマスキング済み",
+        meta: [
+          { label: "実施拠点", value: "ベトナム・ホーチミン市（現地国内完結）" },
+          { label: "処分台数", value: "ノートPC 32台 + プロジェクター 1台（計 33台）" },
+          { label: "処理期間", value: "2026年11月11日 回収 → 11月16日〜20日 破壊処理完了" },
+          { label: "認証規格", value: "ISO 9001 / ISO 14001 / ISO 27001（SGS・UKAS）" },
+        ],
+        hlTitle: "内部監査・外部監査で確認される 4 つの記載項目",
+        highlights: [
+          { title: "回収日・処理期間と台数の明確な記録", desc: "回収日（2026年11月11日）、破壊処理期間（11月16日〜20日）、および別添シリアル番号（S/N）一覧と紐づく機器台数を明記しています。" },
+          { title: "復元不可能なデータ破壊の証明文言", desc: "データ記録媒体を含む部品について、商用データ復旧手法では復元・抽出が不可能な方式で永久破壊したことを正式に証明します。" },
+          { title: "3つの ISO 国際認証体制に基づく実施", desc: "SGS / UKAS 認定を取得した現地パートナー（Crown Worldwide Ltd.）により、ISO 9001（品質）・ISO 14001（環境）・ISO 27001（情報セキュリティ）準拠で処理。" },
+          { title: "現地環境法令および許可リサイクル業者への適正引渡", desc: "分別されたリサイクル可能資材がベトナムの環境法令および有効な許認可を持つリサイクル業者へ適正に引き渡されたことを保証します。" },
+        ],
+        privacy: "プライバシー保護に関する注記：本サンプルでは顧客法人名、作業指示番号、署名者氏名、直筆署名および社印（企業登録番号含む）を削除しています。実際の納品時には、マスキングなしの正式押印原本および機器別 S/N 明細書一式をお渡しします。",
+        cta: "対象都市の ITAD 見積り・証明書テンプレートを請求 →",
+      },
+    };
+
+    function render(lang) {
+      const c = COPY[lang] || COPY["zh-tw"];
+      document.getElementById("c-eyebrow").textContent = c.eyebrow;
+      document.getElementById("c-title").textContent = c.title;
+      document.getElementById("c-sub").textContent = c.sub;
+      document.getElementById("c-badge").textContent = c.badge;
+      document.getElementById("c-zoom").textContent = c.zoom;
+      document.getElementById("c-caption").textContent = c.caption;
+      document.getElementById("c-hl-title").textContent = c.hlTitle;
+      document.getElementById("c-privacy").textContent = c.privacy;
+      document.getElementById("c-cta").textContent = c.cta;
+      document.getElementById("c-dialog-title").textContent = c.title;
+      document.getElementById("itad-cert-close").textContent = c.close;
+
+      document.getElementById("c-meta").innerHTML = c.meta.map((m) => `
+        <div class="p-4 bg-white dark:bg-zinc-950">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500">${m.label}</p>
+          <p class="text-xs sm:text-sm font-medium text-zinc-800 dark:text-zinc-100 mt-1">${m.value}</p>
+        </div>
+      `).join("");
+
+      document.getElementById("c-hl-grid").innerHTML = c.highlights.map((h, i) => `
+        <div class="p-4 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-5 h-5 text-[11px] font-mono font-bold bg-zinc-900 dark:bg-zinc-100 text-white dark:text-black shrink-0">0${i + 1}</span>
+            <p class="text-xs font-semibold text-zinc-800 dark:text-zinc-100">${h.title}</p>
+          </div>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">${h.desc}</p>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const active = btn.getAttribute("data-lang") === lang;
+        btn.className = active
+          ? "lang-btn px-2.5 py-1.5 font-medium bg-black text-white dark:bg-white dark:text-black"
+          : "lang-btn px-2.5 py-1.5 font-medium bg-white text-zinc-700 dark:bg-zinc-950 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800";
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => render(btn.getAttribute("data-lang")));
+    });
+
+    const themeBtn = document.getElementById("theme-toggle");
+    themeBtn.addEventListener("click", () => {
+      const isDark = document.documentElement.classList.toggle("dark");
+      themeBtn.textContent = isDark ? "Light" : "Dark";
+    });
+
+    const dialog = document.getElementById("itad-cert-dialog");
+    document.getElementById("itad-cert-open").addEventListener("click", () => dialog.showModal());
+    document.getElementById("itad-cert-close").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+
+    render("zh-tw");
+  </script>
+</body>
+</html>
