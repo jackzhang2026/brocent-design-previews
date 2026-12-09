@@ -40,7 +40,8 @@
 
     /* Studio bar hiding in Clean Client Mode */
     body.clean-mode #studio-bar,
-    body.clean-mode #quick-strip { display: none !important; }
+    body.clean-mode #quick-strip,
+    body.clean-mode #frame-badge { display: none !important; }
     body.clean-mode #restore-studio { display: inline-flex !important; }
 
     /* Eyebrow rule */
@@ -361,61 +362,60 @@
           </span>
         </div>
 
-        <!-- Visual 3-card thumbnail selector right above Featured Insight (hidden automatically in Clean Client Mode) -->
-        <div id="quick-strip" class="mb-10 border border-[#d6d2c9] bg-[#ece9e2]/80 p-4 sm:p-5">
-          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <!-- Compact 4-thumbnail selector right above Featured Insight so thumbnails + big frame fit in one viewport -->
+        <div id="quick-strip" class="mb-6 border border-[#d6d2c9] bg-[#ece9e2]/90 p-3 sm:p-4">
+          <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
             <p class="text-xs font-medium text-[#1e2124]">
-              <span class="inline-block mr-1.5 bg-[#1e2124] text-[#f4f2ee] px-2 py-0.5 text-[11px]">客户反馈定向调优：更亮 · 偏柔和粉色</span>
-              点击任一缩略图，即可在下方真实首页画框中实时查看上墙效果（均已将默认去色由 35% 调轻至 12%，保留清透粉霞感）：
+              <span class="inline-block mr-1.5 bg-[#1e2124] text-[#f4f2ee] px-2 py-0.5 text-[11px]">更亮 · 偏柔和粉色</span>
+              点击缩略图实时切换下方大图：
             </p>
-            <span id="active-meta" class="text-[11px] text-[#5c6166]">当前展示：方案一 · CC0 1.0 免费商用无版权</span>
+            <span id="active-meta" class="text-[11px] font-medium text-[#6e5a38]">当前展示：方案一 · 粉霞雪岭（CC0 免费商用）</span>
           </div>
-          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <button type="button" data-opt="p1" class="thumb-card group text-left border-2 border-[#6e5a38] bg-[#f4f2ee] p-1.5 transition">
-              <img src="./assets/mountaureus/pink-opt1.webp" alt="方案一" class="aspect-[3/2] w-full object-cover" />
-              <div class="mt-1.5 flex items-center justify-between">
-                <span class="text-xs font-medium text-[#1e2124]">方案一 · 粉霞雪岭</span>
-                <span class="text-[10px] text-[#6e5a38] font-semibold">推荐</span>
+          <div class="grid grid-cols-4 gap-2 sm:gap-3">
+            <button type="button" data-opt="p1" onclick="window.selectOption && window.selectOption('p1')" class="thumb-card cursor-pointer group text-left border-2 border-[#6e5a38] bg-[#f4f2ee] p-1 sm:p-1.5 transition">
+              <img src="./assets/mountaureus/pink-opt1.webp" alt="方案一" class="aspect-[16/10] w-full object-cover" />
+              <div class="mt-1 flex items-center justify-between gap-1">
+                <span class="text-[11px] sm:text-xs font-medium text-[#1e2124] truncate">方案一 · 粉霞雪岭</span>
+                <span class="hidden sm:inline text-[10px] text-[#6e5a38] font-semibold">推荐</span>
               </div>
-              <p class="text-[11px] text-[#5c6166] truncate">明亮柔粉晨云与纯白雪峰</p>
             </button>
 
-            <button type="button" data-opt="p2" class="thumb-card group text-left border border-[#d6d2c9] bg-[#f4f2ee] p-1.5 transition hover:border-[#8e9399]">
-              <img src="./assets/mountaureus/pink-opt2.webp" alt="方案二" class="aspect-[3/2] w-full object-cover" />
-              <div class="mt-1.5 flex items-center justify-between">
-                <span class="text-xs font-medium text-[#1e2124]">方案二 · 粉晖勃朗峰</span>
-                <span class="text-[10px] text-[#5c6166]">宏伟主峰</span>
+            <button type="button" data-opt="p2" onclick="window.selectOption && window.selectOption('p2')" class="thumb-card cursor-pointer group text-left border border-[#d6d2c9] bg-[#f4f2ee] p-1 sm:p-1.5 transition hover:border-[#8e9399]">
+              <img src="./assets/mountaureus/pink-opt2.webp" alt="方案二" class="aspect-[16/10] w-full object-cover" />
+              <div class="mt-1 flex items-center justify-between gap-1">
+                <span class="text-[11px] sm:text-xs font-medium text-[#1e2124] truncate">方案二 · 粉晖勃朗峰</span>
+                <span class="hidden sm:inline text-[10px] text-[#5c6166]">主峰</span>
               </div>
-              <p class="text-[11px] text-[#5c6166] truncate">玫瑰粉晨光铺满连绵雪山</p>
             </button>
 
-            <button type="button" data-opt="p3" class="thumb-card group text-left border border-[#d6d2c9] bg-[#f4f2ee] p-1.5 transition hover:border-[#8e9399]">
-              <img src="./assets/mountaureus/pink-opt3.webp" alt="方案三" class="aspect-[3/2] w-full object-cover" />
-              <div class="mt-1.5 flex items-center justify-between">
-                <span class="text-xs font-medium text-[#1e2124]">方案三 · 柔粉云海</span>
-                <span class="text-[10px] text-[#5c6166]">最高明度</span>
+            <button type="button" data-opt="p3" onclick="window.selectOption && window.selectOption('p3')" class="thumb-card cursor-pointer group text-left border border-[#d6d2c9] bg-[#f4f2ee] p-1 sm:p-1.5 transition hover:border-[#8e9399]">
+              <img src="./assets/mountaureus/pink-opt3.webp" alt="方案三" class="aspect-[16/10] w-full object-cover" />
+              <div class="mt-1 flex items-center justify-between gap-1">
+                <span class="text-[11px] sm:text-xs font-medium text-[#1e2124] truncate">方案三 · 柔粉云海</span>
+                <span class="hidden sm:inline text-[10px] text-[#5c6166]">最亮</span>
               </div>
-              <p class="text-[11px] text-[#5c6166] truncate">奶油粉云海托起静谧孤峰</p>
             </button>
 
-            <button type="button" data-opt="old" class="thumb-card group text-left border border-[#d6d2c9] bg-[#f4f2ee] p-1.5 opacity-80 transition hover:opacity-100">
-              <img src="./assets/mountaureus/old-insight1.webp" alt="原图对照" class="aspect-[3/2] w-full object-cover grayscale-[35%]" />
-              <div class="mt-1.5 flex items-center justify-between">
-                <span class="text-xs font-medium text-[#5c6166]">替换前原图</span>
-                <span class="text-[10px] text-[#8e9399]">旧版对照</span>
+            <button type="button" data-opt="old" onclick="window.selectOption && window.selectOption('old')" class="thumb-card cursor-pointer group text-left border border-[#d6d2c9] bg-[#f4f2ee] p-1 sm:p-1.5 opacity-85 transition hover:opacity-100">
+              <img src="./assets/mountaureus/old-insight1.webp" alt="原图对照" class="aspect-[16/10] w-full object-cover grayscale-[35%]" />
+              <div class="mt-1 flex items-center justify-between gap-1">
+                <span class="text-[11px] sm:text-xs font-medium text-[#5c6166] truncate">替换前原图</span>
+                <span class="hidden sm:inline text-[10px] text-[#8e9399]">对照</span>
               </div>
-              <p class="text-[11px] text-[#8e9399] truncate">前景干枯红褐山坡显暗沉</p>
             </button>
           </div>
         </div>
 
-        <!-- ACTUAL MOUNT AUREUS FEATURED INSIGHT CARD -->
-        <article class="group grid gap-8 md:grid-cols-12 md:gap-10">
-          <div class="block overflow-hidden border border-[#d6d2c9] p-2 bg-[#f4f2ee] md:col-span-7" data-curtain>
-            <div class="overflow-hidden">
+        <!-- ACTUAL MOUNT AUREUS FEATURED INSIGHT CARD (always visible, never hidden by clip-path) -->
+        <article id="featured-card" class="group grid gap-8 md:grid-cols-12 md:gap-10">
+          <div id="featured-frame" class="relative block overflow-hidden border border-[#d6d2c9] p-2 bg-[#f4f2ee] md:col-span-7">
+            <div class="relative overflow-hidden">
               <img id="featured-img" src="./assets/mountaureus/pink-opt1.webp"
                 alt="柔和粉霞晨云映照下明亮皑皑的雪山群峰"
                 class="insight-photo-filter aspect-[3/2] w-full object-cover" />
+              <span id="frame-badge" class="pointer-events-none absolute top-3 left-3 bg-[#15191c]/75 px-2.5 py-1 text-[11px] font-medium tracking-wider text-[#f4f2ee] backdrop-blur-sm">
+                当前上墙：方案一 · 粉霞雪岭
+              </span>
             </div>
           </div>
           <div class="flex flex-col md:col-span-5 md:py-4">
@@ -484,30 +484,36 @@
       p1: {
         src: "./assets/mountaureus/pink-opt1.webp",
         alt: "柔和粉霞晨云映照下明亮皑皑的雪山群峰",
-        meta: "当前展示：方案一（粉霞晨云与皑皑雪岭 · Sebastien Hamel · CC0 1.0 免费商用）",
+        badge: "当前上墙：方案一 · 粉霞雪岭",
+        meta: "当前展示：方案一 · 粉霞雪岭（Sebastien Hamel · CC0 1.0 免费商用）",
         oldFilter: false
       },
       p2: {
         src: "./assets/mountaureus/pink-opt2.webp",
         alt: "玫瑰粉晨晖映照下的勃朗峰与连绵雪岭",
-        meta: "当前展示：方案二（粉晖映照勃朗峰层峦 · Mathieu Daix · CC0 1.0 免费商用）",
+        badge: "当前上墙：方案二 · 粉晖勃朗峰",
+        meta: "当前展示：方案二 · 粉晖勃朗峰（Mathieu Daix · CC0 1.0 免费商用）",
         oldFilter: false
       },
       p3: {
         src: "./assets/mountaureus/pink-opt3.webp",
         alt: "明亮柔粉云海之上静谧矗立的雪峰",
-        meta: "当前展示：方案三（柔粉云海孤峰 · Cédric Servay · CC0 1.0 免费商用）",
+        badge: "当前上墙：方案三 · 柔粉云海孤峰",
+        meta: "当前展示：方案三 · 柔粉云海孤峰（Cédric Servay · CC0 1.0 免费商用）",
         oldFilter: false
       },
       old: {
         src: "./assets/mountaureus/old-insight1.webp",
         alt: "替换前旧图对照",
+        badge: "当前上墙：替换前旧图对照",
         meta: "当前展示：替换前旧图（前景干枯红褐山坡占幅超过 60%，叠加 35% 去色后显暗沉）",
         oldFilter: true
       }
     };
 
     const featuredImg = document.getElementById("featured-img");
+    const featuredFrame = document.getElementById("featured-frame");
+    const frameBadge = document.getElementById("frame-badge");
     const activeMeta = document.getElementById("active-meta");
     const optBtns = document.querySelectorAll(".opt-btn");
     const thumbCards = document.querySelectorAll(".thumb-card");
@@ -515,20 +521,18 @@
     function selectOption(key) {
       const cfg = OPTIONS[key];
       if (!cfg || !featuredImg) return;
-      featuredImg.style.opacity = "0.35";
-      setTimeout(() => {
-        featuredImg.src = cfg.src;
-        featuredImg.alt = cfg.alt;
-        featuredImg.style.filter = cfg.oldFilter ? "grayscale(35%)" : "";
-        featuredImg.style.opacity = "1";
-      }, 130);
+      // Swap immediately for instant zero-lag feedback
+      featuredImg.src = cfg.src;
+      featuredImg.alt = cfg.alt;
+      featuredImg.style.filter = cfg.oldFilter ? "grayscale(35%)" : "";
+      if (frameBadge) frameBadge.textContent = cfg.badge;
       if (activeMeta) activeMeta.textContent = cfg.meta;
 
       optBtns.forEach((btn) => {
         const active = btn.dataset.opt === key;
         btn.className = active
-          ? "opt-btn border px-2.5 py-1 text-xs font-medium transition border-[#cbb78e] bg-[#a08a5e] text-[#15191c]"
-          : "opt-btn border px-2.5 py-1 text-xs font-medium transition border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500";
+          ? "opt-btn cursor-pointer border px-2.5 py-1 text-xs font-medium transition border-[#cbb78e] bg-[#a08a5e] text-[#15191c]"
+          : "opt-btn cursor-pointer border px-2.5 py-1 text-xs font-medium transition border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500";
       });
 
       thumbCards.forEach((card) => {
@@ -538,10 +542,22 @@
         card.classList.toggle("border", !active);
         card.classList.toggle("border-[#d6d2c9]", !active);
       });
+
+      // If the big frame is scrolled out of view, bring it smoothly into view
+      if (featuredFrame) {
+        const rect = featuredFrame.getBoundingClientRect();
+        if (rect.bottom > window.innerHeight || rect.top < 70) {
+          featuredFrame.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
     }
+    window.selectOption = selectOption;
 
     document.querySelectorAll("[data-opt]").forEach((el) => {
-      el.addEventListener("click", () => selectOption(el.dataset.opt));
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        selectOption(el.dataset.opt);
+      });
     });
 
     // Motion toggle & pause button
