@@ -103,10 +103,10 @@
     .scrim-act2 {
       background: linear-gradient(
         180deg,
-        rgba(7, 18, 25, 0.96) 0%,
-        rgba(7, 18, 25, 0.70) 30%,
-        rgba(7, 18, 25, 0.74) 75%,
-        rgba(7, 18, 25, 0.95) 100%
+        rgba(7, 18, 25, 0.94) 0%,
+        rgba(7, 18, 25, 0.42) 32%,
+        rgba(7, 18, 25, 0.50) 74%,
+        rgba(7, 18, 25, 0.94) 100%
       );
     }
     .scrim-act4 {
@@ -383,60 +383,62 @@
   </section>
 
   <!-- ============================================================
-       ACT 2: SEAMLESS DISSOLVE INTO UNIFIED SLATE-GOLD CLOUD RIDGE VIDEO
-       (High-contrast scrim + dark frosted cards + frosted 4-service bar)
+       ACT 2: SWISS ALPS DUSK VIDEO + CORIENT × ROTHSCHILD HAIRLINE EDITORIAL
+       (Zero boxy grey cards — pure quiet-luxury architectural typography over velvety dusk peak)
        ============================================================ -->
-  <section id="act-2" class="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-[#071219] px-5 py-24 sm:px-12 lg:py-28">
+  <section id="act-2" class="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-[#071219] px-5 py-24 sm:px-12 lg:py-32">
     <video id="vid-2" class="ambient-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="./assets/mountaureus/act2-poster.jpg">
-      <source src="./assets/mountaureus/act2-golden-ridge.mp4" type="video/mp4" />
+      <source src="./assets/mountaureus/act2-swiss-dusk.mp4" type="video/mp4" />
     </video>
     <div class="scrim-act2 pointer-events-none absolute inset-0"></div>
 
-    <div class="relative z-10 mx-auto w-full max-w-[1160px]">
-      <div class="cinema-text max-w-[740px]" data-anim>
-        <p class="mb-3.5 text-[11px] sm:text-xs font-medium uppercase tracking-[0.26em] text-[#d6c096]">
-          Investment Philosophy · 投资哲学
-        </p>
-        <h2 class="font-serif-editorial text-[2rem] leading-[1.2] text-white sm:text-[3.25rem]">
-          真正的长期主义，<br />源于喧嚣之外的冷静结构
-        </h2>
-        <p class="mt-4 text-[0.95rem] sm:text-lg leading-[1.85] text-[#f0f0f0]">
-          我们不以短期排名或交易频率定义专业，而是围绕资本保全、跨代时间跨度与完全透明的利益一致构建每一份委托。
-        </p>
+    <div class="cinema-text relative z-10 mx-auto w-full max-w-[1160px]">
+      <!-- Top Editorial Split: Title Left, Concise Statement Right -->
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end" data-anim>
+        <div class="lg:col-span-7">
+          <p class="mb-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.26em] text-[#d6c096]">
+            Investment Philosophy · 投资哲学
+          </p>
+          <h2 class="font-serif-editorial text-[2.1rem] leading-[1.18] text-white sm:text-[3.35rem]">
+            真正的长期主义，<br />源于喧嚣之外的冷静结构
+          </h2>
+        </div>
+        <div class="lg:col-span-5 lg:pb-1">
+          <p class="text-[0.95rem] sm:text-base leading-[1.85] text-[#e8eaec]/90">
+            我们不以短期排名或交易频率定义专业，而是围绕资本保全、跨代时间跨度与完全透明的利益一致构建每一份委托。
+          </p>
+        </div>
       </div>
 
-      <!-- 3 High-Contrast Dark Frosted Pillar Cards -->
-      <div class="mt-10 sm:mt-12 grid gap-4 sm:gap-6 md:grid-cols-3">
-        <div class="glass-card p-6 sm:p-8" data-anim style="--d: 100ms">
+      <!-- 3 Architectural Hairline Columns (No heavy grey SaaS boxes) -->
+      <div class="mt-14 sm:mt-16 grid gap-10 border-t border-white/20 pt-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-white/15">
+        <div class="md:pr-10" data-anim style="--d: 100ms">
           <p class="font-serif-editorial text-3xl sm:text-4xl text-[#d6c096]">01</p>
-          <div class="my-4 h-px w-10 bg-[#d6c096]/55"></div>
-          <h3 class="font-serif-editorial text-2xl text-white">先求保本</h3>
-          <p class="mt-3 text-sm leading-[1.85] text-[#e8eaec]">
+          <h3 class="font-serif-editorial mt-4 text-2xl text-white">先求保本</h3>
+          <p class="mt-3 text-sm leading-[1.85] text-[#e2e6e9]/85">
             在追逐回报之前，先系统性识别下行风险与永久性资本损失的来源，为家族资产负债表预留充分的流动性缓冲。
           </p>
         </div>
 
-        <div class="glass-card p-6 sm:p-8" data-anim style="--d: 220ms">
+        <div class="md:px-10" data-anim style="--d: 220ms">
           <p class="font-serif-editorial text-3xl sm:text-4xl text-[#d6c096]">02</p>
-          <div class="my-4 h-px w-10 bg-[#d6c096]/55"></div>
-          <h3 class="font-serif-editorial text-2xl text-white">着眼长远</h3>
-          <p class="mt-3 text-sm leading-[1.85] text-[#e8eaec]">
+          <h3 class="font-serif-editorial mt-4 text-2xl text-white">着眼长远</h3>
+          <p class="mt-3 text-sm leading-[1.85] text-[#e2e6e9]/85">
             决策以年计，不以周计。摒除短期市场杂音，凭借独立深入的基本面研究，把耐心转化为家族资本的结构性护城河。
           </p>
         </div>
 
-        <div class="glass-card p-6 sm:p-8" data-anim style="--d: 340ms">
+        <div class="md:pl-10" data-anim style="--d: 340ms">
           <p class="font-serif-editorial text-3xl sm:text-4xl text-[#d6c096]">03</p>
-          <div class="my-4 h-px w-10 bg-[#d6c096]/55"></div>
-          <h3 class="font-serif-editorial text-2xl text-white">坦诚沟通</h3>
-          <p class="mt-3 text-sm leading-[1.85] text-[#e8eaec]">
+          <h3 class="font-serif-editorial mt-4 text-2xl text-white">坦诚沟通</h3>
+          <p class="mt-3 text-sm leading-[1.85] text-[#e2e6e9]/85">
             客户资产独立托管于一线托管银行，费用与底层持仓完全透明。报告清晰直白，您永远清楚我们持有什么、为何持有。
           </p>
         </div>
       </div>
 
-      <!-- 4 Core Services inside Dedicated Frosted Dark Bar (100% legible on any cloud frame & mobile) -->
-      <div class="glass-bar mt-6 sm:mt-8 grid grid-cols-1 gap-5 p-6 sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 sm:p-7" data-anim style="--d: 440ms">
+      <!-- Minimal 4-Mandate Hairline Footer Strip -->
+      <div class="mt-14 grid grid-cols-2 gap-y-6 gap-x-6 border-t border-white/15 pt-8 lg:grid-cols-4" data-anim style="--d: 440ms">
         <div>
           <p class="text-[11px] font-medium tracking-[0.20em] text-[#d6c096]">01 · MANDATE</p>
           <p class="mt-1.5 text-sm font-medium text-white">全权委托投资管理</p>
