@@ -142,8 +142,70 @@
       </div>
     </section>
 
+    <!-- S4.5: TRANSPARENT SUPPLY-CHAIN & PRE-DELIVERY ACCEPTANCE SAMPLE -->
+    <section id="supply-acceptance" class="border-b border-zinc-200 bg-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 lg:py-14 space-y-6">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-200 pb-4">
+          <div class="max-w-3xl space-y-1.5">
+            <p id="sa-eyebrow" class="text-xs mono uppercase tracking-widest text-teal-700 font-semibold"></p>
+            <h2 id="sa-h2" class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-950"></h2>
+            <p id="sa-lead" class="text-xs sm:text-sm text-zinc-600 leading-relaxed"></p>
+          </div>
+          <span id="sa-badge" class="text-xs mono px-3 py-1 bg-zinc-50 border border-zinc-300 text-teal-800 font-semibold shrink-0"></span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-5">
+            <div class="border border-zinc-300 bg-zinc-50 p-3 shadow-sm">
+              <button type="button" id="sa-doc-open" class="group relative block w-full text-left cursor-zoom-in focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
+                <div class="border border-zinc-200 bg-white overflow-hidden">
+                  <img
+                    src="./assets/turnkey-build/brocent-equipment-delivery-report-sample.webp"
+                    alt="BROCENT GROUP Equipment Delivery and Acceptance Report Sample"
+                    width="1120"
+                    height="1659"
+                    loading="lazy"
+                    class="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.01]"
+                  />
+                </div>
+                <div class="mt-2.5 flex items-center justify-between gap-2 px-1 text-xs">
+                  <span id="sa-caption" class="text-zinc-600 truncate"></span>
+                  <span id="sa-zoom" class="font-medium text-teal-700 shrink-0 group-hover:underline"></span>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-5">
+            <div id="sa-meta" class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-zinc-200 border border-zinc-200"></div>
+            <div class="space-y-2.5">
+              <p id="sa-gates-title" class="text-xs mono uppercase tracking-wider text-zinc-500 font-semibold"></p>
+              <div id="sa-gates" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+            <div class="p-4 border border-zinc-200 bg-zinc-50 flex items-start gap-2.5">
+              <span class="text-teal-700 font-bold text-xs mt-0.5 shrink-0">✓</span>
+              <p id="sa-privacy" class="text-xs text-zinc-600 leading-relaxed"></p>
+            </div>
+            <div>
+              <a id="sa-cta" href="https://www.brocent.com/zh-tw/contact?ref=turnkey-supply-acceptance" target="_blank" rel="noopener" class="inline-flex items-center px-5 py-2.5 text-xs font-semibold text-white bg-zinc-950 hover:bg-zinc-800 transition"></a>
+            </div>
+          </div>
+        </div>
+
+        <dialog id="sa-dialog" class="m-auto max-w-4xl w-[94vw] max-h-[92vh] p-0 bg-white border border-zinc-300 shadow-2xl backdrop:bg-black/75">
+          <div class="flex items-center justify-between gap-4 px-4 py-3 border-b border-zinc-200 bg-zinc-50">
+            <span id="sa-dialog-title" class="text-xs mono text-zinc-700 truncate"></span>
+            <button type="button" id="sa-dialog-close" class="px-2.5 py-1 text-xs font-medium border border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-100 shrink-0"></button>
+          </div>
+          <div class="p-3 sm:p-5 overflow-auto max-h-[calc(92vh-3.25rem)] bg-zinc-100">
+            <img src="./assets/turnkey-build/brocent-equipment-delivery-report-sample.webp" alt="BROCENT GROUP Equipment Delivery Report Full Size" width="1120" height="1659" class="w-full h-auto block mx-auto border border-zinc-200 bg-white" />
+          </div>
+        </dialog>
+      </div>
+    </section>
+
     <!-- S5: 7 ENGINEERING SUBSYSTEMS & OEM PARTNERS -->
-    <section class="border-b border-zinc-200 bg-white">
+    <section class="border-b border-zinc-200 bg-zinc-50">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-6">
         <div class="max-w-2xl">
           <p class="text-xs mono uppercase tracking-widest text-teal-700 font-semibold">S5 · 7 ENGINEERING SUBSYSTEMS &amp; OEM CHANNELS</p>
@@ -695,7 +757,163 @@
       </details>
     `).join("");
 
-    setLang("zh");
+    const SUPPLY_ACCEPTANCE = {
+      zh: {
+        eyebrow: "供货过程透明管理 · 到货验收样本",
+        h2: "看得见的供货验收：发货前原厂封箱拍照、S/N 核验与书面向客户报验",
+        lead: "从核心交换机、防火墙、无线控制器/AP 到软件授权，博迅在设备抵达本地暂存仓后即执行标准化到货清点，出具含逐项序列号（S/N）与 6 视角的原厂箱标影像的《设备交付验收报告》，经客户确认收货窗口后再安排发运与现场签收。",
+        badge: "BROCENT GROUP · 4 重到货门禁",
+        docCaption: "标准化英文单语《设备交付验收报告》样本（已脱敏）",
+        zoomLabel: "点击放大查看全文 →",
+        dialogTitle: "BROCENT GROUP — Equipment Delivery & Acceptance Report (Sanitized Sample)",
+        dialogClose: "关闭",
+        meta: [
+          { k: "出具主体", v: "BROCENT GROUP（亚太标准化供货验收模板）" },
+          { k: "样本清点规模", v: "5 类 · 8 件（交换机 / AC / 4×AP / 防火墙 / EDR 授权）" },
+          { k: "到货影像证据", v: "6 组原厂外箱封条、机型铭牌与 QC Pass 合格章实拍" },
+          { k: "客户确认门禁", v: "到货核验通过 → 书面报验确认交付窗口 → 现场开箱签收" },
+        ],
+        gatesTitle: "客户可在供货阶段直接核查的 4 项硬性验收标准",
+        gates: [
+          { n: "01", t: "外包装与原厂封条完好", d: "入库即核查所有主箱与分箱（如交换机主机与电源模块分箱），确保原厂封条完整未拆、无运输磕碰。" },
+          { n: "02", t: "品牌型号与批准 BOM 100% 一致", d: "按合同规格核对端口配置、电源模块、配件清单与软件授权，杜绝水货、错发或低配替代。" },
+          { n: "03", t: "原厂序列号（S/N）建档可追溯", d: "外箱序列号逐台录入验收台账并回传原厂保修凭证；多台密封整箱设备在客户现场开箱时补录逐台 S/N。" },
+          { n: "04", t: "拍照留痕与书面交付预约", d: "每批货物均附外箱标签与 QC 合格章照片，客户书面确认交付时间及现场收货人后方安排专车送达。" },
+        ],
+        privacyNote: "样本说明：展示文档为 BROCENT GROUP 真实供货验收流程的纯英文脱敏样本；原客户公司名、交付地址、项目单号、设备序列号（S/N）、MAC 地址及条码/二维码均已替换为样本占位信息或彻底遮蔽，保护客户商业与资产隐私。",
+        ctaLabel: "获取同款供货验收清单与项目报价",
+        ctaHref: "https://www.brocent.com/zh/contact?ref=turnkey-supply-acceptance",
+      },
+      "zh-tw": {
+        eyebrow: "供貨過程透明管理 · 到貨驗收樣本",
+        h2: "看得見的供貨驗收：發貨前原廠封箱拍照、S/N 核驗與書面向客戶報驗",
+        lead: "由核心交換機、防火牆、無線控制器/AP 以至軟件授權，博迅在硬件抵達本地暫存倉後即執行標準化到貨清點，出具附逐項序列號（S/N）與 6 組原廠箱標影像的《設備交付驗收報告》，經客戶確認收貨時段後方安排專車發運與現場簽收。",
+        badge: "BROCENT GROUP · 4 重到貨門禁",
+        docCaption: "標準化英文單語《設備交付驗收報告》樣本（已脫敏）",
+        zoomLabel: "點擊放大查閱全文 →",
+        dialogTitle: "BROCENT GROUP — Equipment Delivery & Acceptance Report (Sanitized Sample)",
+        dialogClose: "關閉",
+        meta: [
+          { k: "出具主體", v: "BROCENT GROUP（亞太標準化供貨驗收範本）" },
+          { k: "樣本清點規模", v: "5 類 · 8 件（交換機 / AC / 4×AP / 防火牆 / EDR 授權）" },
+          { k: "到貨影像證據", v: "6 組原廠外箱封條、機型銘牌與 QC Pass 合格章實拍" },
+          { k: "客戶確認門禁", v: "到貨核驗通過 → 書面報驗確認交付時段 → 現場開箱簽收" },
+        ],
+        gatesTitle: "客戶在供貨階段可直接核查的 4 項硬性驗收門禁",
+        gates: [
+          { n: "01", t: "外包裝與原廠封條完好", d: "入倉即核查所有主箱與分箱（例如交換機主機與電源模組分箱），確保原廠封條完整未拆、無運輸損毀。" },
+          { n: "02", t: "品牌型號與批准 BOM 100% 一致", d: "按合約規格核對連接埠配置、電源模組、配件清單及軟件授權，杜絕水貨、錯發或低配替代。" },
+          { n: "03", t: "原廠序列號（S/N）建檔可追溯", d: "外箱序列號逐台錄入驗收台賬並回傳原廠保養憑證；多台密封整箱設備於客戶現場開箱時補錄逐台 S/N。" },
+          { n: "04", t: "拍照留痕與書面交付預約", d: "每批貨物均附外箱標籤與 QC 合格章照片，待客戶書面確認交付時間及現場收貨人後方安排專車送達。" },
+        ],
+        privacyNote: "樣本說明：展示文件為 BROCENT GROUP 真實供貨驗收流程的純英文脫敏樣本；原客戶公司名稱、交付地址、項目單號、設備序列號（S/N）、MAC 位址及條碼/二維碼均已替換為樣本佔位資料或徹底遮蔽，以保障客戶商業與資產私隱。",
+        ctaLabel: "索取同款供貨驗收清單與項目報價",
+        ctaHref: "https://www.brocent.com/zh-tw/contact?ref=turnkey-supply-acceptance",
+      },
+      en: {
+        eyebrow: "Transparent Supply Governance · Acceptance Sample",
+        h2: "Verifiable Supply & Pre-Delivery Acceptance: Sealed-Carton Photos, S/N Audit & Written Client Notice",
+        lead: "From core switches, firewalls, and WLAN controllers/APs to software entitlements, BROCENT GROUP inspects every consignment at our local staging facility and issues a standardized Equipment Delivery & Acceptance Report—complete with itemized serial numbers (S/N) and 6-angle factory label photos—before scheduling site dispatch.",
+        badge: "BROCENT GROUP · 4-Gate Arrival QC",
+        docCaption: "Standardized English Equipment Delivery & Acceptance Report (Redacted Sample)",
+        zoomLabel: "Click to inspect full report →",
+        dialogTitle: "BROCENT GROUP — Equipment Delivery & Acceptance Report (Sanitized Sample)",
+        dialogClose: "Close",
+        meta: [
+          { k: "Issuing Entity", v: "BROCENT GROUP (APAC Standardized Supply Acceptance)" },
+          { k: "Sample Consignment", v: "5 Categories · 8 Units (Switch / AC / 4×AP / NGFW / EDR)" },
+          { k: "Photographic Proof", v: "6 OEM Carton Seals, Spec Labels & Factory QC Pass Stamps" },
+          { k: "Client Release Gate", v: "Staging QC Pass → Written Notice & Slot Confirmation → Site Sign-Off" },
+        ],
+        gatesTitle: "4 Auditable Supply-Chain Gates Clients Verify Before Dispatch",
+        gates: [
+          { n: "01", t: "Intact Outer Packaging & Unbroken OEM Seals", d: "Every primary and split carton (e.g., switch chassis and power supply module) is inspected upon staging arrival for intact factory seals and zero transit damage." },
+          { n: "02", t: "100% BOM, Spec & Channel Compliance", d: "Port configurations, power modules, accessories, and software entitlements are cross-checked against the approved contract BOM—eliminating grey-market or substitute hardware." },
+          { n: "03", t: "Manufacturer Serial Number (S/N) Traceability", d: "Carton serial numbers are logged into the delivery ledger for OEM warranty registration; sealed multi-pack cartons are serialized on-site during joint unboxing." },
+          { n: "04", t: "Photographic Evidence & Written Handover Scheduling", d: "Label and QC stamp photos are packaged into the written delivery report; dedicated dispatch proceeds only after client confirmation of delivery window and receiving contact." },
+        ],
+        privacyNote: "Sanitization Notice: This single-language English report is a redacted sample of BROCENT GROUP's live pre-delivery workflow. Original client names, site addresses, order numbers, serial numbers (S/N), MAC addresses, and barcodes/QR codes have been replaced with sample placeholders or masked to protect client privacy.",
+        ctaLabel: "Request Supply Acceptance Checklist & Quote",
+        ctaHref: "https://www.brocent.com/contact?ref=turnkey-supply-acceptance",
+      },
+      ja: {
+        eyebrow: "調達プロセスの可視化・納品検収サンプル",
+        h2: "出荷前の透明な納品検収：メーカー未開封撮影・S/N照合・書面検収報告",
+        lead: "コアスイッチ、次世代FW、無線コントローラ/AP、ソフトウェアライセンスに至るまで、BROCENT GROUPは現地拠点での入荷時点で標準検収を実施。シリアル番号（S/N）台帳と6視点のメーカー外箱ラベル写真を収録した「Equipment Delivery & Acceptance Report」を書面提出し、お客様の納品日時確認後に現地配送・検収署名を行います。",
+        badge: "BROCENT GROUP · 4段階入荷検収",
+        docCaption: "英語単言語版「機器納品検収レポート」サンプル（マスキング済）",
+        zoomLabel: "クリックして全文を拡大表示 →",
+        dialogTitle: "BROCENT GROUP — Equipment Delivery & Acceptance Report (Sanitized Sample)",
+        dialogClose: "閉じる",
+        meta: [
+          { k: "発行主体", v: "BROCENT GROUP（APAC標準 調達・納品検収フォーマット）" },
+          { k: "サンプル検収規模", v: "5カテゴリ・8台（Switch / AC / 4×AP / NGFW / EDR）" },
+          { k: "入荷証跡写真", v: "メーカー未開封シール・型番銘板・QC合格印の実写 6点" },
+          { k: "お客様承認ゲート", v: "入荷検収合格 → 書面通知・納品枠確定 → 現地開梱・検収署名" },
+        ],
+        gatesTitle: "出荷前にお客様が確認できる 4 つの調達検収基準",
+        gates: [
+          { n: "01", t: "外装状態とメーカー未開封シールの確認", d: "本体箱・電源モジュール分箱を含む全梱包を入荷時に検品し、輸送破損ゼロとメーカー正規封印の健全性を確認します。" },
+          { n: "02", t: "承認済BOMとの型番・仕様 100% 一致", d: "ポート構成、電源ユニット、付属品、ライセンス権限を契約BOMと逐次照合し、並行輸入品や仕様違いを排除します。" },
+          { n: "03", t: "メーカーシリアル番号（S/N）の台帳管理", d: "外箱S/Nを1台ずつ検収台帳に登録しメーカー保守登録へ連携。複数台入り未開封箱は現地立会開梱時に全数記録します。" },
+          { n: "04", t: "証跡写真付き書面報告と配送枠の事前合意", d: "ラベル・QC合格印の証跡写真をレポート化して事前共有し、お客様の納品日時・受取担当者確定後に専用配送を手配します。" },
+        ],
+        privacyNote: "プライバシー保護について：掲載書類はBROCENT GROUPの実際の納品検収運用に基づく英語単言語サンプルです。元の顧客企業名、納品先住所、注文番号、シリアル番号（S/N）、MACアドレス、バーコード/QRコードはサンプル値へ置換またはマスキング済みです。",
+        ctaLabel: "同様の納品検収チェックリスト・お見積りを依頼",
+        ctaHref: "https://www.brocent.com/ja/contact?ref=turnkey-supply-acceptance",
+      },
+    };
+
+    function renderSupplyAcceptance(l) {
+      const s = SUPPLY_ACCEPTANCE[l] || SUPPLY_ACCEPTANCE["zh-tw"];
+      document.getElementById("sa-eyebrow").textContent = s.eyebrow;
+      document.getElementById("sa-h2").textContent = s.h2;
+      document.getElementById("sa-lead").textContent = s.lead;
+      document.getElementById("sa-badge").textContent = s.badge;
+      document.getElementById("sa-caption").textContent = s.docCaption;
+      document.getElementById("sa-zoom").textContent = s.zoomLabel;
+      document.getElementById("sa-dialog-title").textContent = s.dialogTitle;
+      document.getElementById("sa-dialog-close").textContent = s.dialogClose;
+      document.getElementById("sa-gates-title").textContent = s.gatesTitle;
+      document.getElementById("sa-privacy").textContent = s.privacyNote;
+      const cta = document.getElementById("sa-cta");
+      cta.textContent = s.ctaLabel;
+      cta.href = s.ctaHref;
+      document.getElementById("sa-meta").innerHTML = s.meta.map(m => `
+        <div class="bg-white p-3.5 space-y-1">
+          <span class="block text-[11px] mono uppercase tracking-wider text-zinc-500">${m.k}</span>
+          <p class="text-xs sm:text-sm font-semibold text-zinc-950 leading-snug">${m.v}</p>
+        </div>
+      `).join("");
+      document.getElementById("sa-gates").innerHTML = s.gates.map(g => `
+        <div class="p-4 border border-zinc-200 bg-zinc-50/50 space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="mono text-[11px] font-bold text-teal-700">${g.n}</span>
+            <h3 class="text-xs sm:text-sm font-bold text-zinc-950">${g.t}</h3>
+          </div>
+          <p class="text-xs text-zinc-600 leading-relaxed">${g.d}</p>
+        </div>
+      `).join("");
+    }
+
+    const _origSetLang = setLang;
+    setLang = function(l) {
+      _origSetLang(l);
+      renderSupplyAcceptance(l);
+    };
+
+    const saOpen = document.getElementById("sa-doc-open");
+    const saDialog = document.getElementById("sa-dialog");
+    const saClose = document.getElementById("sa-dialog-close");
+    if (saOpen && saDialog && typeof saDialog.showModal === "function") {
+      saOpen.addEventListener("click", () => saDialog.showModal());
+      saClose.addEventListener("click", () => saDialog.close());
+      saDialog.addEventListener("click", (e) => { if (e.target === saDialog) saDialog.close(); });
+    }
+
+    const urlLang = new URLSearchParams(window.location.search).get("lang");
+    const initLang = ["zh", "zh-tw", "en", "ja"].includes(urlLang) ? urlLang : "zh-tw";
+    setLang(initLang);
     setScenario("office");
     setStage(0);
     calcEst();
