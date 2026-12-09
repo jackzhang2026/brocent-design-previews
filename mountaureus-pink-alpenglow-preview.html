@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" class="motion-on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>酉山家办 Mount Aureus · 粉色明亮雪山配图对比与 Corient 动效借鉴实时预览</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f4f2ee;
+      --paper-2: #ece9e2;
+      --ink-950: #15191c;
+      --ink-900: #1e2124;
+      --silver-600: #676d74;
+      --silver-500: #8e9399;
+      --silver-300: #c9ccd0;
+      --stone-300: #d6d2c9;
+      --gold-700: #6e5a38;
+      --gold-500: #a08a5e;
+      --gold-300: #cbb78e;
+      --muted: #5c6166;
+      --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html { scroll-behavior: smooth; background: var(--paper); color: var(--ink-900); }
+    body {
+      background: var(--paper);
+      color: var(--ink-900);
+      font-family: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-serif-editorial {
+      font-family: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", serif;
+      font-weight: 300;
+    }
+
+    /* Studio bar hiding in Clean Client Mode */
+    body.clean-mode #studio-bar,
+    body.clean-mode #quick-strip { display: none !important; }
+    body.clean-mode #restore-studio { display: inline-flex !important; }
+
+    /* Eyebrow rule */
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+    .eyebrow::before {
+      content: "";
+      display: block;
+      height: 1px;
+      width: 2rem;
+      background: var(--silver-500);
+      transform-origin: left;
+      transition: transform 900ms var(--ease-out-soft);
+    }
+
+    /* Square sweep button */
+    .ma-btn {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 3rem;
+      padding: 0 1.75rem;
+      border: 1px solid var(--ink-900);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--ink-900);
+      overflow: hidden;
+      transition: color 300ms ease;
+    }
+    .ma-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--ink-900);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 320ms var(--ease-out-soft);
+    }
+    .ma-btn:hover { color: var(--paper); }
+    .ma-btn:hover::before { transform: scaleX(1); }
+
+    /* Corient-inspired institutional motion system (active when html.motion-on) */
+    @keyframes kenburns-breathe {
+      0%   { transform: scale(1) translate3d(0, var(--parallax-y, 0px), 0); }
+      50%  { transform: scale(1.055) translate3d(-0.6%, var(--parallax-y, 0px), 0); }
+      100% { transform: scale(1) translate3d(0, var(--parallax-y, 0px), 0); }
+    }
+    html.motion-on .hero-breathe {
+      animation: kenburns-breathe 20s ease-in-out infinite;
+      will-change: transform;
+    }
+    html.motion-on.motion-paused .hero-breathe {
+      animation-play-state: paused;
+    }
+
+    /* Curtain reveal on framed photos & vertical silver line */
+    html.motion-on [data-curtain] {
+      clip-path: inset(100% 0 0 0);
+      transition: clip-path 1050ms var(--ease-out-soft);
+    }
+    html.motion-on [data-curtain].is-in {
+      clip-path: inset(0% 0 0 0);
+    }
+    html.motion-on [data-reveal] {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 760ms var(--ease-out-soft), transform 760ms var(--ease-out-soft);
+      transition-delay: var(--delay, 0ms);
+    }
+    html.motion-on [data-reveal].is-in {
+      opacity: 1;
+      transform: none;
+    }
+    html.motion-on .hero-vline {
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform 1100ms var(--ease-out-soft) 120ms;
+    }
+    html.motion-on .hero-vline.is-in {
+      transform: scaleY(1);
+    }
+
+    /* QuoteBand dark topographic contour shimmer (Corient dark ambient moment) */
+    @keyframes contour-drift {
+      0%   { transform: translate3d(-1.5%, 0, 0) scale(1); opacity: 0.14; }
+      50%  { transform: translate3d(1.5%, -1%, 0) scale(1.03); opacity: 0.24; }
+      100% { transform: translate3d(-1.5%, 0, 0) scale(1); opacity: 0.14; }
+    }
+    .contour-bg { opacity: 0.08; }
+    html.motion-on .contour-bg {
+      animation: contour-drift 16s ease-in-out infinite;
+    }
+
+    /* Photo switch crossfade */
+    #featured-img {
+      transition: opacity 260ms ease, transform 700ms var(--ease-out-soft), filter 600ms ease;
+    }
+    .insight-photo-filter {
+      filter: grayscale(12%);
+    }
+    .group:hover .insight-photo-filter {
+      filter: grayscale(0%);
+      transform: scale(1.02);
+    }
+
+    /* Left vertical silver progress rail */
+    #section-rail { display: none; }
+    @media (min-width: 1340px) {
+      html.motion-on #section-rail { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Interactive Review & Photo Switcher Bar -->
+  <div id="studio-bar" class="sticky top-0 z-50 border-b border-zinc-800 bg-[#15191c]/95 text-[#f4f2ee] backdrop-blur-md">
+    <div class="mx-auto max-w-[1240px] px-4 py-2.5 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 border border-[#a08a5e]/60 bg-[#a08a5e]/15 px-2 py-0.5 text-[11px] font-medium tracking-wider text-[#e2cfa6]">
+            实时预览台 · 手机/电脑直开
+          </span>
+          <a href="#insights-section" class="border border-zinc-600 bg-zinc-800/90 px-2.5 py-1 text-xs font-medium text-white hover:border-[#cbb78e] transition">
+            ↓ 直跳底部「粉色雪山新配图」对比
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] text-zinc-400 mr-1">精选洞见配图切换：</span>
+          <button type="button" data-opt="p1" class="opt-btn border px-2.5 py-1 text-xs font-medium transition border-[#cbb78e] bg-[#a08a5e] text-[#15191c]">
+            方案一·粉霞雪岭 (推荐)
+          </button>
+          <button type="button" data-opt="p2" class="opt-btn border px-2.5 py-1 text-xs font-medium transition border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500">
+            方案二·粉晖勃朗峰
+          </button>
+          <button type="button" data-opt="p3" class="opt-btn border px-2.5 py-1 text-xs font-medium transition border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500">
+            方案三·柔粉云海孤峰
+          </button>
+          <button type="button" data-opt="old" class="opt-btn border px-2.5 py-1 text-xs font-medium transition border-zinc-700 bg-zinc-900 text-zinc-400 hover:border-zinc-500">
+            原图对照
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="toggle-motion" class="border border-emerald-500/50 bg-emerald-950/60 px-2.5 py-1 text-[11px] font-medium text-emerald-200 transition hover:bg-emerald-900/60">
+            ✦ Corient 借鉴动效：已开启
+          </button>
+          <button type="button" id="enter-clean" class="border border-zinc-700 px-2 py-1 text-[11px] text-zinc-300 hover:text-white transition" title="隐藏顶部工具栏，直接给客户看纯净页面">
+            纯净演示态
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating button to restore switcher when in Clean Client Mode -->
+  <button type="button" id="restore-studio" style="display:none"
+    class="fixed bottom-5 right-5 z-50 items-center gap-2 border border-[#a08a5e] bg-[#15191c]/95 px-3.5 py-2 text-xs font-medium text-[#f4f2ee] shadow-lg backdrop-blur">
+    <span>切换粉色雪山配图 / 动效开关</span>
+  </button>
+
+  <!-- Corient-inspired minimal left silver chapter rail (desktop >=1340px) -->
+  <nav id="section-rail" aria-label="章节进度" class="fixed left-7 top-1/2 z-30 -translate-y-1/2 flex-col items-start gap-3 text-[10px] tracking-[0.18em] text-[#8e9399]">
+    <a href="#hero-section" data-rail="hero-section" class="rail-dot flex items-center gap-2 transition hover:text-[#1e2124]">
+      <span class="block h-px w-5 bg-[#1e2124] transition-all"></span><span>01</span>
+    </a>
+    <a href="#story-section" data-rail="story-section" class="rail-dot flex items-center gap-2 transition hover:text-[#1e2124]">
+      <span class="block h-px w-2.5 bg-[#c9ccd0] transition-all"></span><span>02</span>
+    </a>
+    <a href="#pillars-section" data-rail="pillars-section" class="rail-dot flex items-center gap-2 transition hover:text-[#1e2124]">
+      <span class="block h-px w-2.5 bg-[#c9ccd0] transition-all"></span><span>03</span>
+    </a>
+    <a href="#quote-section" data-rail="quote-section" class="rail-dot flex items-center gap-2 transition hover:text-[#1e2124]">
+      <span class="block h-px w-2.5 bg-[#c9ccd0] transition-all"></span><span>04</span>
+    </a>
+    <a href="#insights-section" data-rail="insights-section" class="rail-dot flex items-center gap-2 transition hover:text-[#1e2124]">
+      <span class="block h-px w-2.5 bg-[#c9ccd0] transition-all"></span><span>05</span>
+    </a>
+  </nav>
+
+  <!-- Authentic Mount Aureus Header -->
+  <header class="border-b border-[#d6d2c9] bg-[#f4f2ee]/95 backdrop-blur-sm">
+    <div class="mx-auto flex h-20 max-w-[1200px] items-center justify-between px-5 sm:px-12">
+      <a href="#hero-section" class="flex items-center gap-3.5 no-underline">
+        <img src="./assets/mountaureus/logo-mark.svg" alt="酉山家办" class="h-9 w-9 opacity-80" />
+        <span class="font-serif-editorial text-[1.05rem] tracking-[0.18em] text-[#1e2124]">酉山家办</span>
+      </a>
+      <div class="hidden items-center gap-8 text-xs font-medium tracking-[0.14em] text-[#1e2124] md:flex">
+        <a href="#story-section" class="hover:text-[#6e5a38] transition">关于我们</a>
+        <a href="#pillars-section" class="hover:text-[#6e5a38] transition">服务</a>
+        <a href="#insights-section" class="text-[#6e5a38] underline decoration-[#6e5a38] underline-offset-8">洞见</a>
+        <a href="#footer-cta" class="hover:text-[#6e5a38] transition">联系我们</a>
+        <span class="text-[#8e9399]">EN · 繁 · <strong class="font-medium text-[#1e2124] underline decoration-[#6e5a38] underline-offset-4">简</strong></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01. HERO (with Corient-inspired ambient breathing mountain frame + pause toggle + curtain reveal) -->
+    <section id="hero-section" class="relative overflow-hidden pt-14 pb-20 lg:pt-24 lg:pb-28">
+      <div class="mx-auto grid max-w-[1200px] items-end gap-12 px-5 sm:px-12 lg:grid-cols-12 lg:gap-10">
+        <div class="relative lg:col-span-7 lg:pl-12">
+          <span class="hero-vline is-in hidden lg:block absolute left-0 top-0 bottom-0 w-px bg-[#8e9399]"></span>
+          <p class="eyebrow">资产管理 · 香港</p>
+          <h1 class="font-serif-editorial mb-8 text-[2.75rem] leading-[1.12] tracking-[-0.01em] text-[#1e2124] sm:text-[4rem] lg:text-[4.5rem]">
+            酉山藏金，<br /><span class="italic font-light">山静纳光</span>
+          </h1>
+          <p class="mb-10 max-w-[36rem] text-[1.125rem] leading-[1.75] text-[#5c6166]">
+            酉山家办是立足香港的家族办公室及资产管理机构，以严谨研究、清晰沟通和长期守护为本。
+          </p>
+          <a href="#footer-cta" class="ma-btn">预约洽谈 <span aria-hidden="true">→</span></a>
+        </div>
+
+        <figure class="lg:col-span-4 lg:col-start-9">
+          <div class="relative border border-[#d6d2c9] p-2 sm:p-3 bg-[#f4f2ee]" data-curtain>
+            <div class="relative overflow-hidden aspect-[3/2] lg:aspect-[4/5]">
+              <img id="hero-img" src="./assets/mountaureus/hero.webp" alt="暮色云海之上，被金色余晖照亮的雪山主峰"
+                class="hero-breathe h-full w-full object-cover object-[60%_center]" />
+              <!-- Corient-style minimal institutional ambient pause control -->
+              <button type="button" id="pause-hero" aria-label="暂停或播放动态微景" title="Corient 式无障碍动效暂停/播放控制"
+                class="absolute bottom-3 right-3 z-10 flex h-7 w-7 items-center justify-center border border-white/40 bg-[#15191c]/55 text-[10px] text-white/90 backdrop-blur-sm transition hover:bg-[#15191c]/85">
+                ❚❚
+              </button>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02. STORY -->
+    <section id="story-section" class="border-t border-[#d6d2c9] py-20 lg:py-28">
+      <div class="mx-auto grid max-w-[1200px] gap-12 px-5 sm:px-12 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-5" data-reveal>
+          <p class="eyebrow">我们的故事</p>
+          <h2 class="font-serif-editorial text-[2rem] leading-[1.2] sm:text-[2.75rem]">名字取自黄金与山</h2>
+          <a href="#quote-section" class="mt-10 inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] text-[#1e2124]">
+            <span class="border-b border-[#8e9399] pb-0.5 hover:border-[#6e5a38]">关于我们</span><span>→</span>
+          </a>
+        </div>
+        <div class="divide-y divide-[#d6d2c9] border-y border-[#d6d2c9] lg:col-span-6 lg:col-start-7">
+          <p class="py-8 text-[1.125rem] leading-[1.8] text-[#1e2124]" data-reveal>
+            英文名 Aureus 源自拉丁文「金」，中文名「酉山」之「酉」在五行亦属金，而典籍中的「二酉山」更象征博学与传承。中西互映，指向同一核心：历经时间沉淀的价值与独立清醒的判断。
+          </p>
+          <p class="py-8 text-[1.125rem] leading-[1.8] text-[#1e2124]" data-reveal style="--delay: 120ms">
+            我们的座右铭「酉山藏金，山静纳光」（In Monte Aurum, In Silentio Lux），寓意深藏山中的真金代表经得起周期考验的长期价值，而山中静谧所纳之光，则代表不随短期市场喧嚣起舞的冷静定力。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. THREE PILLARS -->
+    <section id="pillars-section" class="bg-[#ece9e2] py-20 lg:py-28">
+      <div class="mx-auto max-w-[1200px] px-5 sm:px-12">
+        <div data-reveal>
+          <p class="eyebrow">我们的理念</p>
+          <h2 class="font-serif-editorial text-[2rem] leading-[1.2] sm:text-[2.75rem]">我们坚守的三项原则</h2>
+        </div>
+        <div class="mt-14 grid gap-10 border-t border-[#d6d2c9] pt-12 md:grid-cols-3 md:divide-x md:divide-[#d6d2c9] md:gap-0">
+          <div class="md:pr-10" data-reveal>
+            <p class="font-serif-editorial text-3xl text-[#676d74] mb-5">01</p>
+            <h3 class="font-serif-editorial text-2xl font-normal mb-3">先求保本</h3>
+            <p class="text-[1rem] leading-[1.75] text-[#5c6166]">我们先想可能出错之处。保护资本，先于追逐回报。</p>
+          </div>
+          <div class="md:px-10" data-reveal style="--delay: 120ms">
+            <p class="font-serif-editorial text-3xl text-[#676d74] mb-5">02</p>
+            <h3 class="font-serif-editorial text-2xl font-normal mb-3">着眼长远</h3>
+            <p class="text-[1rem] leading-[1.75] text-[#5c6166]">决策以年计，不以周计。摒除市场杂音，凭研究建立信念。</p>
+          </div>
+          <div class="md:pl-10" data-reveal style="--delay: 240ms">
+            <p class="font-serif-editorial text-3xl text-[#676d74] mb-5">03</p>
+            <h3 class="font-serif-editorial text-2xl font-normal mb-3">坦诚沟通</h3>
+            <p class="text-[1rem] leading-[1.75] text-[#5c6166]">报告清晰，交流坦诚，不用行话。您永远知道我们持有什么、为何持有。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. QUOTEBAND (Corient-inspired dark ambient topographic contour light) -->
+    <section id="quote-section" class="relative overflow-hidden bg-[#15191c] py-24 text-[#f4f2ee] lg:py-32">
+      <!-- Subtle animated mountain topographic contour lines -->
+      <svg class="contour-bg pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 1440 420" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-100 340 C 220 260, 420 120, 720 190 C 1020 260, 1210 90, 1540 160" stroke="#cbb78e" stroke-width="1"/>
+        <path d="M-100 380 C 250 295, 450 155, 745 225 C 1040 295, 1230 130, 1540 198" stroke="#8e9399" stroke-width="0.9"/>
+        <path d="M-100 295 C 190 220, 395 85, 695 152 C 995 220, 1185 55, 1540 122" stroke="#cbb78e" stroke-width="0.75"/>
+        <path d="M-100 250 C 170 180, 370 50, 670 115 C 970 180, 1160 22, 1540 86" stroke="#8e9399" stroke-width="0.6"/>
+      </svg>
+      <div class="relative mx-auto max-w-[960px] px-5 text-center sm:px-12" data-reveal>
+        <p class="mb-5 text-xs tracking-[0.22em] text-[#cbb78e] uppercase">In Monte Aurum, In Silentio Lux</p>
+        <blockquote class="font-serif-editorial text-[1.75rem] leading-[1.45] text-[#f4f2ee] sm:text-[2.5rem]">
+          “金藏于山，是历久而来的长期价值；光纳于静，是冷静而独立的判断。”
+        </blockquote>
+        <p class="mt-7 text-xs tracking-[0.18em] text-[#c9ccd0]">—— 酉山藏金，山静纳光</p>
+      </div>
+    </section>
+
+    <!-- 05. INSIGHTS SECTION (THE REPLACED BRIGHT PINKISH SNOW MOUNTAIN PHOTO + 3-OPTION LIVE SWITCHER) -->
+    <section id="insights-section" class="py-20 lg:py-28 scroll-mt-16">
+      <div class="mx-auto max-w-[1200px] px-5 sm:px-12">
+        <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p class="eyebrow">洞见</p>
+            <h2 class="font-serif-editorial text-[2rem] leading-[1.2] sm:text-[2.75rem]">札记与观点</h2>
+          </div>
+          <span class="inline-flex items-center gap-2 text-xs font-medium tracking-[0.14em] text-[#1e2124]">
+            <span class="border-b border-[#8e9399] pb-0.5">所有洞见</span><span>→</span>
+          </span>
+        </div>
+
+        <!-- Visual 3-card thumbnail selector right above Featured Insight (hidden automatically in Clean Client Mode) -->
+        <div id="quick-strip" class="mb-10 border border-[#d6d2c9] bg-[#ece9e2]/80 p-4 sm:p-5">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs font-medium text-[#1e2124]">
+              <span class="inline-block mr-1.5 bg-[#1e2124] text-[#f4f2ee] px-2 py-0.5 text-[11px]">客户反馈定向调优：更亮 · 偏柔和粉色</span>
+              点击任一缩略图，即可在下方真实首页画框中实时查看上墙效果（均已将默认去色由 35% 调轻至 12%，保留清透粉霞感）：
+            </p>
+            <span id="active-meta" class="text-[11px] text-[#5c6166]">当前展示：方案一 · CC0 1.0 免费商用无版权</span>
+          </div>
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <button type="button" data-opt="p1" class="thumb-card group text-left border-2 border-[#6e5a38] bg-[#f4f2ee] p-1.5 transition">
+              <img src="./assets/mountaureus/pink-opt1.webp" alt="方案一" class="aspect-[3/2] w-full object-cover" />
+              <div class="mt-1.5 flex items-center justify-between">
+                <span class="text-xs font-medium text-[#1e2124]">方案一 · 粉霞雪岭</span>
+                <span class="text-[10px] text-[#6e5a38] font-semibold">推荐</span>
+              </div>
+              <p class="text-[11px] text-[#5c6166] truncate">明亮柔粉晨云与纯白雪峰</p>
+            </button>
+
+            <button type="button" data-opt="p2" class="thumb-card group text-left border border-[#d6d2c9] bg-[#f4f2ee] p-1.5 transition hover:border-[#8e9399]">
+              <img src="./assets/mountaureus/pink-opt2.webp" alt="方案二" class="aspect-[3/2] w-full object-cover" />
+              <div class="mt-1.5 flex items-center justify-between">
+                <span class="text-xs font-medium text-[#1e2124]">方案二 · 粉晖勃朗峰</span>
+                <span class="text-[10px] text-[#5c6166]">宏伟主峰</span>
+              </div>
+              <p class="text-[11px] text-[#5c6166] truncate">玫瑰粉晨光铺满连绵雪山</p>
+            </button>
+
+            <button type="button" data-opt="p3" class="thumb-card group text-left border border-[#d6d2c9] bg-[#f4f2ee] p-1.5 transition hover:border-[#8e9399]">
+              <img src="./assets/mountaureus/pink-opt3.webp" alt="方案三" class="aspect-[3/2] w-full object-cover" />
+              <div class="mt-1.5 flex items-center justify-between">
+                <span class="text-xs font-medium text-[#1e2124]">方案三 · 柔粉云海</span>
+                <span class="text-[10px] text-[#5c6166]">最高明度</span>
+              </div>
+              <p class="text-[11px] text-[#5c6166] truncate">奶油粉云海托起静谧孤峰</p>
+            </button>
+
+            <button type="button" data-opt="old" class="thumb-card group text-left border border-[#d6d2c9] bg-[#f4f2ee] p-1.5 opacity-80 transition hover:opacity-100">
+              <img src="./assets/mountaureus/old-insight1.webp" alt="原图对照" class="aspect-[3/2] w-full object-cover grayscale-[35%]" />
+              <div class="mt-1.5 flex items-center justify-between">
+                <span class="text-xs font-medium text-[#5c6166]">替换前原图</span>
+                <span class="text-[10px] text-[#8e9399]">旧版对照</span>
+              </div>
+              <p class="text-[11px] text-[#8e9399] truncate">前景干枯红褐山坡显暗沉</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- ACTUAL MOUNT AUREUS FEATURED INSIGHT CARD -->
+        <article class="group grid gap-8 md:grid-cols-12 md:gap-10">
+          <div class="block overflow-hidden border border-[#d6d2c9] p-2 bg-[#f4f2ee] md:col-span-7" data-curtain>
+            <div class="overflow-hidden">
+              <img id="featured-img" src="./assets/mountaureus/pink-opt1.webp"
+                alt="柔和粉霞晨云映照下明亮皑皑的雪山群峰"
+                class="insight-photo-filter aspect-[3/2] w-full object-cover" />
+            </div>
+          </div>
+          <div class="flex flex-col md:col-span-5 md:py-4">
+            <p class="mb-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#5c6166]">
+              <span class="text-xs font-medium tracking-wider text-[#6e5a38]">精选</span>
+              <span class="text-xs font-medium tracking-wider text-[#5c6166]">投资纪律</span>
+              <span aria-hidden="true" class="text-[#8e9399]">·</span>
+              <time datetime="2026-11-24">2026年11月24日</time>
+            </p>
+            <h3 class="font-serif-editorial mb-5 text-[1.85rem] leading-[1.25] text-[#1e2124] transition-colors group-hover:text-[#6e5a38] sm:text-[2.25rem]">
+              为何耐心是结构性优势，而非单纯心态
+            </h3>
+            <p class="mb-8 text-[1rem] leading-[1.75] text-[#5c6166]">
+              复利甚少奖赏频繁交易。拆解流动性分层、克制杠杆与冷静治理，如何把跨代时间跨度转化为家族资本真正的护城河。
+            </p>
+            <span class="mt-auto inline-flex items-center gap-2 self-start text-xs font-medium tracking-[0.14em] text-[#1e2124]">
+              <span class="border-b border-[#8e9399] pb-0.5 group-hover:border-[#6e5a38]">阅读全文</span>
+              <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- Two insight rows below (exact homepage rhythm) -->
+        <div class="mt-16 border-t border-[#d6d2c9]">
+          <div class="grid gap-3 border-b border-[#d6d2c9] py-8 md:grid-cols-12 md:items-baseline md:gap-10">
+            <p class="text-sm text-[#5c6166] md:col-span-3">2026年11月18日</p>
+            <div class="md:col-span-7">
+              <p class="mb-2 text-xs tracking-wider text-[#5c6166]">投资纪律</p>
+              <h4 class="font-serif-editorial text-2xl font-normal text-[#1e2124]">固定收益与流动性缓冲的角色回归</h4>
+            </div>
+            <span class="text-xs font-medium tracking-[0.14em] text-[#1e2124] md:col-span-2 md:justify-self-end">阅读全文 →</span>
+          </div>
+          <div class="grid gap-3 border-b border-[#d6d2c9] py-8 md:grid-cols-12 md:items-baseline md:gap-10">
+            <p class="text-sm text-[#5c6166] md:col-span-3">2026年11月10日</p>
+            <div class="md:col-span-7">
+              <p class="mb-2 text-xs tracking-wider text-[#5c6166]">家族治理</p>
+              <h4 class="font-serif-editorial text-2xl font-normal text-[#1e2124]">家族宪章之前：先厘清决策权与知情权</h4>
+            </div>
+            <span class="text-xs font-medium tracking-[0.14em] text-[#1e2124] md:col-span-2 md:justify-self-end">阅读全文 →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Regulatory Footer -->
+  <footer id="footer-cta" class="bg-[#15191c] py-16 text-[#c9ccd0]">
+    <div class="mx-auto max-w-[1200px] px-5 sm:px-12">
+      <div class="flex flex-wrap items-center justify-between gap-6 border-b border-white/15 pb-12">
+        <div>
+          <h2 class="font-serif-editorial text-3xl text-[#f4f2ee]">开启私人对话</h2>
+          <p class="mt-2 text-sm text-[#8e9399]">初步交流不设任何责任。</p>
+        </div>
+        <span class="inline-flex min-h-12 items-center gap-3 border border-[#c9ccd0] px-7 text-xs font-medium tracking-[0.14em] text-[#f4f2ee]">
+          预约洽谈 →
+        </span>
+      </div>
+      <p class="mt-8 text-xs leading-relaxed text-[#8e9399]">
+        监管声明：酉山资本有限公司正向香港证券及期货事务监察委员会申请第 4 类及第 9 类受规管活动牌照，获发牌前不会进行任何受规管活动。本网站内容仅供参考，不构成任何要约、招揽或投资建议。
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const OPTIONS = {
+      p1: {
+        src: "./assets/mountaureus/pink-opt1.webp",
+        alt: "柔和粉霞晨云映照下明亮皑皑的雪山群峰",
+        meta: "当前展示：方案一（粉霞晨云与皑皑雪岭 · Sebastien Hamel · CC0 1.0 免费商用）",
+        oldFilter: false
+      },
+      p2: {
+        src: "./assets/mountaureus/pink-opt2.webp",
+        alt: "玫瑰粉晨晖映照下的勃朗峰与连绵雪岭",
+        meta: "当前展示：方案二（粉晖映照勃朗峰层峦 · Mathieu Daix · CC0 1.0 免费商用）",
+        oldFilter: false
+      },
+      p3: {
+        src: "./assets/mountaureus/pink-opt3.webp",
+        alt: "明亮柔粉云海之上静谧矗立的雪峰",
+        meta: "当前展示：方案三（柔粉云海孤峰 · Cédric Servay · CC0 1.0 免费商用）",
+        oldFilter: false
+      },
+      old: {
+        src: "./assets/mountaureus/old-insight1.webp",
+        alt: "替换前旧图对照",
+        meta: "当前展示：替换前旧图（前景干枯红褐山坡占幅超过 60%，叠加 35% 去色后显暗沉）",
+        oldFilter: true
+      }
+    };
+
+    const featuredImg = document.getElementById("featured-img");
+    const activeMeta = document.getElementById("active-meta");
+    const optBtns = document.querySelectorAll(".opt-btn");
+    const thumbCards = document.querySelectorAll(".thumb-card");
+
+    function selectOption(key) {
+      const cfg = OPTIONS[key];
+      if (!cfg || !featuredImg) return;
+      featuredImg.style.opacity = "0.35";
+      setTimeout(() => {
+        featuredImg.src = cfg.src;
+        featuredImg.alt = cfg.alt;
+        featuredImg.style.filter = cfg.oldFilter ? "grayscale(35%)" : "";
+        featuredImg.style.opacity = "1";
+      }, 130);
+      if (activeMeta) activeMeta.textContent = cfg.meta;
+
+      optBtns.forEach((btn) => {
+        const active = btn.dataset.opt === key;
+        btn.className = active
+          ? "opt-btn border px-2.5 py-1 text-xs font-medium transition border-[#cbb78e] bg-[#a08a5e] text-[#15191c]"
+          : "opt-btn border px-2.5 py-1 text-xs font-medium transition border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500";
+      });
+
+      thumbCards.forEach((card) => {
+        const active = card.dataset.opt === key;
+        card.classList.toggle("border-2", active);
+        card.classList.toggle("border-[#6e5a38]", active);
+        card.classList.toggle("border", !active);
+        card.classList.toggle("border-[#d6d2c9]", !active);
+      });
+    }
+
+    document.querySelectorAll("[data-opt]").forEach((el) => {
+      el.addEventListener("click", () => selectOption(el.dataset.opt));
+    });
+
+    // Motion toggle & pause button
+    const htmlEl = document.documentElement;
+    const motionBtn = document.getElementById("toggle-motion");
+    motionBtn?.addEventListener("click", () => {
+      const on = htmlEl.classList.toggle("motion-on");
+      motionBtn.textContent = on ? "✦ Corient 借鉴动效：已开启" : "○ Corient 借鉴动效：已关闭（静态态）";
+      motionBtn.className = on
+        ? "border border-emerald-500/50 bg-emerald-950/60 px-2.5 py-1 text-[11px] font-medium text-emerald-200 transition"
+        : "border border-zinc-600 bg-zinc-800 px-2.5 py-1 text-[11px] font-medium text-zinc-300 transition";
+    });
+
+    const pauseBtn = document.getElementById("pause-hero");
+    pauseBtn?.addEventListener("click", () => {
+      const paused = htmlEl.classList.toggle("motion-paused");
+      pauseBtn.textContent = paused ? "▶" : "❚❚";
+    });
+
+    // Clean Client Presentation Mode
+    document.getElementById("enter-clean")?.addEventListener("click", () => document.body.classList.add("clean-mode"));
+    document.getElementById("restore-studio")?.addEventListener("click", () => document.body.classList.remove("clean-mode"));
+
+    // Scroll reveal + curtain reveal + subtle parallax + left rail highlight
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) en.target.classList.add("is-in");
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll("[data-reveal], [data-curtain]").forEach((el) => io.observe(el));
+
+    const heroImg = document.getElementById("hero-img");
+    const sections = ["hero-section", "story-section", "pillars-section", "quote-section", "insights-section"];
+    window.addEventListener("scroll", () => {
+      if (heroImg && htmlEl.classList.contains("motion-on")) {
+        const y = Math.min(36, window.scrollY * 0.06);
+        heroImg.style.setProperty("--parallax-y", `${y}px`);
+      }
+      let current = sections[0];
+      for (const id of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.42) current = id;
+      }
+      document.querySelectorAll(".rail-dot").forEach((dot) => {
+        const active = dot.dataset.rail === current;
+        const line = dot.querySelector("span:first-child");
+        dot.style.color = active ? "#1e2124" : "#8e9399";
+        if (line) {
+          line.style.width = active ? "1.25rem" : "0.625rem";
+          line.style.backgroundColor = active ? "#1e2124" : "#c9ccd0";
+        }
+      });
+    }, { passive: true });
+
+    // Support URL param ?opt=p2 or #insights
+    const urlOpt = new URLSearchParams(window.location.search).get("opt");
+    if (urlOpt && OPTIONS[urlOpt]) selectOption(urlOpt);
+  </script>
+</body>
+</html>
