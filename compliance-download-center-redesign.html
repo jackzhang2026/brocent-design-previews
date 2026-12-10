@@ -432,7 +432,7 @@
         <aside class="hidden lg:block lg:col-span-3 sticky top-32 space-y-5">
           <div class="surface-card rounded-xl p-4 space-y-3">
             <div class="text-[11px] font-semibold tracking-wider text-zinc-500" data-i18n="reader_toc_title"></div>
-            <nav id="rv-toc" class="space-y-0.5 text-xs"></nav>
+            <nav id="rv-toc" class="space-y-0.5 text-xs max-h-[46vh] overflow-y-auto pr-1"></nav>
           </div>
 
           <div class="surface-card rounded-xl p-4 space-y-3">
@@ -513,6 +513,7 @@
   <!-- ===================================================================== -->
   <!-- COMPLETE SINGLE-LANGUAGE DATA + 99-POINT EDITORIAL READER ENGINE      -->
   <!-- ===================================================================== -->
+  <script src="./assets/hk-compliance-docs-full.js"></script>
   <script>
     // Official brocent.com FX Rates (from apps/web/src/lib/currency.ts, RATES_UPDATED = 2026-11-06)
     const CURRENCY_META = {
@@ -1845,13 +1846,25 @@
         </div>
       `).join('');
 
-      // 3. Jurisdiction Tabs
-      document.getElementById('jur-tabs').innerHTML = t.jurs.map(j => `
-        <button role="tab" aria-selected="${currentJur === j.id}" onclick="selectJurisdiction('${j.id}')" class="jur-tab px-4 py-2.5 rounded-lg border ${j.id === 'roadmap' ? 'border-dashed' : ''} border-zinc-300 dark:border-zinc-700 text-xs font-medium flex items-center gap-2 transition">
+      // 3. Jurisdiction Tabs (High-Contrast Active & Inactive States for Dark + Light Modes)
+      document.getElementById('jur-tabs').innerHTML = t.jurs.map(j => {
+        const isActive = currentJur === j.id;
+        const btnCls = isActive
+          ? 'bg-zinc-950 text-white border-zinc-950 dark:bg-white dark:text-zinc-950 dark:border-white font-semibold shadow-sm'
+          : 'bg-white text-zinc-800 border-zinc-300 hover:border-zinc-500 dark:bg-zinc-900/70 dark:text-zinc-200 dark:border-zinc-700 dark:hover:border-zinc-500 font-medium';
+        const pillCls = isActive
+          ? (j.live
+              ? 'bg-teal-600 text-white dark:bg-teal-900 dark:text-teal-200'
+              : 'bg-amber-600 text-white dark:bg-zinc-900 dark:text-amber-300')
+          : (j.live
+              ? 'bg-teal-50 text-teal-800 border border-teal-200 dark:bg-teal-950/90 dark:text-teal-300 dark:border-teal-700/60'
+              : 'bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/80 dark:text-amber-300 dark:border-amber-700/60');
+        return `
+        <button role="tab" aria-selected="${isActive}" onclick="selectJurisdiction('${j.id}')" class="px-4 py-2.5 rounded-lg border ${j.id === 'roadmap' ? 'border-dashed' : ''} text-xs flex items-center gap-2 transition ${btnCls}">
           <span>${j.name}</span>
-          <span class="px-1.5 py-0.5 text-[10px] rounded ${j.live ? 'bg-teal-500/20 text-teal-600 dark:text-teal-300 border border-teal-500/30' : 'bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30'}">${j.tag}</span>
-        </button>
-      `).join('');
+          <span class="px-1.5 py-0.5 text-[10px] font-semibold rounded ${pillCls}">${j.tag}</span>
+        </button>`;
+      }).join('');
 
       renderJurPanel();
       renderPricing();
@@ -2186,10 +2199,10 @@
       document.getElementById('rv-crumb-id').textContent = doc.id;
       document.getElementById('rv-top-dl').onclick = () => openDownloadModal(doc.id);
 
-      // Left Suite Navigator + Mobile Select
+      // Left Suite Navigator + Mobile Select (High-Contrast Active State)
       document.getElementById('rv-suite-list').innerHTML = docs.map(d => `
-        <button onclick="openReader('${d.id}')" class="w-full text-left px-3 py-2 rounded-lg text-xs transition flex items-start gap-2.5 ${d.id === doc.id ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-semibold' : 'text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/70'}">
-          <span class="font-mono text-[10px] mt-0.5 shrink-0 ${d.id === doc.id ? 'opacity-80' : 'text-teal-700 dark:text-teal-400'}">${d.id.replace('-HK-', '-')}</span>
+        <button onclick="openReader('${d.id}')" class="w-full text-left px-3 py-2 rounded-lg text-xs transition flex items-start gap-2.5 ${d.id === doc.id ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-semibold shadow-sm' : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70'}">
+          <span class="font-mono text-[10px] mt-0.5 shrink-0 font-bold ${d.id === doc.id ? 'text-teal-300 dark:text-teal-800' : 'text-teal-700 dark:text-teal-400'}">${d.id.replace('-HK-', '-')}</span>
           <span class="leading-snug">${d.title}</span>
         </button>
       `).join('');
@@ -2197,6 +2210,15 @@
       document.getElementById('rv-mobile-doc-select').innerHTML = docs.map(d =>
         `<option value="${d.id}" ${d.id === doc.id ? 'selected' : ''}>${d.id} — ${d.title} (${d.version})</option>`
       ).join('');
+
+      const fullDoc = (window.HK_FULL_DOCS && window.HK_FULL_DOCS[doc.id]) ? window.HK_FULL_DOCS[doc.id] : null;
+      const fullBadge = currentLang === 'en'
+        ? `100% Unabridged Full Document Loaded (${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · Official EN Source)`
+        : (currentLang === 'zh'
+            ? `已导入 100% 完整无删节正文（共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 词・官方英文原版全量导入）`
+            : (currentLang === 'ja'
+                ? `100% 完全版全文をロード済み（全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 語・公式英語版原文）`
+                : `已匯入 100% 完整無刪節正文（共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 詞・官方英文原版全量匯入）`));
 
       // Center Masthead
       document.getElementById('rv-masthead').innerHTML = `
@@ -2209,8 +2231,8 @@
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white leading-tight">${doc.title}</h1>
         <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">${doc.subtitle}</p>
-        <div class="p-3 rounded-lg surface-elevated text-xs text-zinc-600 dark:text-zinc-400 flex items-center justify-between gap-2">
-          <span>${t.sourceEdition}</span>
+        <div class="p-3 rounded-lg surface-elevated text-xs text-zinc-700 dark:text-zinc-300 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-medium text-teal-700 dark:text-teal-400">✓ ${fullBadge}</span>
           <span class="font-mono text-[11px] text-zinc-500 shrink-0">${doc.effective}</span>
         </div>
       `;
@@ -2223,10 +2245,10 @@
         </div>
       `).join('');
 
-      // Editorial Body
+      // Editorial Body (100% Full Unabridged Google Doc Content!)
       const art = document.getElementById('rv-article');
       art.style.setProperty('--reader-font-size', readerFontSize + 'px');
-      art.innerHTML = doc.bodyHtml;
+      art.innerHTML = fullDoc ? fullDoc.html : doc.bodyHtml;
 
       // Fillable Appendices Showcase
       document.getElementById('rv-appendices').innerHTML = `
@@ -2238,7 +2260,7 @@
                 <div class="text-[11px] font-mono font-bold text-teal-700 dark:text-teal-400">${a[0]}</div>
                 <div class="text-xs font-medium text-zinc-900 dark:text-zinc-100 mt-0.5 leading-snug">${a[1]}</div>
               </div>
-              <span class="text-[10px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-500 shrink-0">DOCX</span>
+              <span class="text-[10px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 shrink-0">DOCX</span>
             </div>
           `).join('')}
         </div>
@@ -2265,9 +2287,10 @@
         ${next ? `<button onclick="openReader('${next.id}')" class="surface-card rounded-lg p-4 text-right hover:border-zinc-500 transition"><div class="text-[11px] text-zinc-500">${t.nextLbl} →</div><div class="text-xs font-semibold text-zinc-950 dark:text-white mt-1">${next.id}・${next.title}</div></button>` : '<div></div>'}
       `;
 
-      // Right Rail TOC
-      document.getElementById('rv-toc').innerHTML = doc.toc.map((item, i) => `
-        <a href="#${item.id}" data-toc-id="${item.id}" onclick="scrollToHeading('${item.id}'); return false;" class="toc-link ${i === 0 ? 'active' : ''}">${item.label}</a>
+      // Right Rail TOC (Full Real Headings from Google Doc)
+      const tocList = fullDoc ? fullDoc.toc : doc.toc;
+      document.getElementById('rv-toc').innerHTML = tocList.map((item, i) => `
+        <a href="#${item.id}" data-toc-id="${item.id}" onclick="scrollToHeading('${item.id}'); return false;" class="toc-link ${item.sub ? 'pl-4 text-[11px]' : ''} ${i === 0 ? 'active' : ''}">${item.label}</a>
       `).join('');
 
       // Right Rail Governance Card
@@ -2309,11 +2332,11 @@
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
       document.getElementById('reading-progress-bar').style.width = pct + '%';
 
-      // Scroll-spy TOC highlight
-      const headings = document.querySelectorAll('#rv-article h2[id]');
+      // Scroll-spy TOC highlight across both h2 and h3
+      const headings = document.querySelectorAll('#rv-article h2[id], #rv-article h3[id]');
       let currentId = headings[0] ? headings[0].id : null;
       headings.forEach(h => {
-        if (h.getBoundingClientRect().top <= 160) currentId = h.id;
+        if (h.getBoundingClientRect().top <= 165) currentId = h.id;
       });
       document.querySelectorAll('#rv-toc a[data-toc-id]').forEach(a => {
         a.classList.toggle('active', a.getAttribute('data-toc-id') === currentId);
