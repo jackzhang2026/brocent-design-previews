@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download Center & APAC Information Security Compliance Library | Brocent</title>
+  <meta name="description" content="Free bank-grade information security & internal control frameworks for Hong Kong (HKMA C-RAF 2.0, Cap. 653, PCPD), Singapore (MAS TRM, PDPA), and Mainland China (MLPS 2.0, PIPL). Read online or request editable DOCX/PDF suites." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'PingFang SC', 'PingFang TC', 'Hiragino Sans', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-page: #fafafa;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f4f4f5;
+      --border-subtle: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --text-primary: #09090b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --accent-teal: #0f766e;
+    }
+    html.dark {
+      --bg-page: #09090b;
+      --bg-surface: #111114;
+      --bg-elevated: #18181c;
+      --border-subtle: #242429;
+      --border-strong: #32323a;
+      --text-primary: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent-teal: #2dd4bf;
+    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+    .surface-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+    .doc-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .doc-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.35);
+    }
+    .tab-active {
+      color: var(--text-primary);
+      border-bottom: 2px solid var(--text-primary);
+      font-weight: 600;
+    }
+    .jur-tab[aria-selected="true"] {
+      background-color: var(--text-primary);
+      color: var(--bg-page);
+      border-color: var(--text-primary);
+    }
+    .reader-prose h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 1.5rem;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+    .reader-prose h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+    .reader-prose p {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      margin-bottom: 0.75rem;
+      color: var(--text-secondary);
+    }
+    .reader-prose ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+    .reader-prose li {
+      margin-bottom: 0.35rem;
+    }
+    .reader-prose table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.25rem 0;
+      font-size: 0.78rem;
+    }
+    .reader-prose th {
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-strong);
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+    .reader-prose td {
+      padding: 0.55rem 0.65rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(113,113,122,0.35); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(113,113,122,0.6); }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-500/20 selection:text-teal-300">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR (Matches brocent.com Dark/Light Header + Controls) -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#09090b]/90 dark:bg-[#09090b]/90 bg-white/90 border-b border-zinc-200 dark:border-zinc-800/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-extrabold text-sm tracking-tight">B</span>
+        <span class="font-bold tracking-[0.14em] text-xs sm:text-sm text-zinc-950 dark:text-white">BROCENT</span>
+      </a>
+
+      <!-- Primary Nav -->
+      <nav class="hidden lg:flex items-center gap-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">
+        <span class="px-3 py-2 hover:text-zinc-950 dark:hover:text-white cursor-default" data-i18n="nav_mit">Managed IT</span>
+        <a href="#pricing-extension" class="px-3 py-2 hover:text-zinc-950 dark:hover:text-white transition" data-i18n="nav_pricing">Pricing</a>
+        <span class="px-3 py-2 hover:text-zinc-950 dark:hover:text-white cursor-default" data-i18n="nav_services">Services</span>
+        <span class="px-3 py-2 hover:text-zinc-950 dark:hover:text-white cursor-default" data-i18n="nav_regions">Regions</span>
+        <span class="px-3 py-2 hover:text-zinc-950 dark:hover:text-white cursor-default" data-i18n="nav_company">Company</span>
+        <span class="px-3 py-2 rounded bg-zinc-100 dark:bg-zinc-800/80 text-zinc-950 dark:text-white font-semibold" data-i18n="nav_resources">Resources</span>
+      </nav>
+
+      <!-- Utility Controls: Language + Currency + Theme + CTA -->
+      <div class="flex items-center gap-2">
+        <!-- Language Switcher -->
+        <select id="lang-select" aria-label="Language" onchange="setLang(this.value)" class="h-8 px-2 text-xs font-mono rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none">
+          <option value="en">EN</option>
+          <option value="zh">简体</option>
+          <option value="zh-tw" selected>繁體</option>
+          <option value="ja">日本語</option>
+        </select>
+
+        <!-- Currency Switcher (Exact brocent.com currency.ts rates) -->
+        <select id="currency-select" aria-label="Currency" onchange="setCurrency(this.value)" class="h-8 px-2 text-xs font-mono rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none">
+          <option value="HKD" selected>HKD</option>
+          <option value="USD">USD</option>
+          <option value="SGD">SGD</option>
+          <option value="CNY">CNY</option>
+          <option value="JPY">JPY</option>
+          <option value="EUR">EUR</option>
+        </select>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" onclick="toggleTheme()" title="Toggle Dark / Light Mode" class="h-8 w-8 inline-flex items-center justify-center rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-500 transition text-xs">
+          <span id="theme-icon">☀</span>
+        </button>
+
+        <!-- Quote CTA -->
+        <button onclick="openDownloadModal('BESPOKE-CUSTOM', 'Bespoke Internal Control Documentation Suite (HK$38,000)')" class="hidden sm:inline-flex items-center h-8 px-3.5 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition" data-i18n="nav_cta">
+          Get a quote
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- RESOURCES SUB-TAB BAR (Matches brocent.com/resources#tab-downloads)   -->
+  <!-- ===================================================================== -->
+  <div id="top" class="border-b border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-[#0c0c0f]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 overflow-x-auto">
+      <div class="flex items-center gap-6 text-xs sm:text-[13px] whitespace-nowrap text-zinc-500 dark:text-zinc-400">
+        <span class="py-3.5 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-default" data-i18n="tab_research">Industry Research Reports</span>
+        <span class="py-3.5 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-default" data-i18n="tab_insights">All Insights</span>
+        <span class="py-3.5 tab-active" data-i18n="tab_downloads">Download Center</span>
+        <span class="py-3.5 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-default" data-i18n="tab_tools">Tools &amp; Calculators</span>
+        <span class="py-3.5 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-default" data-i18n="tab_webinars">Webinars</span>
+      </div>
+      <div class="hidden md:flex items-center gap-2 text-[11px] font-mono text-zinc-500">
+        <span class="inline-block w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+        <span>DESIGN PREVIEW v2.0 · 99-PT UX UPGRADE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- HERO: EXECUTIVE DOWNLOAD & COMPLIANCE GOVERNANCE HUB                  -->
+  <!-- ===================================================================== -->
+  <section class="border-b border-zinc-200 dark:border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-4">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-teal-700 dark:text-teal-400">
+            <span data-i18n="hero_eyebrow">DOWNLOAD CENTER &amp; APAC GOVERNANCE LIBRARY</span>
+            <span class="text-zinc-400 dark:text-zinc-600">/</span>
+            <span class="text-zinc-500 dark:text-zinc-400">FREE ONLINE VIEW · CONTACT-GATED DOCX/PDF</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-semibold tracking-tight leading-[1.15] text-zinc-950 dark:text-white" data-i18n="hero_title">
+            Enterprise IT Guides &amp; Jurisdiction-Specific Information Security Internal Control Frameworks
+          </h1>
+          <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed" data-i18n="hero_desc">
+            Read audit-hardened incident response plans, scenario playbooks, compliance mappings, and tabletop exercises directly online — or request the editable Word &amp; PDF packs for your risk, audit, and IT teams across Hong Kong, Singapore, and Mainland China.
+          </p>
+
+          <!-- Instant Search + Quick Jump -->
+          <div class="pt-2 flex flex-col sm:flex-row gap-3 max-w-2xl">
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+              </svg>
+              <input id="doc-search" type="text" oninput="filterAllDocuments()" placeholder="Search by code, standard or topic (e.g., IRP-HK-001, HKMA C-RAF 2.0, Ransomware, Cap. 653)..." class="w-full h-10 pl-10 pr-4 text-xs sm:text-sm rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900/90 text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-teal-600 dark:focus:border-teal-400" />
+            </div>
+            <a href="#pricing-extension" class="h-10 px-4 inline-flex items-center justify-center gap-2 rounded text-xs font-semibold border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 hover:border-zinc-500 transition whitespace-nowrap">
+              <span data-i18n="hero_price_jump">Bespoke Suite:</span>
+              <span class="font-mono text-teal-700 dark:text-teal-400 js-price" data-hkd="38000">HK$38,000</span>
+              <span>↓</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Executive Proof Strip -->
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+          <div class="surface-card rounded-lg p-3.5">
+            <div class="text-[11px] font-mono text-zinc-500 uppercase" data-i18n="stat_1_lbl">HK Suite Live</div>
+            <div class="text-xl font-bold font-mono mt-1 text-zinc-950 dark:text-white">6 Docs</div>
+            <div class="text-[11px] text-zinc-500 mt-0.5">v5.1 / v1.1 · 25,819 words</div>
+          </div>
+          <div class="surface-card rounded-lg p-3.5">
+            <div class="text-[11px] font-mono text-zinc-500 uppercase" data-i18n="stat_2_lbl">Fillable Templates</div>
+            <div class="text-xl font-bold font-mono mt-1 text-zinc-950 dark:text-white">18 Forms</div>
+            <div class="text-[11px] text-zinc-500 mt-0.5">Appendices &amp; Sign-Off Logs</div>
+          </div>
+          <div class="surface-card rounded-lg p-3.5">
+            <div class="text-[11px] font-mono text-zinc-500 uppercase" data-i18n="stat_3_lbl">Jurisdictions</div>
+            <div class="text-xl font-bold font-mono mt-1 text-zinc-950 dark:text-white">HK · SG · CN</div>
+            <div class="text-[11px] text-zinc-500 mt-0.5">+ APAC/EU expandable</div>
+          </div>
+          <div class="surface-card rounded-lg p-3.5">
+            <div class="text-[11px] font-mono text-zinc-500 uppercase" data-i18n="stat_4_lbl">Online Access</div>
+            <div class="text-xl font-bold font-mono mt-1 text-teal-700 dark:text-teal-400">100% Open</div>
+            <div class="text-[11px] text-zinc-500 mt-0.5">SEO &amp; GEO indexable HTML</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODULE 1: COUNTRY INFORMATION SECURITY & INTERNAL CONTROL LIBRARY     -->
+  <!-- ===================================================================== -->
+  <section id="compliance-library" class="py-12 sm:py-16 border-b border-zinc-200 dark:border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.14em] text-teal-700 dark:text-teal-400">
+            <span class="px-1.5 py-0.5 rounded bg-teal-500/10 border border-teal-500/30">NEW FLAGSHIP LIBRARY</span>
+            <span data-i18n="lib_eyebrow">COUNTRY-BY-COUNTRY CYBERSECURITY &amp; INTERNAL CONTROL FRAMEWORKS</span>
+          </div>
+          <h2 class="text-xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white" data-i18n="lib_title">
+            Information Security &amp; Internal Control Document Suites by Jurisdiction
+          </h2>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 max-w-3xl" data-i18n="lib_desc">
+            Every jurisdiction follows a unified 6-document institutional architecture (Incident Response Plan, 3 Core Scenario Playbooks, Regulatory Traceability Matrix, and Executive Tabletop Exercise Pack) mapped line-by-line to local financial &amp; data-privacy statutes.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button onclick="openDownloadModal('HK-FULL-SUITE', 'Hong Kong Complete 6-Document Suite (v5.1 / v1.1 — Editable DOCX + PDF)')" class="h-9 px-4 inline-flex items-center gap-2 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
+            <span data-i18n="btn_download_suite">Download Full HK Suite (6 Docs)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SCALABLE JURISDICTION SELECTOR BAR -->
+      <div class="flex flex-wrap items-center gap-2.5 pb-1" role="tablist" aria-label="Jurisdiction selector">
+        <button role="tab" aria-selected="true" data-jur="hk" onclick="selectJurisdiction('hk')" class="jur-tab px-4 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs font-medium flex items-center gap-2.5 transition">
+          <span class="font-mono font-bold">HK</span>
+          <span data-i18n="jur_hk">Hong Kong · 香港</span>
+          <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-teal-500/20 text-teal-600 dark:text-teal-300 border border-teal-500/30">6 LIVE</span>
+        </button>
+
+        <button role="tab" aria-selected="false" data-jur="sg" onclick="selectJurisdiction('sg')" class="jur-tab px-4 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs font-medium flex items-center gap-2.5 transition text-zinc-700 dark:text-zinc-300 hover:border-zinc-500">
+          <span class="font-mono font-bold">SG</span>
+          <span data-i18n="jur_sg">Singapore · 新加坡</span>
+          <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30">BATCH 2</span>
+        </button>
+
+        <button role="tab" aria-selected="false" data-jur="cn" onclick="selectJurisdiction('cn')" class="jur-tab px-4 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-xs font-medium flex items-center gap-2.5 transition text-zinc-700 dark:text-zinc-300 hover:border-zinc-500">
+          <span class="font-mono font-bold">CN</span>
+          <span data-i18n="jur_cn">Mainland China · 中国内地</span>
+          <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-amber-500/15 text-amber-600 dark:text-amber-300 border border-amber-500/30">BATCH 3</span>
+        </button>
+
+        <!-- Future Expansion Slots -->
+        <button role="tab" aria-selected="false" data-jur="roadmap" onclick="selectJurisdiction('roadmap')" class="jur-tab px-4 py-2.5 rounded-lg border border-dashed border-zinc-300 dark:border-zinc-700 text-xs font-medium flex items-center gap-2 transition text-zinc-500 dark:text-zinc-400 hover:border-zinc-500">
+          <span class="font-mono">+</span>
+          <span data-i18n="jur_more">JP · TW · MY · EU (Expandable)</span>
+        </button>
+      </div>
+
+      <!-- ================= HONG KONG PANEL (ACTIVE BATCH 1) ================= -->
+      <div id="panel-hk" class="space-y-6">
+        <!-- Regulatory Context & GEO Quick-Reference Strip -->
+        <div class="surface-elevated rounded-xl p-4 sm:p-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-zinc-200 dark:border-zinc-800">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-mono font-semibold text-zinc-950 dark:text-white">BATCH 1 · HONG KONG BANKING &amp; REGULATED ENTERPRISE SUITE</span>
+                <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">Effective 10 Dec 2026</span>
+                <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Intermediate-to-Advanced C-RAF 2.0</span>
+              </div>
+              <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1.5">
+                Engineered for Hong Kong Authorized Institutions, licensed financial firms, and enterprise IT/Risk teams aligned with <strong>HKMA C-RAF 2.0 (Domains 1–7)</strong>, <strong>SPM TM-C-1 / TM-G-1 / OR-2</strong>, <strong>Cap. 653</strong>, <strong>PDPO (Cap. 486) / PCPD 2023</strong>, <strong>NIST SP 800-61 Rev. 3</strong>, and <strong>ISO/IEC 27035 &amp; 27037</strong>.
+              </p>
+            </div>
+            <div class="text-[11px] font-mono text-zinc-500 shrink-0 lg:text-right">
+              <div>Canonical URL Root:</div>
+              <div class="text-teal-700 dark:text-teal-400">/resources/compliance-library/hong-kong/</div>
+            </div>
+          </div>
+
+          <!-- Statutory Clocks GEO Summary Strip -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-4">
+            <div class="p-3 rounded-lg bg-white/70 dark:bg-zinc-950/60 border border-zinc-200/80 dark:border-zinc-800/80">
+              <div class="text-[10px] font-mono uppercase text-zinc-500">HKMA SPM TM-C-1</div>
+              <div class="text-sm font-bold font-mono text-zinc-950 dark:text-white mt-0.5">&le; 2 Hours</div>
+              <div class="text-[11px] text-zinc-500">Target Initial Cyber Flash Notice</div>
+            </div>
+            <div class="p-3 rounded-lg bg-white/70 dark:bg-zinc-950/60 border border-zinc-200/80 dark:border-zinc-800/80">
+              <div class="text-[10px] font-mono uppercase text-zinc-500">HK Cap. 653 (CI)</div>
+              <div class="text-sm font-bold font-mono text-zinc-950 dark:text-white mt-0.5">12h / 48h / 14d</div>
+              <div class="text-[11px] text-zinc-500">Core / Serious / Written Report</div>
+            </div>
+            <div class="p-3 rounded-lg bg-white/70 dark:bg-zinc-950/60 border border-zinc-200/80 dark:border-zinc-800/80">
+              <div class="text-[10px] font-mono uppercase text-zinc-500">PCPD 2023 Guidance</div>
+              <div class="text-sm font-bold font-mono text-zinc-950 dark:text-white mt-0.5">5-Step Lifecycle</div>
+              <div class="text-[11px] text-zinc-500">Harm Assessment &amp; Written Log</div>
+            </div>
+            <div class="p-3 rounded-lg bg-white/70 dark:bg-zinc-950/60 border border-zinc-200/80 dark:border-zinc-800/80">
+              <div class="text-[10px] font-mono uppercase text-zinc-500">ISO/IEC 27037 &amp; TM-G-1</div>
+              <div class="text-sm font-bold font-mono text-zinc-950 dark:text-white mt-0.5">7-Year Retention</div>
+              <div class="text-[11px] text-zinc-500">SHA-256 Chain of Custody</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 HONG KONG DOCUMENT CARDS (Rendered dynamically from HK_DOCS data) -->
+        <div id="hk-doc-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+
+      <!-- ================= SINGAPORE PANEL (RESERVED BATCH 2) ================= -->
+      <div id="panel-sg" class="hidden space-y-5">
+        <div class="surface-elevated rounded-xl p-6 sm:p-8 border-dashed">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-zinc-200 dark:border-zinc-800">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2 text-xs font-mono text-amber-600 dark:text-amber-400">
+                <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30">BATCH 2 · ARCHITECTURE READY</span>
+                <span>/resources/compliance-library/singapore/</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-semibold text-zinc-950 dark:text-white">Singapore Information Security &amp; Internal Control Suite (MAS TRM · PDPA · CSA)</h3>
+              <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
+                Slot pre-configured for the complete 6-document Singapore suite. Once you share the Google Drive links for Batch 2, all 6 documents plug directly into this exact online reader, regulatory clock strip, and Contact-gated download flow.
+              </p>
+            </div>
+            <button onclick="openDownloadModal('SG-NOTIFY', 'Singapore Compliance Suite (Batch 2 Early Access)')" class="h-9 px-4 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 shrink-0">
+              Request Early Access
+            </button>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-6">
+            <div class="surface-card rounded-lg p-4 opacity-85">
+              <div class="text-[11px] font-mono text-amber-600 dark:text-amber-400">IRP-SG-001 · PLANNED</div>
+              <div class="text-sm font-semibold mt-1">Incident Response Plan (Singapore)</div>
+              <div class="text-xs text-zinc-500 mt-1">MAS TRM Guidelines · MAS Notice 644 (1-hour IT incident reporting) · CSA Cybersecurity Act</div>
+            </div>
+            <div class="surface-card rounded-lg p-4 opacity-85">
+              <div class="text-[11px] font-mono text-amber-600 dark:text-amber-400">PB-SG-001 · PLANNED</div>
+              <div class="text-sm font-semibold mt-1">Ransomware Response Playbook</div>
+              <div class="text-xs text-zinc-500 mt-1">FAST / MEPS+ isolation · SingCERT reporting · Immutable Vault &amp; Clean-Room recovery</div>
+            </div>
+            <div class="surface-card rounded-lg p-4 opacity-85">
+              <div class="text-[11px] font-mono text-amber-600 dark:text-amber-400">PB-SG-002 · PLANNED</div>
+              <div class="text-sm font-semibold mt-1">Malware Infection Playbook</div>
+              <div class="text-xs text-zinc-500 mt-1">Enterprise IOC hunting · Cloud/Identity audit · Gold-Image reimaging SOP</div>
+            </div>
+            <div class="surface-card rounded-lg p-4 opacity-85">
+              <div class="text-[11px] font-mono text-amber-600 dark:text-amber-400">PB-SG-003 · PLANNED</div>
+              <div class="text-sm font-semibold mt-1">Data Breach Incident Playbook</div>
+              <div class="text-xs text-zinc-500 mt-1">PDPA Mandatory Breach Notification (3-calendar-day PDPC rule · 500+ individuals threshold)</div>
+            </div>
+            <div class="surface-card rounded-lg p-4 opacity-85">
+              <div class="text-[11px] font-mono text-amber-600 dark:text-amber-400">COMP-SG-001 · PLANNED</div>
+              <div class="text-sm font-semibold mt-1">MAS TRM &amp; PDPA Compliance Mapping</div>
+              <div class="text-xs text-zinc-500 mt-1">MAS TRM Sec 1–19 traceability · ABS OSPAR · ISO 27001 / NIST CSF 2.0 alignment</div>
+            </div>
+            <div class="surface-card rounded-lg p-4 opacity-85">
+              <div class="text-[11px] font-mono text-amber-600 dark:text-amber-400">TTX-SG-001 · PLANNED</div>
+              <div class="text-sm font-semibold mt-1">Cybersecurity Tabletop Exercise Pack</div>
+              <div class="text-xs text-zinc-500 mt-1">Joint executive &amp; SOC simulation testing MAS 1-hour &amp; PDPC 3-day clocks</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= MAINLAND CHINA PANEL (RESERVED BATCH 3) ================= -->
+      <div id="panel-cn" class="hidden space-y-5">
+        <div class="surface-elevated rounded-xl p-6 sm:p-8 border-dashed">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-zinc-200 dark:border-zinc-800">
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2 text-xs font-mono text-amber-600 dark:text-amber-400">
+                <span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30">BATCH 3 · ARCHITECTURE READY</span>
+                <span>/resources/compliance-library/china/</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-semibold text-zinc-950 dark:text-white">Mainland China Information Security &amp; Internal Control Suite (MLPS 2.0 · PIPL · DSL)</h3>
+              <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-2xl">
+                Slot pre-configured for the complete Mainland China suite aligned with <strong>CSL 网络安全法</strong>, <strong>DSL 数据安全法</strong>, <strong>PIPL 个人信息保护法 (Art. 57)</strong>, <strong>MLPS 2.0 等保 2.0</strong>, and <strong>CAC 2025 Cyber Incident Reporting Measures (1h / 4h clocks)</strong>.
+              </p>
+            </div>
+            <button onclick="openDownloadModal('CN-NOTIFY', 'Mainland China Compliance Suite (Batch 3 Early Access)')" class="h-9 px-4 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 shrink-0">
+              Request Early Access
+            </button>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-6">
+            <div class="surface-card rounded-lg p-4 opacity-85">
+              <div class="text-[11px] font-mono text-amber-600 dark:text-amber-400">IRP-CN-001 · PLANNED</div>
+              <div class="text-sm font-semibold mt-1">Incident Response Plan (China)</div>
+              <div class="text-xs text-zinc-500 mt-1">MLPS 2.0 Level 3 · CAC Cyber Incident Reporting · MPS / CNCERT escalation</div>
+            </div>
+            <div class="surface-card rounded-lg p-4 opacity-85">
+              <div class="text-[11px] font-mono text-amber-600 dark:text-amber-400">PB-CN-001 · PLANNED</div>
+              <div class="text-sm font-semibold mt-1">Ransomware Response Playbook</div>
+              <div class="text-xs text-zinc-500 mt-1">CNAPS / Core system isolation · Local cloud (Alibaba/Tencent/AWS CN) snapshot locks</div>
+            </div>
+            <div class="surface-card rounded-lg p-4 opacity-85">
+              <div class="text-[11px] font-mono text-amber-600 dark:text-amber-400">PB-CN-002 · PLANNED</div>
+              <div class="text-sm font-semibold mt-1">Malware Infection Playbook</div>
+              <div class="text-xs text-zinc-500 mt-1">Enterprise IOC hunting · Domestic &amp; cross-border AD/IAM containment</div>
+            </div>
+            <div class="surface-card rounded-lg p-4 opacity-85">
+              <div class="text-[11px] font-mono text-amber-600 dark:text-amber-400">PB-CN-003 · PLANNED</div>
+              <div class="text-sm font-semibold mt-1">Data Breach Incident Playbook</div>
+              <div class="text-xs text-zinc-500 mt-1">PIPL Art. 57 · Cross-border Data Transfer (CBDT / GBA Standard Contract)</div>
+            </div>
+            <div class="surface-card rounded-lg p-4 opacity-85">
+              <div class="text-[11px] font-mono text-amber-600 dark:text-amber-400">COMP-CN-001 · PLANNED</div>
+              <div class="text-sm font-semibold mt-1">MLPS 2.0, PIPL &amp; DSL Mapping</div>
+              <div class="text-xs text-zinc-500 mt-1">Statutory traceability across CSL, DSL, PIPL, and financial sector IT risk rules</div>
+            </div>
+            <div class="surface-card rounded-lg p-4 opacity-85">
+              <div class="text-[11px] font-mono text-amber-600 dark:text-amber-400">TTX-CN-001 · PLANNED</div>
+              <div class="text-sm font-semibold mt-1">Cybersecurity Tabletop Exercise Pack</div>
+              <div class="text-xs text-zinc-500 mt-1">Bilingual China-HQ + Global-SOC joint crisis simulation &amp; scorecard</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= FUTURE EXPANSION PANEL ================= -->
+      <div id="panel-roadmap" class="hidden space-y-5">
+        <div class="surface-elevated rounded-xl p-6 sm:p-8">
+          <div class="space-y-2 pb-5 border-b border-zinc-200 dark:border-zinc-800">
+            <div class="text-xs font-mono text-teal-700 dark:text-teal-400">SCALABLE MULTI-COUNTRY DATA SCHEMA</div>
+            <h3 class="text-lg font-semibold text-zinc-950 dark:text-white">Future APAC &amp; Global Jurisdiction Expansion Slots</h3>
+            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-3xl">
+              Because the library is powered by a structured jurisdiction registry (one JSON/Sanity collection per country), adding any future country takes minutes with zero layout rework — automatically generating its canonical SEO pages, online reader, regulatory clock bar, and downloadable suite.
+            </p>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-5">
+            <div class="surface-card rounded-lg p-4">
+              <div class="font-mono text-xs font-bold text-zinc-950 dark:text-white">JP · Japan</div>
+              <div class="text-xs text-zinc-500 mt-1">APPI (PPC 3–5d / 30d) · FISC Security Guidelines · FSA Cyber Guidelines</div>
+            </div>
+            <div class="surface-card rounded-lg p-4">
+              <div class="font-mono text-xs font-bold text-zinc-950 dark:text-white">TW · Taiwan</div>
+              <div class="text-xs text-zinc-500 mt-1">FSC Financial Cyber Rules · PDPA · Cyber Security Management Act</div>
+            </div>
+            <div class="surface-card rounded-lg p-4">
+              <div class="font-mono text-xs font-bold text-zinc-950 dark:text-white">MY · Malaysia</div>
+              <div class="text-xs text-zinc-500 mt-1">BNM RMiT · Cyber Security Act 2024 · PDPA Amendment (72h breach rule)</div>
+            </div>
+            <div class="surface-card rounded-lg p-4">
+              <div class="font-mono text-xs font-bold text-zinc-950 dark:text-white">EU / UK</div>
+              <div class="text-xs text-zinc-500 mt-1">EU DORA (ICT Incident Reporting) · GDPR (72h) · UK PRA / FCA Operational Resilience</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODULE 2: EXPANDED PRICING SECTION (FIXED-PRICE HK$38,000 + AUDITS)   -->
+  <!-- ===================================================================== -->
+  <section id="pricing-extension" class="py-14 sm:py-18 border-b border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-[#0c0c0f]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+      <!-- Header + Live Currency Pills -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-500" data-i18n="price_eyebrow">
+            BESPOKE INTERNAL CONTROL DOCUMENTATION &amp; IT SECURITY AUDIT PRICING
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white" data-i18n="price_title">
+            Need These Frameworks Tailored to Your Organization?
+          </h2>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="price_desc">
+            Our senior cybersecurity consultants conduct on-site discovery interviews, review your existing IT &amp; risk artifacts, and author a complete, board-ready internal control documentation suite customized to your exact systems, RACI, and local regulator.
+          </p>
+        </div>
+
+        <!-- Currency Quick-Switch Pills -->
+        <div class="flex flex-col sm:items-end gap-1.5">
+          <div class="text-[11px] font-mono text-zinc-500">DISPLAY CURRENCY (LIVE FX ESTIMATE · AS OF 2026-11-06)</div>
+          <div class="flex flex-wrap gap-1.5" id="currency-pills">
+            <button onclick="setCurrency('HKD')" data-curr-pill="HKD" class="px-3 py-1.5 rounded text-xs font-mono font-semibold border border-zinc-900 dark:border-white bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 transition">HKD</button>
+            <button onclick="setCurrency('USD')" data-curr-pill="USD" class="px-3 py-1.5 rounded text-xs font-mono font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-zinc-500 transition">USD</button>
+            <button onclick="setCurrency('SGD')" data-curr-pill="SGD" class="px-3 py-1.5 rounded text-xs font-mono font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-zinc-500 transition">SGD</button>
+            <button onclick="setCurrency('CNY')" data-curr-pill="CNY" class="px-3 py-1.5 rounded text-xs font-mono font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-zinc-500 transition">CNY</button>
+            <button onclick="setCurrency('JPY')" data-curr-pill="JPY" class="px-3 py-1.5 rounded text-xs font-mono font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-zinc-500 transition">JPY</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURED NEW SERVICE: FIXED-PRICE HK$38,000 BESPOKE INTERNAL CONTROL SUITE -->
+      <div class="rounded-xl border-2 border-zinc-900 dark:border-zinc-200 bg-white dark:bg-[#111114] overflow-hidden shadow-xl">
+        <div class="grid lg:grid-cols-12">
+          <!-- Left: Price & Core Positioning -->
+          <div class="lg:col-span-5 p-6 sm:p-8 bg-zinc-950 text-white flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-teal-300">
+                <span class="px-2 py-0.5 rounded bg-teal-500/20 border border-teal-500/30">FIXED-PRICE TURNKEY ENGAGEMENT</span>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-semibold tracking-tight leading-snug" data-i18n="custom_title">
+                Bespoke Information Security &amp; Internal Control Documentation Suite
+              </h3>
+              <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed" data-i18n="custom_sub">
+                Full on-site discovery interviews + bespoke authoring &amp; tailoring of the complete 6-document jurisdiction suite — audit-ready for HKMA C-RAF 2.0, MAS TRM, or China MLPS 2.0 / PIPL.
+              </p>
+
+              <!-- Price Block -->
+              <div class="pt-3 border-t border-zinc-800">
+                <div class="text-[11px] font-mono uppercase text-zinc-400" data-i18n="fixed_price_lbl">Fixed Project Fee (Excl. Tax)</div>
+                <div class="flex items-baseline gap-3 mt-1">
+                  <span class="text-3xl sm:text-4xl font-bold font-mono tracking-tight text-white js-price" data-hkd="38000">HK$38,000</span>
+                  <span class="text-xs font-mono text-zinc-400" id="hkd-base-note">Base: HK$38,000</span>
+                </div>
+                <div class="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-mono text-zinc-400">
+                  <span>≈ US$4,850</span>
+                  <span>·</span>
+                  <span>≈ S$6,200</span>
+                  <span>·</span>
+                  <span>≈ CN¥32,330</span>
+                  <span>·</span>
+                  <span>≈ ¥765,800</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3 pt-2">
+              <button onclick="openDownloadModal('BESPOKE-CUSTOM', 'Bespoke Internal Control Documentation Suite (Fixed HK$38,000)')" class="w-full h-11 rounded font-semibold text-xs sm:text-sm bg-white text-zinc-950 hover:bg-zinc-200 transition">
+                <span data-i18n="custom_cta">Request Bespoke Documentation Proposal →</span>
+              </button>
+              <p class="text-[11px] text-zinc-500 leading-snug">
+                Typical delivery: 2–3 weeks from kick-off. Indicative FX estimates only (rates as of 2026-11-06); actual invoices issued per billing entity (HK / SG / CN / US).
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: 4-Stage Delivery Scope (Grounded in DISC-HK-001 & COMP-HK-001) -->
+          <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <div class="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-4" data-i18n="scope_hdr">
+                WHAT IS INCLUDED IN THE FIXED-PRICE HK$38,000 ENGAGEMENT
+              </div>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-lg bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800">
+                  <div class="text-[11px] font-mono font-bold text-teal-700 dark:text-teal-400">01 · PRE-CONSULTATION REVIEW</div>
+                  <div class="text-sm font-semibold mt-1 text-zinc-950 dark:text-white">Baseline Artifact Assessment (DRL-01–08)</div>
+                  <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">
+                    Review existing IT org charts, network/cloud architecture, backup/vault topology, SOC/MSP SLAs, and prior audit findings before stepping on-site.
+                  </p>
+                </div>
+                <div class="p-4 rounded-lg bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800">
+                  <div class="text-[11px] font-mono font-bold text-teal-700 dark:text-teal-400">02 · ON-SITE DISCOVERY INTERVIEWS</div>
+                  <div class="text-sm font-semibold mt-1 text-zinc-950 dark:text-white">1LoD &amp; 2LoD Stakeholder Workshops</div>
+                  <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">
+                    Structured interviews with IT/SOC, Risk, Legal, Compliance/DPO, and Business Continuity leads to confirm IRA tier, Impact Tolerances, and escalation paths.
+                  </p>
+                </div>
+                <div class="p-4 rounded-lg bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800">
+                  <div class="text-[11px] font-mono font-bold text-teal-700 dark:text-teal-400">03 · BESPOKE 6-DOCUMENT AUTHORING</div>
+                  <div class="text-sm font-semibold mt-1 text-zinc-950 dark:text-white">Complete Tailored Governance Suite</div>
+                  <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">
+                    Populate all client placeholders across IRP, Ransomware/Malware/Data Breach Playbooks, Regulatory Traceability Matrix, and Tabletop Exercise Pack.
+                  </p>
+                </div>
+                <div class="p-4 rounded-lg bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800">
+                  <div class="text-[11px] font-mono font-bold text-teal-700 dark:text-teal-400">04 · EXECUTIVE SIGN-OFF HANDOVER</div>
+                  <div class="text-sm font-semibold mt-1 text-zinc-950 dark:text-white">Board-Ready Package &amp; Walkthrough</div>
+                  <p class="text-xs text-zinc-600 dark:text-zinc-400 mt-1 leading-relaxed">
+                    Deliver editable Word (.docx) + controlled PDF masters with 18 fillable templates, executive walkthrough briefing, and 1 round of audit-committee revisions.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Optional Add-on Strip -->
+            <div class="pt-4 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div class="text-zinc-600 dark:text-zinc-400">
+                <strong class="text-zinc-950 dark:text-white">Optional Add-On:</strong> Live 3.5-hour facilitated Executive &amp; Technical Tabletop Exercise ("Operation Red Ledger") with formal C-RAF 2.0 Scorecard &amp; CAP Report.
+              </div>
+              <span class="font-mono text-[11px] text-teal-700 dark:text-teal-400 shrink-0">Quoted separately</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPLEMENTARY IT ASSESSMENT & AUDIT TIERS (From brocent.com/services/it-assessment-audit) -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-semibold text-zinc-950 dark:text-white" data-i18n="audit_tiers_title">
+              Complementary Technical IT Assessment &amp; Security Audit Packages
+            </h3>
+            <p class="text-xs text-zinc-500">
+              Pair bespoke internal control documentation with a hands-on technical audit (50–80 consultant hours · SME baseline &lt;20 users; enterprise quoted separately).
+            </p>
+          </div>
+          <span class="text-[11px] font-mono text-zinc-500">Synced with /services/it-assessment-audit</span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5">
+          <!-- Tier 1: Core Audit -->
+          <div class="surface-card rounded-lg p-6 flex flex-col">
+            <div class="text-base font-semibold text-zinc-950 dark:text-white" data-i18n="t1_name">Core Audit · 核心审计</div>
+            <div class="text-xl font-bold font-mono mt-1.5 text-zinc-950 dark:text-white js-price-usd" data-usd="3800">HK$29,790</div>
+            <div class="text-xs text-zinc-500 mt-1 pb-4 border-b border-zinc-200 dark:border-zinc-800">Sections 1–8 — Complete Technical Baseline</div>
+            <ul class="space-y-2 text-xs text-zinc-600 dark:text-zinc-400 py-4 grow">
+              <li class="flex items-start gap-2"><span class="text-emerald-500">✓</span>User accounts, access control, endpoints &amp; asset inventory</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-500">✓</span>Patching, backup integrity, software controls &amp; mobile</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-500">✓</span>Written audit report with prioritized remediation roadmap</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-500">✓</span>Executive &amp; IT management debrief session</li>
+            </ul>
+            <button onclick="openDownloadModal('AUDIT-CORE', 'Core IT Security Audit Proposal')" class="w-full h-9 rounded text-xs font-semibold border border-zinc-900 dark:border-zinc-300 text-zinc-950 dark:text-white hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-zinc-950 transition">
+              Request Audit Quote
+            </button>
+          </div>
+
+          <!-- Tier 2: Comprehensive Audit -->
+          <div class="surface-card rounded-lg p-6 border-2 border-zinc-900 dark:border-zinc-400 flex flex-col">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-base font-semibold text-zinc-950 dark:text-white" data-i18n="t2_name">Comprehensive Audit · 全面审计</div>
+              <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-zinc-200 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200">POPULAR</span>
+            </div>
+            <div class="text-xl font-bold font-mono mt-1.5 text-zinc-950 dark:text-white js-price-usd-range" data-usd-low="4900" data-usd-high="5500">HK$38,420 – 43,120</div>
+            <div class="text-xs text-zinc-500 mt-1 pb-4 border-b border-zinc-200 dark:border-zinc-800">Core Audit + Selected Section 9 Deep-Dives</div>
+            <ul class="space-y-2 text-xs text-zinc-600 dark:text-zinc-400 py-4 grow">
+              <li class="flex items-start gap-2"><span class="text-emerald-500">✓</span>Everything in Core Audit</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-500">✓</span>Microsoft 365 Secure Score &amp; Email Security (DMARC/DKIM/SPF)</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-500">✓</span>Network / Wi-Fi architecture &amp; Incident Response Plan review</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-500">✓</span>PDPO / ISO 27001 compliance gap analysis</li>
+            </ul>
+            <button onclick="openDownloadModal('AUDIT-COMP', 'Comprehensive IT Security Audit Proposal')" class="w-full h-9 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition">
+              Request Audit Quote
+            </button>
+          </div>
+
+          <!-- Tier 3: Advanced -->
+          <div class="surface-card rounded-lg p-6 flex flex-col">
+            <div class="text-base font-semibold text-zinc-950 dark:text-white" data-i18n="t3_name">Advanced · 进阶版</div>
+            <div class="text-xl font-bold font-mono mt-1.5 text-zinc-950 dark:text-white js-price-usd-plus" data-usd="7000">HK$54,880+</div>
+            <div class="text-xs text-zinc-500 mt-1 pb-4 border-b border-zinc-200 dark:border-zinc-800">Full Scope + Hands-On Remediation Support</div>
+            <ul class="space-y-2 text-xs text-zinc-600 dark:text-zinc-400 py-4 grow">
+              <li class="flex items-start gap-2"><span class="text-emerald-500">✓</span>Everything in Comprehensive Audit</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-500">✓</span>Full Section 9 technical &amp; governance deep-dive</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-500">✓</span>4–8 hours post-audit senior advisory consultation</li>
+              <li class="flex items-start gap-2"><span class="text-emerald-500">✓</span>Priority remediation implementation support</li>
+            </ul>
+            <button onclick="openDownloadModal('AUDIT-ADV', 'Advanced IT Audit + Remediation Proposal')" class="w-full h-9 rounded text-xs font-semibold border border-zinc-900 dark:border-zinc-300 text-zinc-950 dark:text-white hover:bg-zinc-950 hover:text-white dark:hover:bg-white dark:hover:text-zinc-950 transition">
+              Request Audit Quote
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODULE 3: GENERAL DOWNLOADS (UPGRADED EXISTING BROCHURES & GUIDES)    -->
+  <!-- ===================================================================== -->
+  <section id="general-downloads" class="py-12 sm:py-16 border-b border-zinc-200 dark:border-zinc-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="text-[11px] font-mono uppercase tracking-[0.15em] text-zinc-500">FREE DOWNLOADS</div>
+          <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950 dark:text-white" data-i18n="gen_title">
+            Service Agreements, Brochures, Guides &amp; Company Profiles
+          </h2>
+        </div>
+        <!-- Category Filter Chips -->
+        <div class="flex flex-wrap gap-1.5" id="gen-filter-chips">
+          <button onclick="filterGeneral('all')" data-gcat="all" class="px-3 py-1.5 rounded text-xs font-medium bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 border border-zinc-950 dark:border-white transition">All (7)</button>
+          <button onclick="filterGeneral('agreement')" data-gcat="agreement" class="px-3 py-1.5 rounded text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-zinc-500 transition">Agreements</button>
+          <button onclick="filterGeneral('brochure')" data-gcat="brochure" class="px-3 py-1.5 rounded text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-zinc-500 transition">Brochures &amp; Profiles</button>
+          <button onclick="filterGeneral('guide')" data-gcat="guide" class="px-3 py-1.5 rounded text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-zinc-500 transition">Guides &amp; References</button>
+        </div>
+      </div>
+
+      <!-- Featured Agreement Band (Upgraded from Screenshot 1) -->
+      <div data-gen-card="agreement" class="surface-card rounded-xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-2 max-w-2xl">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 text-[10px] font-mono font-semibold rounded bg-zinc-950 text-white dark:bg-white dark:text-zinc-950">SERVICE AGREEMENT</span>
+            <span class="px-2 py-0.5 text-[10px] font-mono rounded border border-amber-500/40 text-amber-600 dark:text-amber-300 bg-amber-500/10">DRAFT V0.3</span>
+            <span class="text-[11px] text-zinc-500 font-mono">EN · 中文 · 日本語</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-semibold text-zinc-950 dark:text-white">Managed IT Services Agreement</h3>
+          <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400">
+            Read the standard commercial terms before you sign: scope of services, SLA levels &amp; credits, fees and payment terms, term &amp; termination, data protection, and limitation of liability.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row md:flex-col gap-2 shrink-0 min-w-[200px]">
+          <button onclick="alert('Opens full online Managed IT Services Agreement reader (zero sign-up required).')" class="h-9 px-4 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition">
+            Read terms online →
+          </button>
+          <button onclick="openDownloadModal('MSA-V03', 'Managed IT Services Agreement (Draft v0.3 PDF)')" class="h-9 px-4 rounded text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-zinc-500 transition">
+            Download PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 General Resource Cards -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5" id="general-grid">
+        <article data-gen-card="brochure" class="doc-card rounded-xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="text-indigo-600 dark:text-indigo-400 font-semibold">SERVICE BROCHURE</span>
+              <span class="text-zinc-500">14 pages · PDF</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-semibold text-zinc-950 dark:text-white">Ad-Hoc Token Support Services</h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Pay-as-you-grow IT support across 100+ countries — bulk engineering tokens for L1/L2 EUC &amp; network dispatch, IMAC moves, firewall rollouts, backed by 24/7 GTAC.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+            <button onclick="openDownloadModal('TOKEN-BROCHURE', 'Ad-Hoc Token Support Services (14-page Brochure)')" class="text-xs font-semibold text-zinc-950 dark:text-white hover:text-teal-600 dark:hover:text-teal-400 transition">Download PDF →</button>
+            <span class="text-[10px] font-mono text-zinc-500">EN</span>
+          </div>
+        </article>
+
+        <article data-gen-card="guide" class="doc-card rounded-xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="text-rose-600 dark:text-rose-400 font-semibold">FREE TEMPLATE</span>
+              <span class="text-zinc-500">16 pages · PDF</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-semibold text-zinc-950 dark:text-white">APAC Cybersecurity Incident Response Overview</h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Cross-regional quick-reference IR guide covering mandatory breach notification timelines across PDPO (HK), PIPL (CN), APPI (JP), and PDPA (SG).
+            </p>
+          </div>
+          <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+            <button onclick="openDownloadModal('APAC-IR-OVERVIEW', 'APAC Cybersecurity Incident Response Overview (16-page PDF)')" class="text-xs font-semibold text-zinc-950 dark:text-white hover:text-teal-600 dark:hover:text-teal-400 transition">Download PDF →</button>
+            <span class="text-[10px] font-mono text-zinc-500">APAC</span>
+          </div>
+        </article>
+
+        <article data-gen-card="brochure" class="doc-card rounded-xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="text-sky-600 dark:text-sky-400 font-semibold">COMPANY PROFILE</span>
+              <span class="text-zinc-500">25 pages · PDF</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-semibold text-zinc-950 dark:text-white">Brocent Company Profile 2026 (English &amp; 中文)</h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Complete overview of Brocent's end-to-end managed IT, 24/7 multilingual helpdesk, networking, cybersecurity, and cloud solutions across APAC.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+            <button onclick="openDownloadModal('PROFILE-2026', 'Brocent Company Profile 2026 (EN & ZH Editions)')" class="text-xs font-semibold text-zinc-950 dark:text-white hover:text-teal-600 dark:hover:text-teal-400 transition">Download EN / ZH →</button>
+            <span class="text-[10px] font-mono text-zinc-500">EN · 中文</span>
+          </div>
+        </article>
+
+        <article data-gen-card="guide" class="doc-card rounded-xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="text-emerald-600 dark:text-emerald-400 font-semibold">FREE GUIDE</span>
+              <span class="text-zinc-500">28 pages · PDF</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-semibold text-zinc-950 dark:text-white">China Cloud Compliance Guide 2026</h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Practical guide to PIPL, MLPS 2.0, and CSL for international IT teams deploying cloud workloads in Mainland China (Alibaba, Tencent, AWS China, Azure 21Vianet).
+            </p>
+          </div>
+          <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+            <button onclick="openDownloadModal('CN-CLOUD-2026', 'China Cloud Compliance Guide 2026 (28-page PDF)')" class="text-xs font-semibold text-zinc-950 dark:text-white hover:text-teal-600 dark:hover:text-teal-400 transition">Download PDF →</button>
+            <span class="text-[10px] font-mono text-zinc-500">CN</span>
+          </div>
+        </article>
+
+        <article data-gen-card="guide" class="doc-card rounded-xl p-5 flex flex-col justify-between gap-4 md:col-span-2">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] font-mono">
+              <span class="text-amber-600 dark:text-amber-400 font-semibold">CLIENT REFERENCES</span>
+              <span class="text-zinc-500">48 pages · PDF</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-semibold text-zinc-950 dark:text-white">Client References — Managed, Last-Mile Global Field Services</h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              Anonymized enterprise and channel-partner capability portfolio across financial services, retail, and global enterprises covering 68+ countries — deskside dispatch, POS staging, Ekahau Wi-Fi surveys, and ISO-aligned ITAD.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+            <button onclick="openDownloadModal('CLIENT-REFS', 'Client References — Global Field Services (48-page PDF)')" class="text-xs font-semibold text-zinc-950 dark:text-white hover:text-teal-600 dark:hover:text-teal-400 transition">Download PDF →</button>
+            <span class="text-[10px] font-mono text-zinc-500">68+ COUNTRIES</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODULE 4: SEO & GEO GROWTH ARCHITECTURE BLUEPRINT (INTERNAL REVIEW)   -->
+  <!-- ===================================================================== -->
+  <section id="seo-geo-blueprint" class="py-12 sm:py-16 bg-zinc-50/70 dark:bg-[#0c0c0f]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="text-[11px] font-mono uppercase tracking-[0.15em] text-teal-700 dark:text-teal-400">INTERNAL ARCHITECTURE SPEC · SEO + GEO ENGINE</div>
+          <h2 class="text-lg sm:text-xl font-semibold text-zinc-950 dark:text-white mt-1">
+            How These 6-Document Country Suites Become High-Authority SEO &amp; GEO Traffic Magnets
+          </h2>
+        </div>
+        <span class="text-xs font-mono px-2.5 py-1 rounded bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">Zero Login Wall for Bots · Contact-Gated DOCX</span>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="surface-card rounded-xl p-5 space-y-2">
+          <div class="text-xs font-mono font-bold text-teal-700 dark:text-teal-400">01 · CANONICAL URL SILOS</div>
+          <h3 class="text-sm font-semibold text-zinc-950 dark:text-white">Dedicated Indexable Page per Doc</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Each document publishes as its own static Astro HTML page (e.g., <code class="font-mono text-[11px]">/resources/compliance-library/hong-kong/irp-hk-001</code>) with localized hreflang across EN / zh-tw / zh / ja — turning 25,800+ words of HK content into 6+ pillar landing pages.
+          </p>
+        </div>
+
+        <div class="surface-card rounded-xl p-5 space-y-2">
+          <div class="text-xs font-mono font-bold text-teal-700 dark:text-teal-400">02 · OPEN HTML + GATED DOCX</div>
+          <h3 class="text-sm font-semibold text-zinc-950 dark:text-white">Dual SEO + Lead-Gen Funnel</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Full HTML text &amp; compliance tables are 100% open to Googlebot, Bingbot, PerplexityBot, and GPTBot. Only the editable Word (.docx) + 18 fillable templates pack triggers the Contact form — maximizing both rankings and MQL conversion.
+          </p>
+        </div>
+
+        <div class="surface-card rounded-xl p-5 space-y-2">
+          <div class="text-xs font-mono font-bold text-teal-700 dark:text-teal-400">03 · GEO CITATION BLOCKS</div>
+          <h3 class="text-sm font-semibold text-zinc-950 dark:text-white">Engineered for AI Search Answers</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Every page embeds structured HTML summary tables (HKMA ≤2h, Cap. 653 12h/48h/14d, C-RAF 2.0 Domain 1–7 matrix) + <code class="font-mono text-[11px]">TechArticle</code>, <code class="font-mono text-[11px]">DigitalDocument</code>, <code class="font-mono text-[11px]">FAQPage</code>, and <code class="font-mono text-[11px]">Service/Offer</code> JSON-LD so LLMs cite brocent.com verbatim.
+          </p>
+        </div>
+
+        <div class="surface-card rounded-xl p-5 space-y-2">
+          <div class="text-xs font-mono font-bold text-teal-700 dark:text-teal-400">04 · COMMERCIAL FLYWHEEL</div>
+          <h3 class="text-sm font-semibold text-zinc-950 dark:text-white">Direct Path to HK$38,000 Suite</h3>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            CISOs and IT Directors who land via "HKMA C-RAF 2.0 incident response plan template" immediately see Brocent's depth — and convert cleanly into the fixed-price <strong>HK$38,000</strong> bespoke tailoring engagement or IT Security Audit.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-zinc-200 dark:border-zinc-800 py-8 text-xs text-zinc-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div>© 2026 Brocent (博迅) · Design Preview for <code class="font-mono">brocent.com/resources#tab-downloads</code> &amp; <code class="font-mono">/services/it-assessment-audit</code></div>
+      <div class="font-mono">HK Batch 1 Live · SG Batch 2 &amp; CN Batch 3 Ready</div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE ONLINE DOCUMENT READER DRAWER (FULL-SCREEN SPLIT PANE)    -->
+  <!-- ===================================================================== -->
+  <div id="reader-overlay" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-0 sm:p-4 lg:p-6">
+    <div class="w-full h-full sm:h-[92vh] max-w-6xl bg-white dark:bg-[#0e0e11] border border-zinc-200 dark:border-zinc-800 sm:rounded-xl shadow-2xl flex flex-col overflow-hidden">
+      <!-- Reader Top Bar -->
+      <div class="px-4 sm:px-6 py-3.5 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3 bg-zinc-50 dark:bg-[#131317] shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="reader-doc-id" class="px-2 py-0.5 text-[11px] font-mono font-bold rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30 shrink-0">IRP-HK-001</span>
+          <span id="reader-doc-ver" class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 shrink-0">v5.1</span>
+          <h3 id="reader-doc-title" class="text-xs sm:text-sm font-semibold text-zinc-950 dark:text-white truncate">Incident Response Plan (IRP)</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="reader-dl-btn" class="h-8 px-3 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition">
+            Download DOCX / PDF
+          </button>
+          <button onclick="closeReader()" class="h-8 w-8 inline-flex items-center justify-center rounded border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition text-sm">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Reader Split Body -->
+      <div class="flex-1 flex overflow-hidden">
+        <!-- Left TOC Sidebar (Desktop) -->
+        <aside class="hidden md:flex flex-col w-72 border-r border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-[#101014] overflow-y-auto p-5 shrink-0">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-2">DOCUMENT METADATA</div>
+          <div id="reader-meta-box" class="text-xs space-y-1.5 pb-4 mb-4 border-b border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400"></div>
+
+          <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-2.5">TABLE OF CONTENTS</div>
+          <nav id="reader-toc" class="space-y-1 text-xs"></nav>
+
+          <!-- Bespoke Upsell Card inside Reader -->
+          <div class="mt-auto pt-5">
+            <div class="p-3.5 rounded-lg bg-zinc-950 text-white border border-zinc-800 space-y-2">
+              <div class="text-[10px] font-mono text-teal-300">TURNKEY TAILORING</div>
+              <div class="text-xs font-semibold">Need this customized to your bank or enterprise?</div>
+              <div class="text-[11px] text-zinc-400">On-site interviews + full 6-doc bespoke authoring: <strong class="text-white font-mono js-price" data-hkd="38000">HK$38,000</strong> fixed.</div>
+              <button onclick="closeReader(); openDownloadModal('BESPOKE-CUSTOM', 'Bespoke Internal Control Suite (HK$38,000)')" class="w-full h-8 rounded text-[11px] font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition">
+                Request Custom Quote
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Reading Pane -->
+        <div id="reader-content" class="flex-1 overflow-y-auto p-5 sm:p-8 reader-prose"></div>
+      </div>
+
+      <!-- Reader Bottom Sticky Bar -->
+      <div class="px-4 sm:px-6 py-3 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#131317] flex flex-wrap items-center justify-between gap-3 text-xs shrink-0">
+        <div class="text-zinc-500">
+          <span class="font-mono text-teal-700 dark:text-teal-400">OPEN ONLINE PREVIEW</span> · Full editable Word (.docx) + fillable operational appendices available via Contact Form.
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="closeReader(); openDownloadModal('HK-FULL-SUITE', 'Hong Kong Complete 6-Document Suite (v5.1 / v1.1)')" class="h-8 px-3 rounded text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-zinc-500 transition">
+            Download Full HK Suite (6 Docs)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTACT-GATED DOWNLOAD MODAL (LEAD CAPTURE -> INSTANT UNLOCK)         -->
+  <!-- ===================================================================== -->
+  <div id="download-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-white dark:bg-[#111114] border border-zinc-200 dark:border-zinc-800 rounded-xl shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-mono uppercase tracking-wider text-teal-700 dark:text-teal-400">CONTACT-GATED DOWNLOAD</div>
+          <h3 id="modal-doc-title" class="text-sm sm:text-base font-semibold text-zinc-950 dark:text-white mt-0.5">Download Document</h3>
+        </div>
+        <button onclick="closeDownloadModal()" class="h-8 w-8 inline-flex items-center justify-center rounded border border-zinc-300 dark:border-zinc-700 text-zinc-500 hover:text-zinc-900 dark:hover:text-white">✕</button>
+      </div>
+
+      <!-- Form State -->
+      <form id="download-form" onsubmit="handleDownloadSubmit(event)" class="p-6 space-y-4">
+        <input type="hidden" id="modal-doc-code" value="" />
+        <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          Enter your work details to unlock the editable Word (.docx) / PDF package immediately. Our cybersecurity advisory team will also send a direct copy to your inbox.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1">Full Name *</label>
+            <input required type="text" id="f-name" placeholder="e.g. Alex Chan" class="w-full h-9 px-3 text-xs rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white focus:outline-none focus:border-teal-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1">Work Email *</label>
+            <input required type="email" id="f-email" placeholder="alex.chan@company.com" class="w-full h-9 px-3 text-xs rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white focus:outline-none focus:border-teal-500" />
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1">Company / Organization *</label>
+            <input required type="text" id="f-company" placeholder="e.g. Pacific Capital Ltd." class="w-full h-9 px-3 text-xs rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white focus:outline-none focus:border-teal-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1">Role / Function *</label>
+            <select required id="f-role" class="w-full h-9 px-3 text-xs rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white focus:outline-none focus:border-teal-500">
+              <option value="CISO / InfoSec">CISO / Information Security</option>
+              <option value="IT Director / Infrastructure">IT Director / Infrastructure</option>
+              <option value="CRO / Risk & Compliance">CRO / Risk &amp; Compliance</option>
+              <option value="Legal / DPO">Legal Counsel / DPO</option>
+              <option value="Internal Audit">Internal Audit (3LoD)</option>
+              <option value="Executive / COO / CFO">Executive / COO / CFO</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="flex items-start gap-2.5 p-3 rounded-lg bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 cursor-pointer">
+          <input type="checkbox" id="f-custom-interest" class="mt-0.5 accent-teal-600" />
+          <span class="text-xs text-zinc-700 dark:text-zinc-300 leading-snug">
+            I would also like a brief consultation on <strong>Bespoke Internal Control Documentation Tailoring</strong> (<span class="font-mono js-price" data-hkd="38000">HK$38,000</span> fixed price, incl. on-site discovery interviews).
+          </span>
+        </label>
+
+        <button type="submit" class="w-full h-10 rounded font-semibold text-xs sm:text-sm bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition">
+          Submit &amp; Unlock Download →
+        </button>
+        <p class="text-[11px] text-zinc-500 text-center">
+          Protected under Brocent's Privacy Policy. Zero spam; enterprise resource delivery only.
+        </p>
+      </form>
+
+      <!-- Unlocked Success State -->
+      <div id="download-success" class="hidden p-6 space-y-4 text-center">
+        <div class="w-11 h-11 rounded-full bg-teal-500/15 border border-teal-500/30 text-teal-600 dark:text-teal-400 flex items-center justify-center mx-auto text-lg font-bold">✓</div>
+        <div class="space-y-1">
+          <h4 class="text-base font-semibold text-zinc-950 dark:text-white">Download Unlocked</h4>
+          <p id="success-summary" class="text-xs text-zinc-600 dark:text-zinc-400"></p>
+        </div>
+        <div class="p-3.5 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-left space-y-2">
+          <div class="text-[11px] font-mono text-zinc-500">READY FOR PRODUCTION LINKING</div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-medium text-zinc-900 dark:text-white" id="success-filename">Package.zip</span>
+            <span class="px-2 py-0.5 rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 font-mono text-[10px]">VERIFIED</span>
+          </div>
+        </div>
+        <button onclick="closeDownloadModal()" class="w-full h-9 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950">
+          Return to Library
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DATA & INTERACTIVE LOGIC (REAL 6 HK DOCS + LIVE CURRENCY + I18N)      -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. Official brocent.com FX Rates (from apps/web/src/lib/currency.ts, RATES_UPDATED = 2026-11-06)
+    const CURRENCY_META = {
+      USD: { symbol: 'US$', rateToUsd: 1, decimals: 0 },
+      HKD: { symbol: 'HK$', rateToUsd: 7.84, decimals: 0 },
+      SGD: { symbol: 'S$',  rateToUsd: 1.28, decimals: 0 },
+      CNY: { symbol: 'CN¥', rateToUsd: 6.67, decimals: 0 },
+      JPY: { symbol: '¥',   rateToUsd: 158,  decimals: 0 },
+      EUR: { symbol: '€',   rateToUsd: 0.90, decimals: 0 },
+    };
+    let currentCurrency = 'HKD';
+
+    function cleanRound(val) {
+      if (val >= 1000) return Math.round(val / 10) * 10;
+      if (val >= 100) return Math.round(val / 5) * 5;
+      return Math.round(val);
+    }
+
+    function formatFromUsd(usd, curr) {
+      const m = CURRENCY_META[curr];
+      const num = cleanRound(usd * m.rateToUsd);
+      return `${m.symbol}${num.toLocaleString('en-US')}`;
+    }
+
+    function formatFromHkd(hkd, curr) {
+      if (curr === 'HKD') return `HK$${hkd.toLocaleString('en-US')}`;
+      const usd = hkd / CURRENCY_META.HKD.rateToUsd;
+      return `~${formatFromUsd(usd, curr)}`;
+    }
+
+    function setCurrency(curr) {
+      currentCurrency = curr;
+      document.getElementById('currency-select').value = curr;
+      document.querySelectorAll('[data-curr-pill]').forEach(btn => {
+        const active = btn.getAttribute('data-curr-pill') === curr;
+        btn.className = active
+          ? 'px-3 py-1.5 rounded text-xs font-mono font-semibold border border-zinc-900 dark:border-white bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 transition'
+          : 'px-3 py-1.5 rounded text-xs font-mono font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-zinc-500 transition';
+      });
+      // Update HKD-anchored fixed price (HK$38,000)
+      document.querySelectorAll('.js-price').forEach(el => {
+        const hkd = Number(el.getAttribute('data-hkd'));
+        el.textContent = formatFromHkd(hkd, curr);
+      });
+      // Update USD-anchored audit prices
+      document.querySelectorAll('.js-price-usd').forEach(el => {
+        const usd = Number(el.getAttribute('data-usd'));
+        el.textContent = formatFromUsd(usd, curr);
+      });
+      document.querySelectorAll('.js-price-usd-range').forEach(el => {
+        const low = Number(el.getAttribute('data-usd-low'));
+        const high = Number(el.getAttribute('data-usd-high'));
+        const m = CURRENCY_META[curr];
+        el.textContent = `${formatFromUsd(low, curr)} – ${cleanRound(high * m.rateToUsd).toLocaleString('en-US')}`;
+      });
+      document.querySelectorAll('.js-price-usd-plus').forEach(el => {
+        const usd = Number(el.getAttribute('data-usd'));
+        el.textContent = `${formatFromUsd(usd, curr)}+`;
+      });
+    }
+
+    // 2. Real 6 Hong Kong Documents (Extracted directly from Google Drive Batch 1)
+    const HK_DOCS = [
+      {
+        id: 'IRP-HK-001',
+        version: 'v5.1',
+        category: 'Master Plan',
+        categoryColor: 'text-teal-700 dark:text-teal-400',
+        title: 'Incident Response Plan (IRP)',
+        subtitle: 'Enterprise Cybersecurity & Operational Resilience SOP — Hong Kong Banking Operations',
+        summary: 'Complete 6-phase bank-grade incident response governance covering 3LoD accountability, 4-dimension severity scoring, 7x24 shift handover, OOB anti-deepfake verification, ISO/IEC 27037 forensics, ISO/IEC 27035-4 third-party coordination, and iCAST / C-RAF 2.0 testing.',
+        words: '8,214 words',
+        pages: '~28 pages',
+        appendices: '7 Fillable Templates (App. A–G)',
+        effective: '10 Dec 2026',
+        owner: 'CISO (1LoD) · CRO & GC (2LoD) · Internal Audit (3LoD)',
+        standards: ['HKMA C-RAF 2.0', 'SPM TM-C-1 / OR-2', 'Cap. 653', 'NIST SP 800-61r3', 'ISO 27035 / 27037'],
+        toc: [
+          { id: 'sec-ctrl', label: 'Document Control & 3LoD Sign-Off' },
+          { id: 'sec-1', label: '1. Purpose, Scope & Group Reliance' },
+          { id: 'sec-reg', label: '1.4 HK Regulatory & Standards Mapping' },
+          { id: 'sec-phases', label: '4. 6-Phase Operational Lifecycle & RACI' },
+          { id: 'sec-app', label: 'Appendices A–G (7 Fillable Templates)' }
+        ],
+        html: `
+          <div id="sec-ctrl">
+            <h3 style="margin-top:0">Document Control &amp; Executive Governance</h3>
+            <table>
+              <tr><th>Document ID</th><td><strong>IRP-HK-001</strong></td><th>Version</th><td>5.1 (Audit-Hardened Bank-Grade Operational Edition)</td></tr>
+              <tr><th>Effective Date</th><td>10 December 2026</td><th>Classification</th><td>Confidential — Internal Banking Operations</td></tr>
+              <tr><th>1LoD Owner</th><td>Chief Information Security Officer (CISO)</td><th>2LoD Oversight</th><td>Chief Risk Officer (CRO) &amp; General Counsel / DPO</td></tr>
+              <tr><th>3LoD Assurance</th><td>Head of Internal Audit</td><th>Approver</th><td>Chief Executive / COO / Board Risk Committee</td></tr>
+            </table>
+          </div>
+          <div id="sec-1">
+            <h3>1. Purpose, Scope &amp; Group Reliance</h3>
+            <p>Establishes a board-governed, repeatable, and auditable operational framework for detecting, reporting, assessing, escalating, containing, eradicating, recovering from, and learning from cybersecurity and technology incidents affecting Hong Kong banking operations.</p>
+            <ul>
+              <li><strong>Banking Systems &amp; Payment Rails:</strong> Core banking platforms, SWIFT Alliance, Faster Payment System (FPS), CHATS, treasury/trading systems, ATM/card switches, and internet/mobile banking.</li>
+              <li><strong>Cloud, Virtualisation &amp; Machine Identities:</strong> Public/private/hybrid cloud workloads, VMware ESXi/vCenter hypervisors, API gateways, service accounts, CI/CD tokens, and privileged non-human identities.</li>
+              <li><strong>Group / Head Office Reliance:</strong> Local Hong Kong containment and HKMA / Cap. 653 / PCPD reporting timelines must never be delayed by global SOC queues.</li>
+              <li><strong>v5.1 Audit Hardening:</strong> Includes 2LoD Mandatory De-escalation Gate, Insider Threat Recusal Protocol, OOB Anti-Deepfake Passphrase Verification, and PDPO DPP2 vs. 7-Year Audit Retention balancing rule.</li>
+            </ul>
+          </div>
+          <div id="sec-reg">
+            <h3>1.4 International Standards &amp; Hong Kong Regulatory Mapping</h3>
+            <table>
+              <thead><tr><th>Standard / Regulation</th><th>Key Requirements Embedded in IRP-HK-001</th></tr></thead>
+              <tbody>
+                <tr><td><strong>HKMA SPM TM-C-1, C-RAF 2.0, TM-G-1 &amp; OR-2</strong></td><td>Target &le; 2-hour HKMA Initial Flash Notice anchored to immutable Awareness Timestamp; CISP intelligence sharing; iCAST Blue Team testing; 7-year audit trail.</td></tr>
+                <tr><td><strong>Cap. 653 (Critical Infrastructures Ordinance)</strong></td><td>Statutory awareness clocks: <strong>12 hours</strong> (core-function disruption), <strong>48 hours</strong> (other serious incidents), and <strong>14 days</strong> (formal written report).</td></tr>
+                <tr><td><strong>PDPO (Cap. 486) &amp; PCPD Guidance (2023)</strong></td><td>5-step personal data breach lifecycle, "real risk of significant harm" evaluation, and mandatory written Notify/Do-Not-Notify decision logging.</td></tr>
+                <tr><td><strong>NIST SP 800-61 Rev. 3 (April 2025)</strong></td><td>Maps IR across all six NIST CSF 2.0 Functions (Govern, Identify, Protect, Detect, Respond, Recover) plus Board MTTD/MTTA/MTTC/MTTR KPIs.</td></tr>
+                <tr><td><strong>ISO/IEC 27035-1/-4 &amp; ISO/IEC 27037</strong></td><td>Event-vs-Incident triage separation, third-party contagion isolation &amp; mutual reconnection clearance, Order of Volatility acquisition, SHA-256 Chain of Custody.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="sec-phases">
+            <h3>4. Six-Phase Operational Lifecycle</h3>
+            <ul>
+              <li><strong>Phase 1 (Prepare):</strong> OOB war room readiness, immutable Cyber Vault verification, pre-verified DFIR/vendor contacts.</li>
+              <li><strong>Phase 2 (Detect &amp; Timestamp):</strong> Immutable HKT Awareness Timestamp locking all internal SLAs and statutory clocks.</li>
+              <li><strong>Phase 3 (Assess &amp; Triage):</strong> Quantitative 4-dimension severity scoring (Sev 1–4) with mandatory 2LoD de-escalation gate.</li>
+              <li><strong>Phase 4 (Contain &amp; Preserve):</strong> CISA dual-track containment, ISO/IEC 27037 RAM-before-disk acquisition, 7-year banking log preservation.</li>
+              <li><strong>Phase 5 (Recover &amp; Sign-Off):</strong> Clean-Room rebuild, Tier 0–3 recovery sequencing, ledger reconciliation, and <strong>Mandatory 3-Party Production Recovery Sign-Off</strong>.</li>
+              <li><strong>Phase 6 (PIR &amp; C-RAF 2.0 CAP):</strong> Formal PIR within 5–10 business days (ahead of Cap. 653 14-day clock) feeding directly into the C-RAF 2.0 Gap Remediation Register.</li>
+            </ul>
+          </div>
+          <div id="sec-app">
+            <h3>Included Fillable Operational Appendices (A–G)</h3>
+            <ul>
+              <li><strong>Appendix A:</strong> Out-of-Band Escalation &amp; Contact Directory</li>
+              <li><strong>Appendix B:</strong> Initial Security Incident Report Form (with immutable Awareness Timestamp)</li>
+              <li><strong>Appendix C:</strong> Master Incident Timeline, 7x24 Shift Handover &amp; Decision Log</li>
+              <li><strong>Appendix D:</strong> ISO/IEC 27037 Digital Evidence Chain of Custody Register</li>
+              <li><strong>Appendix E:</strong> Regulatory Notification Clock Tracker &amp; HKMA Initial Flash Notice Template</li>
+              <li><strong>Appendix F:</strong> Formal 3-Party Production Recovery Sign-Off Certificate</li>
+              <li><strong>Appendix G:</strong> Post-Incident Review (PIR) Structure &amp; C-RAF 2.0 CAP Register</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        id: 'PB-HK-001',
+        version: 'v5.1',
+        category: 'Scenario Playbook',
+        categoryColor: 'text-rose-600 dark:text-rose-400',
+        title: 'Ransomware Response Playbook',
+        subtitle: 'Golden 30-Minute Triage, SWIFT/FPS Isolation, Cyber Vault Protection & Clean-Room Recovery',
+        summary: 'Default Severity 1 bank-grade SOP covering pre-ransomware behavioral triage, Isolate-vs-Power-Off forensic discipline, SWIFT/FPS/CHATS emergency isolation, ESXi/vCenter hardening, double KRBTGT reset, strict non-payment & sanctions compliance (Cap. 537/575/455), and ledger reconciliation.',
+        words: '4,615 words',
+        pages: '~16 pages',
+        appendices: '4 Operational Templates (App. A–D)',
+        effective: '10 Dec 2026',
+        owner: 'CISO & Head of IT Ops (1LoD) · CRO / GC (2LoD)',
+        standards: ['HKMA C-RAF 2.0', 'SWIFT CSP', 'CISA Playbook', 'Cap. 537/575/455', 'ISO 27037'],
+        toc: [
+          { id: 'pb1-ctrl', label: 'Document Control & Default Severity' },
+          { id: 'pb1-g30', label: 'Golden 30-Minute Quick-Reference Card' },
+          { id: 'pb1-iso', label: '3.1 Isolate vs. Power-Off Discipline' },
+          { id: 'pb1-rec', label: '6. Clean-Room Rebuild & 3-Party Sign-Off' }
+        ],
+        html: `
+          <div id="pb1-ctrl">
+            <h3 style="margin-top:0">Document Control</h3>
+            <table>
+              <tr><th>Document ID</th><td><strong>PB-HK-001</strong></td><th>Parent Document</th><td>IRP-HK-001 (v5.1)</td></tr>
+              <tr><th>Default Severity</th><td><strong>Critical (Sev 1)</strong> — All suspected ransomware or pre-ransomware staging</td><th>Retention</th><td>Mandatory 7-Year Banking Retention</td></tr>
+            </table>
+          </div>
+          <div id="pb1-g30">
+            <h3>Golden 30-Minute Quick-Reference Card (T+0 to T+30m)</h3>
+            <ul>
+              <li><strong>0–5 mins:</strong> Validate pre-ransomware indicators (<code>vssadmin delete shadows</code>, mass SMB encryption, EDR tamper attempts); lock immutable HKT Awareness Timestamp.</li>
+              <li><strong>5–15 mins:</strong> Declare Sev 1, switch all IRT/CMT comms to Out-of-Band (OOB) channels (assume corporate AD/email compromised), assign Scribe.</li>
+              <li><strong>15–25 mins:</strong> Execute network isolation (VLAN/EDR containment), block lateral SMB (445)/RDP (3389)/WinRM (5985/5986), lock cloud snapshot deletion permissions, and sever links to air-gapped Cyber Vault.</li>
+              <li><strong>25–30 mins:</strong> Brief CEO/COO &amp; General Counsel; evaluate emergency SWIFT Alliance / FPS / CHATS isolation; prepare &le; 2-hour HKMA Initial Flash Notice.</li>
+            </ul>
+          </div>
+          <div id="pb1-iso">
+            <h3>3.1 Isolate vs. Power-Off Rule &amp; Payment-Rail Safeguards</h3>
+            <p><strong>Mandatory Technical Discipline:</strong> Do <em>not</em> power off infected hosts or hypervisors unless explicitly authorized by the Incident Commander after volatile RAM acquisition. Powering off destroys in-memory decryption keys, C2 beacons, and active threat-actor sessions needed for ISO/IEC 27037 forensics.</p>
+            <ul>
+              <li><strong>SWIFT / FPS / CHATS Isolation:</strong> Requires CEO/COO executive authorization on IC recommendation, logging elapsed outage against Board-approved Impact Tolerances (HKMA SPM OR-2).</li>
+              <li><strong>Strict Non-Payment Posture:</strong> Mandatory sanctions &amp; AML/CTF legal screening (Cap. 537 UNSO, Cap. 575 UNATMO, Cap. 455 OSCO) and HKPF CSTCB consultation before any threat-actor contact.</li>
+            </ul>
+          </div>
+          <div id="pb1-rec">
+            <h3>6. Clean-Room Restoration &amp; Included Templates (App. A–D)</h3>
+            <p>All production rebuilds occur inside a segmented Clean-Room VLAN from immutable Cyber Vault backups, accompanied by Active Directory <strong>double KRBTGT reset</strong>, full machine-identity secret rotation, financial ledger reconciliation, and formal 3-Party Recovery Sign-Off.</p>
+            <ul>
+              <li><strong>Appendix A:</strong> Ransomware Triage &amp; Containment Decision Tree</li>
+              <li><strong>Appendix B:</strong> Affected Asset, Identity, Virtualisation &amp; Cyber Vault Tracker</li>
+              <li><strong>Appendix C:</strong> Ransom Note, Threat Actor, Crypto Wallet &amp; IOC Evidence Log</li>
+              <li><strong>Appendix D:</strong> Clean-Room Restoration, Reconciliation &amp; 3-Party Sign-Off Form</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        id: 'PB-HK-002',
+        version: 'v5.1',
+        category: 'Scenario Playbook',
+        categoryColor: 'text-orange-600 dark:text-orange-400',
+        title: 'Malware Infection Playbook',
+        subtitle: 'CISA Dual-Track Containment, 30–90 Day Threat Hunting & Gold-Image Reimaging SOP',
+        summary: 'Operational SOP separating routine Security Events from true Incidents, executing 30–90 day enterprise & cloud/machine-identity IOC hunts, applying CISA Track A/Track B containment, enforcing banking Clean-vs-Mandatory Gold-Image Reimage rules, and verifying 24–48h Zero-C2 telemetry.',
+        words: '3,819 words',
+        pages: '~14 pages',
+        appendices: '3 Operational Templates (App. A–C)',
+        effective: '10 Dec 2026',
+        owner: 'SOC Manager / Security Lead (1LoD) · Tech Risk (2LoD)',
+        standards: ['HKMA C-RAF 2.0', 'CISA Dual-Track', 'MITRE ATT&CK', 'ISO 27037'],
+        toc: [
+          { id: 'pb2-ctrl', label: 'Document Control & Escalation Triggers' },
+          { id: 'pb2-hunt', label: '3. 30–90 Day Enterprise & Cloud IOC Hunt' },
+          { id: 'pb2-dual', label: '4.1 CISA Dual-Track Containment Strategy' },
+          { id: 'pb2-img', label: '5.1 Clean vs. Mandatory Gold-Image Matrix' }
+        ],
+        html: `
+          <div id="pb2-ctrl">
+            <h3 style="margin-top:0">Document Control &amp; Mandatory Escalation Triggers</h3>
+            <p>Typical baseline severity is Medium (Sev 3) for an isolated, blocked endpoint, but triggers <strong>immediate upgrade to Sev 2 or Sev 1</strong> upon any of the following:</p>
+            <ul>
+              <li>Detection on Treasury, SWIFT/FPS, Domain Controller, ESXi/vCenter, or executive/privileged workstations.</li>
+              <li>Evidence of infostealer credential harvesting, Cobalt Strike/C2 beaconing, or pre-ransomware lateral tools (triggers parallel <code>PB-HK-001</code>).</li>
+              <li>Compromise of cloud service principals, OAuth tokens, CI/CD pipelines, or third-party MSP jump hosts.</li>
+            </ul>
+          </div>
+          <div id="pb2-hunt">
+            <h3>3. Enterprise Scoping &amp; Cloud / Machine-Identity Audit</h3>
+            <p>Requires a 30–90 day retrospective hunt across SIEM, EDR, NDR, Entra ID/AD sign-in logs, PowerShell Script Block logs, and cloud audit trails to confirm patient zero and eliminate dormant persistence before containment closure.</p>
+          </div>
+          <div id="pb2-dual">
+            <h3>4.1 CISA Dual-Track Containment Strategy</h3>
+            <table>
+              <thead><tr><th>Track</th><th>When to Apply</th><th>Operational Action</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Track A (Immediate Isolation)</strong></td><td>Active encryption, rapid worm/SMB spread, or single-host treasury/privileged compromise</td><td>Immediate EDR network containment + VLAN quarantine to halt blast radius.</td></tr>
+                <tr><td><strong>Track B (Stealth Scoping &amp; Simultaneous Containment)</strong></td><td>APT / human-operated intrusion across multiple hosts where premature isolation tips off adversary</td><td>Quietly map all compromised hosts, accounts &amp; C2 channels, then execute synchronized cut-off.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="pb2-img">
+            <h3>5.1 Mandatory Gold-Image Reimaging &amp; Appendices (A–C)</h3>
+            <p>Banking policy prohibits "AV clean-and-return" for any host exhibiting privilege escalation, kernel/rootkit persistence, credential dumping, or active C2. Mandatory rebuild from verified Gold Image + <strong>24–48 hour Zero-C2 monitoring verification</strong>.</p>
+            <ul>
+              <li><strong>Appendix A:</strong> Malware Classification, MITRE ATT&amp;CK &amp; Escalation Matrix</li>
+              <li><strong>Appendix B:</strong> Enterprise IOC Hunt, Affected Host, Cloud &amp; Identity Tracker</li>
+              <li><strong>Appendix C:</strong> Host Reimaging, Persistence Verification &amp; Operational Sign-Off Form</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        id: 'PB-HK-003',
+        version: 'v5.1',
+        category: 'Scenario Playbook',
+        categoryColor: 'text-sky-600 dark:text-sky-400',
+        title: 'Data Breach Incident Playbook',
+        subtitle: 'Joint 1LoD/2LoD Command, PCPD 5-Step Workflow & 10-Authority Notification Matrix',
+        summary: 'Joint CISO + General Counsel/DPO playbook embedding Legal Professional Privilege, Tier 1–3 banking data sensitivity classification, Fraud Operations controls, HKMA Treat Customers Fairly (TCF) remedies, and cross-border breach clocks (HKMA, Cap. 653, PCPD, GDPR, China PIPL & GBA, SG PDPA, PCI-DSS).',
+        words: '4,617 words',
+        pages: '~16 pages',
+        appendices: '4 Legal & Regulatory Templates (App. A–D)',
+        effective: '10 Dec 2026',
+        owner: 'Joint Leads: CISO (1LoD) & General Counsel / DPO (2LoD)',
+        standards: ['PCPD 2023 Guidance', 'PDPO Cap. 486', 'HKMA TCF Charter', 'PIPL / GDPR / PDPA'],
+        toc: [
+          { id: 'pb3-ctrl', label: 'Joint 1LoD/2LoD Command & Privilege' },
+          { id: 'pb3-pcpd', label: 'PCPD 5-Step Breach Response Lifecycle' },
+          { id: 'pb3-multi', label: '5.1 Multi-Jurisdictional Notification Matrix' },
+          { id: 'pb3-app', label: 'Included Templates (Appendices A–D)' }
+        ],
+        html: `
+          <div id="pb3-ctrl">
+            <h3 style="margin-top:0">Joint Command &amp; Legal Professional Privilege</h3>
+            <p>Co-led by the <strong>Incident Commander (CISO — 1LoD)</strong> and <strong>General Counsel / Data Protection Officer (DPO — 2LoD)</strong>, with Head of Fraud Operations and CRO oversight. General Counsel must formally instruct external DFIR firms to preserve Legal Professional Privilege prior to forensic engagement.</p>
+          </div>
+          <div id="pb3-pcpd">
+            <h3>PCPD 5-Step Breach Response Lifecycle</h3>
+            <ul>
+              <li><strong>Step 1 (Initial Assessment &amp; Privilege):</strong> Classify breach vector (cyber intrusion, inadvertent disclosure, insider threat, lost physical asset, third-party processor breach under PDPO Sec 65).</li>
+              <li><strong>Step 2 (Scoping &amp; Harm Evaluation):</strong> Assess Tier 1–3 banking data sensitivity, volume, encryption safeguards, and "real risk of significant harm".</li>
+              <li><strong>Step 3 (Containment &amp; Fraud Controls):</strong> Revoke tokens, trigger Fraud Ops transaction monitoring, secure Deletion Attestations for inadvertent disclosures.</li>
+              <li><strong>Step 4 (Statutory &amp; Contractual Notification Assessment):</strong> Mandatory written Notify / Do-Not-Notify decision governance signed by GC/DPO &amp; CRO.</li>
+              <li><strong>Step 5 (Execution &amp; TCF Customer Support):</strong> Fact-based supervisory flash notices, TCF-aligned customer advisories, unauthorized-transaction dispute remedies, and PIR.</li>
+            </ul>
+          </div>
+          <div id="pb3-multi">
+            <h3>5.1 Multi-Jurisdictional Notification Obligations Matrix</h3>
+            <table>
+              <thead><tr><th>Authority / Regime</th><th>Trigger &amp; Target Clock</th></tr></thead>
+              <tbody>
+                <tr><td><strong>HKMA (SPM TM-C-1)</strong></td><td>Significant cyber / data incident — Target <strong>&le; 2 hours</strong> Initial Flash Notice</td></tr>
+                <tr><td><strong>HK Commissioner of CI (Cap. 653)</strong></td><td><strong>&le; 12 hours</strong> (core disruption) / <strong>&le; 48 hours</strong> (serious) / <strong>&le; 14 days</strong> written report</td></tr>
+                <tr><td><strong>HK PCPD (PDPO Cap. 486)</strong></td><td>As soon as practicable upon real risk of significant harm (PCPD 2023 Guidance)</td></tr>
+                <tr><td><strong>EU / UK GDPR</strong></td><td><strong>&le; 72 hours</strong> to supervisory authority where risk to rights &amp; freedoms</td></tr>
+                <tr><td><strong>China PIPL (Art. 57) &amp; GBA</strong></td><td>Immediate remedial measures &amp; statutory CAC/MPS notification incl. GBA Standard Contract</td></tr>
+                <tr><td><strong>Singapore PDPA (PDPC)</strong></td><td><strong>&le; 3 calendar days</strong> upon assessing notifiable breach (significant harm or &ge;500 individuals)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="pb3-app">
+            <h3>Included Legal &amp; Regulatory Templates (Appendices A–D)</h3>
+            <ul>
+              <li><strong>Appendix A:</strong> PCPD-Aligned Data Breach Risk &amp; Harm Assessment Worksheet</li>
+              <li><strong>Appendix B:</strong> Multi-Jurisdictional Notification Decision &amp; Sign-Off Log</li>
+              <li><strong>Appendix C:</strong> Inadvertent Disclosure Written Deletion Attestation</li>
+              <li><strong>Appendix D:</strong> Supervisory Flash Notice &amp; Customer Advisory Holding Statement Templates</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        id: 'COMP-HK-001',
+        version: 'v1.1',
+        category: 'Compliance Mapping',
+        categoryColor: 'text-emerald-600 dark:text-emerald-400',
+        title: 'HKMA C-RAF 2.0 & Standards Compliance Mapping',
+        subtitle: 'Executive Assurance Brief — Domain 1–7 Traceability Matrix & Tailoring Roadmap',
+        summary: 'Board Risk Committee & Internal Audit assurance brief mapping every section and template of the v5.1 suite directly to HKMA C-RAF 2.0 Domains 1–7, Hong Kong statutory ordinances, and international frameworks (NIST, ISO, BCBS, MITRE, SWIFT CSP).',
+        words: '1,851 words',
+        pages: '~8 pages',
+        appendices: 'Full Domain 1–7 Matrix + Roadmap',
+        effective: '10 Dec 2026',
+        owner: 'Board Risk Committee · CRO · CISO · Internal Audit',
+        standards: ['HKMA C-RAF 2.0 (D1–D7)', 'BCBS OpRes', 'FSB Convergence', 'NIST CSF 2.0'],
+        toc: [
+          { id: 'comp-exec', label: '1. Executive Summary & Suite Inventory' },
+          { id: 'comp-d17', label: '2. HKMA C-RAF 2.0 Domain 1–7 Matrix' },
+          { id: 'comp-road', label: '5. Client Tailoring Roadmap (HK$38k)' }
+        ],
+        html: `
+          <div id="comp-exec">
+            <h3 style="margin-top:0">1. Executive Summary</h3>
+            <p>Provides transparent, audit-ready traceability demonstrating how <code>IRP-HK-001</code>, <code>PB-HK-001</code>, <code>PB-HK-002</code>, <code>PB-HK-003</code>, and <code>TTX-HK-001</code> collectively satisfy <strong>Intermediate-to-Advanced</strong> maturity expectations under HKMA CFI 2.0 / C-RAF 2.0.</p>
+          </div>
+          <div id="comp-d17">
+            <h3>2. HKMA C-RAF 2.0 Domain 1–7 Traceability Matrix</h3>
+            <table>
+              <thead><tr><th>C-RAF 2.0 Domain</th><th>Mapped Controls &amp; Auditable Evidence</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Domain 1: Governance</strong></td><td>3LoD accountability, Impact Tolerances, 2LoD De-escalation Gate, OOB Anti-Deepfake Verification, 3-Party Sign-Off &amp; Written Notify Log.</td></tr>
+                <tr><td><strong>Domain 2: Identification</strong></td><td>Critical operations, SWIFT/FPS/CHATS rails, ESXi/vCenter &amp; cloud workloads, machine identities, Tier 0–3 recovery &amp; Tier 1–3 data sensitivity.</td></tr>
+                <tr><td><strong>Domain 3: Protection</strong></td><td>Air-gapped WORM Cyber Vault, cloud snapshot deletion locks, double KRBTGT reset, mandatory Gold-Image reimaging, Fraud Ops controls.</td></tr>
+                <tr><td><strong>Domain 4: Detection</strong></td><td>24/7 SOC correlation, Event-vs-Incident separation, immutable HKT Awareness Timestamp, 24–48h Zero-C2 verification sign-off.</td></tr>
+                <tr><td><strong>Domain 5: Response &amp; Recovery</strong></td><td>6-phase lifecycle, 7x24 handover, CISA dual-track containment, ISO 27037 7-year forensics, Clean-Room recovery, PIR &amp; Tabletop Exercise.</td></tr>
+                <tr><td><strong>Domain 6: Situational Awareness</strong></td><td>HKMA CISP / FS-ISAC / HKCERT threat intel, MITRE ATT&amp;CK mapping, 30–90d hunting, iCAST Blue Team &amp; 360-Degree Replay Workshops.</td></tr>
+                <tr><td><strong>Domain 7: Third-Party Risk</strong></td><td>Pre-verified 24/7 CSP/MSP contacts, emergency VPN/MPLS/API contagion cutoff, vendor log sharing, written Mutual Reconnection Clearance.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="comp-road">
+            <h3>5. Tailoring Roadmap (Draft → Board-Approved Production Final)</h3>
+            <ul>
+              <li><strong>Step 1 — Pre-Consultation Review:</strong> Collect baseline client artifacts (<code>DRL-01</code> to <code>DRL-08</code>).</li>
+              <li><strong>Step 2 — On-Site Consultation Workshop:</strong> Execute Modules 1–5 with 1LoD &amp; 2LoD stakeholders to confirm IRA rating, target C-RAF maturity, named leads, OOB channels &amp; vendor SLAs.</li>
+              <li><strong>Step 3 — Final Tailoring &amp; Executive Sign-Off:</strong> Populate all placeholders across the 6 deliverables and obtain formal CEO/COO/CRO/CISO sign-off.</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        id: 'TTX-HK-001',
+        version: 'v1.1',
+        category: 'Tabletop Exercise',
+        categoryColor: 'text-purple-600 dark:text-purple-400',
+        title: 'Cybersecurity Tabletop Exercise Pack',
+        subtitle: '"Operation Red Ledger" — 3.5-Hour Joint Executive & Technical Simulation Kit',
+        summary: 'Severe-but-plausible double-extortion ransomware, SWIFT/FPS payment-rail contagion & cross-border customer data breach exercise featuring 6 timed injects (09:10 HKT to Day 2), facilitator prompts, 45-min 360-Degree Replay Hotwash, and HKMA C-RAF 2.0 Evaluation Scorecard.',
+        words: '2,703 words',
+        pages: '~12 pages',
+        appendices: '6 Timed Injects + Scorecard & CAP',
+        effective: '10 Dec 2026',
+        owner: 'CMT (CEO/COO/CRO/GC) · CISO · SOC · Internal Audit',
+        standards: ['HKMA SPM OR-2', 'C-RAF 2.0 D1/4/5/6/7', 'iCAST 360-Replay', 'Cap. 653'],
+        toc: [
+          { id: 'ttx-over', label: '1. Exercise Objectives & 3.5h Format' },
+          { id: 'ttx-tl', label: '2. "Operation Red Ledger" 6-Inject Timeline' },
+          { id: 'ttx-hot', label: '4. Hotwash & C-RAF 2.0 Evaluation Scorecard' }
+        ],
+        html: `
+          <div id="ttx-over">
+            <h3 style="margin-top:0">1. Exercise Scope &amp; 3.5-Hour Joint Format</h3>
+            <p>Designed to stress-test <code>IRP-HK-001</code> and all three v5.1 Playbooks simultaneously with the Crisis Management Team (CEO, COO, CRO, CFO, General Counsel), CISO, SOC/IT Infrastructure, and Internal Audit observers (15m Briefing → 2.5h Timed Injects → 45m Hotwash &amp; 360-Degree Replay).</p>
+          </div>
+          <div id="ttx-tl">
+            <h3>2. Master Scenario Timeline — "Operation Red Ledger"</h3>
+            <table>
+              <thead><tr><th>Inject</th><th>Time (HKT)</th><th>Scenario Milestone</th><th>Playbooks Tested</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Inject 1</strong></td><td>09:10 (T+0)</td><td>High-priority EDR alert on Treasury workstation (<code>WKS-HK-TREAS-08</code>) + infostealer/C2 indicators</td><td>IRP-HK-001, PB-HK-002</td></tr>
+                <tr><td><strong>Inject 2</strong></td><td>09:45 (T+35m)</td><td><code>vssadmin delete shadows</code> &amp; <code>.redledger</code> encryption across 14 servers; M365/AD suspected compromised</td><td>PB-HK-001, OOB Comms</td></tr>
+                <tr><td><strong>Inject 3</strong></td><td>10:30 (T+80m)</td><td>Lateral probes hit SWIFT/FPS gateway firewall; ESXi management alert; Cyber Vault &amp; MSP VPN check</td><td>PB-HK-001, IRP Sec 7</td></tr>
+                <tr><td><strong>Inject 4</strong></td><td>11:15 (T+125m)</td><td>USD 8M ransom note + dark-web leak threat claiming 45,000 HK/Mainland/EU customer KYC records</td><td>PB-HK-003, Cap. 537/575</td></tr>
+                <tr><td><strong>Inject 5</strong></td><td>13:00 (T+230m)</td><td>HKMA supervisory inquiry + media tip-off + Cyber Insurer / HKPF / PCPD / GDPR notification pressure</td><td>IRP Sec 5, PB-HK-003</td></tr>
+                <tr><td><strong>Inject 6</strong></td><td>Day 2 10:00</td><td>Clean-Room restoration, AD KRBTGT double reset, ledger reconciliation &amp; 3-Party Production Sign-Off</td><td>PB-HK-001 App. D</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="ttx-hot">
+            <h3>4. Hotwash, 360-Degree Replay &amp; C-RAF 2.0 Scorecard</h3>
+            <p>Includes a structured 45-minute facilitator hotwash agenda, quantitative HKMA C-RAF 2.0 Evaluation Scorecard grading decision velocity, statutory clock discipline, and technical containment, plus a formal Post-Exercise Corrective Action Plan (CAP) Register.</p>
+          </div>
+        `
+      }
+    ];
+
+    // 3. Render HK Cards
+    function renderHkCards(filterText = '') {
+      const grid = document.getElementById('hk-doc-grid');
+      const q = filterText.trim().toLowerCase();
+      const filtered = HK_DOCS.filter(d => {
+        if (!q) return true;
+        return (
+          d.id.toLowerCase().includes(q) ||
+          d.title.toLowerCase().includes(q) ||
+          d.subtitle.toLowerCase().includes(q) ||
+          d.summary.toLowerCase().includes(q) ||
+          d.standards.join(' ').toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full surface-card rounded-xl p-8 text-center text-sm text-zinc-500">No Hong Kong documents match "<strong>${filterText}</strong>". Try searching <code>HKMA</code>, <code>Ransomware</code>, <code>Cap. 653</code>, or <code>TTX</code>.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(doc => `
+        <article class="doc-card rounded-xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-3">
+            <!-- Top Metadata Row -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 text-[11px] font-mono font-bold rounded bg-zinc-100 dark:bg-zinc-800/90 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">${doc.id}</span>
+                <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/25">${doc.version}</span>
+              </div>
+              <span class="text-[11px] font-mono font-semibold ${doc.categoryColor}">${doc.category}</span>
+            </div>
+
+            <!-- Title & Summary -->
+            <div>
+              <h3 class="text-base font-semibold tracking-tight text-zinc-950 dark:text-white leading-snug">${doc.title}</h3>
+              <p class="text-[11px] font-medium text-zinc-500 mt-0.5">${doc.subtitle}</p>
+            </div>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-4">${doc.summary}</p>
+
+            <!-- Standards Chips -->
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
+              ${doc.standards.map(s => `<span class="px-2 py-0.5 text-[10px] font-mono rounded bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200/80 dark:border-zinc-800">${s}</span>`).join('')}
+            </div>
+          </div>
+
+          <!-- Footer Meta + Dual CTA -->
+          <div class="pt-3.5 border-t border-zinc-200 dark:border-zinc-800 space-y-3">
+            <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">
+              <span>${doc.words} · ${doc.pages}</span>
+              <span>${doc.appendices}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="openReader('${doc.id}')" class="h-9 px-3 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition flex items-center justify-center gap-1.5">
+                <span>Read Online</span>
+              </button>
+              <button onclick="openDownloadModal('${doc.id}', '${doc.id} — ${doc.title} (${doc.version})')" class="h-9 px-3 rounded text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-zinc-500 transition flex items-center justify-center gap-1.5">
+                <span>Download</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 4. Jurisdiction Switcher
+    function selectJurisdiction(jur) {
+      ['hk', 'sg', 'cn', 'roadmap'].forEach(k => {
+        document.getElementById('panel-' + k).classList.toggle('hidden', k !== jur);
+      });
+      document.querySelectorAll('.jur-tab').forEach(btn => {
+        const active = btn.getAttribute('data-jur') === jur;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+    }
+
+    // 5. Online Reader Drawer Logic
+    function openReader(docId) {
+      const doc = HK_DOCS.find(d => d.id === docId);
+      if (!doc) return;
+      document.getElementById('reader-doc-id').textContent = doc.id;
+      document.getElementById('reader-doc-ver').textContent = doc.version;
+      document.getElementById('reader-doc-title').textContent = doc.title;
+      document.getElementById('reader-meta-box').innerHTML = `
+        <div><strong class="text-zinc-900 dark:text-zinc-200">Effective:</strong> ${doc.effective}</div>
+        <div><strong class="text-zinc-900 dark:text-zinc-200">Length:</strong> ${doc.words} (${doc.pages})</div>
+        <div><strong class="text-zinc-900 dark:text-zinc-200">Includes:</strong> ${doc.appendices}</div>
+        <div><strong class="text-zinc-900 dark:text-zinc-200">Governance:</strong> ${doc.owner}</div>
+      `;
+      document.getElementById('reader-toc').innerHTML = doc.toc.map(t => `
+        <a href="#${t.id}" onclick="scrollReaderTo('${t.id}'); return false;" class="block px-2.5 py-1.5 rounded hover:bg-zinc-200/70 dark:hover:bg-zinc-800/80 text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition">
+          ${t.label}
+        </a>
+      `).join('');
+      document.getElementById('reader-content').innerHTML = doc.html;
+      document.getElementById('reader-content').scrollTop = 0;
+      document.getElementById('reader-dl-btn').onclick = () => {
+        closeReader();
+        openDownloadModal(doc.id, `${doc.id} — ${doc.title} (${doc.version} Editable DOCX + PDF)`);
+      };
+      document.getElementById('reader-overlay').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function scrollReaderTo(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closeReader() {
+      document.getElementById('reader-overlay').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // 6. Contact-Gated Download Modal Logic
+    function openDownloadModal(code, title) {
+      document.getElementById('modal-doc-code').value = code;
+      document.getElementById('modal-doc-title').textContent = title;
+      document.getElementById('download-form').classList.remove('hidden');
+      document.getElementById('download-success').classList.add('hidden');
+      document.getElementById('f-custom-interest').checked = (code === 'BESPOKE-CUSTOM');
+      document.getElementById('download-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDownloadModal() {
+      document.getElementById('download-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function handleDownloadSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('f-name').value;
+      const email = document.getElementById('f-email').value;
+      const code = document.getElementById('modal-doc-code').value;
+      const title = document.getElementById('modal-doc-title').textContent;
+      document.getElementById('download-form').classList.add('hidden');
+      document.getElementById('download-success').classList.remove('hidden');
+      document.getElementById('success-summary').innerHTML = `Thank you, <strong>${name}</strong>. Your download link for <strong>${title}</strong> has been unlocked and dispatched to <span class="font-mono">${email}</span>.`;
+      document.getElementById('success-filename').textContent = `${code}_Brocent_Package.zip`;
+    }
+
+    // 7. General Downloads Category Filter & Search
+    function filterGeneral(cat) {
+      document.querySelectorAll('[data-gcat]').forEach(btn => {
+        const active = btn.getAttribute('data-gcat') === cat;
+        btn.className = active
+          ? 'px-3 py-1.5 rounded text-xs font-medium bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 border border-zinc-950 dark:border-white transition'
+          : 'px-3 py-1.5 rounded text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-zinc-500 transition';
+      });
+      document.querySelectorAll('[data-gen-card]').forEach(card => {
+        const cardCat = card.getAttribute('data-gen-card');
+        card.classList.toggle('hidden', cat !== 'all' && cardCat !== cat);
+      });
+    }
+
+    function filterAllDocuments() {
+      const q = document.getElementById('doc-search').value;
+      selectJurisdiction('hk');
+      renderHkCards(q);
+    }
+
+    // 8. Theme Toggle (Dark Mode default matching user screenshot + Light Mode support)
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.classList.toggle('dark');
+      document.getElementById('theme-icon').textContent = isDark ? '☀' : '☾';
+    }
+
+    // 9. 4-Language UI Switcher (EN / 简体 / 繁體 / 日本語)
+    const I18N = {
+      en: {
+        nav_mit: 'Managed IT', nav_pricing: 'Pricing', nav_services: 'Services', nav_regions: 'Regions', nav_company: 'Company', nav_resources: 'Resources', nav_cta: 'Get a quote',
+        tab_research: 'Industry Research Reports', tab_insights: 'All Insights', tab_downloads: 'Download Center', tab_tools: 'Tools & Calculators', tab_webinars: 'Webinars',
+        hero_eyebrow: 'DOWNLOAD CENTER & APAC GOVERNANCE LIBRARY',
+        hero_title: 'Enterprise IT Guides & Jurisdiction-Specific Information Security Internal Control Frameworks',
+        hero_desc: 'Read audit-hardened incident response plans, scenario playbooks, compliance mappings, and tabletop exercises directly online — or request the editable Word & PDF packs for your risk, audit, and IT teams across Hong Kong, Singapore, and Mainland China.',
+        hero_price_jump: 'Bespoke Suite:',
+        lib_title: 'Information Security & Internal Control Document Suites by Jurisdiction',
+        lib_desc: 'Every jurisdiction follows a unified 6-document institutional architecture (Incident Response Plan, 3 Core Scenario Playbooks, Regulatory Traceability Matrix, and Executive Tabletop Exercise Pack) mapped line-by-line to local financial & data-privacy statutes.',
+        btn_download_suite: 'Download Full HK Suite (6 Docs)',
+        price_title: 'Need These Frameworks Tailored to Your Organization?',
+        price_desc: 'Our senior cybersecurity consultants conduct on-site discovery interviews, review your existing IT & risk artifacts, and author a complete, board-ready internal control documentation suite customized to your exact systems, RACI, and local regulator.',
+        custom_title: 'Bespoke Information Security & Internal Control Documentation Suite',
+        custom_sub: 'Full on-site discovery interviews + bespoke authoring & tailoring of the complete 6-document jurisdiction suite — audit-ready for HKMA C-RAF 2.0, MAS TRM, or China MLPS 2.0 / PIPL.',
+        fixed_price_lbl: 'Fixed Project Fee (Excl. Tax)',
+        custom_cta: 'Request Bespoke Documentation Proposal →',
+        audit_tiers_title: 'Complementary Technical IT Assessment & Security Audit Packages',
+        gen_title: 'Service Agreements, Brochures, Guides & Company Profiles'
+      },
+      zh: {
+        nav_mit: '托管 IT', nav_pricing: '定价', nav_services: '服务', nav_regions: '区域', nav_company: '公司', nav_resources: '资源中心', nav_cta: '免费索取报价',
+        tab_research: '行业研究报告', tab_insights: '全部洞察', tab_downloads: '下载中心', tab_tools: '工具与计算器', tab_webinars: '线上研讨会',
+        hero_eyebrow: '下载中心与亚太信息安全内控文档库',
+        hero_title: '企业级 IT 指南与各国信息安全及内控合规文档体系',
+        hero_desc: '免费在线查阅银行级事件响应计划、场景化应急剧本、监管合规映射矩阵与桌面推演包；填写联系表单即可下载可编辑 Word 与 PDF 完整套包，覆盖香港、新加坡及中国内地。',
+        hero_price_jump: '定制文档一口价：',
+        lib_title: '按司法管辖区划分的信息安全与内控文档库',
+        lib_desc: '每个国家/地区均采用统一的 6 份机构级文档架构（事件响应主计划、3 份核心场景应急剧本、监管映射矩阵、高管与技术桌面推演包），逐条对齐当地金融及数据隐私法规。',
+        btn_download_suite: '打包下载香港全套 6 份文档',
+        price_title: '需要将这套内控框架为您企业量身定制？',
+        price_desc: '由博迅资深信息安全顾问开展现场调研与高管/技术访谈，梳理贵司现有架构与三道防线职责，为您撰写一套可直接提交董事会与监管审计的定制化信息安全内控文件。',
+        custom_title: '企业信息安全与内控文档体系定制服务（含现场调研访谈）',
+        custom_sub: '涵盖前期文档审查、1LoD/2LoD 现场访谈调研、全套 6 份文档定制撰写与董事会签批交付，全面对齐 HKMA C-RAF 2.0、MAS TRM 或中国等保 2.0 / 个保法。',
+        fixed_price_lbl: '项目一口价（不含税）',
+        custom_cta: '预约现场调研与定制报价 →',
+        audit_tiers_title: '配套技术 IT 评估与安全审计方案',
+        gen_title: '服务协议、产品手册、合规指南与公司简介'
+      },
+      'zh-tw': {
+        nav_mit: '管理型 IT 外判', nav_pricing: '價格', nav_services: '服務', nav_regions: '地區', nav_company: '公司', nav_resources: '資源中心', nav_cta: '免費索取報價',
+        tab_research: '行業研究報告', tab_insights: '全部洞察', tab_downloads: '下載中心', tab_tools: '工具與計算器', tab_webinars: '線上研討會',
+        hero_eyebrow: '下載中心與亞太資訊安全內控文件庫',
+        hero_title: '企業級 IT 指南與各國資訊安全及內控合規文件體系',
+        hero_desc: '免費線上查閱銀行級事件回應計劃、場景化應急劇本、監管合規對照矩陣與桌面推演包；填寫聯絡表單即可下載可編輯 Word 與 PDF 完整套包，涵蓋香港、新加坡及中國內地。',
+        hero_price_jump: '定制文件一口價：',
+        lib_title: '按司法管轄區劃分的資訊安全與內控文件庫',
+        lib_desc: '每個國家／地區均採用統一的 6 份機構級文件架構（事件回應主計劃、3 份核心場景應急劇本、監管對照矩陣、高管與技術桌面推演包），逐條對齊當地金融及個人資料私隱法規。',
+        btn_download_suite: '打包下載香港全套 6 份文件',
+        price_title: '需要將這套內控框架為貴機構度身訂造？',
+        price_desc: '由博迅資深資訊安全顧問進行現場調研與高管／技術訪談，梳理貴機構現有系統架構與三道防線權責，為您撰寫一套可直接呈交董事會與監管審計的訂製化資訊安全內控文件。',
+        custom_title: '企業資訊安全與內控文件體系訂製服務（含現場調研訪談）',
+        custom_sub: '涵蓋前期文件審查、1LoD/2LoD 現場訪談調研、全套 6 份文件訂製撰寫與董事會簽批交付，全面對齊 HKMA C-RAF 2.0、MAS TRM 或中國等保 2.0 / 個保法。',
+        fixed_price_lbl: '項目一口價（不含稅）',
+        custom_cta: '預約現場調研與訂製報價 →',
+        audit_tiers_title: '配套技術 IT 評估與安全審計方案',
+        gen_title: '服務協議、產品手冊、合規指南與公司簡介'
+      },
+      ja: {
+        nav_mit: 'マネージドIT', nav_pricing: '料金', nav_services: 'サービス', nav_regions: '対応地域', nav_company: '会社情報', nav_resources: 'リソース', nav_cta: 'お見積り依頼',
+        tab_research: '業界調査レポート', tab_insights: 'すべての記事', tab_downloads: 'ダウンロードセンター', tab_tools: 'ツール・計算機', tab_webinars: 'ウェビナー',
+        hero_eyebrow: 'ダウンロードセンター & APAC セキュリティ内部統制ライブラリ',
+        hero_title: 'エンタープライズITガイド & 各国別情報セキュリティ内部統制フレームワーク',
+        hero_desc: '金融機関水準のインシデント対応計画、プレイブック、規制マッピング、机上演習キットをオンラインで無料閲覧。フォーム入力で編集可能なWord/PDF一式をダウンロードできます。',
+        hero_price_jump: 'カスタム策定:',
+        lib_title: '法域別 情報セキュリティ・内部統制ドキュメントスイート',
+        lib_desc: '香港・シンガポール・中国本土の各国規制（HKMA C-RAF 2.0、MAS TRM、等保2.0/PIPL）に準拠した統一6文書アーキテクチャ。',
+        btn_download_suite: '香港6文書セットをダウンロード',
+        price_title: '貴社仕様へのカスタマイズ策定・現地ヒアリング',
+        price_desc: '博迅のシニアセキュリティコンサルタントが現地ヒアリングと現行資料レビューを実施し、取締役会・監査対応可能な完全カスタム文書一式を固定価格で策定します。',
+        custom_title: '情報セキュリティ・内部統制ドキュメント カスタム策定サービス',
+        custom_sub: '事前資料レビュー＋現地インタビュー＋6文書フルカスタマイズ＋経営層向けブリーフィング一式。',
+        fixed_price_lbl: '固定プロジェクト費用（税別）',
+        custom_cta: 'カスタム策定の提案を依頼 →',
+        audit_tiers_title: '関連 ITアセスメント・セキュリティ監査パッケージ',
+        gen_title: 'サービス契約書・パンフレット・ガイド・会社案内'
+      }
+    };
+
+    function setLang(lang) {
+      document.getElementById('lang-select').value = lang;
+      const dict = I18N[lang] || I18N.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    // Keyboard Escape closes overlays
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeReader();
+        closeDownloadModal();
+      }
+    });
+
+    // Init
+    renderHkCards();
+    setLang('zh-tw');
+    setCurrency('HKD');
+  </script>
+</body>
+</html>
