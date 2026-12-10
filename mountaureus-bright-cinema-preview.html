@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>酉山家办 Mount Aureus · 明亮浅色宣纸 × Corient 电影动效 + 高清航拍雪山样片预览</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f4f2ee;
+      --paper-2: #eae6de;
+      --ink-950: #15191c;
+      --ink-900: #1e2124;
+      --muted: #52575c;
+      --silver-500: #8e9399;
+      --stone-300: #d4cfc5;
+      --gold-700: #6e5a38;
+      --gold-500: #9e8455;
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html { scroll-behavior: smooth; background: var(--paper); color: var(--ink-900); }
+    body {
+      background: var(--paper);
+      color: var(--ink-900);
+      font-family: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .font-serif-editorial {
+      font-family: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", serif;
+      font-weight: 300;
+    }
+
+    /* ============================================================
+       1. WARM IVORY PAPER OPENING CURTAIN REVEAL (Bright Luxury!)
+       ============================================================ */
+    #intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 600ms ease 850ms, visibility 600ms ease 850ms;
+    }
+    #intro-curtain.is-open { opacity: 0; visibility: hidden; }
+    .curtain-half {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 50.5%;
+      background: var(--paper);
+      transition: transform 1100ms var(--ease-cinema) 420ms;
+    }
+    .curtain-left { left: 0; transform: translateX(0); border-right: 1px solid rgba(110, 90, 56, 0.14); }
+    .curtain-right { right: 0; transform: translateX(0); }
+    #intro-curtain.is-open .curtain-left { transform: translateX(-102%); }
+    #intro-curtain.is-open .curtain-right { transform: translateX(102%); }
+    #intro-brand {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      transition: opacity 500ms ease 240ms, transform 850ms var(--ease-cinema) 240ms;
+    }
+    #intro-curtain.is-open #intro-brand { opacity: 0; transform: scale(1.06); }
+    #intro-line {
+      width: 1px; height: 48px; margin: 16px auto 0;
+      background: linear-gradient(180deg, var(--gold-700), transparent);
+      transform-origin: top;
+      animation: intro-line-grow 850ms var(--ease-cinema) forwards;
+    }
+    @keyframes intro-line-grow {
+      from { transform: scaleY(0); opacity: 0; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* ============================================================
+       2. BRIGHT PEARL-IVORY FROSTED HEADER
+       ============================================================ */
+    .light-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(30, 33, 36, 0.10);
+      background: rgba(244, 242, 238, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color 300ms ease, border-color 300ms ease;
+    }
+    .light-header.is-solid {
+      background: rgba(244, 242, 238, 0.94);
+      border-bottom-color: var(--stone-300);
+    }
+
+    /* ============================================================
+       3. BRIGHT IVORY-MIST ATMOSPHERIC VEILS (Luminous + High Contrast!)
+       ============================================================ */
+    .veil-act1 {
+      background: linear-gradient(
+        180deg,
+        rgba(244, 242, 238, 0.72) 0%,
+        rgba(244, 242, 238, 0.42) 38%,
+        rgba(244, 242, 238, 0.50) 70%,
+        rgba(244, 242, 238, 0.98) 100%
+      );
+    }
+    .veil-act2 {
+      background: linear-gradient(
+        180deg,
+        rgba(244, 242, 238, 0.98) 0%,
+        rgba(244, 242, 238, 0.76) 28%,
+        rgba(244, 242, 238, 0.78) 76%,
+        rgba(244, 242, 238, 0.98) 100%
+      );
+    }
+    .veil-act4 {
+      background: linear-gradient(
+        180deg,
+        rgba(244, 242, 238, 0.92) 0%,
+        rgba(244, 242, 238, 0.34) 48%,
+        rgba(244, 242, 238, 0.88) 100%
+      );
+    }
+
+    /* Crisp ink readability over bright sunlit snow & cloud motion */
+    .light-hero-text {
+      text-shadow: 0 1px 24px rgba(244, 242, 238, 0.92);
+    }
+
+    /* Pearl-White Frosted Glass Form (Light-Mode Corient Equivalent) */
+    .pearl-glass-form {
+      background: rgba(255, 255, 255, 0.80);
+      border: 1px solid rgba(30, 33, 36, 0.14);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(30, 33, 36, 0.08);
+    }
+    .pearl-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(30, 33, 36, 0.28);
+      padding: 0.8rem 0 0.55rem;
+      color: var(--ink-900);
+      font-size: 1rem;
+      border-radius: 0;
+      outline: none;
+      transition: border-color 200ms ease;
+    }
+    .pearl-input::placeholder { color: rgba(82, 87, 92, 0.55); }
+    .pearl-input:focus { border-bottom-color: var(--gold-700); }
+
+    /* Ink Pill CTA & Light Ghost Pill */
+    .ink-pill-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      min-height: 3rem;
+      padding: 0 2rem;
+      border-radius: 9999px;
+      background: var(--ink-950);
+      color: var(--paper);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background-color 280ms ease, transform 280ms var(--ease-cinema), box-shadow 280ms ease;
+    }
+    .ink-pill-cta:hover {
+      background: #2b3238;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(21, 25, 28, 0.18);
+    }
+    .light-pill-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 3rem;
+      padding: 0 1.6rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(30, 33, 36, 0.36);
+      background: rgba(244, 242, 238, 0.68);
+      backdrop-filter: blur(8px);
+      color: var(--ink-900);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      transition: background-color 250ms ease, border-color 250ms ease;
+    }
+    .light-pill-ghost:hover {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: var(--ink-900);
+    }
+
+    /* Staggered Reveals */
+    [data-anim] {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 900ms var(--ease-cinema), transform 900ms var(--ease-cinema);
+      transition-delay: var(--d, 0ms);
+    }
+    [data-anim].in { opacity: 1; transform: translateY(0); }
+
+    .ambient-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    /* Light-mode Circular Video Play/Pause Button */
+    .vid-toggle-light {
+      position: absolute;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 20;
+      width: 2.65rem;
+      height: 2.65rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(30, 33, 36, 0.25);
+      background: rgba(244, 242, 238, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--ink-900);
+      font-size: 0.72rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 250ms ease, border-color 250ms ease;
+    }
+    .vid-toggle-light:hover { background: #ffffff; border-color: var(--ink-900); }
+
+    /* Desktop Left Progress Rail (Ink on Ivory) */
+    .left-rail {
+      position: fixed;
+      left: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: none;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+    @media (min-width: 1200px) { .left-rail { display: flex; } }
+    .rail-item {
+      display: flex; align-items: center; gap: 0.65rem;
+      text-decoration: none;
+      color: rgba(30, 33, 36, 0.45);
+      font-size: 10px; letter-spacing: 0.18em;
+      transition: color 300ms ease;
+    }
+    .rail-dot {
+      width: 7px; height: 7px; border-radius: 9999px;
+      border: 1px solid rgba(30, 33, 36, 0.45);
+      background: transparent;
+      transition: transform 300ms var(--ease-cinema), background-color 300ms ease, border-color 300ms ease;
+    }
+    .rail-item.active { color: var(--ink-900); font-weight: 500; }
+    .rail-item.active .rail-dot { background: var(--gold-700); border-color: var(--gold-700); transform: scale(1.35); }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Warm Ivory Paper Opening Curtain Reveal -->
+  <div id="intro-curtain" aria-hidden="true">
+    <div class="curtain-half curtain-left"></div>
+    <div class="curtain-half curtain-right"></div>
+    <div id="intro-brand">
+      <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-[#6e5a38]/35 bg-[#f4f2ee]">
+        <img src="./assets/mountaureus/logo-mark.svg" alt="" class="h-8 w-8 opacity-85" />
+      </div>
+      <p class="font-serif-editorial text-2xl tracking-[0.30em] text-[#1e2124] sm:text-3xl">MOUNT AUREUS</p>
+      <p class="mt-1.5 text-xs tracking-[0.36em] text-[#6e5a38]">酉 山 家 办</p>
+      <div id="intro-line"></div>
+    </div>
+  </div>
+
+  <!-- 2. Bright Pearl-Ivory Frosted Header -->
+  <header id="site-header" class="light-header">
+    <div class="mx-auto flex h-[68px] sm:h-[74px] max-w-[1400px] items-center justify-between px-4 sm:px-10">
+      <div class="flex items-center gap-5">
+        <button type="button" id="mobile-menu-btn" aria-label="打开菜单"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#1e2124]/25 text-[#1e2124] md:hidden">
+          <span id="menu-icon">☰</span>
+        </button>
+        <nav class="hidden md:flex items-center gap-6 text-xs font-medium tracking-[0.16em] text-[#1e2124]/80">
+          <a href="#act-1" class="hover:text-[#6e5a38] transition">首屏</a>
+          <a href="#act-2" class="hover:text-[#6e5a38] transition">理念与服务</a>
+          <a href="#act-3" class="hover:text-[#6e5a38] transition">洞见</a>
+          <a href="#act-4" class="hover:text-[#6e5a38] transition">私人对话</a>
+        </nav>
+      </div>
+
+      <a href="#act-1" class="flex items-center gap-2 text-center no-underline">
+        <img src="./assets/mountaureus/logo-mark.svg" alt="酉山" class="h-6 w-6 sm:h-7 sm:w-7 opacity-85" />
+        <span class="font-serif-editorial text-base sm:text-lg tracking-[0.22em] text-[#1e2124]">MOUNT AUREUS</span>
+      </a>
+
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="replay-intro" class="light-pill-ghost !min-h-9 !px-3.5 cursor-pointer hidden lg:inline-flex">
+          ↻ 重播浅色开场
+        </button>
+        <a href="#act-4" class="ink-pill-cta !min-h-9 !px-4 sm:!px-5 !text-[11px]">预约洽谈</a>
+      </div>
+    </div>
+
+    <!-- Bright Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden border-t border-[#d4cfc5] bg-[#f4f2ee]/98 px-6 py-6 backdrop-blur-xl md:hidden">
+      <div class="flex flex-col space-y-4 text-sm tracking-[0.18em] text-[#1e2124]">
+        <a href="#act-1" class="mobile-link py-2 border-b border-[#d4cfc5]">01 · 启幕与使命</a>
+        <a href="#act-2" class="mobile-link py-2 border-b border-[#d4cfc5]">02 · 投资理念与核心服务</a>
+        <a href="#act-3" class="mobile-link py-2 border-b border-[#d4cfc5]">03 · 精选洞见（粉晖勃朗峰）</a>
+        <a href="#act-4" class="mobile-link py-2 border-b border-[#d4cfc5]">04 · 开启私人对话</a>
+        <button type="button" id="replay-intro-mobile" class="mt-2 light-pill-ghost w-full">↻ 重播浅色幕布开场</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Desktop Left Progress Rail -->
+  <nav class="left-rail" aria-label="章节导航">
+    <a href="#act-1" class="rail-item active" data-target="act-1"><span class="rail-dot"></span><span>01 启幕</span></a>
+    <a href="#act-2" class="rail-item" data-target="act-2"><span class="rail-dot"></span><span>02 理念</span></a>
+    <a href="#act-3" class="rail-item" data-target="act-3"><span class="rail-dot"></span><span>03 洞见</span></a>
+    <a href="#act-4" class="rail-item" data-target="act-4"><span class="rail-dot"></span><span>04 对话</span></a>
+  </nav>
+
+  <!-- ============================================================
+       ACT 1: BRIGHT SUNLIT SWISS ALPS SNOW PEAKS ABOVE CLOUD SEA
+       (Envato / Mixkit Commercial 4K Clip #4396 Preview)
+       ============================================================ -->
+  <section id="act-1" class="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-[#f4f2ee] px-5 pt-24 pb-24">
+    <video id="vid-1" class="ambient-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="./assets/mountaureus/light-act1-poster.jpg">
+      <source src="./assets/mountaureus/light-act1-saasfee.mp4" type="video/mp4" />
+    </video>
+    <div class="veil-act1 pointer-events-none absolute inset-0"></div>
+
+    <div class="light-hero-text relative z-10 mx-auto max-w-[900px] text-center">
+      <p class="mb-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.26em] text-[#6e5a38]" data-anim style="--d: 120ms">
+        Hong Kong · Independent Family Office
+      </p>
+      <h1 class="font-serif-editorial text-[2.5rem] leading-[1.15] tracking-[-0.01em] text-[#15191c] sm:text-[4.25rem] lg:text-[5rem]" data-anim style="--d: 260ms">
+        酉山藏金，<br class="sm:hidden" /><span class="italic font-light text-[#6e5a38]">山静纳光</span>
+      </h1>
+      <p class="mx-auto mt-5 max-w-[600px] font-serif-editorial text-base sm:text-xl italic tracking-[0.06em] text-[#1e2124]/80" data-anim style="--d: 400ms">
+        In Monte Aurum, In Silentio Lux.
+      </p>
+      <p class="mx-auto mt-4 max-w-[600px] text-[0.95rem] sm:text-lg leading-[1.85] text-[#1e2124]" data-anim style="--d: 520ms">
+        立足香港的独立家族办公室与资产管理机构。以跨周期的研究纪律、清晰透明的架构，守护历经时间沉淀的家族价值。
+      </p>
+      <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4" data-anim style="--d: 650ms">
+        <a href="#act-4" class="ink-pill-cta w-full sm:w-auto">开启私人对话 <span aria-hidden="true">→</span></a>
+        <a href="#act-2" class="light-pill-ghost w-full sm:w-auto">探索我们的理念</a>
+      </div>
+    </div>
+
+    <a href="#act-2" class="absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 text-[10px] tracking-[0.25em] text-[#1e2124]/65 hover:text-[#1e2124] transition">
+      <span>SCROLL</span>
+      <span class="block h-7 w-px bg-gradient-to-b from-[#1e2124]/65 to-transparent"></span>
+    </a>
+
+    <button type="button" class="vid-toggle-light" data-vid="vid-1" aria-label="暂停或播放首屏视频">❚❚</button>
+  </section>
+
+  <!-- ============================================================
+       ACT 2: BRIGHT SWISS GLACIER & GLIDING CLOUDS + BOXLESS HAIRLINE EDITORIAL
+       (Envato / Mixkit Commercial 4K Clip #4283 Preview)
+       ============================================================ -->
+  <section id="act-2" class="relative flex min-h-[100svh] w-full items-center overflow-hidden bg-[#f4f2ee] px-5 py-24 sm:px-12 lg:py-32">
+    <video id="vid-2" class="ambient-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="./assets/mountaureus/light-act2-poster.jpg">
+      <source src="./assets/mountaureus/light-act2-swiss-glacier.mp4" type="video/mp4" />
+    </video>
+    <div class="veil-act2 pointer-events-none absolute inset-0"></div>
+
+    <div class="light-hero-text relative z-10 mx-auto w-full max-w-[1160px]">
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end" data-anim>
+        <div class="lg:col-span-7">
+          <p class="mb-4 text-[11px] sm:text-xs font-medium uppercase tracking-[0.26em] text-[#6e5a38]">
+            Investment Philosophy · 投资哲学
+          </p>
+          <h2 class="font-serif-editorial text-[2.1rem] leading-[1.18] text-[#15191c] sm:text-[3.35rem]">
+            真正的长期主义，<br />源于喧嚣之外的冷静结构
+          </h2>
+        </div>
+        <div class="lg:col-span-5 lg:pb-1">
+          <p class="text-[0.95rem] sm:text-base leading-[1.85] text-[#2c3136]">
+            我们不以短期排名或交易频率定义专业，而是围绕资本保全、跨代时间跨度与完全透明的利益一致构建每一份委托。
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Architectural Hairline Columns on Bright Silk-Ivory Veil -->
+      <div class="mt-14 sm:mt-16 grid gap-10 border-t border-[#1e2124]/20 pt-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[#1e2124]/15">
+        <div class="md:pr-10" data-anim style="--d: 100ms">
+          <p class="font-serif-editorial text-3xl sm:text-4xl text-[#6e5a38]">01</p>
+          <h3 class="font-serif-editorial mt-4 text-2xl text-[#15191c]">先求保本</h3>
+          <p class="mt-3 text-sm leading-[1.85] text-[#3a3f45]">
+            在追逐回报之前，先系统性识别下行风险与永久性资本损失的来源，为家族资产负债表预留充分的流动性缓冲。
+          </p>
+        </div>
+
+        <div class="md:px-10" data-anim style="--d: 220ms">
+          <p class="font-serif-editorial text-3xl sm:text-4xl text-[#6e5a38]">02</p>
+          <h3 class="font-serif-editorial mt-4 text-2xl text-[#15191c]">着眼长远</h3>
+          <p class="mt-3 text-sm leading-[1.85] text-[#3a3f45]">
+            决策以年计，不以周计。摒除短期市场杂音，凭借独立深入的基本面研究，把耐心转化为家族资本的结构性护城河。
+          </p>
+        </div>
+
+        <div class="md:pl-10" data-anim style="--d: 340ms">
+          <p class="font-serif-editorial text-3xl sm:text-4xl text-[#6e5a38]">03</p>
+          <h3 class="font-serif-editorial mt-4 text-2xl text-[#15191c]">坦诚沟通</h3>
+          <p class="mt-3 text-sm leading-[1.85] text-[#3a3f45]">
+            客户资产独立托管于一线托管银行，费用与底层持仓完全透明。报告清晰直白，您永远清楚我们持有什么、为何持有。
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 Core Services Hairline Strip -->
+      <div class="mt-14 grid grid-cols-2 gap-y-6 gap-x-6 border-t border-[#1e2124]/15 pt-8 lg:grid-cols-4" data-anim style="--d: 440ms">
+        <div>
+          <p class="text-[11px] font-medium tracking-[0.20em] text-[#6e5a38]">01 · MANDATE</p>
+          <p class="mt-1.5 text-sm font-medium text-[#15191c]">全权委托投资管理</p>
+        </div>
+        <div>
+          <p class="text-[11px] font-medium tracking-[0.20em] text-[#6e5a38]">02 · ADVISORY</p>
+          <p class="mt-1.5 text-sm font-medium text-[#15191c]">独立投资顾问</p>
+        </div>
+        <div>
+          <p class="text-[11px] font-medium tracking-[0.20em] text-[#6e5a38]">03 · LEGACY</p>
+          <p class="mt-1.5 text-sm font-medium text-[#15191c]">家族财富与传承规划</p>
+        </div>
+        <div>
+          <p class="text-[11px] font-medium tracking-[0.20em] text-[#6e5a38]">04 · OPERATIONS</p>
+          <p class="mt-1.5 text-sm font-medium text-[#15191c]">家族办公室统筹支持</p>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" class="vid-toggle-light" data-vid="vid-2" aria-label="暂停或播放理念区视频">❚❚</button>
+  </section>
+
+  <!-- ============================================================
+       ACT 3: EDITORIAL PAPER INSIGHTS (Featuring Selected Pink Mont Blanc)
+       ============================================================ -->
+  <section id="act-3" class="border-t border-[#d4cfc5] bg-[#f4f2ee] py-20 sm:py-28 text-[#1e2124]">
+    <div class="mx-auto max-w-[1160px] px-5 sm:px-12">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-4" data-anim>
+        <div>
+          <p class="mb-2.5 text-xs font-medium uppercase tracking-[0.22em] text-[#6e5a38]">Insights · 洞见与札记</p>
+          <h2 class="font-serif-editorial text-[2rem] leading-[1.18] sm:text-[3.1rem]">穿越周期的深度思考</h2>
+        </div>
+        <a href="#act-4" class="text-xs font-medium tracking-[0.16em] text-[#1e2124] border-b border-[#8e9399] pb-0.5 hover:border-[#6e5a38]">所有洞见 →</a>
+      </div>
+
+      <article class="group grid gap-7 md:grid-cols-12 md:gap-12" data-anim>
+        <div class="overflow-hidden border border-[#d4cfc5] bg-white p-2 md:col-span-7">
+          <img src="./assets/mountaureus/pink-opt2.webp" alt="玫瑰粉晨晖映照下的勃朗峰与层叠雪岭"
+            class="aspect-[3/2] w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+        </div>
+        <div class="flex flex-col justify-center md:col-span-5">
+          <p class="mb-3.5 text-xs tracking-[0.16em] text-[#6e5a38]">精选 · 投资纪律 · 2026年11月24日</p>
+          <h3 class="font-serif-editorial text-[1.75rem] leading-[1.28] text-[#1e2124] sm:text-[2.25rem]">
+            为何耐心是结构性优势，而非单纯心态
+          </h3>
+          <p class="mt-4 text-[0.95rem] leading-[1.85] text-[#52575c]">
+            复利甚少奖赏频繁交易。拆解流动性分层、克制杠杆与冷静治理，如何把跨代时间跨度转化为家族资本真正的护城河。
+          </p>
+          <a href="#act-4" class="mt-7 inline-flex items-center gap-2 self-start text-xs font-medium tracking-[0.16em] text-[#1e2124]">
+            <span class="border-b border-[#6e5a38] pb-0.5">阅读全文</span>
+            <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ACT 4: BRIGHT CLOUD SEA OVER SNOWY RIDGE + PEARL-WHITE FROSTED GLASS FORM
+       (Envato / Mixkit Commercial 4K Clip #3371 Preview)
+       ============================================================ -->
+  <section id="act-4" class="relative flex min-h-[86svh] w-full items-center justify-center overflow-hidden bg-[#f4f2ee] px-4 sm:px-10 py-20 sm:py-24">
+    <video id="vid-3" class="ambient-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="./assets/mountaureus/light-act4-poster.jpg">
+      <source src="./assets/mountaureus/light-act4-cloudsea-ridge.mp4" type="video/mp4" />
+    </video>
+    <div class="veil-act4 pointer-events-none absolute inset-0"></div>
+
+    <div class="pearl-glass-form relative z-10 w-full max-w-[740px] p-6 sm:p-14" data-anim>
+      <div class="text-center">
+        <p class="mb-3 text-[11px] sm:text-xs font-medium uppercase tracking-[0.26em] text-[#6e5a38]">酉山藏金，山静纳光</p>
+        <h2 class="font-serif-editorial text-[1.9rem] leading-[1.22] text-[#15191c] sm:whitespace-nowrap sm:text-[2.75rem]">
+          开启私人对话
+        </h2>
+        <p class="mx-auto mt-3 max-w-[500px] text-sm leading-relaxed text-[#52575c]">
+          初步交流不设任何责任。留下您的联系信息，我们的香港团队将与您直接联络。
+        </p>
+      </div>
+
+      <form class="mt-8 sm:mt-10 space-y-6" onsubmit="event.preventDefault(); document.getElementById('demo-sent').classList.remove('hidden');">
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label class="block text-[11px] uppercase tracking-[0.18em] text-[#52575c]">姓名 *</label>
+            <input type="text" required placeholder="您的称呼" class="pearl-input" />
+          </div>
+          <div>
+            <label class="block text-[11px] uppercase tracking-[0.18em] text-[#52575c]">机构 / 家族名称</label>
+            <input type="text" placeholder="选填" class="pearl-input" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] uppercase tracking-[0.18em] text-[#52575c]">电子邮箱 *</label>
+          <input type="email" required placeholder="name@example.com" class="pearl-input" />
+        </div>
+        <div class="pt-3 text-center">
+          <button type="submit" class="ink-pill-cta w-full sm:w-auto cursor-pointer">预约洽谈 <span aria-hidden="true">→</span></button>
+          <p id="demo-sent" class="mt-4 hidden text-xs text-[#6e5a38]">✓ 预览模式演示提交成功（正式站直连 /api/contact）。</p>
+        </div>
+      </form>
+    </div>
+
+    <button type="button" class="vid-toggle-light" data-vid="vid-3" aria-label="暂停或播放云海雪岭视频">❚❚</button>
+  </section>
+
+  <!-- Refined Warm-Stone Regulatory Footer (Keeping overall bright, airy elegance) -->
+  <footer class="border-t border-[#d4cfc5] bg-[#eae6de] px-5 pt-14 pb-14 text-center text-[#52575c]">
+    <div class="mx-auto mb-6 h-10 w-px bg-[#8e9399]"></div>
+    <p class="font-serif-editorial text-lg sm:text-xl tracking-[0.22em] text-[#1e2124]">MOUNT AUREUS CAPITAL LIMITED</p>
+    <p class="mt-2 text-xs text-[#52575c]">香港中环皇后大道中 39 号丰盛创建大厦 22 楼 2218 室</p>
+    <p class="mx-auto mt-7 max-w-[820px] border-t border-[#d4cfc5] pt-6 text-[11px] leading-relaxed text-[#52575c]">
+      监管声明：酉山资本有限公司正向香港证券及期货事务监察委员会申请第 4 类及第 9 类受规管活动牌照，获发牌前不会进行任何受规管活动。本网站内容仅供参考，不构成任何要约、招揽或投资建议。
+    </p>
+  </footer>
+
+  <script>
+    const curtain = document.getElementById("intro-curtain");
+    function runIntro() {
+      if (!curtain) return;
+      curtain.classList.remove("is-open");
+      void curtain.offsetWidth;
+      setTimeout(() => curtain.classList.add("is-open"), 600);
+    }
+    window.addEventListener("DOMContentLoaded", runIntro);
+    document.getElementById("replay-intro")?.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      runIntro();
+    });
+
+    const menuBtn = document.getElementById("mobile-menu-btn");
+    const menuIcon = document.getElementById("menu-icon");
+    const drawer = document.getElementById("mobile-drawer");
+    function closeDrawer() {
+      drawer?.classList.add("hidden");
+      if (menuIcon) menuIcon.textContent = "☰";
+    }
+    menuBtn?.addEventListener("click", () => {
+      const open = drawer?.classList.toggle("hidden") === false;
+      if (menuIcon) menuIcon.textContent = open ? "✕" : "☰";
+    });
+    document.querySelectorAll(".mobile-link").forEach((a) => a.addEventListener("click", closeDrawer));
+    document.getElementById("replay-intro-mobile")?.addEventListener("click", () => {
+      closeDrawer();
+      window.scrollTo({ top: 0, behavior: "instant" });
+      runIntro();
+    });
+
+    function tryPlayAll() {
+      document.querySelectorAll("video.ambient-video").forEach((v) => {
+        if (v.paused && !v.dataset.userPaused) v.play().catch(() => {});
+      });
+    }
+    document.addEventListener("WeixinJSBridgeReady", tryPlayAll, false);
+    window.addEventListener("touchstart", tryPlayAll, { once: true, passive: true });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll("[data-anim]").forEach((el) => io.observe(el));
+
+    const header = document.getElementById("site-header");
+    const railItems = document.querySelectorAll(".rail-item");
+    const actIds = ["act-1", "act-2", "act-3", "act-4"];
+    function onScroll() {
+      if (header) header.classList.toggle("is-solid", window.scrollY > 36);
+      let current = "act-1";
+      for (const id of actIds) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.45) current = id;
+      }
+      railItems.forEach((item) => item.classList.toggle("active", item.dataset.target === current));
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    document.querySelectorAll(".vid-toggle-light").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const vid = document.getElementById(btn.dataset.vid);
+        if (!vid) return;
+        if (vid.paused) {
+          delete vid.dataset.userPaused;
+          vid.play().catch(() => {});
+          btn.textContent = "❚❚";
+        } else {
+          vid.dataset.userPaused = "1";
+          vid.pause();
+          btn.textContent = "▶";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
