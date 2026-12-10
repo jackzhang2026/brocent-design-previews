@@ -127,22 +127,34 @@
     .editorial-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.84em;
+      font-size: 0.86em;
+      table-layout: auto;
     }
     .editorial-table th {
       text-align: left;
-      padding: 0.7rem 0.85rem;
+      padding: 0.65rem 0.8rem;
       font-weight: 600;
       background-color: var(--bg-elevated);
       color: var(--text-primary);
       border-bottom: 1px solid var(--border-strong);
-      white-space: nowrap;
+      white-space: normal;
+      overflow-wrap: break-word;
+      min-width: 78px;
     }
     .editorial-table td {
-      padding: 0.7rem 0.85rem;
+      padding: 0.65rem 0.8rem;
       border-bottom: 1px solid var(--border-subtle);
       vertical-align: top;
       line-height: 1.6;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+    mark.doc-hit {
+      background-color: rgba(45, 212, 191, 0.28);
+      color: inherit;
+      padding: 0 2px;
+      border-radius: 3px;
     }
     .editorial-table tr:last-child td {
       border-bottom: none;
@@ -391,70 +403,76 @@
       </div>
     </div>
 
-    <!-- 3-Column Editorial Shell -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-28 sm:py-10">
-      <div class="grid lg:grid-cols-12 gap-8 items-start">
-        <!-- LEFT RAIL: Suite Navigator (All 6 HK Docs) -->
-        <aside class="hidden lg:block lg:col-span-3 sticky top-32 space-y-5">
-          <div class="surface-card rounded-xl p-4 space-y-3">
+    <!-- WIDE 2-COLUMN ENTERPRISE DOCS WORKSPACE (300px Fine-Grained Left Index + ~1040px Fluid Main Canvas) -->
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-5 pb-28 lg:pb-12">
+      <div class="flex flex-col lg:flex-row gap-6 xl:gap-8 items-start">
+
+        <!-- LEFT SIDEBAR (300px): Doc Switcher + In-Doc Search + Fine-Grained Chapter & Sub-Section Index Tree -->
+        <aside class="hidden lg:flex flex-col w-[300px] xl:w-[320px] shrink-0 sticky top-32 max-h-[calc(100vh-9rem)] surface-card rounded-xl overflow-hidden">
+          <!-- Suite Document Switcher -->
+          <div class="p-3.5 border-b border-zinc-200 dark:border-zinc-800 space-y-2.5 shrink-0 bg-zinc-50/70 dark:bg-zinc-900/50">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-semibold tracking-wider text-zinc-500" data-i18n="reader_suite_nav"></span>
-              <span class="text-[11px] font-mono text-teal-700 dark:text-teal-400">6 / 6</span>
+              <span class="text-[11px] font-semibold text-zinc-500" data-i18n="reader_suite_nav"></span>
+              <span id="rv-ch-count-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-700 dark:text-teal-300"></span>
             </div>
-            <nav id="rv-suite-list" class="space-y-1"></nav>
-            <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800">
-              <button onclick="openDownloadModal('HK-FULL-SUITE')" class="w-full h-8 rounded text-xs font-semibold border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-zinc-500 transition" data-i18n="btn_download_suite"></button>
+            <select id="rv-desktop-doc-select" onchange="openReader(this.value)" class="w-full h-9 px-2.5 text-xs font-semibold rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-950 dark:text-white focus:outline-none focus:border-teal-500"></select>
+
+            <!-- In-Document Full-Text Search -->
+            <div class="relative">
+              <svg class="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+              <input id="rv-indoc-search" type="text" oninput="handleInDocSearch(this.value)" class="w-full h-8 pl-8 pr-7 text-xs rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-teal-500" />
+              <button id="rv-indoc-clear" onclick="clearInDocSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-[11px] text-zinc-400 hover:text-zinc-900 dark:hover:text-white">✕</button>
             </div>
+            <div id="rv-search-status" class="hidden text-[11px] text-teal-700 dark:text-teal-400 font-medium"></div>
           </div>
 
-          <!-- Compact Turnkey Card -->
-          <div class="rounded-xl p-4 bg-zinc-950 text-white border border-zinc-800 space-y-2.5">
-            <div class="text-[10px] font-semibold tracking-wider text-teal-400" data-i18n="reader_custom_tag"></div>
-            <div class="text-xs font-semibold leading-snug" data-i18n="reader_custom_title"></div>
-            <div class="text-lg font-bold font-mono text-white js-price" data-hkd="38000">HK$38,000</div>
-            <p class="text-[11px] text-zinc-400 leading-relaxed" data-i18n="reader_custom_desc"></p>
-            <button onclick="openDownloadModal('BESPOKE-CUSTOM')" class="w-full h-8 rounded text-[11px] font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition" data-i18n="reader_custom_cta"></button>
+          <!-- Fine-Grained Scrollable Chapter + Sub-Section Index Tree -->
+          <nav id="rv-index-tree" class="flex-1 overflow-y-auto p-3 space-y-1 text-xs"></nav>
+
+          <!-- Compact Footer inside Left Index -->
+          <div class="p-3 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 space-y-2 shrink-0">
+            <button onclick="openDownloadModal('BESPOKE-CUSTOM')" class="w-full py-2 px-3 rounded-lg bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 text-[11px] font-semibold hover:opacity-90 transition flex items-center justify-between">
+              <span data-i18n="reader_custom_tag"></span>
+              <span class="font-mono js-price" data-hkd="38000">HK$38,000</span>
+            </button>
           </div>
         </aside>
 
-        <!-- CENTER EDITORIAL CANVAS -->
-        <main class="lg:col-span-6 space-y-8 min-w-0">
-          <!-- Mobile Suite Switcher -->
-          <div class="lg:hidden">
-            <select id="rv-mobile-doc-select" onchange="openReader(this.value)" class="w-full h-10 px-3 text-xs font-medium rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white"></select>
+        <!-- WIDE FLUID MAIN READING CANVAS (~1040px — ZERO TABLE CLIPPING!) -->
+        <main class="flex-1 min-w-0 w-full space-y-6">
+          <!-- Mobile Doc Switcher + Search -->
+          <div class="lg:hidden space-y-2.5">
+            <select id="rv-mobile-doc-select" onchange="openReader(this.value)" class="w-full h-10 px-3 text-xs font-semibold rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white"></select>
+            <div class="relative">
+              <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+              <input id="rv-mobile-search" type="text" oninput="handleInDocSearch(this.value)" class="w-full h-10 pl-9 pr-8 text-xs rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-teal-500" />
+            </div>
           </div>
 
-          <!-- Editorial Masthead -->
-          <div id="rv-masthead" class="space-y-4 pb-6 border-b border-zinc-200 dark:border-zinc-800"></div>
+          <!-- Editorial Masthead + Compact Governance Bar -->
+          <div id="rv-masthead" class="space-y-4 pb-5 border-b border-zinc-200 dark:border-zinc-800"></div>
 
-          <!-- 4 Key Metric Cards unique to this doc -->
+          <!-- 4 Key Metric Cards -->
           <div id="rv-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
 
-          <!-- Full Authentic Document Article Body -->
-          <article id="rv-article" class="editorial-body"></article>
+          <!-- CHAPTER PAGINATION & VIEW-MODE CONTROL BAR -->
+          <div id="rv-pager-top" class="surface-elevated rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3"></div>
 
-          <!-- Fillable Appendices Grid -->
-          <div id="rv-appendices" class="space-y-4 pt-4"></div>
+          <!-- MAIN DOCUMENT CONTENT CANVAS (Full Width for Wide Banking Tables!) -->
+          <article id="rv-article" class="editorial-body surface-card rounded-xl p-5 sm:p-8"></article>
 
-          <!-- Contextual Conversion Banner inside Reader -->
+          <!-- BOTTOM CHAPTER PAGINATION (Previous Chapter / Next Chapter) -->
+          <div id="rv-chapter-pager" class="grid sm:grid-cols-2 gap-3"></div>
+
+          <!-- Fillable Appendices Showcase -->
+          <div id="rv-appendices" class="space-y-4 pt-2"></div>
+
+          <!-- Contextual Conversion Banner -->
           <div id="rv-cta-banner" class="rounded-xl border-2 border-zinc-900 dark:border-zinc-200 bg-zinc-950 text-white p-6 sm:p-7 space-y-4"></div>
 
           <!-- Prev / Next Document Navigation -->
           <div id="rv-prev-next" class="grid sm:grid-cols-2 gap-3 pt-4 border-t border-zinc-200 dark:border-zinc-800"></div>
         </main>
-
-        <!-- RIGHT RAIL: On This Page (Scroll-Spy TOC) + Governance Card -->
-        <aside class="hidden lg:block lg:col-span-3 sticky top-32 space-y-5">
-          <div class="surface-card rounded-xl p-4 space-y-3">
-            <div class="text-[11px] font-semibold tracking-wider text-zinc-500" data-i18n="reader_toc_title"></div>
-            <nav id="rv-toc" class="space-y-0.5 text-xs max-h-[46vh] overflow-y-auto pr-1"></nav>
-          </div>
-
-          <div class="surface-card rounded-xl p-4 space-y-3">
-            <div class="text-[11px] font-semibold tracking-wider text-zinc-500" data-i18n="reader_gov_title"></div>
-            <div id="rv-gov-meta" class="space-y-2.5 text-xs text-zinc-600 dark:text-zinc-400"></div>
-          </div>
-        </aside>
       </div>
     </div>
 
@@ -2490,8 +2508,36 @@
     // =========================================================================
     // 99-POINT FULL-PAGE 3-COLUMN EDITORIAL READER VIEW
     // =========================================================================
-    function openReader(docId) {
+    let activeChapterIdx = 0;
+    let readerViewMode = 'paginated'; // 'paginated' | 'all'
+    let inDocQuery = '';
+
+    function getReaderStrings(lang) {
+      const isEn = lang === 'en', isZh = lang === 'zh', isJa = lang === 'ja';
+      const pick = (tw, cn, en, ja) => isEn ? en : (isZh ? cn : (isJa ? ja : tw));
+      return {
+        searchPh: pick('搜尋本文檔章節與關鍵詞（如 SWIFT、Cap. 653）...', '搜索本文档章节与关键词（如 SWIFT、Cap. 653）...', 'Search chapters & keywords (e.g. SWIFT, KRBTGT)...', '文書内を検索（例：SWIFT、MAS 644）...'),
+        modePaginated: pick('分章節翻頁', '分章节翻页', 'Chapter Pages', '章別ページ'),
+        modeAll: pick('全部章節展開', '全部章节展开', 'All Chapters', '全章一括表示'),
+        chOf: (a, b) => pick(`第 ${a} / ${b} 章`, `第 ${a} / ${b} 章`, `Chapter ${a} of ${b}`, `第 ${a} / ${b} 章`),
+        prevCh: pick('上一章', '上一章', 'Previous Chapter', '前の章'),
+        nextCh: pick('下一章', '下一章', 'Next Chapter', '次の章'),
+        chCount: n => pick(`共 ${n} 章`, `共 ${n} 章`, `${n} Chapters`, `全 ${n} 章`),
+        matchesFound: (n, chs) => pick(`在 ${chs} 個章節中找到「${n}」相關內容`, `在 ${chs} 个章节中找到“${n}”相关内容`, `Found matches for "${n}" in ${chs} chapter(s)`, `「${n}」が ${chs} 章で見つかりました`),
+        noSearchHit: pick('未找到匹配章節，請嘗試其他關鍵詞。', '未找到匹配章节，请尝试其他关键词。', 'No matching chapters found.', '一致する章がありません。'),
+        allModeNote: pick('目前顯示全部章節（已完整展開）', '当前显示全部章节（已完整展开）', 'Showing all chapters continuously', '全章を連続表示中'),
+        govSummaryLbl: pick('三道防線治理與覆蓋標準', '三道防线治理与覆盖标准', '3LoD Governance & Covered Standards', '3防衛線ガバナンス・準拠基準')
+      };
+    }
+
+    function openReader(docId, chapterIdx = 0) {
       activeDocId = docId;
+      activeChapterIdx = chapterIdx;
+      inDocQuery = '';
+      const sDesktop = document.getElementById('rv-indoc-search');
+      const sMob = document.getElementById('rv-mobile-search');
+      if (sDesktop) sDesktop.value = '';
+      if (sMob) sMob.value = '';
       document.getElementById('hub-view').classList.add('hidden');
       document.getElementById('reader-view').classList.remove('hidden');
       document.getElementById('reading-progress-wrap').classList.remove('hidden');
@@ -2508,43 +2554,106 @@
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
+    function setReaderViewMode(mode) {
+      readerViewMode = mode;
+      renderReaderChapterAndTree();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectChapter(idx, targetSubId = null) {
+      activeChapterIdx = idx;
+      renderReaderChapterAndTree();
+      if (targetSubId) {
+        setTimeout(() => scrollToHeading(targetSubId), 60);
+      } else {
+        const pager = document.getElementById('rv-pager-top');
+        if (pager) pager.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function handleInDocSearch(val) {
+      inDocQuery = (val || '').trim();
+      const sDesktop = document.getElementById('rv-indoc-search');
+      const sMob = document.getElementById('rv-mobile-search');
+      if (sDesktop && sDesktop.value !== val) sDesktop.value = val;
+      if (sMob && sMob.value !== val) sMob.value = val;
+      const clearBtn = document.getElementById('rv-indoc-clear');
+      if (clearBtn) clearBtn.classList.toggle('hidden', !inDocQuery);
+      renderReaderChapterAndTree(true);
+    }
+
+    function clearInDocSearch() {
+      handleInDocSearch('');
+    }
+
+    function highlightHtml(htmlStr, query) {
+      if (!query || query.length < 2) return htmlStr;
+      const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp(`(${escaped})`, 'gi');
+      // Only highlight text outside HTML tags
+      return htmlStr.replace(/(<[^>]+>)|([^<]+)/g, (m, tag, text) => {
+        if (tag) return tag;
+        return text.replace(re, '<mark class="doc-hit">$1</mark>');
+      });
+    }
+
     function renderReaderContent(docId) {
       const t = UI[currentLang].reader;
+      const rs = getReaderStrings(currentLang);
       const isSgDoc = docId && docId.includes('-SG-');
       const sgB = isSgDoc ? getSgBanner(currentLang) : null;
       const docs = isSgDoc ? getSgDocs(currentLang) : getHkDocs(currentLang);
       const idx = docs.findIndex(d => d.id === docId);
       const doc = docs[idx >= 0 ? idx : 0];
+      const fullDoc = (window.HK_FULL_DOCS && window.HK_FULL_DOCS[doc.id]) ? window.HK_FULL_DOCS[doc.id] : null;
+      const chapters = fullDoc ? fullDoc.chapters : [];
+
+      document.getElementById('rv-crumb-id').textContent = doc.id;
+      document.getElementById('rv-top-dl').onclick = () => openDownloadModal(doc.id);
       const crumbEl = document.querySelector('[data-i18n="reader_crumb_hk"]');
       if (crumbEl) crumbEl.textContent = isSgDoc ? sgB.crumb : t.crumbHk;
       const navTitleEl = document.querySelector('[data-i18n="reader_suite_nav"]');
       if (navTitleEl) navTitleEl.textContent = isSgDoc ? sgB.suiteNav : t.suiteNav;
 
-      document.getElementById('rv-crumb-id').textContent = doc.id;
-      document.getElementById('rv-top-dl').onclick = () => openDownloadModal(doc.id);
+      const sDesktop = document.getElementById('rv-indoc-search');
+      const sMob = document.getElementById('rv-mobile-search');
+      if (sDesktop) sDesktop.placeholder = rs.searchPh;
+      if (sMob) sMob.placeholder = rs.searchPh;
 
-      // Left Suite Navigator + Mobile Select (High-Contrast Active State)
-      document.getElementById('rv-suite-list').innerHTML = docs.map(d => `
-        <button onclick="openReader('${d.id}')" class="w-full text-left px-3 py-2 rounded-lg text-xs transition flex items-start gap-2.5 ${d.id === doc.id ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-semibold shadow-sm' : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70'}">
-          <span class="font-mono text-[10px] mt-0.5 shrink-0 font-bold ${d.id === doc.id ? 'text-teal-300 dark:text-teal-800' : 'text-teal-700 dark:text-teal-400'}">${d.id.replace('-HK-', '-').replace('-SG-', '-')}</span>
-          <span class="leading-snug">${d.title}</span>
-        </button>
-      `).join('');
+      const chBadge = document.getElementById('rv-ch-count-badge');
+      if (chBadge) chBadge.textContent = rs.chCount(chapters.length);
 
-      document.getElementById('rv-mobile-doc-select').innerHTML = docs.map(d =>
-        `<option value="${d.id}" ${d.id === doc.id ? 'selected' : ''}>${d.id} — ${d.title} (${d.version})</option>`
-      ).join('');
+      // Desktop & Mobile Doc Switchers
+      const opts = docs.map(d => `<option value="${d.id}" ${d.id === doc.id ? 'selected' : ''}>${d.id} · ${d.title} (${d.version})</option>`).join('');
+      const deskSel = document.getElementById('rv-desktop-doc-select');
+      if (deskSel) deskSel.innerHTML = opts;
+      const mobSel = document.getElementById('rv-mobile-doc-select');
+      if (mobSel) mobSel.innerHTML = opts;
 
-      const fullDoc = (window.HK_FULL_DOCS && window.HK_FULL_DOCS[doc.id]) ? window.HK_FULL_DOCS[doc.id] : null;
       const fullBadge = currentLang === 'en'
-        ? `100% Unabridged Full Document Loaded (${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · Official EN Source)`
+        ? `100% Unabridged Full Document (${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · ${chapters.length} Chapters)`
         : (currentLang === 'zh'
-            ? `已导入 100% 完整无删节正文（共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 词・官方英文原版全量导入）`
+            ? `已导入 100% 完整无删节正文（共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 词・分 ${chapters.length} 章）`
             : (currentLang === 'ja'
-                ? `100% 完全版全文をロード済み（全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 語・公式英語版原文）`
-                : `已匯入 100% 完整無刪節正文（共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 詞・官方英文原版全量匯入）`));
+                ? `100% 完全版全文（全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 語・全 ${chapters.length} 章）`
+                : `已匯入 100% 完整無刪節正文（共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 詞・分 ${chapters.length} 章）`));
 
-      // Center Masthead
+      const gl = t.govLabels;
+      const govCompactHtml = `
+        <details class="surface-elevated rounded-lg p-3 text-xs">
+          <summary class="cursor-pointer font-semibold text-zinc-900 dark:text-zinc-100 flex items-center justify-between">
+            <span>${rs.govSummaryLbl}（${doc.standards.join(' · ')}）</span>
+            <span class="text-[11px] font-mono text-teal-700 dark:text-teal-400">▾</span>
+          </summary>
+          <div class="grid sm:grid-cols-3 gap-3 pt-3 mt-2.5 border-t border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400">
+            <div><div class="text-[11px] text-zinc-500">${gl.l1}</div><div class="font-medium text-zinc-900 dark:text-zinc-200 mt-0.5">${doc.l1}</div></div>
+            <div><div class="text-[11px] text-zinc-500">${gl.l2}</div><div class="font-medium text-zinc-900 dark:text-zinc-200 mt-0.5">${doc.l2}</div></div>
+            <div><div class="text-[11px] text-zinc-500">${gl.l3}</div><div class="font-medium text-zinc-900 dark:text-zinc-200 mt-0.5">${doc.l3}</div></div>
+          </div>
+        </details>
+      `;
+
+      // Masthead
       document.getElementById('rv-masthead').innerHTML = `
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <span class="px-2 py-0.5 font-mono font-bold rounded bg-zinc-950 text-white dark:bg-white dark:text-zinc-950">${doc.id}</span>
@@ -2552,13 +2661,12 @@
           <span class="font-semibold ${doc.catColor}">${doc.category}</span>
           <span class="text-zinc-400">·</span>
           <span class="text-zinc-500">${doc.readMins} ${t.readTimeSuffix}</span>
+          <span class="text-zinc-400">·</span>
+          <span class="text-teal-700 dark:text-teal-400 font-medium">✓ ${fullBadge}</span>
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white leading-tight">${doc.title}</h1>
         <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">${doc.subtitle}</p>
-        <div class="p-3 rounded-lg surface-elevated text-xs text-zinc-700 dark:text-zinc-300 flex flex-wrap items-center justify-between gap-2">
-          <span class="font-medium text-teal-700 dark:text-teal-400">✓ ${fullBadge}</span>
-          <span class="font-mono text-[11px] text-zinc-500 shrink-0">${doc.effective}</span>
-        </div>
+        ${govCompactHtml}
       `;
 
       // 4 KPI Cards
@@ -2569,15 +2677,10 @@
         </div>
       `).join('');
 
-      // Editorial Body (100% Full Unabridged Google Doc Content!)
-      const art = document.getElementById('rv-article');
-      art.style.setProperty('--reader-font-size', readerFontSize + 'px');
-      art.innerHTML = fullDoc ? fullDoc.html : doc.bodyHtml;
-
-      // Fillable Appendices Showcase
+      // Appendices Showcase
       document.getElementById('rv-appendices').innerHTML = `
         <h2 class="text-lg font-bold text-zinc-950 dark:text-white pb-2 border-b border-zinc-200 dark:border-zinc-800">${t.appSectionTitle}</h2>
-        <div class="grid sm:grid-cols-2 gap-3">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           ${doc.appendices.map(a => `
             <div onclick="openDownloadModal('${doc.id}')" class="surface-card rounded-lg p-3.5 hover:border-teal-500/60 transition cursor-pointer flex items-start justify-between gap-3">
               <div>
@@ -2603,53 +2706,150 @@
         </div>
       `;
 
-      // Prev / Next Nav
+      // Prev / Next Document Nav
       const prev = idx > 0 ? docs[idx - 1] : null;
       const next = idx < docs.length - 1 ? docs[idx + 1] : null;
       document.getElementById('rv-prev-next').innerHTML = `
-        ${prev ? `<button onclick="openReader('${prev.id}')" class="surface-card rounded-lg p-4 text-left hover:border-zinc-500 transition"><div class="text-[11px] text-zinc-500">← ${t.prevLbl}</div><div class="text-xs font-semibold text-zinc-950 dark:text-white mt-1">${prev.id}・${prev.title}</div></button>` : '<div></div>'}
-        ${next ? `<button onclick="openReader('${next.id}')" class="surface-card rounded-lg p-4 text-right hover:border-zinc-500 transition"><div class="text-[11px] text-zinc-500">${t.nextLbl} →</div><div class="text-xs font-semibold text-zinc-950 dark:text-white mt-1">${next.id}・${next.title}</div></button>` : '<div></div>'}
+        ${prev ? `<button onclick="openReader('${prev.id}')" class="surface-card rounded-lg p-4 text-left hover:border-zinc-500 transition"><div class="text-[11px] text-zinc-500">← ${t.prevLbl}</div><div class="text-xs font-semibold text-zinc-950 dark:text-white mt-1">${prev.id} · ${prev.title}</div></button>` : '<div></div>'}
+        ${next ? `<button onclick="openReader('${next.id}')" class="surface-card rounded-lg p-4 text-right hover:border-zinc-500 transition"><div class="text-[11px] text-zinc-500">${t.nextLbl} →</div><div class="text-xs font-semibold text-zinc-950 dark:text-white mt-1">${next.id} · ${next.title}</div></button>` : '<div></div>'}
       `;
 
-      // Right Rail TOC (Full Real Headings from Google Doc)
-      const tocList = fullDoc ? fullDoc.toc : doc.toc;
-      document.getElementById('rv-toc').innerHTML = tocList.map((item, i) => `
-        <a href="#${item.id}" data-toc-id="${item.id}" onclick="scrollToHeading('${item.id}'); return false;" class="toc-link ${item.sub ? 'pl-4 text-[11px]' : ''} ${i === 0 ? 'active' : ''}">${item.label}</a>
-      `).join('');
-
-      // Mobile Bottom Bar & Bottom-Sheet TOC Sync
+      // Mobile Bottom Bar Labels
       const mobTocLbl = document.getElementById('mob-toc-btn-lbl');
-      if (mobTocLbl) mobTocLbl.textContent = currentLang === 'en' ? 'Contents' : (currentLang === 'ja' ? '目次' : (currentLang === 'zh' ? '目录' : '目錄'));
+      if (mobTocLbl) mobTocLbl.textContent = currentLang === 'en' ? 'Index' : (currentLang === 'ja' ? '目次' : (currentLang === 'zh' ? '章节索引' : '章節索引'));
       const mobSheetTitle = document.getElementById('mob-sheet-title');
-      if (mobSheetTitle) mobSheetTitle.textContent = t.tocTitle;
+      if (mobSheetTitle) mobSheetTitle.textContent = `${doc.id} · ${t.tocTitle}`;
       const mobGovTitle = document.getElementById('mob-gov-title');
       if (mobGovTitle) mobGovTitle.textContent = t.govTitle;
       const mobDlBtn = document.getElementById('mob-dl-btn');
-      if (mobDlBtn) {
-        mobDlBtn.textContent = t.dlBtn;
-        mobDlBtn.onclick = () => openDownloadModal(doc.id);
-      }
-      const mobTocList = document.getElementById('mob-toc-list');
-      if (mobTocList) {
-        mobTocList.innerHTML = tocList.map((item, i) => `
-          <a href="#${item.id}" onclick="closeMobileToc(); scrollToHeading('${item.id}'); return false;" class="block py-2 px-3 rounded-lg ${item.sub ? 'pl-6 text-[11px] text-zinc-500' : 'font-medium text-zinc-900 dark:text-zinc-100'} hover:bg-zinc-100 dark:hover:bg-zinc-800/80">${item.label}</a>
-        `).join('');
+      if (mobDlBtn) { mobDlBtn.textContent = t.dlBtn; mobDlBtn.onclick = () => openDownloadModal(doc.id); }
+      const mobGovMeta = document.getElementById('mob-gov-meta');
+      if (mobGovMeta) {
+        mobGovMeta.innerHTML = `
+          <div><strong>${gl.l1}：</strong>${doc.l1}</div>
+          <div><strong>${gl.l2}：</strong>${doc.l2}</div>
+          <div><strong>${gl.l3}：</strong>${doc.l3}</div>
+        `;
       }
 
-      // Right Rail Governance Card
-      const gl = t.govLabels;
-      const govHtml = `
-        <div class="flex justify-between gap-2 pb-2 border-b border-zinc-200 dark:border-zinc-800"><span>${gl.eff}</span><strong class="text-zinc-900 dark:text-zinc-100">${doc.effective}</strong></div>
-        <div class="flex justify-between gap-2 pb-2 border-b border-zinc-200 dark:border-zinc-800"><span>${gl.ver}</span><strong class="font-mono text-zinc-900 dark:text-zinc-100">${doc.version}</strong></div>
-        <div class="flex justify-between gap-2 pb-2 border-b border-zinc-200 dark:border-zinc-800"><span>${gl.len}</span><strong class="text-zinc-900 dark:text-zinc-100">${doc.metaLen}</strong></div>
-        <div class="space-y-1 pt-1"><div class="text-[11px] text-zinc-500">${gl.l1}</div><div class="text-zinc-900 dark:text-zinc-200 font-medium">${doc.l1}</div></div>
-        <div class="space-y-1"><div class="text-[11px] text-zinc-500">${gl.l2}</div><div class="text-zinc-900 dark:text-zinc-200 font-medium">${doc.l2}</div></div>
-        <div class="space-y-1"><div class="text-[11px] text-zinc-500">${gl.l3}</div><div class="text-zinc-900 dark:text-zinc-200 font-medium">${doc.l3}</div></div>
-        <div class="pt-2 flex flex-wrap gap-1">${doc.standards.map(s => `<span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">${s}</span>`).join('')}</div>
-      `;
-      document.getElementById('rv-gov-meta').innerHTML = govHtml;
-      const mobGovMeta = document.getElementById('mob-gov-meta');
-      if (mobGovMeta) mobGovMeta.innerHTML = govHtml;
+      renderReaderChapterAndTree();
+    }
+
+    function renderReaderChapterAndTree(fromSearch = false) {
+      if (!activeDocId) return;
+      const fullDoc = window.HK_FULL_DOCS && window.HK_FULL_DOCS[activeDocId];
+      if (!fullDoc || !fullDoc.chapters.length) return;
+      const chapters = fullDoc.chapters;
+      const rs = getReaderStrings(currentLang);
+      const q = inDocQuery.toLowerCase();
+
+      // Filter chapters for search
+      const matchingIndices = [];
+      chapters.forEach((ch, idx) => {
+        if (!q || ch.searchText.includes(q)) matchingIndices.push(idx);
+      });
+
+      const statusEl = document.getElementById('rv-search-status');
+      if (statusEl) {
+        if (q) {
+          statusEl.classList.remove('hidden');
+          statusEl.textContent = matchingIndices.length > 0 ? rs.matchesFound(inDocQuery, matchingIndices.length) : rs.noSearchHit;
+        } else {
+          statusEl.classList.add('hidden');
+        }
+      }
+
+      // If searching and current chapter doesn't match, auto-jump to first matching chapter
+      if (fromSearch && q && matchingIndices.length > 0 && !matchingIndices.includes(activeChapterIdx)) {
+        activeChapterIdx = matchingIndices[0];
+      }
+      if (activeChapterIdx >= chapters.length) activeChapterIdx = 0;
+
+      // 1. Render Fine-Grained Left Index Tree (Desktop & Mobile Drawer)
+      const buildTreeHtml = (isMobile) => {
+        if (q && matchingIndices.length === 0) {
+          return `<div class="p-3 text-xs text-zinc-500 text-center">${rs.noSearchHit}</div>`;
+        }
+        return chapters.map((ch, idx) => {
+          if (q && !matchingIndices.includes(idx)) return '';
+          const isActive = readerViewMode === 'paginated' && idx === activeChapterIdx;
+          const numStr = String(idx + 1).padStart(2, '0');
+          const closeAct = isMobile ? 'closeMobileToc(); ' : '';
+          const subsHtml = ch.subsections.length > 0 ? `
+            <div class="ml-4 pl-2.5 border-l border-zinc-200 dark:border-zinc-800 mt-1 space-y-0.5 ${isActive || q ? '' : 'hidden group-hover:block'}">
+              ${ch.subsections.map(sub => `
+                <button onclick="${closeAct}selectChapter(${idx}, '${sub.id}')" class="w-full text-left py-1 px-2 rounded text-[11px] leading-snug text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition">
+                  ${sub.label}
+                </button>
+              `).join('')}
+            </div>
+          ` : '';
+          return `
+            <div class="group">
+              <button onclick="${closeAct}selectChapter(${idx})" class="w-full text-left px-2.5 py-2 rounded-lg transition flex items-start gap-2 ${isActive ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-semibold shadow-xs' : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70'}">
+                <span class="font-mono text-[10px] mt-0.5 shrink-0 font-bold ${isActive ? 'text-teal-300 dark:text-teal-800' : 'text-teal-700 dark:text-teal-400'}">${numStr}</span>
+                <span class="leading-snug">${ch.title}</span>
+              </button>
+              ${subsHtml}
+            </div>
+          `;
+        }).join('');
+      };
+
+      const treeEl = document.getElementById('rv-index-tree');
+      if (treeEl) treeEl.innerHTML = buildTreeHtml(false);
+      const mobTreeEl = document.getElementById('mob-toc-list');
+      if (mobTreeEl) mobTreeEl.innerHTML = buildTreeHtml(true);
+
+      // 2. Render Top Chapter Pagination & View Mode Bar
+      const pagerTop = document.getElementById('rv-pager-top');
+      if (pagerTop) {
+        const activeBtn = 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-semibold';
+        const idleBtn = 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white';
+        pagerTop.innerHTML = `
+          <div class="flex items-center gap-2.5 text-xs">
+            <span class="px-2 py-0.5 font-mono font-bold rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">
+              ${readerViewMode === 'paginated' ? rs.chOf(activeChapterIdx + 1, chapters.length) : rs.chCount(chapters.length)}
+            </span>
+            <span class="font-medium text-zinc-900 dark:text-zinc-100 truncate max-w-[240px] sm:max-w-md">
+              ${readerViewMode === 'paginated' ? chapters[activeChapterIdx].title : rs.allModeNote}
+            </span>
+          </div>
+          <div class="inline-flex items-center p-0.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-[11px]">
+            <button onclick="setReaderViewMode('paginated')" class="px-2.5 py-1 rounded-md transition ${readerViewMode === 'paginated' ? activeBtn : idleBtn}">${rs.modePaginated}</button>
+            <button onclick="setReaderViewMode('all')" class="px-2.5 py-1 rounded-md transition ${readerViewMode === 'all' ? activeBtn : idleBtn}">${rs.modeAll}</button>
+          </div>
+        `;
+      }
+
+      // 3. Render Wide Article Content (Paginated Single Chapter OR All Chapters)
+      const art = document.getElementById('rv-article');
+      art.style.setProperty('--reader-font-size', readerFontSize + 'px');
+      let bodyHtml = '';
+      if (readerViewMode === 'all') {
+        const list = q ? matchingIndices.map(i => chapters[i]) : chapters;
+        bodyHtml = list.length ? list.map(c => c.html).join('<hr class="my-8 border-zinc-200 dark:border-zinc-800" />') : `<p class="text-center py-8 text-zinc-500">${rs.noSearchHit}</p>`;
+      } else {
+        bodyHtml = chapters[activeChapterIdx].html;
+      }
+      art.innerHTML = highlightHtml(bodyHtml, inDocQuery);
+
+      // 4. Render Bottom Chapter Prev / Next Pagination Controls
+      const chPager = document.getElementById('rv-chapter-pager');
+      if (chPager) {
+        if (readerViewMode === 'paginated') {
+          const prevCh = activeChapterIdx > 0 ? chapters[activeChapterIdx - 1] : null;
+          const nextCh = activeChapterIdx < chapters.length - 1 ? chapters[activeChapterIdx + 1] : null;
+          chPager.classList.remove('hidden');
+          chPager.innerHTML = `
+            ${prevCh ? `<button onclick="selectChapter(${activeChapterIdx - 1})" class="surface-card rounded-xl p-4 text-left hover:border-teal-500/60 transition"><div class="text-[11px] font-mono text-teal-700 dark:text-teal-400">← ${rs.prevCh} (${activeChapterIdx}/${chapters.length})</div><div class="text-xs sm:text-sm font-semibold text-zinc-950 dark:text-white mt-1 line-clamp-1">${prevCh.title}</div></button>` : '<div></div>'}
+            ${nextCh ? `<button onclick="selectChapter(${activeChapterIdx + 1})" class="surface-card rounded-xl p-4 text-right hover:border-teal-500/60 transition"><div class="text-[11px] font-mono text-teal-700 dark:text-teal-400">${rs.nextCh} (${activeChapterIdx + 2}/${chapters.length}) →</div><div class="text-xs sm:text-sm font-semibold text-zinc-950 dark:text-white mt-1 line-clamp-1">${nextCh.title}</div></button>` : '<div></div>'}
+          `;
+        } else {
+          chPager.classList.add('hidden');
+        }
+      }
+      updateReadingProgress();
     }
 
     function scrollToHeading(id) {
@@ -2665,7 +2865,8 @@
 
     function copyCitationLink() {
       const btn = document.getElementById('rv-copy-btn');
-      const url = `${window.location.origin}/resources/compliance-library/hong-kong/${(activeDocId || 'irp-hk-001').toLowerCase()}`;
+      const jur = (activeDocId && activeDocId.includes('-SG-')) ? 'singapore' : 'hong-kong';
+      const url = `${window.location.origin}/resources/compliance-library/${jur}/${(activeDocId || 'irp-hk-001').toLowerCase()}`;
       if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
       btn.textContent = UI[currentLang].reader.copied;
       setTimeout(() => { btn.textContent = UI[currentLang].reader.copyLink; }, 1800);
@@ -2677,22 +2878,13 @@
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
       document.getElementById('reading-progress-bar').style.width = pct + '%';
-
-      // Scroll-spy TOC highlight across both h2 and h3
-      const headings = document.querySelectorAll('#rv-article h2[id], #rv-article h3[id]');
-      let currentId = headings[0] ? headings[0].id : null;
-      headings.forEach(h => {
-        if (h.getBoundingClientRect().top <= 165) currentId = h.id;
-      });
-      document.querySelectorAll('#rv-toc a[data-toc-id]').forEach(a => {
-        a.classList.toggle('active', a.getAttribute('data-toc-id') === currentId);
-      });
       const topBtn = document.getElementById('mobile-top-btn');
       if (topBtn) {
         topBtn.classList.toggle('hidden', scrollTop < 480);
         topBtn.classList.toggle('inline-flex', scrollTop >= 480);
       }
     }
+    window.addEventListener('scroll', updateReadingProgress, { passive: true });
 
     function openMobileToc() {
       document.getElementById('mobile-toc-sheet').classList.remove('hidden');
@@ -2705,7 +2897,6 @@
     document.getElementById('mobile-toc-sheet').addEventListener('click', e => {
       if (e.target.id === 'mobile-toc-sheet') closeMobileToc();
     });
-    window.addEventListener('scroll', updateReadingProgress, { passive: true });
 
     // =========================================================================
     // INTERACTIONS: CURRENCY, LANG, THEME, MODAL, FILTERS
