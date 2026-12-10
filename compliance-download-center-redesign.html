@@ -358,6 +358,9 @@
           </button>
         </div>
 
+        <!-- Cross-Country 4-Jurisdiction Regulatory Comparison Hub (SEO/GEO Pillar) -->
+        <div id="cross-country-hub-container"></div>
+
         <!-- Jurisdiction Selector Bar (Zero Mixed Language!) -->
         <div class="flex flex-nowrap md:flex-wrap items-center gap-2 pb-1.5 overflow-x-auto no-scrollbar snap-x" role="tablist" id="jur-tabs"></div>
 
@@ -2433,12 +2436,184 @@
         </button>`;
       }).join('');
 
+      renderCrossCountryHub();
       renderJurPanel();
       renderPricing();
       renderGeneral();
       renderSeo();
       if (activeDocId) renderReaderContent(activeDocId);
       updatePrices();
+    }
+
+    let currentSubRegion = 'all';
+    function selectSubRegion(reg) {
+      currentSubRegion = reg;
+      renderCrossCountryHub();
+    }
+
+    function isNativeDocLocale(docId, lang) {
+      if (!docId) return false;
+      if (docId.includes('-CN-')) return lang === 'zh' || lang === 'zh-tw';
+      return lang === 'en';
+    }
+
+    function getFullDocForLocale(docId, lang) {
+      if (!window.HK_FULL_DOCS || !docId) return null;
+      if (docId.includes('-CN-') && lang === 'zh-tw' && window.HK_FULL_DOCS[docId + '__zh-tw']) {
+        return window.HK_FULL_DOCS[docId + '__zh-tw'];
+      }
+      return window.HK_FULL_DOCS[docId] || null;
+    }
+
+    function getJurisdictionFaqs(jur, lang) {
+      const p = (tw, cn, en, ja) => lang === 'en' ? en : (lang === 'zh' ? cn : (lang === 'ja' ? ja : tw));
+      if (jur === 'sg') {
+        return [
+          {
+            q: p('新加坡金融機構發生重大資訊科技或網絡事件，須於多久內向 MAS 通報？', '新加坡金融机构发生重大信息技术或网络事件，须于多久内向 MAS 通报？', 'How quickly must Singapore financial institutions notify MAS of a relevant IT or cyber incident?', 'シンガポールの金融機関は重大IT・サイバー事案発生後、何時間以内に MAS へ報告が必要ですか？'),
+            a: p('依據 MAS Notice 644（銀行）及 MAS 科技風險管理指引，重大系統故障或嚴重網絡安全事件必須於發現後 1 小時內向新加坡金融管理局（MAS）提交初步通報，並於 14 天內提交根本原因分析（RCA）報告。', '依据 MAS Notice 644（银行）及 MAS 科技风险管理指引，重大系统故障或严重网络安全事件必须于发现后 1 小时内向新加坡金融管理局（MAS）提交初步通报，并于 14 天内提交根本原因分析（RCA）报告。', 'Under MAS Notice 644 and the MAS TRM Guidelines, financial institutions must notify MAS within 1 hour of discovering a relevant IT or cyber incident, followed by a Root Cause and Impact Analysis (RCA) report within 14 days.', 'MAS Notice 644 および TRM ガイドラインに基づき、発見から1時間以内の初回報告および14日以内の根本原因分析（RCA）報告が義務付けられています。')
+          },
+          {
+            q: p('新加坡個人資料保護法（PDPA）對資料外洩通報有何強制時限？', '新加坡个人资料保护法（PDPA）对数据泄露通报有何强制时限？', 'What is the mandatory data breach notification deadline under Singapore PDPA?', 'シンガポール PDPA におけるデータ侵害の法定報告期限は？'),
+            a: p('一旦評估確認資料外洩屬「須通報性質」（造成重大損害或影響 ≥500 名個人），機構須於 3 個日曆日內向個人資料保護委員會（PDPC）提交書面通報；相關評估原則上不應超過 30 天。', '一旦评估确认数据泄露属“须通报性质”（造成重大损害或影响 ≥500 名个人），机构须于 3 个日历日内向个人资料保护委员会（PDPC）提交书面通报；相关评估原则上不应超过 30 天。', 'Organizations must notify the PDPC within 3 calendar days of determining that a data breach is notifiable (significant harm or >=500 affected individuals), with assessment normally completed within 30 days.', '重大な被害または500名以上への影響があると判断した場合、3暦日以内に PDPC へ報告が必要です（評価は原則30日以内）。')
+          }
+        ];
+      }
+      if (jur === 'cn') {
+        return [
+          {
+            q: p('中國內地商業銀行及金融機構發生重大網絡安全事件，須於多久內上報？', '中国内地商业银行及金融机构发生重大网络安全事件，须于多久内上报？', 'What are the mandatory cyber incident reporting clocks for financial institutions in Mainland China?', '中国本土の金融機関における重大サイバー事案の報告期限は？'),
+            a: p('依據網信辦（CAC）《國家網絡安全事件報告管理辦法》及金融監管總局（NFRA）要求，關鍵資訊基礎設施營運者及大型金融機構發生較大以上事件須於 1 小時內初步上報，並同步對齊公安網安（等保 2.0 三級）與 CNCERT 處置規範。', '依据网信办（CAC）《国家网络安全事件报告管理办法》及金融监管总局（NFRA）要求，关键信息基础设施运营者及大型金融机构发生较大以上事件须于 1 小时内初步上报，并同步对齐公安网安（等保 2.0 三级）与 CNCERT 处置规范。', 'Under CAC National Cybersecurity Incident Reporting Measures and NFRA rules, CIIOs and major financial institutions must submit an initial report within 1 hour for significant or major incidents, alongside MPS (MLPS 2.0 Level 3) and CNCERT coordination.', 'CAC の国家サイバーセキュリティ事案報告管理弁法および NFRA 規定に基づき、重要情報インフラ事業者や金融機関は1時間以内の初報と等保2.0 三級に基づく対応が求められます。')
+          },
+          {
+            q: p('繁體中文介面為何可直接閱讀中國內地 6 份全套正文？', '繁体中文界面为何可直接阅读中国内地 6 份全套正文？', 'Why are the Mainland China documents available in both Simplified and Traditional Chinese?', '中国本土向け文書はなぜ簡体字と繁体字の両方で全文閲覧できるのですか？'),
+            a: p('中國內地成套文件之官方原稿為中文，博迅透過專業字形轉換（OpenCC 簡轉繁）與金融合規術語校對，讓香港、台灣及跨國企業合規官在繁體中文頁面即可無障礙閱讀 100% 無刪節全文。', '中国内地成套文件之官方原稿为中文，博迅通过专业字形转换与金融合规术语校对，让香港、台湾及跨国企业合规官在繁体中文页面即可无障碍阅读 100% 无删节全文。', 'Because the authoritative source editions for Mainland China are authored in Chinese, Brocent publishes both the original Simplified Chinese and OpenCC-converted Traditional Chinese full-text editions while keeping English and Japanese pages as pure localized Executive Guides.', '中国本土版は中国語が公式原典であるため、簡体字および OpenCC 変換による繁体字の完全全文を提供し、英語・日本語ページは純粋な現地語エグゼクティブガイドとして構成しています。')
+          }
+        ];
+      }
+      if (jur === 'my') {
+        return [
+          {
+            q: p('馬來西亞國家銀行（BNM RMiT）對重大網絡事件通報的法定時限為何？', '马来西亚国家银行（BNM RMiT）对重大网络事件通报的法定时限为何？', 'What is the BNM RMiT mandatory reporting timeline for cyber incidents in Malaysia?', 'マレーシア中央銀行（BNM RMiT）のサイバー事案報告期限は？'),
+            a: p('依據 BNM RMiT 政策文件，受規管金融機構必須於發現重大科技或網絡事件後 2 小時內向馬來西亞國家銀行提交初步通報，並於 14 天內提交完整根本原因分析報告；關鍵資訊基礎設施（NCII）同時須按 2024 年第 854 號法案向 NACSA 通報。', '依据 BNM RMiT 政策文件，受规管金融机构必须于发现重大科技或网络事件后 2 小时内向马来西亚国家银行提交初步通报，并于 14 天内提交完整根本原因分析报告；关键信息基础设施（NCII）同时须按 2024 年第 854 号法案向 NACSA 通报。', 'Under BNM RMiT, regulated financial institutions must notify Bank Negara Malaysia within 2 hours of discovering a major technology or cyber incident and submit a full Root Cause Analysis within 14 days, alongside NACSA reporting under Act 854.', 'BNM RMiT に基づき、重大事案の発見から2時間以内の初回報告と14日以内の根本原因分析提出が必要です。また重要インフラ（NCII）は 2024年法（Act 854）に基づき NACSA への報告も必須です。')
+          },
+          {
+            q: p('馬來西亞修訂後之 PDPA（2024 修正案）對個人資料外洩通報有何要求？', '马来西亚修订后之 PDPA（2024 修正案）对个人资料泄露通报有何要求？', 'What does the amended Malaysia PDPA require for personal data breaches?', '改正マレーシア PDPA における個人データ侵害報告要件は？'),
+            a: p('2024 年馬來西亞個人資料保護法修正案引入強制性資料外洩通報義務：資料控制者須於合理切實可行範圍內（現行指引為 72 小時內）向個人資料保護專員（PDP Commissioner）通報，並通知受影響之資料當事人。', '2024 年马来西亚个人资料保护法修正案引入强制性数据泄露通报义务：数据控制者须于合理切实可行范围内（现行指引为 72 小时内）向个人资料保护专员（PDP Commissioner）通报，并通知受影响之数据当事人。', 'Malaysia PDPA Amendment 2024 mandates data breach notification to the PDP Commissioner within 72 hours where significant harm threshold is met, along with mandatory DPO appointment and affected-individual notice.', '2024年改正 PDPA では、重大な被害が生じるデータ侵害について72時間以内の PDP コミッショナーへの報告と DPO 選任が義務化されています。')
+          }
+        ];
+      }
+      return [
+        {
+          q: p('香港持牌銀行及認可機構（AI）發生重大網絡安全事件，須於多久內向金管局（HKMA）通報？', '香港持牌银行及认可机构（AI）发生重大网络安全事件，须于多久内向金管局（HKMA）通报？', 'How fast must Hong Kong Authorized Institutions notify the HKMA of a major cyber incident?', '香港の認可金融機関（AI）は重大サイバー事案発生後、何時間以内に HKMA へ報告が必要ですか？'),
+          a: p('依據香港金管局監管政策手冊（SPM）TM-G-1 及 C-RAF 2.0 規定，認可機構須於確認重大網絡或系統事故後 2 小時內透過正式渠道向 HKMA 提交初步通報，並於 14 天內呈交完整根本原因分析及補救報告。', '依据香港金管局监管政策手册（SPM）TM-G-1 及 C-RAF 2.0 规定，认可机构须于确认重大网络或系统事故后 2 小时内通过正式渠道向 HKMA 提交初步通报，并于 14 天内呈交完整根本原因分析及补救报告。', 'Under HKMA SPM TM-G-1 and C-RAF 2.0, Authorized Institutions must submit an initial notification to the HKMA within 2 hours of confirming a major cyber or technology incident, followed by a full root-cause and remediation report within 14 days.', 'HKMA SPM TM-G-1 および C-RAF 2.0 に基づき、重大事案の確定から2時間以内の初回報告と14日以内の根本原因・是正報告が求められます。')
+        },
+        {
+          q: p('香港企業是否同時受 2025 年《保障關鍵基礎設施（電腦系統）條例》（CI(CS)O）規管？', '香港企业是否同时受 2025 年《保障关键基础设施（电脑系统）条例》（CI(CS)O）规管？', 'How does Hong Kong CI(CS)O (2025) affect incident response reporting?', '香港の重要インフラ保護条例（CI(CS)O）による報告義務とは？'),
+          a: p('獲指定之關鍵基礎設施營運者（CIO）若發生嚴重電腦系統安全事故，必須於 12 小時內向專員辦事處提交初步通報（一般安全事故為 48 小時內），並於 14 天內提交書面調查報告。本套 HK 文件庫已完整內建 HKMA、SFC、IA 與 CI(CS)O 雙軌合規時鐘。', '获指定之关键基础设施营运者（CIO）若发生严重电脑系统安全事故，必须于 12 小时内向专员办事处提交初步通报（一般安全事故为 48 小时内），并于 14 天内提交书面调查报告。本套 HK 文档库已完整内建 HKMA、SFC、IA 与 CI(CS)O 双轨合规时钟。', 'Designated Critical Infrastructure Operators must report serious computer-system security incidents within 12 hours (48 hours for other incidents) and file a written report within 14 days. Brocent HK packs integrate HKMA, SFC, IA, and CI(CS)O clocks.', '指定重要インフラ事業者（CIO）は重大事案を12時間以内（その他は48時間以内）に報告し、14日以内に書面報告を行う義務があります。本パックは HKMA・SFC・IA・CI(CS)O に完全準拠しています。')
+        }
+      ];
+    }
+
+    function renderCrossCountryHub() {
+      const container = document.getElementById('cross-country-hub-container');
+      if (!container) return;
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const rows = [
+        {
+          id: 'hk', region: 'east-asia',
+          name: p('香港特別行政區', '香港特别行政区', 'Hong Kong SAR', '香港特別行政区'),
+          frameworks: 'HKMA C-RAF 2.0 · SPM TM-G-1 · CI(CS)O · PCPD PDPO',
+          clock: p('HKMA 2小時 / CI(CS)O 12小時 / 14日根因', 'HKMA 2小时 / CI(CS)O 12小时 / 14日根因', 'HKMA 2h / CI(CS)O 12h / 14d RCA', 'HKMA 2時間 / CI(CS)O 12時間 / 14日RCA'),
+          srcLang: p('英文原版全文（中文頁附純淨導讀）', '英文原版全文（中文页附纯净导读）', 'English Official Full Text', '英語公式全文（日本語ガイド付）'),
+          count: '6'
+        },
+        {
+          id: 'sg', region: 'sea',
+          name: p('新加坡', '新加坡', 'Singapore', 'シンガポール'),
+          frameworks: 'MAS Notice 644 · MAS TRM · PDPA (PDPC) · CSA',
+          clock: p('MAS 1小時 / PDPC 3個日曆日 / 14日根因', 'MAS 1小时 / PDPC 3个日历日 / 14日根因', 'MAS 1h / PDPC 3 cal. days / 14d RCA', 'MAS 1時間 / PDPC 3暦日 / 14日RCA'),
+          srcLang: p('英文原版全文（中文頁附純淨導讀）', '英文原版全文（中文页附纯净导读）', 'English Official Full Text', '英語公式全文（日本語ガイド付）'),
+          count: '6'
+        },
+        {
+          id: 'cn', region: 'east-asia',
+          name: p('中國內地', '中国内地', 'Mainland China', '中国本土'),
+          frameworks: p('等保 2.0 三級 · 金融監管總局 NFRA · 網信辦 CAC · 個保法', '等保 2.0 三级 · 金融监管总局 NFRA · 网信办 CAC · 个保法', 'MLPS 2.0 L3 · NFRA · CAC Incident Rules · PIPL', '等保2.0 三級 · NFRA · CAC · PIPL'),
+          clock: p('CAC／NFRA 1小時初報 / 4小時續報 / 30日總結', 'CAC／NFRA 1小时初报 / 4小时续报 / 30日总结', 'CAC / NFRA 1h initial / 4h update / 30d report', 'CAC・NFRA 1時間初報 / 4時間続報 / 30日総括'),
+          srcLang: p('簡體＋OpenCC 繁體 100% 雙繁簡全文', '简体＋OpenCC 繁体 100% 双繁简全文', 'Chinese Official Full Text (EN Guide)', '中国語公式全文（日本語ガイド付）'),
+          count: '6'
+        },
+        {
+          id: 'my', region: 'sea',
+          name: p('馬來西亞', '马来西亚', 'Malaysia', 'マレーシア'),
+          frameworks: 'BNM RMiT · Cyber Security Act 854 · PDPA 2024',
+          clock: p('BNM 2小時 / NACSA 即時 / PDPA 72小時', 'BNM 2小时 / NACSA 即时 / PDPA 72小时', 'BNM 2h / NACSA immediate / PDPA 72h', 'BNM 2時間 / NACSA 即時 / PDPA 72時間'),
+          srcLang: p('英文原版全文（中文頁附純淨導讀）', '英文原版全文（中文页附纯净导读）', 'English Official Full Text', '英語公式全文（日本語ガイド付）'),
+          count: '6'
+        }
+      ];
+
+      const filtered = currentSubRegion === 'all' ? rows : rows.filter(r => r.region === currentSubRegion);
+      const subBtns = [
+        { id: 'all', label: p('全部已上線法域 (4國・24份)', '全部已上线法域 (4国・24份)', 'All Live Jurisdictions (4 · 24 Docs)', '公開中全法域（4法域・24文書）') },
+        { id: 'east-asia', label: p('東亞及大中華 (香港・中國內地)', '东亚及大中华 (香港・中国内地)', 'East Asia & Greater China (HK · CN)', '東アジア・中華圏（香港・中国）') },
+        { id: 'sea', label: p('東南亞 (新加坡・馬來西亞)', '东南亚 (新加坡・马来西亚)', 'Southeast Asia (SG · MY)', '東南アジア（シンガポール・マレーシア）') }
+      ];
+
+      container.innerHTML = `
+        <div class="surface-elevated rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-teal-700 dark:text-teal-400">
+                <span class="px-2 py-0.5 rounded bg-teal-500/15 border border-teal-500/30">${p('SEO / GEO 跨國對比樞紐', 'SEO / GEO 跨国对比枢纽', 'SEO / GEO CROSS-COUNTRY HUB', 'SEO・GEO 横断比較ハブ')}</span>
+                <span>${p('支援 /llms.txt AI 搜尋引擎索引 · 方案 A 嚴格單語純淨架構', '支持 /llms.txt AI 搜索引擎索引 · 方案 A 严格单语纯净架构', 'AI-Search Ready (/llms.txt) · Scheme A Strict Single-Language Purity', '/llms.txt 対応・スキームA 厳格単一言語設計')}</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-zinc-950 dark:text-white mt-1">
+                ${p('亞太四國資訊安全監管通報時限與成套文件橫向對比矩陣', '亚太四国信息安全监管通报时限与成套文档横向对比矩阵', 'APAC 4-Jurisdiction Statutory Reporting Clock & Suite Comparison Matrix', 'アジア太平洋4法域 規制報告期限・ドキュメント横断比較マトリクス')}
+              </h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${subBtns.map(b => {
+                const act = currentSubRegion === b.id;
+                return `<button onclick="selectSubRegion('${b.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] border transition ${act ? 'bg-zinc-950 text-white border-zinc-950 dark:bg-white dark:text-zinc-950 dark:border-white font-semibold' : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700 hover:border-zinc-500'}">${b.label}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="overflow-x-auto -mx-1 px-1">
+            <table class="w-full text-left border-collapse text-xs min-w-[680px]">
+              <thead>
+                <tr class="border-b border-zinc-200 dark:border-zinc-800 text-[11px] text-zinc-500">
+                  <th class="py-2 pr-3 font-semibold">${p('司法管轄區', '司法管辖区', 'Jurisdiction', '法域')}</th>
+                  <th class="py-2 px-3 font-semibold">${p('核心監管框架', '核心监管框架', 'Core Regulatory Frameworks', '主要規制フレームワーク')}</th>
+                  <th class="py-2 px-3 font-semibold">${p('法定重大事件通報時鐘', '法定重大事件通报时钟', 'Statutory Reporting Clocks', '法定報告タイムライン')}</th>
+                  <th class="py-2 px-3 font-semibold">${p('官方語言版本策略', '官方语言版本策略', 'Edition Policy', '言語ポリシー')}</th>
+                  <th class="py-2 pl-3 text-right font-semibold">${p('快速跳轉', '快速跳转', 'Action', '操作')}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200/80 dark:divide-zinc-800/80">
+                ${filtered.map(r => `
+                  <tr class="hover:bg-white/60 dark:hover:bg-zinc-900/60 transition ${currentJur === r.id ? 'bg-teal-50/60 dark:bg-teal-950/25' : ''}">
+                    <td class="py-2.5 pr-3 font-semibold text-zinc-950 dark:text-white whitespace-nowrap">
+                      ${r.name}
+                      <span class="ml-1.5 px-1.5 py-0.5 text-[10px] font-mono rounded bg-teal-500/15 text-teal-700 dark:text-teal-300">${r.count}</span>
+                    </td>
+                    <td class="py-2.5 px-3 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">${r.frameworks}</td>
+                    <td class="py-2.5 px-3 font-semibold text-teal-800 dark:text-teal-300">${r.clock}</td>
+                    <td class="py-2.5 px-3 text-[11px] text-zinc-600 dark:text-zinc-400">${r.srcLang}</td>
+                    <td class="py-2.5 pl-3 text-right whitespace-nowrap">
+                      <button onclick="selectJurisdiction('${r.id}')" class="px-2.5 py-1 rounded text-[11px] font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 hover:border-teal-600 dark:hover:border-teal-400 transition">
+                        ${currentJur === r.id ? p('當前檢視中', '当前查看中', 'Viewing', '表示中') : p('查看 6 份文件 →', '查看 6 份文档 →', 'View 6 Docs →', '6文書を見る →')}
+                      </button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
     }
 
     function renderJurPanel() {
@@ -2835,14 +3010,17 @@
     function renderReaderContent(docId) {
       const t = UI[currentLang].reader;
       const rs = getReaderStrings(currentLang);
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
       const isSgDoc = docId && docId.includes('-SG-');
       const isCnDoc = docId && docId.includes('-CN-');
       const isMyDoc = docId && docId.includes('-MY-');
+      const jurKey = isSgDoc ? 'sg' : (isCnDoc ? 'cn' : (isMyDoc ? 'my' : 'hk'));
       const sgB = isSgDoc ? getSgBanner(currentLang) : (isCnDoc ? getCnBanner(currentLang) : (isMyDoc ? getMyBanner(currentLang) : null));
       const docs = isSgDoc ? getSgDocs(currentLang) : (isCnDoc ? getCnDocs(currentLang) : (isMyDoc ? getMyDocs(currentLang) : getHkDocs(currentLang)));
       const idx = docs.findIndex(d => d.id === docId);
       const doc = docs[idx >= 0 ? idx : 0];
-      const fullDoc = (window.HK_FULL_DOCS && window.HK_FULL_DOCS[doc.id]) ? window.HK_FULL_DOCS[doc.id] : null;
+      const nativeMode = isNativeDocLocale(doc.id, currentLang);
+      const fullDoc = getFullDocForLocale(doc.id, currentLang);
       const chapters = fullDoc ? fullDoc.chapters : [];
 
       document.getElementById('rv-crumb-id').textContent = doc.id;
@@ -2858,7 +3036,11 @@
       if (sMob) sMob.placeholder = rs.searchPh;
 
       const chBadge = document.getElementById('rv-ch-count-badge');
-      if (chBadge) chBadge.textContent = rs.chCount(chapters.length);
+      if (chBadge) {
+        chBadge.textContent = nativeMode
+          ? rs.chCount(chapters.length)
+          : p('方案 A 導讀', '方案 A 导读', 'Scheme A Guide', 'ガイド版');
+      }
 
       // Desktop & Mobile Doc Switchers
       const opts = docs.map(d => `<option value="${d.id}" ${d.id === doc.id ? 'selected' : ''}>${d.id} · ${d.title} (${d.version})</option>`).join('');
@@ -2867,13 +3049,20 @@
       const mobSel = document.getElementById('rv-mobile-doc-select');
       if (mobSel) mobSel.innerHTML = opts;
 
-      const fullBadge = currentLang === 'en'
-        ? `100% Unabridged Full Document (${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · ${chapters.length} Chapters)`
-        : (currentLang === 'zh'
-            ? `已导入 100% 完整无删节正文（共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 词・分 ${chapters.length} 章）`
-            : (currentLang === 'ja'
-                ? `100% 完全版全文（全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 語・全 ${chapters.length} 章）`
-                : `已匯入 100% 完整無刪節正文（共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 詞・分 ${chapters.length} 章）`));
+      const wordLabel = isCnDoc
+        ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・OpenCC 繁體無刪節全文`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・官方簡體無刪節全文`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} chars · Official Chinese Source`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 文字・中国語公式原典`)
+        : p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 詞・分 ${chapters.length} 章`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 词・分 ${chapters.length} 章`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · ${chapters.length} Chapters`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 語・全 ${chapters.length} 章`);
+
+      const fullBadge = nativeMode
+        ? p(`100% 無刪節官方全文（${wordLabel}）`, `100% 无删节官方全文（${wordLabel}）`, `100% Unabridged Official Full Text (${wordLabel})`, `100% 公式完全版全文（${wordLabel}）`)
+        : p('方案 A 單語純淨高管導讀（零外語混排）', '方案 A 单语纯净高管导读（零外语混排）', 'Scheme A Pure-Language Executive Guide (Zero Mixed Language)', 'スキームA 単一言語エグゼクティブガイド（混在ゼロ）');
+
+      const eeatStamp = p(
+        '✓ 博迅資深資訊安全與合規顧問團隊審閱 · 最後法規核驗：2026年12月10日 · 支援 /llms.txt AI 引用索引',
+        '✓ 博迅资深信息安全与合规顾问团队审阅 · 最后法规核验：2026年12月10日 · 支持 /llms.txt AI 引用索引',
+        '✓ Reviewed by Brocent Senior Cybersecurity & Compliance Advisory · Last Verified: Dec 10, 2026 · /llms.txt AI-Citation Ready',
+        '✓ 博迅（Brocent）シニアセキュリティ・コンプライアンス顧問監修 · 最終法規検証：2026年12月10日 · /llms.txt 対応'
+      );
 
       const gl = t.govLabels;
       const govCompactHtml = `
@@ -2903,6 +3092,9 @@
         </div>
         <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white leading-tight">${doc.title}</h1>
         <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">${doc.subtitle}</p>
+        <div class="text-[11px] text-zinc-500 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 rounded-lg px-3 py-2">
+          ${eeatStamp}
+        </div>
         ${govCompactHtml}
       `;
 
@@ -2914,21 +3106,39 @@
         </div>
       `).join('');
 
-      // Appendices Showcase
+      // Appendices Showcase + Localized Jurisdiction FAQ (FAQPage Schema Preview)
+      const faqs = getJurisdictionFaqs(jurKey, currentLang);
       document.getElementById('rv-appendices').innerHTML = `
-        <h2 class="text-lg font-bold text-zinc-950 dark:text-white pb-2 border-b border-zinc-200 dark:border-zinc-800">${t.appSectionTitle}</h2>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          ${doc.appendices.map(a => `
-            <div onclick="openDownloadModal('${doc.id}')" class="surface-card rounded-lg p-3.5 hover:border-teal-500/60 transition cursor-pointer flex items-start justify-between gap-3">
-              <div>
-                <div class="text-[11px] font-mono font-bold text-teal-700 dark:text-teal-400">${a[0]}</div>
-                <div class="text-xs font-medium text-zinc-900 dark:text-zinc-100 mt-0.5 leading-snug">${a[1]}</div>
+        <div id="sec-appendices" class="space-y-4">
+          <h2 class="text-lg font-bold text-zinc-950 dark:text-white pb-2 border-b border-zinc-200 dark:border-zinc-800">${t.appSectionTitle}</h2>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${doc.appendices.map(a => `
+              <div onclick="openDownloadModal('${doc.id}')" class="surface-card rounded-lg p-3.5 hover:border-teal-500/60 transition cursor-pointer flex items-start justify-between gap-3">
+                <div>
+                  <div class="text-[11px] font-mono font-bold text-teal-700 dark:text-teal-400">${a[0]}</div>
+                  <div class="text-xs font-medium text-zinc-900 dark:text-zinc-100 mt-0.5 leading-snug">${a[1]}</div>
+                </div>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 shrink-0">DOCX</span>
               </div>
-              <span class="text-[10px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 shrink-0">DOCX</span>
-            </div>
-          `).join('')}
+            `).join('')}
+          </div>
+          <p class="text-[11px] text-zinc-500">${t.appLocked}</p>
         </div>
-        <p class="text-[11px] text-zinc-500">${t.appLocked}</p>
+
+        <div id="sec-faq" class="space-y-3 pt-6">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-zinc-200 dark:border-zinc-800">
+            <h2 class="text-lg font-bold text-zinc-950 dark:text-white">${p('法域合規常見問答（GEO / FAQPage 結構化資料）', '法域合规常见问答（GEO / FAQPage 结构化数据）', 'Jurisdiction Compliance FAQ (GEO / FAQPage Schema)', '法域コンプライアンス FAQ（構造化データ対応）')}</h2>
+            <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">FAQPage JSON-LD</span>
+          </div>
+          <div class="space-y-2.5">
+            ${faqs.map((f, i) => `
+              <details ${i === 0 ? 'open' : ''} class="surface-card rounded-lg p-4 text-xs">
+                <summary class="cursor-pointer font-semibold text-zinc-950 dark:text-white leading-snug">${f.q}</summary>
+                <p class="mt-2.5 pt-2.5 border-t border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 leading-relaxed">${f.a}</p>
+              </details>
+            `).join('')}
+          </div>
+        </div>
       `;
 
       // Contextual CTA Banner
@@ -2969,15 +3179,113 @@
         `;
       }
 
-      renderReaderChapterAndTree();
+      renderReaderChapterAndTree(false, doc, jurKey);
     }
 
-    function renderReaderChapterAndTree(fromSearch = false) {
+    function renderReaderChapterAndTree(fromSearch = false, docObj = null, jurKey = null) {
       if (!activeDocId) return;
-      const fullDoc = window.HK_FULL_DOCS && window.HK_FULL_DOCS[activeDocId];
-      if (!fullDoc || !fullDoc.chapters.length) return;
-      const chapters = fullDoc.chapters;
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const isSgDoc = activeDocId.includes('-SG-');
+      const isCnDoc = activeDocId.includes('-CN-');
+      const isMyDoc = activeDocId.includes('-MY-');
+      const docs = isSgDoc ? getSgDocs(currentLang) : (isCnDoc ? getCnDocs(currentLang) : (isMyDoc ? getMyDocs(currentLang) : getHkDocs(currentLang)));
+      const doc = docObj || docs.find(d => d.id === activeDocId) || docs[0];
+      const nativeMode = isNativeDocLocale(activeDocId, currentLang);
+      const fullDoc = getFullDocForLocale(activeDocId, currentLang);
+      const chapters = fullDoc ? fullDoc.chapters : [];
       const rs = getReaderStrings(currentLang);
+      const pagerTop = document.getElementById('rv-pager-top');
+      const chPager = document.getElementById('rv-chapter-pager');
+      const art = document.getElementById('rv-article');
+      art.style.setProperty('--reader-font-size', readerFontSize + 'px');
+
+      // SCHEME A: NON-NATIVE LOCALE -> 100% PURE TARGET-LANGUAGE EXECUTIVE COMPLIANCE GUIDE (ZERO MIXED LANGUAGE!)
+      if (!nativeMode) {
+        const targetLangCode = isCnDoc ? 'zh-tw' : 'en';
+        const switchBtnLabel = isCnDoc
+          ? p('一鍵切換至中文官方全文版（16 章完整正文）→', '一键切换至中文官方全文版（16 章完整正文）→', 'Switch to Official Chinese Full-Text Edition →', '中国語公式全文版へ切り替える →')
+          : p('一鍵切換至英文官方全文版（100% 無刪節正文）→', '一键切换至英文官方全文版（100% 无删节正文）→', 'Switch to Official English Full-Text Edition →', '英語公式全文版（完全版）へ切り替える →');
+
+        const guideSections = [
+          { id: 'sec-scheme-a', label: p('01 · 單語純淨說明與原文切換', '01 · 单语纯净说明与原文切换', '01 · Official Source Edition Access', '01 · 公式原典アクセス') },
+          { id: 'sec-exec-summary', label: p('02 · 核心合規範圍與監管對齊', '02 · 核心合规范围与监管对齐', '02 · Regulatory Scope & Alignment', '02 · 規制範囲と整合性') },
+          { id: 'sec-deliverables', label: p('03 · 文件架構與關鍵合規指標', '03 · 文档架构与关键合规指标', '03 · Structure & Key Compliance KPIs', '03 · 構成と主要コンプライアンス指標') },
+          { id: 'sec-appendices', label: p('04 · 隨附可編輯附錄與範本清單', '04 · 随附可编辑附录与模板清单', '04 · Editable Appendices & Templates', '04 · 編集可能な付録・テンプレート') },
+          { id: 'sec-faq', label: p('05 · 法域合規常見問答（FAQ）', '05 · 法域合规常见问答（FAQ）', '05 · Jurisdiction Compliance FAQ', '05 · 法域コンプライアンス FAQ') }
+        ];
+
+        const buildGuideTree = (isMobile) => guideSections.map(s => `
+          <button onclick="${isMobile ? 'closeMobileToc(); ' : ''}scrollToHeading('${s.id}')" class="w-full text-left px-2.5 py-2 rounded-lg text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition font-medium">
+            ${s.label}
+          </button>
+        `).join('');
+
+        const treeEl = document.getElementById('rv-index-tree');
+        if (treeEl) treeEl.innerHTML = buildGuideTree(false);
+        const mobTreeEl = document.getElementById('mob-toc-list');
+        if (mobTreeEl) mobTreeEl.innerHTML = buildGuideTree(true);
+        if (pagerTop) pagerTop.classList.add('hidden');
+        if (chPager) chPager.classList.add('hidden');
+
+        art.innerHTML = `
+          <div id="sec-scheme-a" class="rounded-xl p-5 bg-teal-50/80 dark:bg-teal-950/35 border border-teal-200 dark:border-teal-800/70 space-y-3 mb-6">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-teal-800 dark:text-teal-300">
+              <span class="px-2 py-0.5 rounded bg-teal-600 text-white text-[10px]">${p('方案 A · 嚴格單語純淨', '方案 A · 严格单语纯净', 'SCHEME A · PURE LANGUAGE', 'スキームA · 単一言語設計')}</span>
+              <span>${isCnDoc ? p('本文件官方原典為中文版', '本文档官方原典为中文版', 'Official Regulatory Source Edition: Chinese', '公式原典言語：中国語') : p('本文件官方監管原典為英文版', '本文档官方监管原典为英文版', 'Official Regulatory Source Edition: English', '公式原典言語：英語')}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed m-0">
+              ${isCnDoc
+                ? p('為維持全站零混排與最高 SEO / GEO 搜尋權重，本頁提供 100% 純淨目標語言之高管合規導讀；如需逐章查閱完整 16 章條文與表格，請點擊下方按鈕一鍵切換至中文官方全文版。', '为维持全站零混排与最高 SEO / GEO 搜索权重，本页提供 100% 纯净目标语言之高管合规导读；如需逐章查阅完整 16 章条文与表格，请点击下方按钮一键切换至中文官方全文版。', 'To preserve strict single-language purity and avoid cross-locale duplicate content penalties, this English page presents a 100% English Executive Compliance Guide. Switch to the Official Chinese Full-Text Edition in one click to inspect all unabridged statutory clauses and tables.', '厳格な単一言語品質と高い SEO/GEO 評価を維持するため、本ページでは日本語によるエグゼクティブガイドを提供しています。全章の公式本文・表を閲覧するには、下のボタンから中国語公式全文版へ切り替えてください。')
+                : p(`為遵循「嚴格禁止中英文混排」準則並提升 Google 及 AI 搜尋引用權重，中文頁面呈現 100% 純淨中文高管導讀、法定通報時限與合規常見問答，絕不於中文頁面硬塞大段英文正文。點擊下方按鈕即可一鍵切換至英文官方無刪節全文版（含完整 ${chapters.length} 章、細顆粒章節索引與全表格）。`, `为遵循“严格禁止中英文混排”准则并提升 Google 及 AI 搜索引用权重，中文页面呈现 100% 纯净中文高管导读、法定通报时限与合规常见问答，绝不于中文页面硬塞大段英文正文。点击下方按钮即可一键切换至英文官方无删节全文版（含完整 ${chapters.length} 章、细颗粒章节索引与全表格）。`, 'This page presents a pure-language executive guide. Click below to open the unabridged official full text.', `言語混在を防ぎ検索エンジン・AI検索評価を最大化するため、日本語ページでは完全日本語のエグゼクティブガイドと法定報告期限・FAQ を提供しています。全 ${chapters.length} 章の公式全文を閲覧するには、下のボタンから英語公式全文版へ切り替えてください。`)}
+            </p>
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button onclick="setLang('${targetLangCode}')" class="h-9 px-4 rounded-lg text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition">
+                ${switchBtnLabel}
+              </button>
+              <button onclick="openDownloadModal('${doc.id}')" class="h-9 px-4 rounded-lg text-xs font-semibold border border-teal-700/40 dark:border-teal-400/40 text-teal-900 dark:text-teal-200 hover:bg-teal-500/10 transition">
+                ${p('填表申請可編輯 Word / PDF 完整套包', '填表申请可编辑 Word / PDF 完整套包', 'Request Editable DOCX / PDF Pack', '編集可能な Word / PDF 一式を申請')}
+              </button>
+            </div>
+          </div>
+
+          <div id="sec-exec-summary" class="space-y-3 mb-7">
+            <h2 class="text-lg font-bold text-zinc-950 dark:text-white">${p('一、核心合規摘要與監管適用範圍', '一、核心合规摘要与监管适用范围', '1. Executive Compliance Summary & Regulatory Scope', '1. エグゼクティブサマリーおよび規制適用範囲')}</h2>
+            <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">${doc.summary}</p>
+            <div class="grid sm:grid-cols-3 gap-3 pt-2">
+              <div class="p-3.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800">
+                <div class="text-[11px] text-zinc-500">${p('適用機構與受規管實體', '适用机构与受规管实体', 'Regulated Entities', '対象組織・規制対象')}</div>
+                <div class="text-xs font-semibold text-zinc-950 dark:text-white mt-1">${doc.l1}</div>
+              </div>
+              <div class="p-3.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800">
+                <div class="text-[11px] text-zinc-500">${p('治理與合規對齊標準', '治理与合规对齐标准', 'Governance Alignment', '準拠フレームワーク')}</div>
+                <div class="text-xs font-semibold text-zinc-950 dark:text-white mt-1">${doc.l2}</div>
+              </div>
+              <div class="p-3.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800">
+                <div class="text-[11px] text-zinc-500">${p('稽核與審計就緒等級', '稽核与审计就绪等级', 'Audit Readiness', '監査対応レベル')}</div>
+                <div class="text-xs font-semibold text-zinc-950 dark:text-white mt-1">${doc.l3}</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="sec-deliverables" class="space-y-3">
+            <h2 class="text-lg font-bold text-zinc-950 dark:text-white">${p('二、官方全文結構規模與關鍵審計要點', '二、官方全文结构规模与关键审计要点', '2. Unabridged Document Architecture & Audit Highlights', '2. 公式全文の構成規模と主要監査ポイント')}</h2>
+            <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+              ${p(
+                `本交付件官方全文共包含 ${chapters.length} 個完整章節（${doc.metaLen}・${doc.metaApp}），內建標準化監管通報檢核表、角色與職責矩陣（RACI）、事件分級準則及法證取證保留鏈，並支援博迅「HK$38,000 一口價現場調研與專屬內控文件定制」服務直接落地。`,
+                `本交付件官方全文共包含 ${chapters.length} 个完整章节（${doc.metaLen}・${doc.metaApp}），内建标准化监管通报检核表、角色与职责矩阵（RACI）、事件分级准则及法证取证保留链，并支持博迅“HK$38,000 一口价现场调研与专属内控文档定制”服务直接落地。`,
+                `The official unabridged edition spans ${chapters.length} structured chapters (${doc.metaLen} · ${doc.metaApp}), incorporating statutory reporting checklists, RACI governance matrices, severity escalation thresholds, and forensic evidence preservation chains ready for Brocent's HK$38,000 fixed-fee bespoke tailoring engagement.`,
+                `公式完全版は全 ${chapters.length} 章（${doc.metaLen}・${doc.metaApp}）で構成され、法定報告チェックリスト、RACI 責任分担マトリクス、重大度判定基準、フォレンジック証跡保全手順を網羅しています。`
+              )}
+            </p>
+          </div>
+        `;
+        updateReadingProgress();
+        return;
+      }
+
+      // NATIVE LOCALE: RENDER 100% UNABRIDGED FULL CHAPTERS (EN FOR HK/SG/MY; ZH & OPENCC ZH-TW FOR CN)
+      if (!fullDoc || !chapters.length) return;
+      if (pagerTop) pagerTop.classList.remove('hidden');
       const q = inDocQuery.toLowerCase();
 
       // Filter chapters for search
@@ -3039,7 +3347,6 @@
       if (mobTreeEl) mobTreeEl.innerHTML = buildTreeHtml(true);
 
       // 2. Render Top Chapter Pagination & View Mode Bar
-      const pagerTop = document.getElementById('rv-pager-top');
       if (pagerTop) {
         const activeBtn = 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-semibold';
         const idleBtn = 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white';
@@ -3060,8 +3367,6 @@
       }
 
       // 3. Render Wide Article Content (Paginated Single Chapter OR All Chapters)
-      const art = document.getElementById('rv-article');
-      art.style.setProperty('--reader-font-size', readerFontSize + 'px');
       let bodyHtml = '';
       if (readerViewMode === 'all') {
         const list = q ? matchingIndices.map(i => chapters[i]) : chapters;
@@ -3072,7 +3377,6 @@
       art.innerHTML = highlightHtml(bodyHtml, inDocQuery);
 
       // 4. Render Bottom Chapter Prev / Next Pagination Controls
-      const chPager = document.getElementById('rv-chapter-pager');
       if (chPager) {
         if (readerViewMode === 'paginated') {
           const prevCh = activeChapterIdx > 0 ? chapters[activeChapterIdx - 1] : null;
