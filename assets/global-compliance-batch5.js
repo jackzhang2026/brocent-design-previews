@@ -12,7 +12,7 @@
       suiteNav: pick(l, '切換台灣全套 7 份文件', '切换台湾全套 7 份文档', 'Switch Among 7 Taiwan Docs', '台湾版7文書を切替'),
       title: pick(l, '台灣銀行業資安事件應變與合規套件（金管會・資安法・新版個資法）', '台湾银行业资安事件应变与合规套件（金管会・资安法・新版个资法）', 'Taiwan Banking IR & Compliance Suite (FSC · CSMA · PDPA)', '台湾銀行業 インシデント対応・規制準拠パック（FSC・資安法・PDPA）'),
       date: 'v1.1 · 99/100',
-      tier: pick(l, '繁體中文官方原版（簡中站附 OpenCC 簡體全文）', '简体中文 OpenCC 全文（繁體原版同步）', 'Official Traditional Chinese (EN Guide)', '繁体字中国語公式原典（日本語ガイド）'),
+      tier: pick(l, '繁體及簡體中文完整全文', '简体及繁体中文完整全文', 'Traditional & Simplified Chinese Full Text', '中国語公式原典（日本語概要ガイド付）'),
       desc: pick(l, '完整對齊金管會銀行局 30 分鐘重大偶發通報、資通安全管理法 1 小時初報／36 小時復原、新版個資法 72 小時通報與 F-ISAC 情資通報規範。', '完整对齐金管会银行局 30 分钟重大偶发通报、资通安全管理法 1 小时初报／36 小时复原、新版个资法 72 小时通报与 F-ISAC 情资通报规范。', 'Aligned with Taiwan FSC Banking Bureau 30-min major incident reporting, Cyber Security Management Act (1h/36h), amended PDPA 72h breach notice, and F-ISAC rules.', '台湾金管会（FSC）30分初報、資通安全管理法（1時間/36時間）、改正PDPA（72時間）およびF-ISAC報告要件に完全準拠。'),
       url: '/resources/compliance-library/taiwan/',
       clocks: [
@@ -27,7 +27,7 @@
       suiteNav: pick(l, '切換英國全套 7 份文件', '切换英国全套 7 份文档', 'Switch Among 7 UK Docs', '英国版7文書を切替'),
       title: pick(l, '英國銀行業營運韌性與事件應變套件（PRA/FCA・CBEST・SM&CR・UK GDPR）', '英国银行业运营韧性与事件应变套件（PRA/FCA・CBEST・SM&CR・UK GDPR）', 'UK Banking Operational Resilience & IR Suite (PRA/FCA · CBEST · UK GDPR)', '英国銀行業 運用レジリエンス・IRパック（PRA/FCA・CBEST・UK GDPR）'),
       date: 'v1.1 · 99/100',
-      tier: pick(l, '英文官方原版（中文頁採方案 A 純淨導讀）', '英文官方原版（中文页采方案 A 纯净导读）', '100% Unabridged Official English', '英語公式原典（日本語ガイド）'),
+      tier: pick(l, '英文官方原版（附中文高管導讀）', '英文官方原版（附中文高管导读）', '100% Unabridged Official English', '英語公式原典（日本語概要ガイド付）'),
       desc: pick(l, '完整對齊 PRA/FCA Operational Resilience（PS7/26 & PS26/2）、CBEST 威脅導向測試、SM&CR 高管問責制、NCSC CAF 及 ICO UK GDPR 72 小時通報要求。', '完整对齐 PRA/FCA Operational Resilience（PS7/26 & PS26/2）、CBEST 威胁导向测试、SM&CR 高管问责制、NCSC CAF 及 ICO UK GDPR 72 小时通报要求。', 'Aligned with PRA/FCA Operational Resilience (PS7/26 & PS26/2), CBEST threat-led testing, SM&CR senior manager accountability, NCSC CAF, and ICO UK GDPR 72h reporting.', '英国PRA/FCA運用レジリエンス（PS7/26・PS26/2）、CBEST、SM&CR役員責任、NCSC CAFおよびICO UK GDPR（72時間）に準拠。'),
       url: '/resources/compliance-library/united-kingdom/',
       clocks: [
@@ -42,7 +42,7 @@
       suiteNav: pick(l, '切換歐盟全套 7 份文件', '切换欧盟全套 7 份文档', 'Switch Among 7 EU Docs', 'EU版7文書を切替'),
       title: pick(l, '歐盟銀行業數碼營運韌性套件（EU DORA・TLPT・NIS2・GDPR・EBA/ECB SSM）', '欧盟银行业数字运营韧性套件（EU DORA・TLPT・NIS2・GDPR・EBA/ECB SSM）', 'EU Banking Digital Operational Resilience Suite (DORA · NIS2 · GDPR)', 'EU銀行業 デジタル運用レジリエンスパック（DORA・NIS2・GDPR）'),
       date: 'v1.1 · 99/100',
-      tier: pick(l, '英文官方原版（中文頁採方案 A 純淨導讀）', '英文官方原版（中文页采方案 A 纯净导读）', '100% Unabridged Official English', '英語公式原典（日本語ガイド）'),
+      tier: pick(l, '英文官方原版（附中文高管導讀）', '英文官方原版（附中文高管导读）', '100% Unabridged Official English', '英語公式原典（日本語概要ガイド付）'),
       desc: pick(l, '嚴格對齊歐盟 DORA（4 小時初報／24 小時上限／72 小時中期／1 個月最終報告）、TIBER-EU TLPT 演練、NIS2、EU GDPR 72 小時及 EBA/ECB SSM 監管標準。', '严格对齐欧盟 DORA（4 小时初报／24 小时上限／72 小时中期／1 个月最终报告）、TIBER-EU TLPT 演练、NIS2、EU GDPR 72 小时及 EBA/ECB SSM 监管标准。', 'Strictly aligned with EU DORA (4h initial / 24h cap / 72h intermediate / 1m final), TIBER-EU TLPT, NIS2, EU GDPR 72h breach notification, and EBA/ECB SSM templates.', 'EU DORA（分類から4時間・発生24時間以内初報／72時間中間／1ヶ月最終）、TLPT、NIS2、GDPRおよびECB SSMに完全準拠。'),
       url: '/resources/compliance-library/european-union/',
       clocks: [
@@ -57,7 +57,7 @@
       suiteNav: pick(l, '切換越南全套 7 份文件', '切换越南全套 7 份文档', 'Switch Among 7 Vietnam Docs', 'ベトナム版7文書を切替'),
       title: pick(l, '越南銀行業資訊安全應變套件（SBV Circular 09/2020 & 50/2024・PDPL／Decree 13）', '越南银行业信息安全应变套件（SBV Circular 09/2020 & 50/2024・PDPL／Decree 13）', 'Vietnam Banking Cybersecurity IR Suite (SBV Circular 09/50 · PDPL)', 'ベトナム銀行業 サイバーセキュリティIRパック（SBV通達09/50・PDPL）'),
       date: 'v1.1 · 99/100',
-      tier: pick(l, '英文官方原版（中文頁採方案 A 純淨導讀）', '英文官方原版（中文页采方案 A 纯净导读）', '100% Unabridged Official English', '英語公式原典（日本語ガイド）'),
+      tier: pick(l, '英文官方原版（附中文高管導讀）', '英文官方原版（附中文高管导读）', '100% Unabridged Official English', '英語公式原典（日本語概要ガイド付）'),
       desc: pick(l, '完整涵蓋越南國家銀行（SBV）第 09/2020 號與第 50/2024 號通告、越南個人資料保護法（PDPL / Decree 13 72 小時通報）及越南網絡安全法（MPS / VNCERT）通報規範。', '完整涵盖越南国家银行（SBV）第 09/2020 号与第 50/2024 号通告、越南个人资料保护法（PDPL / Decree 13 72 小时通报）及越南网络安全法（MPS / VNCERT）通报规范。', 'Covers State Bank of Vietnam (SBV) Circulars 09/2020 & 50/2024, Personal Data Protection Law (PDPL / Decree 13 72h breach notice), and Cybersecurity Law (MPS/VNCERT).', 'ベトナム国家銀行（SBV）通達09/2020・50/2024、個人データ保護法（PDPL/政令13・72時間）、サイバーセキュリティ法（MPS/VNCERT）に準拠。'),
       url: '/resources/compliance-library/vietnam/',
       clocks: [
@@ -72,7 +72,7 @@
       suiteNav: pick(l, '切換美國全套 7 份文件', '切换美国全套 7 份文档', 'Switch Among 7 US Docs', '米国版7文書を切替'),
       title: pick(l, '美國銀行業聯邦及州級應急合規套件（OCC/FRB/FDIC 36h・NYDFS 500・SEC Item 1.05）', '美国银行业联邦及州级应急合规套件（OCC/FRB/FDIC 36h・NYDFS 500・SEC Item 1.05）', 'US Banking Federal & State IR Suite (OCC/FRB/FDIC 36h · NYDFS 500 · SEC)', '米国銀行業 連邦・州規制対応パック（OCC/FRB/FDIC 36h・NYDFS 500・SEC）'),
       date: 'v1.1 · 99/100',
-      tier: pick(l, '英文官方原版（中文頁採方案 A 純淨導讀）', '英文官方原版（中文页采方案 A 纯净导读）', '100% Unabridged Official English', '英語公式原典（日本語ガイド）'),
+      tier: pick(l, '英文官方原版（附中文高管導讀）', '英文官方原版（附中文高管导读）', '100% Unabridged Official English', '英語公式原典（日本語概要ガイド付）'),
       desc: pick(l, '完整對齊聯邦銀行監管機構（OCC/FRB/FDIC）36 小時通報規則、NYDFS 23 NYCRR Part 500（72h／24h 勒索贖金通報）、SEC Form 8-K Item 1.05（4 工作日）、Reg S-P 與 GLBA。', '完整对齐联邦银行监管机构（OCC/FRB/FDIC）36 小时通报规则、NYDFS 23 NYCRR Part 500（72h／24h 勒索赎金通报）、SEC Form 8-K Item 1.05（4 工作日）、Reg S-P 与 GLBA。', 'Aligned with OCC/FRB/FDIC 36-Hour Rule, NYDFS 23 NYCRR 500 (72h incident / 24h extortion payment), SEC Form 8-K Item 1.05 (4 business days), Reg S-P (30d), and GLBA.', '米連邦銀行当局（OCC/FRB/FDIC）36時間規則、NYDFS 500（72h/身代金24h）、SEC Item 1.05（4営業日）、Reg S-P・GLBAに完全準拠。'),
       url: '/resources/compliance-library/united-states/',
       clocks: [
@@ -233,7 +233,7 @@
 
   function getHubRows(l) {
     return [
-      { id: 'tw', region: 'east-asia', name: pick(l, '台灣', '台湾', 'Taiwan', '台湾'), frameworks: 'FSC Banking Bureau · CSMA · Amended PDPA · F-ISAC', clock: pick(l, '金管會 30分鐘 / 資安法 1小時 / 個資法 72小時', '金管会 30分钟 / 资安法 1小时 / 个资法 72小时', 'FSC 30m / CSMA 1h & 36h / PDPA 72h', 'FSC 30分 / 資安法 1時間 / PDPA 72時間'), srcLang: pick(l, '繁體原版＋OpenCC 簡體雙中文全文', '繁体原版＋OpenCC 简体双中文全文', 'Traditional & Simplified Chinese (EN Guide)', '中国語公式全文（日本語ガイド付）'), count: '7' },
+      { id: 'tw', region: 'east-asia', name: pick(l, '台灣', '台湾', 'Taiwan', '台湾'), frameworks: 'FSC Banking Bureau · CSMA · Amended PDPA · F-ISAC', clock: pick(l, '金管會 30分鐘 / 資安法 1小時 / 個資法 72小時', '金管会 30分钟 / 资安法 1小时 / 个资法 72小时', 'FSC 30m / CSMA 1h & 36h / PDPA 72h', 'FSC 30分 / 資安法 1時間 / PDPA 72時間'), srcLang: pick(l, '繁體及簡體中文完整全文', '繁体及简体中文完整全文', 'Traditional & Simplified Chinese (EN Guide)', '中国語公式全文（日本語概要ガイド付）'), count: '7' },
       { id: 'vn', region: 'sea', name: pick(l, '越南', '越南', 'Vietnam', 'ベトナム'), frameworks: 'SBV Circular 09/2020 & 50/2024 · PDPL / Decree 13', clock: pick(l, 'SBV 24小時 / PDPL(A05) 72小時 / 5工作日總結', 'SBV 24小时 / PDPL(A05) 72小时 / 5工作日总结', 'SBV 24h / PDPL (A05) 72h / 5d final', 'SBV 24時間 / PDPL 72時間 / 5営業日総括'), srcLang: pick(l, '英文原版全文（中文頁附純淨導讀）', '英文原版全文（中文页附纯净导读）', 'English Official Full Text', '英語公式全文（日本語ガイド付）'), count: '7' },
       { id: 'uk', region: 'eu-us', name: pick(l, '英國', '英国', 'United Kingdom', '英国'), frameworks: 'PRA/FCA PS7/26 & PS26/2 · CBEST · SM&CR · UK GDPR', clock: pick(l, 'PRA/FCA 即時 / ICO UK GDPR 72小時 / 30日根因', 'PRA/FCA 即时 / ICO UK GDPR 72小时 / 30日根因', 'PRA/FCA Immediate / ICO 72h / 30d RCA', 'PRA/FCA 即時 / ICO 72時間 / 30日RCA'), srcLang: pick(l, '英文原版全文（中文頁附純淨導讀）', '英文原版全文（中文页附纯净导读）', 'English Official Full Text', '英語公式全文（日本語ガイド付）'), count: '7' },
       { id: 'eu', region: 'eu-us', name: pick(l, '歐盟', '欧盟', 'European Union', '欧州連合（EU）'), frameworks: 'EU DORA · TIBER-EU TLPT · NIS2 · EU GDPR · ECB SSM', clock: pick(l, 'DORA 4小時(≤24h) / 72小時中期 / 1個月最終', 'DORA 4小时(≤24h) / 72小时中期 / 1个月最终', 'DORA 4h (24h cap) / 72h mid / 1m final', 'DORA 4時間 / 72時間中間 / 1ヶ月最終'), srcLang: pick(l, '英文原版全文（中文頁附純淨導讀）', '英文原版全文（中文页附纯净导读）', 'English Official Full Text', '英語公式全文（日本語ガイド付）'), count: '7' },

@@ -465,13 +465,8 @@
     </section>
 
     <!-- MODULE 3: GENERAL DOWNLOADS (UPGRADED EXISTING BROCHURES & GUIDES) -->
-    <section id="general-downloads" class="py-10 sm:py-16 border-b border-zinc-200 dark:border-zinc-800/80">
+    <section id="general-downloads" class="py-10 sm:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8" id="general-container"></div>
-    </section>
-
-    <!-- MODULE 4: SEO & GEO ARCHITECTURE BLUEPRINT -->
-    <section id="seo-geo-blueprint" class="py-10 sm:py-16 bg-zinc-50/70 dark:bg-[#0c0c0f]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6" id="seo-container"></div>
     </section>
 
     <footer class="border-t border-zinc-200 dark:border-zinc-800 py-8 text-xs text-zinc-500">
@@ -746,7 +741,7 @@
         pageTitle: '博迅下載中心與亞太資訊安全內控文件庫',
         nav_mit: '管理型 IT 外判', nav_pricing: '價格', nav_services: '服務', nav_regions: '地區', nav_company: '公司', nav_resources: '資源中心', nav_cta: '免費索取報價',
         tab_research: '行業研究報告', tab_insights: '全部洞察', tab_downloads: '下載中心', tab_tools: '工具與計算器', tab_webinars: '線上研討會',
-        preview_badge: '設計預覽第二版・純繁體介面・99分詳情頁體驗',
+        preview_badge: '140 份真實審計原稿・全球 9 大法域合規庫・支援線上分章閱讀',
         hero_eyebrow: '下載中心與亞太資訊安全內控文件庫',
         hero_eyebrow_sub: '免費線上查閱・填表申請單篇可編輯母版',
         hero_title: '企業級 IT 指南與各國資訊安全及內控合規文件體系',
@@ -757,7 +752,7 @@
           { lbl: '全球 9 法域合規庫', val: '63 份實文', sub: '港新中馬台越英歐美各 7 份' },
           { lbl: '可填附錄模板', val: '72 份表單', sub: '含通報函、日誌與簽批證書' },
           { lbl: '司法管轄區', val: '港・新・中', sub: '預留亞太及歐盟擴展位' },
-          { lbl: '線上查閱權限', val: '完全開放', sub: '無須登入・利於搜尋收錄' }
+          { lbl: '線上查閱權限', val: '完全開放', sub: '無須登入・即時分章查閱' }
         ],
         lib_badge: '全新旗艦欄目',
         lib_eyebrow: '按國家與地區劃分的資訊安全及內控合規體系',
@@ -775,7 +770,7 @@
         hkBannerDate: '生效日期：2026年12月10日',
         hkBannerTier: 'HKMA C-RAF 2.0 中階至高階成熟度',
         hkBannerDesc: '專為香港認可機構、持牌金融企業及大型企業 IT 與風控團隊設計，完整對齊 HKMA C-RAF 2.0（全部七大域）、SPM TM-C-1／TM-G-1／OR-2、香港法例第 653 章（Cap. 653）、個人資料私隱條例（PDPO／PCPD 2023 指引）、NIST SP 800-61r3 及 ISO/IEC 27035／27037。',
-        hkUrlLbl: '標準網址結構',
+        hkUrlLbl: '專屬文件庫路徑',
         clocks: [
           { reg: 'HKMA SPM TM-C-1', val: '2 小時內', desc: '重大網絡事件初步通報目標' },
           { reg: '香港法例第 653 章', val: '12時 / 48時 / 14日', desc: '核心中斷／嚴重事件／書面報告' },
@@ -817,7 +812,7 @@
         roadmapPanel: {
           badge: '可擴展多國數據架構',
           title: '下一階段亞太及全球國家擴展預留位',
-          desc: '文件庫採用標準化司法管轄區數據模型（已覆蓋全球 9 地），未來新增任意國家無須改動頁面佈局，自動生成標準網址、線上詳情閱讀頁、法規時鐘條與單份合規下載申請。',
+          desc: '文件庫採用標準化司法管轄區數據模型（已覆蓋全球 9 地），未來新增任意國家無須改動頁面佈局，自動生成專屬目錄、線上詳情閱讀頁、法規時鐘條與單份合規下載申請。',
           items: [
             ['日本', '個人資訊保護法（APPI 3–5日／30日通報）、FISC 金融資訊系統安全對策基準、金融廳指引'],
             ['韓國', '電子金融交易法（EFTA）、個人資訊保護法（PIPA 72小時通報）及金融監督院（FSS）資安規範'],
@@ -873,17 +868,6 @@
           ],
           cardCta: '填表下載 PDF →'
         },
-        seo: {
-          eyebrow: '內部架構說明・自然搜尋與生成式引擎雙軌增長設計',
-          title: '這套多國資訊安全文件庫如何轉化為高權重自然流量與高價值線索',
-          pill: '全文開放抓取・單篇可編輯母版填表轉化',
-          cards: [
-            ['01・獨立標準網址結構', '每份文件生成獨立靜態詳情頁', '每份文件以獨立靜態 HTML 頁面發布（如 /resources/compliance-library/hong-kong/irp-hk-001）並配置四語 hreflang，將香港單批次逾 2.5 萬字專業內容轉化為 6 個高權重主題著陸頁。'],
-            ['02・開放閱讀與表單下載分離', '兼顧搜尋引擎收錄與線索留資', 'HTML 全文、法規時鐘表與合規矩陣對 Google、Bing、Perplexity 及 ChatGPT 完全開放；僅在下載可編輯 Word 母版與 18 份可填表單時彈出聯絡表單。'],
-            ['03・生成式搜尋引用區塊', '針對 AI 搜尋引擎結構化優化', '每頁內置清晰的法定通報時限表、C-RAF 2.0 七大域矩陣與 TechArticle／DigitalDocument／FAQPage／Service 結構化標記，提升被主流 AI 搜尋直接引用的機率。'],
-            ['04・商業轉化閉環', '自然銜接 HK$38,000 訂製服務', '因搜尋監管合規範本而進入頁面的資訊安全總監與 IT 負責人，在閱讀深度內容後可直接轉化為 HK$38,000 一口價現場調研訂製或技術安全審計客戶。']
-          ]
-        },
         reader: {
           back: '返回文件庫',
           crumbHk: '香港資訊安全與內控文件庫',
@@ -926,7 +910,7 @@
           verified: '已核驗就緒',
           close: '返回文件庫'
         },
-        footer_left: '© 2026 博迅（Brocent）・下載中心與資訊安全內控文件庫升級設計預覽',
+        footer_left: '© 2026 博迅（Brocent）版權所有 · 企業下載中心與資訊安全內控文件庫',
         footer_right: '全球 9 地銀行合規（63 份）＋ 企業 IT 政策（34 份）＋ 標準作業手冊（43 篇）＝ 共 140 份真實原稿'
       },
 
@@ -934,7 +918,7 @@
         pageTitle: '博迅下载中心与亚太信息安全内控文档库',
         nav_mit: '托管 IT', nav_pricing: '定价', nav_services: '服务', nav_regions: '区域', nav_company: '公司', nav_resources: '资源中心', nav_cta: '免费索取报价',
         tab_research: '行业研究报告', tab_insights: '全部洞察', tab_downloads: '下载中心', tab_tools: '工具与计算器', tab_webinars: '线上研讨会',
-        preview_badge: '设计预览第二版・纯简体中文・99分详情页体验',
+        preview_badge: '140 份真实审计原稿・全球 9 大法域合规库・支持在线分章阅读',
         hero_eyebrow: '下载中心与亚太信息安全内控文档库',
         hero_eyebrow_sub: '免费在线查阅・填表申请单篇可编辑母版',
         hero_title: '企业级 IT 指南与各国信息安全及内控合规文档体系',
@@ -945,7 +929,7 @@
           { lbl: '全球 9 法域合规库', val: '63 份实文', sub: '港新中马台越英欧美各 7 份' },
           { lbl: '可填附录模板', val: '72 份表单', sub: '含通报函、日志与签批证书' },
           { lbl: '司法管辖区', val: '港・新・中', sub: '预留亚太及欧盟扩展位' },
-          { lbl: '在线查阅权限', val: '完全开放', sub: '无需登录・利于搜索收录' }
+          { lbl: '在线查阅权限', val: '完全开放', sub: '无需登录・即时分章查阅' }
         ],
         lib_badge: '全新旗舰栏目',
         lib_eyebrow: '按国家与地区划分的信息安全及内控合规体系',
@@ -963,7 +947,7 @@
         hkBannerDate: '生效日期：2026年12月10日',
         hkBannerTier: 'HKMA C-RAF 2.0 中阶至高阶成熟度',
         hkBannerDesc: '专为香港认可机构、持牌金融企业及大型企业 IT 与风控团队设计，完整对齐 HKMA C-RAF 2.0（全部七大域）、SPM TM-C-1／TM-G-1／OR-2、香港法例第 653 章（Cap. 653）、个人资料私隐条例（PDPO／PCPD 2023 指引）、NIST SP 800-61r3 及 ISO/IEC 27035／27037。',
-        hkUrlLbl: '标准网址结构',
+        hkUrlLbl: '专属文档库路径',
         clocks: [
           { reg: 'HKMA SPM TM-C-1', val: '2 小时内', desc: '重大网络事件初步通报目标' },
           { reg: '香港法例第 653 章', val: '12时 / 48时 / 14日', desc: '核心中断／严重事件／书面报告' },
@@ -1005,7 +989,7 @@
         roadmapPanel: {
           badge: '可扩展多国数据架构',
           title: '下一阶段亚太及全球国家扩展预留位',
-          desc: '文档库采用标准化司法管辖区数据模型（已覆盖全球 9 地），未来新增任意国家无需改动页面布局，自动生成标准网址、在线详情阅读页、法规时钟条与单份合规下载申请。',
+          desc: '文档库采用标准化司法管辖区数据模型（已覆盖全球 9 地），未来新增任意国家无需改动页面布局，自动生成专属目录、在线详情阅读页、法规时钟条与单份合规下载申请。',
           items: [
             ['日本', '个人信息保护法（APPI 3–5日／30日通报）、FISC 金融信息系统安全对策基准、金融厅指引'],
             ['韩国', '电子金融交易法（EFTA）、个人信息保护法（PIPA 72小时通报）及金融监督院（FSS）资安规范'],
@@ -1061,17 +1045,6 @@
           ],
           cardCta: '填表下载 PDF →'
         },
-        seo: {
-          eyebrow: '内部架构说明・自然搜索与生成式引擎双轨增长设计',
-          title: '这套多国信息安全文档库如何转化为高权重自然流量与高价值线索',
-          pill: '全文开放抓取・单篇可编辑母版填表转化',
-          cards: [
-            ['01・独立标准网址结构', '每份文档生成独立静态详情页', '每份文档以独立静态 HTML 页面发布（如 /resources/compliance-library/hong-kong/irp-hk-001）并配置四语 hreflang，将香港单批次逾 2.5 万字专业内容转化为 6 个高权重主题着陆页。'],
-            ['02・开放阅读与表单下载分离', '兼顾搜索引擎收录与线索留资', 'HTML 全文、法规时钟表与合规矩阵对 Google、Bing、Perplexity 及 ChatGPT 完全开放；仅在下载可编辑 Word 母版与 18 份可填表单时弹出联系表单。'],
-            ['03・生成式搜索引用区块', '针对 AI 搜索引擎结构化优化', '每页内置清晰的法定通报时限表、C-RAF 2.0 七大域矩阵与 TechArticle／DigitalDocument／FAQPage／Service 结构化标记，提升被主流 AI 搜索直接引用的概率。'],
-            ['04・商业转化闭环', '自然衔接 HK$38,000 定制服务', '因搜索监管合规模板而进入页面的信息安全总监与 IT 负责人，在阅读深度内容后可直接转化为 HK$38,000 一口价现场调研定制或技术安全审计客户。']
-          ]
-        },
         reader: {
           back: '返回文档库',
           crumbHk: '香港信息安全与内控文档库',
@@ -1114,7 +1087,7 @@
           verified: '已核验就绪',
           close: '返回文档库'
         },
-        footer_left: '© 2026 博迅（Brocent）・下载中心与信息安全内控文档库升级设计预览',
+        footer_left: '© 2026 博迅（Brocent）版权所有 · 企业下载中心与信息安全内控文档库',
         footer_right: '全球 9 地银行合规（63 份）＋ 企业 IT 政策（34 份）＋ 标准作业手册（43 篇）＝ 共 140 份真实原稿'
       },
 
@@ -1122,7 +1095,7 @@
         pageTitle: 'Brocent Download Center & APAC Information Security Compliance Library',
         nav_mit: 'Managed IT', nav_pricing: 'Pricing', nav_services: 'Services', nav_regions: 'Regions', nav_company: 'Company', nav_resources: 'Resources', nav_cta: 'Get a quote',
         tab_research: 'Industry Research Reports', tab_insights: 'All Insights', tab_downloads: 'Download Center', tab_tools: 'Tools & Calculators', tab_webinars: 'Webinars',
-        preview_badge: 'Design Preview v2 · Strict Single-Language · 99-Pt Detail Reader',
+        preview_badge: '140 Audit-Hardened Documents · 9 Global Jurisdictions · Interactive Chapter Reader',
         hero_eyebrow: 'DOWNLOAD CENTER & APAC GOVERNANCE LIBRARY',
         hero_eyebrow_sub: 'OPEN ONLINE READING · SINGLE-DOCUMENT EDITABLE DOCX',
         hero_title: 'Enterprise IT Guides & Jurisdiction-Specific Information Security Internal Control Frameworks',
@@ -1133,7 +1106,7 @@
           { lbl: 'Global 9-Region Library', val: '63 Real Docs', sub: 'HK · SG · CN · MY · TW · VN · UK · EU · US (7 each)' },
           { lbl: 'Fillable Templates', val: '72 Forms', sub: 'Notices, logs & sign-off packs' },
           { lbl: 'Jurisdictions', val: 'HK · SG · CN', sub: 'APAC & EU expansion ready' },
-          { lbl: 'Online Access', val: '100% Open', sub: 'No login wall · SEO & GEO ready' }
+          { lbl: 'Online Access', val: '100% Open', sub: 'No login wall · Chapter-by-chapter reading' }
         ],
         lib_badge: 'NEW FLAGSHIP LIBRARY',
         lib_eyebrow: 'JURISDICTION-SPECIFIC CYBERSECURITY & INTERNAL CONTROL SUITES',
@@ -1151,7 +1124,7 @@
         hkBannerDate: 'Effective: 10 Dec 2026',
         hkBannerTier: 'Intermediate-to-Advanced HKMA C-RAF 2.0',
         hkBannerDesc: 'Engineered for Hong Kong Authorized Institutions, licensed financial firms, and enterprise IT/Risk teams aligned with HKMA C-RAF 2.0 (Domains 1–7), SPM TM-C-1 / TM-G-1 / OR-2, Cap. 653, PDPO (Cap. 486) / PCPD 2023 Guidance, NIST SP 800-61r3, and ISO/IEC 27035 / 27037.',
-        hkUrlLbl: 'Canonical URL Root',
+        hkUrlLbl: 'Jurisdiction Directory',
         clocks: [
           { reg: 'HKMA SPM TM-C-1', val: '≤ 2 Hours', desc: 'Target Initial Cyber Flash Notice' },
           { reg: 'HK Cap. 653 (CI)', val: '12h / 48h / 14d', desc: 'Core / Serious / Written Report' },
@@ -1193,7 +1166,7 @@
         roadmapPanel: {
           badge: 'SCALABLE MULTI-COUNTRY SCHEMA',
           title: 'Next-Wave APAC & Global Jurisdiction Expansion Slots',
-          desc: 'Powered by a structured jurisdiction registry (9 live markets today) so adding any new country takes minutes with zero layout redesign — automatically generating canonical SEO URLs, the 3-column reader, and single-document gated downloads.',
+          desc: 'Powered by a structured jurisdiction registry (9 live markets today) so adding any new country takes minutes with zero layout redesign — automatically generating dedicated directories, the 3-column reader, and single-document gated downloads.',
           items: [
             ['Japan', 'APPI (PPC 3–5d / 30d) · FISC Security Guidelines · FSA Cyber Guidelines'],
             ['South Korea', 'Electronic Financial Transactions Act (EFTA) · PIPA (72h) · FSS Cyber Rules'],
@@ -1249,17 +1222,6 @@
           ],
           cardCta: 'Download PDF →'
         },
-        seo: {
-          eyebrow: 'INTERNAL ARCHITECTURE SPEC · SEO + GEO ENGINE',
-          title: 'How These 6-Document Country Suites Become High-Authority SEO & GEO Traffic Magnets',
-          pill: 'Zero Login Wall for Bots · Contact-Gated DOCX',
-          cards: [
-            ['01 · Canonical URL Silos', 'Dedicated Indexable Page per Doc', 'Each document publishes as its own static Astro HTML page (/resources/compliance-library/hong-kong/irp-hk-001) with 4-locale hreflang — turning 25,800+ HK words into 6 pillar landing pages.'],
-            ['02 · Open HTML + Gated DOCX', 'Dual SEO + Lead-Gen Funnel', 'Full HTML text & compliance tables remain 100% open to Googlebot, Bingbot, PerplexityBot, and GPTBot. Only the editable Word (.docx) + 18 fillable templates pack triggers the Contact form.'],
-            ['03 · GEO Citation Blocks', 'Engineered for AI Search Answers', 'Structured statutory clock tables, C-RAF 2.0 Domain 1–7 matrices, plus TechArticle / DigitalDocument / FAQPage / Service JSON-LD encourage LLMs to cite brocent.com verbatim.'],
-            ['04 · Commercial Flywheel', 'Direct Path to HK$38,000 Suite', 'CISOs and IT Directors landing on compliance templates experience Brocent technical depth firsthand and convert cleanly into the HK$38,000 fixed-price tailoring package or IT Audit.']
-          ]
-        },
         reader: {
           back: 'Back to Library',
           crumbHk: 'Hong Kong Compliance Library',
@@ -1302,7 +1264,7 @@
           verified: 'VERIFIED',
           close: 'Return to Library'
         },
-        footer_left: '© 2026 Brocent · Download Center & APAC Information Security Compliance Library Preview',
+        footer_left: '© 2026 Brocent · Enterprise Download Center & Information Security Compliance Library',
         footer_right: '9 Global Regions (63 Docs) · 34 IT Policies · 43 SOP Manuals = 140 Real Documents'
       },
 
@@ -1310,7 +1272,7 @@
         pageTitle: 'Brocent ダウンロードセンター・APAC 情報セキュリティ内部統制ライブラリ',
         nav_mit: 'マネージドIT', nav_pricing: '料金', nav_services: 'サービス', nav_regions: '対応地域', nav_company: '会社情報', nav_resources: 'リソース', nav_cta: 'お見積り依頼',
         tab_research: '業界調査レポート', tab_insights: 'すべての記事', tab_downloads: 'ダウンロードセンター', tab_tools: 'ツール・計算機', tab_webinars: 'ウェビナー',
-        preview_badge: 'デザインプレビュー v2・単一言語仕様・99点詳細リーダー',
+        preview_badge: '監査対応済 140 実文書・世界 9 法域ライブラリ・章別オンライン閲覧対応',
         hero_eyebrow: 'ダウンロードセンター・APAC ガバナンスライブラリ',
         hero_eyebrow_sub: 'オンライン無料閲覧・フォーム入力で編集版取得',
         hero_title: 'エンタープライズITガイド・各国別情報セキュリティ内部統制フレームワーク',
@@ -1318,10 +1280,10 @@
         search_placeholder: '文書番号・規制名・キーワードで検索（例：IRP-HK-001、HKMA C-RAF 2.0、ランサムウェア）...',
         hero_price_jump: 'カスタム策定:',
         stats: [
-          { lbl: '公開中ドキュメント', val: '24 文書', sub: '香港・SG・中国・マレーシア各 6' },
+          { lbl: '世界 9 法域ライブラリ', val: '63 文書', sub: '世界9法域（各7文書収録）' },
           { lbl: '記入式テンプレート', val: '72 様式', sub: '通知書・ログ・承認書テンプレート' },
           { lbl: '対象法域', val: '香港・SG・中国', sub: '日本・台湾・EU 拡張対応' },
-          { lbl: 'オンライン閲覧', val: '完全公開', sub: 'ログイン不要・SEO/GEO対応' }
+          { lbl: 'オンライン閲覧', val: '完全公開', sub: 'ログイン不要・章別オンライン閲覧' }
         ],
         lib_badge: '新設フラッグシップ',
         lib_eyebrow: '各国別 情報セキュリティ・内部統制ドキュメント体系',
@@ -1339,7 +1301,7 @@
         hkBannerDate: '発効日：2026年12月10日',
         hkBannerTier: 'HKMA C-RAF 2.0 中級〜上級水準',
         hkBannerDesc: '香港金融管理局（HKMA）C-RAF 2.0 全7ドメイン、SPM TM-C-1／OR-2、香港重要インフラ条例（Cap. 653）、PDPO／PCPD 2023 指針、NIST SP 800-61r3、ISO/IEC 27035・27037 に完全準拠。',
-        hkUrlLbl: '正規 URL ルート',
+        hkUrlLbl: '法域ディレクトリ',
         clocks: [
           { reg: 'HKMA SPM TM-C-1', val: '2 時間以内', desc: '重大インシデント初期速報目標' },
           { reg: '香港 Cap. 653', val: '12時間 / 48時間 / 14日', desc: '中核停止・重大事案・書面報告' },
@@ -1437,17 +1399,6 @@
           ],
           cardCta: 'PDF をダウンロード →'
         },
-        seo: {
-          eyebrow: '内部設計仕様・SEO ＋ GEO 成長エンジン',
-          title: '6 文書スイートを検索流入と AI 引用の柱にする設計',
-          pill: 'HTML 完全公開・編集版のみフォーム取得',
-          cards: [
-            ['01・正規 URL 構造', '文書ごとに独立した静的ページ', '各文書を独立した静的 HTML ページとして公開し、4言語 hreflang を実装することで高い専門性評価を獲得します。'],
-            ['02・公開閲覧とフォーム分離', '検索順位とリード獲得を両立', 'HTML 本文と規制表は検索ボット・AI へ完全公開し、編集可能な Word マスタと 18 様式のダウンロード時のみフォームを表示します。'],
-            ['03・GEO 引用ブロック', 'AI 検索の直接引用に最適化', '法定報告クロック表、C-RAF 2.0 対照表および JSON-LD 構造化データにより、AI 検索回答での引用率を最大化します。'],
-            ['04・商談転換導線', 'HK$38,000 カスタム策定へ直結', '規制テンプレート検索から流入した CISO・IT 責任者が、そのまま固定価格の策定サービスや技術監査へ遷移する導線を構築します。']
-          ]
-        },
         reader: {
           back: 'ライブラリへ戻る',
           crumbHk: '香港 情報セキュリティ内部統制ライブラリ',
@@ -1490,7 +1441,7 @@
           verified: '検証済み',
           close: 'ライブラリへ戻る'
         },
-        footer_left: '© 2026 Brocent・ダウンロードセンター・内部統制ライブラリ プレビュー',
+        footer_left: '© 2026 Brocent · ダウンロードセンター・情報セキュリティ内部統制ライブラリ',
         footer_right: '世界 9 法域コンプライアンス（63 文書）・企業 IT 規程（34 件）・標準 SOP（43 編）＝ 全 140 実文書'
       }
     };
@@ -2618,7 +2569,6 @@
       renderItBasketBar();
       renderPricing();
       renderGeneral();
-      renderSeo();
       const mobTocInit = document.getElementById('mob-toc-btn-lbl');
       if (mobTocInit) mobTocInit.textContent = currentLang === 'en' ? 'Index' : (currentLang === 'ja' ? '目次' : (currentLang === 'zh' ? '章节索引' : '章節索引'));
       const mobDlInit = document.getElementById('mob-dl-btn');
@@ -3150,7 +3100,7 @@
         return [
           {
             q: p('這 34 份企業 IT 管理政策目前提供哪些語言版本？', '这 34 份企业 IT 管理政策目前提供哪些语言版本？', 'Which language editions are currently live for the 34 Enterprise IT Management Policies?', '全34件の企業IT管理ポリシーは現在どの言語版が公開されていますか？'),
-            a: p('目前 34 份完整正文皆為英文官方原版（共 92,518 詞，已全量匯入），中文與日文頁採方案 A 純淨導讀，一鍵可切換英文全文；中／日文譯版將陸續上線。', '目前 34 份完整正文皆为英文官方原版（共 92,518 词，已全量导入），中文与日文页采方案 A 纯净导读，一键可切换英文全文；中／日文译版将陆续上线。', 'All 34 policies (92,518 words) are live in their authoritative English edition. Chinese and Japanese pages present Scheme A pure-language executive guides with 1-click access to the English full text.', '全34規程（92,518語）の公式英語原典を完全収録しています。日本語・中国語ページではスキームA準拠のガイドを表示し、ワンクリックで英語全文へ切替可能です。')
+            a: p('目前全部 34 份企業 IT 管理政策均已提供繁體中文、簡體中文及英文完整無刪節全文線上閱讀，日文介面同步提供高管合規導讀並支援一鍵切換至原文全文。', '目前全部 34 份企业 IT 管理政策均已提供简体中文、繁体中文及英文完整无删节全文在线阅读，日文界面同步提供高管合规导读并支持一键切换至原文全文。', 'All 34 policies are live online in unabridged English, Simplified Chinese, and Traditional Chinese full text, while Japanese pages present structured executive compliance briefs with one-click access to the full source text.', '全34規程の英語・中国語（簡体字・繁体字）完全全文をオンライン公開しています。日本語ページではエグゼクティブ概要を表示し、ワンクリックで公式全文へ切替可能です。')
           },
           {
             q: p('博迅能否協助將這 34 份標準範本結合本公司架構與現場調研進行專屬定制？', '博迅能否协助将这 34 份标准模板结合本公司架构与现场调研进行专属定制？', 'Can Brocent tailor these 34 IT policy templates to our specific IT environment and audit scope?', '博迅（Brocent）に自社のIT構成に合わせた34規程のカスタマイズを依頼できますか？'),
@@ -3177,8 +3127,8 @@
             a: p('依據網信辦（CAC）《國家網絡安全事件報告管理辦法》及金融監管總局（NFRA）要求，關鍵資訊基礎設施營運者及大型金融機構發生較大以上事件須於 1 小時內初步上報，並同步對齊公安網安（等保 2.0 三級）與 CNCERT 處置規範。', '依据网信办（CAC）《国家网络安全事件报告管理办法》及金融监管总局（NFRA）要求，关键信息基础设施运营者及大型金融机构发生较大以上事件须于 1 小时内初步上报，并同步对齐公安网安（等保 2.0 三级）与 CNCERT 处置规范。', 'Under CAC National Cybersecurity Incident Reporting Measures and NFRA rules, CIIOs and major financial institutions must submit an initial report within 1 hour for significant or major incidents, alongside MPS (MLPS 2.0 Level 3) and CNCERT coordination.', 'CAC の国家サイバーセキュリティ事案報告管理弁法および NFRA 規定に基づき、重要情報インフラ事業者や金融機関は1時間以内の初報と等保2.0 三級に基づく対応が求められます。')
           },
           {
-            q: p('繁體中文介面為何可直接閱讀中國內地 6 份全套正文？', '繁体中文界面为何可直接阅读中国内地 6 份全套正文？', 'Why are the Mainland China documents available in both Simplified and Traditional Chinese?', '中国本土向け文書はなぜ簡体字と繁体字の両方で全文閲覧できるのですか？'),
-            a: p('中國內地成套文件之官方原稿為中文，博迅透過專業字形轉換（OpenCC 簡轉繁）與金融合規術語校對，讓香港、台灣及跨國企業合規官在繁體中文頁面即可無障礙閱讀 100% 無刪節全文。', '中国内地成套文件之官方原稿为中文，博迅通过专业字形转换与金融合规术语校对，让香港、台湾及跨国企业合规官在繁体中文页面即可无障碍阅读 100% 无删节全文。', 'Because the authoritative source editions for Mainland China are authored in Chinese, Brocent publishes both the original Simplified Chinese and OpenCC-converted Traditional Chinese full-text editions while keeping English and Japanese pages as pure localized Executive Guides.', '中国本土版は中国語が公式原典であるため、簡体字および OpenCC 変換による繁体字の完全全文を提供し、英語・日本語ページは純粋な現地語エグゼクティブガイドとして構成しています。')
+            q: p('繁體中文介面為何可直接閱讀中國內地全套文件正文？', '繁体中文界面为何可直接阅读中国内地全套文档正文？', 'Why are the Mainland China documents available in both Simplified and Traditional Chinese?', '中国本土向け文書はなぜ簡体字と繁体字の両方で全文閲覧できるのですか？'),
+            a: p('中國內地成套文件之官方原稿為中文，博迅已完成繁簡雙版本專業金融合規術語校對，讓香港、台灣及跨國企業合規團隊在繁體中文頁面即可無障礙閱讀 100% 無刪節全文。', '中国内地成套文档之官方原稿为中文，博迅已完成简繁双版本专业金融合规术语校对，让香港、台湾及跨国企业合规团队在繁体中文页面即可无障碍阅读 100% 无删节全文。', 'Because the authoritative source editions for Mainland China are authored in Chinese, Brocent publishes both Simplified and Traditional Chinese full-text editions while offering structured localized executive briefs in English and Japanese.', '中国本土版は中国語が公式原典であるため、簡体字および繁体字の双方で完全全文を公開し、英語・日本語ページでは現地語のエグゼクティブ概要を提供しています。')
           }
         ];
       }
@@ -3190,7 +3140,7 @@
           },
           {
             q: p('台灣全套 7 份文件是否提供繁體與簡體雙版本全文？', '台湾全套 7 份文档是否提供繁体与简体双版本全文？', 'Are all 7 Taiwan compliance documents available in full text?', '台湾向け全7文書はフルテキストで閲覧可能ですか？'),
-            a: p('是的。台灣 7 份官方原稿為繁體中文（共 62,091 字），繁體介面直接呈現原稿全文，簡體介面同步提供 OpenCC 轉換後之純淨簡體中文全文，英文與日文介面則維持純淨高管導讀。', '是的。台湾 7 份官方原稿为繁体中文（共 62,091 字），繁体界面直接呈现原稿全文，简体界面同步提供 OpenCC 转换后之纯净简体中文全文，英文与日文界面则维持纯净高管导读。', 'Yes. All 7 Taiwan v1.1 masters (62,091 chars) are published in full Traditional Chinese (with OpenCC Simplified Chinese full text), while English and Japanese pages present pure Scheme A executive guides.', 'はい。台湾版公式原典7文書（62,091字）は繁体字・簡体字の双方で全文閲覧でき、日本語・英語ページはスキームA準拠のエグゼクティブガイドを提供します。')
+            a: p('是的。台灣 7 份官方原稿為繁體中文（共 62,091 字），繁體與簡體中文介面均同步提供完整無刪節全文，英文與日文介面則提供結構化高管合規導讀。', '是的。台湾 7 份官方原稿为繁体中文（共 62,091 字），繁体与简体中文界面均同步提供完整无删节全文，英文与日文界面则提供结构化高管合规导读。', 'Yes. All 7 Taiwan v1.1 masters (62,091 chars) are published in full Traditional and Simplified Chinese text, while English and Japanese pages present structured executive compliance briefs.', 'はい。台湾版公式原典7文書（62,091字）は繁体字・簡体字の双方で全文閲覧でき、日本語・英語ページでは構造化されたエグゼクティブ概要を提供します。')
           }
         ];
       }
@@ -3276,7 +3226,7 @@
           name: p('香港特別行政區', '香港特别行政区', 'Hong Kong SAR', '香港特別行政区'),
           frameworks: 'HKMA C-RAF 2.0 · SPM TM-G-1 · CI(CS)O · PCPD PDPO',
           clock: p('HKMA 2小時 / CI(CS)O 12小時 / 14日根因', 'HKMA 2小时 / CI(CS)O 12小时 / 14日根因', 'HKMA 2h / CI(CS)O 12h / 14d RCA', 'HKMA 2時間 / CI(CS)O 12時間 / 14日RCA'),
-          srcLang: p('英文原版全文（中文頁附純淨導讀）', '英文原版全文（中文页附纯净导读）', 'English Official Full Text', '英語公式全文（日本語ガイド付）'),
+          srcLang: p('英文原版全文（中文頁附高管導讀）', '英文原版全文（中文页附高管导读）', 'English Official Full Text', '英語公式全文（日本語ガイド付）'),
           count: '7'
         },
         {
@@ -3284,7 +3234,7 @@
           name: p('新加坡', '新加坡', 'Singapore', 'シンガポール'),
           frameworks: 'MAS Notice 644 · MAS TRM · PDPA (PDPC) · CSA',
           clock: p('MAS 1小時 / PDPC 3個日曆日 / 14日根因', 'MAS 1小时 / PDPC 3个日历日 / 14日根因', 'MAS 1h / PDPC 3 cal. days / 14d RCA', 'MAS 1時間 / PDPC 3暦日 / 14日RCA'),
-          srcLang: p('英文原版全文（中文頁附純淨導讀）', '英文原版全文（中文页附纯净导读）', 'English Official Full Text', '英語公式全文（日本語ガイド付）'),
+          srcLang: p('英文原版全文（中文頁附高管導讀）', '英文原版全文（中文页附高管导读）', 'English Official Full Text', '英語公式全文（日本語ガイド付）'),
           count: '7'
         },
         {
@@ -3292,7 +3242,7 @@
           name: p('中國內地', '中国内地', 'Mainland China', '中国本土'),
           frameworks: p('等保 2.0 三級 · 金融監管總局 NFRA · 網信辦 CAC · 個保法', '等保 2.0 三级 · 金融监管总局 NFRA · 网信办 CAC · 个保法', 'MLPS 2.0 L3 · NFRA · CAC Incident Rules · PIPL', '等保2.0 三級 · NFRA · CAC · PIPL'),
           clock: p('CAC／NFRA 1小時初報 / 4小時續報 / 30日總結', 'CAC／NFRA 1小时初报 / 4小时续报 / 30日总结', 'CAC / NFRA 1h initial / 4h update / 30d report', 'CAC・NFRA 1時間初報 / 4時間続報 / 30日総括'),
-          srcLang: p('簡體＋OpenCC 繁體 100% 雙繁簡全文', '简体＋OpenCC 繁体 100% 双繁简全文', 'Chinese Official Full Text (EN Guide)', '中国語公式全文（日本語ガイド付）'),
+          srcLang: p('繁體＋簡體中文 100% 無刪節全文', '简体＋繁体中文 100% 无删节全文', 'Chinese Official Full Text (EN Brief)', '中国語公式全文（日本語ガイド付）'),
           count: '7'
         },
         {
@@ -3300,7 +3250,7 @@
           name: p('馬來西亞', '马来西亚', 'Malaysia', 'マレーシア'),
           frameworks: 'BNM RMiT · Cyber Security Act 854 · PDPA 2024',
           clock: p('BNM 2小時 / NACSA 即時 / PDPA 72小時', 'BNM 2小时 / NACSA 即时 / PDPA 72小时', 'BNM 2h / NACSA immediate / PDPA 72h', 'BNM 2時間 / NACSA 即時 / PDPA 72時間'),
-          srcLang: p('英文原版全文（中文頁附純淨導讀）', '英文原版全文（中文页附纯净导读）', 'English Official Full Text', '英語公式全文（日本語ガイド付）'),
+          srcLang: p('英文原版全文（中文頁附高管導讀）', '英文原版全文（中文页附高管导读）', 'English Official Full Text', '英語公式全文（日本語ガイド付）'),
           count: '7'
         }
       ];
@@ -3322,8 +3272,8 @@
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-teal-700 dark:text-teal-400">
-                  <span class="px-2 py-0.5 rounded bg-teal-500/15 border border-teal-500/30">${p('SEO / GEO 全球 9 地跨國對比樞紐', 'SEO / GEO 全球 9 地跨国对比枢纽', 'SEO / GEO 9-REGION GLOBAL HUB', 'SEO・GEO 世界9法域横断比較ハブ')}</span>
-                  <span class="hidden sm:inline">${p('支援 /llms.txt AI 搜尋引擎索引 · 方案 A 嚴格單語純淨架構', '支持 /llms.txt AI 搜索引擎索引 · 方案 A 严格单语纯净架构', 'AI-Search Ready (/llms.txt) · Scheme A Strict Single-Language Purity', '/llms.txt 対応・スキームA 厳格単一言語設計')}</span>
+                  <span class="px-2 py-0.5 rounded bg-teal-500/15 border border-teal-500/30">${p('全球 9 大法域跨國監管對比', '全球 9 大法域跨国监管对比', 'GLOBAL 9-JURISDICTION REGULATORY MATRIX', '世界9法域 規制横断比較')}</span>
+                  <span class="hidden sm:inline">${p('博迅資訊安全與合規顧問團隊核驗 · 2026年12月更新', '博迅信息安全与合规顾问团队核验 · 2026年12月更新', 'Verified by Brocent Senior Cybersecurity Advisory · Updated Dec 2026', '博迅（Brocent）シニアセキュリティ顧問監修・2026年12月更新')}</span>
                 </div>
                 <h3 class="text-xs sm:text-base font-bold text-zinc-950 dark:text-white mt-1">
                   ${p('全球九大司法管轄區銀行級資安監管通報時限橫向對比矩陣', '全球九大司法管辖区银行级资安监管通报时限横向对比矩阵', 'Global 9-Jurisdiction Banking Cyber Incident Reporting Clock Matrix', '世界9法域 銀行サイバー規制報告期限・横断比較マトリクス')}
@@ -3670,28 +3620,6 @@
       `;
     }
 
-    function renderSeo() {
-      const s = UI[currentLang].seo;
-      document.getElementById('seo-container').innerHTML = `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="text-[11px] font-semibold tracking-wider text-teal-700 dark:text-teal-400">${s.eyebrow}</div>
-            <h2 class="text-lg sm:text-xl font-semibold text-zinc-950 dark:text-white mt-1">${s.title}</h2>
-          </div>
-          <span class="text-xs px-2.5 py-1 rounded bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 shrink-0">${s.pill}</span>
-        </div>
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          ${s.cards.map(c => `
-            <div class="surface-card rounded-xl p-5 space-y-2">
-              <div class="text-xs font-semibold text-teal-700 dark:text-teal-400">${c[0]}</div>
-              <h3 class="text-sm font-semibold text-zinc-950 dark:text-white">${c[1]}</h3>
-              <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">${c[2]}</p>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
     // =========================================================================
     // 99-POINT FULL-PAGE 3-COLUMN EDITORIAL READER VIEW
     // =========================================================================
@@ -3864,7 +3792,7 @@
         category: item.typeLabel,
         catColor: 'text-teal-700 dark:text-teal-400',
         title: item.title,
-        subtitle: `${item.domainLabel} · ${p('繁體／簡體／英文完整無刪節全文已上線', '简体／繁体／英文完整无删节全文已上线', 'Unabridged Full Text Live in EN, ZH-CN & ZH-HK', '英語・中国語公式原典全文収録（日本語ページはスキームAガイド）')}`,
+        subtitle: `${item.domainLabel} · ${p('繁體／簡體／英文完整無刪節全文已上線', '简体／繁体／英文完整无删节全文已上线', 'Unabridged Full Text Live in EN, ZH-CN & ZH-HK', '英語・中国語公式原典全文収録（日本語ページはエグゼクティブ概要）')}`,
         summary: item.summary,
         standards: item.standards,
         readMins: item.readMins,
@@ -3975,7 +3903,7 @@
       if (chBadge) {
         chBadge.textContent = nativeMode
           ? rs.chCount(chapters.length)
-          : p('方案 A 導讀', '方案 A 导读', 'Scheme A Guide', 'ガイド版');
+          : p('高管導讀', '高管导读', 'Exec Brief', '概要ガイド');
       }
 
       // Desktop & Mobile Doc Switchers
@@ -3990,20 +3918,20 @@
         : (isItPolicyDoc
           ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 詞・分 ${chapters.length} 章`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 词・分 ${chapters.length} 章`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · ${chapters.length} Chapters`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 語・全 ${chapters.length} 章`)
           : (isTwDoc
-            ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・台灣官方繁體原版全文`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・OpenCC 简体无删节全文`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} chars · Official Traditional Chinese Source`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 文字・台湾繁体字公式原典`)
+            ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・台灣官方繁體原版全文`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・简体中文无删节全文`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} chars · Official Traditional Chinese Source`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 文字・台湾繁体字公式原典`)
             : (isCnDoc
-              ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・OpenCC 繁體無刪節全文`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・官方简体无删节全文`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} chars · Official Chinese Source`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 文字・中国語公式原典`)
+              ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・繁體中文無刪節全文`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・官方简体无删节全文`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} chars · Official Chinese Source`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 文字・中国語公式原典`)
               : p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 詞・分 ${chapters.length} 章`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 词・分 ${chapters.length} 章`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · ${chapters.length} Chapters`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 語・全 ${chapters.length} 章`))));
 
       const fullBadge = nativeMode
         ? p(`100% 無刪節官方全文（${wordLabel}）`, `100% 无删节官方全文（${wordLabel}）`, `100% Unabridged Official Full Text (${wordLabel})`, `100% 公式完全版全文（${wordLabel}）`)
-        : p('方案 A 單語純淨高管導讀（零外語混排）', '方案 A 单语纯净高管导读（零外语混排）', 'Scheme A Pure-Language Executive Guide (Zero Mixed Language)', 'スキームA 単一言語エグゼクティブガイド（混在ゼロ）');
+        : p('純繁體中文高管合規導讀（官方完整原版為英文）', '纯简体中文高管合规导读（官方完整原版为英文）', 'Executive Compliance Brief (Official Full Text in Chinese)', '日本語エグゼクティブ合規概要');
 
       const eeatStamp = p(
-        '✓ 博迅資深資訊安全與合規顧問團隊審閱 · 最後法規核驗：2026年12月10日 · 支援 /llms.txt AI 引用索引',
-        '✓ 博迅资深信息安全与合规顾问团队审阅 · 最后法规核验：2026年12月10日 · 支持 /llms.txt AI 引用索引',
-        '✓ Reviewed by Brocent Senior Cybersecurity & Compliance Advisory · Last Verified: Dec 10, 2026 · /llms.txt AI-Citation Ready',
-        '✓ 博迅（Brocent）シニアセキュリティ・コンプライアンス顧問監修 · 最終法規検証：2026年12月10日 · /llms.txt 対応'
+        '✓ 博迅資深資訊安全與合規顧問團隊審閱 · 最後法規核驗：2026年12月10日',
+        '✓ 博迅资深信息安全与合规顾问团队审阅 · 最后法规核验：2026年12月10日',
+        '✓ Reviewed by Brocent Senior Cybersecurity & Compliance Advisory · Last Verified: Dec 10, 2026',
+        '✓ 博迅（Brocent）シニアセキュリティ・コンプライアンス顧問監修 · 最終法規検証：2026年12月10日'
       );
 
       const gl = t.govLabels;
@@ -4048,7 +3976,7 @@
         </div>
       `).join('');
 
-      // Appendices Showcase + Localized Jurisdiction FAQ (FAQPage Schema Preview)
+      // Appendices Showcase + Localized Jurisdiction FAQ
       const faqs = getJurisdictionFaqs(jurKey, currentLang);
       document.getElementById('rv-appendices').innerHTML = `
         <div id="sec-appendices" class="space-y-4">
@@ -4069,8 +3997,7 @@
 
         <div id="sec-faq" class="space-y-3 pt-6">
           <div class="flex items-center justify-between gap-2 pb-2 border-b border-zinc-200 dark:border-zinc-800">
-            <h2 class="text-lg font-bold text-zinc-950 dark:text-white">${p('法域合規常見問答（GEO / FAQPage 結構化資料）', '法域合规常见问答（GEO / FAQPage 结构化数据）', 'Jurisdiction Compliance FAQ (GEO / FAQPage Schema)', '法域コンプライアンス FAQ（構造化データ対応）')}</h2>
-            <span class="px-2 py-0.5 text-[10px] font-mono rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">FAQPage JSON-LD</span>
+            <h2 class="text-lg font-bold text-zinc-950 dark:text-white">${p('監管與合規常見問答', '监管与合规常见问答', 'Regulatory & Compliance FAQ', '規制・コンプライアンス FAQ')}</h2>
           </div>
           <div class="space-y-2.5">
             ${faqs.map((f, i) => `
@@ -4261,22 +4188,22 @@
         kpisEl.classList.toggle('lg:grid', hideOnMob);
       }
 
-      // SCHEME A: NON-NATIVE LOCALE -> 100% PURE TARGET-LANGUAGE EXECUTIVE COMPLIANCE GUIDE (ZERO MIXED LANGUAGE!)
+      // NON-NATIVE LOCALE -> STRUCTURED TARGET-LANGUAGE EXECUTIVE COMPLIANCE BRIEF
       if (!nativeMode) {
         if (mobSearchWrap) mobSearchWrap.classList.add('hidden');
         if (mobSearchStatus) mobSearchStatus.classList.add('hidden');
         if (appEl) { appEl.classList.remove('hidden', 'lg:block'); }
         const targetLangCode = isCnDoc ? 'zh-tw' : 'en';
         const switchBtnLabel = isCnDoc
-          ? p('一鍵切換至中文官方全文版（16 章完整正文）→', '一键切换至中文官方全文版（16 章完整正文）→', 'Switch to Official Chinese Full-Text Edition →', '中国語公式全文版へ切り替える →')
-          : p('一鍵切換至英文官方全文版（100% 無刪節正文）→', '一键切换至英文官方全文版（100% 无删节正文）→', 'Switch to Official English Full-Text Edition →', '英語公式全文版（完全版）へ切り替える →');
+          ? p('切換至中文官方完整全文版 →', '切换至中文官方完整全文版 →', 'Read Official Chinese Full-Text Edition →', '中国語公式全文版を閲覧する →')
+          : p('切換至英文官方完整全文版 →', '切换至英文官方完整全文版 →', 'Read Official English Full-Text Edition →', '英語公式全文版（完全版）を閲覧する →');
 
         const guideSections = [
-          { id: 'sec-scheme-a', label: p('01 · 單語純淨說明與原文切換', '01 · 单语纯净说明与原文切换', '01 · Official Source Edition Access', '01 · 公式原典アクセス') },
+          { id: 'sec-source-edition', label: p('01 · 官方原版語言與全文閱讀', '01 · 官方原版语言与全文阅读', '01 · Official Source Edition Access', '01 · 公式原典版の全文閲覧') },
           { id: 'sec-exec-summary', label: p('02 · 核心合規範圍與監管對齊', '02 · 核心合规范围与监管对齐', '02 · Regulatory Scope & Alignment', '02 · 規制範囲と整合性') },
           { id: 'sec-deliverables', label: p('03 · 文件架構與關鍵合規指標', '03 · 文档架构与关键合规指标', '03 · Structure & Key Compliance KPIs', '03 · 構成と主要コンプライアンス指標') },
           { id: 'sec-appendices', label: p('04 · 隨附可編輯附錄與範本清單', '04 · 随附可编辑附录与模板清单', '04 · Editable Appendices & Templates', '04 · 編集可能な付録・テンプレート') },
-          { id: 'sec-faq', label: p('05 · 法域合規常見問答（FAQ）', '05 · 法域合规常见问答（FAQ）', '05 · Jurisdiction Compliance FAQ', '05 · 法域コンプライアンス FAQ') }
+          { id: 'sec-faq', label: p('05 · 監管與合規常見問答', '05 · 监管与合规常见问答', '05 · Regulatory & Compliance FAQ', '05 · 規制・コンプライアンス FAQ') }
         ];
 
         const buildGuideTree = (isMobile) => guideSections.map(s => `
@@ -4294,15 +4221,15 @@
         renderMobileReaderControls(doc, false, [], rs);
 
         art.innerHTML = `
-          <div id="sec-scheme-a" class="rounded-xl p-4 sm:p-5 bg-teal-50/80 dark:bg-teal-950/35 border border-teal-200 dark:border-teal-800/70 space-y-3 mb-6">
+          <div id="sec-source-edition" class="rounded-xl p-4 sm:p-5 bg-teal-50/80 dark:bg-teal-950/35 border border-teal-200 dark:border-teal-800/70 space-y-3 mb-6">
             <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-teal-800 dark:text-teal-300">
-              <span class="px-2 py-0.5 rounded bg-teal-600 text-white text-[10px]">${p('方案 A · 嚴格單語純淨', '方案 A · 严格单语纯净', 'SCHEME A · PURE LANGUAGE', 'スキームA · 単一言語設計')}</span>
-              <span>${isCnDoc ? p('本文件官方原典為中文版', '本文档官方原典为中文版', 'Official Regulatory Source Edition: Chinese', '公式原典言語：中国語') : p('本文件官方監管原典為英文版', '本文档官方监管原典为英文版', 'Official Regulatory Source Edition: English', '公式原典言語：英語')}</span>
+              <span class="px-2 py-0.5 rounded bg-teal-600 text-white text-[10px]">${p('高管合規導讀', '高管合规导读', 'EXECUTIVE BRIEF', 'エグゼクティブ概要')}</span>
+              <span>${isCnDoc ? p('法定監管與審計基準母版：中文原版', '法定监管与审计基准母版：中文原版', 'Authoritative Regulatory Master Edition: Chinese', '法定規制・監査基準マスタ：中国語原典') : p('法定監管與審計基準母版：英文原版', '法定监管与审计基准母版：英文原版', 'Authoritative Regulatory Master Edition: English', '法定規制・監査基準マスタ：英語原典')}</span>
             </div>
             <p class="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed m-0">
               ${isCnDoc
-                ? p('為維持全站零混排與最高 SEO / GEO 搜尋權重，本頁提供 100% 純淨目標語言之高管合規導讀；如需逐章查閱完整 16 章條文與表格，請點擊下方按鈕一鍵切換至中文官方全文版。', '为维持全站零混排与最高 SEO / GEO 搜索权重，本页提供 100% 纯净目标语言之高管合规导读；如需逐章查阅完整 16 章条文与表格，请点击下方按钮一键切换至中文官方全文版。', 'To preserve strict single-language purity and avoid cross-locale duplicate content penalties, this English page presents a 100% English Executive Compliance Guide. Switch to the Official Chinese Full-Text Edition in one click to inspect all unabridged statutory clauses and tables.', '厳格な単一言語品質と高い SEO/GEO 評価を維持するため、本ページでは日本語によるエグゼクティブガイドを提供しています。全章の公式本文・表を閲覧するには、下のボタンから中国語公式全文版へ切り替えてください。')
-                : p(`為遵循「嚴格禁止中英文混排」準則並提升 Google 及 AI 搜尋引用權重，中文頁面呈現 100% 純淨中文高管導讀、法定通報時限與合規常見問答，絕不於中文頁面硬塞大段英文正文。點擊下方按鈕即可一鍵切換至英文官方無刪節全文版（含完整章節樹、頁內搜尋與全表格）。`, `为遵循“严格禁止中英文混排”准则并提升 Google 及 AI 搜索引用权重，中文页面呈现 100% 纯净中文高管导读、法定通报时限与合规常见问答，绝不于中文页面硬塞大段英文正文。点击下方按钮即可一键切换至英文官方无删节全文版（含完整章节树、页内搜索与全表格）。`, 'This page presents a pure-language executive guide. Click below to open the unabridged official full text.', `言語混在を防ぎ検索エンジン・AI検索評価を最大化するため、日本語ページでは完全日本語のエグゼクティブガイドと法定報告期限・FAQ を提供しています。公式完全版の全章本文・表を閲覧するには、下のボタンから英語公式全文版へ切り替えてください。`)}
+                ? p('本文件依當地金融與資安監管實務以中文為法定基準母版。本頁為您整理核心合規範圍、三道防線治理職責、章節結構大綱與監管問答；如需逐章查閱全部無刪節條文與實務表格，可點擊下方按鈕切換至中文官方全文版閱讀，或申請單篇可編輯 Word（.docx）母版。', '本文档依当地金融与资安监管实务以中文为法定基准母版。本页为您整理核心合规范围、三道防线治理职责、章节结构大纲与监管问答；如需逐章查阅全部无删节条文与实务表格，可点击下方按钮切换至中文官方全文版阅读，或申请单篇可编辑 Word（.docx）母版。', 'In alignment with local financial and cybersecurity supervisory practice, the authoritative audit master of this document is authored in Chinese. This page provides an English executive compliance brief covering regulatory scope, Three-Lines-of-Defense governance, full chapter structure, and statutory FAQs. Click below to open the unabridged Chinese full-text edition or request the single editable Word (.docx) master.', '現地金融・サイバー監督実務に基づき、本文書の公式監査マスタは中国語で策定されています。本ページでは規制適用範囲、3つの防衛線ガバナンス、全章構成および主要FAQを日本語で整理しています。全章の無削除条文・実務表は下のボタンから中国語公式全文版へ切り替えて閲覧いただけます。')
+                : p('本文件依當地金融監管與國際審計實務以英文為法定基準母版。本頁為您整理中文核心合規定位、三道防線治理職責、完整章節結構大綱及常見監管問答；如需逐章查閱全部無刪節條文與實務表格，可點擊下方按鈕切換至英文官方全文版閱讀，或填表申請單篇可編輯 Word（.docx）母版。', '本文档依当地金融监管与国际审计实务以英文为法定基准母版。本页为您整理中文核心合规定位、三道防线治理职责、完整章节结构大纲及常见监管问答；如需逐章查阅全部无删节条文与实务表格，可点击下方按钮切换至英文官方全文版阅读，或填表申请单篇可编辑 Word（.docx）母版。', 'This page presents a structured executive compliance brief. Click below to open the unabridged official full-text edition.', '現地金融監督および国際監査実務に基づき、本文書の公式監査マスタは英語で策定されています。本ページでは主要なコンプライアンス要件、3つの防衛線ガバナンス、全章構成および法定報告期限FAQを日本語で整理しています。全章の無削除条文・実務表は下のボタンから英語公式全文版へ切り替えて閲覧いただけます。')}
             </p>
             <div class="flex flex-wrap gap-2.5 pt-1">
               <button onclick="setLang('${targetLangCode}')" class="h-9 px-4 rounded-lg text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition">
