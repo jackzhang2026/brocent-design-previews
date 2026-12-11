@@ -2655,9 +2655,9 @@
           id: 'it-policies',
           img: './assets/images/pillar-it-governance.jpg',
           badge: p('館 B · IT 治理制度', '馆 B · IT 治理制度', 'PILLAR B · GOVERNANCE', '館B · IT統制規程'),
-          count: p('34 份 · 4 語原生', '34 份 · 4 语原生', '34 Docs · 4 Native', '34文書 · 4言語'),
-          title: p('企業 IT 管理政策與規範庫', '企业 IT 管理政策与规范库', 'Enterprise IT Policies & SOPs', '企業IT管理ポリシー・SOP庫'),
-          audience: p('給 CIO 與 IT 管理者 · ISO 27001 / ITIL 4 標準', '给 CIO 与 IT 管理者 · ISO 27001 / ITIL 4 标准', 'For CIOs & IT Managers · ISO 27001 / ITIL 4', 'CIO・IT管理部門向け')
+          count: p('34 份實稿 · 8 模組', '34 份实稿 · 8 模块', '34 Real Docs · 8 Modules', '34文書 · 全8領域'),
+          title: p('企業 IT 管理政策與規範庫', '企业 IT 管理政策与规范库', 'Enterprise IT Policies Library', '企業IT管理ポリシー庫'),
+          audience: p('給 CIO 與 IT 管理者 · 92,518 詞英文原稿全量匯入', '给 CIO 与 IT 管理者 · 92,518 词英文原稿全量导入', 'For CIOs & IT Managers · 92,518 Words Full Text', 'CIO・IT管理部門向け · 英語公式原文完全収録')
         },
         {
           id: 'it-manuals',
@@ -2879,7 +2879,7 @@
                       </div>
                       <div class="md:col-span-1 md:text-center">
                         <span class="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold rounded bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/25">
-                          ${p('4 語原生', '4 语原生', '4 Native', '4言語')}
+                          ${p('英文原版', '英文原版', 'EN Official', '英語原典')}
                         </span>
                       </div>
                       <div class="md:col-span-3 flex items-center md:justify-end gap-2 pt-1 md:pt-0">
@@ -2909,11 +2909,11 @@
                           <span class="px-2 py-0.5 text-[11px] font-mono font-bold rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">${d.id}</span>
                           <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/25">${d.version}</span>
                         </label>
-                        <span class="px-2 py-0.5 text-[10px] font-semibold rounded border ${typeBadgeColor(d.type)}">${d.typeLabel}</span>
+                        <span class="px-2 py-0.5 text-[10px] font-semibold rounded border ${typeBadgeColor(d.type)}">${p('英文原版', '英文原版', 'EN Official', '英語原典')}</span>
                       </div>
                       <div>
                         <h3 class="text-sm sm:text-base font-semibold text-zinc-950 dark:text-white leading-snug">${d.title}</h3>
-                        <p class="text-[11px] text-teal-700 dark:text-teal-400 mt-1">${d.domainLabel} · ${p('繁／簡／英／日四語原生', '繁／简／英／日四语原生', '4-Language Native Full Text', '4言語ネイティブ完全版')}</p>
+                        <p class="text-[11px] text-teal-700 dark:text-teal-400 mt-1">${d.domainLabel} · ${d.chaptersCount} ${p('章', '章', 'Ch.', '章')} · ${(d.wordCount || 2400).toLocaleString()} ${p('詞', '词', 'words', '語')}</p>
                       </div>
                       <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">${d.summary}</p>
                       <div class="flex flex-wrap gap-1.5">
@@ -2939,14 +2939,14 @@
           <div class="lg:col-span-8 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                <span class="px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">${p('34 份 × 4 語原生 = 136 頁', '34 份 × 4 语原生 = 136 页', '34 Docs × 4 Native = 136 Pages', '34文書 × 4言語 = 136頁')}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">${p('已匯入 34 份真實原稿 · 92,518 詞 · 8 大治理模組', '已导入 34 份真实原稿 · 92,518 词 · 8 大治理模块', '34 REAL POLICIES IMPORTED · 92,518 WORDS · 8 MODULES', '34文書・92,518語 公式原文完全収録')}</span>
                 <span class="text-zinc-500 font-mono">/resources/it-policies/</span>
               </div>
               <h3 class="text-base sm:text-xl font-bold text-zinc-950 dark:text-white">
-                ${p('企業 IT 管理政策、流程與規範庫（ISO 27001 / ITIL 4）', '企业 IT 管理政策、流程与规范库（ISO 27001 / ITIL 4）', 'Enterprise IT Management Policies, SOPs & Governance Standards', '企業IT管理ポリシー・SOP・技術標準ライブラリ')}
+                ${p('通用企業 IT 管理政策庫（POL-GOV-001 ~ POL-TPP-003）', '通用企业 IT 管理政策库（POL-GOV-001 ~ POL-TPP-003）', 'Universal Enterprise IT Management Policy Suite (POL-GOV-001 to POL-TPP-003)', '汎用企業IT管理ポリシーライブラリ（全34規程）')}
               </h3>
               <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
-                ${p('支援免費線上查閱全四語原文；可單獨填表下載，亦可勾選多份或一鍵申請全套 34 份可編輯 Word / PDF 合集。', '支持免费在线查阅全四语原文；可单独填表下载，亦可勾选多份或一键申请全套 34 份可编辑 Word / PDF 合集。', 'Read every policy online in all 4 native languages, or request individual templates / full 34-doc editable Word & PDF suite via our form.', '全4言語でオンライン無料閲覧が可能。単体・複数選択・全34文書セットのいずれもフォーム入力後にダウンロードできます。')}
+                ${p('現已全量匯入 34 份英文官方完整正文（對標 ISO 27001:2022 / NIST CSF 2.0 / COBIT / ITIL 4）。中文與日文頁採方案 A 純淨導讀，一鍵切換英文無刪節全文；中／日文譯版將陸續上線。', '现已全量导入 34 份英文官方完整正文（对标 ISO 27001:2022 / NIST CSF 2.0 / COBIT / ITIL 4）。中文与日文页采方案 A 纯净导读，一键切换英文无删节全文；中／日文译版将陆续上线。', 'All 34 unabridged English policies (92,518 words) are live and readable online. Download individual templates, build a multi-select bundle, or request the full 34-policy Word/PDF suite via our contact form.', '全34規程の公式英語全文（92,518語）を完全収録。日本語ページではスキームA準拠の日本語ガイドを表示し、ワンクリックで英語公式全文へ切替可能です。')}
               </p>
             </div>
             <button onclick="openDownloadModal('IT-POL-ALL-34')" class="h-10 px-4 rounded-xl text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition shrink-0 shadow-sm">
@@ -2955,7 +2955,7 @@
           </div>
         </div>
 
-        <!-- 6 Governance Domain Filter Pills (Swipeable on Mobile) -->
+        <!-- 8 Governance Module Filter Pills (Swipeable on Mobile) -->
         <div class="flex flex-nowrap md:flex-wrap items-center gap-2 pb-1 overflow-x-auto no-scrollbar snap-x">
           ${domains.map(dom => {
             const act = currentItDomain === dom.id;
@@ -2975,14 +2975,12 @@
           }).join('')}
         </div>
 
-        <!-- Secondary Toolbar: Doc Type Filter + Compact Table / Card View Switcher + Select Visible -->
+        <!-- Secondary Toolbar: Count + Select Visible + Catalog / Cards Switcher -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-1.5">
-            ${['all', 'policy', 'sop', 'standard', 'checklist'].map(tp => {
-              const act = currentItType === tp;
-              return `<button type="button" onclick="selectItType('${tp}')" class="px-2.5 py-1.5 rounded-lg text-[11px] border transition ${act ? 'bg-teal-600 text-white border-teal-600 font-semibold' : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700 hover:border-zinc-500'}">${types[tp][langKey]}</button>`;
-            }).join('')}
-            <span class="text-[11px] text-zinc-500 ml-1">${p(`顯示 ${visible.length} / ${filtered.length} 份`, `显示 ${visible.length} / ${filtered.length} 份`, `Showing ${visible.length} of ${filtered.length}`, `${visible.length} / ${filtered.length} 件を表示`)}</span>
+          <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-500">
+            <span class="font-semibold text-zinc-900 dark:text-white">${p(`顯示 ${visible.length} / ${filtered.length} 份企業 IT 政策`, `显示 ${visible.length} / ${filtered.length} 份企业 IT 政策`, `Showing ${visible.length} of ${filtered.length} IT Policies`, `${visible.length} / ${filtered.length} 件のITポリシーを表示`)}</span>
+            <span>·</span>
+            <span>${p('點選「英文」即可閱讀 100% 無刪節原稿', '点选“EN”即可阅读 100% 无删节原稿', '100% Unabridged Official English Full Text Live', '英語切替で100%公式原文を閲覧可能')}</span>
           </div>
 
           <div class="flex items-center gap-2">
@@ -3052,15 +3050,16 @@
 
     function isNativeDocLocale(docId, lang) {
       if (!docId) return false;
-      if (docId.startsWith('IT-POL-') || docId.startsWith('IT-MAN-')) return true; // All 34 Policies + 36 User Manuals are 4-language native!
+      if (docId.startsWith('IT-MAN-')) return true; // 36 User Manuals preview in 4 languages
+      if (docId.startsWith('POL-')) return lang === 'en'; // 34 real IT Policies are currently English-only -> Scheme A!
       if (docId.includes('-CN-')) return lang === 'zh' || lang === 'zh-tw';
       return lang === 'en';
     }
 
     function getFullDocForLocale(docId, lang) {
       if (!docId) return null;
-      if (docId.startsWith('IT-POL-') && window.getItPolicyFullDoc) {
-        return window.getItPolicyFullDoc(docId, lang);
+      if (docId.startsWith('POL-') && window.getItPolicyFullDoc) {
+        return window.getItPolicyFullDoc(docId);
       }
       if (docId.startsWith('IT-MAN-') && window.getItManualFullDoc) {
         return window.getItManualFullDoc(docId, lang);
@@ -3642,25 +3641,25 @@
         category: item.typeLabel,
         catColor: 'text-teal-700 dark:text-teal-400',
         title: item.title,
-        subtitle: `${item.domainLabel} · ${p('繁／簡／英／日四語原生全文', '繁／简／英／日四语原生全文', '4-Language Native Full Text', '4言語ネイティブ完全版')}`,
+        subtitle: `${item.domainLabel} · ${p('英文官方原版已匯入（中文／日文頁採方案 A 純淨導讀）', '英文官方原版已导入（中文／日文页采方案 A 纯净导读）', 'Official Unabridged English Edition (Imported from Google Drive)', '英語公式原典収録（日本語ページはスキームA純粋ガイド）')}`,
         summary: item.summary,
         standards: item.standards,
         readMins: item.readMins,
-        metaLen: p(`${item.chaptersCount} 章標準結構`, `${item.chaptersCount} 章标准结构`, `${item.chaptersCount} Chapters`, `全${item.chaptersCount}章`),
-        metaApp: p('附標準檢核表與簽核單', '附标准检核表与签核单', 'Includes Checklist & Sign-Off', 'チェックリスト・承認表付'),
-        l1: p('集團總部及亞太全體分支機構員工與 IT 資產', '集团总部及亚太全体分支机构员工与 IT 资产', 'All APAC offices, staff, contractors & CMDB assets', '本社およびアジア太平洋全拠点の社員・IT資産'),
+        metaLen: p(`${item.chaptersCount} 章 · ${(item.wordCount || 2400).toLocaleString()} 詞`, `${item.chaptersCount} 章 · ${(item.wordCount || 2400).toLocaleString()} 词`, `${item.chaptersCount} Chapters · ${(item.wordCount || 2400).toLocaleString()} words`, `全${item.chaptersCount}章 · ${(item.wordCount || 2400).toLocaleString()}語`),
+        metaApp: p('附標準版本控管與修訂表', '附标准版本控管与修订表', 'Includes Metadata & Revision Log', '版数管理・改訂履歴付'),
+        l1: p('集團總部及亞太全體分支機構員工、承辦商與 IT 資產', '集团总部及亚太全体分支机构员工、承包商与 IT 资产', 'All global/APAC entities, staff, contractors & IT systems', '全拠点の社員・委託先および全ITシステム'),
         l2: item.standards.join(' · '),
-        l3: p('審計就緒 · 支援 ISO 27001 / ITIL 4 / SOX ITGC', '审计就绪 · 支持 ISO 27001 / ITIL 4 / SOX ITGC', 'Audit-Ready · ISO 27001 / ITIL 4 / SOX ITGC', '監査対応済 · ISO 27001 / ITIL 4 / SOX ITGC'),
+        l3: p('審計加固版 · 對標 ISO/IEC 27001:2022 / NIST CSF 2.0', '审计加固版 · 对标 ISO/IEC 27001:2022 / NIST CSF 2.0', 'Audit-Hardened · ISO/IEC 27001:2022 / NIST CSF 2.0', '監査対応済 · ISO/IEC 27001:2022 / NIST CSF 2.0'),
         kpis: [
-          { k: p('語言版本', '语言版本', 'Language Editions', '言語版'), v: p('四語原生同步', '四语原生同步', '4 Native Languages', '4言語ネイティブ') },
-          { k: p('治理領域', '治理领域', 'Governance Domain', 'ガバナンス領域'), v: item.domainLabel.replace(/^\d+\s*/, '') },
-          { k: p('對標標準', '对标标准', 'Primary Standard', '主要準拠規格'), v: item.standards[0] || 'ISO 27001' },
+          { k: p('官方原版語言', '官方原版语言', 'Official Edition', '公式原典'), v: p('英文原版全文', '英文原版全文', 'English Full Text', '英語公式全文') },
+          { k: p('治理模組', '治理模块', 'Governance Module', 'ガバナンス領域'), v: item.domainLabel.replace(/^\d+\s*/, '') },
+          { k: p('對標標準', '对标标准', 'Primary Standard', '主要準拠規格'), v: item.standards[0] || 'ISO/IEC 27001:2022' },
           { k: p('交付格式', '交付格式', 'Deliverables', '納品形式'), v: 'DOCX + PDF' }
         ],
         appendices: [
-          ['APP-01', p('可編輯 Word 制度正文範本（含封面與版控表）', '可编辑 Word 制度正文模板（含封面与版控表）', 'Editable Word Policy Template with Version Control', '編集可能なWord規程テンプレート（版数管理表付）')],
-          ['APP-02', p('RACI 權責分工與 ITSM 審批流程表', 'RACI 权责分工与 ITSM 审批流程表', 'RACI Accountability & ITSM Approval Matrix', 'RACI責任分担表・ITSM承認ワークフロー')],
-          ['APP-03', p('季度內控自評與審計留痕檢核表', '季度内控自评与审计留痕检核表', 'Quarterly Self-Audit & Evidence Checklist', '四半期自己点検・監査証跡チェックリスト')]
+          ['APP-01', p('可編輯 Word 制度正文範本（含文件控管與修訂歷史）', '可编辑 Word 制度正文模板（含文档控管与修订历史）', 'Editable Word Policy Template with Document Control', '編集可能なWord規程テンプレート（版数管理表付）')],
+          ['APP-02', p('RACI 權責分工與審計證據留痕表', 'RACI 权责分工与审计证据留痕表', 'RACI Accountability & Audit Evidence Matrix', 'RACI責任分担表・監査証跡マトリクス')],
+          ['APP-03', p('例外豁免申請單與年度管理層審查紀錄', '例外豁免申请单与年度管理层审查记录', 'Policy Exception Waiver & Annual Review Form', '例外申請書および年次経営レビュー様式')]
         ]
       }));
     }
@@ -3701,7 +3700,7 @@
       const t = UI[currentLang].reader;
       const rs = getReaderStrings(currentLang);
       const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
-      const isItPolicyDoc = docId && docId.startsWith('IT-POL-');
+      const isItPolicyDoc = docId && docId.startsWith('POL-');
       const isItManualDoc = docId && docId.startsWith('IT-MAN-');
       const isSgDoc = docId && docId.includes('-SG-');
       const isCnDoc = docId && docId.includes('-CN-');
@@ -3714,8 +3713,8 @@
           }
         : (isItPolicyDoc
           ? {
-              crumb: p('企業 IT 管理政策與規範庫（34 份）', '企业 IT 管理政策与规范库（34 份）', 'Enterprise IT Policies Library (34 Docs)', '企業IT管理ポリシー庫（全34文書）'),
-              suiteNav: p('切換 34 份企業 IT 管理文件', '切换 34 份企业 IT 管理文档', 'Switch Among 34 Enterprise IT Policies', '34件の企業IT管理文書を切替')
+              crumb: p('通用企業 IT 管理政策庫（34 份）', '通用企业 IT 管理政策库（34 份）', 'Universal Enterprise IT Policy Suite (34 Docs)', '汎用企業IT管理ポリシー庫（全34規程）'),
+              suiteNav: p('切換 34 份企業 IT 管理政策', '切换 34 份企业 IT 管理政策', 'Switch Among 34 Enterprise IT Policies', '34件の企業IT管理ポリシーを切替')
             }
           : (isSgDoc ? getSgBanner(currentLang) : (isCnDoc ? getCnBanner(currentLang) : (isMyDoc ? getMyBanner(currentLang) : null))));
       const docs = isItManualDoc
@@ -3758,7 +3757,7 @@
       const wordLabel = isItManualDoc
         ? p(`圖解步驟教學 · 四語原生同步（約 ${doc.readMins} 分鐘完成）`, `图解步骤教学 · 四语原生同步（约 ${doc.readMins} 分钟完成）`, `Illustrated Step-by-Step Guide · 4 Native Languages`, `図解ステップガイド · 4言語ネイティブ対応`)
         : (isItPolicyDoc
-          ? p(`四語原生同步全文 · 分 ${chapters.length} 章（切換頂部語言即刻檢視對應母語正文）`, `四语原生同步全文 · 分 ${chapters.length} 章（切换顶部语言即刻查看对应母语正文）`, `4-Language Native Full Text · ${chapters.length} Chapters`, `4言語ネイティブ完全版 · 全${chapters.length}章`)
+          ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 詞・分 ${chapters.length} 章`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 词・分 ${chapters.length} 章`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · ${chapters.length} Chapters`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 語・全 ${chapters.length} 章`)
           : (isCnDoc
             ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・OpenCC 繁體無刪節全文`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・官方簡體無刪節全文`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} chars · Official Chinese Source`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 文字・中国語公式原典`)
             : p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 詞・分 ${chapters.length} 章`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 词・分 ${chapters.length} 章`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · ${chapters.length} Chapters`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 語・全 ${chapters.length} 章`)));
@@ -3895,10 +3894,16 @@
     function renderReaderChapterAndTree(fromSearch = false, docObj = null, jurKey = null) {
       if (!activeDocId) return;
       const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const isItPolicyDoc = activeDocId.startsWith('POL-');
+      const isItManualDoc = activeDocId.startsWith('IT-MAN-');
       const isSgDoc = activeDocId.includes('-SG-');
       const isCnDoc = activeDocId.includes('-CN-');
       const isMyDoc = activeDocId.includes('-MY-');
-      const docs = isSgDoc ? getSgDocs(currentLang) : (isCnDoc ? getCnDocs(currentLang) : (isMyDoc ? getMyDocs(currentLang) : getHkDocs(currentLang)));
+      const docs = isItManualDoc
+        ? buildItManualReaderDocs(currentLang)
+        : (isItPolicyDoc
+          ? buildItPolicyReaderDocs(currentLang)
+          : (isSgDoc ? getSgDocs(currentLang) : (isCnDoc ? getCnDocs(currentLang) : (isMyDoc ? getMyDocs(currentLang) : getHkDocs(currentLang)))));
       const doc = docObj || docs.find(d => d.id === activeDocId) || docs[0];
       const nativeMode = isNativeDocLocale(activeDocId, currentLang);
       const fullDoc = getFullDocForLocale(activeDocId, currentLang);
@@ -4235,8 +4240,8 @@
         basketCodes = Array.from(selectedItPolicies).sort();
         title = p(`企業 IT 文件自選打包合集（共 ${basketCodes.length} 份）`, `企业 IT 文档自选打包合集（共 ${basketCodes.length} 份）`, `Selected Enterprise IT Bundle (${basketCodes.length} Docs)`, `企業IT文書 選択パック（計${basketCodes.length}件）`);
       } else if (code === 'IT-POL-ALL-34') {
-        basketCodes = ['IT-POL-001 ~ IT-POL-034 (All 34 Policies · 6 Governance Domains)'];
-        title = p('企業 IT 管理政策、流程與規範全套 34 份合集（DOCX / PDF）', '企业 IT 管理政策、流程与规范全套 34 份合集（DOCX / PDF）', 'Complete 34-Document Enterprise IT Governance Policy Suite (DOCX / PDF)', '企業IT管理ポリシー・SOP・標準 全34文書フルセット（DOCX / PDF）');
+        basketCodes = ['POL-GOV-001 ~ POL-TPP-003 (All 34 Real Policies · 8 Governance Modules · 92,518 Words)'];
+        title = p('通用企業 IT 管理政策全套 34 份合集（DOCX / PDF）', '通用企业 IT 管理政策全套 34 份合集（DOCX / PDF）', 'Complete 34-Policy Enterprise IT Governance Suite (DOCX / PDF)', '汎用企業IT管理ポリシー 全34規程フルセット（DOCX / PDF）');
       } else if (code === 'IT-MAN-ALL-36') {
         basketCodes = ['IT-MAN-001 ~ IT-MAN-036 (All 36 Employee IT User Manuals · 6 Categories)'];
         title = p('企業 IT 系統使用手冊全套 36 篇員工合集（PDF / DOCX）', '企业 IT 系统使用手册全套 36 篇员工合集（PDF / DOCX）', 'Complete 36-Guide Enterprise IT System User Manual Pack (PDF / DOCX)', '社員向け ITシステム使用マニュアル 全36冊セット（PDF / DOCX）');
