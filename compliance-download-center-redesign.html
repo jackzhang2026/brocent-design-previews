@@ -3380,7 +3380,8 @@
               <div class="text-xs text-zinc-500">${pL('涵蓋現場調研訪談、系統盤點與專屬客製化交付', '涵盖现场调研访谈、系统盘点与专属定制化交付', 'Includes on-site discovery workshops, asset review & tailored delivery', '現地ヒアリング調査・構成把握・カスタム規程納品込み')}</div>
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="text-[11px] text-zinc-500 mr-1">${p.currLbl}</span>
-              ${currs.map(c => `<button onclick="setCurrency('${c}')" data-curr-pill="${c}" class="px-3 py-1.5 rounded text-xs font-mono transition ${currentCurrency === c ? 'font-semibold border border-zinc-900 dark:border-white bg-zinc-950 text-white dark:bg-white dark:text-zinc-950' : 'border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-zinc-500'}">${c}</button>`).join('')}
+                ${currs.map(c => `<button onclick="setCurrency('${c}')" data-curr-pill="${c}" class="px-3 py-1.5 rounded text-xs font-mono transition ${currentCurrency === c ? 'font-semibold border border-zinc-900 dark:border-white bg-zinc-950 text-white dark:bg-white dark:text-zinc-950' : 'border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-zinc-500'}">${c}</button>`).join('')}
+              </div>
             </div>
           </div>
         </div>
