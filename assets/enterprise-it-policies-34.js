@@ -37,7 +37,7 @@
     return window.loadScriptShard('./assets/shards/policies-' + shardLang + '.js');
   };
   window.getItPolicyFullDoc = function (docId, lang) {
-    if (lang === 'ja') return null; // Scheme A pure Japanese Executive Guide + 1-click EN/ZH full text
+    if (lang === 'ja') return null;
     const shardLang = (lang === 'zh' || lang === 'zh-tw') ? lang : 'en';
     return (window.IT_POLICY_FULL_SHARDS && window.IT_POLICY_FULL_SHARDS[shardLang] && window.IT_POLICY_FULL_SHARDS[shardLang][docId]) || null;
   };
