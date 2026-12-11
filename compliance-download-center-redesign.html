@@ -213,6 +213,41 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(113,113,122,0.35); border-radius: 3px; }
 
+    /* Tasteful Human-Centered Micro-Animations */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes subtlePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%      { transform: scale(1.35); opacity: 0.55; }
+    }
+    .panel-fade-in {
+      animation: fadeSlideUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .pulse-dot {
+      animation: subtlePulse 2.4s ease-in-out infinite;
+    }
+    .img-zoom-hover {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .img-zoom-hover {
+      transform: scale(1.045);
+    }
+    .card-lift {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px -12px rgba(0, 0, 0, 0.16);
+    }
+    .dark .card-lift:hover {
+      box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.55);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .panel-fade-in, .pulse-dot, .img-zoom-hover, .card-lift { animation: none !important; transition: none !important; transform: none !important; }
+    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .pb-safe { padding-bottom: max(0.65rem, env(safe-area-inset-bottom)); }
@@ -305,12 +340,13 @@
       </div>
     </div>
 
-    <!-- HERO SECTION -->
-    <section class="border-b border-zinc-200 dark:border-zinc-800/80">
+    <!-- HERO SECTION (Humanized Visual Editorial Layout) -->
+    <section class="border-b border-zinc-200 dark:border-zinc-800/80 bg-gradient-to-b from-zinc-50/80 to-white dark:from-[#0f0f13] dark:to-[#0a0a0c]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-        <div class="grid lg:grid-cols-12 gap-8 items-end">
-          <div class="lg:col-span-8 space-y-4">
-            <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-wider text-teal-700 dark:text-teal-400">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-7 space-y-5 panel-fade-in">
+            <div class="inline-flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-wider text-teal-700 dark:text-teal-400">
+              <span class="w-2 h-2 rounded-full bg-teal-500 pulse-dot"></span>
               <span data-i18n="hero_eyebrow"></span>
               <span class="text-zinc-400 dark:text-zinc-600">／</span>
               <span class="text-zinc-500 dark:text-zinc-400" data-i18n="hero_eyebrow_sub"></span>
@@ -319,14 +355,14 @@
             <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed" data-i18n="hero_desc"></p>
 
             <!-- Search + Pricing Anchor -->
-            <div class="pt-2 flex flex-col sm:flex-row gap-3 max-w-2xl">
+            <div class="pt-1 flex flex-col sm:flex-row gap-3 max-w-2xl">
               <div class="relative flex-1">
                 <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
                 </svg>
-                <input id="doc-search" type="text" oninput="filterAllDocuments()" class="w-full h-10 pl-10 pr-4 text-xs sm:text-sm rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900/90 text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-teal-600 dark:focus:border-teal-400" />
+                <input id="doc-search" type="text" oninput="filterAllDocuments()" class="w-full h-11 pl-10 pr-4 text-xs sm:text-sm rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900/90 text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-teal-600 dark:focus:border-teal-400 shadow-xs" />
               </div>
-              <a href="#pricing-extension" class="h-10 px-4 inline-flex items-center justify-center gap-2 rounded text-xs font-semibold border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 hover:border-zinc-500 transition whitespace-nowrap">
+              <a href="#pricing-extension" class="h-11 px-4 inline-flex items-center justify-center gap-2 rounded-xl text-xs font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 hover:border-teal-600 dark:hover:border-teal-400 transition whitespace-nowrap shadow-xs">
                 <span data-i18n="hero_price_jump"></span>
                 <span class="font-mono text-teal-700 dark:text-teal-400 js-price" data-hkd="38000">HK$38,000</span>
                 <span>↓</span>
@@ -334,13 +370,19 @@
             </div>
           </div>
 
-          <!-- 4 Executive Proof Cards (100% Pure Target Language) -->
-          <div class="lg:col-span-4 grid grid-cols-2 gap-3" id="hero-stats"></div>
+          <!-- Editorial Human Workplace Photo + Sleek Glass Proof Strip -->
+          <div class="lg:col-span-5 panel-fade-in">
+            <div class="group relative rounded-2xl overflow-hidden border border-zinc-200/90 dark:border-zinc-800 shadow-xl">
+              <img src="./assets/images/hero-apac-it-team.jpg" alt="Brocent APAC Enterprise IT Advisory Team" class="w-full h-60 sm:h-72 object-cover img-zoom-hover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/85 via-zinc-950/20 to-transparent"></div>
+              <div class="absolute bottom-3 inset-x-3 grid grid-cols-2 sm:grid-cols-4 gap-2" id="hero-stats"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- MODULE 1: COUNTRY INFORMATION SECURITY & INTERNAL CONTROL LIBRARY -->
+    <!-- MODULE 1: 3-PILLAR ENTERPRISE IT KNOWLEDGE & COMPLIANCE HUB -->
     <section id="compliance-library" class="py-12 sm:py-16 border-b border-zinc-200 dark:border-zinc-800/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -352,17 +394,17 @@
             <h2 class="text-xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white" data-i18n="lib_title"></h2>
             <p class="text-sm text-zinc-600 dark:text-zinc-400 max-w-3xl" data-i18n="lib_desc"></p>
           </div>
-          <button onclick="openDownloadModal('HK-FULL-SUITE')" class="h-9 px-4 inline-flex items-center gap-2 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition shrink-0">
+          <button onclick="openDownloadModal('HK-FULL-SUITE')" class="h-9 px-4 inline-flex items-center gap-2 rounded-lg text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition shrink-0">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
             <span data-i18n="btn_download_suite"></span>
           </button>
         </div>
 
-        <!-- DUAL FLAGSHIP LIBRARY TRACK SWITCHER (Track A: Country Compliance | Track B: 34 Enterprise IT Policies) -->
-        <div id="library-track-switcher" class="grid sm:grid-cols-2 gap-3"></div>
+        <!-- 3-PILLAR VISUAL PHOTO TRACK SWITCHER (A: Regulatory Compliance | B: 34 IT Policies | C: 36 IT User Manuals) -->
+        <div id="library-track-switcher" class="grid md:grid-cols-3 gap-5"></div>
 
         <!-- TRACK A: JURISDICTION-SPECIFIC REGULATORY COMPLIANCE LIBRARY -->
-        <div id="track-compliance-wrap" class="space-y-8">
+        <div id="track-compliance-wrap" class="space-y-8 panel-fade-in">
           <!-- Cross-Country 4-Jurisdiction Regulatory Comparison Hub (SEO/GEO Pillar) -->
           <div id="cross-country-hub-container"></div>
 
@@ -374,7 +416,10 @@
         </div>
 
         <!-- TRACK B: 34 ENTERPRISE IT MANAGEMENT POLICIES, SOPS & STANDARDS (4-LANGUAGE NATIVE) -->
-        <div id="track-it-policies-wrap" class="hidden space-y-6"></div>
+        <div id="track-it-policies-wrap" class="hidden space-y-6 panel-fade-in"></div>
+
+        <!-- TRACK C: 36 ENTERPRISE IT SYSTEM USER MANUALS (4-LANGUAGE NATIVE · ILLUSTRATED GUIDES) -->
+        <div id="track-it-manuals-wrap" class="hidden space-y-6 panel-fade-in"></div>
       </div>
     </section>
 
@@ -630,6 +675,7 @@
   <!-- ===================================================================== -->
   <script src="./assets/hk-compliance-docs-full.js"></script>
   <script src="./assets/enterprise-it-policies-34.js"></script>
+  <script src="./assets/enterprise-it-manuals-36.js"></script>
   <script>
     // Official brocent.com FX Rates (from apps/web/src/lib/currency.ts, RATES_UPDATED = 2026-11-06)
     const CURRENCY_META = {
@@ -2430,12 +2476,18 @@
       document.getElementById('f-role').innerHTML = t.modal.roles.map(r => `<option value="${r}">${r}</option>`).join('');
       document.getElementById('f-custom-label').innerHTML = t.modal.customCheck.replace('{PRICE}', `<strong class="font-mono js-price" data-hkd="38000">${formatFromHkd(38000, currentCurrency)}</strong>`);
 
-      // 2. Hero Stats
-      document.getElementById('hero-stats').innerHTML = t.stats.map((s, i) => `
-        <div class="surface-card rounded-lg p-3.5">
-          <div class="text-[11px] font-medium text-zinc-500">${s.lbl}</div>
-          <div class="text-lg sm:text-xl font-bold mt-1 ${i === 3 ? 'text-teal-700 dark:text-teal-400' : 'text-zinc-950 dark:text-white'}">${s.val}</div>
-          <div class="text-[11px] text-zinc-500 mt-0.5">${s.sub}</div>
+      // 2. Hero Stats (Frosted Glass Overlay on Real Editorial Photo)
+      const pHero = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const heroBadges = [
+        { val: '3', lbl: pHero('大核心文檔館', '大核心文档馆', 'Core Libraries', '大ライブラリ') },
+        { val: '94', lbl: pHero('份專業文檔', '份专业文档', 'Live Guides', '件の文書') },
+        { val: '4', lbl: pHero('語原生支援', '语原生支持', 'Languages', '言語対応') },
+        { val: '100%', lbl: pHero('線上閱讀', '在线阅读', 'Open Read', '無料閲覧') }
+      ];
+      document.getElementById('hero-stats').innerHTML = heroBadges.map((s, i) => `
+        <div class="rounded-xl px-3 py-2 bg-zinc-950/70 backdrop-blur-md border border-white/15 text-white">
+          <div class="text-base sm:text-lg font-bold leading-tight ${i === 3 ? 'text-teal-300' : 'text-white'}">${s.val}</div>
+          <div class="text-[10px] text-zinc-300 mt-0.5 truncate">${s.lbl}</div>
         </div>
       `).join('');
 
@@ -2463,6 +2515,7 @@
       renderCrossCountryHub();
       renderJurPanel();
       renderItPoliciesPanel();
+      renderItManualsPanel();
       renderItBasketBar();
       renderPricing();
       renderGeneral();
@@ -2471,10 +2524,13 @@
       updatePrices();
     }
 
-    let currentLibraryTrack = 'compliance'; // 'compliance' | 'it-policies'
+    let currentLibraryTrack = 'compliance'; // 'compliance' | 'it-policies' | 'it-manuals'
     let currentItDomain = 'all';
     let currentItType = 'all';
-    let currentItView = 'table'; // 'table' (dense catalog default) | 'cards'
+    let currentItView = 'table'; // 'table' | 'cards'
+    let showAllItPolicies = false;
+    let currentManualCat = 'all';
+    let showAllItManuals = false;
     let selectedItPolicies = new Set();
 
     function selectLibraryTrack(track) {
@@ -2482,19 +2538,24 @@
       renderLibraryTrackSwitcher();
       const compWrap = document.getElementById('track-compliance-wrap');
       const itWrap = document.getElementById('track-it-policies-wrap');
+      const manWrap = document.getElementById('track-it-manuals-wrap');
       if (compWrap) compWrap.classList.toggle('hidden', track !== 'compliance');
       if (itWrap) itWrap.classList.toggle('hidden', track !== 'it-policies');
+      if (manWrap) manWrap.classList.toggle('hidden', track !== 'it-manuals');
       renderItPoliciesPanel();
+      renderItManualsPanel();
       renderItBasketBar();
     }
 
     function selectItDomain(dom) {
       currentItDomain = dom;
+      showAllItPolicies = false;
       renderItPoliciesPanel();
     }
 
     function selectItType(tp) {
       currentItType = tp;
+      showAllItPolicies = false;
       renderItPoliciesPanel();
     }
 
@@ -2503,21 +2564,35 @@
       renderItPoliciesPanel();
     }
 
+    function toggleShowAllItPolicies() {
+      showAllItPolicies = !showAllItPolicies;
+      renderItPoliciesPanel();
+    }
+
+    function selectManualCat(cat) {
+      currentManualCat = cat;
+      showAllItManuals = false;
+      renderItManualsPanel();
+    }
+
+    function toggleShowAllItManuals() {
+      showAllItManuals = !showAllItManuals;
+      renderItManualsPanel();
+    }
+
     function toggleItPolicySelect(id) {
       if (selectedItPolicies.has(id)) selectedItPolicies.delete(id);
       else selectedItPolicies.add(id);
       renderItPoliciesPanel();
+      renderItManualsPanel();
       renderItBasketBar();
     }
 
     function selectVisibleItPolicies() {
       const list = getFilteredItPolicies();
       const allSelected = list.length > 0 && list.every(d => selectedItPolicies.has(d.id));
-      if (allSelected) {
-        list.forEach(d => selectedItPolicies.delete(d.id));
-      } else {
-        list.forEach(d => selectedItPolicies.add(d.id));
-      }
+      if (allSelected) list.forEach(d => selectedItPolicies.delete(d.id));
+      else list.forEach(d => selectedItPolicies.add(d.id));
       renderItPoliciesPanel();
       renderItBasketBar();
     }
@@ -2525,6 +2600,7 @@
     function clearItBasket() {
       selectedItPolicies.clear();
       renderItPoliciesPanel();
+      renderItManualsPanel();
       renderItBasketBar();
     }
 
@@ -2539,45 +2615,206 @@
       });
     }
 
+    function getFilteredItManuals() {
+      if (!window.getItManuals) return [];
+      const q = ((document.getElementById('doc-search') && document.getElementById('doc-search').value) || '').trim().toLowerCase();
+      return window.getItManuals(currentLang).filter(m => {
+        if (currentManualCat !== 'all' && m.cat !== currentManualCat) return false;
+        if (q && !(m.id + ' ' + m.title + ' ' + m.summary + ' ' + m.appTag + ' ' + m.catLabel).toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function getManualIconSvg(iconName) {
+      const icons = {
+        grid: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>',
+        mail: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>',
+        shield: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>',
+        laptop: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>',
+        wifi: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>',
+        cloud: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>',
+        help: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>'
+      };
+      return `<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">${icons[iconName] || icons.grid}</svg>`;
+    }
+
     function renderLibraryTrackSwitcher() {
       const el = document.getElementById('library-track-switcher');
       if (!el) return;
       const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
-      const isA = currentLibraryTrack === 'compliance';
-      const isB = currentLibraryTrack === 'it-policies';
-      const activeCard = 'bg-zinc-950 text-white border-zinc-950 dark:bg-white dark:text-zinc-950 dark:border-white shadow-md';
-      const idleCard = 'bg-white text-zinc-900 border-zinc-300 hover:border-teal-600 dark:bg-zinc-900/80 dark:text-zinc-100 dark:border-zinc-700 dark:hover:border-teal-400';
+      const pillars = [
+        {
+          id: 'compliance',
+          img: './assets/images/pillar-compliance-desk.jpg',
+          badge: p('館 A · 監管合規', '馆 A · 监管合规', 'PILLAR A · REGULATORY', '館A · 規制準拠'),
+          count: p('4 國 · 24 份', '4 国 · 24 份', '4 Countries · 24', '4法域 · 24文書'),
+          title: p('各國資訊安全與內控合規庫', '各国信息安全与内控合规库', 'Country Cybersecurity Compliance', '各国 情報セキュリティ規制庫'),
+          audience: p('給合規官與安全負責人 · HKMA / MAS / NFRA / BNM', '给合规官与安全负责人 · HKMA / MAS / NFRA / BNM', 'For CISOs & Compliance · HKMA / MAS / NFRA / BNM', 'CISO・コンプライアンス部門向け')
+        },
+        {
+          id: 'it-policies',
+          img: './assets/images/pillar-it-governance.jpg',
+          badge: p('館 B · IT 治理制度', '馆 B · IT 治理制度', 'PILLAR B · GOVERNANCE', '館B · IT統制規程'),
+          count: p('34 份 · 4 語原生', '34 份 · 4 语原生', '34 Docs · 4 Native', '34文書 · 4言語'),
+          title: p('企業 IT 管理政策與規範庫', '企业 IT 管理政策与规范库', 'Enterprise IT Policies & SOPs', '企業IT管理ポリシー・SOP庫'),
+          audience: p('給 CIO 與 IT 管理者 · ISO 27001 / ITIL 4 標準', '给 CIO 与 IT 管理者 · ISO 27001 / ITIL 4 标准', 'For CIOs & IT Managers · ISO 27001 / ITIL 4', 'CIO・IT管理部門向け')
+        },
+        {
+          id: 'it-manuals',
+          img: './assets/images/pillar-user-manuals.jpg',
+          badge: p('館 C · 員工使用手冊', '馆 C · 员工使用手册', 'PILLAR C · END-USER', '館C · 社員向け手順書'),
+          count: p('36 篇 · 圖解上手', '36 篇 · 图解上手', '36 Guides · 4 Native', '36ガイド · 図解'),
+          title: p('企業 IT 系統使用手冊庫', '企业 IT 系统使用手册库', 'Employee IT System User Manuals', '社員向け ITシステム使用マニュアル'),
+          audience: p('給全體員工與新入職同事 · 3 分鐘圖解教學', '给全体员工与新入职同事 · 3 分钟图解教学', 'For Everyday Staff & New Hires · 3-Min Walkthroughs', '全社員・新入社員向け 簡単ガイド')
+        }
+      ];
 
-      el.innerHTML = `
-        <button type="button" onclick="selectLibraryTrack('compliance')" class="text-left rounded-xl p-4 border-2 transition flex items-start justify-between gap-3 ${isA ? activeCard : idleCard}">
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 text-[10px] font-bold rounded ${isA ? 'bg-teal-600 text-white dark:bg-teal-900 dark:text-teal-200' : 'bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300 border border-teal-200 dark:border-teal-800'}">${p('館 A · 國家監管合規', '馆 A · 国家监管合规', 'LIBRARY A · REGULATORY', '館A · 各国規制準拠')}</span>
-              <span class="text-[11px] font-mono opacity-80">${p('4 國 · 24 份', '4 国 · 24 份', '4 Countries · 24 Docs', '4法域 · 24文書')}</span>
+      el.innerHTML = pillars.map(pl => {
+        const active = currentLibraryTrack === pl.id;
+        return `
+          <button type="button" onclick="selectLibraryTrack('${pl.id}')" class="group card-lift text-left rounded-2xl overflow-hidden border-2 transition flex flex-col ${active ? 'border-teal-600 dark:border-teal-400 bg-white dark:bg-zinc-900 ring-2 ring-teal-500/20' : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 hover:border-zinc-400 dark:hover:border-zinc-600'}">
+            <div class="relative h-36 sm:h-40 w-full overflow-hidden">
+              <img src="${pl.img}" alt="${pl.title}" class="w-full h-full object-cover img-zoom-hover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/75 via-zinc-950/15 to-transparent"></div>
+              <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                <span class="px-2.5 py-0.5 text-[10px] font-bold rounded-full backdrop-blur-md ${active ? 'bg-teal-600 text-white' : 'bg-zinc-950/70 text-white border border-white/20'}">${pl.badge}</span>
+              </div>
+              <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white">
+                <span class="text-[11px] font-mono font-semibold bg-zinc-950/60 backdrop-blur-sm px-2 py-0.5 rounded">${pl.count}</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-full ${active ? 'bg-white text-zinc-950' : 'bg-white/20 text-white'}">${active ? p('檢視中 ✓', '查看中 ✓', 'Active ✓', '表示中 ✓') : p('進入 →', '进入 →', 'Open →', '開く →')}</span>
+              </div>
             </div>
-            <div class="text-sm sm:text-base font-bold leading-snug">${p('各國資訊安全與監管內控合規庫', '各国信息安全与监管内控合规库', 'Jurisdiction Cybersecurity & Regulatory Compliance Library', '法域別 情報セキュリティ・規制コンプライアンス庫')}</div>
-            <div class="text-xs opacity-75 leading-relaxed">${p('強綁定香港 HKMA、新加坡 MAS、中國內地 NFRA/CAC、馬來西亞 BNM 法定通報時限與審計包。', '强绑定香港 HKMA、新加坡 MAS、中国内地 NFRA/CAC、马来西亚 BNM 法定通报时限与审计包。', 'Bound to statutory regulator clocks across HKMA, MAS, NFRA/CAC, and BNM RMiT.', 'HKMA・MAS・NFRA/CAC・BNM など各国の法定報告期限に直結した監査対応パック。')}</div>
-          </div>
-          <span class="text-xs font-bold shrink-0 mt-1">${isA ? '●' : '○'}</span>
-        </button>
-
-        <button type="button" onclick="selectLibraryTrack('it-policies')" class="text-left rounded-xl p-4 border-2 transition flex items-start justify-between gap-3 ${isB ? activeCard : idleCard}">
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 text-[10px] font-bold rounded ${isB ? 'bg-teal-600 text-white dark:bg-teal-900 dark:text-teal-200' : 'bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300 border border-teal-200 dark:border-teal-800'}">${p('館 B · 全新企業 IT 治理庫', '馆 B · 全新企业 IT 治理库', 'LIBRARY B · NEW 34-DOC SUITE', '館B · 新設 企業IT統制庫')}</span>
-              <span class="text-[11px] font-mono opacity-80">${p('34 份 × 4 語原生 = 136 頁', '34 份 × 4 语原生 = 136 页', '34 Docs × 4 Native = 136 Pages', '34文書 × 4言語 = 136頁')}</span>
+            <div class="p-4 space-y-1 flex-1">
+              <div class="text-sm sm:text-base font-bold text-zinc-950 dark:text-white leading-snug">${pl.title}</div>
+              <div class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">${pl.audience}</div>
             </div>
-            <div class="text-sm sm:text-base font-bold leading-snug">${p('企業 IT 管理政策、流程與規範庫', '企业 IT 管理政策、流程与规范库', 'Enterprise IT Management Policies, SOPs & Standards Library', '企業IT管理ポリシー・SOP・技術標準ライブラリ')}</div>
-            <div class="text-xs opacity-75 leading-relaxed">${p('涵蓋 6 大 IT 治理域（ISO 27001 / ITIL 4），每份皆備繁/簡/英/日原生全文，支援單份或多選打包填表下載。', '涵盖 6 大 IT 治理域（ISO 27001 / ITIL 4），每份皆备繁/简/英/日原生全文，支持单份或多选打包填表下载。', '6 IT governance domains (ISO 27001 / ITIL 4), 4 native languages each, with multi-select download basket.', '6大ITガバナンス領域（ISO 27001/ITIL 4）を網羅。全4言語ネイティブ対応・複数選択ダウンロード可。')}</div>
-          </div>
-          <span class="text-xs font-bold shrink-0 mt-1">${isB ? '●' : '○'}</span>
-        </button>
-      `;
+          </button>
+        `;
+      }).join('');
 
       const compWrap = document.getElementById('track-compliance-wrap');
       const itWrap = document.getElementById('track-it-policies-wrap');
-      if (compWrap) compWrap.classList.toggle('hidden', !isA);
-      if (itWrap) itWrap.classList.toggle('hidden', !isB);
+      const manWrap = document.getElementById('track-it-manuals-wrap');
+      if (compWrap) compWrap.classList.toggle('hidden', currentLibraryTrack !== 'compliance');
+      if (itWrap) itWrap.classList.toggle('hidden', currentLibraryTrack !== 'it-policies');
+      if (manWrap) manWrap.classList.toggle('hidden', currentLibraryTrack !== 'it-manuals');
+    }
+
+    function renderItManualsPanel() {
+      const wrap = document.getElementById('track-it-manuals-wrap');
+      if (!wrap || !window.getItManuals) return;
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const langKey = currentLang === 'en' ? 'en' : (currentLang === 'zh' ? 'cn' : (currentLang === 'ja' ? 'ja' : 'tw'));
+      const cats = window.IT_MANUAL_CATEGORIES || [];
+      const allManuals = window.getItManuals(currentLang);
+      const filtered = getFilteredItManuals();
+      const visible = showAllItManuals ? filtered : filtered.slice(0, 9);
+
+      const catCounts = {};
+      allManuals.forEach(m => { catCounts[m.cat] = (catCounts[m.cat] || 0) + 1; });
+
+      wrap.innerHTML = `
+        <!-- Warm Human-Centered Track C Visual Banner -->
+        <div class="rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 grid lg:grid-cols-12 items-center">
+          <div class="lg:col-span-4 h-44 lg:h-full overflow-hidden">
+            <img src="./assets/images/pillar-user-manuals.jpg" alt="Enterprise IT User Manuals" class="w-full h-full object-cover" />
+          </div>
+          <div class="lg:col-span-8 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="inline-flex items-center gap-2 text-[11px] font-semibold text-teal-700 dark:text-teal-400">
+                <span class="px-2 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/30">${p('36 篇 × 4 語原生 = 144 頁', '36 篇 × 4 语原生 = 144 页', '36 Guides × 4 Native = 144 Pages', '36ガイド × 4言語 = 144頁')}</span>
+                <span>${p('無 IT 背景也能 3 分鐘輕鬆上手', '无 IT 背景也能 3 分钟轻松上手', 'Friendly 3-Minute Visual Walkthroughs', 'IT知識不要・3分で完了')}</span>
+              </div>
+              <h3 class="text-base sm:text-xl font-bold text-zinc-950 dark:text-white">
+                ${p('企業 IT 系統使用手冊庫（面向全體員工與新入職同事）', '企业 IT 系统使用手册库（面向全体员工与新入职同事）', 'Enterprise IT System User Manuals (For Everyday Staff & New Hires)', '社員向け ITシステム使用マニュアルライブラリ')}
+              </h3>
+              <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
+                ${p('涵蓋 Outlook、Teams、MFA、VPN、Windows/Mac、會議室投屏與自助報修。點開即可免費圖文閱讀，或勾選多篇／全套填表下載含企業 Logo 之可編輯手冊。', '涵盖 Outlook、Teams、MFA、VPN、Windows/Mac、会议室投屏与自助报修。点开即可免费图文阅读，或勾选多篇／全套填表下载含企业 Logo 之可编辑手册。', 'Covers Outlook, Teams, MFA, VPN, Windows/Mac, meeting rooms, and IT helpdesk. Read illustrated steps online or request editable branded DOCX/PDF packs via our form.', 'Outlook、Teams、MFA、VPN、PC設定、会議室投影を網羅。オンライン図解閲覧および編集可能版のフォーム申請に対応。')}
+              </p>
+            </div>
+            <button onclick="openDownloadModal('IT-MAN-ALL-36')" class="h-10 px-4 rounded-xl text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition shrink-0 shadow-sm">
+              ${p('填表下載全套 36 篇手冊', '填表下载全套 36 篇手册', 'Request All 36 Manuals', '全36冊セット申請')}
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 Visual App Category Pills with Icons -->
+        <div class="flex flex-nowrap md:flex-wrap items-center gap-2 pb-1 overflow-x-auto no-scrollbar snap-x">
+          ${cats.map(c => {
+            const act = currentManualCat === c.id;
+            const cnt = c.id === 'all' ? allManuals.length : (catCounts[c.id] || 0);
+            const cls = act
+              ? 'bg-zinc-950 text-white border-zinc-950 dark:bg-white dark:text-zinc-950 dark:border-white font-semibold shadow-xs'
+              : 'bg-white text-zinc-800 border-zinc-200 hover:border-teal-500 dark:bg-zinc-900 dark:text-zinc-200 dark:border-zinc-800 font-medium';
+            const pill = act ? 'bg-teal-600 text-white dark:bg-teal-900 dark:text-teal-200' : 'bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300';
+            return `
+              <button type="button" onclick="selectManualCat('${c.id}')" class="shrink-0 snap-start min-h-[42px] px-3.5 py-2 rounded-xl border text-xs flex items-center gap-2 transition ${cls}">
+                ${getManualIconSvg(c.icon)}
+                <span>${c[langKey]}</span>
+                <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded-md ${pill}">${cnt}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Airy 3-Column Visual User Manual Cards -->
+        ${visible.length === 0
+          ? `<div class="surface-card rounded-2xl p-10 text-center text-sm text-zinc-500">${p('找不到符合條件的使用手冊，請嘗試切換分類。', '找不到符合条件的使用手册，请尝试切换分类。', 'No matching user manuals found.', '該当するマニュアルが見つかりません。')}</div>`
+          : `
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${visible.map(m => {
+                const checked = selectedItPolicies.has(m.id);
+                const catObj = cats.find(c => c.id === m.cat) || cats[0];
+                return `
+                  <article class="card-lift rounded-2xl p-5 bg-white dark:bg-zinc-950 border ${checked ? 'border-teal-600 ring-2 ring-teal-500/20' : 'border-zinc-200/90 dark:border-zinc-800'} flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                          <span class="w-9 h-9 rounded-xl bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20 inline-flex items-center justify-center shrink-0">
+                            ${getManualIconSvg(catObj.icon)}
+                          </span>
+                          <div>
+                            <div class="text-[11px] font-semibold text-teal-700 dark:text-teal-400">${m.appTag}</div>
+                            <div class="text-[10px] text-zinc-500">${m.id} · ${p(m.readMins + ' 分鐘上手', m.readMins + ' 分钟上手', m.readMins + ' min read', '約' + m.readMins + '分')}</div>
+                          </div>
+                        </div>
+                        <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-500 cursor-pointer select-none">
+                          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleItPolicySelect('${m.id}')" class="accent-teal-600 w-4 h-4 rounded cursor-pointer" />
+                          <span>${p('打包', '打包', 'Pack', '選択')}</span>
+                        </label>
+                      </div>
+
+                      <h4 class="text-sm sm:text-base font-bold text-zinc-950 dark:text-white leading-snug">
+                        <button onclick="openReader('${m.id}')" class="text-left hover:text-teal-700 dark:hover:text-teal-400 transition">${m.title}</button>
+                      </h4>
+                      <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-2">${m.summary}</p>
+                    </div>
+
+                    <div class="pt-3.5 border-t border-zinc-100 dark:border-zinc-800/80 grid grid-cols-2 gap-2.5">
+                      <button onclick="openReader('${m.id}')" class="h-9 px-3 rounded-lg text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition">
+                        ${p('圖文閱讀', '图文阅读', 'Read Guide', '図解を読む')}
+                      </button>
+                      <button onclick="openDownloadModal('${m.id}')" class="h-9 px-3 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-teal-600 dark:hover:border-teal-400 transition">
+                        ${p('填表下載', '填表下载', 'Download', '申請DL')}
+                      </button>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `
+        }
+
+        ${filtered.length > 9 ? `
+          <div class="text-center pt-2">
+            <button type="button" onclick="toggleShowAllItManuals()" class="h-10 px-6 rounded-xl text-xs font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white hover:border-teal-600 dark:hover:border-teal-400 transition">
+              ${showAllItManuals
+                ? p('收起至前 9 篇手冊 ↑', '收起至前 9 篇手册 ↑', 'Show Fewer Guides ↑', '最初の9件に戻す ↑')
+                : p(`展開檢視全部 ${filtered.length} 篇使用手冊（尚有 ${filtered.length - 9} 篇）↓`, `展开查看全部 ${filtered.length} 篇使用手册（尚有 ${filtered.length - 9} 篇）↓`, `Show All ${filtered.length} User Manuals (+${filtered.length - 9} more) ↓`, `全${filtered.length}件のマニュアルを表示（残り${filtered.length - 9}件）↓`)}
+            </button>
+          </div>
+        ` : ''}
+      `;
     }
 
     function renderItPoliciesPanel() {
@@ -2588,6 +2825,7 @@
       const domains = window.IT_POLICY_DOMAINS || [];
       const types = window.IT_POLICY_TYPES || {};
       const filtered = getFilteredItPolicies();
+      const visible = showAllItPolicies ? filtered : filtered.slice(0, 10);
       const allVisSelected = filtered.length > 0 && filtered.every(d => selectedItPolicies.has(d.id));
 
       const domainCounts = {};
@@ -2606,7 +2844,7 @@
         ? `<div class="surface-card rounded-xl p-10 text-center text-sm text-zinc-500">${p('查無符合條件的企業 IT 管理文件，請嘗試切換領域或清除關鍵字。', '查无符合条件的企业 IT 管理文档，请尝试切换领域或清除关键字。', 'No matching IT policy documents found. Try another domain or clear the search filter.', '該当するIT管理文書が見つかりません。領域や検索語を変更してください。')}</div>`
         : (currentItView === 'table'
           ? `
-            <div class="surface-card rounded-xl overflow-hidden">
+            <div class="surface-card rounded-2xl overflow-hidden">
               <div class="hidden md:grid grid-cols-12 gap-3 px-4 py-2.5 bg-zinc-50 dark:bg-zinc-900/90 border-b border-zinc-200 dark:border-zinc-800 text-[11px] font-semibold text-zinc-500">
                 <div class="col-span-1 flex items-center gap-2">
                   <input type="checkbox" ${allVisSelected ? 'checked' : ''} onchange="selectVisibleItPolicies()" class="accent-teal-600 w-3.5 h-3.5 cursor-pointer" title="${p('全選當前列表', '全选当前列表', 'Select all visible', '表示中をすべて選択')}" />
@@ -2618,7 +2856,7 @@
                 <div class="col-span-3 text-right">${p('線上閱讀 / 強制留資下載', '在线阅读 / 强制留资下载', 'Read Online / Gated Download', '閲覧 / フォーム申請')}</div>
               </div>
               <div class="divide-y divide-zinc-200/80 dark:divide-zinc-800/80">
-                ${filtered.map(d => {
+                ${visible.map(d => {
                   const checked = selectedItPolicies.has(d.id);
                   return `
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-3 px-4 py-3.5 items-center hover:bg-zinc-50/80 dark:hover:bg-zinc-900/50 transition ${checked ? 'bg-teal-50/50 dark:bg-teal-950/20' : ''}">
@@ -2645,10 +2883,10 @@
                         </span>
                       </div>
                       <div class="md:col-span-3 flex items-center md:justify-end gap-2 pt-1 md:pt-0">
-                        <button onclick="openReader('${d.id}')" class="flex-1 md:flex-none h-9 md:h-8 px-3 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition">
+                        <button onclick="openReader('${d.id}')" class="flex-1 md:flex-none h-9 md:h-8 px-3 rounded-lg text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition">
                           ${p('線上閱讀', '在线阅读', 'Read Online', '全文閲覧')}
                         </button>
-                        <button onclick="openDownloadModal('${d.id}')" class="flex-1 md:flex-none h-9 md:h-8 px-3 rounded text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-teal-600 dark:hover:border-teal-400 transition">
+                        <button onclick="openDownloadModal('${d.id}')" class="flex-1 md:flex-none h-9 md:h-8 px-3 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-teal-600 dark:hover:border-teal-400 transition">
                           ${p('填表下載', '填表下载', 'Download', '申請DL')}
                         </button>
                       </div>
@@ -2659,11 +2897,11 @@
             </div>
           `
           : `
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              ${filtered.map(d => {
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${visible.map(d => {
                 const checked = selectedItPolicies.has(d.id);
                 return `
-                  <article class="doc-card rounded-xl p-5 flex flex-col justify-between gap-4 ${checked ? 'ring-2 ring-teal-600 dark:ring-teal-400' : ''}">
+                  <article class="doc-card card-lift rounded-2xl p-5 flex flex-col justify-between gap-4 ${checked ? 'ring-2 ring-teal-600 dark:ring-teal-400' : ''}">
                     <div class="space-y-3">
                       <div class="flex items-center justify-between gap-2">
                         <label class="inline-flex items-center gap-2 cursor-pointer">
@@ -2683,8 +2921,8 @@
                       </div>
                     </div>
                     <div class="pt-3.5 border-t border-zinc-200 dark:border-zinc-800 grid grid-cols-2 gap-2">
-                      <button onclick="openReader('${d.id}')" class="h-9 px-3 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition">${p('線上閱讀', '在线阅读', 'Read Online', '全文閲覧')}</button>
-                      <button onclick="openDownloadModal('${d.id}')" class="h-9 px-3 rounded text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-teal-600 transition">${p('填表下載', '填表下载', 'Download', '申請DL')}</button>
+                      <button onclick="openReader('${d.id}')" class="h-9 px-3 rounded-lg text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition">${p('線上閱讀', '在线阅读', 'Read Online', '全文閲覧')}</button>
+                      <button onclick="openDownloadModal('${d.id}')" class="h-9 px-3 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-teal-600 transition">${p('填表下載', '填表下载', 'Download', '申請DL')}</button>
                     </div>
                   </article>
                 `;
@@ -2693,23 +2931,26 @@
           `);
 
       wrap.innerHTML = `
-        <!-- Track B Executive Banner -->
-        <div class="surface-elevated rounded-xl p-4 sm:p-5 space-y-4">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <!-- Track B Visual Executive Banner -->
+        <div class="rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 grid lg:grid-cols-12 items-center">
+          <div class="lg:col-span-4 h-40 lg:h-full overflow-hidden">
+            <img src="./assets/images/pillar-it-governance.jpg" alt="Enterprise IT Governance Policies" class="w-full h-full object-cover" />
+          </div>
+          <div class="lg:col-span-8 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                <span class="px-2 py-0.5 rounded bg-teal-600 text-white">${p('全四語原生全文 · 136 個 SEO/GEO 頁面', '全四语原生全文 · 136 个 SEO/GEO 页面', '4-LANGUAGE NATIVE · 136 SEO/GEO PAGES', '4言語ネイティブ · 全136ページ')}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">${p('34 份 × 4 語原生 = 136 頁', '34 份 × 4 语原生 = 136 页', '34 Docs × 4 Native = 136 Pages', '34文書 × 4言語 = 136頁')}</span>
                 <span class="text-zinc-500 font-mono">/resources/it-policies/</span>
               </div>
-              <h3 class="text-base sm:text-lg font-bold text-zinc-950 dark:text-white">
-                ${p('企業 IT 管理政策、流程與規範庫（34 份標準範本 · 適用 ISO 27001 / ITIL 4 / COBIT）', '企业 IT 管理政策、流程与规范库（34 份标准模板 · 适用 ISO 27001 / ITIL 4 / COBIT）', 'Enterprise IT Management Policies, SOPs & Governance Standards (34 Native Templates)', '企業IT管理ポリシー・SOP・技術標準ライブラリ（全34テンプレート）')}
+              <h3 class="text-base sm:text-xl font-bold text-zinc-950 dark:text-white">
+                ${p('企業 IT 管理政策、流程與規範庫（ISO 27001 / ITIL 4）', '企业 IT 管理政策、流程与规范库（ISO 27001 / ITIL 4）', 'Enterprise IT Management Policies, SOPs & Governance Standards', '企業IT管理ポリシー・SOP・技術標準ライブラリ')}
               </h3>
-              <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
-                ${p('支援免費線上查閱全四語原文；可單獨填表下載，亦可勾選多份或一鍵申請全套 34 份可編輯 Word / PDF 合集（所有下載均須填妥人員表單後方可領取）。', '支持免费在线查阅全四语原文；可单独填表下载，亦可勾选多份或一键申请全套 34 份可编辑 Word / PDF 合集（所有下载均须填妥人员表单后方可领取）。', 'Read every policy online in all 4 native languages. Download individual templates, build a multi-select bundle, or request the full 34-document editable Word/PDF suite via our mandatory contact form.', '全4言語でオンライン無料閲覧が可能。単体申請、複数選択による一括パック申請、または全34文書セットのいずれもフォーム入力後にダウンロード可能です。')}
+              <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
+                ${p('支援免費線上查閱全四語原文；可單獨填表下載，亦可勾選多份或一鍵申請全套 34 份可編輯 Word / PDF 合集。', '支持免费在线查阅全四语原文；可单独填表下载，亦可勾选多份或一键申请全套 34 份可编辑 Word / PDF 合集。', 'Read every policy online in all 4 native languages, or request individual templates / full 34-doc editable Word & PDF suite via our form.', '全4言語でオンライン無料閲覧が可能。単体・複数選択・全34文書セットのいずれもフォーム入力後にダウンロードできます。')}
               </p>
             </div>
-            <button onclick="openDownloadModal('IT-POL-ALL-34')" class="h-10 px-4 rounded-lg text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition shrink-0 shadow-sm">
-              ${p('一鍵申請全套 34 份合集（填表下載）', '一键申请全套 34 份合集（填表下载）', 'Request All 34 Policies Suite (Form)', '全34文書セット一括申請')}
+            <button onclick="openDownloadModal('IT-POL-ALL-34')" class="h-10 px-4 rounded-xl text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition shrink-0 shadow-sm">
+              ${p('填表下載全套 34 份合集', '填表下载全套 34 份合集', 'Request All 34 Policies', '全34文書一括申請')}
             </button>
           </div>
         </div>
@@ -2726,7 +2967,7 @@
               ? 'bg-teal-600 text-white dark:bg-teal-900 dark:text-teal-200'
               : 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300';
             return `
-              <button type="button" onclick="selectItDomain('${dom.id}')" class="shrink-0 snap-start min-h-[40px] px-3.5 py-2 rounded-lg border text-xs flex items-center gap-2 transition ${cls}">
+              <button type="button" onclick="selectItDomain('${dom.id}')" class="shrink-0 snap-start min-h-[40px] px-3.5 py-2 rounded-xl border text-xs flex items-center gap-2 transition ${cls}">
                 <span>${dom[langKey].replace(/\s*\(\d+\)$/, '')}</span>
                 <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded ${pill}">${cnt}</span>
               </button>
@@ -2739,9 +2980,9 @@
           <div class="flex flex-wrap items-center gap-1.5">
             ${['all', 'policy', 'sop', 'standard', 'checklist'].map(tp => {
               const act = currentItType === tp;
-              return `<button type="button" onclick="selectItType('${tp}')" class="px-2.5 py-1.5 rounded-md text-[11px] border transition ${act ? 'bg-teal-600 text-white border-teal-600 font-semibold' : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700 hover:border-zinc-500'}">${types[tp][langKey]}</button>`;
+              return `<button type="button" onclick="selectItType('${tp}')" class="px-2.5 py-1.5 rounded-lg text-[11px] border transition ${act ? 'bg-teal-600 text-white border-teal-600 font-semibold' : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700 hover:border-zinc-500'}">${types[tp][langKey]}</button>`;
             }).join('')}
-            <span class="text-[11px] text-zinc-500 ml-1">${p(`顯示 ${filtered.length} / 34 份`, `显示 ${filtered.length} / 34 份`, `Showing ${filtered.length} of 34`, `${filtered.length} / 34 件を表示`)}</span>
+            <span class="text-[11px] text-zinc-500 ml-1">${p(`顯示 ${visible.length} / ${filtered.length} 份`, `显示 ${visible.length} / ${filtered.length} 份`, `Showing ${visible.length} of ${filtered.length}`, `${visible.length} / ${filtered.length} 件を表示`)}</span>
           </div>
 
           <div class="flex items-center gap-2">
@@ -2755,8 +2996,18 @@
           </div>
         </div>
 
-        <!-- 34-Document Listing (Dense Table OR Cards) -->
+        <!-- 34-Document Listing (Paginated 10 by default for clean breathing room) -->
         ${rowsHtml}
+
+        ${filtered.length > 10 ? `
+          <div class="text-center pt-2">
+            <button type="button" onclick="toggleShowAllItPolicies()" class="h-10 px-6 rounded-xl text-xs font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white hover:border-teal-600 dark:hover:border-teal-400 transition">
+              ${showAllItPolicies
+                ? p('收起至前 10 份文件 ↑', '收起至前 10 份文档 ↑', 'Show Fewer Policies ↑', '最初の10件に戻す ↑')
+                : p(`展開檢視全部 ${filtered.length} 份政策與規範（尚有 ${filtered.length - 10} 份）↓`, `展开查看全部 ${filtered.length} 份政策与规范（尚有 ${filtered.length - 10} 份）↓`, `Show All ${filtered.length} IT Policies (+${filtered.length - 10} more) ↓`, `全${filtered.length}件の規程を表示（残り${filtered.length - 10}件）↓`)}
+            </button>
+          </div>
+        ` : ''}
       `;
     }
 
@@ -2773,11 +3024,11 @@
       const previewList = ids.slice(0, 4).join(', ') + (ids.length > 4 ? ` +${ids.length - 4}` : '');
       bar.classList.remove('hidden');
       bar.innerHTML = `
-        <div class="rounded-xl bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 border border-zinc-700 dark:border-zinc-300 shadow-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="panel-fade-in rounded-2xl bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 border border-zinc-700 dark:border-zinc-300 shadow-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
             <span class="px-2.5 py-1 rounded-lg bg-teal-600 text-white font-mono text-xs font-bold shrink-0">${ids.length}</span>
             <div class="min-w-0">
-              <div class="text-xs font-bold">${p(`已勾選 ${ids.length} 份企業 IT 管理文件（準備打包申請）`, `已勾选 ${ids.length} 份企业 IT 管理文档（准备打包申请）`, `${ids.length} Enterprise IT Policies Selected`, `${ids.length} 件のIT管理文書を選択中`)}</div>
+              <div class="text-xs font-bold">${p(`已勾選 ${ids.length} 份文件（準備統一填表打包下載）`, `已勾选 ${ids.length} 份文档（准备统一填表打包下载）`, `${ids.length} Documents Selected for Bundle`, `${ids.length} 件の文書を選択中`)}</div>
               <div class="text-[11px] font-mono opacity-75 truncate">${previewList}</div>
             </div>
           </div>
@@ -2801,7 +3052,7 @@
 
     function isNativeDocLocale(docId, lang) {
       if (!docId) return false;
-      if (docId.startsWith('IT-POL-')) return true; // All 34 IT Policies are 4-language native!
+      if (docId.startsWith('IT-POL-') || docId.startsWith('IT-MAN-')) return true; // All 34 Policies + 36 User Manuals are 4-language native!
       if (docId.includes('-CN-')) return lang === 'zh' || lang === 'zh-tw';
       return lang === 'en';
     }
@@ -2810,6 +3061,9 @@
       if (!docId) return null;
       if (docId.startsWith('IT-POL-') && window.getItPolicyFullDoc) {
         return window.getItPolicyFullDoc(docId, lang);
+      }
+      if (docId.startsWith('IT-MAN-') && window.getItManualFullDoc) {
+        return window.getItManualFullDoc(docId, lang);
       }
       if (!window.HK_FULL_DOCS) return null;
       if (docId.includes('-CN-') && lang === 'zh-tw' && window.HK_FULL_DOCS[docId + '__zh-tw']) {
@@ -3111,17 +3365,21 @@
 
     function renderPricing() {
       const p = UI[currentLang].pricing;
+      const pL = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
       const currs = ['HKD', 'USD', 'SGD', 'CNY', 'JPY'];
       document.getElementById('pricing-container').innerHTML = `
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div class="space-y-2.5 max-w-2xl">
-            <div class="text-[11px] font-semibold tracking-wider text-zinc-500">${p.eyebrow}</div>
+        <div class="rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 grid lg:grid-cols-12 items-center">
+          <div class="lg:col-span-5 h-52 lg:h-full overflow-hidden group">
+            <img src="./assets/images/bespoke-workshop-team.jpg" alt="Brocent On-Site Discovery & Bespoke Documentation Advisory" class="w-full h-full object-cover img-zoom-hover" />
+          </div>
+          <div class="lg:col-span-7 p-6 sm:p-8 space-y-4">
+            <div class="text-[11px] font-semibold tracking-wider text-teal-700 dark:text-teal-400">${p.eyebrow}</div>
             <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white">${p.title}</h2>
             <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">${p.desc}</p>
-          </div>
-          <div class="flex flex-col sm:items-end gap-1.5">
-            <div class="text-[11px] text-zinc-500">${p.currLbl}</div>
-            <div class="flex flex-wrap gap-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+              <div class="text-xs text-zinc-500">${pL('涵蓋現場調研訪談、系統盤點與專屬客製化交付', '涵盖现场调研访谈、系统盘点与专属定制化交付', 'Includes on-site discovery workshops, asset review & tailored delivery', '現地ヒアリング調査・構成把握・カスタム規程納品込み')}</div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] text-zinc-500 mr-1">${p.currLbl}</span>
               ${currs.map(c => `<button onclick="setCurrency('${c}')" data-curr-pill="${c}" class="px-3 py-1.5 rounded text-xs font-mono transition ${currentCurrency === c ? 'font-semibold border border-zinc-900 dark:border-white bg-zinc-950 text-white dark:bg-white dark:text-zinc-950' : 'border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-zinc-500'}">${c}</button>`).join('')}
             </div>
           </div>
@@ -3406,24 +3664,64 @@
       }));
     }
 
+    function buildItManualReaderDocs(lang) {
+      if (!window.getItManuals) return [];
+      const p = (tw, cn, en, ja) => lang === 'en' ? en : (lang === 'zh' ? cn : (lang === 'ja' ? ja : tw));
+      return window.getItManuals(lang).map(m => ({
+        id: m.id,
+        version: 'v1.0',
+        category: m.appTag,
+        catColor: 'text-teal-700 dark:text-teal-400',
+        title: m.title,
+        subtitle: `${m.catLabel} · ${p('圖解步驟教學 · 繁／簡／英／日四語原生', '图解步骤教学 · 繁／简／英／日四语原生', 'Illustrated Step-by-Step Guide · 4 Native Languages', '図解ステップガイド · 4言語ネイティブ対応')}`,
+        summary: m.summary,
+        standards: [m.appTag, m.levelLabel],
+        readMins: m.readMins,
+        metaLen: p(`${m.readMins} 分鐘輕鬆上手`, `${m.readMins} 分钟轻松上手`, `${m.readMins}-Min Quickstart`, `約${m.readMins}分で習得`),
+        metaApp: p('附高解析圖解 PDF 列印版', '附高解析图解 PDF 打印版', 'Includes Print-Ready Visual PDF', '印刷用図解PDF付'),
+        l1: p('全體企業員工與新入職同事（無須 IT 背景）', '全体企业员工与新入职同事（无须 IT 背景）', 'All employees & new hires (no IT background required)', '全社員・新入社員（IT専門知識不要）'),
+        l2: `${m.catLabel} · ${m.appTag}`,
+        l3: p('繁／簡／英／日四語同步維護 · 博迅 IT 服務台認證', '繁／简／英／日四语同步维护 · 博迅 IT 服务台认证', '4-Language Native · Verified by Brocent IT Helpdesk', '4言語同期メンテナンス済 · 博迅ITヘルプデスク監修'),
+        kpis: [
+          { k: p('預計學習耗時', '预计学习耗时', 'Estimated Time', '所要時間'), v: p(`${m.readMins} 分鐘`, `${m.readMins} 分钟`, `${m.readMins} Mins`, `約${m.readMins}分`) },
+          { k: p('適用工具', '适用工具', 'Target App', '対象ツール'), v: m.appTag },
+          { k: p('難度分級', '难度分级', 'Difficulty', '難易度'), v: m.levelLabel },
+          { k: p('四語可下載版', '四语可下载版', 'Download Format', '納品形式'), v: 'PDF + DOCX' }
+        ],
+        appendices: [
+          ['GUIDE-01', p('含紅框標註截圖之高解析 PDF 員工操作卡', '含红框标注截图之高解析 PDF 员工操作卡', 'Annotated Screenshot Quick-Reference PDF Card', '画面注釈付き高解像度PDFクイックカード')],
+          ['GUIDE-02', p('可替換貴司 Logo 與內網連結之 Word 原檔', '可替换贵司 Logo 与内网链接之 Word 原档', 'Editable Word Source (Brandable with Company Logo)', '自社Logo差替可能な編集用Word原稿')],
+          ['GUIDE-03', p('新員工入職歡迎包（Day-1 Checklist）檢核單', '新员工入职欢迎包（Day-1 Checklist）检核单', 'New-Hire Day-1 Onboarding Checklist Sheet', '新入社員初日チェックリストシート')]
+        ]
+      }));
+    }
+
     function renderReaderContent(docId) {
       const t = UI[currentLang].reader;
       const rs = getReaderStrings(currentLang);
       const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
       const isItPolicyDoc = docId && docId.startsWith('IT-POL-');
+      const isItManualDoc = docId && docId.startsWith('IT-MAN-');
       const isSgDoc = docId && docId.includes('-SG-');
       const isCnDoc = docId && docId.includes('-CN-');
       const isMyDoc = docId && docId.includes('-MY-');
-      const jurKey = isItPolicyDoc ? 'it' : (isSgDoc ? 'sg' : (isCnDoc ? 'cn' : (isMyDoc ? 'my' : 'hk')));
-      const sgB = isItPolicyDoc
+      const jurKey = (isItPolicyDoc || isItManualDoc) ? 'it' : (isSgDoc ? 'sg' : (isCnDoc ? 'cn' : (isMyDoc ? 'my' : 'hk')));
+      const sgB = isItManualDoc
         ? {
-            crumb: p('企業 IT 管理政策與規範庫（34 份）', '企业 IT 管理政策与规范库（34 份）', 'Enterprise IT Policies Library (34 Docs)', '企業IT管理ポリシー庫（全34文書）'),
-            suiteNav: p('切換 34 份企業 IT 管理文件', '切换 34 份企业 IT 管理文档', 'Switch Among 34 Enterprise IT Policies', '34件の企業IT管理文書を切替')
+            crumb: p('企業 IT 系統使用手冊庫（36 篇）', '企业 IT 系统使用手册库（36 篇）', 'Employee IT System User Manuals (36 Guides)', '社員向け ITシステム使用マニュアル（全36冊）'),
+            suiteNav: p('切換 36 篇企業 IT 使用手冊', '切换 36 篇企业 IT 使用手册', 'Switch Among 36 IT User Manuals', '36件のIT使用マニュアルを切替')
           }
-        : (isSgDoc ? getSgBanner(currentLang) : (isCnDoc ? getCnBanner(currentLang) : (isMyDoc ? getMyBanner(currentLang) : null)));
-      const docs = isItPolicyDoc
-        ? buildItPolicyReaderDocs(currentLang)
-        : (isSgDoc ? getSgDocs(currentLang) : (isCnDoc ? getCnDocs(currentLang) : (isMyDoc ? getMyDocs(currentLang) : getHkDocs(currentLang))));
+        : (isItPolicyDoc
+          ? {
+              crumb: p('企業 IT 管理政策與規範庫（34 份）', '企业 IT 管理政策与规范库（34 份）', 'Enterprise IT Policies Library (34 Docs)', '企業IT管理ポリシー庫（全34文書）'),
+              suiteNav: p('切換 34 份企業 IT 管理文件', '切换 34 份企业 IT 管理文档', 'Switch Among 34 Enterprise IT Policies', '34件の企業IT管理文書を切替')
+            }
+          : (isSgDoc ? getSgBanner(currentLang) : (isCnDoc ? getCnBanner(currentLang) : (isMyDoc ? getMyBanner(currentLang) : null))));
+      const docs = isItManualDoc
+        ? buildItManualReaderDocs(currentLang)
+        : (isItPolicyDoc
+          ? buildItPolicyReaderDocs(currentLang)
+          : (isSgDoc ? getSgDocs(currentLang) : (isCnDoc ? getCnDocs(currentLang) : (isMyDoc ? getMyDocs(currentLang) : getHkDocs(currentLang)))));
       const idx = docs.findIndex(d => d.id === docId);
       const doc = docs[idx >= 0 ? idx : 0];
       const nativeMode = isNativeDocLocale(doc.id, currentLang);
@@ -3456,11 +3754,13 @@
       const mobSel = document.getElementById('rv-mobile-doc-select');
       if (mobSel) mobSel.innerHTML = opts;
 
-      const wordLabel = isItPolicyDoc
-        ? p(`四語原生同步全文 · 分 ${chapters.length} 章（切換頂部語言即刻檢視對應母語正文）`, `四语原生同步全文 · 分 ${chapters.length} 章（切换顶部语言即刻查看对应母语正文）`, `4-Language Native Full Text · ${chapters.length} Chapters`, `4言語ネイティブ完全版 · 全${chapters.length}章`)
-        : (isCnDoc
-          ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・OpenCC 繁體無刪節全文`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・官方簡體無刪節全文`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} chars · Official Chinese Source`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 文字・中国語公式原典`)
-          : p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 詞・分 ${chapters.length} 章`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 词・分 ${chapters.length} 章`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · ${chapters.length} Chapters`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 語・全 ${chapters.length} 章`));
+      const wordLabel = isItManualDoc
+        ? p(`圖解步驟教學 · 四語原生同步（約 ${doc.readMins} 分鐘完成）`, `图解步骤教学 · 四语原生同步（约 ${doc.readMins} 分钟完成）`, `Illustrated Step-by-Step Guide · 4 Native Languages`, `図解ステップガイド · 4言語ネイティブ対応`)
+        : (isItPolicyDoc
+          ? p(`四語原生同步全文 · 分 ${chapters.length} 章（切換頂部語言即刻檢視對應母語正文）`, `四语原生同步全文 · 分 ${chapters.length} 章（切换顶部语言即刻查看对应母语正文）`, `4-Language Native Full Text · ${chapters.length} Chapters`, `4言語ネイティブ完全版 · 全${chapters.length}章`)
+          : (isCnDoc
+            ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・OpenCC 繁體無刪節全文`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・官方簡體無刪節全文`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} chars · Official Chinese Source`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 文字・中国語公式原典`)
+            : p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 詞・分 ${chapters.length} 章`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 词・分 ${chapters.length} 章`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · ${chapters.length} Chapters`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 語・全 ${chapters.length} 章`)));
 
       const fullBadge = nativeMode
         ? p(`100% 無刪節官方全文（${wordLabel}）`, `100% 无删节官方全文（${wordLabel}）`, `100% Unabridged Official Full Text (${wordLabel})`, `100% 公式完全版全文（${wordLabel}）`)
@@ -3897,6 +4197,10 @@
         renderItPoliciesPanel();
         return;
       }
+      if (currentLibraryTrack === 'it-manuals') {
+        renderItManualsPanel();
+        return;
+      }
       if (currentJur !== 'hk' && currentJur !== 'sg' && currentJur !== 'cn' && currentJur !== 'my') currentJur = 'hk';
       renderJurPanel();
     }
@@ -3913,7 +4217,9 @@
       const found = docs.find(d => d.id === code);
       const itPolicies = window.getItPolicies ? window.getItPolicies(currentLang) : [];
       const foundIt = itPolicies.find(d => d.id === code);
-      const isItRequest = Boolean(foundIt) || code === 'IT-POL-BASKET' || code === 'IT-POL-ALL-34';
+      const itManuals = window.getItManuals ? window.getItManuals(currentLang) : [];
+      const foundMan = itManuals.find(m => m.id === code);
+      const isItRequest = Boolean(foundIt) || Boolean(foundMan) || code === 'IT-POL-BASKET' || code === 'IT-POL-ALL-34' || code === 'IT-MAN-ALL-36';
 
       let title = found ? `${found.id} — ${found.title} (${found.version})` : t.btn_download_suite;
       let basketCodes = [];
@@ -3921,12 +4227,18 @@
       if (foundIt) {
         title = `${foundIt.id} — ${foundIt.title} (${foundIt.version})`;
         basketCodes = [foundIt.id];
+      } else if (foundMan) {
+        title = `${foundMan.id} — ${foundMan.title}`;
+        basketCodes = [foundMan.id];
       } else if (code === 'IT-POL-BASKET') {
         basketCodes = Array.from(selectedItPolicies).sort();
-        title = p(`企業 IT 管理文件自選打包合集（共 ${basketCodes.length} 份）`, `企业 IT 管理文档自选打包合集（共 ${basketCodes.length} 份）`, `Selected Enterprise IT Policy Bundle (${basketCodes.length} Docs)`, `企業IT管理文書 選択パック（計${basketCodes.length}件）`);
+        title = p(`企業 IT 文件自選打包合集（共 ${basketCodes.length} 份）`, `企业 IT 文档自选打包合集（共 ${basketCodes.length} 份）`, `Selected Enterprise IT Bundle (${basketCodes.length} Docs)`, `企業IT文書 選択パック（計${basketCodes.length}件）`);
       } else if (code === 'IT-POL-ALL-34') {
         basketCodes = ['IT-POL-001 ~ IT-POL-034 (All 34 Policies · 6 Governance Domains)'];
         title = p('企業 IT 管理政策、流程與規範全套 34 份合集（DOCX / PDF）', '企业 IT 管理政策、流程与规范全套 34 份合集（DOCX / PDF）', 'Complete 34-Document Enterprise IT Governance Policy Suite (DOCX / PDF)', '企業IT管理ポリシー・SOP・標準 全34文書フルセット（DOCX / PDF）');
+      } else if (code === 'IT-MAN-ALL-36') {
+        basketCodes = ['IT-MAN-001 ~ IT-MAN-036 (All 36 Employee IT User Manuals · 6 Categories)'];
+        title = p('企業 IT 系統使用手冊全套 36 篇員工合集（PDF / DOCX）', '企业 IT 系统使用手册全套 36 篇员工合集（PDF / DOCX）', 'Complete 36-Guide Enterprise IT System User Manual Pack (PDF / DOCX)', '社員向け ITシステム使用マニュアル 全36冊セット（PDF / DOCX）');
       } else if (code === 'BESPOKE-CUSTOM') title = t.pricing.customTitle;
       else if (code === 'AUDIT-QUOTE') title = t.pricing.auditTitle;
       else if (code === 'SG-NOTIFY') title = t.sgPanel.title;
