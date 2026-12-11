@@ -260,11 +260,37 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .pb-safe { padding-bottom: max(0.65rem, env(safe-area-inset-bottom)); }
+    #rv-pager-top, #rv-article { scroll-margin-top: 122px; }
+    @keyframes chapterFadeIn {
+      from { opacity: 0.35; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .chapter-turn-anim { animation: chapterFadeIn 0.18s ease-out both; }
+    .editorial-table-wrap {
+      position: relative;
+      background:
+        linear-gradient(to right, var(--bg-surface) 20%, rgba(0,0,0,0)),
+        linear-gradient(to right, rgba(0,0,0,0), var(--bg-surface) 80%) 100% 0,
+        radial-gradient(farthest-side at 0 50%, rgba(0,0,0,0.14), rgba(0,0,0,0)),
+        radial-gradient(farthest-side at 100% 50%, rgba(0,0,0,0.16), rgba(0,0,0,0)) 100% 0;
+      background-repeat: no-repeat;
+      background-size: 28px 100%, 28px 100%, 12px 100%, 12px 100%;
+      background-attachment: local, local, scroll, scroll;
+    }
     @media (max-width: 640px) {
-      input, select, textarea { font-size: 16px !important; }
-      .editorial-table { font-size: 0.78rem; }
-      .editorial-table th, .editorial-table td { padding: 0.5rem 0.6rem; }
-      .editorial-table-wrap { -webkit-overflow-scrolling: touch; }
+      #doc-search,
+      #rv-mobile-search,
+      #rv-mobile-doc-select,
+      #rv-top-ch-select,
+      #download-modal input,
+      #download-modal select,
+      #download-modal textarea { font-size: 16px !important; }
+      .editorial-body { line-height: 1.75; }
+      .editorial-body h2 { font-size: 1.22em; margin-bottom: 0.85rem; }
+      .editorial-body h3 { font-size: 1.04em; margin-top: 1.35rem; }
+      .editorial-table { font-size: 0.78rem; min-width: 560px; }
+      .editorial-table th, .editorial-table td { padding: 0.52rem 0.65rem; }
+      .editorial-table-wrap { -webkit-overflow-scrolling: touch; margin: 0.85rem 0 1.25rem 0; }
     }
     @keyframes slideUpSheet {
       from { transform: translateY(100%); opacity: 0.6; }
@@ -284,9 +310,9 @@
   <!-- TOP NAVIGATION BAR (100% Single-Language Controlled)                  -->
   <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-white/92 dark:bg-[#09090b]/92 border-b border-zinc-200 dark:border-zinc-800/90">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
       <!-- Brand -->
-      <button onclick="exitReader()" class="flex items-center gap-2.5 shrink-0 text-left">
+      <button onclick="exitReader()" class="flex items-center gap-2 shrink-0 text-left">
         <span class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-extrabold text-sm tracking-tight">B</span>
         <span class="font-bold tracking-[0.14em] text-xs sm:text-sm text-zinc-950 dark:text-white">BROCENT</span>
       </button>
@@ -302,15 +328,15 @@
       </nav>
 
       <!-- Utility Controls: Language + Currency + Theme + CTA -->
-      <div class="flex items-center gap-2">
-        <select id="lang-select" aria-label="Language" onchange="setLang(this.value)" class="h-8 px-2 text-xs font-medium rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <select id="lang-select" aria-label="Language" onchange="setLang(this.value)" class="h-8 px-2 text-xs font-medium rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none">
           <option value="zh-tw" selected>繁體中文</option>
           <option value="zh">简体中文</option>
           <option value="en">English</option>
           <option value="ja">日本語</option>
         </select>
 
-        <select id="currency-select" aria-label="Currency" onchange="setCurrency(this.value)" class="h-8 px-2 text-xs font-mono rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none">
+        <select id="currency-select" aria-label="Currency" onchange="setCurrency(this.value)" class="h-8 px-1.5 sm:px-2 text-xs font-mono rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 focus:outline-none">
           <option value="HKD" selected>HKD</option>
           <option value="USD">USD</option>
           <option value="SGD">SGD</option>
@@ -319,11 +345,11 @@
           <option value="EUR">EUR</option>
         </select>
 
-        <button id="theme-toggle" onclick="toggleTheme()" class="h-8 w-8 inline-flex items-center justify-center rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-500 transition text-xs">
+        <button id="theme-toggle" onclick="toggleTheme()" class="h-8 w-8 inline-flex items-center justify-center rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-500 transition text-xs shrink-0">
           <span id="theme-icon">☀</span>
         </button>
 
-        <button onclick="openDownloadModal('BESPOKE-CUSTOM')" class="hidden sm:inline-flex items-center h-8 px-3.5 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition" data-i18n="nav_cta"></button>
+        <button onclick="openDownloadModal('BESPOKE-CUSTOM')" class="hidden sm:inline-flex items-center h-8 px-3.5 rounded-md text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition" data-i18n="nav_cta"></button>
       </div>
     </div>
   </header>
@@ -334,13 +360,13 @@
   <div id="hub-view">
     <!-- Resources Sub-Tab Bar -->
     <div class="border-b border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-[#0c0c0f]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 overflow-x-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
         <div class="flex items-center gap-6 text-xs sm:text-[13px] whitespace-nowrap text-zinc-500 dark:text-zinc-400">
-          <span class="py-3.5 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-default" data-i18n="tab_research"></span>
-          <span class="py-3.5 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-default" data-i18n="tab_insights"></span>
-          <span class="py-3.5 tab-active" data-i18n="tab_downloads"></span>
-          <span class="py-3.5 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-default" data-i18n="tab_tools"></span>
-          <span class="py-3.5 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-default" data-i18n="tab_webinars"></span>
+          <span class="py-3 sm:py-3.5 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-default" data-i18n="tab_research"></span>
+          <span class="py-3 sm:py-3.5 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-default" data-i18n="tab_insights"></span>
+          <span class="py-3 sm:py-3.5 tab-active" data-i18n="tab_downloads"></span>
+          <span class="py-3 sm:py-3.5 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-default" data-i18n="tab_tools"></span>
+          <span class="py-3 sm:py-3.5 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-default" data-i18n="tab_webinars"></span>
         </div>
         <div class="hidden md:flex items-center gap-2 text-[11px] text-zinc-500 shrink-0">
           <span class="inline-block w-1.5 h-1.5 rounded-full bg-teal-500"></span>
@@ -351,27 +377,27 @@
 
     <!-- HERO SECTION (Humanized Visual Editorial Layout) -->
     <section class="border-b border-zinc-200 dark:border-zinc-800/80 bg-gradient-to-b from-zinc-50/80 to-white dark:from-[#0f0f13] dark:to-[#0a0a0c]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
-        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <div class="lg:col-span-7 space-y-5 panel-fade-in">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-14">
+        <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          <div class="lg:col-span-7 space-y-4 sm:space-y-5 panel-fade-in">
             <div class="inline-flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-wider text-teal-700 dark:text-teal-400">
               <span class="w-2 h-2 rounded-full bg-teal-500 pulse-dot"></span>
               <span data-i18n="hero_eyebrow"></span>
               <span class="text-zinc-400 dark:text-zinc-600">／</span>
               <span class="text-zinc-500 dark:text-zinc-400" data-i18n="hero_eyebrow_sub"></span>
             </div>
-            <h1 class="text-2xl sm:text-4xl font-semibold tracking-tight leading-[1.2] text-zinc-950 dark:text-white" data-i18n="hero_title"></h1>
+            <h1 class="text-2xl sm:text-4xl font-semibold tracking-tight leading-[1.22] text-zinc-950 dark:text-white" data-i18n="hero_title"></h1>
             <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed" data-i18n="hero_desc"></p>
 
             <!-- Search + Pricing Anchor -->
-            <div class="pt-1 flex flex-col sm:flex-row gap-3 max-w-2xl">
+            <div class="pt-1 flex flex-col sm:flex-row gap-2.5 sm:gap-3 max-w-2xl">
               <div class="relative flex-1">
                 <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
                 </svg>
                 <input id="doc-search" type="text" oninput="filterAllDocuments()" class="w-full h-11 pl-10 pr-4 text-xs sm:text-sm rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900/90 text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-teal-600 dark:focus:border-teal-400 shadow-xs" />
               </div>
-              <a href="#pricing-extension" class="h-11 px-4 inline-flex items-center justify-center gap-2 rounded-xl text-xs font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 hover:border-teal-600 dark:hover:border-teal-400 transition whitespace-nowrap shadow-xs">
+              <a href="#pricing-extension" class="h-10 sm:h-11 px-4 inline-flex items-center justify-center gap-2 rounded-xl text-xs font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 hover:border-teal-600 dark:hover:border-teal-400 transition whitespace-nowrap shadow-xs">
                 <span data-i18n="hero_price_jump"></span>
                 <span class="font-mono text-teal-700 dark:text-teal-400 js-price" data-hkd="38000">HK$38,000</span>
                 <span>↓</span>
@@ -382,9 +408,9 @@
           <!-- Editorial Human Workplace Photo + Sleek Glass Proof Strip -->
           <div class="lg:col-span-5 panel-fade-in">
             <div class="group relative rounded-2xl overflow-hidden border border-zinc-200/90 dark:border-zinc-800 shadow-xl">
-              <img src="./assets/images/hero-apac-it-team.jpg" alt="Brocent APAC Enterprise IT Advisory Team" class="w-full h-60 sm:h-72 object-cover img-zoom-hover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/85 via-zinc-950/20 to-transparent"></div>
-              <div class="absolute bottom-3 inset-x-3 grid grid-cols-2 sm:grid-cols-4 gap-2" id="hero-stats"></div>
+              <img src="./assets/images/hero-apac-it-team.jpg" alt="Brocent APAC Enterprise IT Advisory Team" class="w-full h-48 sm:h-72 object-cover img-zoom-hover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/88 via-zinc-950/25 to-transparent"></div>
+              <div class="absolute bottom-2.5 sm:bottom-3 inset-x-2.5 sm:inset-x-3 grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2" id="hero-stats"></div>
             </div>
           </div>
         </div>
@@ -392,30 +418,30 @@
     </section>
 
     <!-- MODULE 1: 3-PILLAR ENTERPRISE IT KNOWLEDGE & COMPLIANCE HUB -->
-    <section id="compliance-library" class="py-12 sm:py-16 border-b border-zinc-200 dark:border-zinc-800/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div class="space-y-2">
+    <section id="compliance-library" class="py-8 sm:py-16 border-b border-zinc-200 dark:border-zinc-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
+          <div class="space-y-1.5 sm:space-y-2">
             <div class="inline-flex items-center gap-2 text-[11px] font-semibold text-teal-700 dark:text-teal-400">
               <span class="px-2 py-0.5 rounded bg-teal-500/10 border border-teal-500/30" data-i18n="lib_badge"></span>
               <span data-i18n="lib_eyebrow"></span>
             </div>
             <h2 class="text-xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white" data-i18n="lib_title"></h2>
-            <p class="text-sm text-zinc-600 dark:text-zinc-400 max-w-3xl" data-i18n="lib_desc"></p>
+            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-3xl" data-i18n="lib_desc"></p>
           </div>
-          <a href="#pricing-extension" class="h-9 px-4 inline-flex items-center gap-2 rounded-lg text-xs font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white hover:border-teal-600 dark:hover:border-teal-400 transition shrink-0">
+          <a href="#pricing-extension" class="hidden sm:inline-flex h-9 px-4 items-center gap-2 rounded-lg text-xs font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white hover:border-teal-600 dark:hover:border-teal-400 transition shrink-0">
             <span data-i18n="hero_price_jump"></span>
             <span class="font-mono text-teal-700 dark:text-teal-400 js-price" data-hkd="38000">HK$38,000</span>
             <span>↓</span>
           </a>
         </div>
 
-        <!-- 3-PILLAR VISUAL PHOTO TRACK SWITCHER (A: Regulatory Compliance | B: 34 IT Policies | C: 36 IT User Manuals) -->
-        <div id="library-track-switcher" class="grid md:grid-cols-3 gap-5"></div>
+        <!-- 3-PILLAR VISUAL PHOTO TRACK SWITCHER (Compact Horizontal Thumbnails on Mobile, Full Editorial Cards on Desktop) -->
+        <div id="library-track-switcher" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-5"></div>
 
         <!-- TRACK A: JURISDICTION-SPECIFIC REGULATORY COMPLIANCE LIBRARY -->
-        <div id="track-compliance-wrap" class="space-y-8 panel-fade-in">
-          <!-- Cross-Country 4-Jurisdiction Regulatory Comparison Hub (SEO/GEO Pillar) -->
+        <div id="track-compliance-wrap" class="space-y-5 sm:space-y-7 panel-fade-in">
+          <!-- Cross-Country 9-Jurisdiction Regulatory Comparison Hub (Collapsible on Mobile so Country Tabs appear immediately!) -->
           <div id="cross-country-hub-container"></div>
 
           <!-- Jurisdiction Selector Bar (Zero Mixed Language!) -->
@@ -425,26 +451,26 @@
           <div id="jur-panel-container"></div>
         </div>
 
-        <!-- TRACK B: 34 ENTERPRISE IT MANAGEMENT POLICIES, SOPS & STANDARDS (4-LANGUAGE NATIVE) -->
-        <div id="track-it-policies-wrap" class="hidden space-y-6 panel-fade-in"></div>
+        <!-- TRACK B: 34 ENTERPRISE IT MANAGEMENT POLICIES, SOPS & STANDARDS -->
+        <div id="track-it-policies-wrap" class="hidden space-y-5 sm:space-y-6 panel-fade-in"></div>
 
-        <!-- TRACK C: 36 ENTERPRISE IT SYSTEM USER MANUALS (4-LANGUAGE NATIVE · ILLUSTRATED GUIDES) -->
-        <div id="track-it-manuals-wrap" class="hidden space-y-6 panel-fade-in"></div>
+        <!-- TRACK C: 43 ENTERPRISE IT SYSTEM USER MANUALS -->
+        <div id="track-it-manuals-wrap" class="hidden space-y-5 sm:space-y-6 panel-fade-in"></div>
       </div>
     </section>
 
     <!-- MODULE 2: EXPANDED PRICING SECTION (HK$38,000 BESPOKE + AUDIT TIERS) -->
-    <section id="pricing-extension" class="py-14 sm:py-18 border-b border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-[#0c0c0f]">
+    <section id="pricing-extension" class="py-12 sm:py-18 border-b border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-[#0c0c0f]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10" id="pricing-container"></div>
     </section>
 
     <!-- MODULE 3: GENERAL DOWNLOADS (UPGRADED EXISTING BROCHURES & GUIDES) -->
-    <section id="general-downloads" class="py-12 sm:py-16 border-b border-zinc-200 dark:border-zinc-800/80">
+    <section id="general-downloads" class="py-10 sm:py-16 border-b border-zinc-200 dark:border-zinc-800/80">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8" id="general-container"></div>
     </section>
 
     <!-- MODULE 4: SEO & GEO ARCHITECTURE BLUEPRINT -->
-    <section id="seo-geo-blueprint" class="py-12 sm:py-16 bg-zinc-50/70 dark:bg-[#0c0c0f]">
+    <section id="seo-geo-blueprint" class="py-10 sm:py-16 bg-zinc-50/70 dark:bg-[#0c0c0f]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6" id="seo-container"></div>
     </section>
 
@@ -457,39 +483,39 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- VIEW B: 99-POINT FULL-PAGE 3-COLUMN EDITORIAL DOCUMENT DETAIL VIEW    -->
+  <!-- VIEW B: 99-POINT FULL-PAGE EDITORIAL DOCUMENT DETAIL VIEW             -->
   <!-- ===================================================================== -->
   <div id="reader-view" class="hidden min-h-screen">
     <!-- Sticky Reader Sub-Header (Breadcrumbs + Tools) -->
-    <div class="sticky top-16 z-30 border-b border-zinc-200 dark:border-zinc-800/90 bg-zinc-50/95 dark:bg-[#0d0d10]/95 backdrop-blur-md">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-3">
+    <div class="sticky top-14 sm:top-16 z-30 border-b border-zinc-200 dark:border-zinc-800/90 bg-zinc-50/95 dark:bg-[#0d0d10]/95 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 h-12 flex items-center justify-between gap-2 sm:gap-3">
         <!-- Left: Back + Breadcrumb -->
-        <div class="flex items-center gap-2 text-xs min-w-0">
-          <button onclick="exitReader()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 hover:border-zinc-500 transition shrink-0 font-medium">
+        <div class="flex items-center gap-1.5 sm:gap-2 text-xs min-w-0">
+          <button onclick="exitReader()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-100 hover:border-zinc-500 transition shrink-0 font-semibold">
             <span>←</span>
             <span data-i18n="reader_back"></span>
           </button>
           <span class="hidden sm:inline text-zinc-400">›</span>
           <span class="hidden sm:inline text-zinc-500 truncate" data-i18n="reader_crumb_hk"></span>
           <span class="text-zinc-400">›</span>
-          <span id="rv-crumb-id" class="font-mono font-bold text-teal-700 dark:text-teal-400 shrink-0">IRP-HK-001</span>
+          <span id="rv-crumb-id" class="font-mono font-bold text-teal-700 dark:text-teal-400 truncate">IRP-HK-001</span>
         </div>
 
         <!-- Right: Font Size + Print/Copy + Download -->
         <div class="flex items-center gap-1.5 shrink-0">
-          <div class="hidden sm:flex items-center border border-zinc-300 dark:border-zinc-700 rounded overflow-hidden">
+          <div class="hidden sm:flex items-center border border-zinc-300 dark:border-zinc-700 rounded-md overflow-hidden">
             <button onclick="adjustFontSize(-1)" title="A-" class="h-7 px-2 text-[11px] font-mono text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800">A-</button>
             <button onclick="adjustFontSize(1)" title="A+" class="h-7 px-2 text-[11px] font-mono text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 border-l border-zinc-300 dark:border-zinc-700">A+</button>
           </div>
-          <button onclick="copyCitationLink()" id="rv-copy-btn" class="hidden md:inline-flex items-center h-7 px-2.5 rounded border border-zinc-300 dark:border-zinc-700 text-[11px] text-zinc-600 dark:text-zinc-300 hover:border-zinc-500 transition" data-i18n="reader_copy_link"></button>
-          <button id="rv-top-dl" class="h-7 px-3 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition" data-i18n="reader_dl_btn"></button>
+          <button onclick="copyCitationLink()" id="rv-copy-btn" class="hidden md:inline-flex items-center h-7 px-2.5 rounded-md border border-zinc-300 dark:border-zinc-700 text-[11px] text-zinc-600 dark:text-zinc-300 hover:border-zinc-500 transition" data-i18n="reader_copy_link"></button>
+          <button id="rv-top-dl" class="h-8 sm:h-7 px-3 rounded-md text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition" data-i18n="reader_dl_btn"></button>
         </div>
       </div>
     </div>
 
     <!-- WIDE 2-COLUMN ENTERPRISE DOCS WORKSPACE (300px Fine-Grained Left Index + ~1040px Fluid Main Canvas) -->
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 pt-5 pb-28 lg:pb-12">
-      <div class="flex flex-col lg:flex-row gap-6 xl:gap-8 items-start">
+    <div class="max-w-[1440px] mx-auto px-3.5 sm:px-6 pt-4 sm:pt-5 pb-28 lg:pb-12">
+      <div class="flex flex-col lg:flex-row gap-5 xl:gap-8 items-start">
 
         <!-- LEFT SIDEBAR (300px): Doc Switcher + In-Doc Search + Fine-Grained Chapter & Sub-Section Index Tree -->
         <aside class="hidden lg:flex flex-col w-[300px] xl:w-[320px] shrink-0 sticky top-32 max-h-[calc(100vh-9rem)] surface-card rounded-xl overflow-hidden">
@@ -523,78 +549,73 @@
         </aside>
 
         <!-- WIDE FLUID MAIN READING CANVAS (~1040px — ZERO TABLE CLIPPING!) -->
-        <main class="flex-1 min-w-0 w-full space-y-6">
-          <!-- Mobile Doc Switcher + Search -->
-          <div class="lg:hidden space-y-2.5">
-            <select id="rv-mobile-doc-select" onchange="openReader(this.value)" class="w-full h-10 px-3 text-xs font-semibold rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white"></select>
-            <div class="relative">
+        <main class="flex-1 min-w-0 w-full space-y-4 sm:space-y-6">
+          <!-- Mobile Doc Switcher + Full-Text Search with Clear & Chapter Jump Chips -->
+          <div class="lg:hidden space-y-2">
+            <select id="rv-mobile-doc-select" onchange="openReader(this.value)" class="w-full h-10 px-3 text-xs font-semibold rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white"></select>
+            <div id="rv-mobile-search-wrap" class="relative">
               <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
-              <input id="rv-mobile-search" type="text" oninput="handleInDocSearch(this.value)" class="w-full h-10 pl-9 pr-8 text-xs rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-teal-500" />
+              <input id="rv-mobile-search" type="text" oninput="handleInDocSearch(this.value)" class="w-full h-10 pl-9 pr-9 text-xs rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-teal-500" />
+              <button id="rv-mobile-search-clear" type="button" onclick="clearInDocSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-zinc-200/80 dark:bg-zinc-800 text-[11px] text-zinc-700 dark:text-zinc-300 items-center justify-center">✕</button>
             </div>
+            <div id="rv-mobile-search-status" class="hidden rounded-xl p-2.5 bg-teal-50/90 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/70 text-xs space-y-1.5"></div>
           </div>
 
+          <!-- Compact Mobile Overview Toggle Bar (Shown on Chapter 2..N on Mobile to declutter reading!) -->
+          <div id="rv-mobile-overview-bar" class="hidden lg:hidden rounded-xl px-3.5 py-2.5 bg-zinc-100/90 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 items-center justify-between gap-2 text-xs"></div>
+
           <!-- Editorial Masthead + Compact Governance Bar -->
-          <div id="rv-masthead" class="space-y-4 pb-5 border-b border-zinc-200 dark:border-zinc-800"></div>
+          <div id="rv-masthead" class="space-y-3.5 sm:space-y-4 pb-4 sm:pb-5 border-b border-zinc-200 dark:border-zinc-800"></div>
 
           <!-- 4 Key Metric Cards -->
-          <div id="rv-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+          <div id="rv-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3"></div>
 
-          <!-- CHAPTER PAGINATION & VIEW-MODE CONTROL BAR -->
-          <div id="rv-pager-top" class="surface-elevated rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3"></div>
+          <!-- CHAPTER PAGINATION & DIRECT CHAPTER SELECTOR BAR -->
+          <div id="rv-pager-top" class="surface-elevated rounded-xl p-2.5 sm:px-4 sm:py-3 space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-2.5"></div>
 
-          <!-- MAIN DOCUMENT CONTENT CANVAS (Full Width for Wide Banking Tables!) -->
-          <article id="rv-article" class="editorial-body surface-card rounded-xl p-5 sm:p-8"></article>
+          <!-- MAIN DOCUMENT CONTENT CANVAS (Optimized Mobile Padding + Wide Table Scroll Shadows) -->
+          <article id="rv-article" class="editorial-body surface-card rounded-xl p-3.5 sm:p-8"></article>
 
           <!-- BOTTOM CHAPTER PAGINATION (Previous Chapter / Next Chapter) -->
-          <div id="rv-chapter-pager" class="grid sm:grid-cols-2 gap-3"></div>
+          <div id="rv-chapter-pager" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3"></div>
 
           <!-- Fillable Appendices Showcase -->
           <div id="rv-appendices" class="space-y-4 pt-2"></div>
 
           <!-- Contextual Conversion Banner -->
-          <div id="rv-cta-banner" class="rounded-xl border-2 border-zinc-900 dark:border-zinc-200 bg-zinc-950 text-white p-6 sm:p-7 space-y-4"></div>
+          <div id="rv-cta-banner" class="rounded-xl border-2 border-zinc-900 dark:border-zinc-200 bg-zinc-950 text-white p-5 sm:p-7 space-y-4"></div>
 
           <!-- Prev / Next Document Navigation -->
-          <div id="rv-prev-next" class="grid sm:grid-cols-2 gap-3 pt-4 border-t border-zinc-200 dark:border-zinc-800"></div>
+          <div id="rv-prev-next" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-4 border-t border-zinc-200 dark:border-zinc-800"></div>
         </main>
       </div>
     </div>
 
     <!-- MOBILE FLOATING BACK-TO-TOP BUTTON (Visible when scrolled > 500px in Reader) -->
-    <button id="mobile-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="lg:hidden fixed right-4 bottom-20 z-30 hidden w-10 h-10 rounded-full shadow-lg bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 border border-zinc-700 dark:border-zinc-300 items-center justify-center text-sm font-bold" aria-label="Back to top">↑</button>
+    <button id="mobile-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="lg:hidden fixed right-3.5 bottom-20 z-30 hidden w-9 h-9 rounded-full shadow-lg bg-zinc-900/90 text-white dark:bg-zinc-100/90 dark:text-zinc-950 border border-zinc-700 dark:border-zinc-300 items-center justify-center text-xs font-bold" aria-label="Back to top">↑</button>
 
-    <!-- MOBILE THUMB-ZONE STICKY BOTTOM READER BAR (99-Pt Mobile UX) -->
-    <div id="mobile-reader-bar" class="lg:hidden fixed bottom-0 inset-x-0 z-40 backdrop-blur-md bg-white/95 dark:bg-[#0d0d10]/95 border-t border-zinc-200 dark:border-zinc-800 px-3 pt-2.5 pb-safe shadow-[0_-8px_24px_rgba(0,0,0,0.18)]">
-      <div class="flex items-center justify-between gap-2 max-w-lg mx-auto">
-        <button onclick="openMobileToc()" class="h-10 px-3 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0">
-          <span>☰</span>
-          <span id="mob-toc-btn-lbl">目錄</span>
-        </button>
-        <div class="flex items-center border border-zinc-300 dark:border-zinc-700 rounded-lg overflow-hidden shrink-0">
-          <button onclick="adjustFontSize(-1)" class="h-10 px-2.5 text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-200 active:bg-zinc-200 dark:active:bg-zinc-800">A-</button>
-          <button onclick="adjustFontSize(1)" class="h-10 px-2.5 text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-200 border-l border-zinc-300 dark:border-zinc-700 active:bg-zinc-200 dark:active:bg-zinc-800">A+</button>
-        </div>
-        <button id="mob-dl-btn" class="flex-1 h-10 px-3 rounded-lg text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 active:opacity-80 transition truncate">
-          申請單份可編輯版
-        </button>
-      </div>
+    <!-- MOBILE THUMB-ZONE STICKY BOTTOM READER & PAGINATION DOCK (99-Pt Mobile UX) -->
+    <div id="mobile-reader-bar" class="lg:hidden fixed bottom-0 inset-x-0 z-40 backdrop-blur-md bg-white/96 dark:bg-[#0d0d10]/96 border-t border-zinc-200 dark:border-zinc-800 px-3 pt-2 pb-safe shadow-[0_-8px_24px_rgba(0,0,0,0.16)]">
+      <div id="mobile-reader-bar-inner" class="flex items-center justify-between gap-2 max-w-lg mx-auto"></div>
     </div>
 
-    <!-- MOBILE BOTTOM-SHEET TOC & GOVERNANCE DRAWER -->
+    <!-- MOBILE BOTTOM-SHEET TOC, TYPOGRAPHY & GOVERNANCE DRAWER -->
     <div id="mobile-toc-sheet" role="dialog" aria-modal="true" aria-labelledby="mob-sheet-title" class="lg:hidden fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-end">
-      <div class="w-full max-h-[82vh] bg-white dark:bg-[#111114] border-t border-zinc-200 dark:border-zinc-800 rounded-t-2xl shadow-2xl flex flex-col sheet-animate">
-        <div class="pt-2.5 pb-3 px-4 border-b border-zinc-200 dark:border-zinc-800 flex flex-col gap-2 shrink-0">
+      <div class="w-full max-h-[84vh] bg-white dark:bg-[#111114] border-t border-zinc-200 dark:border-zinc-800 rounded-t-2xl shadow-2xl flex flex-col sheet-animate">
+        <div class="pt-2.5 pb-3 px-4 border-b border-zinc-200 dark:border-zinc-800 flex flex-col gap-2.5 shrink-0">
           <div class="w-10 h-1 rounded-full bg-zinc-300 dark:bg-zinc-700 mx-auto"></div>
-          <div class="flex items-center justify-between">
-            <span id="mob-sheet-title" class="text-xs font-bold text-zinc-950 dark:text-white">本頁章節目錄與治理資訊</span>
-            <button onclick="closeMobileToc()" class="h-8 w-8 rounded-full inline-flex items-center justify-center bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 text-xs">✕</button>
+          <div class="flex items-center justify-between gap-2">
+            <span id="mob-sheet-title" class="text-xs font-bold text-zinc-950 dark:text-white truncate">本頁章節目錄與治理資訊</span>
+            <button onclick="closeMobileToc()" class="h-8 w-8 rounded-full inline-flex items-center justify-center bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 text-xs shrink-0">✕</button>
           </div>
+          <!-- Quick Mobile Reading Controls inside Drawer (Font Size + View Mode + Single Doc Request) -->
+          <div id="mob-sheet-controls" class="flex flex-wrap items-center justify-between gap-2 pt-0.5"></div>
         </div>
-        <div class="overflow-y-auto p-4 space-y-5 pb-8">
+        <div id="mob-sheet-scroll" class="overflow-y-auto p-3.5 space-y-4 pb-8">
           <nav id="mob-toc-list" class="space-y-1 text-xs"></nav>
-          <div class="pt-4 border-t border-zinc-200 dark:border-zinc-800 space-y-2.5">
+          <div class="pt-3.5 border-t border-zinc-200 dark:border-zinc-800 space-y-2">
             <div id="mob-gov-title" class="text-[11px] font-semibold text-zinc-500"></div>
-            <div id="mob-gov-meta" class="space-y-2 text-xs text-zinc-600 dark:text-zinc-400"></div>
+            <div id="mob-gov-meta" class="space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400"></div>
           </div>
         </div>
       </div>
@@ -2756,21 +2777,28 @@
       el.innerHTML = pillars.map(pl => {
         const active = currentLibraryTrack === pl.id;
         return `
-          <button type="button" onclick="selectLibraryTrack('${pl.id}')" class="group card-lift text-left rounded-2xl overflow-hidden border-2 transition flex flex-col ${active ? 'border-teal-600 dark:border-teal-400 bg-white dark:bg-zinc-900 ring-2 ring-teal-500/20' : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 hover:border-zinc-400 dark:hover:border-zinc-600'}">
-            <div class="relative h-36 sm:h-40 w-full overflow-hidden">
+          <button type="button" onclick="selectLibraryTrack('${pl.id}')" class="group card-lift text-left rounded-2xl overflow-hidden border-2 transition flex flex-row md:flex-col items-center md:items-stretch gap-3.5 md:gap-0 p-3 md:p-0 ${active ? 'border-teal-600 dark:border-teal-400 bg-white dark:bg-zinc-900 ring-2 ring-teal-500/20' : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 hover:border-zinc-400 dark:hover:border-zinc-600'}">
+            <div class="relative w-16 h-16 md:h-40 md:w-full rounded-xl md:rounded-none overflow-hidden shrink-0">
               <img src="${pl.img}" alt="${pl.title}" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom-hover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/75 via-zinc-950/15 to-transparent"></div>
-              <div class="absolute top-3 left-3 flex items-center gap-1.5">
+              <div class="hidden md:block absolute inset-0 bg-gradient-to-t from-zinc-950/75 via-zinc-950/15 to-transparent"></div>
+              <div class="hidden md:flex absolute top-3 left-3 items-center gap-1.5">
                 <span class="px-2.5 py-0.5 text-[10px] font-bold rounded-full backdrop-blur-md ${active ? 'bg-teal-600 text-white' : 'bg-zinc-950/70 text-white border border-white/20'}">${pl.badge}</span>
               </div>
-              <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white">
+              <div class="hidden md:flex absolute bottom-2.5 left-3 right-3 items-center justify-between text-white">
                 <span class="text-[11px] font-mono font-semibold bg-zinc-950/60 backdrop-blur-sm px-2 py-0.5 rounded">${pl.count}</span>
                 <span class="text-xs font-bold px-2 py-0.5 rounded-full ${active ? 'bg-white text-zinc-950' : 'bg-white/20 text-white'}">${active ? p('檢視中 ✓', '查看中 ✓', 'Active ✓', '表示中 ✓') : p('進入 →', '进入 →', 'Open →', '開く →')}</span>
               </div>
             </div>
-            <div class="p-4 space-y-1 flex-1">
-              <div class="text-sm sm:text-base font-bold text-zinc-950 dark:text-white leading-snug">${pl.title}</div>
-              <div class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">${pl.audience}</div>
+            <div class="min-w-0 flex-1 md:p-4 space-y-1">
+              <div class="flex md:hidden items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="px-2 py-0.5 text-[10px] font-bold rounded-full truncate ${active ? 'bg-teal-600 text-white' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'}">${pl.badge}</span>
+                  <span class="text-[10px] font-mono font-semibold text-teal-700 dark:text-teal-400 shrink-0">${pl.count}</span>
+                </div>
+                <span class="text-[11px] font-bold shrink-0 ${active ? 'text-teal-700 dark:text-teal-400' : 'text-zinc-400'}">${active ? '✓' : '→'}</span>
+              </div>
+              <div class="text-sm sm:text-base font-bold text-zinc-950 dark:text-white leading-snug truncate md:whitespace-normal">${pl.title}</div>
+              <div class="text-[11px] md:text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed line-clamp-1 md:line-clamp-none">${pl.audience}</div>
             </div>
           </button>
         `;
@@ -2798,28 +2826,23 @@
       allManuals.forEach(m => { catCounts[m.cat] = (catCounts[m.cat] || 0) + 1; });
 
       wrap.innerHTML = `
-        <!-- Warm Human-Centered Track C Visual Banner -->
-        <div class="rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 grid lg:grid-cols-12 items-center">
-          <div class="lg:col-span-4 h-44 lg:h-full overflow-hidden">
-            <img src="./assets/images/pillar-user-manuals.jpg" alt="Enterprise IT User Manuals" loading="lazy" decoding="async" class="w-full h-full object-cover" />
-          </div>
-          <div class="lg:col-span-8 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1.5">
-              <div class="inline-flex flex-wrap items-center gap-2 text-[11px] font-semibold text-teal-700 dark:text-teal-400">
-                <span class="px-2.5 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/30">${p('已匯入 43 篇真實 SOP 原稿 · 9 大日常 IT 領域', '已导入 43 篇真实 SOP 原稿 · 9 大日常 IT 领域', '43 REAL AUDITED SOP MANUALS · 9 IT DOMAINS', '43件の公式標準SOP収録 · 全9領域')}</span>
-                <span>${p('43 篇英文全文＋18 篇中繁雙語全文已上線（餘下翻譯稿持續增補）', '43 篇英文全文＋18 篇中繁双语全文已上线（余下翻译稿持续增补）', '43 EN Full Text + 18 Chinese Editions Live', '英語43全文＋中国語18全文公開中')}</span>
-              </div>
-              <h3 class="text-base sm:text-xl font-bold text-zinc-950 dark:text-white">
-                ${p('企業 IT 系統使用手冊庫（面向全體員工與新入職同事）', '企业 IT 系统使用手册库（面向全体员工与新入职同事）', 'Enterprise IT System User Manuals (For Everyday Staff & New Hires)', '社員向け ITシステム使用マニュアルライブラリ')}
-              </h3>
-              <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
-                ${p('涵蓋 Outlook、Teams、MFA、VPN、Windows/Mac、會議室投屏與自助報修。每篇皆可免費線上圖文閱讀；如需下載可編輯版，請逐篇填寫人員表單領取。', '涵盖 Outlook、Teams、MFA、VPN、Windows/Mac、会议室投屏与自助报修。每篇皆可免费在线图文阅读；如需下载可编辑版，请逐篇填写人员表单领取。', 'Covers Outlook, Teams, MFA, VPN, Windows/Mac, meeting rooms, and IT helpdesk. Read illustrated steps online, or request individual editable DOCX/PDF guides one by one via our form.', 'Outlook、Teams、MFA、VPN、PC設定、会議室投影を網羅。オンライン図解閲覧および1冊ごとのフォーム申請ダウンロードに対応。')}
-              </p>
+        <!-- Track C Executive Header Bar (Zero Duplicate Photo — Pillar C Thumbnail Already Rendered in Switcher Above) -->
+        <div class="surface-elevated rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex flex-wrap items-center gap-2 text-[11px] font-semibold text-teal-700 dark:text-teal-400">
+              <span class="px-2.5 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/30">${p('已匯入 43 篇真實 SOP 原稿 · 9 大日常 IT 領域', '已导入 43 篇真实 SOP 原稿 · 9 大日常 IT 领域', '43 REAL AUDITED SOP MANUALS · 9 IT DOMAINS', '43件の公式標準SOP収録 · 全9領域')}</span>
+              <span>${p('43 篇英文全文＋18 篇中繁雙語全文已上線', '43 篇英文全文＋18 篇中繁双语全文已上线', '43 EN Full Text + 18 Chinese Editions Live', '英語43全文＋中国語18全文公開中')}</span>
             </div>
-            <a href="#pricing-extension" class="h-10 px-4 inline-flex items-center justify-center rounded-xl text-xs font-semibold border border-teal-600/40 bg-teal-500/10 text-teal-800 dark:text-teal-300 hover:bg-teal-500/20 transition shrink-0">
-              ${p('需企業全套客製化？查看方案 ↓', '需企业全套定制化？查看方案 ↓', 'Need Full Bespoke Tailoring? ↓', '全社カスタマイズ相談 ↓')}
-            </a>
+            <h3 class="text-base sm:text-xl font-bold text-zinc-950 dark:text-white">
+              ${p('企業 IT 系統使用手冊庫（面向全體員工與新入職同事）', '企业 IT 系统使用手册库（面向全体员工与新入职同事）', 'Enterprise IT System User Manuals (For Everyday Staff & New Hires)', '社員向け ITシステム使用マニュアルライブラリ')}
+            </h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
+              ${p('涵蓋 Outlook、Teams、MFA、VPN、Windows/Mac、會議室投屏與自助報修。每篇皆可免費線上閱讀完整章節；如需下載可編輯 Word 版，請逐篇填寫人員表單領取。', '涵盖 Outlook、Teams、MFA、VPN、Windows/Mac、会议室投屏与自助报修。每篇皆可免费在线阅读完整章节；如需下载可编辑 Word 版，请逐篇填写人员表单领取。', 'Covers Outlook, Teams, MFA, VPN, Windows/Mac, meeting rooms, and IT helpdesk. Read full chapters online, or request individual editable DOCX guides one by one via our form.', 'Outlook、Teams、MFA、VPN、PC設定、会議室投影を網羅。オンライン全文閲覧および1冊ごとのフォーム申請ダウンロードに対応。')}
+            </p>
           </div>
+          <a href="#pricing-extension" class="h-10 px-4 inline-flex items-center justify-center rounded-xl text-xs font-semibold border border-teal-600/40 bg-teal-500/10 text-teal-800 dark:text-teal-300 hover:bg-teal-500/20 transition shrink-0">
+            ${p('需企業全套客製化？查看方案 ↓', '需企业全套定制化？查看方案 ↓', 'Need Full Bespoke Tailoring? ↓', '全社カスタマイズ相談 ↓')}
+          </a>
         </div>
 
         <!-- 6 Visual App Category Pills with Icons -->
@@ -2995,28 +3018,23 @@
           `);
 
       wrap.innerHTML = `
-        <!-- Track B Visual Executive Banner (Strict Single-Document Download Policy) -->
-        <div class="rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 grid lg:grid-cols-12 items-center">
-          <div class="lg:col-span-4 h-40 lg:h-full overflow-hidden">
-            <img src="./assets/images/pillar-it-governance.jpg" alt="Enterprise IT Governance Policies" loading="lazy" decoding="async" class="w-full h-full object-cover" />
-          </div>
-          <div class="lg:col-span-8 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1.5">
-              <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                <span class="px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">${p('已匯入 34 份中英雙語真實原稿 · 102 個全文版本 · 8 大治理模組', '已导入 34 份中英双语真实原稿 · 102 个全文版本 · 8 大治理模块', '34 REAL POLICIES (EN + ZH + ZH-TW FULL TEXT) · 8 MODULES', '34規程（英語・中国語公式全文収録）・全8領域')}</span>
-                <span class="text-zinc-500 font-mono">/resources/compliance-library/it-policies</span>
-              </div>
-              <h3 class="text-base sm:text-xl font-bold text-zinc-950 dark:text-white">
-                ${p('通用企業 IT 管理政策庫（POL-GOV-001 ~ POL-TPP-003）', '通用企业 IT 管理政策库（POL-GOV-001 ~ POL-TPP-003）', 'Universal Enterprise IT Management Policy Suite (POL-GOV-001 to POL-TPP-003)', '汎用企業IT管理ポリシーライブラリ（全34規程）')}
-              </h3>
-              <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
-                ${p('現已全量匯入 34 份英文、簡體中文及香港繁體中文完整無刪節正文（對標 ISO 27001:2022 / ISO 42001 AI 治理 / NIST CSF 2.0）。免費下載僅支援單篇逐份填表申請；如需全套客製化交付，歡迎預約顧問方案。', '现已全量导入 34 份英文、简体中文及香港繁体中文完整无删节正文（对标 ISO 27001:2022 / ISO 42001 AI 治理 / NIST CSF 2.0）。免费下载仅支持单篇逐份填表申请；如需全套定制化交付，欢迎预约顾问方案。', 'All 34 unabridged policies are live online in English, Simplified Chinese, and Traditional Chinese. Free editable Word (.docx) requests are strictly single-document per submission.', '全34規程の公式英語・中国語全文を完全収録（日本語ページはエグゼクティブ解説＋全章構成を掲載）。無料申請は1文書単位のみ対応。')}
-              </p>
+        <!-- Track B Executive Header Bar (Zero Duplicate Photo — Pillar B Thumbnail Already Rendered in Switcher Above) -->
+        <div class="surface-elevated rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+              <span class="px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">${p('已匯入 34 份中英雙語真實原稿 · 102 個全文版本 · 8 大治理模組', '已导入 34 份中英双语真实原稿 · 102 个全文版本 · 8 大治理模块', '34 REAL POLICIES (EN + ZH + ZH-TW FULL TEXT) · 8 MODULES', '34規程（英語・中国語公式全文収録）・全8領域')}</span>
+              <span class="hidden sm:inline text-zinc-500 font-mono">/resources/compliance-library/it-policies</span>
             </div>
-            <a href="#pricing-extension" class="h-10 px-4 inline-flex items-center justify-center rounded-xl text-xs font-semibold border border-teal-600/40 bg-teal-500/10 text-teal-800 dark:text-teal-300 hover:bg-teal-500/20 transition shrink-0">
-              ${p('需整套客製交付？查看方案 ↓', '需整套定制交付？查看方案 ↓', 'Full-Suite Bespoke Delivery ↓', '全セット導入相談 ↓')}
-            </a>
+            <h3 class="text-base sm:text-xl font-bold text-zinc-950 dark:text-white">
+              ${p('通用企業 IT 管理政策庫（POL-GOV-001 ~ POL-TPP-003）', '通用企业 IT 管理政策库（POL-GOV-001 ~ POL-TPP-003）', 'Universal Enterprise IT Management Policy Suite (POL-GOV-001 to POL-TPP-003)', '汎用企業IT管理ポリシーライブラリ（全34規程）')}
+            </h3>
+            <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
+              ${p('現已全量匯入 34 份英文、簡體中文及香港繁體中文完整無刪節正文（對標 ISO 27001:2022 / ISO 42001 AI 治理 / NIST CSF 2.0）。免費下載僅支援單篇逐份填表申請；如需全套客製化交付，歡迎預約顧問方案。', '现已全量导入 34 份英文、简体中文及香港繁体中文完整无删节正文（对标 ISO 27001:2022 / ISO 42001 AI 治理 / NIST CSF 2.0）。免费下载仅支持单篇逐份填表申请；如需全套定制化交付，欢迎预约顾问方案。', 'All 34 unabridged policies are live online in English, Simplified Chinese, and Traditional Chinese. Free editable Word (.docx) requests are strictly single-document per submission.', '全34規程の公式英語・中国語全文を完全収録（日本語ページはエグゼクティブ解説＋全章構成を掲載）。無料申請は1文書単位のみ対応。')}
+            </p>
           </div>
+          <a href="#pricing-extension" class="h-10 px-4 inline-flex items-center justify-center rounded-xl text-xs font-semibold border border-teal-600/40 bg-teal-500/10 text-teal-800 dark:text-teal-300 hover:bg-teal-500/20 transition shrink-0">
+            ${p('需整套客製交付？查看方案 ↓', '需整套定制交付？查看方案 ↓', 'Full-Suite Bespoke Delivery ↓', '全セット導入相談 ↓')}
+          </a>
         </div>
 
         <!-- 8 Governance Module Filter Pills (Swipeable on Mobile) -->
@@ -3297,56 +3315,67 @@
         { id: 'eu-us', label: p('歐美地區 (英・歐・美)', '欧美地区 (英・欧・美)', 'Europe & US (UK · EU · US)', '欧米（英国・EU・米国）') }
       ];
 
+      const matrixBodyCls = window.__mobMatrixOpen ? 'block' : 'hidden md:block';
       container.innerHTML = `
-        <div class="surface-elevated rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="surface-elevated rounded-xl p-3.5 sm:p-5 space-y-3.5 sm:space-y-4">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-            <div>
-              <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-teal-700 dark:text-teal-400">
-                <span class="px-2 py-0.5 rounded bg-teal-500/15 border border-teal-500/30">${p('SEO / GEO 全球 9 地跨國對比樞紐', 'SEO / GEO 全球 9 地跨国对比枢纽', 'SEO / GEO 9-REGION GLOBAL HUB', 'SEO・GEO 世界9法域横断比較ハブ')}</span>
-                <span>${p('支援 /llms.txt AI 搜尋引擎索引 · 方案 A 嚴格單語純淨架構', '支持 /llms.txt AI 搜索引擎索引 · 方案 A 严格单语纯净架构', 'AI-Search Ready (/llms.txt) · Scheme A Strict Single-Language Purity', '/llms.txt 対応・スキームA 厳格単一言語設計')}</span>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-teal-700 dark:text-teal-400">
+                  <span class="px-2 py-0.5 rounded bg-teal-500/15 border border-teal-500/30">${p('SEO / GEO 全球 9 地跨國對比樞紐', 'SEO / GEO 全球 9 地跨国对比枢纽', 'SEO / GEO 9-REGION GLOBAL HUB', 'SEO・GEO 世界9法域横断比較ハブ')}</span>
+                  <span class="hidden sm:inline">${p('支援 /llms.txt AI 搜尋引擎索引 · 方案 A 嚴格單語純淨架構', '支持 /llms.txt AI 搜索引擎索引 · 方案 A 严格单语纯净架构', 'AI-Search Ready (/llms.txt) · Scheme A Strict Single-Language Purity', '/llms.txt 対応・スキームA 厳格単一言語設計')}</span>
+                </div>
+                <h3 class="text-xs sm:text-base font-bold text-zinc-950 dark:text-white mt-1">
+                  ${p('全球九大司法管轄區銀行級資安監管通報時限橫向對比矩陣', '全球九大司法管辖区银行级资安监管通报时限横向对比矩阵', 'Global 9-Jurisdiction Banking Cyber Incident Reporting Clock Matrix', '世界9法域 銀行サイバー規制報告期限・横断比較マトリクス')}
+                </h3>
               </div>
-              <h3 class="text-sm sm:text-base font-bold text-zinc-950 dark:text-white mt-1">
-                ${p('全球九大司法管轄區銀行級資安監管通報時限橫向對比矩陣', '全球九大司法管辖区银行级资安监管通报时限横向对比矩阵', 'Global 9-Jurisdiction Banking Cyber Incident Reporting Clock Matrix', '世界9法域 銀行サイバー規制報告期限・横断比較マトリクス')}
-              </h3>
+              <button type="button" onclick="window.__mobMatrixOpen = !window.__mobMatrixOpen; renderCrossCountryHub();" class="md:hidden shrink-0 px-2.5 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-[11px] font-semibold text-teal-700 dark:text-teal-300">
+                ${window.__mobMatrixOpen ? p('收起對比表 ▴', '收起对比表 ▴', 'Hide Matrix ▴', '表を閉じる ▴') : p('展開對比表 ▾', '展开对比表 ▾', 'Compare 9 ▾', '9法域比較 ▾')}
+              </button>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              ${subBtns.map(b => {
-                const act = currentSubRegion === b.id;
-                return `<button onclick="selectSubRegion('${b.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] border transition ${act ? 'bg-zinc-950 text-white border-zinc-950 dark:bg-white dark:text-zinc-950 dark:border-white font-semibold' : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700 hover:border-zinc-500'}">${b.label}</button>`;
-              }).join('')}
+            <div class="${matrixBodyCls}">
+              <div class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                ${subBtns.map(b => {
+                  const act = currentSubRegion === b.id;
+                  return `<button onclick="selectSubRegion('${b.id}')" class="shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] border transition ${act ? 'bg-zinc-950 text-white border-zinc-950 dark:bg-white dark:text-zinc-950 dark:border-white font-semibold' : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700 hover:border-zinc-500'}">${b.label}</button>`;
+                }).join('')}
+              </div>
             </div>
           </div>
 
-          <div class="overflow-x-auto -mx-1 px-1">
-            <table class="w-full text-left border-collapse text-xs min-w-[680px]">
-              <thead>
-                <tr class="border-b border-zinc-200 dark:border-zinc-800 text-[11px] text-zinc-500">
-                  <th class="py-2 pr-3 font-semibold">${p('司法管轄區', '司法管辖区', 'Jurisdiction', '法域')}</th>
-                  <th class="py-2 px-3 font-semibold">${p('核心監管框架', '核心监管框架', 'Core Regulatory Frameworks', '主要規制フレームワーク')}</th>
-                  <th class="py-2 px-3 font-semibold">${p('法定重大事件通報時鐘', '法定重大事件通报时钟', 'Statutory Reporting Clocks', '法定報告タイムライン')}</th>
-                  <th class="py-2 px-3 font-semibold">${p('官方語言版本策略', '官方语言版本策略', 'Edition Policy', '言語ポリシー')}</th>
-                  <th class="py-2 pl-3 text-right font-semibold">${p('快速跳轉', '快速跳转', 'Action', '操作')}</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-zinc-200/80 dark:divide-zinc-800/80">
-                ${filtered.map(r => `
-                  <tr class="hover:bg-white/60 dark:hover:bg-zinc-900/60 transition ${currentJur === r.id ? 'bg-teal-50/60 dark:bg-teal-950/25' : ''}">
-                    <td class="py-2.5 pr-3 font-semibold text-zinc-950 dark:text-white whitespace-nowrap">
-                      ${r.name}
-                      <span class="ml-1.5 px-1.5 py-0.5 text-[10px] font-mono rounded bg-teal-500/15 text-teal-700 dark:text-teal-300">${r.count}</span>
-                    </td>
-                    <td class="py-2.5 px-3 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">${r.frameworks}</td>
-                    <td class="py-2.5 px-3 font-semibold text-teal-800 dark:text-teal-300">${r.clock}</td>
-                    <td class="py-2.5 px-3 text-[11px] text-zinc-600 dark:text-zinc-400">${r.srcLang}</td>
-                    <td class="py-2.5 pl-3 text-right whitespace-nowrap">
-                      <button onclick="selectJurisdiction('${r.id}')" class="px-2.5 py-1 rounded text-[11px] font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 hover:border-teal-600 dark:hover:border-teal-400 transition">
-                        ${currentJur === r.id ? p('當前檢視中', '当前查看中', 'Viewing', '表示中') : p(`查看 ${r.count} 份文件 →`, `查看 ${r.count} 份文档 →`, `View ${r.count} Docs →`, `${r.count}文書を見る →`)}
-                      </button>
-                    </td>
+          <div class="${matrixBodyCls} space-y-1.5">
+            <div class="md:hidden text-[11px] font-mono text-zinc-500">${p('↔ 左右滑動查看完整對比表', '↔ 左右滑动查看完整对比表', '↔ Swipe horizontally to view full matrix', '↔ 横にスクロールして比較表を表示')}</div>
+            <div class="overflow-x-auto -mx-1 px-1">
+              <table class="w-full text-left border-collapse text-xs min-w-[680px]">
+                <thead>
+                  <tr class="border-b border-zinc-200 dark:border-zinc-800 text-[11px] text-zinc-500">
+                    <th class="py-2 pr-3 font-semibold">${p('司法管轄區', '司法管辖区', 'Jurisdiction', '法域')}</th>
+                    <th class="py-2 px-3 font-semibold">${p('核心監管框架', '核心监管框架', 'Core Regulatory Frameworks', '主要規制フレームワーク')}</th>
+                    <th class="py-2 px-3 font-semibold">${p('法定重大事件通報時鐘', '法定重大事件通报时钟', 'Statutory Reporting Clocks', '法定報告タイムライン')}</th>
+                    <th class="py-2 px-3 font-semibold">${p('官方語言版本策略', '官方语言版本策略', 'Edition Policy', '言語ポリシー')}</th>
+                    <th class="py-2 pl-3 text-right font-semibold">${p('快速跳轉', '快速跳转', 'Action', '操作')}</th>
                   </tr>
-                `).join('')}
-              </tbody>
-            </table>
+                </thead>
+                <tbody class="divide-y divide-zinc-200/80 dark:divide-zinc-800/80">
+                  ${filtered.map(r => `
+                    <tr class="hover:bg-white/60 dark:hover:bg-zinc-900/60 transition ${currentJur === r.id ? 'bg-teal-50/60 dark:bg-teal-950/25' : ''}">
+                      <td class="py-2.5 pr-3 font-semibold text-zinc-950 dark:text-white whitespace-nowrap">
+                        ${r.name}
+                        <span class="ml-1.5 px-1.5 py-0.5 text-[10px] font-mono rounded bg-teal-500/15 text-teal-700 dark:text-teal-300">${r.count}</span>
+                      </td>
+                      <td class="py-2.5 px-3 font-mono text-[11px] text-zinc-700 dark:text-zinc-300">${r.frameworks}</td>
+                      <td class="py-2.5 px-3 font-semibold text-teal-800 dark:text-teal-300">${r.clock}</td>
+                      <td class="py-2.5 px-3 text-[11px] text-zinc-600 dark:text-zinc-400">${r.srcLang}</td>
+                      <td class="py-2.5 pl-3 text-right whitespace-nowrap">
+                        <button onclick="selectJurisdiction('${r.id}')" class="px-2.5 py-1 rounded text-[11px] font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 hover:border-teal-600 dark:hover:border-teal-400 transition">
+                          ${currentJur === r.id ? p('當前檢視中', '当前查看中', 'Viewing', '表示中') : p(`查看 ${r.count} 份文件 →`, `查看 ${r.count} 份文档 →`, `View ${r.count} Docs →`, `${r.count}文書を見る →`)}
+                        </button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       `;
@@ -3669,19 +3698,28 @@
     let activeChapterIdx = 0;
     let readerViewMode = 'paginated'; // 'paginated' | 'all'
     let inDocQuery = '';
+    let mobileOverviewExpanded = false;
+    let expandedMobTocSubs = new Set();
 
     function getReaderStrings(lang) {
       const isEn = lang === 'en', isZh = lang === 'zh', isJa = lang === 'ja';
       const pick = (tw, cn, en, ja) => isEn ? en : (isZh ? cn : (isJa ? ja : tw));
       return {
         searchPh: pick('搜尋本文檔章節與關鍵詞（如 SWIFT、Cap. 653）...', '搜索本文档章节与关键词（如 SWIFT、Cap. 653）...', 'Search chapters & keywords (e.g. SWIFT, KRBTGT)...', '文書内を検索（例：SWIFT、MAS 644）...'),
-        modePaginated: pick('分章節翻頁', '分章节翻页', 'Chapter Pages', '章別ページ'),
-        modeAll: pick('全部章節展開', '全部章节展开', 'All Chapters', '全章一括表示'),
-        chOf: (a, b) => pick(`第 ${a} / ${b} 章`, `第 ${a} / ${b} 章`, `Chapter ${a} of ${b}`, `第 ${a} / ${b} 章`),
-        prevCh: pick('上一章', '上一章', 'Previous Chapter', '前の章'),
+        modePaginated: pick('分章翻頁', '分章翻页', 'Paged', '章別'),
+        modeAll: pick('全文展開', '全文展开', 'Full Text', '全章展開'),
+        chOf: (a, b) => pick(`第 ${a} / ${b} 章`, `第 ${a} / ${b} 章`, `Ch. ${a} / ${b}`, `第 ${a} / ${b} 章`),
+        prevCh: pick('上一章', '上一章', 'Prev Chapter', '前の章'),
         nextCh: pick('下一章', '下一章', 'Next Chapter', '次の章'),
+        prevShort: pick('上一章', '上一章', 'Prev', '前へ'),
+        nextShort: pick('下一章', '下一章', 'Next', '次へ'),
+        tocShort: pick('目錄', '目录', 'TOC', '目次'),
+        dlShort: pick('填表下載', '填表下载', 'Request DOCX', '申請DL'),
+        showOverview: pick('展開概要 ▾', '展开概要 ▾', 'Overview ▾', '概要 ▾'),
+        hideOverview: pick('收起概要 ▴', '收起概要 ▴', 'Hide ▴', '閉じる ▴'),
+        tableSwipeHint: pick('↔ 左右滑動查看完整多欄表格', '↔ 左右滑动查看完整多栏表格', '↔ Swipe horizontally to view full table', '↔ 横にスクロールして表全体を表示'),
         chCount: n => pick(`共 ${n} 章`, `共 ${n} 章`, `${n} Chapters`, `全 ${n} 章`),
-        matchesFound: (n, chs) => pick(`在 ${chs} 個章節中找到「${n}」相關內容`, `在 ${chs} 个章节中找到“${n}”相关内容`, `Found matches for "${n}" in ${chs} chapter(s)`, `「${n}」が ${chs} 章で見つかりました`),
+        matchesFound: (n, chs) => pick(`在 ${chs} 個章節找到「${n}」`, `在 ${chs} 个章节找到“${n}”`, `Found "${n}" in ${chs} chapter(s)`, `「${n}」が ${chs} 章で一致`),
         noSearchHit: pick('未找到匹配章節，請嘗試其他關鍵詞。', '未找到匹配章节，请尝试其他关键词。', 'No matching chapters found.', '一致する章がありません。'),
         allModeNote: pick('目前顯示全部章節（已完整展開）', '当前显示全部章节（已完整展开）', 'Showing all chapters continuously', '全章を連続表示中'),
         govSummaryLbl: pick('三道防線治理與覆蓋標準', '三道防线治理与覆盖标准', '3LoD Governance & Covered Standards', '3防衛線ガバナンス・準拠基準')
@@ -3695,14 +3733,39 @@
       else if (window.location.hash !== nextHash) history.pushState(null, '', targetUrl);
     }
 
+    function snapScrollToElement(el, extraPad = 0) {
+      if (!el) return;
+      const stickyH = (window.innerWidth < 640 ? 104 : 114) + extraPad;
+      const y = el.getBoundingClientRect().top + window.scrollY - stickyH;
+      window.scrollTo({ top: Math.max(0, Math.round(y)), behavior: 'auto' });
+    }
+
+    function toggleMobileOverview() {
+      mobileOverviewExpanded = !mobileOverviewExpanded;
+      renderReaderChapterAndTree();
+    }
+
+    function toggleMobTocSub(idx, ev) {
+      if (ev) ev.stopPropagation();
+      if (expandedMobTocSubs.has(idx)) expandedMobTocSubs.delete(idx);
+      else expandedMobTocSubs.add(idx);
+      renderReaderChapterAndTree();
+    }
+
     async function openReader(docId, chapterIdx = 0, skipHistory = false) {
       activeDocId = docId;
       activeChapterIdx = chapterIdx;
+      mobileOverviewExpanded = false;
+      expandedMobTocSubs = new Set([chapterIdx]);
       inDocQuery = '';
       const sDesktop = document.getElementById('rv-indoc-search');
       const sMob = document.getElementById('rv-mobile-search');
       if (sDesktop) sDesktop.value = '';
       if (sMob) sMob.value = '';
+      const cDesk = document.getElementById('rv-indoc-clear');
+      const cMob = document.getElementById('rv-mobile-search-clear');
+      if (cDesk) cDesk.classList.add('hidden');
+      if (cMob) { cMob.classList.add('hidden'); cMob.classList.remove('inline-flex'); }
       document.getElementById('hub-view').classList.add('hidden');
       document.getElementById('reader-view').classList.remove('hidden');
       document.getElementById('reading-progress-wrap').classList.remove('hidden');
@@ -3714,7 +3777,12 @@
       if (activeDocId !== docId) return;
       renderReaderContent(docId);
       if (!skipHistory) syncReaderHash(docId, activeChapterIdx);
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (activeChapterIdx > 0) {
+        const anchor = document.getElementById('rv-pager-top') || document.getElementById('rv-article');
+        snapScrollToElement(anchor, 8);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
       updateReadingProgress();
     }
 
@@ -3724,24 +3792,35 @@
       document.getElementById('reading-progress-wrap').classList.add('hidden');
       document.getElementById('hub-view').classList.remove('hidden');
       if (!skipHistory) syncReaderHash('', 0);
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
     function setReaderViewMode(mode) {
       readerViewMode = mode;
       renderReaderChapterAndTree();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const anchor = document.getElementById('rv-pager-top') || document.getElementById('rv-article');
+      snapScrollToElement(anchor, 8);
     }
 
     function selectChapter(idx, targetSubId = null) {
-      activeChapterIdx = idx;
-      if (activeDocId) syncReaderHash(activeDocId, idx, true);
+      activeChapterIdx = Math.max(0, Number(idx) || 0);
+      mobileOverviewExpanded = false;
+      expandedMobTocSubs.add(activeChapterIdx);
+      if (activeDocId) syncReaderHash(activeDocId, activeChapterIdx, true);
       renderReaderChapterAndTree();
+      const art = document.getElementById('rv-article');
+      if (art) {
+        art.classList.remove('chapter-turn-anim');
+        void art.offsetWidth;
+        art.classList.add('chapter-turn-anim');
+      }
       if (targetSubId) {
-        setTimeout(() => scrollToHeading(targetSubId), 60);
+        setTimeout(() => scrollToHeading(targetSubId), 40);
       } else {
+        const mobBar = document.getElementById('rv-mobile-overview-bar');
         const pager = document.getElementById('rv-pager-top');
-        if (pager) pager.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const anchor = (window.innerWidth < 1024 && activeChapterIdx > 0 && mobBar && !mobBar.classList.contains('hidden')) ? mobBar : pager;
+        snapScrollToElement(anchor, 8);
       }
     }
 
@@ -3753,6 +3832,11 @@
       if (sMob && sMob.value !== val) sMob.value = val;
       const clearBtn = document.getElementById('rv-indoc-clear');
       if (clearBtn) clearBtn.classList.toggle('hidden', !inDocQuery);
+      const mobClearBtn = document.getElementById('rv-mobile-search-clear');
+      if (mobClearBtn) {
+        mobClearBtn.classList.toggle('hidden', !inDocQuery);
+        mobClearBtn.classList.toggle('inline-flex', Boolean(inDocQuery));
+      }
       renderReaderChapterAndTree(true);
     }
 
@@ -3908,7 +3992,7 @@
           : (isTwDoc
             ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・台灣官方繁體原版全文`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・OpenCC 简体无删节全文`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} chars · Official Traditional Chinese Source`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 文字・台湾繁体字公式原典`)
             : (isCnDoc
-              ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・OpenCC 繁體無刪節全文`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・官方簡體無刪節全文`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} chars · Official Chinese Source`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 文字・中国語公式原典`)
+              ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・OpenCC 繁體無刪節全文`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・官方简体无删节全文`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} chars · Official Chinese Source`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 文字・中国語公式原典`)
               : p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 詞・分 ${chapters.length} 章`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 词・分 ${chapters.length} 章`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · ${chapters.length} Chapters`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 語・全 ${chapters.length} 章`))));
 
       const fullBadge = nativeMode
@@ -4011,23 +4095,19 @@
         </div>
       `;
 
-      // Prev / Next Document Nav
+      // Prev / Next Document Nav (Zero empty spacer on single-column mobile)
       const prev = idx > 0 ? docs[idx - 1] : null;
       const next = idx < docs.length - 1 ? docs[idx + 1] : null;
       document.getElementById('rv-prev-next').innerHTML = `
-        ${prev ? `<button onclick="openReader('${prev.id}')" class="surface-card rounded-lg p-4 text-left hover:border-zinc-500 transition"><div class="text-[11px] text-zinc-500">← ${t.prevLbl}</div><div class="text-xs font-semibold text-zinc-950 dark:text-white mt-1">${prev.id} · ${prev.title}</div></button>` : '<div></div>'}
-        ${next ? `<button onclick="openReader('${next.id}')" class="surface-card rounded-lg p-4 text-right hover:border-zinc-500 transition"><div class="text-[11px] text-zinc-500">${t.nextLbl} →</div><div class="text-xs font-semibold text-zinc-950 dark:text-white mt-1">${next.id} · ${next.title}</div></button>` : '<div></div>'}
+        ${prev ? `<button onclick="openReader('${prev.id}')" class="surface-card rounded-xl p-3.5 sm:p-4 text-left hover:border-zinc-500 transition"><div class="text-[11px] text-zinc-500">← ${t.prevLbl}</div><div class="text-xs font-semibold text-zinc-950 dark:text-white mt-1 line-clamp-1">${prev.id} · ${prev.title}</div></button>` : '<div class="hidden sm:block"></div>'}
+        ${next ? `<button onclick="openReader('${next.id}')" class="surface-card rounded-xl p-3.5 sm:p-4 text-left sm:text-right hover:border-zinc-500 transition"><div class="text-[11px] text-zinc-500">${t.nextLbl} →</div><div class="text-xs font-semibold text-zinc-950 dark:text-white mt-1 line-clamp-1">${next.id} · ${next.title}</div></button>` : '<div class="hidden sm:block"></div>'}
       `;
 
-      // Mobile Bottom Bar Labels
-      const mobTocLbl = document.getElementById('mob-toc-btn-lbl');
-      if (mobTocLbl) mobTocLbl.textContent = currentLang === 'en' ? 'Index' : (currentLang === 'ja' ? '目次' : (currentLang === 'zh' ? '章节索引' : '章節索引'));
+      // Mobile Sheet Static Governance Metadata
       const mobSheetTitle = document.getElementById('mob-sheet-title');
       if (mobSheetTitle) mobSheetTitle.textContent = `${doc.id} · ${t.tocTitle}`;
       const mobGovTitle = document.getElementById('mob-gov-title');
       if (mobGovTitle) mobGovTitle.textContent = t.govTitle;
-      const mobDlBtn = document.getElementById('mob-dl-btn');
-      if (mobDlBtn) { mobDlBtn.textContent = t.dlBtn; mobDlBtn.onclick = () => openDownloadModal(doc.id); }
       const mobGovMeta = document.getElementById('mob-gov-meta');
       if (mobGovMeta) {
         mobGovMeta.innerHTML = `
@@ -4038,6 +4118,83 @@
       }
 
       renderReaderChapterAndTree(false, doc, jurKey);
+    }
+
+    function renderMobileReaderControls(doc, nativeMode, chapters, rs) {
+      const barInner = document.getElementById('mobile-reader-bar-inner');
+      const sheetControls = document.getElementById('mob-sheet-controls');
+      const t = UI[currentLang].reader;
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+
+      if (sheetControls) {
+        const activeBtn = 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-semibold';
+        const idleBtn = 'text-zinc-600 dark:text-zinc-300';
+        sheetControls.innerHTML = `
+          <div class="inline-flex items-center border border-zinc-300 dark:border-zinc-700 rounded-lg overflow-hidden bg-zinc-50 dark:bg-zinc-900">
+            <button type="button" onclick="adjustFontSize(-1)" class="h-8 px-2.5 text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-200 active:bg-zinc-200 dark:active:bg-zinc-800">A-</button>
+            <span id="mob-font-size-lbl" class="px-2 text-[11px] font-mono text-zinc-500 border-x border-zinc-300 dark:border-zinc-700">${readerFontSize}px</span>
+            <button type="button" onclick="adjustFontSize(1)" class="h-8 px-2.5 text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-200 active:bg-zinc-200 dark:active:bg-zinc-800">A+</button>
+          </div>
+          ${nativeMode ? `
+            <div class="inline-flex items-center p-0.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-[11px]">
+              <button type="button" onclick="closeMobileToc(); setReaderViewMode('paginated')" class="px-2.5 py-1 rounded-md transition ${readerViewMode === 'paginated' ? activeBtn : idleBtn}">${rs.modePaginated}</button>
+              <button type="button" onclick="closeMobileToc(); setReaderViewMode('all')" class="px-2.5 py-1 rounded-md transition ${readerViewMode === 'all' ? activeBtn : idleBtn}">${rs.modeAll}</button>
+            </div>
+          ` : ''}
+          <button type="button" onclick="closeMobileToc(); openDownloadModal('${doc.id}')" class="h-8 px-3 rounded-lg text-[11px] font-semibold bg-teal-600 text-white hover:bg-teal-700 transition">
+            ${rs.dlShort}
+          </button>
+        `;
+      }
+
+      if (!barInner) return;
+      if (nativeMode && readerViewMode === 'paginated' && chapters.length > 1) {
+        const hasPrev = activeChapterIdx > 0;
+        const hasNext = activeChapterIdx < chapters.length - 1;
+        barInner.innerHTML = `
+          <button type="button" onclick="selectChapter(${activeChapterIdx - 1})" ${hasPrev ? '' : 'disabled'} class="h-10 px-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 text-xs font-semibold inline-flex items-center justify-center gap-1 transition ${hasPrev ? 'active:bg-zinc-100 dark:active:bg-zinc-800' : 'opacity-35 pointer-events-none'}">
+            <span>‹</span>
+            <span>${rs.prevShort}</span>
+          </button>
+          <button type="button" onclick="openMobileToc()" class="h-10 px-3.5 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 text-xs font-semibold inline-flex items-center justify-center gap-1.5 shrink-0 active:bg-zinc-200 dark:active:bg-zinc-800">
+            <span>☰</span>
+            <span class="font-mono text-[11px] font-bold text-teal-700 dark:text-teal-400">${activeChapterIdx + 1}/${chapters.length}</span>
+            <span>${rs.tocShort}</span>
+          </button>
+          ${hasNext ? `
+            <button type="button" onclick="selectChapter(${activeChapterIdx + 1})" class="flex-1 h-10 px-3.5 rounded-xl bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 text-xs font-semibold inline-flex items-center justify-center gap-1 active:opacity-85 transition">
+              <span>${rs.nextShort}</span>
+              <span class="font-mono text-[10px] opacity-75">(${activeChapterIdx + 2}/${chapters.length})</span>
+              <span>›</span>
+            </button>
+          ` : `
+            <button type="button" onclick="openDownloadModal('${doc.id}')" class="flex-1 h-10 px-3.5 rounded-xl bg-teal-600 text-white text-xs font-semibold inline-flex items-center justify-center gap-1 active:opacity-85 transition">
+              <span>✓</span>
+              <span>${rs.dlShort}</span>
+            </button>
+          `}
+        `;
+      } else {
+        barInner.innerHTML = `
+          <button type="button" onclick="openMobileToc()" class="h-10 px-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 text-xs font-semibold inline-flex items-center gap-1.5 shrink-0">
+            <span>☰</span>
+            <span>${rs.tocShort}</span>
+          </button>
+          ${nativeMode ? `
+            <button type="button" onclick="setReaderViewMode('paginated')" class="h-10 px-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 text-xs font-semibold shrink-0">
+              ${rs.modePaginated}
+            </button>
+          ` : `
+            <div class="flex items-center border border-zinc-300 dark:border-zinc-700 rounded-xl overflow-hidden shrink-0">
+              <button type="button" onclick="adjustFontSize(-1)" class="h-10 px-2.5 text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-200">A-</button>
+              <button type="button" onclick="adjustFontSize(1)" class="h-10 px-2.5 text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-200 border-l border-zinc-300 dark:border-zinc-700">A+</button>
+            </div>
+          `}
+          <button type="button" onclick="openDownloadModal('${doc.id}')" class="flex-1 h-10 px-3 rounded-xl text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 active:opacity-80 transition truncate">
+            ${p('填表申請單篇 Word', '填表申请单篇 Word', 'Request Editable DOCX', '編集版 Word を申請')}
+          </button>
+        `;
+      }
     }
 
     function renderReaderChapterAndTree(fromSearch = false, docObj = null, jurKey = null) {
@@ -4065,10 +4222,50 @@
       const pagerTop = document.getElementById('rv-pager-top');
       const chPager = document.getElementById('rv-chapter-pager');
       const art = document.getElementById('rv-article');
+      const mobSearchWrap = document.getElementById('rv-mobile-search-wrap');
+      const mobSearchStatus = document.getElementById('rv-mobile-search-status');
+      const mobOverviewBar = document.getElementById('rv-mobile-overview-bar');
+      const mastheadEl = document.getElementById('rv-masthead');
+      const kpisEl = document.getElementById('rv-kpis');
+      const appEl = document.getElementById('rv-appendices');
       art.style.setProperty('--reader-font-size', readerFontSize + 'px');
+
+      // Manage Mobile Header Clutter: Auto-compact Masthead + KPIs on Chapter 2..N in Paginated Mode
+      const compactMobileHeader = nativeMode && readerViewMode === 'paginated' && activeChapterIdx > 0;
+      if (mobOverviewBar) {
+        if (compactMobileHeader) {
+          mobOverviewBar.classList.remove('hidden');
+          mobOverviewBar.classList.add('flex');
+          mobOverviewBar.innerHTML = `
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-1.5 py-0.5 font-mono text-[10px] font-bold rounded bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 shrink-0">${doc.id}</span>
+              <span class="truncate font-medium text-zinc-800 dark:text-zinc-200">${doc.title}</span>
+            </div>
+            <button type="button" onclick="toggleMobileOverview()" class="shrink-0 px-2 py-1 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-[11px] font-semibold text-teal-700 dark:text-teal-300">
+              ${mobileOverviewExpanded ? rs.hideOverview : rs.showOverview}
+            </button>
+          `;
+        } else {
+          mobOverviewBar.classList.add('hidden');
+          mobOverviewBar.classList.remove('flex');
+        }
+      }
+      if (mastheadEl) {
+        const hideOnMob = compactMobileHeader && !mobileOverviewExpanded;
+        mastheadEl.classList.toggle('hidden', hideOnMob);
+        mastheadEl.classList.toggle('lg:block', hideOnMob);
+      }
+      if (kpisEl) {
+        const hideOnMob = compactMobileHeader && !mobileOverviewExpanded;
+        kpisEl.classList.toggle('hidden', hideOnMob);
+        kpisEl.classList.toggle('lg:grid', hideOnMob);
+      }
 
       // SCHEME A: NON-NATIVE LOCALE -> 100% PURE TARGET-LANGUAGE EXECUTIVE COMPLIANCE GUIDE (ZERO MIXED LANGUAGE!)
       if (!nativeMode) {
+        if (mobSearchWrap) mobSearchWrap.classList.add('hidden');
+        if (mobSearchStatus) mobSearchStatus.classList.add('hidden');
+        if (appEl) { appEl.classList.remove('hidden', 'lg:block'); }
         const targetLangCode = isCnDoc ? 'zh-tw' : 'en';
         const switchBtnLabel = isCnDoc
           ? p('一鍵切換至中文官方全文版（16 章完整正文）→', '一键切换至中文官方全文版（16 章完整正文）→', 'Switch to Official Chinese Full-Text Edition →', '中国語公式全文版へ切り替える →')
@@ -4083,7 +4280,7 @@
         ];
 
         const buildGuideTree = (isMobile) => guideSections.map(s => `
-          <button onclick="${isMobile ? 'closeMobileToc(); ' : ''}scrollToHeading('${s.id}')" class="w-full text-left px-2.5 py-2 rounded-lg text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition font-medium">
+          <button onclick="${isMobile ? 'closeMobileToc(); ' : ''}scrollToHeading('${s.id}')" class="w-full text-left px-2.5 py-2.5 rounded-lg text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition font-medium">
             ${s.label}
           </button>
         `).join('');
@@ -4094,9 +4291,10 @@
         if (mobTreeEl) mobTreeEl.innerHTML = buildGuideTree(true);
         if (pagerTop) pagerTop.classList.add('hidden');
         if (chPager) chPager.classList.add('hidden');
+        renderMobileReaderControls(doc, false, [], rs);
 
         art.innerHTML = `
-          <div id="sec-scheme-a" class="rounded-xl p-5 bg-teal-50/80 dark:bg-teal-950/35 border border-teal-200 dark:border-teal-800/70 space-y-3 mb-6">
+          <div id="sec-scheme-a" class="rounded-xl p-4 sm:p-5 bg-teal-50/80 dark:bg-teal-950/35 border border-teal-200 dark:border-teal-800/70 space-y-3 mb-6">
             <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-teal-800 dark:text-teal-300">
               <span class="px-2 py-0.5 rounded bg-teal-600 text-white text-[10px]">${p('方案 A · 嚴格單語純淨', '方案 A · 严格单语纯净', 'SCHEME A · PURE LANGUAGE', 'スキームA · 単一言語設計')}</span>
               <span>${isCnDoc ? p('本文件官方原典為中文版', '本文档官方原典为中文版', 'Official Regulatory Source Edition: Chinese', '公式原典言語：中国語') : p('本文件官方監管原典為英文版', '本文档官方监管原典为英文版', 'Official Regulatory Source Edition: English', '公式原典言語：英語')}</span>
@@ -4158,8 +4356,9 @@
         return;
       }
 
-      // NATIVE LOCALE: RENDER 100% UNABRIDGED FULL CHAPTERS (EN FOR HK/SG/MY; ZH & OPENCC ZH-TW FOR CN)
+      // NATIVE LOCALE: RENDER 100% UNABRIDGED FULL CHAPTERS
       if (!fullDoc || !chapters.length) return;
+      if (mobSearchWrap) mobSearchWrap.classList.remove('hidden');
       if (pagerTop) pagerTop.classList.remove('hidden');
       const q = inDocQuery.toLowerCase();
 
@@ -4185,7 +4384,36 @@
       }
       if (activeChapterIdx >= chapters.length) activeChapterIdx = 0;
 
-      // 1. Render Fine-Grained Left Index Tree (Desktop & Mobile Drawer)
+      // Mobile Search Status + Quick Matching Chapter Jump Pills
+      if (mobSearchStatus) {
+        if (q) {
+          mobSearchStatus.classList.remove('hidden');
+          if (matchingIndices.length > 0) {
+            const chips = matchingIndices.map(i => {
+              const act = i === activeChapterIdx;
+              const num = String(i + 1).padStart(2, '0');
+              return `<button type="button" onclick="selectChapter(${i})" class="px-2 py-0.5 rounded-md font-mono text-[11px] font-bold border transition ${act ? 'bg-zinc-950 text-white border-zinc-950 dark:bg-white dark:text-zinc-950 dark:border-white' : 'bg-white dark:bg-zinc-900 text-teal-800 dark:text-teal-300 border-teal-300 dark:border-teal-700'}">#${num}</button>`;
+            }).join('');
+            mobSearchStatus.innerHTML = `
+              <div class="font-semibold text-teal-800 dark:text-teal-300">${rs.matchesFound(escapeHtml(inDocQuery), matchingIndices.length)}</div>
+              <div class="flex flex-wrap gap-1.5">${chips}</div>
+            `;
+          } else {
+            mobSearchStatus.innerHTML = `<div class="text-zinc-600 dark:text-zinc-400">${rs.noSearchHit}</div>`;
+          }
+        } else {
+          mobSearchStatus.classList.add('hidden');
+        }
+      }
+
+      // On mobile paginated non-final chapters, hide appendices/FAQ clutter below chapter pager so page turning is ultra-focused
+      if (appEl) {
+        const hideAppendicesOnMob = readerViewMode === 'paginated' && chapters.length > 1 && activeChapterIdx < chapters.length - 1;
+        appEl.classList.toggle('hidden', hideAppendicesOnMob);
+        appEl.classList.toggle('lg:block', hideAppendicesOnMob);
+      }
+
+      // 1. Render Fine-Grained Left Index Tree (Desktop & Mobile Drawer with Touch Subsection Expansion)
       const buildTreeHtml = (isMobile) => {
         if (q && matchingIndices.length === 0) {
           return `<div class="p-3 text-xs text-zinc-500 text-center">${rs.noSearchHit}</div>`;
@@ -4195,21 +4423,32 @@
           const isActive = readerViewMode === 'paginated' && idx === activeChapterIdx;
           const numStr = String(idx + 1).padStart(2, '0');
           const closeAct = isMobile ? 'closeMobileToc(); ' : '';
+          const showMobSub = isActive || q || expandedMobTocSubs.has(idx);
+          const subVisibility = isMobile
+            ? (showMobSub ? '' : 'hidden')
+            : (isActive || q ? '' : 'hidden group-hover:block');
           const subsHtml = ch.subsections.length > 0 ? `
-            <div class="ml-4 pl-2.5 border-l border-zinc-200 dark:border-zinc-800 mt-1 space-y-0.5 ${isActive || q ? '' : 'hidden group-hover:block'}">
+            <div class="ml-4 pl-2.5 border-l border-zinc-200 dark:border-zinc-800 mt-1 space-y-0.5 ${subVisibility}">
               ${ch.subsections.map(sub => `
-                <button onclick="${closeAct}selectChapter(${idx}, '${sub.id}')" class="w-full text-left py-1 px-2 rounded text-[11px] leading-snug text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition">
+                <button type="button" onclick="${closeAct}selectChapter(${idx}, '${sub.id}')" class="w-full text-left py-1.5 sm:py-1 px-2 rounded text-[11px] leading-snug text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition">
                   ${sub.label}
                 </button>
               `).join('')}
             </div>
           ` : '';
           return `
-            <div class="group">
-              <button onclick="${closeAct}selectChapter(${idx})" class="w-full text-left px-2.5 py-2 rounded-lg transition flex items-start gap-2 ${isActive ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-semibold shadow-xs' : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70'}">
-                <span class="font-mono text-[10px] mt-0.5 shrink-0 font-bold ${isActive ? 'text-teal-300 dark:text-teal-800' : 'text-teal-700 dark:text-teal-400'}">${numStr}</span>
-                <span class="leading-snug">${ch.title}</span>
-              </button>
+            <div class="group" ${isMobile && isActive ? 'data-mob-active="1"' : ''}>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="${closeAct}selectChapter(${idx})" class="flex-1 min-w-0 text-left px-2.5 py-2.5 sm:py-2 rounded-lg transition flex items-start gap-2 ${isActive ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-semibold shadow-xs' : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70'}">
+                  <span class="font-mono text-[10px] mt-0.5 shrink-0 font-bold ${isActive ? 'text-teal-300 dark:text-teal-800' : 'text-teal-700 dark:text-teal-400'}">${numStr}</span>
+                  <span class="leading-snug">${ch.title}</span>
+                </button>
+                ${isMobile && ch.subsections.length > 0 ? `
+                  <button type="button" onclick="toggleMobTocSub(${idx}, event)" aria-label="Toggle subsections" class="w-8 h-8 shrink-0 rounded-lg inline-flex items-center justify-center text-[11px] text-zinc-500 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-800/70">
+                    ${showMobSub ? '▴' : '▾'}
+                  </button>
+                ` : ''}
+              </div>
               ${subsHtml}
             </div>
           `;
@@ -4221,27 +4460,57 @@
       const mobTreeEl = document.getElementById('mob-toc-list');
       if (mobTreeEl) mobTreeEl.innerHTML = buildTreeHtml(true);
 
-      // 2. Render Top Chapter Pagination & View Mode Bar
+      // 2. Render Interactive Top Chapter Pagination & Direct Chapter Selector Bar
       if (pagerTop) {
         const activeBtn = 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-semibold';
         const idleBtn = 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white';
-        pagerTop.innerHTML = `
-          <div class="flex items-center gap-2.5 text-xs">
-            <span class="px-2 py-0.5 font-mono font-bold rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">
-              ${readerViewMode === 'paginated' ? rs.chOf(activeChapterIdx + 1, chapters.length) : rs.chCount(chapters.length)}
-            </span>
-            <span class="font-medium text-zinc-900 dark:text-zinc-100 truncate max-w-[240px] sm:max-w-md">
-              ${readerViewMode === 'paginated' ? chapters[activeChapterIdx].title : rs.allModeNote}
-            </span>
-          </div>
-          <div class="inline-flex items-center p-0.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-[11px]">
-            <button onclick="setReaderViewMode('paginated')" class="px-2.5 py-1 rounded-md transition ${readerViewMode === 'paginated' ? activeBtn : idleBtn}">${rs.modePaginated}</button>
-            <button onclick="setReaderViewMode('all')" class="px-2.5 py-1 rounded-md transition ${readerViewMode === 'all' ? activeBtn : idleBtn}">${rs.modeAll}</button>
-          </div>
-        `;
+        const hasPrev = activeChapterIdx > 0;
+        const hasNext = activeChapterIdx < chapters.length - 1;
+        const chOptions = chapters.map((c, ci) => {
+          const num = String(ci + 1).padStart(2, '0');
+          const tot = String(chapters.length).padStart(2, '0');
+          return `<option value="${ci}" ${ci === activeChapterIdx ? 'selected' : ''}>${num}/${tot} · ${escapeHtml(c.title)}</option>`;
+        }).join('');
+
+        pagerTop.innerHTML = readerViewMode === 'paginated'
+          ? `
+            <div class="flex items-center gap-1.5 flex-1 min-w-0">
+              <button type="button" onclick="selectChapter(${activeChapterIdx - 1})" ${hasPrev ? '' : 'disabled'} aria-label="${rs.prevCh}" class="w-9 h-9 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-800 dark:text-zinc-100 inline-flex items-center justify-center font-bold shrink-0 transition ${hasPrev ? 'hover:border-teal-500 active:bg-zinc-100 dark:active:bg-zinc-800' : 'opacity-35 pointer-events-none'}">‹</button>
+              <select id="rv-top-ch-select" aria-label="Chapter selector" onchange="selectChapter(Number(this.value))" class="flex-1 min-w-0 h-9 px-2.5 text-xs font-semibold rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-teal-500 truncate">
+                ${chOptions}
+              </select>
+              <button type="button" onclick="selectChapter(${activeChapterIdx + 1})" ${hasNext ? '' : 'disabled'} aria-label="${rs.nextCh}" class="w-9 h-9 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-800 dark:text-zinc-100 inline-flex items-center justify-center font-bold shrink-0 transition ${hasNext ? 'hover:border-teal-500 active:bg-zinc-100 dark:active:bg-zinc-800' : 'opacity-35 pointer-events-none'}">›</button>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+              <div class="sm:hidden inline-flex items-center border border-zinc-300 dark:border-zinc-700 rounded-lg overflow-hidden bg-white dark:bg-zinc-950">
+                <button type="button" onclick="adjustFontSize(-1)" class="h-8 px-2 text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-200">A-</button>
+                <button type="button" onclick="adjustFontSize(1)" class="h-8 px-2 text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-200 border-l border-zinc-300 dark:border-zinc-700">A+</button>
+              </div>
+              <div class="inline-flex items-center p-0.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-[11px]">
+                <button type="button" onclick="setReaderViewMode('paginated')" class="px-2.5 py-1 rounded-md transition ${activeBtn}">${rs.modePaginated}</button>
+                <button type="button" onclick="setReaderViewMode('all')" class="px-2.5 py-1 rounded-md transition ${idleBtn}">${rs.modeAll}</button>
+              </div>
+            </div>
+          `
+          : `
+            <div class="flex items-center gap-2 text-xs min-w-0">
+              <span class="px-2 py-0.5 font-mono font-bold rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30 shrink-0">${rs.chCount(chapters.length)}</span>
+              <span class="font-medium text-zinc-900 dark:text-zinc-100 truncate">${rs.allModeNote}</span>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+              <div class="sm:hidden inline-flex items-center border border-zinc-300 dark:border-zinc-700 rounded-lg overflow-hidden bg-white dark:bg-zinc-950">
+                <button type="button" onclick="adjustFontSize(-1)" class="h-8 px-2 text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-200">A-</button>
+                <button type="button" onclick="adjustFontSize(1)" class="h-8 px-2 text-[11px] font-mono font-semibold text-zinc-700 dark:text-zinc-200 border-l border-zinc-300 dark:border-zinc-700">A+</button>
+              </div>
+              <div class="inline-flex items-center p-0.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-[11px]">
+                <button type="button" onclick="setReaderViewMode('paginated')" class="px-2.5 py-1 rounded-md transition ${idleBtn}">${rs.modePaginated}</button>
+                <button type="button" onclick="setReaderViewMode('all')" class="px-2.5 py-1 rounded-md transition ${activeBtn}">${rs.modeAll}</button>
+              </div>
+            </div>
+          `;
       }
 
-      // 3. Render Wide Article Content (Paginated Single Chapter OR All Chapters)
+      // 3. Render Wide Article Content + Mobile Wide-Table Swipe Hints
       let bodyHtml = '';
       if (readerViewMode === 'all') {
         const list = q ? matchingIndices.map(i => chapters[i]) : chapters;
@@ -4250,33 +4519,62 @@
         bodyHtml = chapters[activeChapterIdx].html;
       }
       art.innerHTML = highlightHtml(bodyHtml, inDocQuery);
+      art.querySelectorAll('.editorial-table-wrap').forEach(tw => {
+        const cols = Number(tw.getAttribute('data-cols') || 0);
+        const colCount = cols || (tw.querySelector('tr') ? tw.querySelector('tr').children.length : 0);
+        if (colCount >= 3) {
+          const hint = document.createElement('div');
+          hint.className = 'sm:hidden text-[11px] font-mono text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5 mt-2 -mb-1';
+          hint.textContent = rs.tableSwipeHint;
+          tw.parentNode.insertBefore(hint, tw);
+        }
+      });
 
-      // 4. Render Bottom Chapter Prev / Next Pagination Controls
+      // 4. Render Bottom Chapter Prev / Next Pagination Controls (Zero Empty Mobile Spacer + High-Contrast Next Card)
       if (chPager) {
-        if (readerViewMode === 'paginated') {
+        if (readerViewMode === 'paginated' && chapters.length > 1) {
           const prevCh = activeChapterIdx > 0 ? chapters[activeChapterIdx - 1] : null;
           const nextCh = activeChapterIdx < chapters.length - 1 ? chapters[activeChapterIdx + 1] : null;
           chPager.classList.remove('hidden');
           chPager.innerHTML = `
-            ${prevCh ? `<button onclick="selectChapter(${activeChapterIdx - 1})" class="surface-card rounded-xl p-4 text-left hover:border-teal-500/60 transition"><div class="text-[11px] font-mono text-teal-700 dark:text-teal-400">← ${rs.prevCh} (${activeChapterIdx}/${chapters.length})</div><div class="text-xs sm:text-sm font-semibold text-zinc-950 dark:text-white mt-1 line-clamp-1">${prevCh.title}</div></button>` : '<div></div>'}
-            ${nextCh ? `<button onclick="selectChapter(${activeChapterIdx + 1})" class="surface-card rounded-xl p-4 text-right hover:border-teal-500/60 transition"><div class="text-[11px] font-mono text-teal-700 dark:text-teal-400">${rs.nextCh} (${activeChapterIdx + 2}/${chapters.length}) →</div><div class="text-xs sm:text-sm font-semibold text-zinc-950 dark:text-white mt-1 line-clamp-1">${nextCh.title}</div></button>` : '<div></div>'}
+            ${prevCh
+              ? `<button type="button" onclick="selectChapter(${activeChapterIdx - 1})" class="surface-card rounded-xl p-4 text-left hover:border-teal-500/60 active:scale-[0.99] transition flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-mono font-semibold text-teal-700 dark:text-teal-400">← ${rs.prevCh} (${activeChapterIdx}/${chapters.length})</div>
+                    <div class="text-xs sm:text-sm font-semibold text-zinc-950 dark:text-white mt-1 line-clamp-1">${prevCh.title}</div>
+                  </div>
+                </button>`
+              : '<div class="hidden sm:block"></div>'}
+            ${nextCh
+              ? `<button type="button" onclick="selectChapter(${activeChapterIdx + 1})" class="rounded-xl p-4 text-left sm:text-right border-2 border-teal-600/45 dark:border-teal-400/45 bg-teal-50/40 dark:bg-teal-950/20 hover:border-teal-500 active:scale-[0.99] transition flex items-center justify-between sm:justify-end gap-3">
+                  <div class="min-w-0 flex-1">
+                    <div class="text-[11px] font-mono font-bold text-teal-700 dark:text-teal-300">${rs.nextCh} (${activeChapterIdx + 2}/${chapters.length}) →</div>
+                    <div class="text-xs sm:text-sm font-bold text-zinc-950 dark:text-white mt-1 line-clamp-1">${nextCh.title}</div>
+                  </div>
+                  <span class="sm:hidden w-8 h-8 rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 inline-flex items-center justify-center text-sm font-bold shrink-0">→</span>
+                </button>`
+              : '<div class="hidden sm:block"></div>'}
           `;
         } else {
           chPager.classList.add('hidden');
         }
       }
+
+      renderMobileReaderControls(doc, true, chapters, rs);
       updateReadingProgress();
     }
 
     function scrollToHeading(id) {
       const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (el) snapScrollToElement(el, 12);
     }
 
     function adjustFontSize(delta) {
       readerFontSize = Math.min(19, Math.max(13, readerFontSize + delta));
       const art = document.getElementById('rv-article');
       if (art) art.style.setProperty('--reader-font-size', readerFontSize + 'px');
+      const lbl = document.getElementById('mob-font-size-lbl');
+      if (lbl) lbl.textContent = readerFontSize + 'px';
     }
 
     function resolveProductionPillarSlug(docId) {
@@ -4317,8 +4615,14 @@
     window.addEventListener('scroll', updateReadingProgress, { passive: true });
 
     function openMobileToc() {
-      document.getElementById('mobile-toc-sheet').classList.remove('hidden');
+      const sheet = document.getElementById('mobile-toc-sheet');
+      if (!sheet) return;
+      sheet.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        const activeNode = sheet.querySelector('[data-mob-active="1"]');
+        if (activeNode) activeNode.scrollIntoView({ block: 'center', behavior: 'auto' });
+      });
     }
     function closeMobileToc() {
       document.getElementById('mobile-toc-sheet').classList.add('hidden');
