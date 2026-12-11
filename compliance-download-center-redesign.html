@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>博迅 Brocent 下載中心與亞太資訊安全內控文件庫</title>
-  <meta name="description" content="博迅企業級 IT 指南與各國資訊安全及內控合規文件體系：免費線上查閱香港 HKMA C-RAF 2.0、新加坡 MAS TRM、中國內地等保 2.0 銀行級框架，填表下載可編輯套包。" />
+  <meta name="description" content="博迅企業級 IT 指南與全球 9 法域資訊安全內控合規、34 份企業 IT 管理政策及 43 份標準作業手冊（共 140 份）：免費線上查閱全文，填表逐篇申請單份可編輯 Word 母版。" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -124,15 +124,24 @@
       border: 1px solid var(--border-subtle);
       border-radius: 0.65rem;
     }
+    .editorial-table-wrap {
+      -webkit-overflow-scrolling: touch;
+    }
     .editorial-table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.84em;
-      table-layout: fixed;
+      table-layout: auto;
     }
+    .editorial-table-wrap[data-cols="4"] .editorial-table { min-width: 640px; }
+    .editorial-table-wrap[data-cols="5"] .editorial-table { min-width: 780px; }
+    .editorial-table-wrap[data-cols="6"] .editorial-table { min-width: 920px; }
+    .editorial-table-wrap[data-cols="7"] .editorial-table { min-width: 1060px; }
+    .editorial-table-wrap[data-cols="8"] .editorial-table,
+    .editorial-table-wrap[data-cols="9"] .editorial-table,
+    .editorial-table-wrap[data-cols="10"] .editorial-table { min-width: 1180px; }
     @media (max-width: 768px) {
       .editorial-table {
-        table-layout: auto;
         min-width: 640px;
       }
     }
@@ -566,13 +575,13 @@
           <button onclick="adjustFontSize(1)" class="h-10 px-2.5 text-xs font-mono font-semibold text-zinc-700 dark:text-zinc-200 border-l border-zinc-300 dark:border-zinc-700 active:bg-zinc-200 dark:active:bg-zinc-800">A+</button>
         </div>
         <button id="mob-dl-btn" class="flex-1 h-10 px-3 rounded-lg text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 active:opacity-80 transition truncate">
-          下載完整套包
+          申請單份可編輯版
         </button>
       </div>
     </div>
 
     <!-- MOBILE BOTTOM-SHEET TOC & GOVERNANCE DRAWER -->
-    <div id="mobile-toc-sheet" class="lg:hidden fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-end">
+    <div id="mobile-toc-sheet" role="dialog" aria-modal="true" aria-labelledby="mob-sheet-title" class="lg:hidden fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-end">
       <div class="w-full max-h-[82vh] bg-white dark:bg-[#111114] border-t border-zinc-200 dark:border-zinc-800 rounded-t-2xl shadow-2xl flex flex-col sheet-animate">
         <div class="pt-2.5 pb-3 px-4 border-b border-zinc-200 dark:border-zinc-800 flex flex-col gap-2 shrink-0">
           <div class="w-10 h-1 rounded-full bg-zinc-300 dark:bg-zinc-700 mx-auto"></div>
@@ -595,7 +604,7 @@
   <!-- ===================================================================== -->
   <!-- CONTACT-GATED DOWNLOAD MODAL (100% Pure Target Language)              -->
   <!-- ===================================================================== -->
-  <div id="download-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="download-modal" role="dialog" aria-modal="true" aria-labelledby="modal-doc-title" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-white dark:bg-[#111114] border-t sm:border border-zinc-200 dark:border-zinc-800 rounded-t-2xl sm:rounded-xl shadow-2xl sheet-animate">
       <div class="px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
         <div>
@@ -616,28 +625,28 @@
 
         <div class="grid sm:grid-cols-2 gap-3.5">
           <div>
-            <label class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1" data-i18n="f_name_lbl"></label>
+            <label for="f-name" class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1" data-i18n="f_name_lbl"></label>
             <input required type="text" id="f-name" class="w-full h-9 px-3 text-xs rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white focus:outline-none focus:border-teal-500" />
           </div>
           <div>
-            <label class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1" data-i18n="f_email_lbl"></label>
+            <label for="f-email" class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1" data-i18n="f_email_lbl"></label>
             <input required type="email" id="f-email" class="w-full h-9 px-3 text-xs rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white focus:outline-none focus:border-teal-500" />
           </div>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-3.5">
           <div>
-            <label class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1" data-i18n="f_company_lbl"></label>
+            <label for="f-company" class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1" data-i18n="f_company_lbl"></label>
             <input required type="text" id="f-company" class="w-full h-9 px-3 text-xs rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white focus:outline-none focus:border-teal-500" />
           </div>
           <div>
-            <label class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1" data-i18n="f_role_lbl"></label>
+            <label for="f-role" class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1" data-i18n="f_role_lbl"></label>
             <select required id="f-role" class="w-full h-9 px-3 text-xs rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white focus:outline-none focus:border-teal-500"></select>
           </div>
         </div>
 
         <div id="modal-lang-select-wrap" class="hidden">
-          <label id="f-doc-lang-lbl" class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1"></label>
+          <label id="f-doc-lang-lbl" for="f-doc-lang" class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1"></label>
           <select id="f-doc-lang" class="w-full h-9 px-3 text-xs rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white focus:outline-none focus:border-teal-500"></select>
         </div>
 
@@ -718,13 +727,13 @@
         tab_research: '行業研究報告', tab_insights: '全部洞察', tab_downloads: '下載中心', tab_tools: '工具與計算器', tab_webinars: '線上研討會',
         preview_badge: '設計預覽第二版・純繁體介面・99分詳情頁體驗',
         hero_eyebrow: '下載中心與亞太資訊安全內控文件庫',
-        hero_eyebrow_sub: '免費線上查閱・填表下載可編輯套包',
+        hero_eyebrow_sub: '免費線上查閱・填表申請單篇可編輯母版',
         hero_title: '企業級 IT 指南與各國資訊安全及內控合規文件體系',
-        hero_desc: '免費線上查閱銀行級事件回應計劃、場景化應急劇本、監管合規對照矩陣與桌面推演包；填寫聯絡表單即可下載可編輯 Word 與 PDF 完整套包，涵蓋香港、新加坡及中國內地。',
+        hero_desc: '免費線上查閱全球 9 法域銀行級事件應變計劃、應急劇本、合規映射、34 份企業 IT 管理政策與 43 份標準作業手冊（共 140 份真實原稿）；填寫表單即可逐篇申請單份可編輯 Word（.docx）母版（不提供整包打包下載）。',
         search_placeholder: '按編號、監管法規或主題搜尋（例如：IRP-HK-001、HKMA C-RAF 2.0、勒索軟件、Cap. 653）...',
         hero_price_jump: '度身訂造一口價：',
         stats: [
-          { lbl: '全球 9 國合規庫', val: '59 份實文', sub: '港新中馬台越英歐美全面上線' },
+          { lbl: '全球 9 法域合規庫', val: '63 份實文', sub: '港新中馬台越英歐美各 7 份' },
           { lbl: '可填附錄模板', val: '72 份表單', sub: '含通報函、日誌與簽批證書' },
           { lbl: '司法管轄區', val: '港・新・中', sub: '預留亞太及歐盟擴展位' },
           { lbl: '線上查閱權限', val: '完全開放', sub: '無須登入・利於搜尋收錄' }
@@ -732,14 +741,14 @@
         lib_badge: '全新旗艦欄目',
         lib_eyebrow: '按國家與地區劃分的資訊安全及內控合規體系',
         lib_title: '各國資訊安全與內控合規文件庫',
-        lib_desc: '每個國家／地區均採用統一的 6 份機構級文件架構（事件回應主計劃、3 份核心場景應急劇本、監管合規對照矩陣、高管與技術桌面推演包），逐條對齊當地金融及個人資料私隱法規。',
+        lib_desc: '每個司法管轄區均採用統一的 7 份機構級文件架構（事件應變總綱、3 份核心場景應急劇本、現場調研訪談清單、監管合規對照矩陣、高管與技術桌面推演套件），逐條對齊當地金融及個人資料私隱法規。',
         btn_download_suite: '逐份填表免費申請單份下載',
         jurs: [
-          { id: 'hk', name: '香港', tag: '6 份已上線', live: true },
-          { id: 'sg', name: '新加坡', tag: '6 份已上線', live: true },
-          { id: 'cn', name: '中國內地', tag: '6 份已上線', live: true },
-          { id: 'my', name: '馬來西亞', tag: '6 份已上線', live: true },
-          { id: 'roadmap', name: '日本・台灣・歐盟', tag: '可擴展架構', live: false }
+          { id: 'hk', name: '香港', tag: '7 份', live: true },
+          { id: 'sg', name: '新加坡', tag: '7 份', live: true },
+          { id: 'cn', name: '中國內地', tag: '7 份', live: true },
+          { id: 'my', name: '馬來西亞', tag: '7 份', live: true },
+          { id: 'roadmap', name: '日本・韓國・澳洲', tag: '下一批擴展', live: false }
         ],
         hkBannerTitle: '第一批・香港銀行業及受規管機構資訊安全內控全套',
         hkBannerDate: '生效日期：2026年12月10日',
@@ -803,10 +812,10 @@
           customBadge: '一口價全包訂製方案',
           customTitle: '企業資訊安全與內控文件體系訂製服務（含現場調研訪談）',
           customSub: '涵蓋前期資料審查、第一及第二道防線現場訪談調研、全套 6 份文件訂製撰寫與董事會簽批交付，全面對齊香港金管局、新加坡金管局或中國內地監管要求。',
-          feeLbl: '項目一口價（不含稅）',
+          feeLbl: '項目一口價（不含稅 · 報價有效期至 2026-12-31）',
           baseNote: '基準報價：HK$38,000',
           cta: '預約現場調研與訂製報價 →',
-          footnote: '標準交付週期：啟動後 2 至 3 週。上述非港幣金額為參考匯率估算（截至 2026-11-06），實際發票依貴機構結算所在地（香港／新加坡／中國內地／美國）開立。',
+          footnote: '標準交付週期：啟動後 2 至 3 週。所有價格均不含稅，報價有效期至 2026-12-31。由博迅本地實體服務之地區按當地貨幣開票；其他地區統一由博迅新加坡總部或博迅國際（香港）以美元（USD）開票。',
           scopeHdr: 'HK$38,000 一口價方案包含的四大交付階段',
           stages: [
             ['階段一・前期資料審查', '現有架構與文件基線審閱（DRL-01 至 DRL-08）', '進場前全面審閱現有 IT 架構圖、網絡與雲端拓撲、備份保險庫配置、SOC／外判供應商 SLA 及過往審計建議。'],
@@ -846,7 +855,7 @@
         seo: {
           eyebrow: '內部架構說明・自然搜尋與生成式引擎雙軌增長設計',
           title: '這套多國資訊安全文件庫如何轉化為高權重自然流量與高價值線索',
-          pill: '全文開放抓取・可編輯套包填表轉化',
+          pill: '全文開放抓取・單篇可編輯母版填表轉化',
           cards: [
             ['01・獨立標準網址結構', '每份文件生成獨立靜態詳情頁', '每份文件以獨立靜態 HTML 頁面發布（如 /resources/compliance-library/hong-kong/irp-hk-001）並配置四語 hreflang，將香港單批次逾 2.5 萬字專業內容轉化為 6 個高權重主題著陸頁。'],
             ['02・開放閱讀與表單下載分離', '兼顧搜尋引擎收錄與線索留資', 'HTML 全文、法規時鐘表與合規矩陣對 Google、Bing、Perplexity 及 ChatGPT 完全開放；僅在下載可編輯 Word 母版與 18 份可填表單時彈出聯絡表單。'],
@@ -871,9 +880,9 @@
           sourceEdition: '原文語言：英文版 (EN)（以下為結構化繁體中文導讀與核心操作矩陣）',
           appSectionTitle: '本文件隨附的可填操作附錄與表單',
           appLocked: '填表下載可編輯 Word 模板',
-          ctaTitle: '下載完整可編輯 Word（.docx）＋ 全部可填附錄表單',
-          ctaDesc: '線上版供即時查閱與團隊評審；填寫工作聯絡資訊即可立即取得帶格式目錄的 Word 母版與受控 PDF，或預約博迅資深顧問展開 HK$38,000 一口價現場調研訂製。',
-          ctaBtn1: '填表免費下載本文件套包',
+          ctaTitle: '免費申請本篇可編輯 Word（.docx）母版（每次僅限單篇）',
+          ctaDesc: '線上版供即時查閱與團隊評審；填寫企業聯絡資訊即可逐篇申請單份帶格式目錄的 Word（.docx）可編輯母版（不提供整包下載），或預約博迅資深顧問展開 HK$38,000 一口價現場調研訂製。',
+          ctaBtn1: '填表免費申請本篇可編輯版',
           ctaBtn2: '預約 HK$38,000 現場調研訂製',
           prevLbl: '上一份文件',
           nextLbl: '下一份文件',
@@ -881,7 +890,7 @@
         },
         modal: {
           eyebrow: '聯絡表單解鎖下載',
-          intro: '請填寫您的工作聯絡資訊，送出後即可立即解鎖可編輯 Word（.docx）與 PDF 完整套包，系統亦會同步寄送備份連結至您的工作電郵。',
+          intro: '請填寫您的企業聯絡資訊，每次提交僅限申請 1 份單篇可編輯 Word（.docx）母版（嚴禁一次打包下載），審核後亦會同步發送至您的工作電郵。',
           nameLbl: '姓名 *', namePh: '例如：陳志明',
           emailLbl: '公司工作電郵 *', emailPh: 'name@company.com',
           companyLbl: '公司或機構名稱 *', companyPh: '例如：太平洋資本有限公司',
@@ -892,12 +901,12 @@
           privacy: '受博迅私隱政策保護，僅用於發送您申請的文件資源與合規諮詢。',
           doneTitle: '文件下載已解鎖',
           doneMsg: '感謝您，{NAME}。您申請的「{TITLE}」下載連結已解鎖，並已同步發送至 {EMAIL}。',
-          readyLbl: '可供下載的完整套包',
+          readyLbl: '已登記之單篇可編輯母版',
           verified: '已核驗就緒',
           close: '返回文件庫'
         },
         footer_left: '© 2026 博迅（Brocent）・下載中心與資訊安全內控文件庫升級設計預覽',
-        footer_right: '全球 9 地銀行合規（59 份）＋ 企業 IT 政策（34 份）＋ 使用手冊（36 篇）'
+        footer_right: '全球 9 地銀行合規（63 份）＋ 企業 IT 政策（34 份）＋ 標準作業手冊（43 篇）＝ 共 140 份真實原稿'
       },
 
       'zh': {
@@ -906,13 +915,13 @@
         tab_research: '行业研究报告', tab_insights: '全部洞察', tab_downloads: '下载中心', tab_tools: '工具与计算器', tab_webinars: '线上研讨会',
         preview_badge: '设计预览第二版・纯简体中文・99分详情页体验',
         hero_eyebrow: '下载中心与亚太信息安全内控文档库',
-        hero_eyebrow_sub: '免费在线查阅・填表下载可编辑套包',
+        hero_eyebrow_sub: '免费在线查阅・填表申请单篇可编辑母版',
         hero_title: '企业级 IT 指南与各国信息安全及内控合规文档体系',
-        hero_desc: '免费在线查阅银行级事件响应计划、场景化应急剧本、监管合规对照矩阵与桌面推演包；填写联系表单即可下载可编辑 Word 与 PDF 完整套包，涵盖香港、新加坡及中国内地。',
+        hero_desc: '免费在线查阅全球 9 法域银行级事件响应计划、应急剧本、合规映射、34 份企业 IT 管理政策与 43 份标准作业手册（共 140 份真实原稿）；填写表单即可逐篇申请单份可编辑 Word（.docx）母版（不提供整包打包下载）。',
         search_placeholder: '按编号、监管法规或主题搜索（例如：IRP-HK-001、HKMA C-RAF 2.0、勒索软件、Cap. 653）...',
         hero_price_jump: '定制撰写一口价：',
         stats: [
-          { lbl: '全球 9 国合规库', val: '59 份实文', sub: '港新中马台越英欧美全面上线' },
+          { lbl: '全球 9 法域合规库', val: '63 份实文', sub: '港新中马台越英欧美各 7 份' },
           { lbl: '可填附录模板', val: '72 份表单', sub: '含通报函、日志与签批证书' },
           { lbl: '司法管辖区', val: '港・新・中', sub: '预留亚太及欧盟扩展位' },
           { lbl: '在线查阅权限', val: '完全开放', sub: '无需登录・利于搜索收录' }
@@ -920,14 +929,14 @@
         lib_badge: '全新旗舰栏目',
         lib_eyebrow: '按国家与地区划分的信息安全及内控合规体系',
         lib_title: '各国信息安全与内控合规文档库',
-        lib_desc: '每个国家／地区均采用统一的 6 份机构级文档架构（事件响应主计划、3 份核心场景应急剧本、监管合规对照矩阵、高管与技术桌面推演包），逐条对齐当地金融及个人数据隐私法规。',
+        lib_desc: '每个司法管辖区均采用统一的 7 份机构级文档架构（事件应急总纲、3 份核心场景应急剧本、现场调研访谈清单、监管合规对照矩阵、高管与技术桌面推演套件），逐条对齐当地金融及个人数据隐私法规。',
         btn_download_suite: '逐份填表免费申请单份下载',
         jurs: [
-          { id: 'hk', name: '香港', tag: '6 份已上线', live: true },
-          { id: 'sg', name: '新加坡', tag: '6 份已上线', live: true },
-          { id: 'cn', name: '中国内地', tag: '6 份已上线', live: true },
-          { id: 'my', name: '马来西亚', tag: '6 份已上线', live: true },
-          { id: 'roadmap', name: '日本・台湾・欧盟', tag: '可扩展架构', live: false }
+          { id: 'hk', name: '香港', tag: '7 份', live: true },
+          { id: 'sg', name: '新加坡', tag: '7 份', live: true },
+          { id: 'cn', name: '中国内地', tag: '7 份', live: true },
+          { id: 'my', name: '马来西亚', tag: '7 份', live: true },
+          { id: 'roadmap', name: '日本・韩国・澳洲', tag: '下一批扩展', live: false }
         ],
         hkBannerTitle: '第一批・香港银行业及受监管机构信息安全内控全套',
         hkBannerDate: '生效日期：2026年12月10日',
@@ -991,10 +1000,10 @@
           customBadge: '一口价全包定制方案',
           customTitle: '企业信息安全与内控文档体系定制服务（含现场调研访谈）',
           customSub: '涵盖前期资料审查、第一及第二道防线现场访谈调研、全套 6 份文档定制撰写与董事会签批交付，全面对齐香港金管局、新加坡金管局或中国内地监管要求。',
-          feeLbl: '项目一口价（不含税）',
+          feeLbl: '项目一口价（不含税 · 报价有效期至 2026-12-31）',
           baseNote: '基准报价：HK$38,000',
           cta: '预约现场调研与定制报价 →',
-          footnote: '标准交付周期：启动后 2 至 3 周。上述非港币金额为参考汇率估算（截至 2026-11-06），实际发票依贵司结算所在地（香港／新加坡／中国内地／美国）开具。',
+          footnote: '标准交付周期：启动后 2 至 3 周。所有价格均不含税，报价有效期至 2026-12-31。由博迅本地实体服务之地区按当地货币开票；其他地区统一由博迅新加坡总部或博迅国际（香港）以美元（USD）开票。',
           scopeHdr: 'HK$38,000 一口价方案包含的四大交付阶段',
           stages: [
             ['阶段一・前期资料审查', '现有架构与文档基线审阅（DRL-01 至 DRL-08）', '进场前全面审阅现有 IT 架构图、网络与云端拓扑、备份保险库配置、SOC／外包供应商 SLA 及过往审计建议。'],
@@ -1034,7 +1043,7 @@
         seo: {
           eyebrow: '内部架构说明・自然搜索与生成式引擎双轨增长设计',
           title: '这套多国信息安全文档库如何转化为高权重自然流量与高价值线索',
-          pill: '全文开放抓取・可编辑套包填表转化',
+          pill: '全文开放抓取・单篇可编辑母版填表转化',
           cards: [
             ['01・独立标准网址结构', '每份文档生成独立静态详情页', '每份文档以独立静态 HTML 页面发布（如 /resources/compliance-library/hong-kong/irp-hk-001）并配置四语 hreflang，将香港单批次逾 2.5 万字专业内容转化为 6 个高权重主题着陆页。'],
             ['02・开放阅读与表单下载分离', '兼顾搜索引擎收录与线索留资', 'HTML 全文、法规时钟表与合规矩阵对 Google、Bing、Perplexity 及 ChatGPT 完全开放；仅在下载可编辑 Word 母版与 18 份可填表单时弹出联系表单。'],
@@ -1059,9 +1068,9 @@
           sourceEdition: '原文语言：英文版 (EN)（以下为结构化简体中文导读与核心操作矩阵）',
           appSectionTitle: '本文档随附的可填操作附录与表单',
           appLocked: '填表下载可编辑 Word 模板',
-          ctaTitle: '下载完整可编辑 Word（.docx）＋ 全部可填附录表单',
-          ctaDesc: '在线版供即时查阅与团队评审；填写工作联系信息即可立即获取带格式目录的 Word 母版与受控 PDF，或预约博迅资深顾问开展 HK$38,000 一口价现场调研定制。',
-          ctaBtn1: '填表免费下载本文档套包',
+          ctaTitle: '免费申请本篇可编辑 Word（.docx）母版（每次仅限单篇）',
+          ctaDesc: '在线版供即时查阅与团队评审；填写企业联系信息即可逐篇申请单份带格式目录的 Word（.docx）可编辑母版（不提供整包下载），或预约博迅资深顾问开展 HK$38,000 一口价现场调研定制。',
+          ctaBtn1: '填表免费申请本篇可编辑版',
           ctaBtn2: '预约 HK$38,000 现场调研定制',
           prevLbl: '上一份文档',
           nextLbl: '下一份文档',
@@ -1069,7 +1078,7 @@
         },
         modal: {
           eyebrow: '联系表单解锁下载',
-          intro: '请填写您的工作联系信息，提交后即可立即解锁可编辑 Word（.docx）与 PDF 完整套包，系统亦会同步发送备份链接至您的工作邮箱。',
+          intro: '请填写您的企业联系信息，每次提交仅限申请 1 份单篇可编辑 Word（.docx）母版（严禁一次打包下载），审核后亦会同步发送至您的工作邮箱。',
           nameLbl: '姓名 *', namePh: '例如：陈志明',
           emailLbl: '公司工作邮箱 *', emailPh: 'name@company.com',
           companyLbl: '公司或机构名称 *', companyPh: '例如：太平洋资本有限公司',
@@ -1080,12 +1089,12 @@
           privacy: '受博迅隐私政策保护，仅用于发送您申请的文档资源与合规咨询。',
           doneTitle: '文档下载已解锁',
           doneMsg: '感谢您，{NAME}。您申请的“{TITLE}”下载链接已解锁，并已同步发送至 {EMAIL}。',
-          readyLbl: '可供下载的完整套包',
+          readyLbl: '已登记之单篇可编辑母版',
           verified: '已核验就绪',
           close: '返回文档库'
         },
         footer_left: '© 2026 博迅（Brocent）・下载中心与信息安全内控文档库升级设计预览',
-        footer_right: '全球 9 地银行合规（59 份）＋ 企业 IT 政策（34 份）＋ 使用手册（36 篇）'
+        footer_right: '全球 9 地银行合规（63 份）＋ 企业 IT 政策（34 份）＋ 标准作业手册（43 篇）＝ 共 140 份真实原稿'
       },
 
       'en': {
@@ -1094,13 +1103,13 @@
         tab_research: 'Industry Research Reports', tab_insights: 'All Insights', tab_downloads: 'Download Center', tab_tools: 'Tools & Calculators', tab_webinars: 'Webinars',
         preview_badge: 'Design Preview v2 · Strict Single-Language · 99-Pt Detail Reader',
         hero_eyebrow: 'DOWNLOAD CENTER & APAC GOVERNANCE LIBRARY',
-        hero_eyebrow_sub: 'OPEN ONLINE READING · CONTACT-GATED DOCX & PDF',
+        hero_eyebrow_sub: 'OPEN ONLINE READING · SINGLE-DOCUMENT EDITABLE DOCX',
         hero_title: 'Enterprise IT Guides & Jurisdiction-Specific Information Security Internal Control Frameworks',
-        hero_desc: 'Read audit-hardened incident response plans, scenario playbooks, regulatory traceability matrices, and tabletop exercise kits directly online — or request the editable Word & PDF packs for Hong Kong, Singapore, and Mainland China.',
+        hero_desc: 'Read 140 real audit-hardened documents online across 9 banking jurisdictions (63 suites), 34 enterprise IT policies, and 43 end-user SOP manuals — or request individual editable Word (.docx) templates one document at a time.',
         search_placeholder: 'Search by code, regulation, or topic (e.g., IRP-HK-001, HKMA C-RAF 2.0, Ransomware, Cap. 653)...',
         hero_price_jump: 'Bespoke Suite:',
         stats: [
-          { lbl: 'Global 9-Region Library', val: '59 Real Docs', sub: 'HK · SG · CN · MY · TW · VN · UK · EU · US' },
+          { lbl: 'Global 9-Region Library', val: '63 Real Docs', sub: 'HK · SG · CN · MY · TW · VN · UK · EU · US (7 each)' },
           { lbl: 'Fillable Templates', val: '72 Forms', sub: 'Notices, logs & sign-off packs' },
           { lbl: 'Jurisdictions', val: 'HK · SG · CN', sub: 'APAC & EU expansion ready' },
           { lbl: 'Online Access', val: '100% Open', sub: 'No login wall · SEO & GEO ready' }
@@ -1108,14 +1117,14 @@
         lib_badge: 'NEW FLAGSHIP LIBRARY',
         lib_eyebrow: 'JURISDICTION-SPECIFIC CYBERSECURITY & INTERNAL CONTROL SUITES',
         lib_title: 'Information Security & Internal Control Document Library by Country',
-        lib_desc: 'Each jurisdiction follows a unified 6-document institutional architecture (Incident Response Plan, 3 Core Scenario Playbooks, Regulatory Traceability Matrix, and Executive Tabletop Exercise Pack) mapped line-by-line to local financial and data-privacy statutes.',
+        lib_desc: 'Each jurisdiction follows a unified 7-document institutional architecture (Incident Response Plan, 3 Core Scenario Playbooks, On-Site Discovery Checklist, Regulatory Traceability Matrix, and Tabletop Exercise Kit) mapped line-by-line to local statutes.',
         btn_download_suite: 'Request Single-Document DOCX Download',
         jurs: [
-          { id: 'hk', name: 'Hong Kong', tag: '6 Live', live: true },
-          { id: 'sg', name: 'Singapore', tag: '6 Live', live: true },
-          { id: 'cn', name: 'Mainland China', tag: '6 Live', live: true },
-          { id: 'my', name: 'Malaysia', tag: '6 Live', live: true },
-          { id: 'roadmap', name: 'JP · TW · EU', tag: 'Expandable', live: false }
+          { id: 'hk', name: 'Hong Kong', tag: '7 Docs', live: true },
+          { id: 'sg', name: 'Singapore', tag: '7 Docs', live: true },
+          { id: 'cn', name: 'Mainland China', tag: '7 Docs', live: true },
+          { id: 'my', name: 'Malaysia', tag: '7 Docs', live: true },
+          { id: 'roadmap', name: 'JP · KR · AU', tag: 'Next Batch', live: false }
         ],
         hkBannerTitle: 'Batch 1 · Hong Kong Banking & Regulated Enterprise Suite',
         hkBannerDate: 'Effective: 10 Dec 2026',
@@ -1179,7 +1188,7 @@
           customBadge: 'FIXED-PRICE TURNKEY ENGAGEMENT',
           customTitle: 'Bespoke Information Security & Internal Control Documentation Suite',
           customSub: 'Full on-site discovery interviews + bespoke authoring & tailoring of the complete 6-document jurisdiction suite — audit-ready for HKMA C-RAF 2.0, MAS TRM, or China MLPS 2.0 / PIPL.',
-          feeLbl: 'Fixed Project Fee (Excl. Tax)',
+          feeLbl: 'Fixed Project Fee (Excl. Tax · Valid Through 2026-12-31)',
           baseNote: 'Base Fee: HK$38,000',
           cta: 'Request Bespoke Documentation Proposal →',
           footnote: 'Typical delivery: 2–3 weeks from kick-off. Indicative FX estimates only (rates as of 2026-11-06); actual invoices issued per billing entity (HK / SG / CN / US).',
@@ -1247,9 +1256,9 @@
           sourceEdition: 'Official English Edition (EN) — Full Structured Online Reader',
           appSectionTitle: 'Included Fillable Operational Appendices & Templates',
           appLocked: 'Editable Word (.docx) via Contact Form',
-          ctaTitle: 'Download Editable Word (.docx) + All Fillable Templates',
-          ctaDesc: 'Read online freely anytime. Submit your work contact details to unlock the formatted Word master and controlled PDF pack, or book our HK$38,000 fixed-price on-site tailoring engagement.',
-          ctaBtn1: 'Unlock Free Editable Package',
+          ctaTitle: 'Request Editable Word (.docx) Master for This Single Document',
+          ctaDesc: 'Read online freely anytime. Submit your work contact details to request this single editable Word (.docx) template (no bulk ZIP downloads), or book our HK$38,000 fixed-price on-site tailoring engagement.',
+          ctaBtn1: 'Request Single Editable DOCX',
           ctaBtn2: 'Book HK$38,000 Custom Tailoring',
           prevLbl: 'Previous Document',
           nextLbl: 'Next Document',
@@ -1257,7 +1266,7 @@
         },
         modal: {
           eyebrow: 'CONTACT-GATED DOWNLOAD',
-          intro: 'Enter your work details to unlock the editable Word (.docx) and PDF package immediately. A direct copy will also be dispatched to your work email.',
+          intro: 'Enter your corporate details to request this single editable Word (.docx) master (strictly one document per submission; no bulk bundle downloads).',
           nameLbl: 'Full Name *', namePh: 'e.g. Alex Chan',
           emailLbl: 'Work Email *', emailPh: 'alex.chan@company.com',
           companyLbl: 'Company / Organization *', companyPh: 'e.g. Pacific Capital Ltd.',
@@ -1267,13 +1276,13 @@
           submit: 'Submit & Unlock Download →',
           privacy: 'Protected under Brocent Privacy Policy. Enterprise resource delivery only.',
           doneTitle: 'Download Unlocked',
-          doneMsg: 'Thank you, {NAME}. Your download package for "{TITLE}" is unlocked and has been sent to {EMAIL}.',
-          readyLbl: 'READY FOR DOWNLOAD',
+          doneMsg: 'Thank you, {NAME}. Your single-document request for "{TITLE}" has been registered for delivery to {EMAIL}.',
+          readyLbl: 'REGISTERED SINGLE DOCUMENT',
           verified: 'VERIFIED',
           close: 'Return to Library'
         },
         footer_left: '© 2026 Brocent · Download Center & APAC Information Security Compliance Library Preview',
-        footer_right: '9 Global Regions (59 Docs) · 34 IT Policies · 36 User Manuals'
+        footer_right: '9 Global Regions (63 Docs) · 34 IT Policies · 43 SOP Manuals = 140 Real Documents'
       },
 
       'ja': {
@@ -1284,12 +1293,12 @@
         hero_eyebrow: 'ダウンロードセンター・APAC ガバナンスライブラリ',
         hero_eyebrow_sub: 'オンライン無料閲覧・フォーム入力で編集版取得',
         hero_title: 'エンタープライズITガイド・各国別情報セキュリティ内部統制フレームワーク',
-        hero_desc: '金融機関水準のインシデント対応計画、プレイブック、規制マッピング、机上演習キットをオンラインで無料閲覧。フォーム送信で編集可能な Word・PDF 一式をダウンロードできます。',
+        hero_desc: '世界9法域のインシデント対応文書（63件）、企業IT管理ポリシー（34件）、社員向け標準業務手順書SOP（43件）の全140文書を無料オンライン閲覧。フォームから1文書単位で編集可能な Word（.docx）版を申請できます。',
         search_placeholder: '文書番号・規制名・キーワードで検索（例：IRP-HK-001、HKMA C-RAF 2.0、ランサムウェア）...',
         hero_price_jump: 'カスタム策定:',
         stats: [
           { lbl: '公開中ドキュメント', val: '24 文書', sub: '香港・SG・中国・マレーシア各 6' },
-          { lbl: '記入式テンプレート', val: '72 様式', sub: '通知書・ログ・承認書一式' },
+          { lbl: '記入式テンプレート', val: '72 様式', sub: '通知書・ログ・承認書テンプレート' },
           { lbl: '対象法域', val: '香港・SG・中国', sub: '日本・台湾・EU 拡張対応' },
           { lbl: 'オンライン閲覧', val: '完全公開', sub: 'ログイン不要・SEO/GEO対応' }
         ],
@@ -1297,13 +1306,13 @@
         lib_eyebrow: '各国別 情報セキュリティ・内部統制ドキュメント体系',
         lib_title: '法域別 情報セキュリティ・内部統制ドキュメントライブラリ',
         lib_desc: '各国・地域ごとに統一された 6 文書アーキテクチャ（インシデント対応計画、3種のプレイブック、規制マッピング、机上演習パック）を採用し、現地の金融・個人情報規制に完全準拠しています。',
-        btn_download_suite: '香港 6 文書セットを一括ダウンロード',
+        btn_download_suite: '1文書単位で編集可能な Word 版を申請',
         jurs: [
-          { id: 'hk', name: '香港', tag: '6 文書公開中', live: true },
-          { id: 'sg', name: 'シンガポール', tag: '6 文書公開中', live: true },
-          { id: 'cn', name: '中国本土', tag: '6 文書公開中', live: true },
-          { id: 'my', name: 'マレーシア', tag: '6 文書公開中', live: true },
-          { id: 'roadmap', name: '日本・台湾・EU', tag: '拡張予定', live: false }
+          { id: 'hk', name: '香港', tag: '7文書', live: true },
+          { id: 'sg', name: 'シンガポール', tag: '7文書', live: true },
+          { id: 'cn', name: '中国本土', tag: '7文書', live: true },
+          { id: 'my', name: 'マレーシア', tag: '7文書', live: true },
+          { id: 'roadmap', name: '日本・韓国・豪州', tag: '順次拡張', live: false }
         ],
         hkBannerTitle: '第1弾・香港金融機関・規制業種向け情報セキュリティ内部統制スイート',
         hkBannerDate: '発効日：2026年12月10日',
@@ -1323,7 +1332,7 @@
         sgPanel: {
           badge: '第2弾・構成準備完了',
           title: 'シンガポール情報セキュリティ内部統制スイート（MAS TRM・PDPA・CSA）',
-          desc: '第2弾の 6 文書スロットを事前設計済みです。MAS 1時間報告・PDPC 3日通知ルールに対応したオンラインリーダーと一括ダウンロードを即時公開できます。',
+          desc: '第2弾の 6 文書スロットを事前設計済みです。MAS 1時間報告・PDPC 3日通知ルールに対応したオンラインリーダーと個別申請ダウンロードを即時公開できます。',
           cta: '公開通知を登録',
           items: [
             ['IRP-SG-001', 'インシデント対応計画（シンガポール版）', 'MAS TRM・MAS Notice 644（1時間通知）・CSA サイバーセキュリティ法'],
@@ -1362,15 +1371,15 @@
         pricing: {
           eyebrow: '内部統制ドキュメント カスタム策定・ITセキュリティ監査料金',
           title: '貴社仕様へのカスタマイズ策定をご希望ですか？',
-          desc: '博迅のシニアセキュリティコンサルタントが現地ヒアリングと現行資料レビューを実施し、取締役会・監査対応可能な 6 文書一式を固定価格で策定します。',
+          desc: '博迅のシニアセキュリティコンサルタントが現地ヒアリングと現行資料レビューを実施し、取締役会・監査対応可能な全 7 文書スイートを固定価格で策定します。',
           currLbl: '表示通貨（2026-11-06 時点の参考レート）',
           customBadge: '固定価格ターンキー策定',
           customTitle: '情報セキュリティ・内部統制ドキュメント カスタム策定サービス（現地ヒアリング込）',
-          customSub: '事前資料レビュー＋第1・第2防衛線インタビュー＋6文書フルカスタマイズ＋経営層向けブリーフィング一式。',
-          feeLbl: '固定プロジェクト費用（税別）',
+          customSub: '事前資料レビュー＋第1・第2防衛線インタビュー＋7文書フルカスタマイズ＋経営層向けブリーフィング。',
+          feeLbl: '固定プロジェクト費用（税別・見積有効期限：2026-12-31）',
           baseNote: '基準価格：HK$38,000',
           cta: 'カスタム策定の提案を依頼 →',
-          footnote: '標準納期：開始から 2〜3 週間。参考レートによる概算表示であり、実際の請求は契約拠点の通貨で発行されます。',
+          footnote: '標準納期：2〜3週間。価格はすべて税別（有効期限：2026-12-31）。博迅の現地法人が対応する地域は現地通貨建て、その他の地域は博迅シンガポール本社または博迅国際（香港）より米ドル（USD）建てで請求いたします。',
           scopeHdr: 'HK$38,000 固定価格に含まれる 4 つの実施フェーズ',
           stages: [
             ['フェーズ 01・事前資料レビュー', '現行構成・規程のベースライン確認', 'IT組織図、ネットワーク／クラウド構成、バックアップ、SOC／ベンダーSLA、過去監査指摘を事前精査。'],
@@ -1424,7 +1433,7 @@
           copyLink: '引用リンクをコピー',
           copied: 'コピーしました ✓',
           dlBtn: '編集版をダウンロード',
-          suiteNav: '香港 6 文書ナビゲーター',
+          suiteNav: '香港 7 文書ナビゲーター',
           tocTitle: 'このページの目次',
           govTitle: '文書ガバナンス・メタデータ',
           customTag: '固定価格カスタム策定',
@@ -1435,9 +1444,9 @@
           sourceEdition: '原文：英語版 (EN)（構造化日本語ガイドおよび主要運用マトリクス）',
           appSectionTitle: '付属の記入式付録・テンプレート一覧',
           appLocked: 'フォーム送信で編集可能な Word 版を取得',
-          ctaTitle: '編集可能な Word（.docx）＋ 全記入式テンプレートを入手',
-          ctaDesc: 'オンラインで自由に閲覧いただけます。業務用フォームにご入力いただくと Word・PDF マスタ一式を即時ダウンロード可能です。',
-          ctaBtn1: '無料で編集版一式をダウンロード',
+          ctaTitle: '本文書（単体）の編集可能な Word（.docx）マスタを無料申請',
+          ctaDesc: 'オンラインで自由に閲覧いただけます。法人フォームから1文書単位で編集可能な Word（.docx）マスタを個別申請いただけます（個別申請ダウンロード不可）。',
+          ctaBtn1: 'この1文書の編集版を申請',
           ctaBtn2: 'HK$38,000 カスタム策定を依頼',
           prevLbl: '前の文書',
           nextLbl: '次の文書',
@@ -1445,7 +1454,7 @@
         },
         modal: {
           eyebrow: 'フォーム送信でダウンロード解放',
-          intro: '業務連絡先をご入力いただくと、編集可能な Word（.docx）・PDF 一式を即時ダウンロードいただけます。',
+          intro: '法人連絡先をご入力いただくと、ご指定の単一文書（1回の送信につき1文書のみ・一括DL不可）の編集用 Word（.docx）マスタを申請いただけます。',
           nameLbl: 'お名前 *', namePh: '例：山田 太郎',
           emailLbl: '業務用メールアドレス *', emailPh: 'taro.yamada@company.com',
           companyLbl: '会社名・組織名 *', companyPh: '例：パシフィック・キャピタル株式会社',
@@ -1461,7 +1470,7 @@
           close: 'ライブラリへ戻る'
         },
         footer_left: '© 2026 Brocent・ダウンロードセンター・内部統制ライブラリ プレビュー',
-        footer_right: '世界 9 法域コンプライアンス（59 文書）・企業 IT 規程（34 件）・マニュアル（36 編）'
+        footer_right: '世界 9 法域コンプライアンス（63 文書）・企業 IT 規程（34 件）・標準 SOP（43 編）＝ 全 140 実文書'
       }
     };
 
@@ -1469,6 +1478,58 @@
     // 6 REAL HONG KONG DOCUMENTS — RICH 99-PT EDITORIAL CONTENT (PER LOCALE)
     // Grounded 100% in the 6 exported Google Docs (25,819 words total)
     // =========================================================================
+    function makePreviewDiscDoc(jur, code, ver, lang) {
+      const isEn = lang === 'en', isZh = lang === 'zh', isJa = lang === 'ja';
+      const pick = (tw, cn, en, ja) => isEn ? en : (isZh ? cn : (isJa ? ja : tw));
+      const outline = (window.COMPLIANCE_DOC_OUTLINES && window.COMPLIANCE_DOC_OUTLINES[code]) || { wordCount: 1850, chapterTitles: [] };
+      const wc = outline.wordCount || 1850;
+      const chLen = (outline.chapterTitles && outline.chapterTitles.length) || 9;
+      const isCn = jur === 'cn';
+      const regMap = {
+        hk: ['HKMA C-RAF 2.0', 'Cap. 653', 'PCPD 2023', 'DRL-01–08'],
+        sg: ['MAS Notice 644', 'MAS TRM', 'PDPA Part 6A', 'DRL-01–08'],
+        cn: ['NFRA 金规24号', '网信办 2025 办法', '等保 2.0 / 密评', 'DRL-01–08'],
+        my: ['BNM RMiT', 'Act 854 (NC4S)', 'PDPA 2024', 'DRL-01–08']
+      };
+      return {
+        id: code,
+        jur,
+        version: ver,
+        effective: pick('2026年12月10日', '2026年12月10日', '10 Dec 2026', '2026年12月10日'),
+        readMins: 8,
+        category: pick('現場調研清單', '现场调研清单', 'Discovery Checklist', '現地調査チェックリスト'),
+        catColor: 'text-amber-700 dark:text-amber-400',
+        title: pick('現場調研與高管訪談清單（DRL-01–08）', '现场调研与高管访谈清单（DRL-01–08）', 'On-Site Consultation & Discovery Checklist', '現地ヒアリング・事前資料調査チェックリスト'),
+        subtitle: pick('會前預審資料清單（DRL）、五模組三道防線訪談問題與全套佔位符回填總表', '会前预审资料清单（DRL）、五模块三道防线访谈问题与全套占位符回填总表', 'Pre-Consultation DRL, 5-Module Stakeholder Walkthrough & Master Placeholder Mapping', '事前審査資料（DRL）・5領域ヒアリング・全プレースホルダ対照表'),
+        summary: pick(
+          '涵蓋進場前資料調閱清單（DRL-01 至 DRL-08）、治理與法定時鐘核驗、核心系統與支付清算拓撲盤點、三大場景實操走查及全天工作坊議程。',
+          '涵盖进场前资料调阅清单（DRL-01 至 DRL-08）、治理与法定时钟核验、核心系统与支付清算拓扑盘点、三大场景实操走查及全天工作坊议程。',
+          'Structured on-site discovery checklist covering pre-engagement DRL-01–08, statutory clock verification, payment-rail & backup architecture mapping, scenario walkthroughs, and full-day workshop agenda.',
+          '事前資料リスト（DRL-01〜08）、法定報告クロック確認、決済・バックアップ構成棚卸し、3シナリオ実務ウォークスルーおよび終日ワークショップ議事録を網羅。'
+        ),
+        metaLen: isCn
+          ? pick(`${wc.toLocaleString()} 字・${chLen} 章`, `${wc.toLocaleString()} 字・${chLen} 章`, `${wc.toLocaleString()} chars · ${chLen} Chapters`, `${wc.toLocaleString()} 字・全 ${chLen} 章`)
+          : pick(`${wc.toLocaleString()} 詞・${chLen} 章`, `${wc.toLocaleString()} 词・${chLen} 章`, `${wc.toLocaleString()} words · ${chLen} Chapters`, `${wc.toLocaleString()} 語・全 ${chLen} 章`),
+        metaApp: pick('DRL 清單＋佔位符映射＋議程', 'DRL 清单＋占位符映射＋议程', 'DRL + Placeholder Map + Agenda', 'DRL＋対照表＋アジェンダ'),
+        l1: 'CISO / IT Ops / Architecture',
+        l2: 'CRO / Legal / DPO / Compliance',
+        l3: pick('內部審計與顧問團隊', '内部审计与顾问团队', 'Internal Audit & Advisory', '内部監査・顧問チーム'),
+        standards: regMap[jur] || regMap.hk,
+        kpis: [
+          { k: pick('會前預審', '会前预审', 'Pre-Audit DRL', '事前資料'), v: 'DRL 01–08' },
+          { k: pick('訪談模組', '访谈模块', 'Modules', '調査領域'), v: pick('5 大模組', '5 大模块', '5 Modules', '5 領域') },
+          { k: pick('工作坊', '工作坊', 'Workshop', '現地調査'), v: pick('全天議程', '全天议程', 'Full-Day', '終日日程') },
+          { k: pick('定制聯動', '定制联动', 'Bespoke Fee', '策定費用'), v: 'HK$38,000' }
+        ],
+        toc: [],
+        appendices: [
+          ['Appendix A', pick('全套文件佔位符映射追蹤總表', '全套文档占位符映射追踪总表', 'Master Placeholder Mapping Table', '全プレースホルダ対照表')],
+          ['Appendix B', pick('建議全天現場調研訪談議程', '建议全天现场调研访谈议程', 'Proposed Full-Day On-Site Workshop Agenda', '推奨終日ワークショップアジェンダ')]
+        ],
+        bodyHtml: ''
+      };
+    }
+
     function getHkDocs(lang) {
       const isEn = lang === 'en';
       const isZh = lang === 'zh';
@@ -1830,6 +1891,7 @@
             </div>
           `
         },
+        makePreviewDiscDoc('hk', 'DISC-HK-001', 'v5.1', lang),
         {
           id: 'COMP-HK-001',
           version: 'v1.1',
@@ -2113,6 +2175,7 @@
           ],
           bodyHtml: ''
         },
+        makePreviewDiscDoc('sg', 'DISC-SG-001', 'v1.1', lang),
         {
           id: 'COMP-SG-001',
           jur: 'sg',
@@ -2190,7 +2253,7 @@
       const isEn = lang === 'en', isZh = lang === 'zh', isJa = lang === 'ja';
       const pick = (tw, cn, en, ja) => isEn ? en : (isZh ? cn : (isJa ? ja : tw));
       return {
-        title: pick('第二批・新加坡銀行業 MAS 資訊安全與內控全套（6 份完整原文）', '第二批・新加坡银行业 MAS 信息安全与内控全套（6 份完整原文）', 'Batch 2 · Singapore Banking MAS Information Security & Internal Control Suite (6 Live Docs)', '第2弾・シンガポール金融機関 MAS 情報セキュリティ内部統制スイート（6文書公開中）'),
+        title: pick('第二批・新加坡銀行業 MAS 資訊安全與內控全套（7 份完整原文）', '第二批・新加坡银行业 MAS 信息安全与内控全套（7 份完整原文）', 'Batch 2 · Singapore Banking MAS Information Security & Internal Control Suite (7 Live Docs)', '第2弾・シンガポール金融機関 MAS 情報セキュリティ内部統制スイート（7文書公開中）'),
         date: pick('生效日期：2026年12月10日', '生效日期：2026年12月10日', 'Effective: 10 Dec 2026', '発効日：2026年12月10日'),
         tier: pick('MAS Notice 644 / 655 / 658 審計加固版', 'MAS Notice 644 / 655 / 658 审计加固版', 'MAS Notice 644 / 655 / 658 Audit-Hardened', 'MAS Notice 644・655・658 監査強化版'),
         desc: pick(
@@ -2208,7 +2271,7 @@
         ],
         suiteBtn: pick('逐份填表免費申請單份下載', '逐份填表免费申请单份下载', 'Request Single-Document DOCX', '個別編集版を申請'),
         crumb: pick('新加坡資訊安全與內控文件庫', '新加坡信息安全与内控文档库', 'Singapore Compliance Library', 'シンガポール 情報セキュリティ内部統制ライブラリ'),
-        suiteNav: pick('新加坡全套文件導覽', '新加坡全套文档导览', 'Singapore Suite Navigator', 'シンガポール 6 文書ナビゲーター')
+        suiteNav: pick('新加坡全套文件導覽', '新加坡全套文档导览', 'Singapore Suite Navigator', 'シンガポール 7 文書ナビゲーター')
       };
     }
 
@@ -2269,6 +2332,7 @@
           kpis: [{k:pick('聯合指揮','联合指挥','Joint','指揮'),v:'CISO+DSO'},{k:pick('金規初報','金规初报','NFRA','初報'),v:'≤ 2h'},{k:pick('數據分級','数据分级','Tiers','分類'),v:'JR/T 0197'},{k:pick('總結時限','总结时限','Summary','総括'),v:'≤ 5 BD'}],
           toc: [], appendices: [['附录 B',pick('8 類監管書面報送決策日誌','8 类监管书面报送决策日志','8-Authority Decision Log','8当局決定ログ')],['附录 D',pick('監管快報與《個保法》57條告知書','监管快报与《个保法》57条告知书','NFRA & PIPL Art. 57 Templates','NFRA・PIPL 通知様式')]], bodyHtml: ''
         },
+        makePreviewDiscDoc('cn', 'DISC-CN-001', 'v1.1', lang),
         {
           id: 'COMP-CN-001', jur: 'cn', version: 'v1.1', effective: pick('2026年12月10日','2026年12月10日','10 Dec 2026','2026年12月10日'), readMins: 6,
           category: pick('合規映射總覽','合规映射总览','Compliance Mapping','規制マッピング'), catColor: 'text-emerald-600 dark:text-emerald-400',
@@ -2302,7 +2366,7 @@
       const isEn = lang === 'en', isZh = lang === 'zh', isJa = lang === 'ja';
       const pick = (tw, cn, en, ja) => isEn ? en : (isZh ? cn : (isJa ? ja : tw));
       return {
-        title: pick('第三批・中國內地商業銀行資訊安全內控全套（6 份中文原版全文）','第三批・中国内地商业银行信息安全内控全套（6 份中文原版全文）','Batch 3 · Mainland China Banking Information Security Suite (6 Live Docs)','第3弾・中国本土商業銀行 情報セキュリティ内部統制スイート（6文書公開中）'),
+        title: pick('第三批・中國內地商業銀行資訊安全內控全套（7 份中文原版全文）','第三批・中国内地商业银行信息安全内控全套（7 份中文原版全文）','Batch 3 · Mainland China Banking Information Security Suite (7 Live Docs)','第3弾・中国本土商業銀行 情報セキュリティ内部統制スイート（7文書公開中）'),
         date: pick('生效日期：2026年12月10日','生效日期：2026年12月10日','Effective: 10 Dec 2026','発効日：2026年12月10日'),
         tier: pick('NFRA 金規24號・網信辦2025辦法・等保2.0／密評審計加固版','NFRA 金规24号・网信办2025办法・等保2.0／密评审计加固版','NFRA Notice 24 · CAC 2025 · MLPS 2.0 & GM/T 0054','NFRA 24号・CAC 2025・等保2.0・密評'),
         desc: pick('專為中國商業銀行與受規管金融機構設計，完整對齊金規〔2024〕24號、網信辦 2025 年 11 月報告辦法、國務院第 790 號令、141 號文、三法一條例、PBOC JR/T 0197、等保 2.0 及國產信創／密評要求。','专为中国商业银行与受监管金融机构设计，完整对齐金规〔2024〕24号、网信办 2025 年 11 月报告办法、国务院第 790 号令、141 号文、三法一条例、PBOC JR/T 0197、等保 2.0 及国产信创／密评要求。','Aligned with NFRA Notice 24, CAC Nov 2025 Reporting Measures, Decree 790, Notice 141, CSL/DSL/PIPL, PBOC JR/T 0197, MLPS 2.0 & Xinchuang/SM2-4 cryptography.','NFRA 24号・CAC 2025規則・790号令・141号文・三法一条例・等保2.0・信創／国密に完全準拠。'),
@@ -2314,7 +2378,7 @@
           { reg: pick('司法與審計留存','司法与审计留存','Retention','法定保管'), val: pick('5–7 年不可變','5–7 年不可变','5–7 Years','5–7 年間'), desc: pick('公安電子數據取證與金監審計留痕','公安电子数据取证与金监审计留痕','Judicial & NFRA audit trail','公安電子証拠・NFRA監査証跡') }
         ],
         crumb: pick('中國內地資訊安全與內控文件庫','中国内地信息安全与内控文档库','Mainland China Compliance Library','中国本土 情報セキュリティ内部統制ライブラリ'),
-        suiteNav: pick('中國內地全套文件導覽','中国内地全套文档导览','China Suite Navigator','中国本土 6 文書ナビゲーター')
+        suiteNav: pick('中國內地全套文件導覽','中国内地全套文档导览','China Suite Navigator','中国本土 7 文書ナビゲーター')
       };
     }
 
@@ -2375,6 +2439,7 @@
           kpis: [{k:'PDP Clock',v:'≤ 72h'},{k:pick('人數門檻','人数门槛','Scale','基準'),v:'> 1,000'},{k:pick('雙語通知','双语通知','Notice','顧客通知'),v:'≤ 7d EN/BM'},{k:'Anti-Scam',v:'NSRC 997'}],
           toc: [], appendices: [['Appendix A',pick('PDPA 2024 損害與規模評估表','PDPA 2024 损害与规模评估表','PDPA Harm/Scale Worksheet','PDPA評価シート')],['Appendix D',pick('英馬雙語客戶聲明範本','英马双语客户声明模板','EN/BM Holding Statement','英馬顧客声明様式')]], bodyHtml: ''
         },
+        makePreviewDiscDoc('my', 'DISC-MY-001', 'v1.1', lang),
         {
           id: 'COMP-MY-001', jur: 'my', version: 'v1.1', effective: pick('2026年12月10日','2026年12月10日','10 Dec 2026','2026年12月10日'), readMins: 6,
           category: pick('合規對照矩陣','合规对照矩阵','Compliance Mapping','規制マッピング'), catColor: 'text-emerald-600 dark:text-emerald-400',
@@ -2408,7 +2473,7 @@
       const isEn = lang === 'en', isZh = lang === 'zh', isJa = lang === 'ja';
       const pick = (tw, cn, en, ja) => isEn ? en : (isZh ? cn : (isJa ? ja : tw));
       return {
-        title: pick('第四批・馬來西亞銀行業 BNM RMiT 與 Act 854 資訊安全內控全套（6 份完整原文）','第四批・马来西亚银行业 BNM RMiT 与 Act 854 信息安全内控全套（6 份完整原文）','Batch 4 · Malaysian Banking BNM RMiT & Act 854 Suite (6 Live Docs)','第4弾・マレーシア金融機関 BNM RMiT・Act 854 内部統制スイート（6文書公開中）'),
+        title: pick('第四批・馬來西亞銀行業 BNM RMiT 與 Act 854 資訊安全內控全套（7 份完整原文）','第四批・马来西亚银行业 BNM RMiT 与 Act 854 信息安全内控全套（7 份完整原文）','Batch 4 · Malaysian Banking BNM RMiT & Act 854 Suite (7 Live Docs)','第4弾・マレーシア金融機関 BNM RMiT・Act 854 内部統制スイート（7文書公開中）'),
         date: pick('生效日期：2026年12月10日','生效日期：2026年12月10日','Effective: 10 Dec 2026','発効日：2026年12月10日'),
         tier: pick('BNM RMiT・Act 854 (NC4S)・PDPA 2024 審計加固版','BNM RMiT・Act 854 (NC4S)・PDPA 2024 审计加固版','BNM RMiT · Act 854 (NC4S) · PDPA 2024 Audit-Hardened','BNM RMiT・Act 854・PDPA 2024 監査強化版'),
         desc: pick('專為馬來西亞商業銀行、伊斯蘭銀行及受規管企業設計，完整對齊 BNM RMiT（單次 120 分鐘 MTD／年累計 4 小時）、Act 854（即時／6 小時 NC4S／14 日）、PDPA 2024（72 小時／>1,000 人／7 日雙語）、FSA s.133 及 Evidence Act s.90A。','专为马来西亚商业银行、伊斯兰银行及受监管企业设计，完整对齐 BNM RMiT（单次 120 分钟 MTD／年累计 4 小时）、Act 854（即时／6 小时 NC4S／14 日）、PDPA 2024（72 小时／>1,000 人／7 日双语）、FSA s.133 及 Evidence Act s.90A。','Aligned with BNM RMiT (120m MTD / 4h annual cap), Act 854 (Immediate / 6h NC4S / 14d), PDPA 2024 (72h / >1,000 / 7d EN-BM), FSA s.133 / IFSA s.145 & Evidence Act s.90A.','BNM RMiT（120分MTD・年4時間上限）・Act 854・PDPA 2024・FSA/IFSA・証拠法90A条に完全準拠。'),
@@ -2420,7 +2485,7 @@
           { reg: 'Evidence Act s.90A', val: pick('6–7 年司法留存','6–7 年司法留存','6–7 Year Archive','6–7 年間保管'), desc: pick('電腦證據第 90A 條與 FSA s.133','电脑证据第 90A 条与 FSA s.133','Sec 90A & FSA s.133 clearance','90A条証拠能力・FSA 133条') }
         ],
         crumb: pick('馬來西亞資訊安全與內控文件庫','马来西亚信息安全与内控文档库','Malaysia Compliance Library','マレーシア 情報セキュリティ内部統制ライブラリ'),
-        suiteNav: pick('馬來西亞全套文件導覽','马来西亚全套文档导览','Malaysia Suite Navigator','マレーシア 6 文書ナビゲーター')
+        suiteNav: pick('馬來西亞全套文件導覽','马来西亚全套文档导览','Malaysia Suite Navigator','マレーシア 7 文書ナビゲーター')
       };
     }
 
@@ -2482,7 +2547,7 @@
       const pHero = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
       const heroBadges = [
         { val: '9', lbl: pHero('大全球法域', '大全球法域', 'Global Regions', '大グローバル法域') },
-        { val: '129', lbl: pHero('份專業文檔', '份专业文档', 'Live Guides', '件の文書') },
+        { val: '140', lbl: pHero('份真實原稿', '份真实原稿', 'Real Docs', '件の実文書') },
         { val: '3', lbl: pHero('大核心專館', '大核心专馆', 'Core Libraries', '大ライブラリ') },
         { val: '100%', lbl: pHero('線上閱讀', '在线阅读', 'Open Read', '無料閲覧') }
       ];
@@ -2533,6 +2598,12 @@
       renderPricing();
       renderGeneral();
       renderSeo();
+      const mobTocInit = document.getElementById('mob-toc-btn-lbl');
+      if (mobTocInit) mobTocInit.textContent = currentLang === 'en' ? 'Index' : (currentLang === 'ja' ? '目次' : (currentLang === 'zh' ? '章节索引' : '章節索引'));
+      const mobDlInit = document.getElementById('mob-dl-btn');
+      if (mobDlInit) mobDlInit.textContent = t.reader.dlBtn;
+      const mobSheetInit = document.getElementById('mob-sheet-title');
+      if (mobSheetInit && !activeDocId) mobSheetInit.textContent = t.reader.tocTitle;
       if (activeDocId) renderReaderContent(activeDocId);
       updatePrices();
     }
@@ -2660,7 +2731,7 @@
           id: 'compliance',
           img: './assets/images/pillar-compliance-desk.jpg',
           badge: p('館 A · 全球監管合規', '馆 A · 全球监管合规', 'PILLAR A · GLOBAL REGULATORY', '館A · グローバル規制準拠'),
-          count: p('9 地 · 59 份', '9 地 · 59 份', '9 Regions · 59 Docs', '9法域 · 59文書'),
+          count: p('9 地 · 63 份', '9 地 · 63 份', '9 Regions · 63 Docs', '9法域 · 63文書'),
           title: p('各國資訊安全與內控合規庫', '各国信息安全与内控合规库', 'Global Banking Cybersecurity Compliance', '各国 情報セキュリティ規制庫'),
           audience: p('給合規官與安全負責人 · HK / TW / CN / SG / MY / VN / UK / EU / US', '给合规官与安全负责人 · HK / TW / CN / SG / MY / VN / UK / EU / US', 'For CISOs & Compliance · HK / TW / CN / SG / MY / VN / UK / EU / US', 'CISO・コンプライアンス部門向け · 世界9法域')
         },
@@ -2670,15 +2741,15 @@
           badge: p('館 B · IT 治理制度', '馆 B · IT 治理制度', 'PILLAR B · GOVERNANCE', '館B · IT統制規程'),
           count: p('34 份實稿 · 8 模組', '34 份实稿 · 8 模块', '34 Real Docs · 8 Modules', '34文書 · 全8領域'),
           title: p('企業 IT 管理政策與規範庫', '企业 IT 管理政策与规范库', 'Enterprise IT Policies Library', '企業IT管理ポリシー庫'),
-          audience: p('給 CIO 與 IT 管理者 · 92,518 詞英文原稿全量匯入', '给 CIO 与 IT 管理者 · 92,518 词英文原稿全量导入', 'For CIOs & IT Managers · 92,518 Words Full Text', 'CIO・IT管理部門向け · 英語公式原文完全収録')
+          audience: p('給 CIO 與 IT 管理者 · 中／英／繁三語完整原文已上線', '给 CIO 与 IT 管理者 · 中／英／繁三语完整原文已上线', 'For CIOs & IT Managers · EN & Chinese Full Text Live', 'CIO・IT管理部門向け · 英語・中国語公式全文収録')
         },
         {
           id: 'it-manuals',
           img: './assets/images/pillar-user-manuals.jpg',
           badge: p('館 C · 員工使用手冊', '馆 C · 员工使用手册', 'PILLAR C · END-USER', '館C · 社員向け手順書'),
-          count: p('36 篇 · 圖解上手', '36 篇 · 图解上手', '36 Guides · 4 Native', '36ガイド · 図解'),
-          title: p('企業 IT 系統使用手冊庫', '企业 IT 系统使用手册库', 'Employee IT System User Manuals', '社員向け ITシステム使用マニュアル'),
-          audience: p('給全體員工與新入職同事 · 3 分鐘圖解教學', '给全体员工与新入职同事 · 3 分钟图解教学', 'For Everyday Staff & New Hires · 3-Min Walkthroughs', '全社員・新入社員向け 簡単ガイド')
+          count: p('43 篇實稿 · 9 領域', '43 篇实稿 · 9 领域', '43 Real SOPs · 9 Domains', '43手順書 · 9領域'),
+          title: p('企業 IT 系統標準作業手冊（SOP）', '企业 IT 系统标准作业手册（SOP）', 'Enterprise IT End-User SOP Manuals', '社員向け IT標準業務手順書（SOP）'),
+          audience: p('給全體員工與新入職同事 · 43 篇真實審計標準手冊', '给全体员工与新入职同事 · 43 篇真实审计标准手册', 'For Everyday Staff & New Hires · 43 Audited SOPs', '全社員・新入社員向け · 43件の標準SOP収録')
         }
       ];
 
@@ -2734,9 +2805,9 @@
           </div>
           <div class="lg:col-span-8 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1.5">
-              <div class="inline-flex items-center gap-2 text-[11px] font-semibold text-teal-700 dark:text-teal-400">
-                <span class="px-2 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/30">${p('36 篇 × 4 語原生 = 144 頁', '36 篇 × 4 语原生 = 144 页', '36 Guides × 4 Native = 144 Pages', '36ガイド × 4言語 = 144頁')}</span>
-                <span>${p('無 IT 背景也能 3 分鐘輕鬆上手', '无 IT 背景也能 3 分钟轻松上手', 'Friendly 3-Minute Visual Walkthroughs', 'IT知識不要・3分で完了')}</span>
+              <div class="inline-flex flex-wrap items-center gap-2 text-[11px] font-semibold text-teal-700 dark:text-teal-400">
+                <span class="px-2.5 py-0.5 rounded-full bg-teal-500/15 border border-teal-500/30">${p('已匯入 43 篇真實 SOP 原稿 · 9 大日常 IT 領域', '已导入 43 篇真实 SOP 原稿 · 9 大日常 IT 领域', '43 REAL AUDITED SOP MANUALS · 9 IT DOMAINS', '43件の公式標準SOP収録 · 全9領域')}</span>
+                <span>${p('43 篇英文全文＋18 篇中繁雙語全文已上線（餘下翻譯稿持續增補）', '43 篇英文全文＋18 篇中繁双语全文已上线（余下翻译稿持续增补）', '43 EN Full Text + 18 Chinese Editions Live', '英語43全文＋中国語18全文公開中')}</span>
               </div>
               <h3 class="text-base sm:text-xl font-bold text-zinc-950 dark:text-white">
                 ${p('企業 IT 系統使用手冊庫（面向全體員工與新入職同事）', '企业 IT 系统使用手册库（面向全体员工与新入职同事）', 'Enterprise IT System User Manuals (For Everyday Staff & New Hires)', '社員向け ITシステム使用マニュアルライブラリ')}
@@ -2790,7 +2861,7 @@
                             <div class="text-[10px] text-zinc-500">${m.id} · ${p(m.readMins + ' 分鐘上手', m.readMins + ' 分钟上手', m.readMins + ' min read', '約' + m.readMins + '分')}</div>
                           </div>
                         </div>
-                        <span class="px-2 py-0.5 text-[10px] font-semibold rounded-md bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400">${m.levelLabel}</span>
+                        <span class="px-2 py-0.5 text-[10px] font-semibold rounded-md bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/20">${m.editionsBadge}</span>
                       </div>
 
                       <h4 class="text-sm sm:text-base font-bold text-zinc-950 dark:text-white leading-snug">
@@ -2877,7 +2948,7 @@
                       </div>
                       <div class="md:col-span-1 md:text-center">
                         <span class="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold rounded bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/25">
-                          ${p('英文原版', '英文原版', 'EN Official', '英語原典')}
+                          ${d.editionsBadge}
                         </span>
                       </div>
                       <div class="md:col-span-3 flex items-center md:justify-end gap-2 pt-1 md:pt-0">
@@ -2903,7 +2974,7 @@
                           <span class="px-2 py-0.5 text-[11px] font-mono font-bold rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">${d.id}</span>
                           <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/25">${d.version}</span>
                         </div>
-                        <span class="px-2 py-0.5 text-[10px] font-semibold rounded border ${typeBadgeColor(d.type)}">${p('英文原版', '英文原版', 'EN Official', '英語原典')}</span>
+                        <span class="px-2 py-0.5 text-[10px] font-semibold rounded border ${typeBadgeColor(d.type)}">${d.editionsBadge}</span>
                       </div>
                       <div>
                         <h3 class="text-sm sm:text-base font-semibold text-zinc-950 dark:text-white leading-snug">${d.title}</h3>
@@ -2932,14 +3003,14 @@
           <div class="lg:col-span-8 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1.5">
               <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                <span class="px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">${p('已匯入 34 份真實原稿 · 92,518 詞 · 8 大治理模組', '已导入 34 份真实原稿 · 92,518 词 · 8 大治理模块', '34 REAL POLICIES IMPORTED · 92,518 WORDS · 8 MODULES', '34文書・92,518語 公式原文完全収録')}</span>
-                <span class="text-zinc-500 font-mono">/resources/it-policies/</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">${p('已匯入 34 份中英雙語真實原稿 · 102 個全文版本 · 8 大治理模組', '已导入 34 份中英双语真实原稿 · 102 个全文版本 · 8 大治理模块', '34 REAL POLICIES (EN + ZH + ZH-TW FULL TEXT) · 8 MODULES', '34規程（英語・中国語公式全文収録）・全8領域')}</span>
+                <span class="text-zinc-500 font-mono">/resources/compliance-library/it-policies</span>
               </div>
               <h3 class="text-base sm:text-xl font-bold text-zinc-950 dark:text-white">
                 ${p('通用企業 IT 管理政策庫（POL-GOV-001 ~ POL-TPP-003）', '通用企业 IT 管理政策库（POL-GOV-001 ~ POL-TPP-003）', 'Universal Enterprise IT Management Policy Suite (POL-GOV-001 to POL-TPP-003)', '汎用企業IT管理ポリシーライブラリ（全34規程）')}
               </h3>
               <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
-                ${p('現已全量匯入 34 份英文官方完整正文（對標 ISO 27001:2022 / NIST CSF 2.0 / COBIT / ITIL 4）。為保障知識產權與專屬顧問服務品質，免費下載僅支援單篇逐份填表申請；如需全套 34 份客製化交付，歡迎預約顧問方案。', '现已全量导入 34 份英文官方完整正文（对标 ISO 27001:2022 / NIST CSF 2.0 / COBIT / ITIL 4）。为保障知识产权与专属顾问服务品质，免费下载仅支持单篇逐份填表申请；如需全套 34 份定制化交付，欢迎预约顾问方案。', 'All 34 unabridged English policies (92,518 words) are readable online. Free editable downloads are strictly single-document per request via our contact form; for full-suite bespoke delivery, explore our advisory package.', '全34規程の公式英語全文（92,518語）を完全収録。無料ダウンロードは1文書ごとの個別フォーム申請のみ対応しております。全セットのカスタマイズ納品は顧問プランをご相談ください。')}
+                ${p('現已全量匯入 34 份英文、簡體中文及香港繁體中文完整無刪節正文（對標 ISO 27001:2022 / ISO 42001 AI 治理 / NIST CSF 2.0）。免費下載僅支援單篇逐份填表申請；如需全套客製化交付，歡迎預約顧問方案。', '现已全量导入 34 份英文、简体中文及香港繁体中文完整无删节正文（对标 ISO 27001:2022 / ISO 42001 AI 治理 / NIST CSF 2.0）。免费下载仅支持单篇逐份填表申请；如需全套定制化交付，欢迎预约顾问方案。', 'All 34 unabridged policies are live online in English, Simplified Chinese, and Traditional Chinese. Free editable Word (.docx) requests are strictly single-document per submission.', '全34規程の公式英語・中国語全文を完全収録（日本語ページはエグゼクティブ解説＋全章構成を掲載）。無料申請は1文書単位のみ対応。')}
               </p>
             </div>
             <a href="#pricing-extension" class="h-10 px-4 inline-flex items-center justify-center rounded-xl text-xs font-semibold border border-teal-600/40 bg-teal-500/10 text-teal-800 dark:text-teal-300 hover:bg-teal-500/20 transition shrink-0">
@@ -3009,8 +3080,15 @@
 
     function isNativeDocLocale(docId, lang) {
       if (!docId) return false;
-      if (docId.startsWith('IT-MAN-')) return true; // 36 User Manuals preview in 4 languages
-      if (docId.startsWith('POL-')) return lang === 'en'; // 34 real IT Policies are currently English-only -> Scheme A!
+      if (docId.startsWith('IT-SOP-')) {
+        if (lang === 'en') return true;
+        if (window.getItManuals) {
+          const found = window.getItManuals(lang).find(m => m.id === docId);
+          return Boolean(found && found.hasNativeFull);
+        }
+        return false;
+      }
+      if (docId.startsWith('POL-')) return lang === 'en' || lang === 'zh' || lang === 'zh-tw';
       if (docId.includes('-CN-') || docId.includes('-TW-')) return lang === 'zh' || lang === 'zh-tw';
       return lang === 'en';
     }
@@ -3018,9 +3096,9 @@
     function getFullDocForLocale(docId, lang) {
       if (!docId) return null;
       if (docId.startsWith('POL-') && window.getItPolicyFullDoc) {
-        return window.getItPolicyFullDoc(docId);
+        return window.getItPolicyFullDoc(docId, lang);
       }
-      if (docId.startsWith('IT-MAN-') && window.getItManualFullDoc) {
+      if (docId.startsWith('IT-SOP-') && window.getItManualFullDoc) {
         return window.getItManualFullDoc(docId, lang);
       }
       if (!window.HK_FULL_DOCS) return null;
@@ -3031,6 +3109,21 @@
         return window.HK_FULL_DOCS[docId + '__zh'];
       }
       return window.HK_FULL_DOCS[docId] || null;
+    }
+
+    async function ensureDocShardReady(docId, lang) {
+      if (!docId) return;
+      try {
+        if (docId.startsWith('POL-') && window.ensureItPolicyShardLoaded) {
+          await window.ensureItPolicyShardLoaded(lang);
+        } else if (docId.startsWith('IT-SOP-') && window.ensureItManualShardLoaded) {
+          await window.ensureItManualShardLoaded(lang);
+        } else if (window.ensureComplianceShardLoaded) {
+          await window.ensureComplianceShardLoaded(docId);
+        }
+      } catch (err) {
+        console.error('Shard load failed:', docId, err);
+      }
     }
 
     function getJurisdictionFaqs(jur, lang) {
@@ -3150,7 +3243,7 @@
         },
         {
           q: p('香港企業是否同時受 2025 年《保障關鍵基礎設施（電腦系統）條例》（CI(CS)O）規管？', '香港企业是否同时受 2025 年《保障关键基础设施（电脑系统）条例》（CI(CS)O）规管？', 'How does Hong Kong CI(CS)O (2025) affect incident response reporting?', '香港の重要インフラ保護条例（CI(CS)O）による報告義務とは？'),
-          a: p('獲指定之關鍵基礎設施營運者（CIO）若發生嚴重電腦系統安全事故，必須於 12 小時內向專員辦事處提交初步通報（一般安全事故為 48 小時內），並於 14 天內提交書面調查報告。本套 HK 文件庫已完整內建 HKMA、SFC、IA 與 CI(CS)O 雙軌合規時鐘。', '获指定之关键基础设施营运者（CIO）若发生严重电脑系统安全事故，必须于 12 小时内向专员办事处提交初步通报（一般安全事故为 48 小时内），并于 14 天内提交书面调查报告。本套 HK 文档库已完整内建 HKMA、SFC、IA 与 CI(CS)O 双轨合规时钟。', 'Designated Critical Infrastructure Operators must report serious computer-system security incidents within 12 hours (48 hours for other incidents) and file a written report within 14 days. Brocent HK packs integrate HKMA, SFC, IA, and CI(CS)O clocks.', '指定重要インフラ事業者（CIO）は重大事案を12時間以内（その他は48時間以内）に報告し、14日以内に書面報告を行う義務があります。本パックは HKMA・SFC・IA・CI(CS)O に完全準拠しています。')
+          a: p('獲指定之關鍵基礎設施營運者（CIO）若發生嚴重電腦系統安全事故，必須於 12 小時內向專員辦事處提交初步通報（一般安全事故為 48 小時內），並於 14 天內提交書面調查報告。本套 HK 文件庫已完整內建 HKMA、SFC、IA 與 CI(CS)O 雙軌合規時鐘。', '获指定之关键基础设施营运者（CIO）若发生严重电脑系统安全事故，必须于 12 小时内向专员办事处提交初步通报（一般安全事故为 48 小时内），并于 14 天内提交书面调查报告。本套 HK 文档库已完整内建 HKMA、SFC、IA 与 CI(CS)O 双轨合规时钟。', 'Designated Critical Infrastructure Operators must report serious computer-system security incidents within 12 hours (48 hours for other incidents) and file a written report within 14 days. Brocent HK suites integrate HKMA, SFC, IA, and CI(CS)O clocks.', '指定重要インフラ事業者（CIO）は重大事案を12時間以内（その他は48時間以内）に報告し、14日以内に書面報告を行う義務があります。本スイートは HKMA・SFC・IA・CI(CS)O に完全準拠しています。')
         }
       ];
     }
@@ -3166,7 +3259,7 @@
           frameworks: 'HKMA C-RAF 2.0 · SPM TM-G-1 · CI(CS)O · PCPD PDPO',
           clock: p('HKMA 2小時 / CI(CS)O 12小時 / 14日根因', 'HKMA 2小时 / CI(CS)O 12小时 / 14日根因', 'HKMA 2h / CI(CS)O 12h / 14d RCA', 'HKMA 2時間 / CI(CS)O 12時間 / 14日RCA'),
           srcLang: p('英文原版全文（中文頁附純淨導讀）', '英文原版全文（中文页附纯净导读）', 'English Official Full Text', '英語公式全文（日本語ガイド付）'),
-          count: '6'
+          count: '7'
         },
         {
           id: 'sg', region: 'sea',
@@ -3174,7 +3267,7 @@
           frameworks: 'MAS Notice 644 · MAS TRM · PDPA (PDPC) · CSA',
           clock: p('MAS 1小時 / PDPC 3個日曆日 / 14日根因', 'MAS 1小时 / PDPC 3个日历日 / 14日根因', 'MAS 1h / PDPC 3 cal. days / 14d RCA', 'MAS 1時間 / PDPC 3暦日 / 14日RCA'),
           srcLang: p('英文原版全文（中文頁附純淨導讀）', '英文原版全文（中文页附纯净导读）', 'English Official Full Text', '英語公式全文（日本語ガイド付）'),
-          count: '6'
+          count: '7'
         },
         {
           id: 'cn', region: 'east-asia',
@@ -3182,7 +3275,7 @@
           frameworks: p('等保 2.0 三級 · 金融監管總局 NFRA · 網信辦 CAC · 個保法', '等保 2.0 三级 · 金融监管总局 NFRA · 网信办 CAC · 个保法', 'MLPS 2.0 L3 · NFRA · CAC Incident Rules · PIPL', '等保2.0 三級 · NFRA · CAC · PIPL'),
           clock: p('CAC／NFRA 1小時初報 / 4小時續報 / 30日總結', 'CAC／NFRA 1小时初报 / 4小时续报 / 30日总结', 'CAC / NFRA 1h initial / 4h update / 30d report', 'CAC・NFRA 1時間初報 / 4時間続報 / 30日総括'),
           srcLang: p('簡體＋OpenCC 繁體 100% 雙繁簡全文', '简体＋OpenCC 繁体 100% 双繁简全文', 'Chinese Official Full Text (EN Guide)', '中国語公式全文（日本語ガイド付）'),
-          count: '6'
+          count: '7'
         },
         {
           id: 'my', region: 'sea',
@@ -3190,7 +3283,7 @@
           frameworks: 'BNM RMiT · Cyber Security Act 854 · PDPA 2024',
           clock: p('BNM 2小時 / NACSA 即時 / PDPA 72小時', 'BNM 2小时 / NACSA 即时 / PDPA 72小时', 'BNM 2h / NACSA immediate / PDPA 72h', 'BNM 2時間 / NACSA 即時 / PDPA 72時間'),
           srcLang: p('英文原版全文（中文頁附純淨導讀）', '英文原版全文（中文页附纯净导读）', 'English Official Full Text', '英語公式全文（日本語ガイド付）'),
-          count: '6'
+          count: '7'
         }
       ];
       const extraRows = window.GLOBAL_BATCH5_HUB_ROWS ? window.GLOBAL_BATCH5_HUB_ROWS(currentLang) : [];
@@ -3198,7 +3291,7 @@
 
       const filtered = currentSubRegion === 'all' ? rows : rows.filter(r => r.region === currentSubRegion);
       const subBtns = [
-        { id: 'all', label: p('全部全球法域 (9地・59份)', '全部全球法域 (9地・59份)', 'All Global Regions (9 · 59 Docs)', '公開中全法域（9法域・59文書）') },
+        { id: 'all', label: p('全部全球法域 (9地・63份)', '全部全球法域 (9地・63份)', 'All Global Regions (9 · 63 Docs)', '公開中全法域（9法域・63文書）') },
         { id: 'east-asia', label: p('東亞及大中華 (港・台・中)', '东亚及大中华 (港・台・中)', 'East Asia (HK · TW · CN)', '東アジア（香港・台湾・中国）') },
         { id: 'sea', label: p('東南亞 (星・馬・越)', '东南亚 (星・马・越)', 'Southeast Asia (SG · MY · VN)', '東南アジア（星・馬・越）') },
         { id: 'eu-us', label: p('歐美地區 (英・歐・美)', '欧美地区 (英・欧・美)', 'Europe & US (UK · EU · US)', '欧米（英国・EU・米国）') }
@@ -3523,7 +3616,7 @@
             <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">${g.msaDesc}</p>
           </div>
           <div class="flex flex-col sm:flex-row md:flex-col gap-2 shrink-0 min-w-[200px]">
-            <button onclick="openReader('IRP-HK-001')" class="h-9 px-4 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition">${g.msaRead}</button>
+            <a href="https://www.brocent.com/${currentLang === 'en' ? '' : currentLang + '/'}legal/managed-it-services-agreement" target="_blank" rel="noopener noreferrer" class="h-9 px-4 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition inline-flex items-center justify-center">${g.msaRead}</a>
             <button onclick="openDownloadModal('MSA-V03')" class="h-9 px-4 rounded text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-zinc-500 transition">${g.msaDl}</button>
           </div>
         </div>` : ''}
@@ -3595,7 +3688,14 @@
       };
     }
 
-    function openReader(docId, chapterIdx = 0) {
+    function syncReaderHash(docId, chIdx, replace = false) {
+      const nextHash = docId ? `#doc=${encodeURIComponent(docId)}&ch=${chIdx || 0}` : '';
+      const targetUrl = window.location.pathname + window.location.search + nextHash;
+      if (replace) history.replaceState(null, '', targetUrl);
+      else if (window.location.hash !== nextHash) history.pushState(null, '', targetUrl);
+    }
+
+    async function openReader(docId, chapterIdx = 0, skipHistory = false) {
       activeDocId = docId;
       activeChapterIdx = chapterIdx;
       inDocQuery = '';
@@ -3606,18 +3706,24 @@
       document.getElementById('hub-view').classList.add('hidden');
       document.getElementById('reader-view').classList.remove('hidden');
       document.getElementById('reading-progress-wrap').classList.remove('hidden');
-      renderItBasketBar();
+      const art = document.getElementById('rv-article');
+      if (art && !getFullDocForLocale(docId, currentLang) && isNativeDocLocale(docId, currentLang)) {
+        art.innerHTML = '<div class="py-12 text-center text-xs font-mono text-zinc-500">Loading unabridged document shard...</div>';
+      }
+      await ensureDocShardReady(docId, currentLang);
+      if (activeDocId !== docId) return;
       renderReaderContent(docId);
+      if (!skipHistory) syncReaderHash(docId, activeChapterIdx);
       window.scrollTo({ top: 0, behavior: 'instant' });
       updateReadingProgress();
     }
 
-    function exitReader() {
+    function exitReader(skipHistory = false) {
       activeDocId = null;
       document.getElementById('reader-view').classList.add('hidden');
       document.getElementById('reading-progress-wrap').classList.add('hidden');
       document.getElementById('hub-view').classList.remove('hidden');
-      renderItBasketBar();
+      if (!skipHistory) syncReaderHash('', 0);
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -3629,6 +3735,7 @@
 
     function selectChapter(idx, targetSubId = null) {
       activeChapterIdx = idx;
+      if (activeDocId) syncReaderHash(activeDocId, idx, true);
       renderReaderChapterAndTree();
       if (targetSubId) {
         setTimeout(() => scrollToHeading(targetSubId), 60);
@@ -3673,25 +3780,26 @@
         category: item.typeLabel,
         catColor: 'text-teal-700 dark:text-teal-400',
         title: item.title,
-        subtitle: `${item.domainLabel} · ${p('英文官方原版已匯入（中文／日文頁採方案 A 純淨導讀）', '英文官方原版已导入（中文／日文页采方案 A 纯净导读）', 'Official Unabridged English Edition (Imported from Google Drive)', '英語公式原典収録（日本語ページはスキームA純粋ガイド）')}`,
+        subtitle: `${item.domainLabel} · ${p('繁體／簡體／英文完整無刪節全文已上線', '简体／繁体／英文完整无删节全文已上线', 'Unabridged Full Text Live in EN, ZH-CN & ZH-HK', '英語・中国語公式原典全文収録（日本語ページはスキームAガイド）')}`,
         summary: item.summary,
         standards: item.standards,
         readMins: item.readMins,
-        metaLen: p(`${item.chaptersCount} 章 · ${(item.wordCount || 2400).toLocaleString()} 詞`, `${item.chaptersCount} 章 · ${(item.wordCount || 2400).toLocaleString()} 词`, `${item.chaptersCount} Chapters · ${(item.wordCount || 2400).toLocaleString()} words`, `全${item.chaptersCount}章 · ${(item.wordCount || 2400).toLocaleString()}語`),
-        metaApp: p('附標準版本控管與修訂表', '附标准版本控管与修订表', 'Includes Metadata & Revision Log', '版数管理・改訂履歴付'),
-        l1: p('集團總部及亞太全體分支機構員工、承辦商與 IT 資產', '集团总部及亚太全体分支机构员工、承包商与 IT 资产', 'All global/APAC entities, staff, contractors & IT systems', '全拠点の社員・委託先および全ITシステム'),
+        chapterOutlines: item.chapterOutlines || [],
+        metaLen: p(`${item.chaptersCount} 章 · ${(item.wordCount || 2400).toLocaleString()} 字`, `${item.chaptersCount} 章 · ${(item.wordCount || 2400).toLocaleString()} 字`, `${item.chaptersCount} Chapters · ${(item.wordCount || 2400).toLocaleString()} words`, `全${item.chaptersCount}章 · ${(item.wordCount || 2400).toLocaleString()}語`),
+        metaApp: p('附標準版本控管與量化 SLA 矩陣', '附标准版本控管与量化 SLA 矩阵', 'Includes Document Control & SLA Matrix', '版数管理・SLAマトリクス付'),
+        l1: p('集團總部及各分支機構全體員工、承辦商與 IT 資產', '集团总部及各分支机构全体员工、承包商与 IT 资产', 'All global/APAC entities, staff, contractors & IT systems', '全拠点の社員・委託先および全ITシステム'),
         l2: item.standards.join(' · '),
         l3: p('審計加固版 · 對標 ISO/IEC 27001:2022 / NIST CSF 2.0', '审计加固版 · 对标 ISO/IEC 27001:2022 / NIST CSF 2.0', 'Audit-Hardened · ISO/IEC 27001:2022 / NIST CSF 2.0', '監査対応済 · ISO/IEC 27001:2022 / NIST CSF 2.0'),
         kpis: [
-          { k: p('官方原版語言', '官方原版语言', 'Official Edition', '公式原典'), v: p('英文原版全文', '英文原版全文', 'English Full Text', '英語公式全文') },
+          { k: p('全文版本', '全文版本', 'Full-Text Edition', '公式原典'), v: item.editionsBadge },
           { k: p('治理模組', '治理模块', 'Governance Module', 'ガバナンス領域'), v: item.domainLabel.replace(/^\d+\s*/, '') },
           { k: p('對標標準', '对标标准', 'Primary Standard', '主要準拠規格'), v: item.standards[0] || 'ISO/IEC 27001:2022' },
-          { k: p('交付格式', '交付格式', 'Deliverables', '納品形式'), v: 'DOCX + PDF' }
+          { k: p('單篇申請格式', '单篇申请格式', 'Single Request', '単体申請形式'), v: 'Editable DOCX' }
         ],
         appendices: [
-          ['APP-01', p('可編輯 Word 制度正文範本（含文件控管與修訂歷史）', '可编辑 Word 制度正文模板（含文档控管与修订历史）', 'Editable Word Policy Template with Document Control', '編集可能なWord規程テンプレート（版数管理表付）')],
-          ['APP-02', p('RACI 權責分工與審計證據留痕表', 'RACI 权责分工与审计证据留痕表', 'RACI Accountability & Audit Evidence Matrix', 'RACI責任分担表・監査証跡マトリクス')],
-          ['APP-03', p('例外豁免申請單與年度管理層審查紀錄', '例外豁免申请单与年度管理层审查记录', 'Policy Exception Waiver & Annual Review Form', '例外申請書および年次経営レビュー様式')]
+          ['APP-01', p('可編輯 Word 制度正文母版（含文件控管與簽批頁）', '可编辑 Word 制度正文母版（含文档控管与签批页）', 'Editable Word Policy Master with Sign-Off Page', '編集可能なWord規程マスタ（承認欄付）')],
+          ['APP-02', p('量化控制指標（KPI）與審計證據留痕矩陣', '量化控制指标（KPI）与审计证据留痕矩阵', 'Quantitative KPI & Audit Evidence Matrix', 'KPIおよび監査証跡マトリクス')],
+          ['APP-03', p('例外豁免審批與年度管理評審記錄表', '例外豁免审批与年度管理评审记录表', 'Exception Waiver & Annual Review Form', '例外承認および年次レビュー記録表')]
         ]
       }));
     }
@@ -3701,29 +3809,29 @@
       const p = (tw, cn, en, ja) => lang === 'en' ? en : (lang === 'zh' ? cn : (lang === 'ja' ? ja : tw));
       return window.getItManuals(lang).map(m => ({
         id: m.id,
-        version: 'v1.0',
+        version: m.version || 'v1.0',
         category: m.appTag,
         catColor: 'text-teal-700 dark:text-teal-400',
         title: m.title,
-        subtitle: `${m.catLabel} · ${p('圖解步驟教學 · 繁／簡／英／日四語原生', '图解步骤教学 · 繁／简／英／日四语原生', 'Illustrated Step-by-Step Guide · 4 Native Languages', '図解ステップガイド · 4言語ネイティブ対応')}`,
+        subtitle: `${m.catLabel} · ${m.editionsBadge}`,
         summary: m.summary,
-        standards: [m.appTag, m.levelLabel],
+        standards: [m.appTag, m.priority || 'SOP', m.editionsBadge],
         readMins: m.readMins,
-        metaLen: p(`${m.readMins} 分鐘輕鬆上手`, `${m.readMins} 分钟轻松上手`, `${m.readMins}-Min Quickstart`, `約${m.readMins}分で習得`),
-        metaApp: p('附高解析圖解 PDF 列印版', '附高解析图解 PDF 打印版', 'Includes Print-Ready Visual PDF', '印刷用図解PDF付'),
-        l1: p('全體企業員工與新入職同事（無須 IT 背景）', '全体企业员工与新入职同事（无须 IT 背景）', 'All employees & new hires (no IT background required)', '全社員・新入社員（IT専門知識不要）'),
+        chapterOutlines: m.chapterOutlines || [],
+        metaLen: p(`${m.chaptersCount} 章 · ${(m.wordCount || 1400).toLocaleString()} 字`, `${m.chaptersCount} 章 · ${(m.wordCount || 1400).toLocaleString()} 字`, `${m.chaptersCount} Chapters · ${(m.wordCount || 1400).toLocaleString()} words`, `全${m.chaptersCount}章 · 約${m.readMins}分`),
+        metaApp: p('含步驟檢核、安全紅線與排錯表', '含步骤检核、安全红线与排错表', 'Includes Step Checklist, Red Lines & FAQ', '手順・セキュリティ基準・トラブル診断付'),
+        l1: p('全體企業員工與新入職同事（自助操作標準）', '全体企业员工与新入职同事（自助操作标准）', 'All enterprise employees & new hires (self-service SOP)', '全社員・新入社員（セルフサービス標準手順）'),
         l2: `${m.catLabel} · ${m.appTag}`,
-        l3: p('繁／簡／英／日四語同步維護 · 博迅 IT 服務台認證', '繁／简／英／日四语同步维护 · 博迅 IT 服务台认证', '4-Language Native · Verified by Brocent IT Helpdesk', '4言語同期メンテナンス済 · 博迅ITヘルプデスク監修'),
+        l3: p('博迅 IT 服務台審計標準版（公開脫敏母版）', '博迅 IT 服务台审计标准版（公开脱敏母版）', 'Brocent Enterprise Service Desk Standard SOP', '博迅ITサービスデスク標準SOP'),
         kpis: [
-          { k: p('預計學習耗時', '预计学习耗时', 'Estimated Time', '所要時間'), v: p(`${m.readMins} 分鐘`, `${m.readMins} 分钟`, `${m.readMins} Mins`, `約${m.readMins}分`) },
-          { k: p('適用工具', '适用工具', 'Target App', '対象ツール'), v: m.appTag },
-          { k: p('難度分級', '难度分级', 'Difficulty', '難易度'), v: m.levelLabel },
-          { k: p('四語可下載版', '四语可下载版', 'Download Format', '納品形式'), v: 'PDF + DOCX' }
+          { k: p('預計閱讀', '预计阅读', 'Read Time', '所要時間'), v: p(`${m.readMins} 分鐘`, `${m.readMins} 分钟`, `${m.readMins} Mins`, `約${m.readMins}分`) },
+          { k: p('適用平台', '适用平台', 'Platform', '対象基盤'), v: m.appTag },
+          { k: p('優先等級', '优先等级', 'Priority', '優先度'), v: m.priority || 'Standard' },
+          { k: p('單篇申請', '单篇申请', 'Single Request', '単体申請'), v: 'Editable DOCX' }
         ],
         appendices: [
-          ['GUIDE-01', p('含紅框標註截圖之高解析 PDF 員工操作卡', '含红框标注截图之高解析 PDF 员工操作卡', 'Annotated Screenshot Quick-Reference PDF Card', '画面注釈付き高解像度PDFクイックカード')],
-          ['GUIDE-02', p('可替換貴司 Logo 與內網連結之 Word 原檔', '可替换贵司 Logo 与内网链接之 Word 原档', 'Editable Word Source (Brandable with Company Logo)', '自社Logo差替可能な編集用Word原稿')],
-          ['GUIDE-03', p('新員工入職歡迎包（Day-1 Checklist）檢核單', '新员工入职欢迎包（Day-1 Checklist）检核单', 'New-Hire Day-1 Onboarding Checklist Sheet', '新入社員初日チェックリストシート')]
+          ['SOP-DOCX', p('可替換貴司名稱與支援窗口之可編輯 Word 母版', '可替换贵司名称与支持窗口之可编辑 Word 母版', 'Editable Word (.docx) SOP Master (Brandable)', '自社窓口に差替可能な編集用 Word マスタ')],
+          ['SOP-FAQ', p('高頻故障自助排錯與服務台升級判斷表', '高频故障自助排错与服务台升级判断表', 'Self-Troubleshooting & L1 Escalation Matrix', '自己診断・ヘルプデスク連絡基準表')]
         ]
       }));
     }
@@ -3733,7 +3841,7 @@
       const rs = getReaderStrings(currentLang);
       const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
       const isItPolicyDoc = docId && docId.startsWith('POL-');
-      const isItManualDoc = docId && docId.startsWith('IT-MAN-');
+      const isItManualDoc = docId && docId.startsWith('IT-SOP-');
       const isSgDoc = docId && docId.includes('-SG-');
       const isCnDoc = docId && docId.includes('-CN-');
       const isMyDoc = docId && docId.includes('-MY-');
@@ -3743,8 +3851,8 @@
       const jurKey = (isItPolicyDoc || isItManualDoc) ? 'it' : (b5Jur || (isSgDoc ? 'sg' : (isCnDoc ? 'cn' : (isMyDoc ? 'my' : 'hk'))));
       const sgB = isItManualDoc
         ? {
-            crumb: p('企業 IT 系統使用手冊庫（36 篇）', '企业 IT 系统使用手册库（36 篇）', 'Employee IT System User Manuals (36 Guides)', '社員向け ITシステム使用マニュアル（全36冊）'),
-            suiteNav: p('切換 36 篇企業 IT 使用手冊', '切换 36 篇企业 IT 使用手册', 'Switch Among 36 IT User Manuals', '36件のIT使用マニュアルを切替')
+            crumb: p('企業 IT 標準作業手冊庫（43 篇）', '企业 IT 标准作业手册库（43 篇）', 'Enterprise IT End-User SOP Manuals (43 SOPs)', '社員向け IT標準業務手順書（全43編）'),
+            suiteNav: p('切換 43 篇企業 IT 標準作業手冊', '切换 43 篇企业 IT 标准作业手册', 'Switch Among 43 Enterprise IT SOPs', '43件の標準SOPを切替')
           }
         : (isItPolicyDoc
           ? {
@@ -3794,7 +3902,7 @@
       if (mobSel) mobSel.innerHTML = opts;
 
       const wordLabel = isItManualDoc
-        ? p(`圖解步驟教學 · 四語原生同步（約 ${doc.readMins} 分鐘完成）`, `图解步骤教学 · 四语原生同步（约 ${doc.readMins} 分钟完成）`, `Illustrated Step-by-Step Guide · 4 Native Languages`, `図解ステップガイド · 4言語ネイティブ対応`)
+        ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・分 ${chapters.length} 章`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・分 ${chapters.length} 章`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · ${chapters.length} Chapters`, `全 ${chapters.length} 章`)
         : (isItPolicyDoc
           ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 詞・分 ${chapters.length} 章`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 词・分 ${chapters.length} 章`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · ${chapters.length} Chapters`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 語・全 ${chapters.length} 章`)
           : (isTwDoc
@@ -3936,7 +4044,7 @@
       if (!activeDocId) return;
       const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
       const isItPolicyDoc = activeDocId.startsWith('POL-');
-      const isItManualDoc = activeDocId.startsWith('IT-MAN-');
+      const isItManualDoc = activeDocId.startsWith('IT-SOP-');
       const isSgDoc = activeDocId.includes('-SG-');
       const isCnDoc = activeDocId.includes('-CN-') || activeDocId.includes('-TW-');
       const isMyDoc = activeDocId.includes('-MY-');
@@ -3996,14 +4104,14 @@
             <p class="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed m-0">
               ${isCnDoc
                 ? p('為維持全站零混排與最高 SEO / GEO 搜尋權重，本頁提供 100% 純淨目標語言之高管合規導讀；如需逐章查閱完整 16 章條文與表格，請點擊下方按鈕一鍵切換至中文官方全文版。', '为维持全站零混排与最高 SEO / GEO 搜索权重，本页提供 100% 纯净目标语言之高管合规导读；如需逐章查阅完整 16 章条文与表格，请点击下方按钮一键切换至中文官方全文版。', 'To preserve strict single-language purity and avoid cross-locale duplicate content penalties, this English page presents a 100% English Executive Compliance Guide. Switch to the Official Chinese Full-Text Edition in one click to inspect all unabridged statutory clauses and tables.', '厳格な単一言語品質と高い SEO/GEO 評価を維持するため、本ページでは日本語によるエグゼクティブガイドを提供しています。全章の公式本文・表を閲覧するには、下のボタンから中国語公式全文版へ切り替えてください。')
-                : p(`為遵循「嚴格禁止中英文混排」準則並提升 Google 及 AI 搜尋引用權重，中文頁面呈現 100% 純淨中文高管導讀、法定通報時限與合規常見問答，絕不於中文頁面硬塞大段英文正文。點擊下方按鈕即可一鍵切換至英文官方無刪節全文版（含完整 ${chapters.length} 章、細顆粒章節索引與全表格）。`, `为遵循“严格禁止中英文混排”准则并提升 Google 及 AI 搜索引用权重，中文页面呈现 100% 纯净中文高管导读、法定通报时限与合规常见问答，绝不于中文页面硬塞大段英文正文。点击下方按钮即可一键切换至英文官方无删节全文版（含完整 ${chapters.length} 章、细颗粒章节索引与全表格）。`, 'This page presents a pure-language executive guide. Click below to open the unabridged official full text.', `言語混在を防ぎ検索エンジン・AI検索評価を最大化するため、日本語ページでは完全日本語のエグゼクティブガイドと法定報告期限・FAQ を提供しています。全 ${chapters.length} 章の公式全文を閲覧するには、下のボタンから英語公式全文版へ切り替えてください。`)}
+                : p(`為遵循「嚴格禁止中英文混排」準則並提升 Google 及 AI 搜尋引用權重，中文頁面呈現 100% 純淨中文高管導讀、法定通報時限與合規常見問答，絕不於中文頁面硬塞大段英文正文。點擊下方按鈕即可一鍵切換至英文官方無刪節全文版（含完整章節樹、頁內搜尋與全表格）。`, `为遵循“严格禁止中英文混排”准则并提升 Google 及 AI 搜索引用权重，中文页面呈现 100% 纯净中文高管导读、法定通报时限与合规常见问答，绝不于中文页面硬塞大段英文正文。点击下方按钮即可一键切换至英文官方无删节全文版（含完整章节树、页内搜索与全表格）。`, 'This page presents a pure-language executive guide. Click below to open the unabridged official full text.', `言語混在を防ぎ検索エンジン・AI検索評価を最大化するため、日本語ページでは完全日本語のエグゼクティブガイドと法定報告期限・FAQ を提供しています。公式完全版の全章本文・表を閲覧するには、下のボタンから英語公式全文版へ切り替えてください。`)}
             </p>
             <div class="flex flex-wrap gap-2.5 pt-1">
               <button onclick="setLang('${targetLangCode}')" class="h-9 px-4 rounded-lg text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition">
                 ${switchBtnLabel}
               </button>
               <button onclick="openDownloadModal('${doc.id}')" class="h-9 px-4 rounded-lg text-xs font-semibold border border-teal-700/40 dark:border-teal-400/40 text-teal-900 dark:text-teal-200 hover:bg-teal-500/10 transition">
-                ${p('填表申請可編輯 Word / PDF 完整套包', '填表申请可编辑 Word / PDF 完整套包', 'Request Editable DOCX / PDF Pack', '編集可能な Word / PDF 一式を申請')}
+                ${p('填表申請本篇可編輯 Word 母版', '填表申请本篇可编辑 Word 母版', 'Request Single Editable DOCX', 'この1文書の編集版 Word を申請')}
               </button>
             </div>
           </div>
@@ -4028,15 +4136,22 @@
           </div>
 
           <div id="sec-deliverables" class="space-y-3">
-            <h2 class="text-lg font-bold text-zinc-950 dark:text-white">${p('二、官方全文結構規模與關鍵審計要點', '二、官方全文结构规模与关键审计要点', '2. Unabridged Document Architecture & Audit Highlights', '2. 公式全文の構成規模と主要監査ポイント')}</h2>
-            <p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
-              ${p(
-                `本交付件官方全文共包含 ${chapters.length} 個完整章節（${doc.metaLen}・${doc.metaApp}），內建標準化監管通報檢核表、角色與職責矩陣（RACI）、事件分級準則及法證取證保留鏈，並支援博迅「HK$38,000 一口價現場調研與專屬內控文件定制」服務直接落地。`,
-                `本交付件官方全文共包含 ${chapters.length} 个完整章节（${doc.metaLen}・${doc.metaApp}），内建标准化监管通报检核表、角色与职责矩阵（RACI）、事件分级准则及法证取证保留链，并支持博迅“HK$38,000 一口价现场调研与专属内控文档定制”服务直接落地。`,
-                `The official unabridged edition spans ${chapters.length} structured chapters (${doc.metaLen} · ${doc.metaApp}), incorporating statutory reporting checklists, RACI governance matrices, severity escalation thresholds, and forensic evidence preservation chains ready for Brocent's HK$38,000 fixed-fee bespoke tailoring engagement.`,
-                `公式完全版は全 ${chapters.length} 章（${doc.metaLen}・${doc.metaApp}）で構成され、法定報告チェックリスト、RACI 責任分担マトリクス、重大度判定基準、フォレンジック証跡保全手順を網羅しています。`
-              )}
-            </p>
+            <h2 class="text-lg font-bold text-zinc-950 dark:text-white">${p('二、官方母版完整章節結構大綱', '二、官方母版完整章节结构大纲', '2. Complete Official Master Chapter Structure', '2. 公式マスタ全章構成一覧')}</h2>
+            ${(() => {
+              const outlineArr = (doc.chapterOutlines && doc.chapterOutlines.length)
+                ? doc.chapterOutlines
+                : ((window.COMPLIANCE_DOC_OUTLINES && window.COMPLIANCE_DOC_OUTLINES[doc.id] && window.COMPLIANCE_DOC_OUTLINES[doc.id].chapterTitles) || []);
+              const chTotal = outlineArr.length || chapters.length || 10;
+              const listHtml = outlineArr.length
+                ? `<ol class="grid sm:grid-cols-2 gap-2 pt-2 list-none pl-0">${outlineArr.map((ct, i) => `<li class="p-2.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 text-xs flex items-start gap-2"><span class="font-mono text-[10px] font-bold text-teal-700 dark:text-teal-400 mt-0.5">${String(i + 1).padStart(2, '0')}</span><span class="text-zinc-800 dark:text-zinc-200">${ct}</span></li>`).join('')}</ol>`
+                : '';
+              return `<p class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">${p(
+                `本文件官方無刪節母版共包含 ${chTotal} 個完整章節（${doc.metaLen}・${doc.metaApp}）。點擊上方按鈕即可一鍵切換至官方原版語言逐章查閱全部條文與多欄表格。`,
+                `本文档官方无删节母版共包含 ${chTotal} 个完整章节（${doc.metaLen}・${doc.metaApp}）。点击上方按钮即可一键切换至官方原版语言逐章查阅全部条文与多栏表格。`,
+                `The official unabridged master spans ${chTotal} structured chapters (${doc.metaLen} · ${doc.metaApp}). Click the button above to inspect every unabridged clause and wide operational matrix.`,
+                `公式完全版マスタは全 ${chTotal} 章（${doc.metaLen}・${doc.metaApp}）で構成されています。上のボタンから公式原典全文版へワンクリックで切り替え可能です。`
+              )}</p>${listHtml}`;
+            })()}
           </div>
         `;
         updateReadingProgress();
@@ -4164,10 +4279,24 @@
       if (art) art.style.setProperty('--reader-font-size', readerFontSize + 'px');
     }
 
+    function resolveProductionPillarSlug(docId) {
+      const id = String(docId || '');
+      if (id.startsWith('POL-')) return 'it-policies';
+      if (id.startsWith('IT-SOP-')) return 'it-user-manuals';
+      const map = {
+        HK: 'hong-kong', SG: 'singapore', CN: 'china', MY: 'malaysia',
+        TW: 'taiwan', VN: 'vietnam', UK: 'united-kingdom', EU: 'european-union', US: 'united-states'
+      };
+      const m = id.match(/-(HK|SG|CN|MY|TW|VN|UK|EU|US)-/i);
+      return (m && map[m[1].toUpperCase()]) || 'hong-kong';
+    }
+
     function copyCitationLink() {
       const btn = document.getElementById('rv-copy-btn');
-      const jur = (activeDocId && activeDocId.includes('-SG-')) ? 'singapore' : 'hong-kong';
-      const url = `${window.location.origin}/resources/compliance-library/${jur}/${(activeDocId || 'irp-hk-001').toLowerCase()}`;
+      const docId = activeDocId || 'IRP-HK-001';
+      const jur = resolveProductionPillarSlug(docId);
+      const locPrefix = currentLang === 'en' ? '' : `/${currentLang}`;
+      const url = `https://www.brocent.com${locPrefix}/resources/compliance-library/${jur}/${docId.toLowerCase()}`;
       if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
       btn.textContent = UI[currentLang].reader.copied;
       setTimeout(() => { btn.textContent = UI[currentLang].reader.copyLink; }, 1800);
@@ -4228,8 +4357,11 @@
       });
     }
 
-    function setLang(lang) {
+    async function setLang(lang) {
       currentLang = lang;
+      if (activeDocId) {
+        await ensureDocShardReady(activeDocId, lang);
+      }
       renderAll();
     }
 
@@ -4306,20 +4438,16 @@
       const langLbl = document.getElementById('f-doc-lang-lbl');
       const langSel = document.getElementById('f-doc-lang');
       if (langWrap && langLbl && langSel) {
-        if (foundMan) {
+        if (foundMan || foundIt) {
           langWrap.classList.remove('hidden');
-          langLbl.textContent = p('選擇下載語言版本（單篇四語可選）', '选择下载语言版本（单篇四语可选）', 'Preferred Language Edition', '希望する言語版');
-          const langOpts = [
-            ['zh-tw', p('繁體中文版（PDF + DOCX）', '繁体中文版（PDF + DOCX）', 'Traditional Chinese (zh-TW · PDF + DOCX)', '繁体字中国語版（PDF + DOCX）')],
-            ['zh', p('簡體中文版（PDF + DOCX）', '简体中文版（PDF + DOCX）', 'Simplified Chinese (zh-CN · PDF + DOCX)', '簡体字中国語版（PDF + DOCX）')],
-            ['en', p('英文版（English · PDF + DOCX）', '英文版（English · PDF + DOCX）', 'English Native Edition (PDF + DOCX)', '英語版（English · PDF + DOCX）')],
-            ['ja', p('日文版（日本語 · PDF + DOCX）', '日文版（日本語 · PDF + DOCX）', 'Japanese Native Edition (PDF + DOCX)', '日本語ネイティブ版（PDF + DOCX）')]
-          ];
-          langSel.innerHTML = langOpts.map(([val, lbl]) => `<option value="${val}" ${val === currentLang ? 'selected' : ''}>${lbl}</option>`).join('');
-        } else if (foundIt) {
-          langWrap.classList.remove('hidden');
-          langLbl.textContent = p('下載版本說明', '下载版本说明', 'Document Edition', 'ダウンロード版');
-          langSel.innerHTML = `<option value="en">${p('英文官方原版（DOCX + PDF）', '英文官方原版（DOCX + PDF）', 'Official English Edition (DOCX + PDF)', '英語公式原典版（DOCX + PDF）')}</option>`;
+          langLbl.textContent = p('選擇單篇可編輯母版語言', '选择单篇可编辑母版语言', 'Preferred Single-Document Edition', '希望する言語版（単一文書）');
+          const avail = (foundMan ? foundMan.nativeLocales : foundIt.nativeLocales) || ['en'];
+          const allOpts = [
+            ['en', p('英文官方標準版（Editable DOCX）', '英文官方标准版（Editable DOCX）', 'English Official Master (Editable DOCX)', '英語公式マスタ版（Editable DOCX）')],
+            ['zh', p('簡體中文標準版（Editable DOCX）', '简体中文标准版（Editable DOCX）', 'Simplified Chinese Master (Editable DOCX)', '簡体字中国語マスタ版（Editable DOCX）')],
+            ['zh-tw', p('繁體中文標準版（Editable DOCX）', '繁体中文标准版（Editable DOCX）', 'Traditional Chinese Master (Editable DOCX)', '繁体字中国語マスタ版（Editable DOCX）')]
+          ].filter(([val]) => avail.includes(val));
+          langSel.innerHTML = allOpts.map(([val, lbl]) => `<option value="${val}" ${val === currentLang ? 'selected' : ''}>${lbl}</option>`).join('');
         } else {
           langWrap.classList.add('hidden');
         }
@@ -4339,31 +4467,61 @@
       document.body.style.overflow = '';
     }
 
+    function escapeHtml(raw) {
+      return String(raw == null ? '' : raw)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function handleDownloadSubmit(e) {
       e.preventDefault();
-      const name = document.getElementById('f-name').value;
-      const email = document.getElementById('f-email').value;
-      const code = document.getElementById('modal-doc-code').value;
-      const title = document.getElementById('modal-doc-title').textContent;
+      const name = escapeHtml(document.getElementById('f-name').value.trim());
+      const email = escapeHtml(document.getElementById('f-email').value.trim());
+      const code = document.getElementById('modal-doc-code').value.trim();
+      const title = escapeHtml(document.getElementById('modal-doc-title').textContent.trim());
       const langWrap = document.getElementById('modal-lang-select-wrap');
       const langSel = document.getElementById('f-doc-lang');
       const langSuffix = (langWrap && !langWrap.classList.contains('hidden') && langSel) ? `_${langSel.value.toUpperCase()}` : '';
-      const msg = UI[currentLang].modal.doneMsg
+      const msg = escapeHtml(UI[currentLang].modal.doneMsg)
         .replace('{NAME}', `<strong>${name}</strong>`)
         .replace('{TITLE}', `<strong>${title}</strong>`)
         .replace('{EMAIL}', `<span class="font-mono">${email}</span>`);
       document.getElementById('download-form').classList.add('hidden');
       document.getElementById('download-success').classList.remove('hidden');
       document.getElementById('success-summary').innerHTML = msg;
-      document.getElementById('success-filename').textContent = `${code}${langSuffix}_Brocent_Package.zip`;
+      document.getElementById('success-filename').textContent = `${code}${langSuffix}_Editable_Template.docx`;
     }
 
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeDownloadModal();
+    document.getElementById('download-modal').addEventListener('click', e => {
+      if (e.target.id === 'download-modal') closeDownloadModal();
     });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeDownloadModal();
+        closeMobileToc();
+      }
+    });
+
+    function applyHashRoute() {
+      const h = window.location.hash || '';
+      const m = h.match(/^#doc=([^&]+)(?:&ch=(\d+))?/);
+      if (m) {
+        const docId = decodeURIComponent(m[1]);
+        const ch = m[2] ? parseInt(m[2], 10) : 0;
+        openReader(docId, Number.isFinite(ch) ? ch : 0, true);
+      } else if (activeDocId) {
+        exitReader(true);
+      }
+    }
+    window.addEventListener('popstate', applyHashRoute);
 
     // Boot
     renderAll();
+    applyHashRoute();
   </script>
 </body>
 </html>
