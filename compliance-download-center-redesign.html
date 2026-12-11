@@ -672,6 +672,7 @@
   <!-- COMPLETE SINGLE-LANGUAGE DATA + 99-POINT EDITORIAL READER ENGINE      -->
   <!-- ===================================================================== -->
   <script src="./assets/hk-compliance-docs-full.js"></script>
+  <script src="./assets/global-compliance-batch5.js"></script>
   <script src="./assets/enterprise-it-policies-34.js"></script>
   <script src="./assets/enterprise-it-manuals-36.js"></script>
   <script>
@@ -2424,7 +2425,10 @@
     }
 
     function getAllDocs(lang) {
-      return [...getHkDocs(lang), ...getSgDocs(lang), ...getCnDocs(lang), ...getMyDocs(lang)];
+      const b5 = window.GLOBAL_BATCH5_DOCS
+        ? ['tw', 'vn', 'uk', 'eu', 'us'].flatMap(j => window.GLOBAL_BATCH5_DOCS(j, lang))
+        : [];
+      return [...getHkDocs(lang), ...getSgDocs(lang), ...getCnDocs(lang), ...getMyDocs(lang), ...b5];
     }
 
     function renderAll() {
@@ -2477,9 +2481,9 @@
       // 2. Hero Stats (Frosted Glass Overlay on Real Editorial Photo)
       const pHero = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
       const heroBadges = [
-        { val: '3', lbl: pHero('大核心文檔館', '大核心文档馆', 'Core Libraries', '大ライブラリ') },
-        { val: '94', lbl: pHero('份專業文檔', '份专业文档', 'Live Guides', '件の文書') },
-        { val: '4', lbl: pHero('語原生支援', '语原生支持', 'Languages', '言語対応') },
+        { val: '9', lbl: pHero('大全球法域', '大全球法域', 'Global Regions', '大グローバル法域') },
+        { val: '129', lbl: pHero('份專業文檔', '份专业文档', 'Live Guides', '件の文書') },
+        { val: '3', lbl: pHero('大核心專館', '大核心专馆', 'Core Libraries', '大ライブラリ') },
         { val: '100%', lbl: pHero('線上閱讀', '在线阅读', 'Open Read', '無料閲覧') }
       ];
       document.getElementById('hero-stats').innerHTML = heroBadges.map((s, i) => `
@@ -2489,8 +2493,19 @@
         </div>
       `).join('');
 
-      // 3. Jurisdiction Tabs (High-Contrast Active & Inactive States for Dark + Light Modes)
-      document.getElementById('jur-tabs').innerHTML = t.jurs.map(j => {
+      // 3. Jurisdiction Tabs (All 9 Live Global Jurisdictions + Roadmap)
+      const extraJurs = [
+        { id: 'tw', live: true, name: pHero('台灣', '台湾', 'Taiwan', '台湾'), tag: pHero('7 份', '7 份', '7 Docs', '7文書') },
+        { id: 'vn', live: true, name: pHero('越南', '越南', 'Vietnam', 'ベトナム'), tag: pHero('7 份', '7 份', '7 Docs', '7文書') },
+        { id: 'uk', live: true, name: pHero('英國', '英国', 'UK', '英国'), tag: pHero('7 份', '7 份', '7 Docs', '7文書') },
+        { id: 'eu', live: true, name: pHero('歐盟', '欧盟', 'EU (DORA)', 'EU (DORA)'), tag: pHero('7 份', '7 份', '7 Docs', '7文書') },
+        { id: 'us', live: true, name: pHero('美國', '美国', 'United States', '米国'), tag: pHero('7 份', '7 份', '7 Docs', '7文書') }
+      ];
+      const baseLive = t.jurs.filter(j => j.id !== 'roadmap');
+      const roadmapTab = t.jurs.find(j => j.id === 'roadmap');
+      const allJurs = [...baseLive, ...extraJurs, ...(roadmapTab ? [roadmapTab] : [])];
+
+      document.getElementById('jur-tabs').innerHTML = allJurs.map(j => {
         const isActive = currentJur === j.id;
         const btnCls = isActive
           ? 'bg-zinc-950 text-white border-zinc-950 dark:bg-white dark:text-zinc-950 dark:border-white font-semibold shadow-sm'
@@ -2644,10 +2659,10 @@
         {
           id: 'compliance',
           img: './assets/images/pillar-compliance-desk.jpg',
-          badge: p('館 A · 監管合規', '馆 A · 监管合规', 'PILLAR A · REGULATORY', '館A · 規制準拠'),
-          count: p('4 國 · 24 份', '4 国 · 24 份', '4 Countries · 24', '4法域 · 24文書'),
-          title: p('各國資訊安全與內控合規庫', '各国信息安全与内控合规库', 'Country Cybersecurity Compliance', '各国 情報セキュリティ規制庫'),
-          audience: p('給合規官與安全負責人 · HKMA / MAS / NFRA / BNM', '给合规官与安全负责人 · HKMA / MAS / NFRA / BNM', 'For CISOs & Compliance · HKMA / MAS / NFRA / BNM', 'CISO・コンプライアンス部門向け')
+          badge: p('館 A · 全球監管合規', '馆 A · 全球监管合规', 'PILLAR A · GLOBAL REGULATORY', '館A · グローバル規制準拠'),
+          count: p('9 地 · 59 份', '9 地 · 59 份', '9 Regions · 59 Docs', '9法域 · 59文書'),
+          title: p('各國資訊安全與內控合規庫', '各国信息安全与内控合规库', 'Global Banking Cybersecurity Compliance', '各国 情報セキュリティ規制庫'),
+          audience: p('給合規官與安全負責人 · HK / TW / CN / SG / MY / VN / UK / EU / US', '给合规官与安全负责人 · HK / TW / CN / SG / MY / VN / UK / EU / US', 'For CISOs & Compliance · HK / TW / CN / SG / MY / VN / UK / EU / US', 'CISO・コンプライアンス部門向け · 世界9法域')
         },
         {
           id: 'it-policies',
@@ -2996,7 +3011,7 @@
       if (!docId) return false;
       if (docId.startsWith('IT-MAN-')) return true; // 36 User Manuals preview in 4 languages
       if (docId.startsWith('POL-')) return lang === 'en'; // 34 real IT Policies are currently English-only -> Scheme A!
-      if (docId.includes('-CN-')) return lang === 'zh' || lang === 'zh-tw';
+      if (docId.includes('-CN-') || docId.includes('-TW-')) return lang === 'zh' || lang === 'zh-tw';
       return lang === 'en';
     }
 
@@ -3012,6 +3027,9 @@
       if (docId.includes('-CN-') && lang === 'zh-tw' && window.HK_FULL_DOCS[docId + '__zh-tw']) {
         return window.HK_FULL_DOCS[docId + '__zh-tw'];
       }
+      if (docId.includes('-TW-') && lang === 'zh' && window.HK_FULL_DOCS[docId + '__zh']) {
+        return window.HK_FULL_DOCS[docId + '__zh'];
+      }
       return window.HK_FULL_DOCS[docId] || null;
     }
 
@@ -3020,12 +3038,12 @@
       if (jur === 'it') {
         return [
           {
-            q: p('這 34 份企業 IT 管理政策、流程與規範是否支援全四語（繁／簡／英／日）直接下載？', '这 34 份企业 IT 管理政策、流程与规范是否支持全四语（繁／简／英／日）直接下载？', 'Are all 34 Enterprise IT Management Policies available in all 4 native languages?', '全34件の企業IT管理ポリシー・SOPはすべて4言語（繁/簡/英/日）でダウンロードできますか？'),
-            a: p('是的。每份企業 IT 管理文件皆備繁體中文、簡體中文、英文與日文四語原生完整版，方便跨國總部與亞太各子公司直接同步落地；填寫人員表單時可指定單一語言或一次申請四語全套包。', '是的。每份企业 IT 管理文档皆备繁体中文、简体中文、英文与日文四语原生完整版，方便跨国总部与亚太各子公司直接同步落地；填写人员表单时可指定单一语言或一次申请四语全套包。', 'Yes. Every one of the 34 Enterprise IT Governance documents is authored natively in Traditional Chinese, Simplified Chinese, English, and Japanese. You may choose a specific language or request the complete 4-language pack in the contact form.', 'はい。全34文書すべて繁体字中国語・簡体字中国語・英語・日本語の4言語ネイティブ完全版を用意しており、申請フォームで希望言語または4言語一括パックを選択できます。')
+            q: p('這 34 份企業 IT 管理政策目前提供哪些語言版本？', '这 34 份企业 IT 管理政策目前提供哪些语言版本？', 'Which language editions are currently live for the 34 Enterprise IT Management Policies?', '全34件の企業IT管理ポリシーは現在どの言語版が公開されていますか？'),
+            a: p('目前 34 份完整正文皆為英文官方原版（共 92,518 詞，已全量匯入），中文與日文頁採方案 A 純淨導讀，一鍵可切換英文全文；中／日文譯版將陸續上線。', '目前 34 份完整正文皆为英文官方原版（共 92,518 词，已全量导入），中文与日文页采方案 A 纯净导读，一键可切换英文全文；中／日文译版将陆续上线。', 'All 34 policies (92,518 words) are live in their authoritative English edition. Chinese and Japanese pages present Scheme A pure-language executive guides with 1-click access to the English full text.', '全34規程（92,518語）の公式英語原典を完全収録しています。日本語・中国語ページではスキームA準拠のガイドを表示し、ワンクリックで英語全文へ切替可能です。')
           },
           {
             q: p('博迅能否協助將這 34 份標準範本結合本公司架構與現場調研進行專屬定制？', '博迅能否协助将这 34 份标准模板结合本公司架构与现场调研进行专属定制？', 'Can Brocent tailor these 34 IT policy templates to our specific IT environment and audit scope?', '博迅（Brocent）に自社のIT構成に合わせた34規程のカスタマイズを依頼できますか？'),
-            a: p('可以。除了填表免費獲取標準範本外，博迅提供現場調研訪談、系統盤點與制度定製服務，協助企業對齊 ISO 27001、ITIL 4、SOX ITGC 及香港／新加坡／中國內地／馬來西亞在地合規要求。', '可以。除了填表免费获取标准模板外，博迅提供现场调研访谈、系统盘点与制度定制服务，协助企业对齐 ISO 27001、ITIL 4、SOX ITGC 及香港／新加坡／中国内地／马来西亚在地合规要求。', 'Yes. Beyond the free gated templates, Brocent offers on-site discovery workshops and bespoke tailoring to align your 34-policy suite with ISO 27001, ITIL 4, SOX ITGC, and local APAC regulatory rules.', '可能です。無料テンプレートに加え、現地ヒアリング調査とカスタマイズ導入支援を通じて、ISO 27001・ITIL 4・SOX ITGCおよびアジア太平洋各国規制に準拠した規程整備を支援します。')
+            a: p('可以。除了單篇逐份填表免費獲取標準範本外，博迅提供現場調研訪談、系統盤點與制度定製服務，協助企業對齊 ISO 27001、ITIL 4、SOX ITGC 及全球 9 地在地合規要求。', '可以。除了单篇逐份填表免费获取标准模板外，博迅提供现场调研访谈、系统盘点与制度定制服务，协助企业对齐 ISO 27001、ITIL 4、SOX ITGC 及全球 9 地在地合规要求。', 'Yes. Beyond single-document free gated downloads, Brocent offers on-site discovery workshops and bespoke tailoring to align your suite with ISO 27001, ITIL 4, SOX ITGC, and local regulatory rules across 9 jurisdictions.', '可能です。個別無料テンプレートに加え、現地ヒアリング調査とカスタマイズ導入支援を通じて、ISO 27001・ITIL 4・SOX ITGCおよび世界9法域の規制に準拠した規程整備を支援します。')
           }
         ];
       }
@@ -3081,7 +3099,7 @@
       const container = document.getElementById('cross-country-hub-container');
       if (!container) return;
       const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
-      const rows = [
+      const baseRows = [
         {
           id: 'hk', region: 'east-asia',
           name: p('香港特別行政區', '香港特别行政区', 'Hong Kong SAR', '香港特別行政区'),
@@ -3115,12 +3133,15 @@
           count: '6'
         }
       ];
+      const extraRows = window.GLOBAL_BATCH5_HUB_ROWS ? window.GLOBAL_BATCH5_HUB_ROWS(currentLang) : [];
+      const rows = [...baseRows, ...extraRows];
 
       const filtered = currentSubRegion === 'all' ? rows : rows.filter(r => r.region === currentSubRegion);
       const subBtns = [
-        { id: 'all', label: p('全部已上線法域 (4國・24份)', '全部已上线法域 (4国・24份)', 'All Live Jurisdictions (4 · 24 Docs)', '公開中全法域（4法域・24文書）') },
-        { id: 'east-asia', label: p('東亞及大中華 (香港・中國內地)', '东亚及大中华 (香港・中国内地)', 'East Asia & Greater China (HK · CN)', '東アジア・中華圏（香港・中国）') },
-        { id: 'sea', label: p('東南亞 (新加坡・馬來西亞)', '东南亚 (新加坡・马来西亚)', 'Southeast Asia (SG · MY)', '東南アジア（シンガポール・マレーシア）') }
+        { id: 'all', label: p('全部全球法域 (9地・59份)', '全部全球法域 (9地・59份)', 'All Global Regions (9 · 59 Docs)', '公開中全法域（9法域・59文書）') },
+        { id: 'east-asia', label: p('東亞及大中華 (港・台・中)', '东亚及大中华 (港・台・中)', 'East Asia (HK · TW · CN)', '東アジア（香港・台湾・中国）') },
+        { id: 'sea', label: p('東南亞 (星・馬・越)', '东南亚 (星・马・越)', 'Southeast Asia (SG · MY · VN)', '東南アジア（星・馬・越）') },
+        { id: 'eu-us', label: p('歐美地區 (英・歐・美)', '欧美地区 (英・欧・美)', 'Europe & US (UK · EU · US)', '欧米（英国・EU・米国）') }
       ];
 
       container.innerHTML = `
@@ -3128,11 +3149,11 @@
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
               <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-teal-700 dark:text-teal-400">
-                <span class="px-2 py-0.5 rounded bg-teal-500/15 border border-teal-500/30">${p('SEO / GEO 跨國對比樞紐', 'SEO / GEO 跨国对比枢纽', 'SEO / GEO CROSS-COUNTRY HUB', 'SEO・GEO 横断比較ハブ')}</span>
+                <span class="px-2 py-0.5 rounded bg-teal-500/15 border border-teal-500/30">${p('SEO / GEO 全球 9 地跨國對比樞紐', 'SEO / GEO 全球 9 地跨国对比枢纽', 'SEO / GEO 9-REGION GLOBAL HUB', 'SEO・GEO 世界9法域横断比較ハブ')}</span>
                 <span>${p('支援 /llms.txt AI 搜尋引擎索引 · 方案 A 嚴格單語純淨架構', '支持 /llms.txt AI 搜索引擎索引 · 方案 A 严格单语纯净架构', 'AI-Search Ready (/llms.txt) · Scheme A Strict Single-Language Purity', '/llms.txt 対応・スキームA 厳格単一言語設計')}</span>
               </div>
               <h3 class="text-sm sm:text-base font-bold text-zinc-950 dark:text-white mt-1">
-                ${p('亞太四國資訊安全監管通報時限與成套文件橫向對比矩陣', '亚太四国信息安全监管通报时限与成套文档横向对比矩阵', 'APAC 4-Jurisdiction Statutory Reporting Clock & Suite Comparison Matrix', 'アジア太平洋4法域 規制報告期限・ドキュメント横断比較マトリクス')}
+                ${p('全球九大司法管轄區銀行級資安監管通報時限橫向對比矩陣', '全球九大司法管辖区银行级资安监管通报时限横向对比矩阵', 'Global 9-Jurisdiction Banking Cyber Incident Reporting Clock Matrix', '世界9法域 銀行サイバー規制報告期限・横断比較マトリクス')}
               </h3>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
@@ -3166,7 +3187,7 @@
                     <td class="py-2.5 px-3 text-[11px] text-zinc-600 dark:text-zinc-400">${r.srcLang}</td>
                     <td class="py-2.5 pl-3 text-right whitespace-nowrap">
                       <button onclick="selectJurisdiction('${r.id}')" class="px-2.5 py-1 rounded text-[11px] font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 hover:border-teal-600 dark:hover:border-teal-400 transition">
-                        ${currentJur === r.id ? p('當前檢視中', '当前查看中', 'Viewing', '表示中') : p('查看 6 份文件 →', '查看 6 份文档 →', 'View 6 Docs →', '6文書を見る →')}
+                        ${currentJur === r.id ? p('當前檢視中', '当前查看中', 'Viewing', '表示中') : p(`查看 ${r.count} 份文件 →`, `查看 ${r.count} 份文档 →`, `View ${r.count} Docs →`, `${r.count}文書を見る →`)}
                       </button>
                     </td>
                   </tr>
@@ -3181,14 +3202,21 @@
     function renderJurPanel() {
       const t = UI[currentLang];
       const container = document.getElementById('jur-panel-container');
+      const liveJurs = ['hk', 'sg', 'cn', 'my', 'tw', 'vn', 'uk', 'eu', 'us'];
 
-      if (currentJur === 'hk' || currentJur === 'sg' || currentJur === 'cn' || currentJur === 'my') {
+      if (liveJurs.includes(currentJur)) {
+        const isBatch5 = ['tw', 'vn', 'uk', 'eu', 'us'].includes(currentJur);
         const isSg = currentJur === 'sg';
         const isCn = currentJur === 'cn';
         const isMy = currentJur === 'my';
-        const sgB = isSg ? getSgBanner(currentLang) : (isCn ? getCnBanner(currentLang) : (isMy ? getMyBanner(currentLang) : null));
+        const sgB = isBatch5
+          ? (window.GLOBAL_BATCH5_BANNERS ? window.GLOBAL_BATCH5_BANNERS(currentJur, currentLang) : null)
+          : (isSg ? getSgBanner(currentLang) : (isCn ? getCnBanner(currentLang) : (isMy ? getMyBanner(currentLang) : null)));
         const q = (document.getElementById('doc-search').value || '').trim().toLowerCase();
-        const docs = (isSg ? getSgDocs(currentLang) : (isCn ? getCnDocs(currentLang) : (isMy ? getMyDocs(currentLang) : getHkDocs(currentLang)))).filter(d => {
+        const rawDocs = isBatch5
+          ? (window.GLOBAL_BATCH5_DOCS ? window.GLOBAL_BATCH5_DOCS(currentJur, currentLang) : [])
+          : (isSg ? getSgDocs(currentLang) : (isCn ? getCnDocs(currentLang) : (isMy ? getMyDocs(currentLang) : getHkDocs(currentLang))));
+        const docs = rawDocs.filter(d => {
           if (!q) return true;
           return (d.id + ' ' + d.title + ' ' + d.subtitle + ' ' + d.summary + ' ' + d.standards.join(' ')).toLowerCase().includes(q);
         });
@@ -3649,7 +3677,10 @@
       const isSgDoc = docId && docId.includes('-SG-');
       const isCnDoc = docId && docId.includes('-CN-');
       const isMyDoc = docId && docId.includes('-MY-');
-      const jurKey = (isItPolicyDoc || isItManualDoc) ? 'it' : (isSgDoc ? 'sg' : (isCnDoc ? 'cn' : (isMyDoc ? 'my' : 'hk')));
+      const b5Match = docId && docId.match(/-(TW|VN|UK|EU|US)-/);
+      const b5Jur = b5Match ? b5Match[1].toLowerCase() : null;
+      const isTwDoc = b5Jur === 'tw';
+      const jurKey = (isItPolicyDoc || isItManualDoc) ? 'it' : (b5Jur || (isSgDoc ? 'sg' : (isCnDoc ? 'cn' : (isMyDoc ? 'my' : 'hk'))));
       const sgB = isItManualDoc
         ? {
             crumb: p('企業 IT 系統使用手冊庫（36 篇）', '企业 IT 系统使用手册库（36 篇）', 'Employee IT System User Manuals (36 Guides)', '社員向け ITシステム使用マニュアル（全36冊）'),
@@ -3660,12 +3691,16 @@
               crumb: p('通用企業 IT 管理政策庫（34 份）', '通用企业 IT 管理政策库（34 份）', 'Universal Enterprise IT Policy Suite (34 Docs)', '汎用企業IT管理ポリシー庫（全34規程）'),
               suiteNav: p('切換 34 份企業 IT 管理政策', '切换 34 份企业 IT 管理政策', 'Switch Among 34 Enterprise IT Policies', '34件の企業IT管理ポリシーを切替')
             }
-          : (isSgDoc ? getSgBanner(currentLang) : (isCnDoc ? getCnBanner(currentLang) : (isMyDoc ? getMyBanner(currentLang) : null))));
+          : (b5Jur && window.GLOBAL_BATCH5_BANNERS
+            ? window.GLOBAL_BATCH5_BANNERS(b5Jur, currentLang)
+            : (isSgDoc ? getSgBanner(currentLang) : (isCnDoc ? getCnBanner(currentLang) : (isMyDoc ? getMyBanner(currentLang) : null)))));
       const docs = isItManualDoc
         ? buildItManualReaderDocs(currentLang)
         : (isItPolicyDoc
           ? buildItPolicyReaderDocs(currentLang)
-          : (isSgDoc ? getSgDocs(currentLang) : (isCnDoc ? getCnDocs(currentLang) : (isMyDoc ? getMyDocs(currentLang) : getHkDocs(currentLang)))));
+          : (b5Jur && window.GLOBAL_BATCH5_DOCS
+            ? window.GLOBAL_BATCH5_DOCS(b5Jur, currentLang)
+            : (isSgDoc ? getSgDocs(currentLang) : (isCnDoc ? getCnDocs(currentLang) : (isMyDoc ? getMyDocs(currentLang) : getHkDocs(currentLang))))));
       const idx = docs.findIndex(d => d.id === docId);
       const doc = docs[idx >= 0 ? idx : 0];
       const nativeMode = isNativeDocLocale(doc.id, currentLang);
@@ -3702,9 +3737,11 @@
         ? p(`圖解步驟教學 · 四語原生同步（約 ${doc.readMins} 分鐘完成）`, `图解步骤教学 · 四语原生同步（约 ${doc.readMins} 分钟完成）`, `Illustrated Step-by-Step Guide · 4 Native Languages`, `図解ステップガイド · 4言語ネイティブ対応`)
         : (isItPolicyDoc
           ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 詞・分 ${chapters.length} 章`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 词・分 ${chapters.length} 章`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · ${chapters.length} Chapters`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 語・全 ${chapters.length} 章`)
-          : (isCnDoc
-            ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・OpenCC 繁體無刪節全文`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・官方簡體無刪節全文`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} chars · Official Chinese Source`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 文字・中国語公式原典`)
-            : p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 詞・分 ${chapters.length} 章`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 词・分 ${chapters.length} 章`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · ${chapters.length} Chapters`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 語・全 ${chapters.length} 章`)));
+          : (isTwDoc
+            ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・台灣官方繁體原版全文`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・OpenCC 简体无删节全文`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} chars · Official Traditional Chinese Source`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 文字・台湾繁体字公式原典`)
+            : (isCnDoc
+              ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・OpenCC 繁體無刪節全文`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・官方簡體無刪節全文`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} chars · Official Chinese Source`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 文字・中国語公式原典`)
+              : p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 詞・分 ${chapters.length} 章`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 词・分 ${chapters.length} 章`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · ${chapters.length} Chapters`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 語・全 ${chapters.length} 章`))));
 
       const fullBadge = nativeMode
         ? p(`100% 無刪節官方全文（${wordLabel}）`, `100% 无删节官方全文（${wordLabel}）`, `100% Unabridged Official Full Text (${wordLabel})`, `100% 公式完全版全文（${wordLabel}）`)
@@ -3841,13 +3878,17 @@
       const isItPolicyDoc = activeDocId.startsWith('POL-');
       const isItManualDoc = activeDocId.startsWith('IT-MAN-');
       const isSgDoc = activeDocId.includes('-SG-');
-      const isCnDoc = activeDocId.includes('-CN-');
+      const isCnDoc = activeDocId.includes('-CN-') || activeDocId.includes('-TW-');
       const isMyDoc = activeDocId.includes('-MY-');
+      const b5Match = activeDocId.match(/-(TW|VN|UK|EU|US)-/);
+      const b5Jur = b5Match ? b5Match[1].toLowerCase() : null;
       const docs = isItManualDoc
         ? buildItManualReaderDocs(currentLang)
         : (isItPolicyDoc
           ? buildItPolicyReaderDocs(currentLang)
-          : (isSgDoc ? getSgDocs(currentLang) : (isCnDoc ? getCnDocs(currentLang) : (isMyDoc ? getMyDocs(currentLang) : getHkDocs(currentLang)))));
+          : (b5Jur && window.GLOBAL_BATCH5_DOCS
+            ? window.GLOBAL_BATCH5_DOCS(b5Jur, currentLang)
+            : (isSgDoc ? getSgDocs(currentLang) : (activeDocId.includes('-CN-') ? getCnDocs(currentLang) : (isMyDoc ? getMyDocs(currentLang) : getHkDocs(currentLang))))));
       const doc = docObj || docs.find(d => d.id === activeDocId) || docs[0];
       const nativeMode = isNativeDocLocale(activeDocId, currentLang);
       const fullDoc = getFullDocForLocale(activeDocId, currentLang);
@@ -4151,7 +4192,7 @@
         renderItManualsPanel();
         return;
       }
-      if (currentJur !== 'hk' && currentJur !== 'sg' && currentJur !== 'cn' && currentJur !== 'my') currentJur = 'hk';
+      if (!['hk', 'sg', 'cn', 'my', 'tw', 'vn', 'uk', 'eu', 'us'].includes(currentJur)) currentJur = 'hk';
       renderJurPanel();
     }
 
