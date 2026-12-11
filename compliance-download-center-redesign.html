@@ -358,14 +358,23 @@
           </button>
         </div>
 
-        <!-- Cross-Country 4-Jurisdiction Regulatory Comparison Hub (SEO/GEO Pillar) -->
-        <div id="cross-country-hub-container"></div>
+        <!-- DUAL FLAGSHIP LIBRARY TRACK SWITCHER (Track A: Country Compliance | Track B: 34 Enterprise IT Policies) -->
+        <div id="library-track-switcher" class="grid sm:grid-cols-2 gap-3"></div>
 
-        <!-- Jurisdiction Selector Bar (Zero Mixed Language!) -->
-        <div class="flex flex-nowrap md:flex-wrap items-center gap-2 pb-1.5 overflow-x-auto no-scrollbar snap-x" role="tablist" id="jur-tabs"></div>
+        <!-- TRACK A: JURISDICTION-SPECIFIC REGULATORY COMPLIANCE LIBRARY -->
+        <div id="track-compliance-wrap" class="space-y-8">
+          <!-- Cross-Country 4-Jurisdiction Regulatory Comparison Hub (SEO/GEO Pillar) -->
+          <div id="cross-country-hub-container"></div>
 
-        <!-- Dynamic Jurisdiction Content Container -->
-        <div id="jur-panel-container"></div>
+          <!-- Jurisdiction Selector Bar (Zero Mixed Language!) -->
+          <div class="flex flex-nowrap md:flex-wrap items-center gap-2 pb-1.5 overflow-x-auto no-scrollbar snap-x" role="tablist" id="jur-tabs"></div>
+
+          <!-- Dynamic Jurisdiction Content Container -->
+          <div id="jur-panel-container"></div>
+        </div>
+
+        <!-- TRACK B: 34 ENTERPRISE IT MANAGEMENT POLICIES, SOPS & STANDARDS (4-LANGUAGE NATIVE) -->
+        <div id="track-it-policies-wrap" class="hidden space-y-6"></div>
       </div>
     </section>
 
@@ -537,6 +546,9 @@
     </div>
   </div>
 
+  <!-- FLOATING MULTI-SELECT DOWNLOAD BASKET BAR (For 34 Enterprise IT Policies) -->
+  <div id="it-basket-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 hidden w-[calc(100%-1.5rem)] max-w-3xl"></div>
+
   <!-- ===================================================================== -->
   <!-- CONTACT-GATED DOWNLOAD MODAL (100% Pure Target Language)              -->
   <!-- ===================================================================== -->
@@ -553,6 +565,11 @@
       <form id="download-form" onsubmit="handleDownloadSubmit(event)" class="p-6 space-y-4">
         <input type="hidden" id="modal-doc-code" value="" />
         <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed" data-i18n="modal_intro"></p>
+
+        <div id="modal-selected-docs-wrap" class="hidden p-3 rounded-lg bg-teal-50/70 dark:bg-teal-950/35 border border-teal-200 dark:border-teal-800/70 space-y-1.5">
+          <div id="modal-selected-docs-lbl" class="text-[11px] font-semibold text-teal-800 dark:text-teal-300"></div>
+          <div id="modal-selected-docs-list" class="text-[11px] font-mono text-zinc-700 dark:text-zinc-300 break-words leading-relaxed"></div>
+        </div>
 
         <div class="grid sm:grid-cols-2 gap-3.5">
           <div>
@@ -574,6 +591,11 @@
             <label class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1" data-i18n="f_role_lbl"></label>
             <select required id="f-role" class="w-full h-9 px-3 text-xs rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white focus:outline-none focus:border-teal-500"></select>
           </div>
+        </div>
+
+        <div id="modal-lang-select-wrap" class="hidden">
+          <label id="f-doc-lang-lbl" class="block text-[11px] font-medium text-zinc-700 dark:text-zinc-300 mb-1"></label>
+          <select id="f-doc-lang" class="w-full h-9 px-3 text-xs rounded border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white focus:outline-none focus:border-teal-500"></select>
         </div>
 
         <label class="flex items-start gap-2.5 p-3 rounded-lg bg-zinc-50 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 cursor-pointer">
@@ -607,6 +629,7 @@
   <!-- COMPLETE SINGLE-LANGUAGE DATA + 99-POINT EDITORIAL READER ENGINE      -->
   <!-- ===================================================================== -->
   <script src="./assets/hk-compliance-docs-full.js"></script>
+  <script src="./assets/enterprise-it-policies-34.js"></script>
   <script>
     // Official brocent.com FX Rates (from apps/web/src/lib/currency.ts, RATES_UPDATED = 2026-11-06)
     const CURRENCY_META = {
@@ -2436,13 +2459,338 @@
         </button>`;
       }).join('');
 
+      renderLibraryTrackSwitcher();
       renderCrossCountryHub();
       renderJurPanel();
+      renderItPoliciesPanel();
+      renderItBasketBar();
       renderPricing();
       renderGeneral();
       renderSeo();
       if (activeDocId) renderReaderContent(activeDocId);
       updatePrices();
+    }
+
+    let currentLibraryTrack = 'compliance'; // 'compliance' | 'it-policies'
+    let currentItDomain = 'all';
+    let currentItType = 'all';
+    let currentItView = 'table'; // 'table' (dense catalog default) | 'cards'
+    let selectedItPolicies = new Set();
+
+    function selectLibraryTrack(track) {
+      currentLibraryTrack = track;
+      renderLibraryTrackSwitcher();
+      const compWrap = document.getElementById('track-compliance-wrap');
+      const itWrap = document.getElementById('track-it-policies-wrap');
+      if (compWrap) compWrap.classList.toggle('hidden', track !== 'compliance');
+      if (itWrap) itWrap.classList.toggle('hidden', track !== 'it-policies');
+      renderItPoliciesPanel();
+      renderItBasketBar();
+    }
+
+    function selectItDomain(dom) {
+      currentItDomain = dom;
+      renderItPoliciesPanel();
+    }
+
+    function selectItType(tp) {
+      currentItType = tp;
+      renderItPoliciesPanel();
+    }
+
+    function setItViewMode(mode) {
+      currentItView = mode;
+      renderItPoliciesPanel();
+    }
+
+    function toggleItPolicySelect(id) {
+      if (selectedItPolicies.has(id)) selectedItPolicies.delete(id);
+      else selectedItPolicies.add(id);
+      renderItPoliciesPanel();
+      renderItBasketBar();
+    }
+
+    function selectVisibleItPolicies() {
+      const list = getFilteredItPolicies();
+      const allSelected = list.length > 0 && list.every(d => selectedItPolicies.has(d.id));
+      if (allSelected) {
+        list.forEach(d => selectedItPolicies.delete(d.id));
+      } else {
+        list.forEach(d => selectedItPolicies.add(d.id));
+      }
+      renderItPoliciesPanel();
+      renderItBasketBar();
+    }
+
+    function clearItBasket() {
+      selectedItPolicies.clear();
+      renderItPoliciesPanel();
+      renderItBasketBar();
+    }
+
+    function getFilteredItPolicies() {
+      if (!window.getItPolicies) return [];
+      const q = ((document.getElementById('doc-search') && document.getElementById('doc-search').value) || '').trim().toLowerCase();
+      return window.getItPolicies(currentLang).filter(d => {
+        if (currentItDomain !== 'all' && d.domain !== currentItDomain) return false;
+        if (currentItType !== 'all' && d.type !== currentItType) return false;
+        if (q && !(d.id + ' ' + d.title + ' ' + d.summary + ' ' + d.standards.join(' ') + ' ' + d.domainLabel).toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderLibraryTrackSwitcher() {
+      const el = document.getElementById('library-track-switcher');
+      if (!el) return;
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const isA = currentLibraryTrack === 'compliance';
+      const isB = currentLibraryTrack === 'it-policies';
+      const activeCard = 'bg-zinc-950 text-white border-zinc-950 dark:bg-white dark:text-zinc-950 dark:border-white shadow-md';
+      const idleCard = 'bg-white text-zinc-900 border-zinc-300 hover:border-teal-600 dark:bg-zinc-900/80 dark:text-zinc-100 dark:border-zinc-700 dark:hover:border-teal-400';
+
+      el.innerHTML = `
+        <button type="button" onclick="selectLibraryTrack('compliance')" class="text-left rounded-xl p-4 border-2 transition flex items-start justify-between gap-3 ${isA ? activeCard : idleCard}">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded ${isA ? 'bg-teal-600 text-white dark:bg-teal-900 dark:text-teal-200' : 'bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300 border border-teal-200 dark:border-teal-800'}">${p('館 A · 國家監管合規', '馆 A · 国家监管合规', 'LIBRARY A · REGULATORY', '館A · 各国規制準拠')}</span>
+              <span class="text-[11px] font-mono opacity-80">${p('4 國 · 24 份', '4 国 · 24 份', '4 Countries · 24 Docs', '4法域 · 24文書')}</span>
+            </div>
+            <div class="text-sm sm:text-base font-bold leading-snug">${p('各國資訊安全與監管內控合規庫', '各国信息安全与监管内控合规库', 'Jurisdiction Cybersecurity & Regulatory Compliance Library', '法域別 情報セキュリティ・規制コンプライアンス庫')}</div>
+            <div class="text-xs opacity-75 leading-relaxed">${p('強綁定香港 HKMA、新加坡 MAS、中國內地 NFRA/CAC、馬來西亞 BNM 法定通報時限與審計包。', '强绑定香港 HKMA、新加坡 MAS、中国内地 NFRA/CAC、马来西亚 BNM 法定通报时限与审计包。', 'Bound to statutory regulator clocks across HKMA, MAS, NFRA/CAC, and BNM RMiT.', 'HKMA・MAS・NFRA/CAC・BNM など各国の法定報告期限に直結した監査対応パック。')}</div>
+          </div>
+          <span class="text-xs font-bold shrink-0 mt-1">${isA ? '●' : '○'}</span>
+        </button>
+
+        <button type="button" onclick="selectLibraryTrack('it-policies')" class="text-left rounded-xl p-4 border-2 transition flex items-start justify-between gap-3 ${isB ? activeCard : idleCard}">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded ${isB ? 'bg-teal-600 text-white dark:bg-teal-900 dark:text-teal-200' : 'bg-teal-50 text-teal-800 dark:bg-teal-950 dark:text-teal-300 border border-teal-200 dark:border-teal-800'}">${p('館 B · 全新企業 IT 治理庫', '馆 B · 全新企业 IT 治理库', 'LIBRARY B · NEW 34-DOC SUITE', '館B · 新設 企業IT統制庫')}</span>
+              <span class="text-[11px] font-mono opacity-80">${p('34 份 × 4 語原生 = 136 頁', '34 份 × 4 语原生 = 136 页', '34 Docs × 4 Native = 136 Pages', '34文書 × 4言語 = 136頁')}</span>
+            </div>
+            <div class="text-sm sm:text-base font-bold leading-snug">${p('企業 IT 管理政策、流程與規範庫', '企业 IT 管理政策、流程与规范库', 'Enterprise IT Management Policies, SOPs & Standards Library', '企業IT管理ポリシー・SOP・技術標準ライブラリ')}</div>
+            <div class="text-xs opacity-75 leading-relaxed">${p('涵蓋 6 大 IT 治理域（ISO 27001 / ITIL 4），每份皆備繁/簡/英/日原生全文，支援單份或多選打包填表下載。', '涵盖 6 大 IT 治理域（ISO 27001 / ITIL 4），每份皆备繁/简/英/日原生全文，支持单份或多选打包填表下载。', '6 IT governance domains (ISO 27001 / ITIL 4), 4 native languages each, with multi-select download basket.', '6大ITガバナンス領域（ISO 27001/ITIL 4）を網羅。全4言語ネイティブ対応・複数選択ダウンロード可。')}</div>
+          </div>
+          <span class="text-xs font-bold shrink-0 mt-1">${isB ? '●' : '○'}</span>
+        </button>
+      `;
+
+      const compWrap = document.getElementById('track-compliance-wrap');
+      const itWrap = document.getElementById('track-it-policies-wrap');
+      if (compWrap) compWrap.classList.toggle('hidden', !isA);
+      if (itWrap) itWrap.classList.toggle('hidden', !isB);
+    }
+
+    function renderItPoliciesPanel() {
+      const wrap = document.getElementById('track-it-policies-wrap');
+      if (!wrap || !window.getItPolicies) return;
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const langKey = currentLang === 'en' ? 'en' : (currentLang === 'zh' ? 'cn' : (currentLang === 'ja' ? 'ja' : 'tw'));
+      const domains = window.IT_POLICY_DOMAINS || [];
+      const types = window.IT_POLICY_TYPES || {};
+      const filtered = getFilteredItPolicies();
+      const allVisSelected = filtered.length > 0 && filtered.every(d => selectedItPolicies.has(d.id));
+
+      const domainCounts = {};
+      window.getItPolicies(currentLang).forEach(d => {
+        domainCounts[d.domain] = (domainCounts[d.domain] || 0) + 1;
+      });
+
+      const typeBadgeColor = (tp) => {
+        if (tp === 'policy') return 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/25';
+        if (tp === 'sop') return 'bg-teal-500/10 text-teal-700 dark:text-teal-300 border-teal-500/25';
+        if (tp === 'standard') return 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/25';
+        return 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/25';
+      };
+
+      const rowsHtml = filtered.length === 0
+        ? `<div class="surface-card rounded-xl p-10 text-center text-sm text-zinc-500">${p('查無符合條件的企業 IT 管理文件，請嘗試切換領域或清除關鍵字。', '查无符合条件的企业 IT 管理文档，请尝试切换领域或清除关键字。', 'No matching IT policy documents found. Try another domain or clear the search filter.', '該当するIT管理文書が見つかりません。領域や検索語を変更してください。')}</div>`
+        : (currentItView === 'table'
+          ? `
+            <div class="surface-card rounded-xl overflow-hidden">
+              <div class="hidden md:grid grid-cols-12 gap-3 px-4 py-2.5 bg-zinc-50 dark:bg-zinc-900/90 border-b border-zinc-200 dark:border-zinc-800 text-[11px] font-semibold text-zinc-500">
+                <div class="col-span-1 flex items-center gap-2">
+                  <input type="checkbox" ${allVisSelected ? 'checked' : ''} onchange="selectVisibleItPolicies()" class="accent-teal-600 w-3.5 h-3.5 cursor-pointer" title="${p('全選當前列表', '全选当前列表', 'Select all visible', '表示中をすべて選択')}" />
+                  <span>${p('編號', '编号', 'ID', '番号')}</span>
+                </div>
+                <div class="col-span-5">${p('文件標題與適用場景（點擊閱讀全文）', '文档标题与适用场景（点击阅读全文）', 'Policy / SOP Title & Scope', '文書タイトル・適用範囲')}</div>
+                <div class="col-span-2">${p('類型 · 對標標準', '类型 · 对标标准', 'Type · Standards', '種別・準拠規格')}</div>
+                <div class="col-span-1 text-center">${p('語言版本', '语言版本', 'Languages', '言語')}</div>
+                <div class="col-span-3 text-right">${p('線上閱讀 / 強制留資下載', '在线阅读 / 强制留资下载', 'Read Online / Gated Download', '閲覧 / フォーム申請')}</div>
+              </div>
+              <div class="divide-y divide-zinc-200/80 dark:divide-zinc-800/80">
+                ${filtered.map(d => {
+                  const checked = selectedItPolicies.has(d.id);
+                  return `
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 px-4 py-3.5 items-center hover:bg-zinc-50/80 dark:hover:bg-zinc-900/50 transition ${checked ? 'bg-teal-50/50 dark:bg-teal-950/20' : ''}">
+                      <div class="md:col-span-1 flex items-center justify-between md:justify-start gap-2">
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleItPolicySelect('${d.id}')" class="accent-teal-600 w-4 h-4 rounded cursor-pointer" />
+                          <span class="font-mono text-[11px] font-bold text-zinc-900 dark:text-zinc-100">${d.id}</span>
+                        </label>
+                        <span class="md:hidden px-2 py-0.5 text-[10px] font-semibold rounded border ${typeBadgeColor(d.type)}">${d.typeLabel}</span>
+                      </div>
+                      <div class="md:col-span-5 space-y-0.5">
+                        <button onclick="openReader('${d.id}')" class="text-left text-sm font-semibold text-zinc-950 dark:text-white hover:text-teal-700 dark:hover:text-teal-400 transition leading-snug">
+                          ${d.title}
+                        </button>
+                        <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-2">${d.summary}</p>
+                      </div>
+                      <div class="md:col-span-2 flex flex-wrap items-center gap-1.5">
+                        <span class="hidden md:inline-block px-2 py-0.5 text-[10px] font-semibold rounded border ${typeBadgeColor(d.type)}">${d.typeLabel}</span>
+                        ${d.standards.map(s => `<span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800">${s}</span>`).join('')}
+                      </div>
+                      <div class="md:col-span-1 md:text-center">
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold rounded bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/25">
+                          ${p('4 語原生', '4 语原生', '4 Native', '4言語')}
+                        </span>
+                      </div>
+                      <div class="md:col-span-3 flex items-center md:justify-end gap-2 pt-1 md:pt-0">
+                        <button onclick="openReader('${d.id}')" class="flex-1 md:flex-none h-9 md:h-8 px-3 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition">
+                          ${p('線上閱讀', '在线阅读', 'Read Online', '全文閲覧')}
+                        </button>
+                        <button onclick="openDownloadModal('${d.id}')" class="flex-1 md:flex-none h-9 md:h-8 px-3 rounded text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-teal-600 dark:hover:border-teal-400 transition">
+                          ${p('填表下載', '填表下载', 'Download', '申請DL')}
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `
+          : `
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${filtered.map(d => {
+                const checked = selectedItPolicies.has(d.id);
+                return `
+                  <article class="doc-card rounded-xl p-5 flex flex-col justify-between gap-4 ${checked ? 'ring-2 ring-teal-600 dark:ring-teal-400' : ''}">
+                    <div class="space-y-3">
+                      <div class="flex items-center justify-between gap-2">
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleItPolicySelect('${d.id}')" class="accent-teal-600 w-4 h-4 cursor-pointer" />
+                          <span class="px-2 py-0.5 text-[11px] font-mono font-bold rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700">${d.id}</span>
+                          <span class="px-1.5 py-0.5 text-[10px] font-mono rounded bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/25">${d.version}</span>
+                        </label>
+                        <span class="px-2 py-0.5 text-[10px] font-semibold rounded border ${typeBadgeColor(d.type)}">${d.typeLabel}</span>
+                      </div>
+                      <div>
+                        <h3 class="text-sm sm:text-base font-semibold text-zinc-950 dark:text-white leading-snug">${d.title}</h3>
+                        <p class="text-[11px] text-teal-700 dark:text-teal-400 mt-1">${d.domainLabel} · ${p('繁／簡／英／日四語原生', '繁／简／英／日四语原生', '4-Language Native Full Text', '4言語ネイティブ完全版')}</p>
+                      </div>
+                      <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">${d.summary}</p>
+                      <div class="flex flex-wrap gap-1.5">
+                        ${d.standards.map(s => `<span class="px-2 py-0.5 text-[10px] font-mono rounded bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-800">${s}</span>`).join('')}
+                      </div>
+                    </div>
+                    <div class="pt-3.5 border-t border-zinc-200 dark:border-zinc-800 grid grid-cols-2 gap-2">
+                      <button onclick="openReader('${d.id}')" class="h-9 px-3 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition">${p('線上閱讀', '在线阅读', 'Read Online', '全文閲覧')}</button>
+                      <button onclick="openDownloadModal('${d.id}')" class="h-9 px-3 rounded text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-teal-600 transition">${p('填表下載', '填表下载', 'Download', '申請DL')}</button>
+                    </div>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          `);
+
+      wrap.innerHTML = `
+        <!-- Track B Executive Banner -->
+        <div class="surface-elevated rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                <span class="px-2 py-0.5 rounded bg-teal-600 text-white">${p('全四語原生全文 · 136 個 SEO/GEO 頁面', '全四语原生全文 · 136 个 SEO/GEO 页面', '4-LANGUAGE NATIVE · 136 SEO/GEO PAGES', '4言語ネイティブ · 全136ページ')}</span>
+                <span class="text-zinc-500 font-mono">/resources/it-policies/</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-bold text-zinc-950 dark:text-white">
+                ${p('企業 IT 管理政策、流程與規範庫（34 份標準範本 · 適用 ISO 27001 / ITIL 4 / COBIT）', '企业 IT 管理政策、流程与规范库（34 份标准模板 · 适用 ISO 27001 / ITIL 4 / COBIT）', 'Enterprise IT Management Policies, SOPs & Governance Standards (34 Native Templates)', '企業IT管理ポリシー・SOP・技術標準ライブラリ（全34テンプレート）')}
+              </h3>
+              <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl">
+                ${p('支援免費線上查閱全四語原文；可單獨填表下載，亦可勾選多份或一鍵申請全套 34 份可編輯 Word / PDF 合集（所有下載均須填妥人員表單後方可領取）。', '支持免费在线查阅全四语原文；可单独填表下载，亦可勾选多份或一键申请全套 34 份可编辑 Word / PDF 合集（所有下载均须填妥人员表单后方可领取）。', 'Read every policy online in all 4 native languages. Download individual templates, build a multi-select bundle, or request the full 34-document editable Word/PDF suite via our mandatory contact form.', '全4言語でオンライン無料閲覧が可能。単体申請、複数選択による一括パック申請、または全34文書セットのいずれもフォーム入力後にダウンロード可能です。')}
+              </p>
+            </div>
+            <button onclick="openDownloadModal('IT-POL-ALL-34')" class="h-10 px-4 rounded-lg text-xs font-semibold bg-teal-600 text-white hover:bg-teal-700 transition shrink-0 shadow-sm">
+              ${p('一鍵申請全套 34 份合集（填表下載）', '一键申请全套 34 份合集（填表下载）', 'Request All 34 Policies Suite (Form)', '全34文書セット一括申請')}
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 Governance Domain Filter Pills (Swipeable on Mobile) -->
+        <div class="flex flex-nowrap md:flex-wrap items-center gap-2 pb-1 overflow-x-auto no-scrollbar snap-x">
+          ${domains.map(dom => {
+            const act = currentItDomain === dom.id;
+            const cnt = dom.id === 'all' ? 34 : (domainCounts[dom.id] || 0);
+            const cls = act
+              ? 'bg-zinc-950 text-white border-zinc-950 dark:bg-white dark:text-zinc-950 dark:border-white font-semibold'
+              : 'bg-white text-zinc-800 border-zinc-300 hover:border-zinc-500 dark:bg-zinc-900 dark:text-zinc-200 dark:border-zinc-700 font-medium';
+            const pill = act
+              ? 'bg-teal-600 text-white dark:bg-teal-900 dark:text-teal-200'
+              : 'bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300';
+            return `
+              <button type="button" onclick="selectItDomain('${dom.id}')" class="shrink-0 snap-start min-h-[40px] px-3.5 py-2 rounded-lg border text-xs flex items-center gap-2 transition ${cls}">
+                <span>${dom[langKey].replace(/\s*\(\d+\)$/, '')}</span>
+                <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded ${pill}">${cnt}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- Secondary Toolbar: Doc Type Filter + Compact Table / Card View Switcher + Select Visible -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${['all', 'policy', 'sop', 'standard', 'checklist'].map(tp => {
+              const act = currentItType === tp;
+              return `<button type="button" onclick="selectItType('${tp}')" class="px-2.5 py-1.5 rounded-md text-[11px] border transition ${act ? 'bg-teal-600 text-white border-teal-600 font-semibold' : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700 hover:border-zinc-500'}">${types[tp][langKey]}</button>`;
+            }).join('')}
+            <span class="text-[11px] text-zinc-500 ml-1">${p(`顯示 ${filtered.length} / 34 份`, `显示 ${filtered.length} / 34 份`, `Showing ${filtered.length} of 34`, `${filtered.length} / 34 件を表示`)}</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="selectVisibleItPolicies()" class="h-8 px-3 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-[11px] font-medium text-zinc-800 dark:text-zinc-200 hover:border-teal-600 transition">
+              ${allVisSelected ? p('取消全選當前頁', '取消全选当前页', 'Unselect Visible', '選択解除') : p('勾選當前全部（打包下載）', '勾选当前全部（打包下载）', 'Select Visible for Bundle', '表示中をすべて選択')}
+            </button>
+            <div class="inline-flex items-center p-0.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-[11px]">
+              <button type="button" onclick="setItViewMode('table')" class="px-2.5 py-1 rounded-md transition ${currentItView === 'table' ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-semibold' : 'text-zinc-600 dark:text-zinc-400'}">${p('緊湊目錄', '紧凑目录', 'Catalog', '一覧表')}</button>
+              <button type="button" onclick="setItViewMode('cards')" class="px-2.5 py-1 rounded-md transition ${currentItView === 'cards' ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-semibold' : 'text-zinc-600 dark:text-zinc-400'}">${p('卡片視圖', '卡片视图', 'Cards', 'カード')}</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 34-Document Listing (Dense Table OR Cards) -->
+        ${rowsHtml}
+      `;
+    }
+
+    function renderItBasketBar() {
+      const bar = document.getElementById('it-basket-bar');
+      if (!bar) return;
+      const readerOpen = !document.getElementById('reader-view').classList.contains('hidden');
+      if (selectedItPolicies.size === 0 || readerOpen) {
+        bar.classList.add('hidden');
+        return;
+      }
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const ids = Array.from(selectedItPolicies).sort();
+      const previewList = ids.slice(0, 4).join(', ') + (ids.length > 4 ? ` +${ids.length - 4}` : '');
+      bar.classList.remove('hidden');
+      bar.innerHTML = `
+        <div class="rounded-xl bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 border border-zinc-700 dark:border-zinc-300 shadow-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="px-2.5 py-1 rounded-lg bg-teal-600 text-white font-mono text-xs font-bold shrink-0">${ids.length}</span>
+            <div class="min-w-0">
+              <div class="text-xs font-bold">${p(`已勾選 ${ids.length} 份企業 IT 管理文件（準備打包申請）`, `已勾选 ${ids.length} 份企业 IT 管理文档（准备打包申请）`, `${ids.length} Enterprise IT Policies Selected`, `${ids.length} 件のIT管理文書を選択中`)}</div>
+              <div class="text-[11px] font-mono opacity-75 truncate">${previewList}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="clearItBasket()" class="h-9 px-3 rounded-lg text-xs border border-zinc-700 dark:border-zinc-300 opacity-85 hover:opacity-100 transition">
+              ${p('清空', '清空', 'Clear', 'クリア')}
+            </button>
+            <button type="button" onclick="openDownloadModal('IT-POL-BASKET')" class="h-9 px-4 rounded-lg text-xs font-bold bg-teal-600 text-white hover:bg-teal-500 transition">
+              ${p(`填寫人員表單 · 打包下載 (${ids.length})`, `填写人员表单 · 打包下载 (${ids.length})`, `Fill Form & Download Bundle (${ids.length})`, `フォーム入力して一括申請 (${ids.length})`)}
+            </button>
+          </div>
+        </div>
+      `;
     }
 
     let currentSubRegion = 'all';
@@ -2453,12 +2801,17 @@
 
     function isNativeDocLocale(docId, lang) {
       if (!docId) return false;
+      if (docId.startsWith('IT-POL-')) return true; // All 34 IT Policies are 4-language native!
       if (docId.includes('-CN-')) return lang === 'zh' || lang === 'zh-tw';
       return lang === 'en';
     }
 
     function getFullDocForLocale(docId, lang) {
-      if (!window.HK_FULL_DOCS || !docId) return null;
+      if (!docId) return null;
+      if (docId.startsWith('IT-POL-') && window.getItPolicyFullDoc) {
+        return window.getItPolicyFullDoc(docId, lang);
+      }
+      if (!window.HK_FULL_DOCS) return null;
       if (docId.includes('-CN-') && lang === 'zh-tw' && window.HK_FULL_DOCS[docId + '__zh-tw']) {
         return window.HK_FULL_DOCS[docId + '__zh-tw'];
       }
@@ -2467,6 +2820,18 @@
 
     function getJurisdictionFaqs(jur, lang) {
       const p = (tw, cn, en, ja) => lang === 'en' ? en : (lang === 'zh' ? cn : (lang === 'ja' ? ja : tw));
+      if (jur === 'it') {
+        return [
+          {
+            q: p('這 34 份企業 IT 管理政策、流程與規範是否支援全四語（繁／簡／英／日）直接下載？', '这 34 份企业 IT 管理政策、流程与规范是否支持全四语（繁／简／英／日）直接下载？', 'Are all 34 Enterprise IT Management Policies available in all 4 native languages?', '全34件の企業IT管理ポリシー・SOPはすべて4言語（繁/簡/英/日）でダウンロードできますか？'),
+            a: p('是的。每份企業 IT 管理文件皆備繁體中文、簡體中文、英文與日文四語原生完整版，方便跨國總部與亞太各子公司直接同步落地；填寫人員表單時可指定單一語言或一次申請四語全套包。', '是的。每份企业 IT 管理文档皆备繁体中文、简体中文、英文与日文四语原生完整版，方便跨国总部与亚太各子公司直接同步落地；填写人员表单时可指定单一语言或一次申请四语全套包。', 'Yes. Every one of the 34 Enterprise IT Governance documents is authored natively in Traditional Chinese, Simplified Chinese, English, and Japanese. You may choose a specific language or request the complete 4-language pack in the contact form.', 'はい。全34文書すべて繁体字中国語・簡体字中国語・英語・日本語の4言語ネイティブ完全版を用意しており、申請フォームで希望言語または4言語一括パックを選択できます。')
+          },
+          {
+            q: p('博迅能否協助將這 34 份標準範本結合本公司架構與現場調研進行專屬定制？', '博迅能否协助将这 34 份标准模板结合本公司架构与现场调研进行专属定制？', 'Can Brocent tailor these 34 IT policy templates to our specific IT environment and audit scope?', '博迅（Brocent）に自社のIT構成に合わせた34規程のカスタマイズを依頼できますか？'),
+            a: p('可以。除了填表免費獲取標準範本外，博迅提供現場調研訪談、系統盤點與制度定製服務，協助企業對齊 ISO 27001、ITIL 4、SOX ITGC 及香港／新加坡／中國內地／馬來西亞在地合規要求。', '可以。除了填表免费获取标准模板外，博迅提供现场调研访谈、系统盘点与制度定制服务，协助企业对齐 ISO 27001、ITIL 4、SOX ITGC 及香港／新加坡／中国内地／马来西亚在地合规要求。', 'Yes. Beyond the free gated templates, Brocent offers on-site discovery workshops and bespoke tailoring to align your 34-policy suite with ISO 27001, ITIL 4, SOX ITGC, and local APAC regulatory rules.', '可能です。無料テンプレートに加え、現地ヒアリング調査とカスタマイズ導入支援を通じて、ISO 27001・ITIL 4・SOX ITGCおよびアジア太平洋各国規制に準拠した規程整備を支援します。')
+          }
+        ];
+      }
       if (jur === 'sg') {
         return [
           {
@@ -2951,6 +3316,7 @@
       document.getElementById('hub-view').classList.add('hidden');
       document.getElementById('reader-view').classList.remove('hidden');
       document.getElementById('reading-progress-wrap').classList.remove('hidden');
+      renderItBasketBar();
       renderReaderContent(docId);
       window.scrollTo({ top: 0, behavior: 'instant' });
       updateReadingProgress();
@@ -2961,6 +3327,7 @@
       document.getElementById('reader-view').classList.add('hidden');
       document.getElementById('reading-progress-wrap').classList.add('hidden');
       document.getElementById('hub-view').classList.remove('hidden');
+      renderItBasketBar();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -3007,16 +3374,56 @@
       });
     }
 
+    function buildItPolicyReaderDocs(lang) {
+      if (!window.getItPolicies) return [];
+      const p = (tw, cn, en, ja) => lang === 'en' ? en : (lang === 'zh' ? cn : (lang === 'ja' ? ja : tw));
+      return window.getItPolicies(lang).map(item => ({
+        id: item.id,
+        version: item.version,
+        category: item.typeLabel,
+        catColor: 'text-teal-700 dark:text-teal-400',
+        title: item.title,
+        subtitle: `${item.domainLabel} · ${p('繁／簡／英／日四語原生全文', '繁／简／英／日四语原生全文', '4-Language Native Full Text', '4言語ネイティブ完全版')}`,
+        summary: item.summary,
+        standards: item.standards,
+        readMins: item.readMins,
+        metaLen: p(`${item.chaptersCount} 章標準結構`, `${item.chaptersCount} 章标准结构`, `${item.chaptersCount} Chapters`, `全${item.chaptersCount}章`),
+        metaApp: p('附標準檢核表與簽核單', '附标准检核表与签核单', 'Includes Checklist & Sign-Off', 'チェックリスト・承認表付'),
+        l1: p('集團總部及亞太全體分支機構員工與 IT 資產', '集团总部及亚太全体分支机构员工与 IT 资产', 'All APAC offices, staff, contractors & CMDB assets', '本社およびアジア太平洋全拠点の社員・IT資産'),
+        l2: item.standards.join(' · '),
+        l3: p('審計就緒 · 支援 ISO 27001 / ITIL 4 / SOX ITGC', '审计就绪 · 支持 ISO 27001 / ITIL 4 / SOX ITGC', 'Audit-Ready · ISO 27001 / ITIL 4 / SOX ITGC', '監査対応済 · ISO 27001 / ITIL 4 / SOX ITGC'),
+        kpis: [
+          { k: p('語言版本', '语言版本', 'Language Editions', '言語版'), v: p('四語原生同步', '四语原生同步', '4 Native Languages', '4言語ネイティブ') },
+          { k: p('治理領域', '治理领域', 'Governance Domain', 'ガバナンス領域'), v: item.domainLabel.replace(/^\d+\s*/, '') },
+          { k: p('對標標準', '对标标准', 'Primary Standard', '主要準拠規格'), v: item.standards[0] || 'ISO 27001' },
+          { k: p('交付格式', '交付格式', 'Deliverables', '納品形式'), v: 'DOCX + PDF' }
+        ],
+        appendices: [
+          ['APP-01', p('可編輯 Word 制度正文範本（含封面與版控表）', '可编辑 Word 制度正文模板（含封面与版控表）', 'Editable Word Policy Template with Version Control', '編集可能なWord規程テンプレート（版数管理表付）')],
+          ['APP-02', p('RACI 權責分工與 ITSM 審批流程表', 'RACI 权责分工与 ITSM 审批流程表', 'RACI Accountability & ITSM Approval Matrix', 'RACI責任分担表・ITSM承認ワークフロー')],
+          ['APP-03', p('季度內控自評與審計留痕檢核表', '季度内控自评与审计留痕检核表', 'Quarterly Self-Audit & Evidence Checklist', '四半期自己点検・監査証跡チェックリスト')]
+        ]
+      }));
+    }
+
     function renderReaderContent(docId) {
       const t = UI[currentLang].reader;
       const rs = getReaderStrings(currentLang);
       const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const isItPolicyDoc = docId && docId.startsWith('IT-POL-');
       const isSgDoc = docId && docId.includes('-SG-');
       const isCnDoc = docId && docId.includes('-CN-');
       const isMyDoc = docId && docId.includes('-MY-');
-      const jurKey = isSgDoc ? 'sg' : (isCnDoc ? 'cn' : (isMyDoc ? 'my' : 'hk'));
-      const sgB = isSgDoc ? getSgBanner(currentLang) : (isCnDoc ? getCnBanner(currentLang) : (isMyDoc ? getMyBanner(currentLang) : null));
-      const docs = isSgDoc ? getSgDocs(currentLang) : (isCnDoc ? getCnDocs(currentLang) : (isMyDoc ? getMyDocs(currentLang) : getHkDocs(currentLang)));
+      const jurKey = isItPolicyDoc ? 'it' : (isSgDoc ? 'sg' : (isCnDoc ? 'cn' : (isMyDoc ? 'my' : 'hk')));
+      const sgB = isItPolicyDoc
+        ? {
+            crumb: p('企業 IT 管理政策與規範庫（34 份）', '企业 IT 管理政策与规范库（34 份）', 'Enterprise IT Policies Library (34 Docs)', '企業IT管理ポリシー庫（全34文書）'),
+            suiteNav: p('切換 34 份企業 IT 管理文件', '切换 34 份企业 IT 管理文档', 'Switch Among 34 Enterprise IT Policies', '34件の企業IT管理文書を切替')
+          }
+        : (isSgDoc ? getSgBanner(currentLang) : (isCnDoc ? getCnBanner(currentLang) : (isMyDoc ? getMyBanner(currentLang) : null)));
+      const docs = isItPolicyDoc
+        ? buildItPolicyReaderDocs(currentLang)
+        : (isSgDoc ? getSgDocs(currentLang) : (isCnDoc ? getCnDocs(currentLang) : (isMyDoc ? getMyDocs(currentLang) : getHkDocs(currentLang))));
       const idx = docs.findIndex(d => d.id === docId);
       const doc = docs[idx >= 0 ? idx : 0];
       const nativeMode = isNativeDocLocale(doc.id, currentLang);
@@ -3049,9 +3456,11 @@
       const mobSel = document.getElementById('rv-mobile-doc-select');
       if (mobSel) mobSel.innerHTML = opts;
 
-      const wordLabel = isCnDoc
-        ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・OpenCC 繁體無刪節全文`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・官方簡體無刪節全文`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} chars · Official Chinese Source`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 文字・中国語公式原典`)
-        : p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 詞・分 ${chapters.length} 章`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 词・分 ${chapters.length} 章`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · ${chapters.length} Chapters`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 語・全 ${chapters.length} 章`);
+      const wordLabel = isItPolicyDoc
+        ? p(`四語原生同步全文 · 分 ${chapters.length} 章（切換頂部語言即刻檢視對應母語正文）`, `四语原生同步全文 · 分 ${chapters.length} 章（切换顶部语言即刻查看对应母语正文）`, `4-Language Native Full Text · ${chapters.length} Chapters`, `4言語ネイティブ完全版 · 全${chapters.length}章`)
+        : (isCnDoc
+          ? p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・OpenCC 繁體無刪節全文`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 字・官方簡體無刪節全文`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} chars · Official Chinese Source`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 文字・中国語公式原典`)
+          : p(`共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 詞・分 ${chapters.length} 章`, `共 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 词・分 ${chapters.length} 章`, `${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} words · ${chapters.length} Chapters`, `全 ${fullDoc ? fullDoc.wordCount.toLocaleString() : ''} 語・全 ${chapters.length} 章`));
 
       const fullBadge = nativeMode
         ? p(`100% 無刪節官方全文（${wordLabel}）`, `100% 无删节官方全文（${wordLabel}）`, `100% Unabridged Official Full Text (${wordLabel})`, `100% 公式完全版全文（${wordLabel}）`)
@@ -3484,6 +3893,10 @@
     }
 
     function filterAllDocuments() {
+      if (currentLibraryTrack === 'it-policies') {
+        renderItPoliciesPanel();
+        return;
+      }
       if (currentJur !== 'hk' && currentJur !== 'sg' && currentJur !== 'cn' && currentJur !== 'my') currentJur = 'hk';
       renderJurPanel();
     }
@@ -3495,16 +3908,67 @@
 
     function openDownloadModal(code) {
       const t = UI[currentLang];
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
       const docs = getAllDocs(currentLang);
       const found = docs.find(d => d.id === code);
+      const itPolicies = window.getItPolicies ? window.getItPolicies(currentLang) : [];
+      const foundIt = itPolicies.find(d => d.id === code);
+      const isItRequest = Boolean(foundIt) || code === 'IT-POL-BASKET' || code === 'IT-POL-ALL-34';
+
       let title = found ? `${found.id} — ${found.title} (${found.version})` : t.btn_download_suite;
-      if (code === 'BESPOKE-CUSTOM') title = t.pricing.customTitle;
+      let basketCodes = [];
+
+      if (foundIt) {
+        title = `${foundIt.id} — ${foundIt.title} (${foundIt.version})`;
+        basketCodes = [foundIt.id];
+      } else if (code === 'IT-POL-BASKET') {
+        basketCodes = Array.from(selectedItPolicies).sort();
+        title = p(`企業 IT 管理文件自選打包合集（共 ${basketCodes.length} 份）`, `企业 IT 管理文档自选打包合集（共 ${basketCodes.length} 份）`, `Selected Enterprise IT Policy Bundle (${basketCodes.length} Docs)`, `企業IT管理文書 選択パック（計${basketCodes.length}件）`);
+      } else if (code === 'IT-POL-ALL-34') {
+        basketCodes = ['IT-POL-001 ~ IT-POL-034 (All 34 Policies · 6 Governance Domains)'];
+        title = p('企業 IT 管理政策、流程與規範全套 34 份合集（DOCX / PDF）', '企业 IT 管理政策、流程与规范全套 34 份合集（DOCX / PDF）', 'Complete 34-Document Enterprise IT Governance Policy Suite (DOCX / PDF)', '企業IT管理ポリシー・SOP・標準 全34文書フルセット（DOCX / PDF）');
+      } else if (code === 'BESPOKE-CUSTOM') title = t.pricing.customTitle;
       else if (code === 'AUDIT-QUOTE') title = t.pricing.auditTitle;
       else if (code === 'SG-NOTIFY') title = t.sgPanel.title;
       else if (code === 'CN-NOTIFY') title = t.cnPanel.title;
       else if (code === 'MSA-V03') title = t.general.msaTitle;
 
-      document.getElementById('modal-doc-code').value = code;
+      // Selected docs preview box
+      const selWrap = document.getElementById('modal-selected-docs-wrap');
+      const selLbl = document.getElementById('modal-selected-docs-lbl');
+      const selList = document.getElementById('modal-selected-docs-list');
+      if (selWrap && selLbl && selList) {
+        if (basketCodes.length > 0) {
+          selWrap.classList.remove('hidden');
+          selLbl.textContent = p(`本次申請下載清單（填妥下方人員資訊後即刻發送下載包）：`, `本次申请下载清单（填妥下方人员信息后即刻发送下载包）：`, `Requested Document List (unlocked upon submitting your details):`, `申請対象文書リスト（フォーム送信後にダウンロード可能）：`);
+          selList.textContent = basketCodes.join(', ');
+        } else {
+          selWrap.classList.add('hidden');
+        }
+      }
+
+      // Preferred 4-Language Edition selector for Enterprise IT Policies
+      const langWrap = document.getElementById('modal-lang-select-wrap');
+      const langLbl = document.getElementById('f-doc-lang-lbl');
+      const langSel = document.getElementById('f-doc-lang');
+      if (langWrap && langLbl && langSel) {
+        if (isItRequest) {
+          langWrap.classList.remove('hidden');
+          langLbl.textContent = p('選擇下載語言版本（34 份文件均具備四語原生版）', '选择下载语言版本（34 份文档均具备四语原生版）', 'Preferred Language Edition (all 34 policies available in 4 native languages)', '希望する言語版（全34文書とも4言語ネイティブ対応）');
+          const langOpts = [
+            ['ALL-4', p('四語全套打包（繁體中文 + 简体中文 + English + 日本語）', '四语全套打包（繁体中文 + 简体中文 + English + 日本語）', 'All 4 Languages Bundle (EN + zh-TW + zh-CN + JA)', '4言語フルセット（日本語 + 英語 + 繁体字 + 簡体字）')],
+            ['zh-tw', p('繁體中文版（DOCX + PDF）', '繁体中文版（DOCX + PDF）', 'Traditional Chinese (zh-TW · DOCX + PDF)', '繁体字中国語版（DOCX + PDF）')],
+            ['zh', p('簡體中文版（DOCX + PDF）', '简体中文版（DOCX + PDF）', 'Simplified Chinese (zh-CN · DOCX + PDF)', '簡体字中国語版（DOCX + PDF）')],
+            ['en', p('英文版（English · DOCX + PDF）', '英文版（English · DOCX + PDF）', 'English Native Edition (DOCX + PDF)', '英語版（English · DOCX + PDF）')],
+            ['ja', p('日文版（日本語 · DOCX + PDF）', '日文版（日本語 · DOCX + PDF）', 'Japanese Native Edition (DOCX + PDF)', '日本語ネイティブ版（DOCX + PDF）')]
+          ];
+          langSel.innerHTML = langOpts.map(([val, lbl]) => `<option value="${val}" ${val === currentLang ? 'selected' : ''}>${lbl}</option>`).join('');
+        } else {
+          langWrap.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('modal-doc-code').value = code === 'IT-POL-BASKET' ? `IT-POL-BUNDLE-${basketCodes.length}DOCS` : code;
       document.getElementById('modal-doc-title').textContent = title;
       document.getElementById('download-form').classList.remove('hidden');
       document.getElementById('download-success').classList.add('hidden');
@@ -3524,6 +3988,9 @@
       const email = document.getElementById('f-email').value;
       const code = document.getElementById('modal-doc-code').value;
       const title = document.getElementById('modal-doc-title').textContent;
+      const langWrap = document.getElementById('modal-lang-select-wrap');
+      const langSel = document.getElementById('f-doc-lang');
+      const langSuffix = (langWrap && !langWrap.classList.contains('hidden') && langSel) ? `_${langSel.value.toUpperCase()}` : '';
       const msg = UI[currentLang].modal.doneMsg
         .replace('{NAME}', `<strong>${name}</strong>`)
         .replace('{TITLE}', `<strong>${title}</strong>`)
@@ -3531,7 +3998,7 @@
       document.getElementById('download-form').classList.add('hidden');
       document.getElementById('download-success').classList.remove('hidden');
       document.getElementById('success-summary').innerHTML = msg;
-      document.getElementById('success-filename').textContent = `${code}_Brocent_Package.zip`;
+      document.getElementById('success-filename').textContent = `${code}${langSuffix}_Brocent_Package.zip`;
     }
 
     document.addEventListener('keydown', e => {
