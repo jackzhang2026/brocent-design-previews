@@ -459,6 +459,68 @@
       to { transform: translateY(0); opacity: 1; }
     }
     .sheet-animate { animation: slideUpSheet 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+    /* Multimedia Broadcast Hero & Personalized 5-Channel Command Dock */
+    .multimedia-hero-stage {
+      background-color: #070c17;
+      background-image:
+        radial-gradient(ellipse 68% 60% at 76% 32%, rgba(20, 184, 166, 0.14), transparent 70%),
+        radial-gradient(ellipse 52% 55% at 14% 18%, rgba(42, 85, 188, 0.18), transparent 68%),
+        linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+    #resources-multimedia-hero #doc-search {
+      background-color: rgba(15, 23, 42, 0.72);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+    #resources-multimedia-hero #doc-search::placeholder {
+      color: #94a3b8;
+    }
+    #resources-multimedia-hero #doc-search:focus {
+      background-color: rgba(15, 23, 42, 0.92);
+      border-color: #2dd4bf;
+      box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.16);
+    }
+    #resources-channel-dock-wrap {
+      scroll-margin-top: 56px;
+    }
+    @media (min-width: 640px) {
+      #resources-channel-dock-wrap {
+        scroll-margin-top: 64px;
+      }
+    }
+    @keyframes reelProgressFill {
+      from { transform: scaleX(0); }
+      to   { transform: scaleX(1); }
+    }
+    .reel-progress-active {
+      transform-origin: left center;
+      animation: reelProgressFill 7s linear forwards;
+    }
+    .reel-progress-paused {
+      animation-play-state: paused;
+    }
+    @keyframes eqBar {
+      0%, 100% { transform: scaleY(0.35); }
+      50%      { transform: scaleY(1); }
+    }
+    .eq-bar-1 { animation: eqBar 0.9s ease-in-out infinite; transform-origin: bottom; }
+    .eq-bar-2 { animation: eqBar 0.7s ease-in-out 0.2s infinite; transform-origin: bottom; }
+    .eq-bar-3 { animation: eqBar 1.05s ease-in-out 0.35s infinite; transform-origin: bottom; }
+    .res-channel-card {
+      position: relative;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .res-channel-card:hover {
+      transform: translateY(-1px);
+    }
+    .res-channel-card[aria-selected="true"] {
+      box-shadow: 0 10px 24px -12px rgba(11, 20, 38, 0.18);
+    }
+    html.dark .res-channel-card[aria-selected="true"] {
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.65);
+    }
     @media print {
       header, nav, aside, #reading-progress-wrap, #rv-mobile-bar, #rv-mobile-drawer, #download-modal, #changelog-modal, #rv-pager-bar, .no-print { display: none !important; }
       body, html.dark { background: #ffffff !important; color: #09090b !important; }
@@ -487,7 +549,7 @@
   <!-- ===================================================================== -->
   <!-- TOP NAVIGATION BAR (100% Single-Language Controlled)                  -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/92 dark:bg-[#09090b]/92 border-b border-zinc-200 dark:border-zinc-800/90">
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/95 dark:bg-[#09090b]/95 border-b border-zinc-200 dark:border-zinc-800/90">
     <div class="max-w-7xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
       <!-- Brand -->
       <button onclick="exitReader()" class="flex items-center gap-2 shrink-0 text-left">
@@ -536,120 +598,186 @@
   <!-- VIEW A: DOWNLOAD CENTER & COMPLIANCE HUB (DEFAULT VIEW)               -->
   <!-- ===================================================================== -->
   <div id="hub-view">
-    <!-- Resources Sub-Tab Bar -->
-    <div class="border-b border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/70 dark:bg-[#0c0c0f]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 overflow-x-auto no-scrollbar">
-        <div class="flex items-center gap-6 text-xs sm:text-[13px] whitespace-nowrap text-zinc-500 dark:text-zinc-400">
-          <span class="py-3 sm:py-3.5 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-default" data-i18n="tab_research"></span>
-          <span class="py-3 sm:py-3.5 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-default" data-i18n="tab_insights"></span>
-          <span class="py-3 sm:py-3.5 tab-active" data-i18n="tab_downloads"></span>
-          <span class="py-3 sm:py-3.5 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-default" data-i18n="tab_tools"></span>
-          <span class="py-3 sm:py-3.5 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-default" data-i18n="tab_webinars"></span>
+    <!-- =================================================================== -->
+    <!-- REGION 1: MULTIMEDIA BROADCAST HERO STAGE (4-Reel Live Video Stage) -->
+    <!-- =================================================================== -->
+    <section id="resources-multimedia-hero" class="multimedia-hero-stage text-white border-b border-slate-800/90 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-12 lg:py-14">
+        <div class="grid lg:grid-cols-12 gap-7 lg:gap-9 items-center">
+          <!-- Left 6 Cols: Editorial Mission, Instant Search & Video Briefing Trigger -->
+          <div class="lg:col-span-6 space-y-4 sm:space-y-5 panel-fade-in">
+            <div class="flex flex-wrap items-center gap-2.5 text-[11px]">
+              <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 font-semibold tracking-wider text-teal-300 uppercase">
+                <span class="w-2 h-2 rounded-full bg-teal-400 pulse-dot"></span>
+                <span id="mm-hero-eyebrow" data-i18n="hero_eyebrow"></span>
+              </span>
+              <button type="button" onclick="openChangelogModal()" id="hub-changelog-btn" class="px-2.5 py-1 rounded-full bg-teal-500/15 border border-teal-400/35 text-teal-200 font-mono text-[11px] font-semibold hover:bg-teal-500/25 transition whitespace-nowrap">
+                v2026.12.12 · 版本變更說明 →
+              </button>
+            </div>
+
+            <h1 id="mm-hero-title" class="text-2xl sm:text-4xl lg:text-[40px] font-bold tracking-tight leading-[1.18] text-white" data-i18n="hero_title"></h1>
+            <p id="mm-hero-desc" class="text-xs sm:text-[15px] text-slate-300 max-w-xl leading-relaxed" data-i18n="hero_desc"></p>
+
+            <!-- Search + Executive Video Briefing Trigger -->
+            <div class="pt-0.5 flex flex-col sm:flex-row gap-2.5 max-w-xl">
+              <div class="relative flex-1">
+                <svg class="w-4 h-4 text-slate-300 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+                </svg>
+                <input id="doc-search" type="text" oninput="selectHubChannel('tab-downloads', true); filterAllDocuments()" class="w-full h-11 pl-10 pr-4 text-xs sm:text-sm rounded-xl border transition focus:outline-none" />
+              </div>
+              <button type="button" id="hero-briefing-btn" onclick="openBriefingVideoModal()" class="h-11 px-4 inline-flex items-center justify-center gap-2 rounded-xl text-xs font-semibold bg-teal-400 text-slate-950 hover:bg-teal-300 transition whitespace-nowrap shadow-md">
+                <span class="w-5 h-5 rounded-full bg-slate-950/15 inline-flex items-center justify-center text-[10px]">▶</span>
+                <span id="hero-briefing-lbl">觀看亞太實景簡報</span>
+              </button>
+            </div>
+
+            <!-- 4-Metric Telemetry Strip (Zero Card Clutter) -->
+            <div class="pt-3 border-t border-white/15 grid grid-cols-4 divide-x divide-dashed divide-white/15" id="hero-stats"></div>
+          </div>
+
+          <!-- Right 6 Cols: Live 4-Reel Interactive Multimedia Console (Zero Video Occlusion!) -->
+          <div class="lg:col-span-6 panel-fade-in">
+            <div class="rounded-2xl overflow-hidden border border-white/15 bg-[#0b1323] shadow-[0_24px_56px_-18px_rgba(0,0,0,0.75)]">
+              <!-- Console Top Telemetry Chrome -->
+              <div class="px-3.5 sm:px-4 py-2.5 bg-[#0e172a] border-b border-white/10 flex items-center justify-between gap-2 text-[11px] font-mono">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="inline-flex items-end gap-0.5 h-3 shrink-0" aria-hidden="true">
+                    <span class="w-0.5 h-2.5 bg-teal-400 eq-bar-1"></span>
+                    <span class="w-0.5 h-3 bg-teal-400 eq-bar-2"></span>
+                    <span class="w-0.5 h-2 bg-teal-400 eq-bar-3"></span>
+                  </span>
+                  <span id="reel-console-code" class="text-slate-200 font-semibold truncate">REEL 01/04 · CORE NETWORK &amp; BANKING GRC</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" id="reel-play-btn" onclick="toggleReelPlayback()" class="h-6 px-2 rounded bg-white/10 hover:bg-white/15 border border-white/15 text-[10px] text-slate-200 inline-flex items-center gap-1 transition">
+                    <span id="reel-play-ico">⏸</span>
+                    <span id="reel-play-txt">LIVE</span>
+                  </button>
+                  <button type="button" onclick="openBriefingVideoModal()" class="h-6 px-2 rounded bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/35 text-[10px] text-teal-200 font-semibold inline-flex items-center gap-1 transition">
+                    <span>⛶</span>
+                    <span id="reel-full-lbl">HD</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Pure Unobstructed 16:9 HTML5 Live Video Viewport -->
+              <div class="relative aspect-[16/9] bg-[#050911] overflow-hidden">
+                <video
+                  id="hero-reel-video"
+                  autoplay
+                  loop
+                  muted
+                  playsinline
+                  poster="./assets/media/reel-01-core-rack-poster.webp"
+                  src="./assets/media/reel-01-core-rack.mp4"
+                  class="w-full h-full object-cover transition-opacity duration-300"
+                ></video>
+              </div>
+
+              <!-- Attached Below-Video Context Bar (Never Covers Video!) -->
+              <div class="px-3.5 sm:px-4 py-2.5 bg-[#0b1323] border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <p id="reel-caption-text" class="text-slate-200 text-[11.5px] sm:text-xs font-medium truncate flex-1 min-w-0"></p>
+                <button type="button" id="reel-context-cta" onclick="handleReelContextJump()" class="text-[11px] font-mono font-semibold text-teal-300 hover:text-teal-200 shrink-0 underline underline-offset-4"></button>
+              </div>
+
+              <!-- 4-Slot Interactive Filmstrip Selector -->
+              <div id="reel-filmstrip" class="grid grid-cols-2 sm:grid-cols-4 border-t border-white/10 bg-[#070c17]"></div>
+            </div>
+          </div>
         </div>
-        <div class="flex items-center gap-2.5 text-[11px] text-zinc-500 shrink-0 py-1.5">
-          <span class="hidden lg:inline-block w-1.5 h-1.5 rounded-full bg-teal-500"></span>
-          <span class="hidden lg:inline" data-i18n="preview_badge"></span>
-          <button type="button" onclick="openChangelogModal()" id="hub-changelog-btn" class="px-2.5 py-1 rounded-full bg-teal-500/10 border border-teal-500/35 text-teal-700 dark:text-teal-300 font-semibold hover:bg-teal-500/20 transition whitespace-nowrap">
-            v2026.12.12 · 版本變更說明 →
-          </button>
-        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- REGION 2: STICKY PERSONALIZED 5-CHANNEL COMMAND DOCK                -->
+    <!-- =================================================================== -->
+    <div id="resources-channel-dock-wrap" class="sticky top-14 sm:top-16 z-30 border-b border-slate-200/90 dark:border-slate-800 bg-slate-100/95 dark:bg-[#0b101b]/95 backdrop-blur-md shadow-sm">
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-2 sm:py-2.5">
+        <div id="resources-channel-dock" role="tablist" aria-label="Resources Channels" class="flex lg:grid lg:grid-cols-5 gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar snap-x"></div>
       </div>
     </div>
 
-    <!-- HERO SECTION (Humanized Visual Editorial Layout) -->
-    <section class="border-b border-zinc-200 dark:border-zinc-800/80 bg-gradient-to-b from-zinc-50/80 to-white dark:from-[#0f0f13] dark:to-[#0a0a0c]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-14">
-        <div class="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-          <div class="lg:col-span-7 space-y-4 sm:space-y-5 panel-fade-in">
-            <div class="inline-flex flex-wrap items-center gap-2 text-[11px] font-semibold tracking-wider text-teal-700 dark:text-teal-400">
-              <span class="w-2 h-2 rounded-full bg-teal-500 pulse-dot"></span>
-              <span data-i18n="hero_eyebrow"></span>
-              <span class="text-zinc-400 dark:text-zinc-600">／</span>
-              <span class="text-zinc-500 dark:text-zinc-400" data-i18n="hero_eyebrow_sub"></span>
-            </div>
-            <h1 class="text-2xl sm:text-4xl font-semibold tracking-tight leading-[1.22] text-zinc-950 dark:text-white" data-i18n="hero_title"></h1>
-            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed" data-i18n="hero_desc"></p>
+    <!-- =================================================================== -->
+    <!-- CHANNEL PANEL 1: INDUSTRY RESEARCH REPORTS                          -->
+    <!-- =================================================================== -->
+    <div id="panel-tab-research" role="tabpanel" class="hidden py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6" id="research-channel-container"></div>
+    </div>
 
-            <!-- Search + Pricing Anchor -->
-            <div class="pt-1 flex flex-col sm:flex-row gap-2.5 sm:gap-3 max-w-2xl">
-              <div class="relative flex-1">
-                <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-                </svg>
-                <input id="doc-search" type="text" oninput="filterAllDocuments()" class="w-full h-11 pl-10 pr-4 text-xs sm:text-sm rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900/90 text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-teal-600 dark:focus:border-teal-400 shadow-xs" />
+    <!-- =================================================================== -->
+    <!-- CHANNEL PANEL 2: ALL INSIGHTS                                       -->
+    <!-- =================================================================== -->
+    <div id="panel-tab-insights" role="tabpanel" class="hidden py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6" id="insights-channel-container"></div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- CHANNEL PANEL 3: DOWNLOAD CENTER (140 DOCS + PRICING + BROCHURES)   -->
+    <!-- =================================================================== -->
+    <div id="panel-tab-downloads" role="tabpanel">
+      <!-- MODULE 1: 3-PILLAR ENTERPRISE IT KNOWLEDGE & COMPLIANCE HUB -->
+      <section id="compliance-library" class="py-8 sm:py-14 border-b border-zinc-200 dark:border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
+            <div class="space-y-1.5 sm:space-y-2">
+              <div class="inline-flex items-center gap-2 text-[11px] font-semibold text-teal-700 dark:text-teal-400">
+                <span class="px-2 py-0.5 rounded bg-teal-500/10 border border-teal-500/30" data-i18n="lib_badge"></span>
+                <span data-i18n="lib_eyebrow"></span>
               </div>
-              <a href="#pricing-extension" class="h-10 sm:h-11 px-4 inline-flex items-center justify-center gap-2 rounded-xl text-xs font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 hover:border-teal-600 dark:hover:border-teal-400 transition whitespace-nowrap shadow-xs">
-                <span data-i18n="hero_price_jump"></span>
-                <span class="font-mono text-teal-700 dark:text-teal-400 js-price" data-hkd="38000">HK$38,000</span>
-                <span>↓</span>
-              </a>
+              <h2 class="text-xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white" data-i18n="lib_title"></h2>
+              <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-3xl" data-i18n="lib_desc"></p>
             </div>
+            <a href="#pricing-extension" class="hidden sm:inline-flex h-9 px-4 items-center gap-2 rounded-lg text-xs font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white hover:border-teal-600 dark:hover:border-teal-400 transition shrink-0">
+              <span data-i18n="hero_price_jump"></span>
+              <span class="font-mono text-teal-700 dark:text-teal-400 js-price" data-hkd="38000">HK$38,000</span>
+              <span>↓</span>
+            </a>
           </div>
 
-          <!-- Editorial Human Workplace Photo + Below-Photo Swiss KPI Ledger Strip (Zero Image Occlusion) -->
-          <div class="lg:col-span-5 panel-fade-in">
-            <div class="group rounded-2xl overflow-hidden border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/95 shadow-lg">
-              <div class="aspect-[16/10] overflow-hidden bg-zinc-100 dark:bg-zinc-900">
-                <img src="./assets/images/hero-apac-it-team.jpg" alt="Brocent APAC Enterprise IT Advisory Team" class="w-full h-full object-cover object-center img-zoom-hover" />
-              </div>
-              <div class="grid grid-cols-4 divide-x divide-zinc-200/90 dark:divide-zinc-800 border-t border-zinc-200/90 dark:border-zinc-800" id="hero-stats"></div>
-            </div>
+          <!-- 3-PILLAR VISUAL PHOTO TRACK SWITCHER -->
+          <div id="library-track-switcher" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-5"></div>
+
+          <!-- TRACK A: JURISDICTION-SPECIFIC REGULATORY COMPLIANCE LIBRARY -->
+          <div id="track-compliance-wrap" class="space-y-5 sm:space-y-7 panel-fade-in">
+            <div id="cross-country-hub-container"></div>
+            <div class="flex flex-nowrap md:flex-wrap items-center gap-2 pb-1.5 overflow-x-auto no-scrollbar snap-x" role="tablist" id="jur-tabs"></div>
+            <div id="jur-panel-container"></div>
           </div>
+
+          <!-- TRACK B: 34 ENTERPRISE IT MANAGEMENT POLICIES, SOPS & STANDARDS -->
+          <div id="track-it-policies-wrap" class="hidden space-y-5 sm:space-y-6 panel-fade-in"></div>
+
+          <!-- TRACK C: 43 ENTERPRISE IT SYSTEM USER MANUALS -->
+          <div id="track-it-manuals-wrap" class="hidden space-y-5 sm:space-y-6 panel-fade-in"></div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- MODULE 1: 3-PILLAR ENTERPRISE IT KNOWLEDGE & COMPLIANCE HUB -->
-    <section id="compliance-library" class="py-8 sm:py-16 border-b border-zinc-200 dark:border-zinc-800/80">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
-          <div class="space-y-1.5 sm:space-y-2">
-            <div class="inline-flex items-center gap-2 text-[11px] font-semibold text-teal-700 dark:text-teal-400">
-              <span class="px-2 py-0.5 rounded bg-teal-500/10 border border-teal-500/30" data-i18n="lib_badge"></span>
-              <span data-i18n="lib_eyebrow"></span>
-            </div>
-            <h2 class="text-xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white" data-i18n="lib_title"></h2>
-            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 max-w-3xl" data-i18n="lib_desc"></p>
-          </div>
-          <a href="#pricing-extension" class="hidden sm:inline-flex h-9 px-4 items-center gap-2 rounded-lg text-xs font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white hover:border-teal-600 dark:hover:border-teal-400 transition shrink-0">
-            <span data-i18n="hero_price_jump"></span>
-            <span class="font-mono text-teal-700 dark:text-teal-400 js-price" data-hkd="38000">HK$38,000</span>
-            <span>↓</span>
-          </a>
-        </div>
+      <!-- MODULE 2: EXPANDED PRICING SECTION (HK$38,000 BESPOKE + AUDIT TIERS) -->
+      <section id="pricing-extension" class="py-12 sm:py-18 border-b border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-[#0c0c0f]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10" id="pricing-container"></div>
+      </section>
 
-        <!-- 3-PILLAR VISUAL PHOTO TRACK SWITCHER (Compact Horizontal Thumbnails on Mobile, Full Editorial Cards on Desktop) -->
-        <div id="library-track-switcher" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-5"></div>
+      <!-- MODULE 3: GENERAL DOWNLOADS (UPGRADED EXISTING BROCHURES & GUIDES) -->
+      <section id="general-downloads" class="py-10 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8" id="general-container"></div>
+      </section>
+    </div>
 
-        <!-- TRACK A: JURISDICTION-SPECIFIC REGULATORY COMPLIANCE LIBRARY -->
-        <div id="track-compliance-wrap" class="space-y-5 sm:space-y-7 panel-fade-in">
-          <!-- Cross-Country 9-Jurisdiction Regulatory Comparison Hub (Collapsible on Mobile so Country Tabs appear immediately!) -->
-          <div id="cross-country-hub-container"></div>
+    <!-- =================================================================== -->
+    <!-- CHANNEL PANEL 4: TOOLS & CALCULATORS (LIVE TOKEN ROI SIMULATOR)     -->
+    <!-- =================================================================== -->
+    <div id="panel-tab-tools" role="tabpanel" class="hidden py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6" id="tools-channel-container"></div>
+    </div>
 
-          <!-- Jurisdiction Selector Bar (Zero Mixed Language!) -->
-          <div class="flex flex-nowrap md:flex-wrap items-center gap-2 pb-1.5 overflow-x-auto no-scrollbar snap-x" role="tablist" id="jur-tabs"></div>
-
-          <!-- Dynamic Jurisdiction Content Container -->
-          <div id="jur-panel-container"></div>
-        </div>
-
-        <!-- TRACK B: 34 ENTERPRISE IT MANAGEMENT POLICIES, SOPS & STANDARDS -->
-        <div id="track-it-policies-wrap" class="hidden space-y-5 sm:space-y-6 panel-fade-in"></div>
-
-        <!-- TRACK C: 43 ENTERPRISE IT SYSTEM USER MANUALS -->
-        <div id="track-it-manuals-wrap" class="hidden space-y-5 sm:space-y-6 panel-fade-in"></div>
-      </div>
-    </section>
-
-    <!-- MODULE 2: EXPANDED PRICING SECTION (HK$38,000 BESPOKE + AUDIT TIERS) -->
-    <section id="pricing-extension" class="py-12 sm:py-18 border-b border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-[#0c0c0f]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10" id="pricing-container"></div>
-    </section>
-
-    <!-- MODULE 3: GENERAL DOWNLOADS (UPGRADED EXISTING BROCHURES & GUIDES) -->
-    <section id="general-downloads" class="py-10 sm:py-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8" id="general-container"></div>
-    </section>
+    <!-- =================================================================== -->
+    <!-- CHANNEL PANEL 5: WEBINARS & VIDEO BRIEFINGS                         -->
+    <!-- =================================================================== -->
+    <div id="panel-tab-webinars" role="tabpanel" class="hidden py-10 sm:py-14">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6" id="webinars-channel-container"></div>
+    </div>
 
     <footer class="border-t border-zinc-200 dark:border-zinc-800 py-8 text-xs text-zinc-500">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
@@ -803,6 +931,28 @@
             <div id="mob-gov-meta" class="space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400"></div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- EXECUTIVE MULTIMEDIA BRIEFING VIDEO MODAL                             -->
+  <!-- ===================================================================== -->
+  <div id="briefing-video-modal" role="dialog" aria-modal="true" aria-labelledby="bv-modal-title" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="w-full max-w-4xl bg-[#0b1323] border border-white/15 rounded-2xl shadow-2xl overflow-hidden sheet-animate">
+      <div class="px-4 sm:px-6 py-3.5 bg-[#0e172a] border-b border-white/10 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div id="bv-modal-eyebrow" class="text-[10px] font-mono font-bold tracking-widest uppercase text-teal-300"></div>
+          <h3 id="bv-modal-title" class="text-sm sm:text-base font-bold text-white truncate"></h3>
+        </div>
+        <button type="button" onclick="closeBriefingVideoModal()" class="w-8 h-8 rounded-lg border border-white/20 text-slate-300 hover:text-white hover:bg-white/10 flex items-center justify-center shrink-0">✕</button>
+      </div>
+      <div class="aspect-video bg-black">
+        <video id="briefing-modal-player" controls playsinline poster="./assets/media/briefing-cover.jpg" class="w-full h-full object-contain"></video>
+      </div>
+      <div class="px-4 sm:px-6 py-3 bg-[#080d18] border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+        <span id="bv-modal-caption" class="text-[11.5px]"></span>
+        <button type="button" onclick="closeBriefingVideoModal(); selectHubChannel('tab-downloads')" id="bv-modal-cta" class="px-3 py-1.5 rounded-lg bg-teal-400 text-slate-950 font-semibold text-xs hover:bg-teal-300 transition"></button>
       </div>
     </div>
   </div>
@@ -2721,18 +2871,18 @@
       document.getElementById('f-role').innerHTML = t.modal.roles.map(r => `<option value="${r}">${r}</option>`).join('');
       document.getElementById('f-custom-label').innerHTML = t.modal.customCheck.replace('{PRICE}', `<strong class="font-mono js-price" data-hkd="38000">${formatFromHkd(38000, currentCurrency)}</strong>`);
 
-      // 2. Hero Stats (Attached Below-Photo Swiss KPI Ledger Strip — Zero Photo Occlusion)
+      // 2. Hero Stats (4-Metric Telemetry Strip on Cinema-Navy Multimedia Stage)
       const pHero = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
       const heroBadges = [
         { val: '9', lbl: pHero('全球法域', '全球法域', 'Regions', '対象法域') },
         { val: '140', lbl: pHero('真實原稿', '真实原稿', 'Real Docs', '実文書数') },
         { val: '308', lbl: pHero('全文版本', '全文版本', 'Editions', '全文版数') },
-        { val: '100%', lbl: pHero('線上閱讀', '在线阅读', 'Open Read', '無料閲覧') }
+        { val: '100+', lbl: pHero('亞太城市', '亚太城市', 'APAC Cities', 'APAC都市') }
       ];
       document.getElementById('hero-stats').innerHTML = heroBadges.map((s, i) => `
-        <div class="px-2 sm:px-3.5 py-2.5 sm:py-3 text-center sm:text-left">
-          <div class="text-sm sm:text-lg font-bold font-mono tracking-tight leading-none ${i === 3 ? 'text-teal-600 dark:text-teal-400' : 'text-zinc-950 dark:text-white'}">${s.val}</div>
-          <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1 leading-tight truncate">${s.lbl}</div>
+        <div class="${i === 0 ? 'pr-2 sm:pr-4' : 'px-2 sm:px-4'} py-1">
+          <div class="text-base sm:text-xl font-bold font-mono tracking-tight leading-none ${i === 1 || i === 3 ? 'text-teal-300' : 'text-white'}">${s.val}</div>
+          <div class="text-[11px] text-slate-400 mt-1 leading-tight truncate">${s.lbl}</div>
         </div>
       `).join('');
 
@@ -2767,6 +2917,9 @@
         </button>`;
       }).join('');
 
+      if (typeof renderMultimediaHero === 'function') renderMultimediaHero();
+      if (typeof renderResourcesChannelDock === 'function') renderResourcesChannelDock();
+      if (typeof renderOtherResourceChannels === 'function') renderOtherResourceChannels();
       renderLibraryTrackSwitcher();
       renderCrossCountryHub();
       renderJurPanel();
@@ -2803,6 +2956,9 @@
     let selectedItPolicies = new Set();
 
     function selectLibraryTrack(track) {
+      if (typeof selectHubChannel === 'function' && activeHubChannel !== 'tab-downloads') {
+        selectHubChannel('tab-downloads', true);
+      }
       currentLibraryTrack = track;
       renderLibraryTrackSwitcher();
       const compWrap = document.getElementById('track-compliance-wrap');
@@ -5163,10 +5319,524 @@
       if (e.target.id === 'download-modal') closeDownloadModal();
     });
 
+    // =========================================================================
+    // MULTIMEDIA BROADCAST HERO (4 LIVE VIDEO REELS) & PERSONALIZED 5-CHANNEL DOCK
+    // =========================================================================
+    let activeHubChannel = 'tab-downloads';
+    let activeReelIdx = 0;
+    let reelPaused = false;
+    let reelTimer = null;
+
+    function getHeroReels(lang) {
+      const p = (tw, cn, en, ja) => lang === 'en' ? en : (lang === 'zh' ? cn : (lang === 'ja' ? ja : tw));
+      return [
+        {
+          code: '01',
+          tag: p('金融資安韌性', '金融资安韧性', 'Cyber & GRC', '金融サイバー'),
+          metric: p('9 法域 63 母版', '9 法域 63 母版', '63 GRC Docs', '9法域・63文書'),
+          consoleCode: p('實景 01/04 · 金融核心網路隔離與監管合規韌性', '实景 01/04 · 金融核心网络隔离与监管合规韧性', 'REEL 01/04 · CORE NETWORK ISOLATION & BANKING RESILIENCE', '映像 01/04 · コアネットワーク分離・規制対応'),
+          video: './assets/media/reel-01-core-rack.mp4',
+          poster: './assets/media/reel-01-core-rack-poster.webp',
+          caption: p('對齊 HKMA、MAS、DORA 與金規 24 號之結構化核心機櫃隔離與黃金 30 分鐘止血', '对齐 HKMA、MAS、DORA 与金规 24 号之结构化核心机柜隔离与黄金 30 分钟止血', 'Structured core switch segmentation & golden 30-minute containment aligned with HKMA, MAS & EU DORA', 'HKMA・MAS・EU DORA準拠のコアネットワーク隔離と初動封じ込め'),
+          cta: p('打開 9 法域合規套件 →', '打开 9 法域合规套件 →', 'Open 9-Region GRC Suites →', '9法域コンプライアンス集 →'),
+          action: () => { selectHubChannel('tab-downloads'); selectLibraryTrack('compliance'); }
+        },
+        {
+          code: '02',
+          tag: p('機房駐場工程', '机房驻场工程', 'Field Eng.', '現場技術支援'),
+          metric: p('100+ 覆蓋城市', '100+ 覆盖城市', '100+ Cities', '100+都市'),
+          consoleCode: p('實景 02/04 · 核心機房架構與一線駐場工程師', '实景 02/04 · 核心机房架构与一线驻场工程师', 'REEL 02/04 · CORE RACK & ON-SITE FIELD ENGINEERING', '映像 02/04 · コアラック・オンサイト技術'),
+          video: './assets/media/reel-02-field-engineer.mp4',
+          poster: './assets/media/reel-02-field-engineer-poster.webp',
+          caption: p('博迅一線認證工程師執行核心機櫃跳線、變更審計與高可用割接', '博迅一线认证工程师执行核心机柜跳线、变更审计与高可用割接', 'Certified Brocent field engineers executing core rack patching & change-controlled cutovers', '認定フィールドエンジニアによるコアラック配線・変更管理作業'),
+          cta: p('測算亞太工時券節省率 →', '测算亚太工时券节省率 →', 'Model Elastic Token ROI →', 'トークンROIを試算 →'),
+          action: () => { selectHubChannel('tab-tools'); }
+        },
+        {
+          code: '03',
+          tag: p('災備與治理制度', '灾备与治理制度', 'Backup & Policy', '災対・IT規程'),
+          metric: p('34 份治理制度', '34 份治理制度', '34 Policies', '34管理規程'),
+          consoleCode: p('實景 03/04 · 企業級不可變備份陣列與內控治理制度', '实景 03/04 · 企业级不可变备份阵列与内控治理制度', 'REEL 03/04 · IMMUTABLE BACKUP VAULT & IT GOVERNANCE', '映像 03/04 · 不変バックアップ基盤・IT統制規程'),
+          video: './assets/media/reel-03-backup-vault.mp4',
+          poster: './assets/media/reel-03-backup-vault-poster.webp',
+          caption: p('企業級儲存陣列、離線備份保險庫與覆蓋八大治理模組之 34 份標準 IT 政策', '企业级存储阵列、离线备份保险库与覆盖八大治理模块之 34 份标准 IT 政策', 'Enterprise storage vaults paired with 34 standardized IT governance, IAM, cloud & BCP policies', 'エンタープライズ保管基盤と8領域34本の標準IT管理ポリシー体系'),
+          cta: p('查閱 34 份 IT 治理制度 →', '查阅 34 份 IT 治理制度 →', 'Inspect 34 IT Policies →', '34件のIT管理規程 →'),
+          action: () => { selectHubChannel('tab-downloads'); selectLibraryTrack('it-policies'); }
+        },
+        {
+          code: '04',
+          tag: p('辦公現場與研究', '办公现场与研究', 'Workplace & SOP', '職場運用・調査'),
+          metric: p('43 篇雙語 SOP', '43 篇双语 SOP', '43 IT SOPs', '43件SOP'),
+          consoleCode: p('實景 04/04 · 亞太跨國辦公現場無線勘測與員工 SOP', '实景 04/04 · 亚太跨国办公现场无线勘测与员工 SOP', 'REEL 04/04 · APAC WORKPLACE TELEMETRY & END-USER SOPS', '映像 04/04 · APACオフィス電波実測・社員向けSOP'),
+          video: './assets/media/reel-04-site-survey.mp4',
+          poster: './assets/media/reel-04-site-survey-poster.webp',
+          caption: p('亞太高管辦公室實景頻譜勘測、標準化桌面交付與 43 篇員工自助標準作業手冊', '亚太高管办公室实景频谱勘测、标准化桌面交付与 43 篇员工自助标准作业手册', 'On-site APAC office spectrum validation paired with 43 bilingual end-user IT operating manuals', 'APACオフィスでの電波実測検収と43本の社員向け標準IT操作マニュアル'),
+          cta: p('瀏覽 43 篇員工 IT 手冊 →', '浏览 43 篇员工 IT 手册 →', 'Explore 43 User SOPs →', '43件の利用マニュアル →'),
+          action: () => { selectHubChannel('tab-downloads'); selectLibraryTrack('it-manuals'); }
+        }
+      ];
+    }
+
+    function scheduleNextReel() {
+      if (reelTimer) clearTimeout(reelTimer);
+      if (reelPaused || activeDocId) return;
+      reelTimer = setTimeout(() => {
+        const reels = getHeroReels(currentLang);
+        selectHeroReel((activeReelIdx + 1) % reels.length, false);
+      }, 7000);
+    }
+
+    function selectHeroReel(idx, manual = true) {
+      const reels = getHeroReels(currentLang);
+      activeReelIdx = ((idx % reels.length) + reels.length) % reels.length;
+      if (manual) reelPaused = false;
+      renderMultimediaHero(true);
+    }
+
+    function toggleReelPlayback() {
+      reelPaused = !reelPaused;
+      const vid = document.getElementById('hero-reel-video');
+      if (vid) {
+        if (reelPaused) vid.pause();
+        else vid.play().catch(() => {});
+      }
+      renderMultimediaHero(false);
+    }
+
+    function handleReelContextJump() {
+      const reels = getHeroReels(currentLang);
+      const r = reels[activeReelIdx] || reels[0];
+      if (r && typeof r.action === 'function') r.action();
+      const dock = document.getElementById('resources-channel-dock-wrap');
+      if (dock) dock.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function renderMultimediaHero(swapVideo = false) {
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const reels = getHeroReels(currentLang);
+      const r = reels[activeReelIdx] || reels[0];
+
+      const brLbl = document.getElementById('hero-briefing-lbl');
+      if (brLbl) brLbl.textContent = p('觀看亞太實景簡報', '观看亚太实景简报', 'Watch Field Briefing', '現場ブリーフィング再生');
+      const codeEl = document.getElementById('reel-console-code');
+      if (codeEl) codeEl.textContent = r.consoleCode;
+      const capEl = document.getElementById('reel-caption-text');
+      if (capEl) capEl.textContent = r.caption;
+      const ctaEl = document.getElementById('reel-context-cta');
+      if (ctaEl) ctaEl.textContent = r.cta;
+      const playIco = document.getElementById('reel-play-ico');
+      const playTxt = document.getElementById('reel-play-txt');
+      if (playIco) playIco.textContent = reelPaused ? '▶' : '⏸';
+      if (playTxt) playTxt.textContent = reelPaused ? p('已暫停', '已暂停', 'PAUSED', '一時停止') : p('播放中', '播放中', 'LIVE', '再生中');
+      const fullLbl = document.getElementById('reel-full-lbl');
+      if (fullLbl) fullLbl.textContent = p('有聲簡報', '有声简报', 'Briefing', '全画面');
+
+      const vid = document.getElementById('hero-reel-video');
+      if (vid && (swapVideo || vid.getAttribute('data-reel-idx') !== String(activeReelIdx))) {
+        vid.setAttribute('data-reel-idx', String(activeReelIdx));
+        vid.poster = r.poster;
+        if (vid.getAttribute('src') !== r.video) {
+          vid.src = r.video;
+          vid.load();
+        }
+        if (!reelPaused) vid.play().catch(() => {});
+      }
+
+      const strip = document.getElementById('reel-filmstrip');
+      if (strip) {
+        strip.innerHTML = reels.map((item, i) => {
+          const act = i === activeReelIdx;
+          return `
+            <button
+              type="button"
+              onclick="selectHeroReel(${i}, true)"
+              aria-pressed="${act ? 'true' : 'false'}"
+              class="relative text-left px-3 py-2.5 transition border-r border-t sm:border-t-0 border-white/10 last:border-r-0 ${act ? 'bg-[#121e36] text-white' : 'bg-[#070c17] text-slate-400 hover:text-slate-200 hover:bg-white/5'}"
+            >
+              <span class="absolute top-0 left-0 right-0 h-[2.5px] bg-white/10 overflow-hidden">
+                ${act ? `<span class="block h-full w-full bg-teal-400 reel-progress-active ${reelPaused ? 'reel-progress-paused' : ''}"></span>` : ''}
+              </span>
+              <div class="flex items-center justify-between gap-1 text-[10px] font-mono">
+                <span class="${act ? 'text-teal-300 font-bold' : 'text-slate-500'}">${item.code}</span>
+                <span class="truncate ${act ? 'text-slate-300' : 'text-slate-500'}">${item.metric}</span>
+              </div>
+              <div class="text-[11.5px] font-semibold mt-0.5 truncate">${item.tag}</div>
+            </button>
+          `;
+        }).join('');
+      }
+      scheduleNextReel();
+    }
+
+    function openBriefingVideoModal() {
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const modal = document.getElementById('briefing-video-modal');
+      const player = document.getElementById('briefing-modal-player');
+      if (!modal || !player) return;
+      document.getElementById('bv-modal-eyebrow').textContent = p('博迅亞太一線工程與合規實景簡報', '博迅亚太一线工程与合规实景简报', 'BROCENT APAC ENGINEERING & COMPLIANCE BRIEFING', '博迅 APAC エンジニアリング・ブリーフィング');
+      document.getElementById('bv-modal-title').textContent = p('跨國企業辦公室與工廠網路架構交付實錄', '跨国企业办公室与工厂网络架构交付实录', 'Enterprise Office & Factory Network Architecture Delivery Briefing', '企業オフィス・工場ネットワーク構築ブリーフィング');
+      document.getElementById('bv-modal-caption').textContent = p('涵蓋結構化佈線、核心機房、無線熱圖勘測與合規驗收交付標準', '涵盖结构化布线、核心机房、无线热图勘测与合规验收交付标准', 'Covering structured cabling, core rack cutover, RF heatmap validation & audit sign-off', '構造化配線・コアラック構築・無線ヒートマップ検証・監査検収基準');
+      document.getElementById('bv-modal-cta').textContent = p('進入 140 份合規與 SOP 文件庫 →', '进入 140 份合规与 SOP 文档库 →', 'Explore 140-Doc Library →', '140文書ライブラリへ →');
+      const src = currentLang === 'zh'
+        ? './assets/media/briefing-overview-zh.mp4'
+        : (currentLang === 'zh-tw' ? './assets/media/briefing-overview-zhtw.mp4' : './assets/media/briefing-overview-en.mp4');
+      if (player.getAttribute('src') !== src) {
+        player.src = src;
+        player.load();
+      }
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      player.play().catch(() => {});
+    }
+
+    function closeBriefingVideoModal() {
+      const modal = document.getElementById('briefing-video-modal');
+      const player = document.getElementById('briefing-modal-player');
+      if (player) player.pause();
+      if (modal) modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('briefing-video-modal').addEventListener('click', e => {
+      if (e.target.id === 'briefing-video-modal') closeBriefingVideoModal();
+    });
+
+    function selectHubChannel(chId, silent = false) {
+      activeHubChannel = chId;
+      ['tab-research', 'tab-insights', 'tab-downloads', 'tab-tools', 'tab-webinars'].forEach(id => {
+        const panel = document.getElementById('panel-' + id);
+        if (panel) panel.classList.toggle('hidden', id !== chId);
+      });
+      renderResourcesChannelDock();
+      if (!silent && !activeDocId) {
+        try {
+          history.replaceState(null, '', window.location.pathname + window.location.search + '#' + chId);
+        } catch (e) {}
+      }
+    }
+
+    function renderResourcesChannelDock() {
+      const dock = document.getElementById('resources-channel-dock');
+      if (!dock) return;
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const chPrefix = p('頻道·', '频道·', 'CH·', 'CH·');
+      const channels = [
+        {
+          id: 'tab-research',
+          num: '01',
+          title: p('行業研究報告', '行业研究报告', 'Industry Research', '業界調査レポート'),
+          sub: p('亞太與金融 AI 一手基準', '亚太与金融 AI 一手基准', 'APAC & Financial Data', 'APAC・金融一次調査'),
+          badge: p('12 份報告', '12 份报告', '12 Reports', '12件'),
+          accentBar: 'bg-blue-600 dark:bg-blue-400',
+          iconWrapAct: 'bg-blue-600 text-white shadow-sm',
+          iconWrapIdle: 'bg-blue-500/10 text-blue-700 dark:text-blue-300',
+          badgeCls: 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/25',
+          svg: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 16v-5m5 5V7m5 9v-3"/></svg>'
+        },
+        {
+          id: 'tab-insights',
+          num: '02',
+          title: p('全部洞見', '全部洞见', 'All Insights', 'インサイト一覧'),
+          sub: p('資安、雲端與跨境實戰', '资安、云端与跨境实战', 'Cyber, Cloud & China IT', 'セキュリティ・クラウド'),
+          badge: p('180+ 專欄', '180+ 专栏', '180+ Posts', '180+記事'),
+          accentBar: 'bg-indigo-600 dark:bg-indigo-400',
+          iconWrapAct: 'bg-indigo-600 text-white shadow-sm',
+          iconWrapIdle: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300',
+          badgeCls: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/25',
+          svg: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>'
+        },
+        {
+          id: 'tab-downloads',
+          num: '03',
+          title: p('下載中心', '下载中心', 'Download Center', 'ダウンロード'),
+          sub: p('9 法域合規、政策與 SOP', '9 法域合规、政策与 SOP', '9-Region GRC & IT SOPs', '9法域合規・規程・SOP'),
+          badge: p('140 份母版', '140 份母版', '140 Docs', '140文書'),
+          hot: true,
+          accentBar: 'bg-teal-600 dark:bg-teal-400',
+          iconWrapAct: 'bg-teal-600 text-white shadow-sm',
+          iconWrapIdle: 'bg-teal-500/10 text-teal-700 dark:text-teal-300',
+          badgeCls: 'bg-teal-500/15 text-teal-800 dark:text-teal-200 border-teal-500/35',
+          svg: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>'
+        },
+        {
+          id: 'tab-tools',
+          num: '04',
+          title: p('工具與計算器', '工具与计算器', 'Tools & Calculators', 'ツール・試算'),
+          sub: p('工時券與自建人力成本測算', '工时券与自建人力成本测算', 'Token vs FTE Cost Model', 'トークン対自社要員試算'),
+          badge: p('互動測算', '互动测算', 'Live Tool', '即時試算'),
+          accentBar: 'bg-amber-500 dark:bg-amber-400',
+          iconWrapAct: 'bg-amber-500 text-slate-950 shadow-sm',
+          iconWrapIdle: 'bg-amber-500/10 text-amber-700 dark:text-amber-300',
+          badgeCls: 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/30',
+          svg: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16M8 4v6m8 4v6"/></svg>'
+        },
+        {
+          id: 'tab-webinars',
+          num: '05',
+          title: p('線上研討會', '线上研讨会', 'Webinars', 'ウェビナー'),
+          sub: p('高管架構與安全實景簡報', '高管架构与安全实景简报', 'CISO & vCIO Briefings', '経営層向け映像解説'),
+          badge: p('實景回放', '实景回放', 'On-Demand', 'オンデマンド'),
+          accentBar: 'bg-rose-600 dark:bg-rose-400',
+          iconWrapAct: 'bg-rose-600 text-white shadow-sm',
+          iconWrapIdle: 'bg-rose-500/10 text-rose-700 dark:text-rose-300',
+          badgeCls: 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/25',
+          svg: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M10 9.5l5 2.5-5 2.5v-5z"/></svg>'
+        }
+      ];
+
+      dock.innerHTML = channels.map(ch => {
+        const act = activeHubChannel === ch.id;
+        return `
+          <button
+            type="button"
+            role="tab"
+            id="btn-${ch.id}"
+            aria-selected="${act ? 'true' : 'false'}"
+            onclick="selectHubChannel('${ch.id}')"
+            class="res-channel-card shrink-0 w-[196px] sm:w-[228px] lg:w-auto snap-center sm:snap-start text-left rounded-xl px-3 py-2 sm:px-3.5 sm:py-2.5 border overflow-hidden ${
+              act
+                ? 'bg-white dark:bg-[#141e33] border-slate-300 dark:border-slate-600 text-[#0b1426] dark:text-white'
+                : 'bg-white/65 dark:bg-[#0e1525]/80 border-slate-200/90 dark:border-slate-800/90 text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-[#131d30] hover:border-slate-300 dark:hover:border-slate-700'
+            }"
+          >
+            <span class="absolute top-0 inset-x-0 h-[3px] transition-opacity ${ch.accentBar} ${act ? 'opacity-100' : 'opacity-0'}"></span>
+            <div class="flex items-start gap-2.5">
+              <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg shrink-0 inline-flex items-center justify-center transition ${act ? ch.iconWrapAct : ch.iconWrapIdle}">
+                ${ch.svg}
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <span class="text-[10px] font-mono font-bold ${act ? 'text-slate-500 dark:text-slate-400' : 'text-slate-400 dark:text-slate-500'}">${chPrefix}${ch.num}</span>
+                  <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold border ${ch.badgeCls}">
+                    ${ch.hot ? '<span class="w-1.5 h-1.5 rounded-full bg-teal-500 pulse-dot"></span>' : ''}${ch.badge}
+                  </span>
+                </div>
+                <div class="text-xs sm:text-[13px] font-bold leading-snug mt-0.5 truncate ${act ? 'text-[#0b1426] dark:text-white' : ''}">${ch.title}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">${ch.sub}</div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Auto-center active channel button horizontally on mobile strip (without vertical jump)
+      requestAnimationFrame(() => {
+        const actBtn = document.getElementById('btn-' + activeHubChannel);
+        if (actBtn && dock.scrollWidth > dock.clientWidth + 16) {
+          const targetLeft = actBtn.offsetLeft - (dock.clientWidth - actBtn.offsetWidth) / 2;
+          dock.scrollLeft = Math.max(0, targetLeft);
+        }
+      });
+    }
+
+    function renderOtherResourceChannels() {
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+
+      // 1. Tab Research
+      const resEl = document.getElementById('research-channel-container');
+      if (resEl) {
+        resEl.innerHTML = `
+          <div class="space-y-7 panel-fade-in">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
+              <div class="space-y-1.5">
+                <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">${p('頻道·01 · 一手基準研究', '频道·01 · 一手基准研究', 'CH·01 · PRIMARY BENCHMARK RESEARCH', 'CH·01 · 一次調査レポート')}</div>
+                <h2 class="text-xl sm:text-3xl font-bold text-[#0b1426] dark:text-white">${p('面向亞太跨國企業與金融機構的原創研究報告', '面向亚太跨国企业与金融机构的原创研究报告', 'Original Research for APAC & Financial Leaders', 'APAC・金融機関経営層向けオリジナル調査レポート')}</h2>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl">${p('每份報告均結合可公開核驗的一手監管數據，以及博迅自 2007 年以來在亞太跨國 IT 運維中的前線實務經驗。', '每份报告均结合可公开核验的一手监管数据，以及博迅自 2007 年以来在亚太跨国 IT 运维中的一线实务经验。', 'Every report pairs verifiable primary supervisory sources with Brocent operational telemetry across Asia-Pacific since 2007.', '検証可能な一次規制データと2007年以降のブロセントのAPAC運用実績を統合。')}</p>
+              </div>
+              <button type="button" onclick="selectHubChannel('tab-downloads')" class="h-9 px-4 rounded-lg text-xs font-semibold bg-[#0b1426] text-white dark:bg-white dark:text-slate-950 shrink-0">${p('查閱配套 140 份合規母版 →', '查阅配套 140 份合规母版 →', 'Open 140-Doc GRC Library →', '140文書ライブラリへ →')}</button>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+              <article class="surface-card rounded-2xl overflow-hidden card-lift flex flex-col">
+                <div class="aspect-[16/9] bg-slate-900 overflow-hidden">
+                  <img src="./assets/media/research-ai-finance.jpg" alt="Financial Services 7-Layer AI Architecture Report" class="w-full h-full object-cover img-zoom-hover" />
+                </div>
+                <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+                  <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-[11px] font-mono">
+                      <span class="px-2 py-0.5 rounded bg-blue-600 text-white font-bold">${p('最新旗艦報告', '最新旗舰报告', 'FLAGSHIP REPORT', '最新調査')}</span>
+                      <span class="text-slate-500">${p('2026 第四季度 · HKMA / MAS / DORA', '2026 第四季度 · HKMA / MAS / DORA', '2026 Q4 · HKMA / MAS / DORA', '2026 Q4 · HKMA / MAS / DORA')}</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0b1426] dark:text-white">${p('2026 亞太金融機構七層企業級 AI 安全架構與合規基線報告', '2026 亚太金融机构七层企业级 AI 安全架构与合规基准报告', '2026 APAC Financial Services 7-Layer Enterprise AI Architecture & Governance Benchmark', '2026 APAC金融機関向け7層エンタープライズAIアーキテクチャ調査')}</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${p('深入拆解受規管金融機構落地企業級生成式 AI 與私有大模型時的資料主權、防資料外洩邊界與模型審計留痕設計。', '深入拆解受规管金融机构落地企业级生成式 AI 与私有大模型时的数据主权、防数据泄漏边界与模型审计留痕设计。', 'Deep-dive into data residency, DLP guardrails, prompt audit trails, and supervisory controls for Copilot and private LLMs in regulated banking.', '金融機関におけるCopilot・プライベートLLM導入のデータ主権、DLP境界、監査証跡設計を詳解。')}</p>
+                  </div>
+                  <div class="flex flex-wrap gap-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
+                    <button type="button" onclick="openReader('POL-GOV-004')" class="h-9 px-4 rounded-lg text-xs font-semibold bg-[#0b1426] text-white dark:bg-white dark:text-slate-950">${p('閱讀配套 AI 安全政策全文 →', '阅读配套 AI 安全政策全文 →', 'Read Paired AI Policy (POL-GOV-004) →', '関連AI規程（POL-GOV-004）を読む →')}</button>
+                    <button type="button" onclick="openReader('IT-SOP-APP-AI-STD')" class="h-9 px-4 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700">${p('查看員工 AI 操作手冊', '查看员工 AI 操作手册', 'View Employee AI SOP', '社員向けAI手順書')}</button>
+                  </div>
+                </div>
+              </article>
+
+              <article class="surface-card rounded-2xl overflow-hidden card-lift flex flex-col">
+                <div class="aspect-[16/9] bg-slate-900 overflow-hidden">
+                  <img src="./assets/media/research-m365-cover.jpg" alt="Microsoft 365 CIS Security Audit Benchmark Sample" class="w-full h-full object-cover img-zoom-hover" />
+                </div>
+                <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+                  <div class="space-y-2">
+                    <div class="flex items-center gap-2 text-[11px] font-mono">
+                      <span class="px-2 py-0.5 rounded bg-teal-600 text-white font-bold">${p('審計實測樣本', '审计实测样本', 'AUDIT BENCHMARK', '監査ベンチマーク')}</span>
+                      <span class="text-slate-500">${p('CIS M365 v3.1 · 94 項控制項', 'CIS M365 v3.1 · 94 项控制项', 'CIS M365 v3.1 · 94 Controls', 'CIS M365 v3.1 · 94統制項目')}</span>
+                    </div>
+                    <h3 class="text-base sm:text-lg font-bold text-[#0b1426] dark:text-white">${p('亞太跨國企業 Microsoft 365 租戶安全基線與高危漏洞實測年報', '亚太跨国企业 Microsoft 365 租户安全基线与高危漏洞实测年报', 'APAC Enterprise Microsoft 365 Tenant Security Posture & CIS Audit Findings Report', 'APAC企業 Microsoft 365 テナントセキュリティ診断年次レポート')}</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${p('基於博迅安全顧問團隊一線唯讀審計樣本，揭示條件式存取、隱藏轉發規則、特權帳號與外部共享的五大高發盲區。', '基于博迅安全顾问团队一线只读审计样本，揭示条件访问、隐藏转发规则、特权账号与外部共享的五大高发盲区。', 'Empirical read-only audit findings across conditional access, hidden inbox rules, privileged roles, and external SharePoint sharing.', '条件付きアクセス、隠れ転送ルール、特権ID、外部共有における5大リスクを実測データで解説。')}</p>
+                  </div>
+                  <div class="flex flex-wrap gap-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
+                    <button type="button" onclick="openReader('POL-IAM-002')" class="h-9 px-4 rounded-lg text-xs font-semibold bg-[#0b1426] text-white dark:bg-white dark:text-slate-950">${p('閱讀 MFA 與密碼政策全文 →', '阅读 MFA 与密码政策全文 →', 'Read MFA Policy (POL-IAM-002) →', 'MFA規程（POL-IAM-002）を読む →')}</button>
+                    <button type="button" onclick="openDownloadModal('AUDIT-QUOTE')" class="h-9 px-4 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700">${p('預約 M365 安全審計', '预约 M365 安全审计', 'Book M365 Security Audit', 'M365監査を予約')}</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        `;
+      }
+
+      // 2. Tab Insights
+      const insEl = document.getElementById('insights-channel-container');
+      if (insEl) {
+        insEl.innerHTML = `
+          <div class="grid lg:grid-cols-12 gap-6 items-center panel-fade-in">
+            <div class="lg:col-span-5 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-md">
+              <img src="./assets/images/hero-apac-it-team.jpg" alt="Brocent APAC vCIO & Engineering Insights Team" class="w-full aspect-[16/10] object-cover" />
+            </div>
+            <div class="lg:col-span-7 space-y-4">
+              <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">${p('頻道·02 · 實戰專欄系列', '频道·02 · 实战专栏系列', 'CH·02 · APAC PRACTITIONER SERIES', 'CH·02 · 実務インサイト連載')}</div>
+              <h2 class="text-xl sm:text-2xl font-bold text-[#0b1426] dark:text-white">${p('三大亞太 IT 高管專題系列（180+ 篇一線架構與合規洞見）', '三大亚太 IT 高管专题系列（180+ 篇一线架构与合规洞见）', 'Three Executive APAC IT Editorial Tracks (180+ Practitioner Guides)', '3大APAC IT経営層向け実践シリーズ（180本以上の専門解説）')}</h2>
+              <div class="grid sm:grid-cols-3 gap-3">
+                <div onclick="selectHubChannel('tab-downloads'); selectLibraryTrack('compliance')" class="surface-card rounded-xl p-4 border-t-4 border-t-rose-500 cursor-pointer card-lift space-y-1.5">
+                  <div class="text-[11px] font-mono font-bold text-rose-600 dark:text-rose-400">${p('專題 01', '专题 01', 'SERIES 01', 'シリーズ 01')}</div>
+                  <div class="text-sm font-bold text-[#0b1426] dark:text-white">${p('亞太金融與跨境資安系列', '亚太金融与跨境资安系列', 'APAC Cybersecurity & PIPL/PDPO', 'APACサイバー・法規制')}</div>
+                  <p class="text-xs text-slate-500">${p('涵蓋香港 C-RAF 2.0、新加坡 MAS TRM 與個保法實務。', '涵盖香港 C-RAF 2.0、新加坡 MAS TRM 与个保法实务。', 'HKMA C-RAF 2.0, MAS TRM, China PIPL & golden 30-min containment.', 'HKMA・MAS・中国データ法対応の現場実務。')}</p>
+                </div>
+                <div onclick="selectHubChannel('tab-downloads'); selectLibraryTrack('it-policies')" class="surface-card rounded-xl p-4 border-t-4 border-t-amber-500 cursor-pointer card-lift space-y-1.5">
+                  <div class="text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400">${p('專題 02', '专题 02', 'SERIES 02', 'シリーズ 02')}</div>
+                  <div class="text-sm font-bold text-[#0b1426] dark:text-white">${p('跨國企業落地中國與亞太 IT', '跨国企业落地中国与亚太 IT', 'Expanding Enterprise IT Across APAC', '中国・APAC拠点IT展開')}</div>
+                  <p class="text-xs text-slate-500">${p('雙語服務台、雲端架構選型與 90 天 300 人平穩割接。', '双语服务台、云端架构选型与 90 天 300 人平稳割接。', 'Bilingual service desk, cloud architecture & 90-day office transitions.', 'バイリンガル運用・クラウド選定・拠点立ち上げ。')}</p>
+                </div>
+                <div onclick="selectHubChannel('tab-tools')" class="surface-card rounded-xl p-4 border-t-4 border-t-indigo-500 cursor-pointer card-lift space-y-1.5">
+                  <div class="text-[11px] font-mono font-bold text-indigo-600 dark:text-indigo-400">${p('專題 03', '专题 03', 'SERIES 03', 'シリーズ 03')}</div>
+                  <div class="text-sm font-bold text-[#0b1426] dark:text-white">${p('託管 IT SLA 與成本優化', '托管 IT SLA 与成本优化', 'Managed IT SLA & Token ROI', 'マネージドIT・コスト最適化')}</div>
+                  <p class="text-xs text-slate-500">${p('量化對比彈性工時券與自建全職 IT 編制成本。', '量化对比弹性工时券与自建全职 IT 编制成本。', 'True TCO modeling: elastic engineering tokens vs fixed FTE headcount.', 'トークン型技術支援と自社採用のTCO比較。')}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 4. Tab Tools (Live Interactive Token vs Headcount ROI Simulator)
+      const toolsEl = document.getElementById('tools-channel-container');
+      if (toolsEl) {
+        toolsEl.innerHTML = `
+          <div class="surface-card rounded-2xl p-6 sm:p-8 shadow-sm panel-fade-in">
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 space-y-5">
+                <div class="space-y-1.5">
+                  <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">${p('頻道·04 · 互動成本測算模型', '频道·04 · 互动成本测算模型', 'CH·04 · INTERACTIVE TCO & ROI SIMULATOR', 'CH·04 · インタラクティブTCO試算')}</div>
+                  <h2 class="text-xl sm:text-2xl font-bold text-[#0b1426] dark:text-white">${p('亞太彈性 IT 工時券服務對比自建全職 IT 編制年度成本計算器', '亚太弹性 IT 工时券服务对比自建全职 IT 编制年度成本计算器', 'APAC Elastic IT Token Service vs. In-House FTE Cost Calculator', 'APAC ITトークンサービス 対 自社専任エンジニア年間コスト試算')}</h2>
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">${p('拖動滑桿調整貴司亞太員工規模、營運國家數與月均工單量，即時測算年度 IT 人力節省比例。', '拖动滑杆调整贵司亚太员工规模、运营国家数与月均工单量，即时测算年度 IT 人力节省比例。', 'Drag the sliders for your APAC headcount, operating countries, and monthly ticket volume to model annual IT savings.', 'スライダーで社員数・拠点数・月間チケット数を調整し、年間コスト削減率を即時試算。')}</p>
+                </div>
+                <div class="space-y-4">
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1.5"><span>${p('亞太區員工總數', '亚太区员工总数', 'APAC Employees', 'APAC従業員数')}</span><span id="hub-calc-emp-val" class="font-mono font-bold text-teal-700 dark:text-teal-300">120</span></div>
+                    <input id="hub-calc-emp" type="range" min="20" max="500" step="10" value="120" oninput="calcHubTokenRoi()" class="w-full accent-teal-600 cursor-pointer" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1.5"><span>${p('跨國營運城市 / 法域數', '跨国运营城市 / 法域数', 'Operating Countries / Regions', '展開国・地域数')}</span><span id="hub-calc-cnt-val" class="font-mono font-bold text-teal-700 dark:text-teal-300">4</span></div>
+                    <input id="hub-calc-cnt" type="range" min="1" max="12" step="1" value="4" oninput="calcHubTokenRoi()" class="w-full accent-teal-600 cursor-pointer" />
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold mb-1.5"><span>${p('每人月均支援事件係數', '每人月均支持事件系数', 'Monthly Incidents per User', '1人あたり月間案件係数')}</span><span id="hub-calc-inc-val" class="font-mono font-bold text-teal-700 dark:text-teal-300">0.25</span></div>
+                    <input id="hub-calc-inc" type="range" min="0.1" max="0.6" step="0.05" value="0.25" oninput="calcHubTokenRoi()" class="w-full accent-teal-600 cursor-pointer" />
+                  </div>
+                </div>
+              </div>
+              <div class="lg:col-span-5 reader-navy-cta rounded-2xl p-6 space-y-4">
+                <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-teal-300">${p('年度預估成本對比（美元基準）', '年度预估成本对比（美元基准）', 'ESTIMATED ANNUAL TCO COMPARISON', '年間推定コスト比較（USD基準）')}</div>
+                <div class="grid grid-cols-2 gap-3 border-y border-white/15 py-4">
+                  <div>
+                    <div class="text-[11px] text-slate-400">${p('自建全職 IT 團隊 / 年', '自建全职 IT 团队 / 年', 'In-House IT FTE / Yr', '自社専任採用 / 年')}</div>
+                    <div id="hub-res-fte" class="text-xl font-mono font-bold text-slate-300 line-through mt-1">$288K</div>
+                  </div>
+                  <div>
+                    <div class="text-[11px] text-teal-300">${p('博迅彈性服務預估 / 年', '博迅弹性服务预估 / 年', 'Brocent Managed / Yr', '博迅マネージド / 年')}</div>
+                    <div id="hub-res-tok" class="text-2xl font-mono font-bold text-white mt-1">$145K</div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-xs text-slate-300">${p('預估年度綜合節省幅度', '预估年度综合节省幅度', 'Estimated Annual TCO Saving', '推定年間コスト削減率')}</span>
+                  <span id="hub-res-sav" class="text-2xl font-mono font-bold text-teal-300">50%</span>
+                </div>
+                <button type="button" onclick="openDownloadModal('BESPOKE-CUSTOM')" class="w-full h-10 rounded-lg bg-white text-[#0b1426] text-xs font-bold hover:bg-slate-100 transition">${p('索取貴司專屬亞太 IT 報價單 →', '索取贵司专属亚太 IT 报价单 →', 'Request Custom APAC IT Proposal →', '自社向け見積提案を依頼 →')}</button>
+              </div>
+            </div>
+          </div>
+        `;
+        calcHubTokenRoi();
+      }
+
+      // 5. Tab Webinars
+      const webEl = document.getElementById('webinars-channel-container');
+      if (webEl) {
+        webEl.innerHTML = `
+          <div class="space-y-6 panel-fade-in">
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-rose-600 dark:text-rose-400">${p('頻道·05 · 高管實景簡報與研討會', '频道·05 · 高管实景简报与研讨会', 'CH·05 · ON-DEMAND EXECUTIVE BRIEFINGS', 'CH·05 · オンデマンド映像ブリーフィング')}</div>
+              <h2 class="text-xl sm:text-3xl font-bold text-[#0b1426] dark:text-white">${p('隨選播放：博迅亞太網路架構與金融合規桌面推演簡報', '随选播放：博迅亚太网络架构与金融合规桌面推演简报', 'On-Demand Video Briefings & Cybersecurity Tabletop Walkthroughs', 'オンデマンド配信：APACインフラ構築・金融サイバー演習解説')}</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div onclick="openBriefingVideoModal()" class="surface-card rounded-2xl overflow-hidden cursor-pointer card-lift group">
+                <div class="relative aspect-video bg-slate-950 overflow-hidden">
+                  <img src="./assets/media/briefing-cover.jpg" alt="Turnkey Enterprise Office & Factory Network Briefing" class="w-full h-full object-cover img-zoom-hover" />
+                  <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                    <span class="w-14 h-14 rounded-full bg-teal-400 text-slate-950 inline-flex items-center justify-center text-lg font-bold shadow-xl group-hover:scale-105 transition">▶</span>
+                  </div>
+                </div>
+                <div class="p-5 space-y-1.5">
+                  <div class="text-[11px] font-mono font-bold text-teal-700 dark:text-teal-400">${p('實景工程簡報 · 多語字幕', '实景工程简报 · 多语字幕', 'FIELD ENGINEERING BRIEFING · HD VIDEO', 'エンジニアリング映像解説')}</div>
+                  <h3 class="text-base font-bold text-[#0b1426] dark:text-white">${p('跨國辦公室與製造工廠交鑰匙 IT 基礎架構交付全流程', '跨国办公室与制造工厂交钥匙 IT 基础架构交付全流程', 'End-to-End Turnkey Office & Factory IT Infrastructure Delivery', '企業オフィス・工場一括構築 IT インフラ導入プロセス全解説')}</h3>
+                </div>
+              </div>
+              <div onclick="openReader('TTX-HK-001')" class="surface-card rounded-2xl overflow-hidden cursor-pointer card-lift group">
+                <div class="relative aspect-video bg-slate-950 overflow-hidden">
+                  <img src="./assets/media/webinar-apac-finance.webp" alt="Financial Services Cybersecurity Tabletop Exercise Walkthrough" class="w-full h-full object-cover img-zoom-hover" />
+                </div>
+                <div class="p-5 space-y-1.5">
+                  <div class="text-[11px] font-mono font-bold text-rose-600 dark:text-rose-400">${p('高管桌面推演劇本 · TTX-HK-001', '高管桌面推演剧本 · TTX-HK-001', 'BOARDROOM TABLETOP PACK · TTX-HK-001', '経営層机上演習パック · TTX-HK-001')}</div>
+                  <h3 class="text-base font-bold text-[#0b1426] dark:text-white">${p('勒索軟體雙重勒索與核心支付網隔離：董事會桌面推演全套劇本 →', '勒索软件双重勒索与核心支付网隔离：董事会桌面推演全套剧本 →', 'Double-Extortion Ransomware & Payment Rail Isolation: Executive Tabletop Pack →', '二重恐喝ランサムウェア・決済網隔離：経営層机上演習シナリオ全文 →')}</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function calcHubTokenRoi() {
+      const empEl = document.getElementById('hub-calc-emp');
+      const cntEl = document.getElementById('hub-calc-cnt');
+      const incEl = document.getElementById('hub-calc-inc');
+      if (!empEl || !cntEl || !incEl) return;
+      const emp = parseFloat(empEl.value);
+      const cnt = parseFloat(cntEl.value);
+      const inc = parseFloat(incEl.value);
+      document.getElementById('hub-calc-emp-val').textContent = String(emp);
+      document.getElementById('hub-calc-cnt-val').textContent = String(cnt);
+      document.getElementById('hub-calc-inc-val').textContent = inc.toFixed(2);
+      const tokensPerMonth = Math.round(emp * inc * 1.2 * (1 + cnt * 0.05));
+      const tokenCostYear = tokensPerMonth * 280 * 12;
+      const fteCostYear = Math.max(1, Math.ceil(emp / 50)) * 8000 * 12;
+      const savingPct = Math.max(12, Math.round(((fteCostYear - tokenCostYear) / fteCostYear) * 100));
+      const fmt = n => '$' + Math.round(n / 1000) + 'K';
+      document.getElementById('hub-res-fte').textContent = fmt(fteCostYear);
+      document.getElementById('hub-res-tok').textContent = fmt(Math.min(tokenCostYear, Math.round(fteCostYear * 0.88)));
+      document.getElementById('hub-res-sav').textContent = savingPct + '%';
+    }
+
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         closeDownloadModal();
         closeChangelogModal();
+        closeBriefingVideoModal();
         closeMobileToc();
       }
     });
@@ -5178,8 +5848,14 @@
         const docId = decodeURIComponent(m[1]);
         const ch = m[2] ? parseInt(m[2], 10) : 0;
         openReader(docId, Number.isFinite(ch) ? ch : 0, true);
-      } else if (activeDocId) {
+        return;
+      }
+      if (activeDocId) {
         exitReader(true);
+      }
+      const tabMatch = h.match(/^#(tab-(?:research|insights|downloads|tools|webinars))$/);
+      if (tabMatch) {
+        selectHubChannel(tabMatch[1], true);
       }
     }
     window.addEventListener('popstate', applyHashRoute);
