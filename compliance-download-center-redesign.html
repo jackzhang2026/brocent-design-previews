@@ -1,10 +1,17 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="dark">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>博迅 Brocent 下載中心與亞太資訊安全內控文件庫</title>
   <meta name="description" content="博迅企業級 IT 指南與全球 9 法域資訊安全內控合規、34 份企業 IT 管理政策及 43 份標準作業手冊（共 140 份）：免費線上查閱全文，填表逐篇申請單份可編輯 Word 母版。" />
+  <script>
+    try {
+      if (localStorage.getItem('brocent-preview-theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -22,30 +29,47 @@
   <style>
     :root {
       --bg-page: #fafafa;
+      --bg-reader-canvas: #eef1f6;
+      --bg-ledger-cover: #f8f6f0;
+      --border-ledger-cover: #e2ddd2;
       --bg-surface: #ffffff;
-      --bg-elevated: #f4f4f5;
-      --border-subtle: #e4e4e7;
-      --border-strong: #d4d4d8;
-      --text-primary: #09090b;
-      --text-secondary: #52525b;
-      --text-muted: #71717a;
+      --bg-elevated: #f4f6f9;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-primary: #0b1426;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
       --accent-teal: #0f766e;
+      --rc-navy-900: #0b1426;
+      --rc-navy-800: #162040;
+      --rc-blue-600: #2a55bc;
+      --rc-table-zebra: #f8fafd;
     }
     html.dark {
-      --bg-page: #09090b;
-      --bg-surface: #111114;
-      --bg-elevated: #17171b;
-      --border-subtle: #232329;
-      --border-strong: #32323c;
-      --text-primary: #fafafa;
-      --text-secondary: #a1a1aa;
-      --text-muted: #71717a;
+      --bg-page: #090c12;
+      --bg-reader-canvas: #070b12;
+      --bg-ledger-cover: #101827;
+      --border-ledger-cover: #223049;
+      --bg-surface: #121a29;
+      --bg-elevated: #172235;
+      --border-subtle: #223047;
+      --border-strong: #334663;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
       --accent-teal: #2dd4bf;
+      --rc-navy-900: #16243e;
+      --rc-navy-800: #1c2c4c;
+      --rc-blue-600: #60a5fa;
+      --rc-table-zebra: #162033;
     }
     body {
       background-color: var(--bg-page);
       color: var(--text-primary);
       transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    #reader-view {
+      background-color: var(--bg-reader-canvas);
     }
     .surface-card {
       background-color: var(--bg-surface);
@@ -55,6 +79,64 @@
       background-color: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
     }
+    /* Plane 1: Unified Brocent Ledger Dossier Cover */
+    .reader-cover-sheet {
+      background-color: var(--bg-ledger-cover);
+      border: 1px solid var(--border-ledger-cover);
+      border-top: 3px solid var(--accent-teal);
+      box-shadow: 0 8px 24px -16px rgba(11, 20, 38, 0.12);
+    }
+    /* Official guides.css .gd-facts4 Ledger Fact Strip (Zero 4-box clutter) */
+    .ledger-facts4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 2px solid var(--text-primary);
+      border-bottom: 1px solid var(--border-ledger-cover);
+    }
+    .ledger-facts4 > div {
+      padding: 11px 12px 11px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .ledger-facts4 > div + div {
+      padding-left: 14px;
+      border-left: 1px dashed var(--border-strong);
+    }
+    @media (max-width: 640px) {
+      .ledger-facts4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .ledger-facts4 > div:nth-child(3) {
+        padding-left: 0;
+        border-left: 0;
+      }
+      .ledger-facts4 > div:nth-child(n+3) {
+        border-top: 1px dashed var(--border-strong);
+      }
+    }
+    /* Plane 2: Crisp White A4 Controlled Document Sheet */
+    .reader-a4-sheet {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--rc-navy-800);
+      box-shadow: 0 18px 40px -18px rgba(11, 20, 38, 0.16);
+    }
+    html.dark .reader-a4-sheet {
+      border-top-color: #38bdf8;
+      box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.65);
+    }
+    /* Plane 3: Official Report Central Executive Navy Conversion Band */
+    .reader-navy-cta {
+      background-color: #0b1426;
+      color: #ffffff;
+      border: 1px solid #1e2d4a;
+      box-shadow: 0 16px 36px -16px rgba(11, 20, 38, 0.38);
+    }
+    html.dark .reader-navy-cta {
+      background-color: #162644;
+      border-color: #2e4a7d;
+    }
     .doc-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
@@ -63,7 +145,7 @@
     .doc-card:hover {
       border-color: var(--border-strong);
       transform: translateY(-2px);
-      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 14px 36px -14px rgba(11, 20, 38, 0.16);
     }
     .tab-active {
       color: var(--text-primary);
@@ -72,35 +154,59 @@
     }
     .jur-tab[aria-selected="true"] {
       background-color: var(--text-primary);
-      color: var(--bg-page);
+      color: var(--bg-surface);
       border-color: var(--text-primary);
     }
-    /* Editorial Detail Reader Typography */
+    /* Report Central + Swiss Editorial Detail Reader Typography */
     .editorial-body {
       font-size: var(--reader-font-size, 15px);
       line-height: 1.82;
       color: var(--text-secondary);
     }
+    .editorial-ch-kicker {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+      margin-bottom: 0.45rem;
+    }
     .editorial-body h2 {
-      font-size: 1.35em;
+      position: relative;
+      font-size: 1.38em;
       font-weight: 700;
       color: var(--text-primary);
       letter-spacing: -0.015em;
-      margin-top: 2.5rem;
-      margin-bottom: 0.9rem;
-      padding-bottom: 0.55rem;
+      line-height: 1.32;
+      margin-top: 2.35rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.75rem;
       border-bottom: 1px solid var(--border-subtle);
       scroll-margin-top: 112px;
     }
-    .editorial-body h2:first-child {
+    .editorial-body h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 48px;
+      height: 3px;
+      background-color: var(--accent-teal);
+    }
+    .editorial-body h2:first-child,
+    .editorial-ch-kicker + h2 {
       margin-top: 0;
     }
     .editorial-body h3 {
-      font-size: 1.05em;
-      font-weight: 600;
+      font-size: 1.06em;
+      font-weight: 700;
       color: var(--text-primary);
-      margin-top: 1.65rem;
-      margin-bottom: 0.6rem;
+      margin-top: 1.75rem;
+      margin-bottom: 0.65rem;
+      padding-left: 0.65rem;
+      border-left: 3px solid var(--accent-teal);
+      line-height: 1.4;
       scroll-margin-top: 112px;
     }
     .editorial-body p {
@@ -111,20 +217,28 @@
       padding-left: 1.35rem;
       margin-bottom: 1.15rem;
     }
+    .editorial-body ol {
+      list-style: decimal;
+      padding-left: 1.4rem;
+      margin-bottom: 1.15rem;
+    }
     .editorial-body li {
       margin-bottom: 0.45rem;
+    }
+    .editorial-body li::marker {
+      color: var(--accent-teal);
+      font-weight: 600;
     }
     .editorial-body strong {
       color: var(--text-primary);
       font-weight: 600;
     }
+    /* Report Central Executive Tables (.rc-scope .t) */
     .editorial-table-wrap {
       overflow-x: auto;
-      margin: 1.25rem 0 1.6rem 0;
-      border: 1px solid var(--border-subtle);
-      border-radius: 0.65rem;
-    }
-    .editorial-table-wrap {
+      margin: 1.35rem 0 1.75rem 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 0.5rem;
       -webkit-overflow-scrolling: touch;
     }
     .editorial-table {
@@ -141,20 +255,25 @@
     .editorial-table-wrap[data-cols="9"] .editorial-table,
     .editorial-table-wrap[data-cols="10"] .editorial-table { min-width: 1180px; }
     @media (max-width: 768px) {
-      .editorial-table {
-        min-width: 640px;
+      .editorial-table-wrap:not([data-cols="1"]):not([data-cols="2"]) .editorial-table {
+        min-width: 580px;
+      }
+      .editorial-table-wrap[data-cols="2"] .editorial-table td:first-child,
+      .editorial-table-wrap[data-cols="2"] .editorial-table th:first-child {
+        width: 34%;
       }
     }
     .editorial-table th {
       text-align: left;
       padding: 0.72rem 0.9rem;
-      font-weight: 600;
-      font-size: 0.82em;
-      letter-spacing: 0.02em;
-      background-color: var(--bg-elevated);
-      color: var(--text-primary);
-      border-bottom: 1px solid var(--border-strong);
-      border-right: 1px solid rgba(113, 113, 122, 0.12);
+      font-weight: 700;
+      font-size: 0.78em;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background-color: var(--rc-navy-800);
+      color: #ffffff;
+      border-bottom: none;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
       white-space: normal;
       word-break: normal;
       overflow-wrap: break-word;
@@ -166,15 +285,20 @@
     .editorial-table td {
       padding: 0.72rem 0.9rem;
       border-bottom: 1px solid var(--border-subtle);
-      border-right: 1px solid rgba(113, 113, 122, 0.08);
+      border-right: 1px solid var(--border-subtle);
       vertical-align: top;
       line-height: 1.62;
       white-space: normal;
       word-break: normal;
       overflow-wrap: break-word;
+      background-color: var(--bg-surface);
+    }
+    .editorial-table td:first-child {
+      color: var(--text-primary);
+      font-weight: 500;
     }
     .editorial-table tbody tr:nth-child(even) td {
-      background-color: rgba(113, 113, 122, 0.035);
+      background-color: var(--rc-table-zebra);
     }
     mark.doc-hit {
       background-color: rgba(45, 212, 191, 0.28);
@@ -186,21 +310,32 @@
       border-bottom: none;
     }
     .editorial-table tbody tr:hover td {
-      background-color: rgba(113, 113, 122, 0.05);
+      background-color: rgba(15, 118, 110, 0.05);
     }
-    .callout-teal {
-      border-left: 3px solid var(--accent-teal);
-      background-color: var(--bg-elevated);
-      padding: 1rem 1.25rem;
-      border-radius: 0 0.5rem 0.5rem 0;
-      margin: 1.25rem 0;
+    /* Report Central Explicit Notice / Warning Callouts (.rc-notice) */
+    .callout-teal, .doc-notice {
+      border-left: 3.5px solid var(--rc-blue-600);
+      background-color: #f4f6fb;
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 0.375rem 0.375rem 0;
+      margin: 1.15rem 0;
+      color: var(--text-primary);
     }
-    .callout-amber {
-      border-left: 3px solid #d97706;
-      background-color: rgba(217, 119, 6, 0.08);
-      padding: 1rem 1.25rem;
-      border-radius: 0 0.5rem 0.5rem 0;
-      margin: 1.25rem 0;
+    html.dark .callout-teal, html.dark .doc-notice {
+      background-color: rgba(59, 111, 232, 0.13);
+      border-left-color: #60a5fa;
+    }
+    .callout-amber, .doc-notice-warn {
+      border-left: 3.5px solid #d9822b;
+      background-color: #fdf8f2;
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 0.375rem 0.375rem 0;
+      margin: 1.15rem 0;
+      color: var(--text-primary);
+    }
+    html.dark .callout-amber, html.dark .doc-notice-warn {
+      background-color: rgba(217, 130, 43, 0.14);
+      border-left-color: #fb923c;
     }
     .toc-link {
       display: block;
@@ -288,7 +423,8 @@
       .editorial-body { line-height: 1.75; }
       .editorial-body h2 { font-size: 1.22em; margin-bottom: 0.85rem; }
       .editorial-body h3 { font-size: 1.04em; margin-top: 1.35rem; }
-      .editorial-table { font-size: 0.78rem; min-width: 560px; }
+      .editorial-table { font-size: 0.78rem; }
+      .editorial-table-wrap:not([data-cols="1"]):not([data-cols="2"]) .editorial-table { min-width: 540px; }
       .editorial-table th, .editorial-table td { padding: 0.52rem 0.65rem; }
       .editorial-table-wrap { -webkit-overflow-scrolling: touch; margin: 0.85rem 0 1.25rem 0; }
     }
@@ -362,7 +498,7 @@
         </select>
 
         <button id="theme-toggle" onclick="toggleTheme()" class="h-8 w-8 inline-flex items-center justify-center rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:border-zinc-500 transition text-xs shrink-0">
-          <span id="theme-icon">☀</span>
+          <span id="theme-icon">☾</span>
         </button>
 
         <button onclick="openDownloadModal('BESPOKE-CUSTOM')" class="hidden sm:inline-flex items-center h-8 px-3.5 rounded-md text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition" data-i18n="nav_cta"></button>
@@ -501,52 +637,67 @@
   <!-- VIEW B: 99-POINT FULL-PAGE EDITORIAL DOCUMENT DETAIL VIEW             -->
   <!-- ===================================================================== -->
   <div id="reader-view" class="hidden min-h-screen">
-    <!-- Sticky Reader Sub-Header (Breadcrumbs + Tools) -->
-    <div class="sticky top-14 sm:top-16 z-30 border-b border-zinc-200 dark:border-zinc-800/90 bg-zinc-50/95 dark:bg-[#0d0d10]/95 backdrop-blur-md">
-      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 h-12 flex items-center justify-between gap-2 sm:gap-3">
+    <!-- Sticky Reader Sub-Header (Single-Row Compact Control Strip) -->
+    <div class="sticky top-14 sm:top-16 z-30 border-b border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-[#0b101b]/95 backdrop-blur-md shadow-[0_1px_2px_rgba(11,20,38,0.04)]">
+      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 h-11 sm:h-12 flex items-center justify-between gap-2 sm:gap-3">
         <!-- Left: Back + Breadcrumb -->
         <div class="flex items-center gap-1.5 sm:gap-2 text-xs min-w-0">
-          <button onclick="exitReader()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-100 hover:border-zinc-500 transition shrink-0 font-semibold">
+          <button onclick="exitReader()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:border-slate-500 transition shrink-0 font-semibold whitespace-nowrap">
             <span>←</span>
             <span data-i18n="reader_back"></span>
           </button>
-          <span class="hidden sm:inline text-zinc-400">›</span>
-          <span class="hidden sm:inline text-zinc-500 truncate" data-i18n="reader_crumb_hk"></span>
-          <span class="text-zinc-400">›</span>
-          <span id="rv-crumb-id" class="font-mono font-bold text-teal-700 dark:text-teal-400 truncate">IRP-HK-001</span>
+          <span class="hidden md:inline text-slate-400">›</span>
+          <span class="hidden md:inline text-slate-500 truncate" data-i18n="reader_crumb_hk"></span>
+          <span class="hidden sm:inline text-slate-400">›</span>
+          <span id="rv-crumb-id" class="hidden sm:inline font-mono font-bold text-teal-700 dark:text-teal-400 truncate">IRP-HK-001</span>
         </div>
 
-        <!-- Right: Font Size + Print/Copy + Download -->
+        <!-- Right: Mobile Search/Switch Toggle + Font Size + Copy + Download -->
         <div class="flex items-center gap-1.5 shrink-0">
-          <div class="hidden sm:flex items-center border border-zinc-300 dark:border-zinc-700 rounded-md overflow-hidden">
-            <button onclick="adjustFontSize(-1)" title="A-" class="h-7 px-2 text-[11px] font-mono text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800">A-</button>
-            <button onclick="adjustFontSize(1)" title="A+" class="h-7 px-2 text-[11px] font-mono text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-800 border-l border-zinc-300 dark:border-zinc-700">A+</button>
+          <button type="button" id="rv-mob-tools-btn" onclick="toggleMobileReaderTools()" aria-expanded="false" aria-label="Search or switch document" class="lg:hidden h-8 px-2 sm:px-2.5 inline-flex items-center justify-center gap-1 rounded-md border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-[11px] font-semibold">
+            <svg class="w-3.5 h-3.5 text-teal-700 dark:text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+            <span id="rv-mob-tools-lbl" class="hidden sm:inline">搜尋</span>
+          </button>
+          <div class="hidden sm:flex items-center border border-slate-300 dark:border-slate-700 rounded-md overflow-hidden bg-white dark:bg-slate-900">
+            <button onclick="adjustFontSize(-1)" title="A-" class="h-7 px-2 text-[11px] font-mono text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">A-</button>
+            <button onclick="adjustFontSize(1)" title="A+" class="h-7 px-2 text-[11px] font-mono text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border-l border-slate-300 dark:border-slate-700">A+</button>
           </div>
-          <button onclick="copyCitationLink()" id="rv-copy-btn" class="hidden md:inline-flex items-center h-7 px-2.5 rounded-md border border-zinc-300 dark:border-zinc-700 text-[11px] text-zinc-600 dark:text-zinc-300 hover:border-zinc-500 transition" data-i18n="reader_copy_link"></button>
-          <button id="rv-top-dl" class="h-8 sm:h-7 px-3 rounded-md text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition" data-i18n="reader_dl_btn"></button>
+          <button onclick="copyCitationLink()" id="rv-copy-btn" class="hidden md:inline-flex items-center h-7 px-2.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] text-slate-600 dark:text-slate-300 hover:border-slate-500 transition" data-i18n="reader_copy_link"></button>
+          <button id="rv-top-dl" class="h-8 sm:h-7 px-2.5 sm:px-3 rounded-md text-xs font-semibold bg-[#0b1426] text-white dark:bg-teal-400 dark:text-slate-950 hover:opacity-90 transition whitespace-nowrap" data-i18n="reader_dl_btn"></button>
         </div>
+      </div>
+
+      <!-- On-Demand Mobile Search & Document Switcher Drawer (Zero First-Screen Clutter by Default) -->
+      <div id="rv-mob-tools-panel" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-slate-50/98 dark:bg-[#0f1726]/98 px-3.5 py-2.5 space-y-2">
+        <select id="rv-mobile-doc-select" onchange="openReader(this.value)" class="w-full h-10 px-3 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white"></select>
+        <div id="rv-mobile-search-wrap" class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+          <input id="rv-mobile-search" type="text" oninput="handleInDocSearch(this.value)" class="w-full h-10 pl-9 pr-9 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-teal-600" />
+          <button id="rv-mobile-search-clear" type="button" onclick="clearInDocSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-200/80 dark:bg-slate-800 text-[11px] text-slate-700 dark:text-slate-300 items-center justify-center">✕</button>
+        </div>
+        <div id="rv-mobile-search-status" class="hidden rounded-lg p-2.5 bg-teal-50/90 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/70 text-xs space-y-1.5"></div>
       </div>
     </div>
 
-    <!-- WIDE 2-COLUMN ENTERPRISE DOCS WORKSPACE (300px Fine-Grained Left Index + ~1040px Fluid Main Canvas) -->
-    <div class="max-w-[1440px] mx-auto px-3.5 sm:px-6 pt-4 sm:pt-5 pb-28 lg:pb-12">
+    <!-- WIDE 2-COLUMN ENTERPRISE DOCS WORKSPACE -->
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-3.5 sm:pt-6 pb-32 lg:pb-14">
       <div class="flex flex-col lg:flex-row gap-5 xl:gap-8 items-start">
 
         <!-- LEFT SIDEBAR (300px): Doc Switcher + In-Doc Search + Fine-Grained Chapter & Sub-Section Index Tree -->
-        <aside class="hidden lg:flex flex-col w-[300px] xl:w-[320px] shrink-0 sticky top-32 max-h-[calc(100vh-9rem)] surface-card rounded-xl overflow-hidden">
+        <aside class="hidden lg:flex flex-col w-[300px] xl:w-[320px] shrink-0 sticky top-32 max-h-[calc(100vh-9rem)] surface-card rounded-xl overflow-hidden shadow-sm">
           <!-- Suite Document Switcher -->
-          <div class="p-3.5 border-b border-zinc-200 dark:border-zinc-800 space-y-2.5 shrink-0 bg-zinc-50/70 dark:bg-zinc-900/50">
+          <div class="p-3.5 border-b border-slate-200 dark:border-slate-800 space-y-2.5 shrink-0 bg-slate-50/80 dark:bg-slate-900/60">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-semibold text-zinc-500" data-i18n="reader_suite_nav"></span>
-              <span id="rv-ch-count-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-700 dark:text-teal-300"></span>
+              <span class="text-[11px] font-semibold text-slate-500" data-i18n="reader_suite_nav"></span>
+              <span id="rv-ch-count-badge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 font-semibold"></span>
             </div>
-            <select id="rv-desktop-doc-select" onchange="openReader(this.value)" class="w-full h-9 px-2.5 text-xs font-semibold rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-950 dark:text-white focus:outline-none focus:border-teal-500"></select>
+            <select id="rv-desktop-doc-select" onchange="openReader(this.value)" class="w-full h-9 px-2.5 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-950 dark:text-white focus:outline-none focus:border-teal-600"></select>
 
             <!-- In-Document Full-Text Search -->
             <div class="relative">
-              <svg class="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
-              <input id="rv-indoc-search" type="text" oninput="handleInDocSearch(this.value)" class="w-full h-8 pl-8 pr-7 text-xs rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-teal-500" />
-              <button id="rv-indoc-clear" onclick="clearInDocSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-[11px] text-zinc-400 hover:text-zinc-900 dark:hover:text-white">✕</button>
+              <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+              <input id="rv-indoc-search" type="text" oninput="handleInDocSearch(this.value)" class="w-full h-8 pl-8 pr-7 text-xs rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-teal-600" />
+              <button id="rv-indoc-clear" onclick="clearInDocSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-[11px] text-slate-400 hover:text-slate-900 dark:hover:text-white">✕</button>
             </div>
             <div id="rv-search-status" class="hidden text-[11px] text-teal-700 dark:text-teal-400 font-medium"></div>
           </div>
@@ -555,57 +706,45 @@
           <nav id="rv-index-tree" class="flex-1 overflow-y-auto p-3 space-y-1 text-xs"></nav>
 
           <!-- Compact Footer inside Left Index -->
-          <div class="p-3 border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 space-y-2 shrink-0">
-            <button onclick="openDownloadModal('BESPOKE-CUSTOM')" class="w-full py-2 px-3 rounded-lg bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 text-[11px] font-semibold hover:opacity-90 transition flex items-center justify-between">
+          <div class="p-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60 space-y-2 shrink-0">
+            <button onclick="openDownloadModal('BESPOKE-CUSTOM')" class="w-full py-2 px-3 rounded-lg bg-[#0b1426] text-white dark:bg-teal-400 dark:text-slate-950 text-[11px] font-semibold hover:opacity-90 transition flex items-center justify-between">
               <span data-i18n="reader_custom_tag"></span>
               <span class="font-mono js-price" data-hkd="38000">HK$38,000</span>
             </button>
           </div>
         </aside>
 
-        <!-- WIDE FLUID MAIN READING CANVAS (~1040px — ZERO TABLE CLIPPING!) -->
+        <!-- WIDE FLUID MAIN READING CANVAS (3 Distinct Architectural Planes) -->
         <main class="flex-1 min-w-0 w-full space-y-4 sm:space-y-6">
-          <!-- Mobile Doc Switcher + Full-Text Search with Clear & Chapter Jump Chips -->
-          <div class="lg:hidden space-y-2">
-            <select id="rv-mobile-doc-select" onchange="openReader(this.value)" class="w-full h-10 px-3 text-xs font-semibold rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white"></select>
-            <div id="rv-mobile-search-wrap" class="relative">
-              <svg class="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
-              <input id="rv-mobile-search" type="text" oninput="handleInDocSearch(this.value)" class="w-full h-10 pl-9 pr-9 text-xs rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder:text-zinc-400 focus:outline-none focus:border-teal-500" />
-              <button id="rv-mobile-search-clear" type="button" onclick="clearInDocSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-zinc-200/80 dark:bg-zinc-800 text-[11px] text-zinc-700 dark:text-zinc-300 items-center justify-center">✕</button>
-            </div>
-            <div id="rv-mobile-search-status" class="hidden rounded-xl p-2.5 bg-teal-50/90 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800/70 text-xs space-y-1.5"></div>
-          </div>
-
           <!-- Compact Mobile Overview Toggle Bar (Shown on Chapter 2..N on Mobile to declutter reading!) -->
-          <div id="rv-mobile-overview-bar" class="hidden lg:hidden rounded-xl px-3.5 py-2.5 bg-zinc-100/90 dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 items-center justify-between gap-2 text-xs"></div>
+          <div id="rv-mobile-overview-bar" class="hidden lg:hidden rounded-lg px-3.5 py-2 reader-cover-sheet items-center justify-between gap-2 text-xs"></div>
 
-          <!-- Editorial Masthead + Compact Governance Bar -->
-          <div id="rv-masthead" class="space-y-3.5 sm:space-y-4 pb-4 sm:pb-5 border-b border-zinc-200 dark:border-zinc-800"></div>
+          <!-- PLANE 1: UNIFIED BROCENT LEDGER DOSSIER COVER (Zero Stacked Wireframe Boxes) -->
+          <section id="rv-cover-card" class="reader-cover-sheet rounded-xl p-4 sm:p-6 space-y-3.5">
+            <div id="rv-masthead" class="space-y-2.5"></div>
+            <div id="rv-kpis" class="ledger-facts4"></div>
+            <div id="rv-cover-foot"></div>
+          </section>
 
-          <!-- 4 Key Metric Cards -->
-          <div id="rv-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3"></div>
-
-          <!-- CHAPTER PAGINATION & DIRECT CHAPTER SELECTOR BAR -->
-          <div id="rv-pager-top" class="surface-elevated rounded-xl p-2.5 sm:px-4 sm:py-3 space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-2.5"></div>
-
-          <!-- MAIN DOCUMENT CONTENT CANVAS (With Embedded Running Header, Copyright Footer & Print Styling) -->
-          <div class="surface-card rounded-xl overflow-hidden">
-            <header id="rv-doc-running-header" class="px-3.5 sm:px-8 py-2 sm:py-2.5 bg-zinc-50/90 dark:bg-zinc-900/70 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono text-zinc-600 dark:text-zinc-400"></header>
-            <article id="rv-article" class="editorial-body p-3.5 sm:p-8"></article>
-            <footer id="rv-doc-copyright-footer" class="px-3.5 sm:px-8 py-4 bg-zinc-50/90 dark:bg-zinc-900/70 border-t border-zinc-200 dark:border-zinc-800 space-y-2.5"></footer>
+          <!-- PLANE 2: CRISP WHITE A4 CONTROLLED DOCUMENT SHEET -->
+          <div id="rv-doc-sheet" class="reader-a4-sheet rounded-xl overflow-hidden">
+            <header id="rv-doc-running-header" class="px-3.5 sm:px-8 py-2 bg-slate-50/95 dark:bg-[#0d1422] border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono text-slate-500 dark:text-slate-400"></header>
+            <div id="rv-pager-top" class="px-3.5 sm:px-8 py-2.5 bg-slate-100/75 dark:bg-[#151f32] border-b border-slate-200 dark:border-slate-800 space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-2.5"></div>
+            <article id="rv-article" class="editorial-body px-4 py-5 sm:p-9 lg:p-10"></article>
+            <footer id="rv-doc-copyright-footer" class="px-4 sm:px-9 py-4 bg-slate-50/90 dark:bg-[#0d1422] border-t border-dashed border-slate-300 dark:border-slate-700/90 space-y-2"></footer>
           </div>
 
-          <!-- BOTTOM CHAPTER PAGINATION (Previous Chapter / Next Chapter) -->
+          <!-- PLANE 3: POST-DOCUMENT NAVIGATION & EXECUTIVE NAVY CONVERSION BAND -->
           <div id="rv-chapter-pager" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3"></div>
 
           <!-- Fillable Appendices Showcase -->
-          <div id="rv-appendices" class="space-y-4 pt-2"></div>
+          <div id="rv-appendices" class="space-y-4 pt-1"></div>
 
-          <!-- Contextual Conversion Banner -->
-          <div id="rv-cta-banner" class="rounded-xl border-2 border-zinc-900 dark:border-zinc-200 bg-zinc-950 text-white p-5 sm:p-7 space-y-4"></div>
+          <!-- Report Central Executive Navy Conversion Band -->
+          <div id="rv-cta-banner" class="reader-navy-cta rounded-xl p-5 sm:p-8 space-y-4"></div>
 
           <!-- Prev / Next Document Navigation -->
-          <div id="rv-prev-next" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-4 border-t border-zinc-200 dark:border-zinc-800"></div>
+          <div id="rv-prev-next" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-3 border-t border-slate-200/80 dark:border-slate-800"></div>
         </main>
       </div>
     </div>
@@ -3847,7 +3986,7 @@
           { k: p('全文版本', '全文版本', 'Full-Text Edition', '公式原典'), v: item.editionsBadge },
           { k: p('治理模組', '治理模块', 'Governance Module', 'ガバナンス領域'), v: item.domainLabel.replace(/^\d+\s*/, '') },
           { k: p('對標標準', '对标标准', 'Primary Standard', '主要準拠規格'), v: item.standards[0] || 'ISO/IEC 27001:2022' },
-          { k: p('單篇申請格式', '单篇申请格式', 'Single Request', '単体申請形式'), v: 'Editable DOCX' }
+          { k: p('單篇申請格式', '单篇申请格式', 'Single Request', '単体申請形式'), v: p('可編輯 Word', '可编辑 Word', 'Editable DOCX', '編集用 Word') }
         ],
         appendices: [
           ['APP-01', p('可編輯 Word 制度正文母版（含文件控管與簽批頁）', '可编辑 Word 制度正文母版（含文档控管与签批页）', 'Editable Word Policy Master with Sign-Off Page', '編集可能なWord規程マスタ（承認欄付）')],
@@ -3880,7 +4019,7 @@
           { k: p('預計閱讀', '预计阅读', 'Read Time', '所要時間'), v: p(`${m.readMins} 分鐘`, `${m.readMins} 分钟`, `${m.readMins} Mins`, `約${m.readMins}分`) },
           { k: p('適用平台', '适用平台', 'Platform', '対象基盤'), v: m.appTag },
           { k: p('優先等級', '优先等级', 'Priority', '優先度'), v: m.priority || 'Standard' },
-          { k: p('單篇申請', '单篇申请', 'Single Request', '単体申請'), v: 'Editable DOCX' }
+          { k: p('單篇申請', '单篇申请', 'Single Request', '単体申請'), v: p('可編輯 Word', '可编辑 Word', 'Editable DOCX', '編集用 Word') }
         ],
         appendices: [
           ['SOP-DOCX', p('可替換貴司名稱與支援窗口之可編輯 Word 母版', '可替换贵司名称与支持窗口之可编辑 Word 母版', 'Editable Word (.docx) SOP Master (Brandable)', '自社窓口に差替可能な編集用 Word マスタ')],
@@ -3975,45 +4114,71 @@
         '✓ 博迅（Brocent）シニアセキュリティ・コンプライアンス顧問監修 · 最終法規検証：2026年12月10日'
       );
 
+      const mobToolsLbl = document.getElementById('rv-mob-tools-lbl');
+      if (mobToolsLbl) mobToolsLbl.textContent = p('搜尋', '搜索', 'Search', '検索');
+
       const gl = t.govLabels;
-      const govCompactHtml = `
-        <details class="surface-elevated rounded-lg p-3 text-xs">
-          <summary class="cursor-pointer font-semibold text-zinc-900 dark:text-zinc-100 flex items-center justify-between">
-            <span>${rs.govSummaryLbl}（${doc.standards.join(' · ')}）</span>
-            <span class="text-[11px] font-mono text-teal-700 dark:text-teal-400">▾</span>
-          </summary>
-          <div class="grid sm:grid-cols-3 gap-3 pt-3 mt-2.5 border-t border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400">
-            <div><div class="text-[11px] text-zinc-500">${gl.l1}</div><div class="font-medium text-zinc-900 dark:text-zinc-200 mt-0.5">${doc.l1}</div></div>
-            <div><div class="text-[11px] text-zinc-500">${gl.l2}</div><div class="font-medium text-zinc-900 dark:text-zinc-200 mt-0.5">${doc.l2}</div></div>
-            <div><div class="text-[11px] text-zinc-500">${gl.l3}</div><div class="font-medium text-zinc-900 dark:text-zinc-200 mt-0.5">${doc.l3}</div></div>
-          </div>
-        </details>
-      `;
+      const latestTag = p('最新', '最新', 'LATEST', '最新');
+      const clBtnTxt = p('版本變更 ↗', '版本变更 ↗', 'Changelog ↗', '改訂履歴 ↗');
 
-      // Masthead
-      const latestTag = p('最新版本', '最新版本', 'LATEST', '最新版');
-      const clBtnTxt = p('2026-12-12 · 查看版本變更說明 →', '2026-12-12 · 查看版本变更说明 →', '2026-12-12 · View Changelog →', '2026-12-12 · 改訂履歴 →');
+      // Plane 1A: Unified Masthead inside Ledger Cover
       document.getElementById('rv-masthead').innerHTML = `
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span class="px-2 py-0.5 font-mono font-bold rounded bg-zinc-950 text-white dark:bg-white dark:text-zinc-950">${doc.id}</span>
-          <span class="px-2 py-0.5 font-mono font-semibold rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">${latestTag} · ${doc.version}</span>
-          <button type="button" onclick="openChangelogModal()" class="px-2 py-0.5 font-mono text-[11px] rounded bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 hover:border-teal-500 transition">${clBtnTxt}</button>
-          <span class="font-semibold ${doc.catColor}">${doc.category}</span>
-          <span class="text-zinc-400">·</span>
-          <span class="text-zinc-500">${doc.readMins} ${t.readTimeSuffix}</span>
-          <span class="text-zinc-400">·</span>
-          <span class="text-teal-700 dark:text-teal-400 font-medium">✓ ${fullBadge}</span>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span class="px-2 py-0.5 font-mono font-bold rounded bg-[#0b1426] text-white dark:bg-white dark:text-slate-950">${doc.id}</span>
+            <span class="px-2 py-0.5 font-mono font-semibold rounded bg-teal-600/12 text-teal-800 dark:text-teal-300 border border-teal-600/30">${latestTag} · ${doc.version}</span>
+            <span class="font-semibold ${doc.catColor}">${doc.category}</span>
+            <span class="text-slate-400">·</span>
+            <span class="text-slate-500 dark:text-slate-400">${doc.readMins} ${t.readTimeSuffix}</span>
+          </div>
+          <button type="button" onclick="openChangelogModal()" class="font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-300 underline decoration-dotted underline-offset-4 transition">2026-12-12 · ${clBtnTxt}</button>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white leading-tight">${doc.title}</h1>
-        <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">${doc.subtitle}</p>
-        <div class="text-[11px] text-zinc-500 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 rounded-lg px-3 py-2">
-          ${eeatStamp}
-        </div>
-        ${govCompactHtml}
+        <h1 class="text-xl sm:text-3xl font-bold tracking-tight text-[#0b1426] dark:text-white leading-snug">${doc.title}</h1>
+        <p class="text-xs sm:text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">${doc.subtitle}</p>
       `;
 
-      // Embedded Controlled Document Running Header & Running Copyright Footer
-      const brandLbl = p('博迅（Brocent）', '博迅（Brocent）', 'Brocent', '博迅（Brocent）');
+      // Plane 1B: Official guides.css .gd-facts4 Ledger Fact Strip (Zero 4-box clutter)
+      document.getElementById('rv-kpis').innerHTML = doc.kpis.map(k => {
+        const valStr = String(k.v || '');
+        const isCrit = /^(Sev\s*1|P1|Critical|Tier\s*1|一級|一级|特別重大|最高)/i.test(valStr);
+        const isClock = /(\d+\s*(min|mins|hr|hrs|h|小時|小时|分鐘|分钟)|0–30|30\s*min)/i.test(valStr);
+        const valColor = isCrit
+          ? 'text-[#b91c1c] dark:text-rose-400'
+          : (isClock ? 'text-teal-800 dark:text-teal-300' : 'text-[#0b1426] dark:text-white');
+        return `
+          <div>
+            <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">${k.k}</div>
+            <div class="text-sm sm:text-[15px] font-bold font-mono ${valColor} leading-tight">${k.v}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Plane 1C: Quiet 1-Line Provenance + Expandable 3LoD Governance Drawer
+      const coverFootEl = document.getElementById('rv-cover-foot');
+      if (coverFootEl) {
+        coverFootEl.innerHTML = `
+          <details class="group text-xs">
+            <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-slate-300">
+              <span class="font-semibold text-teal-800 dark:text-teal-300">✓ ${fullBadge}</span>
+              <span class="inline-flex items-center gap-1 font-semibold text-[#0b1426] dark:text-slate-200 hover:text-teal-700 dark:hover:text-teal-300">
+                <span>${rs.govSummaryLbl}</span>
+                <span class="font-mono text-teal-700 dark:text-teal-400">▾</span>
+              </span>
+            </summary>
+            <div class="pt-2.5 mt-2.5 border-t border-dashed border-slate-300 dark:border-slate-700 space-y-2 text-[11px] text-slate-600 dark:text-slate-400">
+              <div>${eeatStamp} · <span class="font-mono">${doc.standards.join(' · ')}</span></div>
+              <div class="grid sm:grid-cols-3 gap-2.5">
+                <div><span class="text-slate-500">${gl.l1}：</span><strong class="text-slate-900 dark:text-slate-100">${doc.l1}</strong></div>
+                <div><span class="text-slate-500">${gl.l2}：</span><strong class="text-slate-900 dark:text-slate-100">${doc.l2}</strong></div>
+                <div><span class="text-slate-500">${gl.l3}：</span><strong class="text-slate-900 dark:text-slate-100">${doc.l3}</strong></div>
+              </div>
+            </div>
+          </details>
+        `;
+      }
+
+      // Plane 2 Header & Archival Colophon Footer inside White A4 Document Sheet
+      const brandLbl = p('博迅受控內控文件 · BROCENT', '博迅受控内控文档 · BROCENT', 'BROCENT CONTROLLED DOCUMENT', '博迅管理文書 · BROCENT');
       const subjLbl = p('文件主題', '文档主题', 'Subject', '文書テーマ');
       const authLbl = p('作者', '作者', 'Author', '著者');
       const authName = p('博迅資深資訊安全與合規顧問團隊', '博迅资深信息安全与合规顾问团队', 'Brocent Senior Cybersecurity & GRC Advisory', '博迅シニアセキュリティ・GRC顧問チーム');
@@ -4026,8 +4191,8 @@
         '本文書の知的財産権は博迅（Brocent）に帰属します。社内ガバナンス整備目的のオンライン閲覧および単一 Word（.docx）申請を許諾しますが、著作権表示・ヘッダー／フッターの削除や商業再配布を禁じます。'
       );
       const docxNote = p(
-        '✓ 下載之 Word（.docx）母版已同步嵌入博迅版權聲明及原生頁眉頁腳（版權、作者、主題、版本號）。',
-        '✓ 下载之 Word（.docx）母版已同步嵌入博迅版权声明及原生页眉页脚（版权、作者、主题、版本号）。',
+        '✓ 交付之 Word（.docx）母版已同步嵌入博迅版權聲明及原生頁眉頁腳（版權、作者、主題、版本號）。',
+        '✓ 交付之 Word（.docx）母版已同步嵌入博迅版权声明及原生页眉页脚（版权、作者、主题、版本号）。',
         '✓ Delivered Word (.docx) masters embed Brocent copyright notices & native headers/footers (Copyright, Author, Subject, Version).',
         '✓ 納品 Word（.docx）には博迅著作権表示・ネイティブヘッダー／フッターが組み込まれています。'
       );
@@ -4036,13 +4201,13 @@
       if (hdrEl) {
         hdrEl.innerHTML = `
           <div class="flex items-center gap-2 min-w-0 flex-1">
-            <span class="font-bold text-zinc-950 dark:text-white tracking-wider shrink-0">${brandLbl}</span>
-            <span class="text-zinc-400 shrink-0">|</span>
-            <span class="truncate"><strong class="hidden sm:inline font-semibold text-zinc-800 dark:text-zinc-200">${subjLbl}：</strong>${doc.id} · ${doc.title}</span>
+            <span class="font-bold text-[#0b1426] dark:text-slate-100 tracking-wider shrink-0">${brandLbl}</span>
+            <span class="text-slate-300 dark:text-slate-600 shrink-0">|</span>
+            <span class="truncate"><strong class="hidden sm:inline font-semibold text-slate-700 dark:text-slate-300">${subjLbl}：</strong>${doc.id} · ${doc.title}</span>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <span class="hidden md:inline">${authLbl}：${authName}</span>
-            <span class="hidden md:inline text-zinc-400">|</span>
+            <span class="hidden md:inline text-slate-300 dark:text-slate-600">|</span>
             <span class="text-teal-700 dark:text-teal-400 font-semibold">${doc.version}</span>
           </div>
         `;
@@ -4050,71 +4215,65 @@
       const ftrEl = document.getElementById('rv-doc-copyright-footer');
       if (ftrEl) {
         ftrEl.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-600 dark:text-zinc-400">
-            <span class="font-semibold text-zinc-900 dark:text-zinc-100">${copyLine}</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-600 dark:text-slate-400">
+            <span class="font-bold text-[#0b1426] dark:text-slate-100 uppercase tracking-wide">${copyLine}</span>
             <span>${authLbl}：${authName} · ${doc.id} (${doc.version})</span>
           </div>
-          <div class="text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
-            <strong class="text-zinc-800 dark:text-zinc-200">${noticeTitle}：</strong>${noticeBody}
+          <div class="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+            <strong class="text-slate-700 dark:text-slate-200">${noticeTitle}：</strong>${noticeBody}
           </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
-            <span class="text-teal-700 dark:text-teal-400">${docxNote}</span>
-            <button type="button" onclick="openChangelogModal()" class="font-semibold text-zinc-900 dark:text-white hover:text-teal-700 dark:hover:text-teal-400 underline underline-offset-2 shrink-0">${p('查看版本變更說明 →', '查看版本变更说明 →', 'View Version Changelog →', '改訂履歴を見る →')}</button>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px]">
+            <span class="text-teal-800 dark:text-teal-400 font-medium">${docxNote}</span>
+            <button type="button" onclick="openChangelogModal()" class="font-semibold text-[#0b1426] dark:text-slate-200 hover:text-teal-700 dark:hover:text-teal-400 underline underline-offset-2 shrink-0">${p('查看版本變更說明 →', '查看版本变更说明 →', 'View Version Changelog →', '改訂履歴を見る →')}</button>
           </div>
         `;
       }
 
-      // 4 KPI Cards
-      document.getElementById('rv-kpis').innerHTML = doc.kpis.map(k => `
-        <div class="surface-card rounded-lg p-3.5">
-          <div class="text-[11px] text-zinc-500">${k.k}</div>
-          <div class="text-sm sm:text-base font-bold text-zinc-950 dark:text-white mt-0.5">${k.v}</div>
-        </div>
-      `).join('');
-
       // Appendices Showcase + Localized Jurisdiction FAQ
       const faqs = getJurisdictionFaqs(jurKey, currentLang);
       document.getElementById('rv-appendices').innerHTML = `
-        <div id="sec-appendices" class="space-y-4">
-          <h2 class="text-lg font-bold text-zinc-950 dark:text-white pb-2 border-b border-zinc-200 dark:border-zinc-800">${t.appSectionTitle}</h2>
+        <div id="sec-appendices" class="space-y-3.5">
+          <h2 class="text-base sm:text-lg font-bold text-[#0b1426] dark:text-white pb-2 border-b border-slate-200 dark:border-slate-800">${t.appSectionTitle}</h2>
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             ${doc.appendices.map(a => `
-              <div onclick="openDownloadModal('${doc.id}')" class="surface-card rounded-lg p-3.5 hover:border-teal-500/60 transition cursor-pointer flex items-start justify-between gap-3">
+              <div onclick="openDownloadModal('${doc.id}')" class="surface-card rounded-lg p-3.5 hover:border-teal-600/60 transition cursor-pointer flex items-start justify-between gap-3 shadow-2xs">
                 <div>
                   <div class="text-[11px] font-mono font-bold text-teal-700 dark:text-teal-400">${a[0]}</div>
-                  <div class="text-xs font-medium text-zinc-900 dark:text-zinc-100 mt-0.5 leading-snug">${a[1]}</div>
+                  <div class="text-xs font-medium text-[#0b1426] dark:text-slate-100 mt-0.5 leading-snug">${a[1]}</div>
                 </div>
-                <span class="text-[10px] px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 shrink-0">DOCX</span>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0">DOCX</span>
               </div>
             `).join('')}
           </div>
-          <p class="text-[11px] text-zinc-500">${t.appLocked}</p>
+          <p class="text-[11px] text-slate-500">${t.appLocked}</p>
         </div>
 
-        <div id="sec-faq" class="space-y-3 pt-6">
-          <div class="flex items-center justify-between gap-2 pb-2 border-b border-zinc-200 dark:border-zinc-800">
-            <h2 class="text-lg font-bold text-zinc-950 dark:text-white">${p('監管與合規常見問答', '监管与合规常见问答', 'Regulatory & Compliance FAQ', '規制・コンプライアンス FAQ')}</h2>
+        <div id="sec-faq" class="space-y-3 pt-5">
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
+            <h2 class="text-base sm:text-lg font-bold text-[#0b1426] dark:text-white">${p('監管與合規常見問答', '监管与合规常见问答', 'Regulatory & Compliance FAQ', '規制・コンプライアンス FAQ')}</h2>
           </div>
           <div class="space-y-2.5">
             ${faqs.map((f, i) => `
-              <details ${i === 0 ? 'open' : ''} class="surface-card rounded-lg p-4 text-xs">
-                <summary class="cursor-pointer font-semibold text-zinc-950 dark:text-white leading-snug">${f.q}</summary>
-                <p class="mt-2.5 pt-2.5 border-t border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 leading-relaxed">${f.a}</p>
+              <details ${i === 0 ? 'open' : ''} class="surface-card rounded-lg p-4 text-xs shadow-2xs">
+                <summary class="cursor-pointer font-semibold text-[#0b1426] dark:text-white leading-snug">${f.q}</summary>
+                <p class="mt-2.5 pt-2.5 border-t border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 leading-relaxed">${f.a}</p>
               </details>
             `).join('')}
           </div>
         </div>
       `;
 
-      // Contextual CTA Banner
+      // Plane 3: Official Report Central Executive Navy Conversion Band (.rc-cta)
+      const ctaEyebrow = p('單篇母版授權交付 · 博迅合規顧問', '单篇母版授权交付 · 博迅合规顾问', 'SINGLE-DOCUMENT MASTER DELIVERY · BROCENT GRC ADVISORY', '単一マスタ提供 · 博迅コンプライアンス顧問');
       document.getElementById('rv-cta-banner').innerHTML = `
-        <div class="space-y-1.5">
-          <h3 class="text-base sm:text-lg font-semibold text-white">${t.ctaTitle}</h3>
-          <p class="text-xs text-zinc-400 leading-relaxed">${t.ctaDesc}</p>
+        <div class="space-y-2">
+          <div class="text-[10px] sm:text-[11px] font-mono font-bold tracking-[0.14em] uppercase text-teal-300">${ctaEyebrow}</div>
+          <h3 class="text-base sm:text-xl font-bold text-white leading-snug">${t.ctaTitle}</h3>
+          <p class="text-xs sm:text-sm text-[#b9c4da] leading-relaxed max-w-3xl">${t.ctaDesc}</p>
         </div>
-        <div class="flex flex-wrap gap-2.5">
-          <button onclick="openDownloadModal('${doc.id}')" class="h-9 px-4 rounded text-xs font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition">${t.ctaBtn1}</button>
-          <button onclick="openDownloadModal('BESPOKE-CUSTOM')" class="h-9 px-4 rounded text-xs font-medium border border-zinc-600 text-white hover:border-zinc-400 transition">${t.ctaBtn2}</button>
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <button onclick="openDownloadModal('${doc.id}')" class="h-10 px-5 rounded-md text-xs sm:text-[13px] font-semibold bg-white text-[#0b1426] hover:bg-slate-100 transition shadow-sm">${t.ctaBtn1}</button>
+          <button onclick="openDownloadModal('BESPOKE-CUSTOM')" class="h-10 px-5 rounded-md text-xs sm:text-[13px] font-semibold border border-white/35 text-white hover:border-white hover:bg-white/5 transition">${t.ctaBtn2}</button>
         </div>
       `;
 
@@ -4248,12 +4407,13 @@
       const mobSearchWrap = document.getElementById('rv-mobile-search-wrap');
       const mobSearchStatus = document.getElementById('rv-mobile-search-status');
       const mobOverviewBar = document.getElementById('rv-mobile-overview-bar');
+      const coverCardEl = document.getElementById('rv-cover-card');
       const mastheadEl = document.getElementById('rv-masthead');
       const kpisEl = document.getElementById('rv-kpis');
       const appEl = document.getElementById('rv-appendices');
       art.style.setProperty('--reader-font-size', readerFontSize + 'px');
 
-      // Manage Mobile Header Clutter: Auto-compact Masthead + KPIs on Chapter 2..N in Paginated Mode
+      // Manage Mobile Header Clutter: Auto-compact Unified Ledger Cover on Chapter 2..N in Paginated Mode
       const compactMobileHeader = nativeMode && readerViewMode === 'paginated' && activeChapterIdx > 0;
       if (mobOverviewBar) {
         if (compactMobileHeader) {
@@ -4261,10 +4421,10 @@
           mobOverviewBar.classList.add('flex');
           mobOverviewBar.innerHTML = `
             <div class="flex items-center gap-2 min-w-0">
-              <span class="px-1.5 py-0.5 font-mono text-[10px] font-bold rounded bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 shrink-0">${doc.id}</span>
-              <span class="truncate font-medium text-zinc-800 dark:text-zinc-200">${doc.title}</span>
+              <span class="px-1.5 py-0.5 font-mono text-[10px] font-bold rounded bg-[#0b1426] text-white dark:bg-white dark:text-slate-950 shrink-0">${doc.id}</span>
+              <span class="truncate font-semibold text-[#0b1426] dark:text-slate-100">${doc.title}</span>
             </div>
-            <button type="button" onclick="toggleMobileOverview()" class="shrink-0 px-2 py-1 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-[11px] font-semibold text-teal-700 dark:text-teal-300">
+            <button type="button" onclick="toggleMobileOverview()" class="shrink-0 px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-semibold text-teal-800 dark:text-teal-300">
               ${mobileOverviewExpanded ? rs.hideOverview : rs.showOverview}
             </button>
           `;
@@ -4273,15 +4433,18 @@
           mobOverviewBar.classList.remove('flex');
         }
       }
+      const hideCoverOnMob = compactMobileHeader && !mobileOverviewExpanded;
+      if (coverCardEl) {
+        coverCardEl.classList.toggle('hidden', hideCoverOnMob);
+        coverCardEl.classList.toggle('lg:block', hideCoverOnMob);
+      }
       if (mastheadEl) {
-        const hideOnMob = compactMobileHeader && !mobileOverviewExpanded;
-        mastheadEl.classList.toggle('hidden', hideOnMob);
-        mastheadEl.classList.toggle('lg:block', hideOnMob);
+        mastheadEl.classList.toggle('hidden', hideCoverOnMob);
+        mastheadEl.classList.toggle('lg:block', hideCoverOnMob);
       }
       if (kpisEl) {
-        const hideOnMob = compactMobileHeader && !mobileOverviewExpanded;
-        kpisEl.classList.toggle('hidden', hideOnMob);
-        kpisEl.classList.toggle('lg:grid', hideOnMob);
+        kpisEl.classList.toggle('hidden', hideCoverOnMob);
+        kpisEl.classList.toggle('lg:grid', hideCoverOnMob);
       }
 
       // NON-NATIVE LOCALE -> STRUCTURED TARGET-LANGUAGE EXECUTIVE COMPLIANCE BRIEF
@@ -4533,27 +4696,46 @@
           `;
       }
 
-      // 3. Render Wide Article Content + Mobile Wide-Table Swipe Hints
+      // 3. Render Wide Article Content + Chapter Kicker + Explicit Notice Blocks + Table Swipe Hints
       let bodyHtml = '';
       if (readerViewMode === 'all') {
-        const list = q ? matchingIndices.map(i => chapters[i]) : chapters;
-        bodyHtml = list.length ? list.map(c => c.html).join('<hr class="my-8 border-zinc-200 dark:border-zinc-800" />') : `<p class="text-center py-8 text-zinc-500">${rs.noSearchHit}</p>`;
+        const list = q ? matchingIndices.map(i => ({ ch: chapters[i], idx: i })) : chapters.map((ch, idx) => ({ ch, idx }));
+        bodyHtml = list.length
+          ? list.map(({ ch, idx }) => {
+              const num = String(idx + 1).padStart(2, '0');
+              const tot = String(chapters.length).padStart(2, '0');
+              const kicker = `<div class="editorial-ch-kicker">${p(`第 ${num} / ${tot} 章`, `第 ${num} / ${tot} 章`, `CHAPTER ${num} OF ${tot}`, `第 ${num} / ${tot} 章`)}</div>`;
+              return kicker + ch.html;
+            }).join('<hr class="my-9 border-slate-200 dark:border-slate-800" />')
+          : `<p class="text-center py-8 text-slate-500">${rs.noSearchHit}</p>`;
       } else {
-        bodyHtml = chapters[activeChapterIdx].html;
+        const num = String(activeChapterIdx + 1).padStart(2, '0');
+        const tot = String(chapters.length).padStart(2, '0');
+        const kicker = `<div class="editorial-ch-kicker">${p(`第 ${num} / ${tot} 章`, `第 ${num} / ${tot} 章`, `CHAPTER ${num} OF ${tot}`, `第 ${num} / ${tot} 章`)}</div>`;
+        bodyHtml = kicker + chapters[activeChapterIdx].html;
       }
       art.innerHTML = highlightHtml(bodyHtml, inDocQuery);
+      art.querySelectorAll('p').forEach(pEl => {
+        const txt = (pEl.textContent || '').trim();
+        if (/^(Warning|Critical|Caution|警告|重要警告|法定紅線|法定红线|嚴禁|严禁)\s*[:：]/i.test(txt)) {
+          pEl.classList.add('doc-notice-warn');
+        } else if (/^(Note|Important|Tip|Key Rule|注意|重要提示|重要|提示|合規要點|合规要点)\s*[:：]/i.test(txt)) {
+          pEl.classList.add('doc-notice');
+        }
+      });
       art.querySelectorAll('.editorial-table-wrap').forEach(tw => {
         const cols = Number(tw.getAttribute('data-cols') || 0);
         const colCount = cols || (tw.querySelector('tr') ? tw.querySelector('tr').children.length : 0);
+        if (colCount > 0) tw.setAttribute('data-cols', String(colCount));
         if (colCount >= 3) {
           const hint = document.createElement('div');
-          hint.className = 'sm:hidden text-[11px] font-mono text-zinc-500 dark:text-zinc-400 flex items-center gap-1.5 mt-2 -mb-1';
+          hint.className = 'sm:hidden text-[11px] font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-2 -mb-1';
           hint.textContent = rs.tableSwipeHint;
           tw.parentNode.insertBefore(hint, tw);
         }
       });
 
-      // 4. Render Bottom Chapter Prev / Next Pagination Controls (Zero Empty Mobile Spacer + High-Contrast Next Card)
+      // 4. Render Bottom Chapter Prev / Next Pagination Controls (Crisp Elevated Cards on Canvas)
       if (chPager) {
         if (readerViewMode === 'paginated' && chapters.length > 1) {
           const prevCh = activeChapterIdx > 0 ? chapters[activeChapterIdx - 1] : null;
@@ -4561,20 +4743,20 @@
           chPager.classList.remove('hidden');
           chPager.innerHTML = `
             ${prevCh
-              ? `<button type="button" onclick="selectChapter(${activeChapterIdx - 1})" class="surface-card rounded-xl p-4 text-left hover:border-teal-500/60 active:scale-[0.99] transition flex items-center justify-between gap-3">
+              ? `<button type="button" onclick="selectChapter(${activeChapterIdx - 1})" class="surface-card rounded-xl p-4 text-left border-l-4 border-l-slate-400 dark:border-l-slate-600 hover:border-teal-600/60 shadow-xs active:scale-[0.99] transition flex items-center justify-between gap-3">
                   <div class="min-w-0">
-                    <div class="text-[11px] font-mono font-semibold text-teal-700 dark:text-teal-400">← ${rs.prevCh} (${activeChapterIdx}/${chapters.length})</div>
-                    <div class="text-xs sm:text-sm font-semibold text-zinc-950 dark:text-white mt-1 line-clamp-1">${prevCh.title}</div>
+                    <div class="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400">← ${rs.prevCh} (${activeChapterIdx}/${chapters.length})</div>
+                    <div class="text-xs sm:text-sm font-semibold text-[#0b1426] dark:text-white mt-1 line-clamp-1">${prevCh.title}</div>
                   </div>
                 </button>`
               : '<div class="hidden sm:block"></div>'}
             ${nextCh
-              ? `<button type="button" onclick="selectChapter(${activeChapterIdx + 1})" class="rounded-xl p-4 text-left sm:text-right border-2 border-teal-600/45 dark:border-teal-400/45 bg-teal-50/40 dark:bg-teal-950/20 hover:border-teal-500 active:scale-[0.99] transition flex items-center justify-between sm:justify-end gap-3">
+              ? `<button type="button" onclick="selectChapter(${activeChapterIdx + 1})" class="surface-card rounded-xl p-4 text-left sm:text-right border-l-4 sm:border-l-1 sm:border-r-4 border-l-teal-600 sm:border-r-teal-600 dark:border-l-teal-400 dark:sm:border-r-teal-400 shadow-sm hover:border-teal-600 active:scale-[0.99] transition flex items-center justify-between sm:justify-end gap-3">
                   <div class="min-w-0 flex-1">
                     <div class="text-[11px] font-mono font-bold text-teal-700 dark:text-teal-300">${rs.nextCh} (${activeChapterIdx + 2}/${chapters.length}) →</div>
-                    <div class="text-xs sm:text-sm font-bold text-zinc-950 dark:text-white mt-1 line-clamp-1">${nextCh.title}</div>
+                    <div class="text-xs sm:text-sm font-bold text-[#0b1426] dark:text-white mt-1 line-clamp-1">${nextCh.title}</div>
                   </div>
-                  <span class="sm:hidden w-8 h-8 rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 inline-flex items-center justify-center text-sm font-bold shrink-0">→</span>
+                  <span class="w-8 h-8 rounded-full bg-[#0b1426] text-white dark:bg-teal-400 dark:text-slate-950 inline-flex items-center justify-center text-sm font-bold shrink-0">→</span>
                 </button>`
               : '<div class="hidden sm:block"></div>'}
           `;
@@ -4715,10 +4897,32 @@
       renderJurPanel();
     }
 
+    function toggleMobileReaderTools(forceState) {
+      const panel = document.getElementById('rv-mob-tools-panel');
+      const btn = document.getElementById('rv-mob-tools-btn');
+      if (!panel) return;
+      const willOpen = typeof forceState === 'boolean' ? forceState : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !willOpen);
+      if (btn) {
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        btn.classList.toggle('border-teal-600', willOpen);
+      }
+      if (willOpen) {
+        const inp = document.getElementById('rv-mobile-search');
+        if (inp && !inp.classList.contains('hidden')) setTimeout(() => inp.focus(), 40);
+      }
+    }
+
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('brocent-preview-theme', isDark ? 'dark' : 'light'); } catch (e) {}
       document.getElementById('theme-icon').textContent = isDark ? '☀' : '☾';
     }
+    try {
+      const initDark = document.documentElement.classList.contains('dark');
+      const ti = document.getElementById('theme-icon');
+      if (ti) ti.textContent = initDark ? '☀' : '☾';
+    } catch (e) {}
 
     function openDownloadModal(code) {
       const t = UI[currentLang];
