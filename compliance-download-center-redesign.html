@@ -703,7 +703,7 @@
     <!-- =================================================================== -->
     <div id="resources-channel-dock-wrap" class="sticky top-14 sm:top-16 z-30 border-b border-slate-200/90 dark:border-slate-800 bg-slate-100/95 dark:bg-[#0b101b]/95 backdrop-blur-md shadow-sm">
       <div class="max-w-7xl mx-auto px-3.5 sm:px-6 py-2 sm:py-2.5">
-        <div id="resources-channel-dock" role="tablist" aria-label="Resources Channels" class="flex lg:grid lg:grid-cols-5 gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar snap-x"></div>
+        <div id="resources-channel-dock" role="tablist" aria-label="Resources Channels" class="flex lg:grid lg:grid-cols-4 gap-2 sm:gap-2.5 overflow-x-auto no-scrollbar snap-x"></div>
       </div>
     </div>
 
@@ -787,7 +787,8 @@
     <!-- =================================================================== -->
     <!-- CHANNEL PANEL 5: WEBINARS & VIDEO BRIEFINGS                         -->
     <!-- =================================================================== -->
-    <div id="panel-tab-webinars" role="tabpanel" class="hidden py-10 sm:py-14">
+    <!-- Webinars channel hidden (no real webinar content yet); panel retained for future use -->
+    <div id="panel-tab-webinars" role="tabpanel" class="hidden py-10 sm:py-14" aria-hidden="true">
       <div class="max-w-7xl mx-auto px-4 sm:px-6" id="webinars-channel-container"></div>
     </div>
 
@@ -1110,7 +1111,7 @@
     const UI = {
       'zh-tw': {
         pageTitle: '博迅下載中心與亞太資訊保安內控文件庫',
-        nav_mit: '管理型IT外判', nav_pricing: '價格', nav_services: '服務', nav_regions: '地區', nav_company: '公司', nav_resources: '資源', nav_cta: '免費索取報價',
+        nav_mit: 'IT外判', nav_pricing: '價格', nav_services: '服務', nav_regions: '地區', nav_company: '公司', nav_resources: '資源', nav_cta: '免費索取報價',
         tab_research: '研究報告', tab_insights: '文章', tab_downloads: '下載', tab_tools: '工具', tab_webinars: '研討會',
         preview_badge: '140 份真實審計原稿・全球 9 大法域合規庫・支援線上分章閱讀',
         hero_eyebrow: '下載中心與亞太資訊保安內控文件庫',
@@ -1404,13 +1405,13 @@
           title: '服务协议、产品手册、合规指南与公司简介',
           filters: [['all', '全部（6）'], ['agreement', '服务协议'], ['brochure', '手册与公司简介'], ['guide', '合规指南与案例']],
           msaBadge: '服务协议', msaDraft: '草案 v0.3', msaLangs: '简体・繁体・英文・日文',
-          msaTitle: '托管 IT 服务协议（标准条款）',
+          msaTitle: '管理型 IT 服务协议（标准条款）',
           msaDesc: '签约前先完整审阅标准商业条款：服务范围、SLA 服务等级与违约抵扣、费用与付款条款、合约期与终止条件、数据保护及责任上限。',
           msaRead: '在线阅读条款 →', msaDl: '下载 PDF 版本',
           cards: [
             { cat: 'brochure', tag: '服务手册', meta: '14 页・PDF', title: '按需工时券支持服务手册', desc: '覆盖全球 100 多个国家与地区的弹性 IT 支持模式：批量采购工程师工时券，随时调度现场一线／二线桌面及网络工程师，背后由 7×24 全球技术支持中心保障。', code: 'TOKEN-BROCHURE' },
             { cat: 'guide', tag: '免费模板', meta: '16 页・PDF', title: '亚太区网络安全事件响应速查手册', desc: '跨区域监管通报速查手册，涵盖香港 PDPO、中国内地个保法、日本 APPI 及新加坡 PDPA 的法定通报时限与关键检核点。', code: 'APAC-IR-OVERVIEW' },
-            { cat: 'brochure', tag: '公司简介', meta: '25 页・PDF', title: '博迅 2026 公司简介（中文及英文版）', desc: '全面介绍博迅覆盖亚太区的端到端托管 IT、多语言 7×24 服务台、网络基建、信息安全及云端托管服务能力。', code: 'PROFILE-2026' },
+            { cat: 'brochure', tag: '公司简介', meta: '25 页・PDF', title: '博迅 2026 公司简介（中文及英文版）', desc: '全面介绍博迅覆盖亚太区的端到端 IT 外包、多语言 7×24 服务台、网络基建、信息安全及云端托管服务能力。', code: 'PROFILE-2026' },
             { cat: 'guide', tag: '免费指南', meta: '28 页・PDF', title: '2026 中国云端合规实务指南', desc: '专为跨国企业 IT 团队撰写的中国云端落地指南，涵盖个保法、等保 2.0、网安法及阿里云、腾讯云与 AWS 中国区合规配置要点。', code: 'CN-CLOUD-2026' },
             { cat: 'guide', tag: '客户实绩', meta: '48 页・PDF', title: '全球现场 IT 服务客户案例与能力集', desc: '收录金融、零售与跨国企业的匿名真实项目案例，涵盖 68 个以上国家的桌面派单、门店部署、Ekahau 无线勘测与合规资产处置。', code: 'CLIENT-REFS', span: true }
           ],
@@ -3871,11 +3872,11 @@
         },
         {
           step: '04',
-          tag: pL('日常託管執行', '日常托管执行', '24/7 MANAGED EXECUTION', '24時間365日運用定着'),
+          tag: pL('日常運維', '日常运维', '24/7 MANAGED EXECUTION', '24時間365日運用定着'),
           title: pL('7×24 雙語服務台與工時券運維', '7×24 双语服务台与工时券运维', '24/7 Managed IT & Elastic Token Ops', '24時間多言語デスク・トークン運用'),
           priceText: pL('標準 MSA 透明簽約', '标准 MSA 透明签约', 'Transparent MSA Terms', '標準MSA事前公開'),
           desc: pL('將 34 份制度與 43 篇員工 SOP 交由博迅工程團隊按 SLA 日常落地執行。', '将 34 份制度与 43 篇员工 SOP 交由博迅工程团队按 SLA 日常落地执行。', 'Hand over daily execution of all 34 policies and 43 employee SOPs to Brocent engineers under SLA.', '34規程と43手順書の日常運用を博迅のエンジニアがSLAに基づき実行。'),
-          cta: pL('了解管理型 IT 外包 →', '了解管理型 IT 外包 →', 'Explore Managed IT →', 'マネージドIT詳細 →'),
+          cta: pL('了解 IT 外判服務 →', '了解管理型 IT 外包 →', 'Explore Managed IT →', 'マネージドIT詳細 →'),
           href: lp('/services/managed-services')
         }
       ];
@@ -3884,7 +3885,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-300/80 dark:border-slate-800">
           <div class="inline-flex items-center gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
             <span class="px-2.5 py-0.5 rounded font-mono font-bold bg-[#0b1426] text-white dark:bg-teal-400 dark:text-slate-950">${pL('第二部分 · 02/03', '第二部分 · 02/03', 'SECTION 02 / 03', 'セクション 02/03')}</span>
-            <span>${pL('從「免費文檔模板」到「合規落地與託管執行」的四步商務配套閉環', '从“免费文档模板”到“合规落地与托管执行”的四步商务配套闭环', '4-STAGE COMMERCIAL CLOSED LOOP: FROM TEMPLATES TO AUDIT & 24/7 EXECUTION', '無料テンプレートから現地監査・24時間運用定着までの4段階ビジネス閉ループ')}</span>
+            <span>${pL('從「免費文檔模板」到「合規落地與持續運維」的四步商務配套閉環', '从“免费文档模板”到“合规落地与持续运维”的四步商务配套闭环', '4-STAGE COMMERCIAL CLOSED LOOP: FROM TEMPLATES TO AUDIT & 24/7 EXECUTION', '無料テンプレートから現地監査・24時間運用定着までの4段階ビジネス閉ループ')}</span>
           </div>
           <a href="#general-downloads" class="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline">${pL('跳至商務協議與手冊下載 ↓', '跳至商务协议与手册下载 ↓', 'Jump to Agreements & Brochures ↓', 'サービス規約・資料一覧へ ↓')}</a>
         </div>
@@ -6108,18 +6109,6 @@
           iconWrapIdle: 'bg-amber-500/10 text-amber-700 dark:text-amber-300',
           badgeCls: 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/30',
           svg: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16M8 4v6m8 4v6"/></svg>'
-        },
-        {
-          id: 'tab-webinars',
-          num: '05',
-          title: p('研討會', '研讨会', 'Webinars', 'ウェビナー'),
-          sub: p('高管架構與安全實景簡報', '高管架构与安全实景简报', 'CISO & vCIO Briefings', '経営層向け映像解説'),
-          badge: p('實景回放', '实景回放', 'On-Demand', 'オンデマンド'),
-          accentBar: 'bg-rose-600 dark:bg-rose-400',
-          iconWrapAct: 'bg-rose-600 text-white shadow-sm',
-          iconWrapIdle: 'bg-rose-500/10 text-rose-700 dark:text-rose-300',
-          badgeCls: 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border-rose-500/25',
-          svg: '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M10 9.5l5 2.5-5 2.5v-5z"/></svg>'
         }
       ];
 
@@ -6285,8 +6274,8 @@
             code: '04',
             border: 'border-t-indigo-500',
             accent: 'text-indigo-600 dark:text-indigo-400',
-            title: p('託管 IT SLA 與彈性工時券成本集群', '托管 IT SLA 与弹性工时券成本集群', 'Managed IT SLA & Elastic Token Cluster', 'マネージドIT・コスト最適化群'),
-            desc: p('量化對比自建 IT 編制與博迅彈性工時券、7×24 服務台外包 TCO。', '量化对比自建 IT 编制与博迅弹性工时券、7×24 服务台外包 TCO。', 'Models in-house FTE overhead vs elastic engineering tokens & 24/7 helpdesk SLA.', '自社専任採用とトークン型運用・24時間デスクのTCO比較。'),
+            title: p('IT 外判 SLA 與彈性工時券成本集群', 'IT 外包 SLA 与弹性工时券成本集群', 'Managed IT SLA & Elastic Token Cluster', 'マネージドIT・コスト最適化群'),
+            desc: p('量化對比自建 IT 編制與博迅彈性工時券、7×24 服務台外判 TCO。', '量化对比自建 IT 编制与博迅弹性工时券、7×24 服务台外包 TCO。', 'Models in-house FTE overhead vs elastic engineering tokens & 24/7 helpdesk SLA.', '自社専任採用とトークン型運用・24時間デスクのTCO比較。'),
             docId: 'IT-SOP-SD-INC-STD',
             docLbl: p('P1 故障上報 SOP 手冊', 'P1 故障上报 SOP 手册', 'P1 Escalation SOP Manual', 'P1障害エスカレーションSOP'),
             moneyPath: '/services/token-service',
@@ -6302,7 +6291,7 @@
               <div class="lg:col-span-7 space-y-3">
                 <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">${p('頻道·02 · 主題集群', '频道·02 · 主题集群', 'CH·02 · TOPIC CLUSTERS', 'CH·02 · テーマ群')}</div>
                 <h2 class="text-xl sm:text-2xl font-bold text-[#0b1426] dark:text-white">${p('從一篇專欄，找到對應的制度範本與服務', '从一篇专栏，找到对应的制度模板与服务', 'From one article to the matching template and service', '1本の記事から、対応するテンプレートとサービスへ')}</h2>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${p('不再讓技術文章與下載模板各自孤立：每一組主題集群均向對應的合規文庫注入高意圖內鏈，並將閱讀後的企業決策者精準導流至博迅對應的審計、駐場與託管服務商業頁。', '不再让技术文章与下载模板各自孤立：每一组主题集群均向对应的合规文库注入高意图内链，并将阅读后的企业决策者精准导流至博迅对应的审计、驻场与托管服务商业页。', 'Eliminating content silos: every topic cluster feeds high-intent readers into matching compliance templates and routes decision-makers straight to Brocent audit and managed service money pages.', '記事とテンプレートの分断を解消し、各トピック群から該当規程・SOPおよび商用サービスページへ直結。')}</p>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${p('不再讓技術文章與下載模板各自孤立：每一組主題集群均向對應的合規文庫注入高意圖內鏈，並將閱讀後的企業決策者精準導流至博迅對應的審計、駐場與IT 外判服務頁。', '不再让技术文章与下载模板各自孤立：每一组主题集群均向对应的合规文库注入高意图内链，并将阅读后的企业决策者精准导流至博迅对应的审计、驻场与IT 外包服务页。', 'Eliminating content silos: every topic cluster feeds high-intent readers into matching compliance templates and routes decision-makers straight to Brocent audit and managed service money pages.', '記事とテンプレートの分断を解消し、各トピック群から該当規程・SOPおよび商用サービスページへ直結。')}</p>
               </div>
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -6348,7 +6337,7 @@
           },
           {
             badge: p('8 大選型維度評分', '8 大选型维度评分', '8-CRITERIA SCORECARD', '8基準ベンダー評価表'),
-            title: p('跨國企業 IT 外包商（MSP）選型量化評分卡', '跨国企业 IT 外包商（MSP）选型量化评分卡', '8-Criteria Enterprise MSP Selection & SLA Evaluation Scorecard', 'マルチカントリーMSP選定・SLA比較8項目スコアカード'),
+            title: p('跨國企業 IT 外判商（MSP）選型量化評分卡', '跨国企业 IT 外包商（MSP）选型量化评分卡', '8-Criteria Enterprise MSP Selection & SLA Evaluation Scorecard', 'マルチカントリーMSP選定・SLA比較8項目スコアカード'),
             desc: p('從跨城市自有工程師覆蓋、雙語 SLA 響應、資訊保安認證到合約退出透明度逐項打分對比。', '从跨城市自有工程师覆盖、双语 SLA 响应、信息安全认证到合同退出透明度逐项打分对比。', 'Benchmark prospective IT providers across multi-city coverage, bilingual SLAs, ISO governance, and MSA exit clarity.', '複数都市カバー率、多言語SLA、セキュリティ統制、契約透明性を定量比較。'),
             href: getLiveSiteUrl('/msp-selection-scorecard'),
             cta: p('使用 MSP 選型評分卡 →', '使用 MSP 选型评分卡 →', 'Launch MSP Scorecard →', 'MSP選定スコアカード →'),
@@ -6546,7 +6535,7 @@
           crossIds = ['POL-DSP-003', 'POL-DSP-004', 'IT-SOP-EMG-LEAK-STD', 'IT-SOP-SEC-LABEL-STD'];
           serviceLinks = [
             { path: '/pricing/microsoft-365-security-audit', tag: p('防外洩與權限審計', '防外泄与权限审计', 'DLP & Sharing Audit', 'DLP・外部共有監査'), title: p('M365 外部共享、敏感標籤與隱藏規則審計', 'M365 外部共享、敏感标签与隐藏规则审计', 'M365 External Sharing, Purview DLP & Inbox Audit', 'M365外部共有・秘密度ラベル実機診断') },
-            { path: '/industries/financial-services', tag: p('金融行業合規運維', '金融行业合规运维', 'Regulated Banking IT', '金融業界向けIT運用'), title: p('受規管金融機構雙語合規 IT 託管專頁', '受规管金融机构双语合规 IT 托管专页', 'Financial Services Regulated IT Operations', '規制対象金融機関向けマネージドIT') }
+            { path: '/industries/financial-services', tag: p('金融行業合規運維', '金融行业合规运维', 'Regulated Banking IT', '金融業界向けIT運用'), title: p('受規管金融機構雙語合規 IT 外判專頁', '受规管金融机构双语合规 IT 外包专页', 'Financial Services Regulated IT Operations', '規制対象金融機関向けマネージドIT') }
           ];
         } else {
           // IRP, COMP, DISC, TTX
@@ -6581,7 +6570,7 @@
           crossIds = [`PB-${J}-002`, `IRP-${J}-001`, 'IT-SOP-NET-WIFI-STD', 'IT-SOP-NET-VPN-STD'];
           serviceLinks = [
             { path: '/pricing/network-server-maintenance', tag: p('核心網絡與分段建設', '核心网络与分段建设', 'Network & Segmentation', 'NW構築・セグメント分離'), title: p('跨國辦公室與工廠網絡架構、防火牆分段與無線覆蓋', '跨国办公室与工厂网络架构、防火墙分段与无线覆盖', 'Enterprise Network Segmentation, Firewall & Wi-Fi', '拠点ネットワーク分離・FW・無線LAN構築') },
-            { path: '/services/cloud-solutions', tag: p('機房與混合雲運維', '机房与混合云运维', 'Datacentre & Hybrid Cloud', 'データセンター・クラウド'), title: p('企業核心機房、混合雲架構與補丁變更託管', '企业核心机房、混合云架构与补丁变更托管', 'Managed Datacentre, Cloud & Patch Operations', 'データセンター・クラウド基盤・パッチ運用') }
+            { path: '/services/cloud-solutions', tag: p('機房與混合雲運維', '机房与混合云运维', 'Datacentre & Hybrid Cloud', 'データセンター・クラウド'), title: p('企業核心機房、混合雲架構與補丁變更管理', '企业核心机房、混合云架构与补丁变更管理', 'Managed Datacentre, Cloud & Patch Operations', 'データセンター・クラウド基盤・パッチ運用') }
           ];
         } else if (docId.startsWith('POL-DSP-')) {
           crossIds = [`PB-${J}-003`, `COMP-${J}-001`, 'IT-SOP-SEC-LABEL-STD', 'IT-SOP-M365-EXT-STD'];
@@ -6599,7 +6588,7 @@
           // POL-GOV, POL-SDC, POL-TPP
           crossIds = [`COMP-${J}-001`, `IRP-${J}-001`, 'IT-SOP-SEC-PHISH-STD', 'IT-SOP-SD-REQ-STD'];
           serviceLinks = [
-            { path: '/services/managed-services', tag: p('全託管 IT 治理落地', '全托管 IT 治理落地', 'Managed IT Governance', 'マネージドIT統制運用'), title: p('亞太跨國企業管理型 IT 外包與年度合規陪跑', '亚太跨国企业管理型 IT 外包与年度合规陪跑', 'APAC Managed IT Services & Continuous Governance', 'APACマネージドIT＆継続的ガバナンス運用') },
+            { path: '/services/managed-services', tag: p('IT 治理落地', 'IT 治理落地', 'Managed IT Governance', 'マネージドIT統制運用'), title: p('亞太跨國企業 IT 外判與年度合規陪跑', '亚太跨国企业管理型 IT 外包与年度合规陪跑', 'APAC Managed IT Services & Continuous Governance', 'APACマネージドIT＆継続的ガバナンス運用') },
             { path: '/services/token-service', tag: p('彈性顧問與工程工時', '弹性顾问与工程工时', 'Elastic Engineering Tokens', '弾力型エンジニアトークン'), title: p('按需調用博迅資訊保安顧問與駐場工程師工時券方案', '按需调用博迅安全顾问与驻场工程师工时券方案', 'On-Demand Security & Field Engineering Token Pack', 'オンデマンド技術・セキュリティ支援トークン') }
           ];
         }
@@ -6620,7 +6609,7 @@
         } else if (docId.includes('MOB-') || docId.includes('LIFE-')) {
           crossIds = ['POL-AEP-003', 'POL-AEP-001', 'POL-TPP-002', `PB-${J}-003`];
           serviceLinks = [
-            { path: '/services/mdm-byod', tag: p('Intune 移動設備管理', 'Intune 移动设备管理', 'Intune MDM & BYOD', 'Intune MDM・BYOD'), title: p('手機與筆電 Company Portal 自動化合規註冊託管', '手机与笔电 Company Portal 自动化合规注册托管', 'Managed Intune Company Portal & BYOD Enrollment', 'Company Portal自動登録・MDM運用代行') },
+            { path: '/services/mdm-byod', tag: p('Intune 移動設備管理', 'Intune 移动设备管理', 'Intune MDM & BYOD', 'Intune MDM・BYOD'), title: p('手機與筆電 Company Portal 自動化合規註冊管理', '手机与笔电 Company Portal 自动化合规注册管理', 'Managed Intune Company Portal & BYOD Enrollment', 'Company Portal自動登録・MDM運用代行') },
             { path: '/services/onboarding', tag: p('入離職 Day-1 零等待', '入离职 Day-1 零等待', 'Day-1 Onboarding & Asset Ops', '入退社端末キッティング'), title: p('跨國新員工入職設備預裝、換機遷移與離職回收', '跨国新员工入职设备预装、换机迁移与离职回收', 'Turnkey Employee Onboarding, PC Refresh & Offboarding', '新入社員Day-1端末準備・PC更改・退職回収') }
           ];
         } else if (docId.includes('EMG-')) {
@@ -6802,7 +6791,8 @@
       if (activeDocId) {
         exitReader(true);
       }
-      const tabMatch = h.match(/^#(tab-(?:research|insights|downloads|tools|webinars))$/);
+      if (h === '#tab-webinars') { selectHubChannel('tab-research', true); return; } // Webinars hidden until real content exists
+      const tabMatch = h.match(/^#(tab-(?:research|insights|downloads|tools))$/);
       if (tabMatch) {
         selectHubChannel(tabMatch[1], true);
       }
