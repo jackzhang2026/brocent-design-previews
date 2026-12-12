@@ -405,12 +405,13 @@
             </div>
           </div>
 
-          <!-- Editorial Human Workplace Photo + Sleek Glass Proof Strip -->
+          <!-- Editorial Human Workplace Photo + Below-Photo Swiss KPI Ledger Strip (Zero Image Occlusion) -->
           <div class="lg:col-span-5 panel-fade-in">
-            <div class="group relative rounded-2xl overflow-hidden border border-zinc-200/90 dark:border-zinc-800 shadow-xl">
-              <img src="./assets/images/hero-apac-it-team.jpg" alt="Brocent APAC Enterprise IT Advisory Team" class="w-full h-48 sm:h-72 object-cover img-zoom-hover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/88 via-zinc-950/25 to-transparent"></div>
-              <div class="absolute bottom-2.5 sm:bottom-3 inset-x-2.5 sm:inset-x-3 grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2" id="hero-stats"></div>
+            <div class="group rounded-2xl overflow-hidden border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/95 shadow-lg">
+              <div class="aspect-[16/10] overflow-hidden bg-zinc-100 dark:bg-zinc-900">
+                <img src="./assets/images/hero-apac-it-team.jpg" alt="Brocent APAC Enterprise IT Advisory Team" class="w-full h-full object-cover object-center img-zoom-hover" />
+              </div>
+              <div class="grid grid-cols-4 divide-x divide-zinc-200/90 dark:divide-zinc-800 border-t border-zinc-200/90 dark:border-zinc-800" id="hero-stats"></div>
             </div>
           </div>
         </div>
@@ -2515,18 +2516,18 @@
       document.getElementById('f-role').innerHTML = t.modal.roles.map(r => `<option value="${r}">${r}</option>`).join('');
       document.getElementById('f-custom-label').innerHTML = t.modal.customCheck.replace('{PRICE}', `<strong class="font-mono js-price" data-hkd="38000">${formatFromHkd(38000, currentCurrency)}</strong>`);
 
-      // 2. Hero Stats (Frosted Glass Overlay on Real Editorial Photo)
+      // 2. Hero Stats (Attached Below-Photo Swiss KPI Ledger Strip — Zero Photo Occlusion)
       const pHero = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
       const heroBadges = [
-        { val: '9', lbl: pHero('大全球法域', '大全球法域', 'Global Regions', '大グローバル法域') },
-        { val: '140', lbl: pHero('份真實原稿', '份真实原稿', 'Real Docs', '件の実文書') },
-        { val: '3', lbl: pHero('大核心專館', '大核心专馆', 'Core Libraries', '大ライブラリ') },
+        { val: '9', lbl: pHero('全球法域', '全球法域', 'Regions', '対象法域') },
+        { val: '140', lbl: pHero('真實原稿', '真实原稿', 'Real Docs', '実文書数') },
+        { val: '308', lbl: pHero('全文版本', '全文版本', 'Editions', '全文版数') },
         { val: '100%', lbl: pHero('線上閱讀', '在线阅读', 'Open Read', '無料閲覧') }
       ];
       document.getElementById('hero-stats').innerHTML = heroBadges.map((s, i) => `
-        <div class="rounded-xl px-3 py-2 bg-zinc-950/70 backdrop-blur-md border border-white/15 text-white">
-          <div class="text-base sm:text-lg font-bold leading-tight ${i === 3 ? 'text-teal-300' : 'text-white'}">${s.val}</div>
-          <div class="text-[10px] text-zinc-300 mt-0.5 truncate">${s.lbl}</div>
+        <div class="px-2 sm:px-3.5 py-2.5 sm:py-3 text-center sm:text-left">
+          <div class="text-sm sm:text-lg font-bold font-mono tracking-tight leading-none ${i === 3 ? 'text-teal-600 dark:text-teal-400' : 'text-zinc-950 dark:text-white'}">${s.val}</div>
+          <div class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-1 leading-tight truncate">${s.lbl}</div>
         </div>
       `).join('');
 
@@ -2728,24 +2729,17 @@
         const active = currentLibraryTrack === pl.id;
         return `
           <button type="button" onclick="selectLibraryTrack('${pl.id}')" class="group card-lift text-left rounded-2xl overflow-hidden border-2 transition flex flex-row md:flex-col items-center md:items-stretch gap-3.5 md:gap-0 p-3 md:p-0 ${active ? 'border-teal-600 dark:border-teal-400 bg-white dark:bg-zinc-900 ring-2 ring-teal-500/20' : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 hover:border-zinc-400 dark:hover:border-zinc-600'}">
-            <div class="relative w-16 h-16 md:h-40 md:w-full rounded-xl md:rounded-none overflow-hidden shrink-0">
-              <img src="${pl.img}" alt="${pl.title}" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom-hover" />
-              <div class="hidden md:block absolute inset-0 bg-gradient-to-t from-zinc-950/75 via-zinc-950/15 to-transparent"></div>
-              <div class="hidden md:flex absolute top-3 left-3 items-center gap-1.5">
-                <span class="px-2.5 py-0.5 text-[10px] font-bold rounded-full backdrop-blur-md ${active ? 'bg-teal-600 text-white' : 'bg-zinc-950/70 text-white border border-white/20'}">${pl.badge}</span>
-              </div>
-              <div class="hidden md:flex absolute bottom-2.5 left-3 right-3 items-center justify-between text-white">
-                <span class="text-[11px] font-mono font-semibold bg-zinc-950/60 backdrop-blur-sm px-2 py-0.5 rounded">${pl.count}</span>
-                <span class="text-xs font-bold px-2 py-0.5 rounded-full ${active ? 'bg-white text-zinc-950' : 'bg-white/20 text-white'}">${active ? p('檢視中 ✓', '查看中 ✓', 'Active ✓', '表示中 ✓') : p('進入 →', '进入 →', 'Open →', '開く →')}</span>
-              </div>
+            <div class="w-16 h-16 md:h-44 md:w-full rounded-xl md:rounded-none overflow-hidden shrink-0 bg-zinc-100 dark:bg-zinc-900">
+              <img src="${pl.img}" alt="${pl.title}" loading="lazy" decoding="async" class="w-full h-full object-cover object-center img-zoom-hover" />
             </div>
-            <div class="min-w-0 flex-1 md:p-4 space-y-1">
-              <div class="flex md:hidden items-center justify-between gap-2">
+            <div class="min-w-0 flex-1 md:p-4 space-y-1 md:space-y-1.5 md:border-t md:border-zinc-200/80 md:dark:border-zinc-800">
+              <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 min-w-0">
                   <span class="px-2 py-0.5 text-[10px] font-bold rounded-full truncate ${active ? 'bg-teal-600 text-white' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'}">${pl.badge}</span>
                   <span class="text-[10px] font-mono font-semibold text-teal-700 dark:text-teal-400 shrink-0">${pl.count}</span>
                 </div>
-                <span class="text-[11px] font-bold shrink-0 ${active ? 'text-teal-700 dark:text-teal-400' : 'text-zinc-400'}">${active ? '✓' : '→'}</span>
+                <span class="md:hidden text-[11px] font-bold shrink-0 ${active ? 'text-teal-700 dark:text-teal-400' : 'text-zinc-400'}">${active ? '✓' : '→'}</span>
+                <span class="hidden md:inline-flex text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${active ? 'bg-teal-500/15 text-teal-700 dark:text-teal-300' : 'text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white'}">${active ? p('檢視中 ✓', '查看中 ✓', 'Active ✓', '表示中 ✓') : p('進入 →', '进入 →', 'Open →', '開く →')}</span>
               </div>
               <div class="text-sm sm:text-base font-bold text-zinc-950 dark:text-white leading-snug truncate md:whitespace-normal">${pl.title}</div>
               <div class="text-[11px] md:text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed line-clamp-1 md:line-clamp-none">${pl.audience}</div>
