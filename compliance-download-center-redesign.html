@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>博迅 Brocent 下載中心與亞太資訊安全內控文件庫</title>
   <meta name="description" content="博迅企業級 IT 指南與全球 9 法域資訊安全內控合規、34 份企業 IT 管理政策及 43 份標準作業手冊（共 140 份）：免費線上查閱全文，填表逐篇申請單份可編輯 Word 母版。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <script>
     try {
       if (localStorage.getItem('brocent-preview-theme') === 'dark') {
@@ -19,8 +22,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'PingFang TC', 'PingFang SC', 'Microsoft JhengHei', 'Hiragino Sans', 'Noto Sans TC', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'PingFang SC', 'PingFang TC', 'Hiragino Sans', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', 'Microsoft JhengHei', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace']
           }
         }
       }
@@ -37,6 +40,7 @@
       --border-subtle: #e2e8f0;
       --border-strong: #cbd5e1;
       --text-primary: #0b1426;
+      --text-article: #1e293b;
       --text-secondary: #334155;
       --text-muted: #64748b;
       --accent-teal: #0f766e;
@@ -55,6 +59,7 @@
       --border-subtle: #223047;
       --border-strong: #334663;
       --text-primary: #f1f5f9;
+      --text-article: #e2e8f0;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
       --accent-teal: #2dd4bf;
@@ -66,7 +71,13 @@
     body {
       background-color: var(--bg-page);
       color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
       transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    #rv-index-tree {
+      overscroll-behavior: contain;
     }
     #reader-view {
       background-color: var(--bg-reader-canvas);
@@ -159,29 +170,30 @@
     }
     /* Report Central + Swiss Editorial Detail Reader Typography */
     .editorial-body {
-      font-size: var(--reader-font-size, 15px);
-      line-height: 1.82;
-      color: var(--text-secondary);
+      font-size: var(--reader-font-size, 16px);
+      line-height: 1.78;
+      color: var(--text-article);
+      font-feature-settings: "liga" 1, "calt" 1, "tnum" 1;
     }
     .editorial-ch-kicker {
       font-family: 'JetBrains Mono', ui-monospace, monospace;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-teal);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.5rem;
     }
     .editorial-body h2 {
       position: relative;
-      font-size: 1.38em;
+      font-size: 1.56em;
       font-weight: 700;
       color: var(--text-primary);
-      letter-spacing: -0.015em;
-      line-height: 1.32;
-      margin-top: 2.35rem;
-      margin-bottom: 1.15rem;
-      padding-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-top: 2.5rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.8rem;
       border-bottom: 1px solid var(--border-subtle);
       scroll-margin-top: 112px;
     }
@@ -190,7 +202,7 @@
       position: absolute;
       left: 0;
       bottom: -2px;
-      width: 48px;
+      width: 52px;
       height: 3px;
       background-color: var(--accent-teal);
     }
@@ -199,31 +211,45 @@
       margin-top: 0;
     }
     .editorial-body h3 {
-      font-size: 1.06em;
+      font-size: 1.22em;
       font-weight: 700;
       color: var(--text-primary);
-      margin-top: 1.75rem;
-      margin-bottom: 0.65rem;
-      padding-left: 0.65rem;
-      border-left: 3px solid var(--accent-teal);
-      line-height: 1.4;
+      letter-spacing: -0.012em;
+      margin-top: 2.1rem;
+      margin-bottom: 0.8rem;
+      padding-left: 0.75rem;
+      border-left: 3.5px solid var(--accent-teal);
+      line-height: 1.38;
       scroll-margin-top: 112px;
     }
+    .editorial-body h4 {
+      font-size: 1.08em;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-top: 1.45rem;
+      margin-bottom: 0.55rem;
+      line-height: 1.42;
+    }
     .editorial-body p {
-      margin-bottom: 1rem;
+      margin-bottom: 1.08rem;
+      max-width: 82ch;
     }
     .editorial-body ul {
       list-style: disc;
-      padding-left: 1.35rem;
-      margin-bottom: 1.15rem;
+      padding-left: 1.45rem;
+      margin-bottom: 1.25rem;
+      max-width: 82ch;
     }
     .editorial-body ol {
       list-style: decimal;
-      padding-left: 1.4rem;
-      margin-bottom: 1.15rem;
+      padding-left: 1.5rem;
+      margin-bottom: 1.25rem;
+      max-width: 82ch;
     }
     .editorial-body li {
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.62rem;
+      line-height: 1.75;
+      padding-left: 0.15rem;
     }
     .editorial-body li::marker {
       color: var(--accent-teal);
@@ -236,7 +262,7 @@
     /* Report Central Executive Tables (.rc-scope .t) */
     .editorial-table-wrap {
       overflow-x: auto;
-      margin: 1.35rem 0 1.75rem 0;
+      margin: 1.4rem 0 1.85rem 0;
       border: 1px solid var(--border-strong);
       border-radius: 0.5rem;
       -webkit-overflow-scrolling: touch;
@@ -244,7 +270,7 @@
     .editorial-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.84em;
+      font-size: 0.88em;
       table-layout: auto;
     }
     .editorial-table-wrap[data-cols="4"] .editorial-table { min-width: 640px; }
@@ -660,7 +686,8 @@
           </button>
           <div class="hidden sm:flex items-center border border-slate-300 dark:border-slate-700 rounded-md overflow-hidden bg-white dark:bg-slate-900">
             <button onclick="adjustFontSize(-1)" title="A-" class="h-7 px-2 text-[11px] font-mono text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">A-</button>
-            <button onclick="adjustFontSize(1)" title="A+" class="h-7 px-2 text-[11px] font-mono text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border-l border-slate-300 dark:border-slate-700">A+</button>
+            <span id="desk-font-size-lbl" class="px-1.5 text-[10px] font-mono text-slate-500 border-x border-slate-300 dark:border-slate-700">16px</span>
+            <button onclick="adjustFontSize(1)" title="A+" class="h-7 px-2 text-[11px] font-mono text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">A+</button>
           </div>
           <button onclick="copyCitationLink()" id="rv-copy-btn" class="hidden md:inline-flex items-center h-7 px-2.5 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] text-slate-600 dark:text-slate-300 hover:border-slate-500 transition" data-i18n="reader_copy_link"></button>
           <button id="rv-top-dl" class="h-8 sm:h-7 px-2.5 sm:px-3 rounded-md text-xs font-semibold bg-[#0b1426] text-white dark:bg-teal-400 dark:text-slate-950 hover:opacity-90 transition whitespace-nowrap" data-i18n="reader_dl_btn"></button>
@@ -894,7 +921,7 @@
     let currentCurrency = 'HKD';
     let currentJur = 'hk';
     let activeDocId = null;
-    let readerFontSize = 15;
+    let readerFontSize = (typeof window !== 'undefined' && window.innerWidth < 640) ? 15 : 16;
     let currentGenFilter = 'all';
 
     function cleanRound(val) {
@@ -3855,9 +3882,16 @@
 
     function toggleMobTocSub(idx, ev) {
       if (ev) ev.stopPropagation();
-      if (expandedMobTocSubs.has(idx)) expandedMobTocSubs.delete(idx);
-      else expandedMobTocSubs.add(idx);
-      renderReaderChapterAndTree();
+      const willOpen = !expandedMobTocSubs.has(idx);
+      if (willOpen) expandedMobTocSubs.add(idx);
+      else expandedMobTocSubs.delete(idx);
+      document.querySelectorAll(`[data-toc-sub="${idx}"]`).forEach(el => {
+        el.classList.toggle('hidden', !willOpen);
+      });
+      document.querySelectorAll(`[data-toc-chev="${idx}"]`).forEach(el => {
+        el.textContent = willOpen ? '▴' : '▾';
+        el.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
     }
 
     async function openReader(docId, chapterIdx = 0, skipHistory = false) {
@@ -3877,6 +3911,8 @@
       document.getElementById('hub-view').classList.add('hidden');
       document.getElementById('reader-view').classList.remove('hidden');
       document.getElementById('reading-progress-wrap').classList.remove('hidden');
+      const deskLbl = document.getElementById('desk-font-size-lbl');
+      if (deskLbl) deskLbl.textContent = readerFontSize + 'px';
       const art = document.getElementById('rv-article');
       if (art && !getFullDocForLocale(docId, currentLang) && isNativeDocLocale(docId, currentLang)) {
         art.innerHTML = '<div class="py-12 text-center text-xs font-mono text-zinc-500">Loading unabridged document shard...</div>';
@@ -3913,7 +3949,7 @@
     function selectChapter(idx, targetSubId = null) {
       activeChapterIdx = Math.max(0, Number(idx) || 0);
       mobileOverviewExpanded = false;
-      expandedMobTocSubs.add(activeChapterIdx);
+      expandedMobTocSubs = new Set([activeChapterIdx]);
       if (activeDocId) syncReaderHash(activeDocId, activeChapterIdx, true);
       renderReaderChapterAndTree();
       const art = document.getElementById('rv-article');
@@ -4599,39 +4635,37 @@
         appEl.classList.toggle('lg:block', hideAppendicesOnMob);
       }
 
-      // 1. Render Fine-Grained Left Index Tree (Desktop & Mobile Drawer with Touch Subsection Expansion)
+      // 1. Render Fine-Grained Left Index Tree (Click-Only Subsections — ZERO Hover Layout Shift / Jitter!)
       const buildTreeHtml = (isMobile) => {
         if (q && matchingIndices.length === 0) {
-          return `<div class="p-3 text-xs text-zinc-500 text-center">${rs.noSearchHit}</div>`;
+          return `<div class="p-3 text-xs text-slate-500 text-center">${rs.noSearchHit}</div>`;
         }
         return chapters.map((ch, idx) => {
           if (q && !matchingIndices.includes(idx)) return '';
           const isActive = readerViewMode === 'paginated' && idx === activeChapterIdx;
           const numStr = String(idx + 1).padStart(2, '0');
           const closeAct = isMobile ? 'closeMobileToc(); ' : '';
-          const showMobSub = isActive || q || expandedMobTocSubs.has(idx);
-          const subVisibility = isMobile
-            ? (showMobSub ? '' : 'hidden')
-            : (isActive || q ? '' : 'hidden group-hover:block');
+          if (isActive) expandedMobTocSubs.add(idx);
+          const showSub = Boolean(q) || expandedMobTocSubs.has(idx);
           const subsHtml = ch.subsections.length > 0 ? `
-            <div class="ml-4 pl-2.5 border-l border-zinc-200 dark:border-zinc-800 mt-1 space-y-0.5 ${subVisibility}">
+            <div data-toc-sub="${idx}" class="ml-4 pl-2.5 border-l border-slate-200 dark:border-slate-800 mt-1 space-y-0.5 ${showSub ? '' : 'hidden'}">
               ${ch.subsections.map(sub => `
-                <button type="button" onclick="${closeAct}selectChapter(${idx}, '${sub.id}')" class="w-full text-left py-1.5 sm:py-1 px-2 rounded text-[11px] leading-snug text-zinc-500 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/70 transition">
+                <button type="button" onclick="${closeAct}selectChapter(${idx}, '${sub.id}')" class="w-full text-left py-1.5 sm:py-1 px-2 rounded text-[11.5px] leading-snug text-slate-600 dark:text-slate-400 hover:text-[#0b1426] dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
                   ${sub.label}
                 </button>
               `).join('')}
             </div>
           ` : '';
           return `
-            <div class="group" ${isMobile && isActive ? 'data-mob-active="1"' : ''}>
-              <div class="flex items-center gap-1">
-                <button type="button" onclick="${closeAct}selectChapter(${idx})" class="flex-1 min-w-0 text-left px-2.5 py-2.5 sm:py-2 rounded-lg transition flex items-start gap-2 ${isActive ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-semibold shadow-xs' : 'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70'}">
+            <div ${isMobile && isActive ? 'data-mob-active="1"' : (!isMobile && isActive ? 'data-desk-active="1"' : '')}>
+              <div class="flex items-start gap-1">
+                <button type="button" onclick="${closeAct}selectChapter(${idx})" class="flex-1 min-w-0 text-left px-2.5 py-2.5 sm:py-2 rounded-lg transition-colors flex items-start gap-2 ${isActive ? 'bg-[#0b1426] text-white dark:bg-white dark:text-slate-950 font-semibold shadow-2xs' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'}">
                   <span class="font-mono text-[10px] mt-0.5 shrink-0 font-bold ${isActive ? 'text-teal-300 dark:text-teal-800' : 'text-teal-700 dark:text-teal-400'}">${numStr}</span>
-                  <span class="leading-snug">${ch.title}</span>
+                  <span class="leading-snug text-[12.5px]">${ch.title}</span>
                 </button>
-                ${isMobile && ch.subsections.length > 0 ? `
-                  <button type="button" onclick="toggleMobTocSub(${idx}, event)" aria-label="Toggle subsections" class="w-8 h-8 shrink-0 rounded-lg inline-flex items-center justify-center text-[11px] text-zinc-500 dark:text-zinc-400 bg-zinc-100/80 dark:bg-zinc-800/70">
-                    ${showMobSub ? '▴' : '▾'}
+                ${ch.subsections.length > 0 ? `
+                  <button type="button" data-toc-chev="${idx}" aria-expanded="${showSub ? 'true' : 'false'}" onclick="toggleMobTocSub(${idx}, event)" aria-label="Toggle subsections" class="${isMobile ? 'w-8 h-8' : 'w-6 h-7 mt-0.5'} shrink-0 rounded-md inline-flex items-center justify-center text-[11px] text-slate-400 dark:text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                    ${showSub ? '▴' : '▾'}
                   </button>
                 ` : ''}
               </div>
@@ -4642,7 +4676,19 @@
       };
 
       const treeEl = document.getElementById('rv-index-tree');
-      if (treeEl) treeEl.innerHTML = buildTreeHtml(false);
+      if (treeEl) {
+        const prevTreeScroll = treeEl.scrollTop;
+        treeEl.innerHTML = buildTreeHtml(false);
+        treeEl.scrollTop = prevTreeScroll;
+        const activeDeskNode = treeEl.querySelector('[data-desk-active="1"]');
+        if (activeDeskNode) {
+          const tRect = treeEl.getBoundingClientRect();
+          const nRect = activeDeskNode.getBoundingClientRect();
+          if (nRect.top < tRect.top || nRect.bottom > tRect.bottom) {
+            activeDeskNode.scrollIntoView({ block: 'nearest', behavior: 'auto' });
+          }
+        }
+      }
       const mobTreeEl = document.getElementById('mob-toc-list');
       if (mobTreeEl) mobTreeEl.innerHTML = buildTreeHtml(true);
 
@@ -4775,11 +4821,13 @@
     }
 
     function adjustFontSize(delta) {
-      readerFontSize = Math.min(19, Math.max(13, readerFontSize + delta));
+      readerFontSize = Math.min(20, Math.max(14, readerFontSize + delta));
       const art = document.getElementById('rv-article');
       if (art) art.style.setProperty('--reader-font-size', readerFontSize + 'px');
       const lbl = document.getElementById('mob-font-size-lbl');
       if (lbl) lbl.textContent = readerFontSize + 'px';
+      const deskLbl = document.getElementById('desk-font-size-lbl');
+      if (deskLbl) deskLbl.textContent = readerFontSize + 'px';
     }
 
     function resolveProductionPillarSlug(docId) {
