@@ -557,14 +557,20 @@
         <span class="font-bold tracking-[0.14em] text-xs sm:text-sm text-zinc-950 dark:text-white">BROCENT</span>
       </button>
 
-      <!-- Primary Nav -->
+      <!-- Primary Nav (Includes Plan A Dual-Entry & 5-Channel Resources Dropdown) -->
       <nav class="hidden lg:flex items-center gap-1 text-xs font-medium text-zinc-600 dark:text-zinc-400">
-        <span class="px-3 py-2 hover:text-zinc-950 dark:hover:text-white cursor-default" data-i18n="nav_mit"></span>
-        <a href="#pricing-extension" onclick="exitReader()" class="px-3 py-2 hover:text-zinc-950 dark:hover:text-white transition" data-i18n="nav_pricing"></a>
-        <span class="px-3 py-2 hover:text-zinc-950 dark:hover:text-white cursor-default" data-i18n="nav_services"></span>
-        <span class="px-3 py-2 hover:text-zinc-950 dark:hover:text-white cursor-default" data-i18n="nav_regions"></span>
-        <span class="px-3 py-2 hover:text-zinc-950 dark:hover:text-white cursor-default" data-i18n="nav_company"></span>
-        <button onclick="exitReader()" class="px-3 py-2 rounded bg-zinc-100 dark:bg-zinc-800/80 text-zinc-950 dark:text-white font-semibold" data-i18n="nav_resources"></button>
+        <a href="https://www.brocent.com/services/managed-services" target="_blank" rel="noopener noreferrer" class="px-3 py-2 hover:text-zinc-950 dark:hover:text-white transition" data-i18n="nav_mit"></a>
+        <a href="#pricing-extension" onclick="exitReader(); selectHubChannel('tab-downloads')" class="px-3 py-2 hover:text-zinc-950 dark:hover:text-white transition" data-i18n="nav_pricing"></a>
+        <a href="https://www.brocent.com/services" target="_blank" rel="noopener noreferrer" class="px-3 py-2 hover:text-zinc-950 dark:hover:text-white transition" data-i18n="nav_services"></a>
+        <a href="https://www.brocent.com/locations" target="_blank" rel="noopener noreferrer" class="px-3 py-2 hover:text-zinc-950 dark:hover:text-white transition" data-i18n="nav_regions"></a>
+        <a href="https://www.brocent.com/about" target="_blank" rel="noopener noreferrer" class="px-3 py-2 hover:text-zinc-950 dark:hover:text-white transition" data-i18n="nav_company"></a>
+        <div class="relative" id="nav-res-dropdown-wrap">
+          <button type="button" id="nav-res-trigger" onclick="toggleNavResMenu(event)" class="px-3 py-2 rounded-md bg-zinc-100 dark:bg-zinc-800/80 text-zinc-950 dark:text-white font-semibold inline-flex items-center gap-1.5">
+            <span data-i18n="nav_resources"></span>
+            <span class="text-[10px] opacity-75">▾</span>
+          </button>
+          <div id="nav-res-menu" class="hidden absolute right-0 mt-2 w-[380px] rounded-2xl bg-white dark:bg-[#101726] border border-slate-200 dark:border-slate-700 shadow-2xl p-3 z-50 text-left"></div>
+        </div>
       </nav>
 
       <!-- Utility Controls: Language + Currency + Theme + CTA -->
@@ -599,16 +605,16 @@
   <!-- ===================================================================== -->
   <div id="hub-view">
     <!-- =================================================================== -->
-    <!-- REGION 1: MULTIMEDIA BROADCAST HERO STAGE (4-Reel Live Video Stage) -->
+    <!-- REGION 1: PLAN-A DYNAMIC CHANNEL-MORPHING MULTIMEDIA HERO STAGE     -->
     <!-- =================================================================== -->
-    <section id="resources-multimedia-hero" class="multimedia-hero-stage text-white border-b border-slate-800/90 relative overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-12 lg:py-14">
-        <div class="grid lg:grid-cols-12 gap-7 lg:gap-9 items-center">
-          <!-- Left 6 Cols: Editorial Mission, Instant Search & Video Briefing Trigger -->
-          <div class="lg:col-span-6 space-y-4 sm:space-y-5 panel-fade-in">
+    <section id="resources-multimedia-hero" class="multimedia-hero-stage text-white border-b border-slate-800/90 relative overflow-hidden transition-all duration-300">
+      <div id="mm-hero-inner" class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-11 lg:py-13">
+        <div id="mm-hero-grid" class="grid lg:grid-cols-12 gap-7 lg:gap-9 items-center">
+          <!-- Left Cols (6 in Broadcast Mode, 12 in Compact Studio Mode) -->
+          <div id="mm-hero-left" class="lg:col-span-6 space-y-4 sm:space-y-5 panel-fade-in">
             <div class="flex flex-wrap items-center gap-2.5 text-[11px]">
-              <span class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 font-semibold tracking-wider text-teal-300 uppercase">
-                <span class="w-2 h-2 rounded-full bg-teal-400 pulse-dot"></span>
+              <span id="mm-hero-pill" class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 font-semibold tracking-wider text-teal-300 uppercase">
+                <span id="mm-hero-dot" class="w-2 h-2 rounded-full bg-teal-400 pulse-dot"></span>
                 <span id="mm-hero-eyebrow" data-i18n="hero_eyebrow"></span>
               </span>
               <button type="button" onclick="openChangelogModal()" id="hub-changelog-btn" class="px-2.5 py-1 rounded-full bg-teal-500/15 border border-teal-400/35 text-teal-200 font-mono text-[11px] font-semibold hover:bg-teal-500/25 transition whitespace-nowrap">
@@ -616,16 +622,16 @@
               </button>
             </div>
 
-            <h1 id="mm-hero-title" class="text-2xl sm:text-4xl lg:text-[40px] font-bold tracking-tight leading-[1.18] text-white" data-i18n="hero_title"></h1>
-            <p id="mm-hero-desc" class="text-xs sm:text-[15px] text-slate-300 max-w-xl leading-relaxed" data-i18n="hero_desc"></p>
+            <h1 id="mm-hero-title" class="text-2xl sm:text-4xl lg:text-[38px] font-bold tracking-tight leading-[1.18] text-white"></h1>
+            <p id="mm-hero-desc" class="text-xs sm:text-[15px] text-slate-300 max-w-2xl leading-relaxed"></p>
 
-            <!-- Search + Executive Video Briefing Trigger -->
-            <div class="pt-0.5 flex flex-col sm:flex-row gap-2.5 max-w-xl">
-              <div class="relative flex-1">
+            <!-- Dynamic Action / Search Row -->
+            <div id="mm-hero-actions" class="pt-0.5 flex flex-col sm:flex-row gap-2.5 max-w-xl">
+              <div id="mm-search-wrap" class="relative flex-1">
                 <svg class="w-4 h-4 text-slate-300 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
                 </svg>
-                <input id="doc-search" type="text" oninput="selectHubChannel('tab-downloads', true); filterAllDocuments()" class="w-full h-11 pl-10 pr-4 text-xs sm:text-sm rounded-xl border transition focus:outline-none" />
+                <input id="doc-search" type="text" oninput="handleHeroSearchInput(this.value)" class="w-full h-11 pl-10 pr-4 text-xs sm:text-sm rounded-xl border transition focus:outline-none" />
               </div>
               <button type="button" id="hero-briefing-btn" onclick="openBriefingVideoModal()" class="h-11 px-4 inline-flex items-center justify-center gap-2 rounded-xl text-xs font-semibold bg-teal-400 text-slate-950 hover:bg-teal-300 transition whitespace-nowrap shadow-md">
                 <span class="w-5 h-5 rounded-full bg-slate-950/15 inline-flex items-center justify-center text-[10px]">▶</span>
@@ -633,12 +639,12 @@
               </button>
             </div>
 
-            <!-- 4-Metric Telemetry Strip (Zero Card Clutter) -->
-            <div class="pt-3 border-t border-white/15 grid grid-cols-4 divide-x divide-dashed divide-white/15" id="hero-stats"></div>
+            <!-- 4-Metric Dynamic Channel Telemetry Strip -->
+            <div class="pt-3 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-y-2 sm:gap-y-0 sm:divide-x divide-dashed divide-white/15" id="hero-stats"></div>
           </div>
 
-          <!-- Right 6 Cols: Live 4-Reel Interactive Multimedia Console (Zero Video Occlusion!) -->
-          <div class="lg:col-span-6 panel-fade-in">
+          <!-- Right 6 Cols: Live 4-Reel Interactive Multimedia Console (Auto-hidden in Compact Tool/Webinar Mode!) -->
+          <div id="mm-hero-right" class="lg:col-span-6 panel-fade-in">
             <div class="rounded-2xl overflow-hidden border border-white/15 bg-[#0b1323] shadow-[0_24px_56px_-18px_rgba(0,0,0,0.75)]">
               <!-- Console Top Telemetry Chrome -->
               <div class="px-3.5 sm:px-4 py-2.5 bg-[#0e172a] border-b border-white/10 flex items-center justify-between gap-2 text-[11px] font-mono">
@@ -739,6 +745,9 @@
 
           <!-- 3-PILLAR VISUAL PHOTO TRACK SWITCHER -->
           <div id="library-track-switcher" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 md:gap-5"></div>
+
+          <!-- PILLAR COMMERCIAL MONEY-PAGE & CROSS-PILLAR INTERNAL LINK BRIDGE -->
+          <div id="pillar-ecosystem-bridge"></div>
 
           <!-- TRACK A: JURISDICTION-SPECIFIC REGULATORY COMPLIANCE LIBRARY -->
           <div id="track-compliance-wrap" class="space-y-5 sm:space-y-7 panel-fade-in">
@@ -895,6 +904,9 @@
 
           <!-- Fillable Appendices Showcase -->
           <div id="rv-appendices" class="space-y-4 pt-1"></div>
+
+          <!-- 360° CROSS-PILLAR INTERNAL LINK MESH & COMMERCIAL TARGET-PAGE ROUTER -->
+          <div id="rv-ecosystem-mesh" class="space-y-3 pt-2"></div>
 
           <!-- Report Central Executive Navy Conversion Band -->
           <div id="rv-cta-banner" class="reader-navy-cta rounded-xl p-5 sm:p-8 space-y-4"></div>
@@ -2865,29 +2877,15 @@
       mapEl('[data-i18n="modal_verified"]', t.modal.verified);
       mapEl('[data-i18n="modal_close"]', t.modal.close);
 
-      document.getElementById('doc-search').placeholder = t.search_placeholder;
       document.getElementById('f-name').placeholder = t.modal.namePh;
       document.getElementById('f-email').placeholder = t.modal.emailPh;
       document.getElementById('f-company').placeholder = t.modal.companyPh;
       document.getElementById('f-role').innerHTML = t.modal.roles.map(r => `<option value="${r}">${r}</option>`).join('');
       document.getElementById('f-custom-label').innerHTML = t.modal.customCheck.replace('{PRICE}', `<strong class="font-mono js-price" data-hkd="38000">${formatFromHkd(38000, currentCurrency)}</strong>`);
 
-      // 2. Hero Stats (4-Metric Telemetry Strip on Cinema-Navy Multimedia Stage)
       const pHero = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
-      const heroBadges = [
-        { val: '9', lbl: pHero('全球法域', '全球法域', 'Regions', '対象法域') },
-        { val: '140', lbl: pHero('真實原稿', '真实原稿', 'Real Docs', '実文書数') },
-        { val: '308', lbl: pHero('全文版本', '全文版本', 'Editions', '全文版数') },
-        { val: '100+', lbl: pHero('亞太城市', '亚太城市', 'APAC Cities', 'APAC都市') }
-      ];
-      document.getElementById('hero-stats').innerHTML = heroBadges.map((s, i) => `
-        <div class="${i === 0 ? 'pr-2 sm:pr-4' : 'px-2 sm:px-4'} py-1">
-          <div class="text-base sm:text-xl font-bold font-mono tracking-tight leading-none ${i === 1 || i === 3 ? 'text-teal-300' : 'text-white'}">${s.val}</div>
-          <div class="text-[11px] text-slate-400 mt-1 leading-tight truncate">${s.lbl}</div>
-        </div>
-      `).join('');
 
-      // 3. Jurisdiction Tabs (All 9 Live Global Jurisdictions + Roadmap)
+      // 2. Jurisdiction Tabs (All 9 Live Global Jurisdictions + Roadmap)
       const extraJurs = [
         { id: 'tw', live: true, name: pHero('台灣', '台湾', 'Taiwan', '台湾'), tag: pHero('7 份', '7 份', '7 Docs', '7文書') },
         { id: 'vn', live: true, name: pHero('越南', '越南', 'Vietnam', 'ベトナム'), tag: pHero('7 份', '7 份', '7 Docs', '7文書') },
@@ -2918,6 +2916,7 @@
         </button>`;
       }).join('');
 
+      if (typeof renderNavResMenu === 'function') renderNavResMenu();
       if (typeof renderMultimediaHero === 'function') renderMultimediaHero();
       if (typeof renderResourcesChannelDock === 'function') renderResourcesChannelDock();
       if (typeof renderOtherResourceChannels === 'function') renderOtherResourceChannels();
@@ -3124,6 +3123,7 @@
       if (compWrap) compWrap.classList.toggle('hidden', currentLibraryTrack !== 'compliance');
       if (itWrap) itWrap.classList.toggle('hidden', currentLibraryTrack !== 'it-policies');
       if (manWrap) manWrap.classList.toggle('hidden', currentLibraryTrack !== 'it-manuals');
+      if (typeof renderPillarEcosystemBridge === 'function') renderPillarEcosystemBridge();
     }
 
     function renderItManualsPanel() {
@@ -3828,6 +3828,7 @@
           </div>
         `;
       }
+      if (typeof renderPillarEcosystemBridge === 'function') renderPillarEcosystemBridge();
     }
 
     function renderPricing() {
@@ -3836,13 +3837,76 @@
       const sec01El = document.getElementById('sec01-idx-pill');
       if (sec01El) sec01El.textContent = pL('第一部分 · 01/03', '第一部分 · 01/03', 'SECTION 01 / 03', 'セクション 01/03');
       const currs = ['HKD', 'USD', 'SGD', 'CNY', 'JPY'];
+      const lp = path => 'https://www.brocent.com' + (currentLang === 'en' ? '' : '/' + currentLang) + path;
+      const lifecycleSteps = [
+        {
+          step: '01',
+          tag: pL('制度基線建立', '制度基线建立', 'GOVERNANCE AUTHORING', '規程・計画策定'),
+          title: pL('現場調研訪談與內控套件訂製', '现场调研访谈与内控套件定制', 'On-Site Discovery & Bespoke Suite', '現地ヒアリング調査・カスタム規程作成'),
+          price: 'HK$38,000',
+          isHkd: true,
+          desc: pL('一二道防線訪談（DISC）＋ 專屬監管應急劇本或 34 份 IT 治理制度客製化撰寫。', '一二道防线访谈（DISC）＋ 专属监管应急剧本或 34 份 IT 治理制度客制化撰写。', '1LoD/2LoD interviews (DISC) + tailored 7-doc regulatory suite or enterprise IT policy pack.', '第1・第2防衛線調査（DISC）＋規制対応スイートまたは34規程のカスタム作成。'),
+          cta: pL('預約訂製方案 →', '预约定制方案 →', 'Book Discovery →', 'カスタム相談 →'),
+          onclick: "openDownloadModal('BESPOKE-CUSTOM')"
+        },
+        {
+          step: '02',
+          tag: pL('技術配置實測', '技术配置实测', 'TECHNICAL VERIFICATION', '技術ベースライン監査'),
+          title: pL('M365 CIS 與全面安全差距審計', 'M365 CIS 与全面安全差距审计', 'M365 CIS & Technical Security Audit', 'M365 CIS・包括セキュリティ監査'),
+          priceText: pL('US$1,600 / US$3,800 起', 'US$1,600 / US$3,800 起', 'From US$1,600 / US$3,800', 'US$1,600 / US$3,800〜'),
+          desc: pL('對照制度逐項實測 Entra MFA、離線備份、網路隔離與終端加密差距，杜絕紙面合規。', '对照制度逐项实测 Entra MFA、离线备份、网络隔离与终端加密差距，杜绝纸面合规。', 'Verify Entra MFA, immutable backups, segmentation & endpoint controls against written policy.', 'Entra MFA、不変バックアップ、NW分離、端末統制を実機監査し形骸化を防止。'),
+          cta: pL('查看官網 M365 審計 →', '查看官网 M365 审计 →', 'M365 Audit Pricing →', 'M365監査料金 →'),
+          href: lp('/pricing/microsoft-365-security-audit')
+        },
+        {
+          step: '03',
+          tag: pL('高管壓力演練', '高管压力演练', 'BOARDROOM SIMULATION', '経営層・技術机上演習'),
+          title: pL('顧問主持高管與技術桌面推演', '顾问主持高管与技术桌面推演', 'Facilitated Executive Tabletop (TTX)', '顧問主導サイバー机上演習（TTX）'),
+          priceText: pL('按推演範圍報價', '按推演范围报价', 'Scoped Engagement', '演習範囲別見積'),
+          desc: pL('3.5 小時實戰演練勒索與資料外洩劇本，壓測 1h / 2h / 4h 法定通報時鐘並出具評分卡。', '3.5 小时实战演练勒索与数据泄露剧本，压测 1h / 2h / 4h 法定通报时钟并出具评分卡。', '3.5-hour live simulation testing 1h/2h/4h statutory reporting clocks with formal maturity scorecard.', '3.5時間のランサム・情報漏洩演習で法定報告タイムラインを実測評価。'),
+          cta: pL('預覽推演套件 TTX →', '预览推演套件 TTX →', 'Preview TTX Pack →', '演習パックを見る →'),
+          onclick: "openReader('TTX-HK-001')"
+        },
+        {
+          step: '04',
+          tag: pL('日常託管執行', '日常托管执行', '24/7 MANAGED EXECUTION', '24時間365日運用定着'),
+          title: pL('7×24 雙語服務台與工時券運維', '7×24 双语服务台与工时券运维', '24/7 Managed IT & Elastic Token Ops', '24時間多言語デスク・トークン運用'),
+          priceText: pL('標準 MSA 透明簽約', '标准 MSA 透明签约', 'Transparent MSA Terms', '標準MSA事前公開'),
+          desc: pL('將 34 份制度與 43 篇員工 SOP 交由博迅亞太 100+ 城市工程團隊按 SLA 日常落地執行。', '将 34 份制度与 43 篇员工 SOP 交由博迅亚太 100+ 城市工程团队按 SLA 日常落地执行。', 'Hand over daily execution of all 34 policies and 43 employee SOPs to Brocent across 100+ cities.', '34規程と43手順書の日常運用をAPAC 100+都市のエンジニア体制でSLA実行。'),
+          cta: pL('了解管理型 IT 外包 →', '了解管理型 IT 外包 →', 'Explore Managed IT →', 'マネージドIT詳細 →'),
+          href: lp('/services/managed-services')
+        }
+      ];
+
       document.getElementById('pricing-container').innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-300/80 dark:border-slate-800">
           <div class="inline-flex items-center gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
             <span class="px-2.5 py-0.5 rounded font-mono font-bold bg-[#0b1426] text-white dark:bg-teal-400 dark:text-slate-950">${pL('第二部分 · 02/03', '第二部分 · 02/03', 'SECTION 02 / 03', 'セクション 02/03')}</span>
-            <span>${pL('顧問現場調研訂製與配套技術安全審計方案', '顾问现场调研定制与配套技术安全审计方案', 'BESPOKE ON-SITE TAILORING & TECHNICAL SECURITY AUDIT PACKAGES', '現地調査カスタム規程作成・技術セキュリティ監査プラン')}</span>
+            <span>${pL('從「免費文檔模板」到「合規落地與託管執行」的四步商務配套閉環', '从“免费文档模板”到“合规落地与托管执行”的四步商务配套闭环', '4-STAGE COMMERCIAL CLOSED LOOP: FROM TEMPLATES TO AUDIT & 24/7 EXECUTION', '無料テンプレートから現地監査・24時間運用定着までの4段階ビジネス閉ループ')}</span>
           </div>
           <a href="#general-downloads" class="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline">${pL('跳至商務協議與手冊下載 ↓', '跳至商务协议与手册下载 ↓', 'Jump to Agreements & Brochures ↓', 'サービス規約・資料一覧へ ↓')}</a>
+        </div>
+
+        <!-- 4-STAGE COMMERCIAL GOVERNANCE-TO-OPERATIONS CLOSED LOOP -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          ${lifecycleSteps.map((s, idx) => `
+            <div class="rounded-xl bg-white dark:bg-[#111827] border ${idx === 0 ? 'border-2 border-teal-600 dark:border-teal-400' : 'border-slate-200/90 dark:border-slate-800'} p-4 shadow-sm flex flex-col justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2 text-[10.5px] font-mono">
+                  <span class="px-2 py-0.5 rounded font-bold ${idx === 0 ? 'bg-teal-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">${pL('步驟 ', '步骤 ', 'STEP ', 'STEP ')}${s.step}</span>
+                  <span class="font-semibold text-teal-700 dark:text-teal-300 ${s.isHkd ? 'js-price' : ''}" ${s.isHkd ? 'data-hkd="38000"' : ''}>${s.isHkd ? 'HK$38,000' : s.priceText}</span>
+                </div>
+                <div class="text-[10.5px] font-mono font-bold text-slate-400 uppercase tracking-wider pt-0.5">${s.tag}</div>
+                <h3 class="text-sm font-bold text-[#0b1426] dark:text-white leading-snug">${s.title}</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${s.desc}</p>
+              </div>
+              <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800">
+                ${s.href
+                  ? `<a href="${s.href}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-teal-700 dark:text-teal-300 hover:underline">${s.cta}</a>`
+                  : `<button type="button" onclick="${s.onclick}" class="text-xs font-bold text-[#0b1426] dark:text-white hover:text-teal-700 dark:hover:text-teal-300">${s.cta}</button>`}
+              </div>
+            </div>
+          `).join('')}
         </div>
 
         <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 shadow-sm grid lg:grid-cols-12 items-center">
@@ -4621,6 +4685,8 @@
           </div>
         </div>
       `;
+
+      if (typeof renderReaderEcosystemMesh === 'function') renderReaderEcosystemMesh(doc, jurKey);
 
       // Plane 3: Official Report Central Executive Navy Conversion Band (.rc-cta)
       const ctaEyebrow = p('單篇母版授權交付 · 博迅合規顧問', '单篇母版授权交付 · 博迅合规顾问', 'SINGLE-DOCUMENT MASTER DELIVERY · BROCENT GRC ADVISORY', '単一マスタ提供 · 博迅コンプライアンス顧問');
@@ -5578,11 +5644,280 @@
       if (dock) dock.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
+    // =========================================================================
+    // PLAN A: TOP NAV DUAL-ENTRY & 5-CHANNEL MEGA DROPDOWN + HERO SEARCH ROUTER
+    // =========================================================================
+    function toggleNavResMenu(ev) {
+      if (ev) ev.stopPropagation();
+      const menu = document.getElementById('nav-res-menu');
+      if (!menu) return;
+      renderNavResMenu();
+      menu.classList.toggle('hidden');
+    }
+
+    function closeNavResMenu() {
+      const menu = document.getElementById('nav-res-menu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    document.addEventListener('click', e => {
+      const wrap = document.getElementById('nav-res-dropdown-wrap');
+      if (wrap && !wrap.contains(e.target)) closeNavResMenu();
+    });
+
+    function jumpFromNavDropdown(chId, track) {
+      closeNavResMenu();
+      if (activeDocId) exitReader(true);
+      selectHubChannel(chId, false);
+      if (track) selectLibraryTrack(track);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderNavResMenu() {
+      const menu = document.getElementById('nav-res-menu');
+      if (!menu) return;
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const chLbl = (num) => p(`頻道·${num}`, `频道·${num}`, `CH·${num}`, `CH·${num}`);
+      menu.innerHTML = `
+        <div class="space-y-2.5">
+          <div class="px-2 pt-1 pb-1.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <span class="text-[10.5px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">${p('博迅資源與合規中樞 · 直達入口', '博迅资源与合规中枢 · 直达入口', 'BROCENT RESOURCES & GRC HUB', '博迅リソース＆コンプライアンス中枢')}</span>
+            <span class="px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 font-mono text-[10px] font-bold">${p('5 大頻道', '5 大频道', '5 Channels', '全5CH')}</span>
+          </div>
+
+          <!-- Primary Entry 1: Industry Research -->
+          <button type="button" onclick="jumpFromNavDropdown('tab-research')" class="w-full text-left rounded-xl p-2.5 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition flex items-start gap-2.5 ${activeHubChannel === 'tab-research' ? 'bg-blue-500/10 border border-blue-500/25' : ''}">
+            <span class="w-7 h-7 rounded-lg bg-blue-600 text-white shrink-0 inline-flex items-center justify-center text-xs font-mono font-bold">01</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-[#0b1426] dark:text-white">${p('行業研究與基準報告', '行业研究与基准报告', 'Industry Research & Benchmarks', '業界調査・ベンチマーク報告')}</span>
+                <span class="text-[10px] font-mono text-blue-600 dark:text-blue-400">${chLbl('01')}</span>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">${p('金融七層 AI 架構、M365 CIS 94 項審計實測年報', '金融七层 AI 架构、M365 CIS 94 项审计实测年报', '7-Layer Financial AI & M365 CIS 94-Control Audit Reports', '金融7層AI基盤・M365 CIS 94項目監査年報')}</p>
+            </div>
+          </button>
+
+          <!-- Primary Entry 2: Download Center & 3-Pillar Compliance Hub -->
+          <div class="rounded-xl p-2.5 border ${activeHubChannel === 'tab-downloads' ? 'bg-teal-500/10 border-teal-500/35' : 'bg-slate-50 dark:bg-slate-900/70 border-slate-200 dark:border-slate-800'} space-y-2">
+            <button type="button" onclick="jumpFromNavDropdown('tab-downloads')" class="w-full text-left flex items-start gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-teal-600 text-white shrink-0 inline-flex items-center justify-center text-xs font-mono font-bold">03</span>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-[#0b1426] dark:text-white">${p('下載中心與全球合規文庫', '下载中心与全球合规文库', 'Download Center & Global GRC Library', 'ダウンロード＆世界規制文書庫')}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-teal-600 text-white text-[10px] font-mono font-bold">${p('140 份母版', '140 份母版', '140 Docs', '140文書')}</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">${p('支持線上全文檢索閱讀、逐份授權下載與標準 MSA 查閱', '支持在线全文检索阅读、逐份授权下载与标准 MSA 查阅', 'Full online reader, single-doc DOCX delivery & MSA v0.3', '全文オンライン閲覧・個別DOCX取得・標準MSA公開')}</p>
+              </div>
+            </button>
+            <div class="grid grid-cols-3 gap-1.5 pt-1">
+              <button type="button" onclick="jumpFromNavDropdown('tab-downloads', 'compliance')" class="px-2 py-1.5 rounded-lg bg-white dark:bg-[#0b1323] border border-slate-200 dark:border-slate-700 hover:border-teal-500 text-left transition">
+                <div class="text-[10px] font-mono font-bold text-teal-700 dark:text-teal-300">63 ${p('份', '份', 'Docs', '件')}</div>
+                <div class="text-[10.5px] font-semibold text-[#0b1426] dark:text-slate-200 truncate">${p('9 法域金融合規', '9 法域金融合规', '9-Region GRC', '9法域金融合規')}</div>
+              </button>
+              <button type="button" onclick="jumpFromNavDropdown('tab-downloads', 'it-policies')" class="px-2 py-1.5 rounded-lg bg-white dark:bg-[#0b1323] border border-slate-200 dark:border-slate-700 hover:border-teal-500 text-left transition">
+                <div class="text-[10px] font-mono font-bold text-teal-700 dark:text-teal-300">34 ${p('份', '份', 'Docs', '件')}</div>
+                <div class="text-[10.5px] font-semibold text-[#0b1426] dark:text-slate-200 truncate">${p('企業 IT 治理制度', '企业 IT 治理制度', 'IT Policies', 'IT管理規程')}</div>
+              </button>
+              <button type="button" onclick="jumpFromNavDropdown('tab-downloads', 'it-manuals')" class="px-2 py-1.5 rounded-lg bg-white dark:bg-[#0b1323] border border-slate-200 dark:border-slate-700 hover:border-teal-500 text-left transition">
+                <div class="text-[10px] font-mono font-bold text-teal-700 dark:text-teal-300">43 ${p('篇', '篇', 'SOPs', '件')}</div>
+                <div class="text-[10.5px] font-semibold text-[#0b1426] dark:text-slate-200 truncate">${p('員工 IT 操作手冊', '员工 IT 操作手册', 'User IT SOPs', '社員向けSOP')}</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Secondary Entries: Tools, Insights, Webinars -->
+          <div class="grid grid-cols-1 gap-1 pt-0.5">
+            <button type="button" onclick="jumpFromNavDropdown('tab-tools')" class="w-full text-left rounded-lg px-2.5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition flex items-center justify-between gap-2 ${activeHubChannel === 'tab-tools' ? 'bg-amber-500/10' : ''}">
+              <span class="inline-flex items-center gap-2 min-w-0">
+                <span class="w-5 h-5 rounded bg-amber-500 text-slate-950 font-mono text-[10px] font-bold inline-flex items-center justify-center shrink-0">04</span>
+                <span class="text-xs font-semibold text-[#0b1426] dark:text-slate-100 truncate">${p('免費資安自評與工時券 ROI 計算器', '免费安全自评与工时券 ROI 计算器', 'Free Security Assessment & ROI Calculators', '無料セキュリティ診断＆ROI試算ツール')}</span>
+              </span>
+              <span class="text-[10px] font-mono text-amber-600 dark:text-amber-400 shrink-0">→</span>
+            </button>
+            <button type="button" onclick="jumpFromNavDropdown('tab-insights')" class="w-full text-left rounded-lg px-2.5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition flex items-center justify-between gap-2 ${activeHubChannel === 'tab-insights' ? 'bg-indigo-500/10' : ''}">
+              <span class="inline-flex items-center gap-2 min-w-0">
+                <span class="w-5 h-5 rounded bg-indigo-600 text-white font-mono text-[10px] font-bold inline-flex items-center justify-center shrink-0">02</span>
+                <span class="text-xs font-semibold text-[#0b1426] dark:text-slate-100 truncate">${p('11 大主題集群 · 180+ 篇實戰洞見', '11 大主题集群 · 180+ 篇实战洞见', '11 Topic Clusters · 180+ APAC Insights', '11トピック群・180+実務インサイト')}</span>
+              </span>
+              <span class="text-[10px] font-mono text-indigo-600 dark:text-indigo-400 shrink-0">→</span>
+            </button>
+            <button type="button" onclick="jumpFromNavDropdown('tab-webinars')" class="w-full text-left rounded-lg px-2.5 py-2 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition flex items-center justify-between gap-2 ${activeHubChannel === 'tab-webinars' ? 'bg-rose-500/10' : ''}">
+              <span class="inline-flex items-center gap-2 min-w-0">
+                <span class="w-5 h-5 rounded bg-rose-600 text-white font-mono text-[10px] font-bold inline-flex items-center justify-center shrink-0">05</span>
+                <span class="text-xs font-semibold text-[#0b1426] dark:text-slate-100 truncate">${p('線上研討會與董事會桌面推演簡報', '线上研讨会与董事会桌面推演简报', 'On-Demand Webinars & Tabletop Briefings', 'オンデマンド映像＆机上演習解説')}</span>
+              </span>
+              <span class="text-[10px] font-mono text-rose-600 dark:text-rose-400 shrink-0">→</span>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleHeroSearchInput(val) {
+      if (activeHubChannel !== 'tab-downloads' && String(val || '').trim().length > 0) {
+        selectHubChannel('tab-downloads', true);
+      }
+      filterAllDocuments();
+    }
+
+    function getChannelHeroConfig(chId, lang) {
+      const p = (tw, cn, en, ja) => lang === 'en' ? en : (lang === 'zh' ? cn : (lang === 'ja' ? ja : tw));
+      const t = UI[lang];
+      const configs = {
+        'tab-research': {
+          compact: false,
+          defaultReel: 3,
+          dotCls: 'bg-blue-400',
+          pillTextCls: 'text-blue-300',
+          accentStatCls: 'text-blue-300',
+          eyebrow: p('頻道·01 · 亞太金融與跨國 IT 一手基準研究', '频道·01 · 亚太金融与跨国 IT 一手基准研究', 'CH·01 · APAC FINANCIAL & ENTERPRISE IT PRIMARY RESEARCH', 'CH·01 · APAC金融・企業IT一次調査レポート'),
+          title: p('以一手監管數據與實測樣本，支撐亞太 IT 架構與合規決策', '以一手监管数据与实测样本，支撑亚太 IT 架构与合规决策', 'Primary Supervisory Benchmarks & Empirical APAC IT Research', '一次規制データと実機監査標本に基づくAPAC IT調査レポート'),
+          desc: p('深度拆解亞太金融七層企業級 AI 架構、Microsoft 365 CIS 94 項實測漏洞年報，並與本站 140 份合規制度及 SOP 母版雙向聯動。', '深度拆解亚太金融七层企业级 AI 架构、Microsoft 365 CIS 94 项实测漏洞年报，并与本站 140 份合规制度及 SOP 母版双向联动。', 'Original benchmark reports on 7-Layer Banking AI Governance and M365 CIS 94-Control posture—bidirectionally linked to 140 operational templates.', '金融7層AIガバナンスやM365 CIS 94項目実測年報を収録し、140の標準規程・SOPと双方向連携。'),
+          searchPh: p('輸入關鍵詞直接檢索配套的 140 份合規制度與 SOP（如 AI、MFA、DORA）…', '输入关键词直接检索配套的 140 份合规制度与 SOP（如 AI、MFA、DORA）…', 'Search paired 140 GRC policies & SOPs (e.g. AI, MFA, DORA)...', '関連する140の規程・SOPを横断検索（AI、MFA、DORAなど）…'),
+          stats: [
+            { val: '12', lbl: p('原創基準報告', '原创基准报告', 'Benchmark Reports', '一次調査報告') },
+            { val: '94', lbl: p('CIS 實測控制項', 'CIS 实测控制项', 'CIS Controls Audited', 'CIS監査項目') },
+            { val: '9', lbl: p('對標監管法域', '对标监管法域', 'Mapped Jurisdictions', '対象規制法域') },
+            { val: '2007', lbl: p('亞太一線實證', '亚太一线实证', 'APAC Field Telemetry', 'APAC運用実績') }
+          ]
+        },
+        'tab-insights': {
+          compact: false,
+          defaultReel: 1,
+          dotCls: 'bg-indigo-400',
+          pillTextCls: 'text-indigo-300',
+          accentStatCls: 'text-indigo-300',
+          eyebrow: p('頻道·02 · 11 大主題集群與 180+ 篇一線架構洞見', '频道·02 · 11 大主题集群与 180+ 篇一线架构洞见', 'CH·02 · 11 SEO TOPIC CLUSTERS & 180+ PRACTITIONER INSIGHTS', 'CH·02 · 11トピック群＆180本以上の現場技術インサイト'),
+          title: p('從跨境合規到雙語運維：博迅顧問團隊的一線實戰知識圖譜', '从跨境合规到双语运维：博迅顾问团队的一线实战知识图谱', 'Practitioner Knowledge Graph: Cross-Border IT, Cyber & Cloud', '越境規制対応から多言語運用まで：現場コンサルタントの実践知見体系'),
+          desc: p('11 大核心主題集群將 180+ 篇技術專欄、140 份可下載內控母版與博迅 9 國駐場商業服務深度串聯，形成完整決策閉環。', '11 大核心主题集群将 180+ 篇技术专栏、140 份可下载内控母版与博迅 9 国驻场商业服务深度串联，形成完整决策闭环。', '11 structured topic clusters connecting 180+ engineering guides directly to 140 downloadable policies/SOPs and 9-country managed IT services.', '11の専門トピック群が180+の実務記事、140の標準文書、9カ国マネージドITサービスを網羅的に接続。'),
+          searchPh: p('跨庫檢索專欄配套的制度與操作手冊（如 VPN、勒索、個保法）…', '跨库检索专栏配套的制度与操作手册（如 VPN、勒索、个保法）…', 'Search paired policies & SOPs across all clusters (VPN, Ransomware, PIPL)...', '記事に関連する規程・手順書を検索（VPN、ランサム、PIPLなど）…'),
+          stats: [
+            { val: '11', lbl: p('核心主題集群', '核心主题集群', 'Topic Clusters', '主要トピック群') },
+            { val: '180+', lbl: p('實戰技術專欄', '实战技术专栏', 'Practitioner Guides', '実務解説記事') },
+            { val: '4', lbl: p('多語種站點覆蓋', '多语种站点覆盖', 'Localized Editions', '対応言語サイト') },
+            { val: '100+', lbl: p('亞太交付城市', '亚太交付城市', 'APAC Service Cities', 'APAC対応都市') }
+          ]
+        },
+        'tab-downloads': {
+          compact: false,
+          defaultReel: 0,
+          dotCls: 'bg-teal-400',
+          pillTextCls: 'text-teal-300',
+          accentStatCls: 'text-teal-300',
+          eyebrow: t.hero_eyebrow,
+          title: t.hero_title,
+          desc: t.hero_desc,
+          searchPh: t.search_placeholder,
+          stats: [
+            { val: '9', lbl: p('全球法域', '全球法域', 'Regions', '対象法域') },
+            { val: '140', lbl: p('真實原稿', '真实原稿', 'Real Docs', '実文書数') },
+            { val: '308', lbl: p('全文版本', '全文版本', 'Editions', '全文版数') },
+            { val: '100+', lbl: p('亞太城市', '亚太城市', 'APAC Cities', 'APAC都市') }
+          ]
+        },
+        'tab-tools': {
+          compact: true,
+          defaultReel: 1,
+          dotCls: 'bg-amber-400',
+          pillTextCls: 'text-amber-300',
+          accentStatCls: 'text-amber-300',
+          eyebrow: p('頻道·04 · 互動 TCO 成本測算與免費資安成熟度自評工具箱', '频道·04 · 互动 TCO 成本测算与免费安全成熟度自评工具箱', 'CH·04 · INTERACTIVE TCO CALCULATORS & FREE SECURITY DIAGNOSTICS', 'CH·04 · インタラクティブTCO試算＆無料セキュリティ自己診断'),
+          title: p('首屏即用：亞太 IT 工時券成本模擬與三大官方免費評估工具', '首屏即用：亚太 IT 工时券成本模拟与三大官方免费评估工具', 'Instant Executive Calculators: Elastic Token ROI & Readiness Scorecards', 'ファーストビュー即時試算：ITトークンROI＆3大公式アセスメントツール'),
+          desc: p('自動收起頂部影片舞台，讓互動滑桿與 46 項資安就緒度自評、亞太 6 國工程師全口徑成本計算器直接呈現於首屏。', '自动收起顶部视频舞台，让互动滑杆与 46 项安全就绪度自评、亚太 6 国工程师全口径成本计算器直接呈现于首屏。', 'Compact studio masthead brings interactive TCO sliders, the 46-question security diagnostic, and 6-country FTE calculators straight above the fold.', '上部映像ステージを自動コンパクト化し、TCOスライダーと46項目セキュリティ診断を首屏に配置。'),
+          searchPh: t.search_placeholder,
+          stats: [
+            { val: '4', lbl: p('免費決策工具', '免费决策工具', 'Interactive Tools', '無料診断ツール') },
+            { val: '46', lbl: p('資安自評指標', '安全自评指标', 'Security Checkpoints', '診断チェック項目') },
+            { val: '6', lbl: p('亞太薪資模型', '亚太薪资模型', 'APAC Salary Models', 'APAC人件費モデル') },
+            { val: p('3 分鐘', '3 分钟', '3 Min', '3分'), lbl: p('即時輸出結論', '即时输出结论', 'Instant Output', '即時算出') }
+          ]
+        },
+        'tab-webinars': {
+          compact: true,
+          defaultReel: 2,
+          dotCls: 'bg-rose-400',
+          pillTextCls: 'text-rose-300',
+          accentStatCls: 'text-rose-300',
+          eyebrow: p('頻道·05 · 高管實景工程簡報與董事會桌面推演回放', '频道·05 · 高管实景工程简报与董事会桌面推演回放', 'CH·05 · ON-DEMAND FIELD BRIEFINGS & BOARDROOM TABLETOP WALKTHROUGHS', 'CH·05 · 経営層向け現場ブリーフィング＆サイバー机上演習'),
+          title: p('隨選播放：跨國機房交付實錄與金融勒索雙重勒索桌面推演', '随选播放：跨国机房交付实录与金融勒索双重勒索桌面推演', 'On-Demand Engineering Briefings & Regulated Banking Tabletop Exercises', 'オンデマンド配信：拠点IT構築実録＆金融ランサムウェア机上演習'),
+          desc: p('精簡頂部橫幅避免雙重影片干擾，首屏直接觀看多語種有聲實景簡報或打開 9 大法域董事會桌面推演全套劇本（TTX）。', '精简顶部横幅避免双重视频干扰，首屏直接观看多语种有声实景简报或打开 9 大法域董事会桌面推演全套剧本（TTX）。', 'Streamlined masthead eliminates duplicate video players—watch narrated field briefings or launch 9-jurisdiction tabletop exercise packs immediately.', '二重映像表示を排除したコンパクト設計により、音声付き解説映像と9法域TTX演習シナリオを首屏表示。'),
+          searchPh: t.search_placeholder,
+          stats: [
+            { val: p('3 語種', '3 语种', '3 Locales', '3言語'), lbl: p('有聲實景簡報', '有声实景简报', 'Narrated Briefings', '音声解説映像') },
+            { val: p('9 套', '9 套', '9 Packs', '9セット'), lbl: p('法定推演劇本', '法定推演剧本', 'Regional TTX Packs', '法域別演習パック') },
+            { val: '3.5h', lbl: p('標準推演時長', '标准推演时长', 'Boardroom Format', '標準演習時間') },
+            { val: '100+', lbl: p('亞太交付城市', '亚太交付城市', 'APAC Field Cities', 'APAC現場拠点') }
+          ]
+        }
+      };
+      return configs[chId] || configs['tab-downloads'];
+    }
+
     function renderMultimediaHero(swapVideo = false) {
       const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const cfg = getChannelHeroConfig(activeHubChannel, currentLang);
       const reels = getHeroReels(currentLang);
       const r = reels[activeReelIdx] || reels[0];
 
+      // 1. Dynamic Channel-Morphing Hero Layout (Full 2-Col Broadcast vs Compact Above-the-Fold Studio Masthead)
+      const innerEl = document.getElementById('mm-hero-inner');
+      const leftEl = document.getElementById('mm-hero-left');
+      const rightEl = document.getElementById('mm-hero-right');
+      const actRow = document.getElementById('mm-hero-actions');
+      const pillEl = document.getElementById('mm-hero-pill');
+      const dotEl = document.getElementById('mm-hero-dot');
+      const eyeEl = document.getElementById('mm-hero-eyebrow');
+      const titleEl = document.getElementById('mm-hero-title');
+      const descEl = document.getElementById('mm-hero-desc');
+      const searchEl = document.getElementById('doc-search');
+      const statsEl = document.getElementById('hero-stats');
+
+      if (innerEl) {
+        innerEl.className = cfg.compact
+          ? 'max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-5'
+          : 'max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-11 lg:py-13';
+      }
+      if (leftEl) {
+        leftEl.className = cfg.compact
+          ? 'lg:col-span-12 space-y-2 panel-fade-in'
+          : 'lg:col-span-6 space-y-4 sm:space-y-5 panel-fade-in';
+      }
+      if (rightEl) {
+        rightEl.classList.toggle('hidden', Boolean(cfg.compact));
+      }
+      if (actRow) {
+        actRow.classList.toggle('hidden', Boolean(cfg.compact));
+      }
+      if (pillEl) {
+        pillEl.className = `inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 font-semibold tracking-wider uppercase ${cfg.pillTextCls}`;
+      }
+      if (dotEl) {
+        dotEl.className = `w-2 h-2 rounded-full pulse-dot ${cfg.dotCls}`;
+      }
+      if (eyeEl) eyeEl.textContent = cfg.eyebrow;
+      if (titleEl) {
+        titleEl.className = cfg.compact
+          ? 'text-lg sm:text-2xl font-bold tracking-tight leading-[1.22] text-white max-w-4xl'
+          : 'text-2xl sm:text-4xl lg:text-[38px] font-bold tracking-tight leading-[1.18] text-white';
+        titleEl.textContent = cfg.title;
+      }
+      if (descEl) {
+        descEl.className = cfg.compact
+          ? 'text-xs sm:text-sm text-slate-300 max-w-4xl leading-relaxed'
+          : 'text-xs sm:text-[15px] text-slate-300 max-w-2xl leading-relaxed';
+        descEl.textContent = cfg.desc;
+      }
+      if (searchEl) searchEl.placeholder = cfg.searchPh;
+      if (statsEl) {
+        statsEl.innerHTML = cfg.stats.map((s, i) => `
+          <div class="${i === 0 ? 'pr-2 sm:pr-4' : 'px-2 sm:px-4'} py-1">
+            <div class="text-base sm:text-xl font-bold font-mono tracking-tight leading-none ${i === 1 || i === 3 ? cfg.accentStatCls : 'text-white'}">${s.val}</div>
+            <div class="text-[11px] text-slate-400 mt-1 leading-tight truncate">${s.lbl}</div>
+          </div>
+        `).join('');
+      }
+
+      // 2. Video Reel Console Telemetry (when in Full Broadcast Mode)
       const brLbl = document.getElementById('hero-briefing-lbl');
       if (brLbl) brLbl.textContent = p('觀看亞太實景簡報', '观看亚太实景简报', 'Watch Field Briefing', '現場ブリーフィング再生');
       const codeEl = document.getElementById('reel-console-code');
@@ -5599,14 +5934,20 @@
       if (fullLbl) fullLbl.textContent = p('有聲簡報', '有声简报', 'Briefing', '全画面');
 
       const vid = document.getElementById('hero-reel-video');
-      if (vid && (swapVideo || vid.getAttribute('data-reel-idx') !== String(activeReelIdx))) {
-        vid.setAttribute('data-reel-idx', String(activeReelIdx));
-        vid.poster = r.poster;
-        if (vid.getAttribute('src') !== r.video) {
-          vid.src = r.video;
-          vid.load();
+      if (vid) {
+        if (cfg.compact) {
+          vid.pause();
+        } else if (swapVideo || vid.getAttribute('data-reel-idx') !== String(activeReelIdx)) {
+          vid.setAttribute('data-reel-idx', String(activeReelIdx));
+          vid.poster = r.poster;
+          if (vid.getAttribute('src') !== r.video) {
+            vid.src = r.video;
+            vid.load();
+          }
+          if (!reelPaused) vid.play().catch(() => {});
+        } else if (!reelPaused && vid.paused) {
+          vid.play().catch(() => {});
         }
-        if (!reelPaused) vid.play().catch(() => {});
       }
 
       const strip = document.getElementById('reel-filmstrip');
@@ -5632,7 +5973,8 @@
           `;
         }).join('');
       }
-      scheduleNextReel();
+      if (!cfg.compact) scheduleNextReel();
+      else if (reelTimer) clearTimeout(reelTimer);
     }
 
     function openBriefingVideoModal() {
@@ -5669,12 +6011,18 @@
     });
 
     function selectHubChannel(chId, silent = false) {
+      const prevCh = activeHubChannel;
       activeHubChannel = chId;
       ['tab-research', 'tab-insights', 'tab-downloads', 'tab-tools', 'tab-webinars'].forEach(id => {
         const panel = document.getElementById('panel-' + id);
         if (panel) panel.classList.toggle('hidden', id !== chId);
       });
+      const cfg = getChannelHeroConfig(chId, currentLang);
+      const shouldSwapReel = prevCh !== chId && !cfg.compact && typeof cfg.defaultReel === 'number';
+      if (shouldSwapReel) activeReelIdx = cfg.defaultReel;
+      renderMultimediaHero(shouldSwapReel);
       renderResourcesChannelDock();
+      renderNavResMenu();
       if (!silent && !activeDocId) {
         try {
           history.replaceState(null, '', window.location.pathname + window.location.search + '#' + chId);
@@ -5786,7 +6134,6 @@
         `;
       }).join('');
 
-      // Auto-center active channel button horizontally on mobile strip (without vertical jump)
       requestAnimationFrame(() => {
         const actBtn = document.getElementById('btn-' + activeHubChannel);
         if (actBtn && dock.scrollWidth > dock.clientWidth + 16) {
@@ -5796,19 +6143,23 @@
       });
     }
 
+    function getLiveSiteUrl(path) {
+      return 'https://www.brocent.com' + (currentLang === 'en' ? '' : '/' + currentLang) + path;
+    }
+
     function renderOtherResourceChannels() {
       const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
 
-      // 1. Tab Research
+      // 1. Tab Research (Bidirectionally linked to Pillar A/B/C Docs + Commercial Money Pages)
       const resEl = document.getElementById('research-channel-container');
       if (resEl) {
         resEl.innerHTML = `
           <div class="space-y-7 panel-fade-in">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
               <div class="space-y-1.5">
-                <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">${p('頻道·01 · 一手基準研究', '频道·01 · 一手基准研究', 'CH·01 · PRIMARY BENCHMARK RESEARCH', 'CH·01 · 一次調査レポート')}</div>
+                <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">${p('頻道·01 · 一手基準研究與商業落地聯動', '频道·01 · 一手基准研究与商业落地联动', 'CH·01 · PRIMARY BENCHMARK RESEARCH & COMMERCIAL FUNNEL', 'CH·01 · 一次調査レポート＆実装サービス連携')}</div>
                 <h2 class="text-xl sm:text-3xl font-bold text-[#0b1426] dark:text-white">${p('面向亞太跨國企業與金融機構的原創研究報告', '面向亚太跨国企业与金融机构的原创研究报告', 'Original Research for APAC & Financial Leaders', 'APAC・金融機関経営層向けオリジナル調査レポート')}</h2>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl">${p('每份報告均結合可公開核驗的一手監管數據，以及博迅自 2007 年以來在亞太跨國 IT 運維中的前線實務經驗。', '每份报告均结合可公开核验的一手监管数据，以及博迅自 2007 年以来在亚太跨国 IT 运维中的一线实务经验。', 'Every report pairs verifiable primary supervisory sources with Brocent operational telemetry across Asia-Pacific since 2007.', '検証可能な一次規制データと2007年以降のブロセントのAPAC運用実績を統合。')}</p>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-3xl">${p('每份研究報告均配備「治理政策模板 ＋ 員工 SOP 手冊 ＋ 博迅專項商業交付頁」三維內鏈閉環，實現從研究洞察到合規落地的無縫銜接。', '每份研究报告均配备“治理政策模板 ＋ 员工 SOP 手册 ＋ 博迅专项商业交付页”三维内链闭环，实现从研究洞察到合规落地的无缝衔接。', 'Every benchmark report links directly to its paired IT Governance Policy, Frontline Employee SOP, and Brocent Commercial Delivery Page.', '各調査レポートは対応するIT管理規程、社員向けSOP、およびブロセントの専門サービスページへ直結。')}</p>
               </div>
               <button type="button" onclick="selectHubChannel('tab-downloads')" class="h-9 px-4 rounded-lg text-xs font-semibold bg-[#0b1426] text-white dark:bg-white dark:text-slate-950 shrink-0">${p('查閱配套 140 份合規母版 →', '查阅配套 140 份合规母版 →', 'Open 140-Doc GRC Library →', '140文書ライブラリへ →')}</button>
             </div>
@@ -5826,9 +6177,15 @@
                     <h3 class="text-base sm:text-lg font-bold text-[#0b1426] dark:text-white">${p('2026 亞太金融機構七層企業級 AI 安全架構與合規基線報告', '2026 亚太金融机构七层企业级 AI 安全架构与合规基准报告', '2026 APAC Financial Services 7-Layer Enterprise AI Architecture & Governance Benchmark', '2026 APAC金融機関向け7層エンタープライズAIアーキテクチャ調査')}</h3>
                     <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${p('深入拆解受規管金融機構落地企業級生成式 AI 與私有大模型時的資料主權、防資料外洩邊界與模型審計留痕設計。', '深入拆解受规管金融机构落地企业级生成式 AI 与私有大模型时的数据主权、防数据泄漏边界与模型审计留痕设计。', 'Deep-dive into data residency, DLP guardrails, prompt audit trails, and supervisory controls for Copilot and private LLMs in regulated banking.', '金融機関におけるCopilot・プライベートLLM導入のデータ主権、DLP境界、監査証跡設計を詳解。')}</p>
                   </div>
-                  <div class="flex flex-wrap gap-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
-                    <button type="button" onclick="openReader('POL-GOV-004')" class="h-9 px-4 rounded-lg text-xs font-semibold bg-[#0b1426] text-white dark:bg-white dark:text-slate-950">${p('閱讀配套 AI 安全政策全文 →', '阅读配套 AI 安全政策全文 →', 'Read Paired AI Policy (POL-GOV-004) →', '関連AI規程（POL-GOV-004）を読む →')}</button>
-                    <button type="button" onclick="openReader('IT-SOP-APP-AI-STD')" class="h-9 px-4 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700">${p('查看員工 AI 操作手冊', '查看员工 AI 操作手册', 'View Employee AI SOP', '社員向けAI手順書')}</button>
+                  <div class="space-y-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" onclick="openReader('POL-GOV-004')" class="h-9 px-3.5 rounded-lg text-xs font-semibold bg-[#0b1426] text-white dark:bg-white dark:text-slate-950">${p('閱讀 AI 治理制度 POL-GOV-004 →', '阅读 AI 治理制度 POL-GOV-004 →', 'Read AI Policy (POL-GOV-004) →', 'AI規程 POL-GOV-004 →')}</button>
+                      <button type="button" onclick="openReader('IT-SOP-APP-AI-STD')" class="h-9 px-3.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700">${p('員工 AI 操作手冊', '员工 AI 操作手册', 'Employee AI SOP', '社員向けAI手順書')}</button>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
+                      <a href="${getLiveSiteUrl('/services/ai-support')}" target="_blank" rel="noopener noreferrer" class="font-semibold text-teal-700 dark:text-teal-300 hover:underline">${p('商業方案：企業 AI 與自動化落地支援 →', '商业方案：企业 AI 与自动化落地支持 →', 'Commercial Service: Enterprise AI Deployment →', '商用サービス：企業AI導入支援 →')}</a>
+                      <a href="${getLiveSiteUrl('/industries/financial-services')}" target="_blank" rel="noopener noreferrer" class="font-mono text-slate-500 hover:text-teal-600">${p('金融行業專頁 →', '金融行业专页 →', 'Financial Industry Hub →', '金融業界ページ →')}</a>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -5846,9 +6203,15 @@
                     <h3 class="text-base sm:text-lg font-bold text-[#0b1426] dark:text-white">${p('亞太跨國企業 Microsoft 365 租戶安全基線與高危漏洞實測年報', '亚太跨国企业 Microsoft 365 租户安全基线与高危漏洞实测年报', 'APAC Enterprise Microsoft 365 Tenant Security Posture & CIS Audit Findings Report', 'APAC企業 Microsoft 365 テナントセキュリティ診断年次レポート')}</h3>
                     <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${p('基於博迅安全顧問團隊一線唯讀審計樣本，揭示條件式存取、隱藏轉發規則、特權帳號與外部共享的五大高發盲區。', '基于博迅安全顾问团队一线只读审计样本，揭示条件访问、隐藏转发规则、特权账号与外部共享的五大高发盲区。', 'Empirical read-only audit findings across conditional access, hidden inbox rules, privileged roles, and external SharePoint sharing.', '条件付きアクセス、隠れ転送ルール、特権ID、外部共有における5大リスクを実測データで解説。')}</p>
                   </div>
-                  <div class="flex flex-wrap gap-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
-                    <button type="button" onclick="openReader('POL-IAM-002')" class="h-9 px-4 rounded-lg text-xs font-semibold bg-[#0b1426] text-white dark:bg-white dark:text-slate-950">${p('閱讀 MFA 與密碼政策全文 →', '阅读 MFA 与密码政策全文 →', 'Read MFA Policy (POL-IAM-002) →', 'MFA規程（POL-IAM-002）を読む →')}</button>
-                    <button type="button" onclick="openDownloadModal('AUDIT-QUOTE')" class="h-9 px-4 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700">${p('預約 M365 安全審計', '预约 M365 安全审计', 'Book M365 Security Audit', 'M365監査を予約')}</button>
+                  <div class="space-y-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" onclick="openReader('POL-IAM-002')" class="h-9 px-3.5 rounded-lg text-xs font-semibold bg-[#0b1426] text-white dark:bg-white dark:text-slate-950">${p('閱讀 MFA 政策 POL-IAM-002 →', '阅读 MFA 政策 POL-IAM-002 →', 'Read MFA Policy (POL-IAM-002) →', 'MFA規程 POL-IAM-002 →')}</button>
+                      <button type="button" onclick="openReader('IT-SOP-ENTRA-MFA-STD')" class="h-9 px-3.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700">${p('員工 MFA 換機手冊', '员工 MFA 换机手册', 'Employee MFA SOP', '社員向けMFA手順書')}</button>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
+                      <a href="${getLiveSiteUrl('/pricing/microsoft-365-security-audit')}" target="_blank" rel="noopener noreferrer" class="font-semibold text-teal-700 dark:text-teal-300 hover:underline">${p('商業方案：M365 CIS 安全審計（US$1,600 固定價）→', '商业方案：M365 CIS 安全审计（US$1,600 固定价）→', 'Commercial Offer: Fixed US$1,600 M365 CIS Audit →', '商用監査：M365 CIS診断（US$1,600固定）→')}</a>
+                      <button type="button" onclick="openDownloadModal('AUDIT-QUOTE')" class="font-mono text-slate-500 hover:text-teal-600">${p('預約審計排期 →', '预约审计排期 →', 'Book Audit →', '監査予約 →')}</button>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -5857,84 +6220,182 @@
         `;
       }
 
-      // 2. Tab Insights
+      // 2. Tab Insights (11 Topic Clusters × 180+ Posts ↔ 140 GRC/SOP Docs ↔ Commercial Pillar Pages)
       const insEl = document.getElementById('insights-channel-container');
       if (insEl) {
+        const clusters = [
+          {
+            code: '01',
+            border: 'border-t-rose-500',
+            accent: 'text-rose-600 dark:text-rose-400',
+            title: p('金融監管與網路安全集群', '金融监管与网络安全集群', 'Financial GRC & Cybersecurity Cluster', '金融規制・サイバー防衛群'),
+            desc: p('串聯 HKMA C-RAF、MAS TRM、EU DORA 與個保法實戰文章。', '串联 HKMA C-RAF、MAS TRM、EU DORA 与个保法实战文章。', 'Connects HKMA C-RAF, MAS TRM, EU DORA & PIPL practitioner articles.', 'HKMA・MAS・DORA・中国データ法の実務記事群。'),
+            docId: 'PB-HK-001',
+            docLbl: p('勒索應急劇本 PB-HK-001', '勒索应急剧本 PB-HK-001', 'Ransomware Playbook PB-HK-001', 'ランサム手順書 PB-HK-001'),
+            moneyPath: '/services/cybersecurity',
+            moneyLbl: p('網路安全與事件應變服務 →', '网络安全与事件响应服务 →', 'Cybersecurity & IR Service →', 'サイバー防衛・初動対応 →')
+          },
+          {
+            code: '02',
+            border: 'border-t-teal-500',
+            accent: 'text-teal-700 dark:text-teal-300',
+            title: p('M365 雲端治理與身分安全集群', 'M365 云端治理与身份安全集群', 'M365 Cloud & Identity Security Cluster', 'M365・IDセキュリティ群'),
+            desc: p('涵蓋 Entra 條件式存取、防釣魚、SharePoint 外部共享與離線備份。', '涵盖 Entra 条件访问、防钓鱼、SharePoint 外部共享与离线备份。', 'Covers Entra Conditional Access, anti-phishing, external sharing & immutable backup.', 'Entra条件付きアクセス、外部共有統制、不変バックアップ。'),
+            docId: 'POL-IAM-001',
+            docLbl: p('存取控制制度 POL-IAM-001', '访问控制制度 POL-IAM-001', 'Access Control POL-IAM-001', 'アクセス制御 POL-IAM-001'),
+            moneyPath: '/pricing/microsoft-365-security-audit',
+            moneyLbl: p('US$1,600 M365 安全審計頁 →', 'US$1,600 M365 安全审计页 →', 'US$1,600 M365 Security Audit →', 'US$1,600 M365監査ページ →')
+          },
+          {
+            code: '03',
+            border: 'border-t-amber-500',
+            accent: 'text-amber-600 dark:text-amber-400',
+            title: p('跨國企業落地中國與亞太 IT 集群', '跨国企业落地中国与亚太 IT 集群', 'China & Cross-Border APAC IT Cluster', '中国・APAC拠点IT展開群'),
+            desc: p('跨境網路合規、雙語服務台、新辦公室交鑰匙建設與終端生命週期。', '跨境网络合规、双语服务台、新办公室交钥匙建设与终端生命周期。', 'Cross-border connectivity, bilingual service desk & 90-day office buildouts.', '越境NW法令対応、多言語デスク、新拠点一括構築。'),
+            docId: 'IRP-CN-001',
+            docLbl: p('中國應急預案 IRP-CN-001', '中国应急预案 IRP-CN-001', 'China IR Plan IRP-CN-001', '中国緊急対応計画 IRP-CN-001'),
+            moneyPath: '/locations/china',
+            moneyLbl: p('中國與亞太駐場 IT 服務頁 →', '中国与亚太驻场 IT 服务页 →', 'China & APAC Regional IT Hub →', '中国・APAC現地IT支援 →')
+          },
+          {
+            code: '04',
+            border: 'border-t-indigo-500',
+            accent: 'text-indigo-600 dark:text-indigo-400',
+            title: p('託管 IT SLA 與彈性工時券成本集群', '托管 IT SLA 与弹性工时券成本集群', 'Managed IT SLA & Elastic Token Cluster', 'マネージドIT・コスト最適化群'),
+            desc: p('量化對比自建 IT 編制與博迅彈性工時券、7×24 服務台外包 TCO。', '量化对比自建 IT 编制与博迅弹性工时券、7×24 服务台外包 TCO。', 'Models in-house FTE overhead vs elastic engineering tokens & 24/7 helpdesk SLA.', '自社専任採用とトークン型運用・24時間デスクのTCO比較。'),
+            docId: 'IT-SOP-SD-INC-STD',
+            docLbl: p('P1 故障上報 SOP 手冊', 'P1 故障上报 SOP 手册', 'P1 Escalation SOP Manual', 'P1障害エスカレーションSOP'),
+            moneyPath: '/services/token-service',
+            moneyLbl: p('彈性 IT 工時券商業方案 →', '弹性 IT 工时券商业方案 →', 'Elastic IT Token Service →', 'ITトークンサービス詳細 →')
+          }
+        ];
         insEl.innerHTML = `
-          <div class="grid lg:grid-cols-12 gap-6 items-center panel-fade-in">
-            <div class="lg:col-span-5 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-md">
-              <img src="./assets/images/hero-apac-it-team.jpg" alt="Brocent APAC vCIO & Engineering Insights Team" class="w-full aspect-[16/10] object-cover" />
-            </div>
-            <div class="lg:col-span-7 space-y-4">
-              <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">${p('頻道·02 · 實戰專欄系列', '频道·02 · 实战专栏系列', 'CH·02 · APAC PRACTITIONER SERIES', 'CH·02 · 実務インサイト連載')}</div>
-              <h2 class="text-xl sm:text-2xl font-bold text-[#0b1426] dark:text-white">${p('三大亞太 IT 高管專題系列（180+ 篇一線架構與合規洞見）', '三大亚太 IT 高管专题系列（180+ 篇一线架构与合规洞见）', 'Three Executive APAC IT Editorial Tracks (180+ Practitioner Guides)', '3大APAC IT経営層向け実践シリーズ（180本以上の専門解説）')}</h2>
-              <div class="grid sm:grid-cols-3 gap-3">
-                <div onclick="selectHubChannel('tab-downloads'); selectLibraryTrack('compliance')" class="surface-card rounded-xl p-4 border-t-4 border-t-rose-500 cursor-pointer card-lift space-y-1.5">
-                  <div class="text-[11px] font-mono font-bold text-rose-600 dark:text-rose-400">${p('專題 01', '专题 01', 'SERIES 01', 'シリーズ 01')}</div>
-                  <div class="text-sm font-bold text-[#0b1426] dark:text-white">${p('亞太金融與跨境資安系列', '亚太金融与跨境资安系列', 'APAC Cybersecurity & PIPL/PDPO', 'APACサイバー・法規制')}</div>
-                  <p class="text-xs text-slate-500">${p('涵蓋香港 C-RAF 2.0、新加坡 MAS TRM 與個保法實務。', '涵盖香港 C-RAF 2.0、新加坡 MAS TRM 与个保法实务。', 'HKMA C-RAF 2.0, MAS TRM, China PIPL & golden 30-min containment.', 'HKMA・MAS・中国データ法対応の現場実務。')}</p>
-                </div>
-                <div onclick="selectHubChannel('tab-downloads'); selectLibraryTrack('it-policies')" class="surface-card rounded-xl p-4 border-t-4 border-t-amber-500 cursor-pointer card-lift space-y-1.5">
-                  <div class="text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400">${p('專題 02', '专题 02', 'SERIES 02', 'シリーズ 02')}</div>
-                  <div class="text-sm font-bold text-[#0b1426] dark:text-white">${p('跨國企業落地中國與亞太 IT', '跨国企业落地中国与亚太 IT', 'Expanding Enterprise IT Across APAC', '中国・APAC拠点IT展開')}</div>
-                  <p class="text-xs text-slate-500">${p('雙語服務台、雲端架構選型與 90 天 300 人平穩割接。', '双语服务台、云端架构选型与 90 天 300 人平稳割接。', 'Bilingual service desk, cloud architecture & 90-day office transitions.', 'バイリンガル運用・クラウド選定・拠点立ち上げ。')}</p>
-                </div>
-                <div onclick="selectHubChannel('tab-tools')" class="surface-card rounded-xl p-4 border-t-4 border-t-indigo-500 cursor-pointer card-lift space-y-1.5">
-                  <div class="text-[11px] font-mono font-bold text-indigo-600 dark:text-indigo-400">${p('專題 03', '专题 03', 'SERIES 03', 'シリーズ 03')}</div>
-                  <div class="text-sm font-bold text-[#0b1426] dark:text-white">${p('託管 IT SLA 與成本優化', '托管 IT SLA 与成本优化', 'Managed IT SLA & Token ROI', 'マネージドIT・コスト最適化')}</div>
-                  <p class="text-xs text-slate-500">${p('量化對比彈性工時券與自建全職 IT 編制成本。', '量化对比弹性工时券与自建全职 IT 编制成本。', 'True TCO modeling: elastic engineering tokens vs fixed FTE headcount.', 'トークン型技術支援と自社採用のTCO比較。')}</p>
-                </div>
+          <div class="space-y-6 panel-fade-in">
+            <div class="grid lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-5 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-md">
+                <img src="./assets/images/hero-apac-it-team.jpg" alt="Brocent APAC vCIO & Engineering Insights Team" class="w-full aspect-[16/10] object-cover" />
               </div>
+              <div class="lg:col-span-7 space-y-3">
+                <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">${p('頻道·02 · 全站 SEO 主題集群與內鏈中樞', '频道·02 · 全站 SEO 主题集群与内链中枢', 'CH·02 · 11 SEO TOPIC CLUSTERS & INTERNAL LINK ENGINE', 'CH·02 · 全サイトSEOトピッククラスター＆内部リンク網')}</div>
+                <h2 class="text-xl sm:text-2xl font-bold text-[#0b1426] dark:text-white">${p('180+ 篇一線專欄 × 140 份合規母版 × 商業目標頁雙向導流', '180+ 篇一线专栏 × 140 份合规母版 × 商业目标页双向导流', '180+ Practitioner Guides Bidirectionally Wired to 140 Templates & Money Pages', '180+専門記事 × 140標準文書 × サービスページ双方向導線')}</h2>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${p('不再讓技術文章與下載模板各自孤立：每一組主題集群均向對應的合規文庫注入高意圖內鏈，並將閱讀後的企業決策者精準導流至博迅對應的審計、駐場與託管服務商業頁。', '不再让技术文章与下载模板各自孤立：每一组主题集群均向对应的合规文库注入高意图内链，并将阅读后的企业决策者精准导流至博迅对应的审计、驻场与托管服务商业页。', 'Eliminating content silos: every topic cluster feeds high-intent readers into matching compliance templates and routes decision-makers straight to Brocent audit and managed service money pages.', '記事とテンプレートの分断を解消し、各トピック群から該当規程・SOPおよび商用サービスページへ直結。')}</p>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${clusters.map(c => `
+                <div class="surface-card rounded-xl p-4 border-t-4 ${c.border} flex flex-col justify-between gap-3 card-lift">
+                  <div class="space-y-1.5">
+                    <div class="text-[10.5px] font-mono font-bold ${c.accent}">${p('主題集群 ', '主题集群 ', 'CLUSTER ', 'クラスター ')}${c.code}</div>
+                    <h3 class="text-sm font-bold text-[#0b1426] dark:text-white leading-snug">${c.title}</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${c.desc}</p>
+                  </div>
+                  <div class="pt-2.5 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
+                    <button type="button" onclick="openReader('${c.docId}')" class="w-full text-left px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 hover:bg-teal-500/15 text-[11px] font-semibold text-[#0b1426] dark:text-slate-100 transition truncate">📄 ${c.docLbl}</button>
+                    <a href="${getLiveSiteUrl(c.moneyPath)}" target="_blank" rel="noopener noreferrer" class="block px-1 text-[11px] font-bold text-teal-700 dark:text-teal-300 hover:underline truncate">${c.moneyLbl}</a>
+                  </div>
+                </div>
+              `).join('')}
             </div>
           </div>
         `;
       }
 
-      // 4. Tab Tools (Live Interactive Token vs Headcount ROI Simulator)
+      // 4. Tab Tools (Live Interactive Token vs Headcount ROI Simulator + 3 Official Brocent Diagnostic Tools)
       const toolsEl = document.getElementById('tools-channel-container');
       if (toolsEl) {
+        const officialTools = [
+          {
+            badge: p('46 項控制項自評', '46 项控制项自评', '46-POINT DIAGNOSTIC', '46項目自己診断'),
+            title: p('企業 IT 與資安就緒度免費線上自評', '企业 IT 与网络安全就绪度免费在线自评', '46-Question Enterprise IT & Security Readiness Assessment', '企業IT・サイバーセキュリティ成熟度46項目無料診断'),
+            desc: p('覆蓋身分存取、終端加密、備份隔離與應急預案四大維度，3 分鐘生成成熟度雷達與整改優先級。', '覆盖身份访问、终端加密、备份隔离与应急预案四大维度，3 分钟生成成熟度雷达与整改优先级。', 'Evaluates IAM, endpoint protection, immutable backup, and IR readiness in 3 minutes with prioritized gap scoring.', 'ID管理・端末保護・不変バックアップ・緊急対応を3分で採点し優先課題を可視化。'),
+            href: getLiveSiteUrl('/it-security-assessment'),
+            cta: p('啟動 46 項免費自評 →', '启动 46 项免费自评 →', 'Start 46-Point Assessment →', '46項目無料診断を開始 →'),
+            docId: 'POL-GOV-001',
+            docLbl: p('配套母版：POL-GOV-001', '配套母版：POL-GOV-001', 'Paired: POL-GOV-001', '関連規程：POL-GOV-001')
+          },
+          {
+            badge: p('亞太 6 國薪資基準', '亚太 6 国薪资基准', '6-COUNTRY FTE MODEL', 'APAC 6カ国人件費モデル'),
+            title: p('亞太自建 IT 工程師全口徑成本與離職風險計算器', '亚太自建 IT 工程师全口径成本与离职风险计算器', 'APAC 6-Country In-House IT Engineer True Cost & Liability Calculator', 'APAC 6カ国 自社ITエンジニア実質採用・労務リスク試算'),
+            desc: p('納入五險一金／強積金／CPF、招聘空窗期、年假頂班與單點離職風險，精算真實用人總成本。', '纳入五险一金／强积金／CPF、招聘空窗期、年假顶班与单点离职风险，精算真实用人总成本。', 'Calculates statutory benefits (MPF/CPF/Social Insurance), vacancy drag, and single-engineer turnover risk across APAC.', '法定福利費・採用空白期間・単独担当者退職リスクを含めた実質TCOを算出。'),
+            href: getLiveSiteUrl('/china-engineer-cost-calculator'),
+            cta: p('打開 6 國人力成本計算器 →', '打开 6 国人力成本计算器 →', 'Open 6-Country Cost Calculator →', '6カ国人件費試算を開く →'),
+            docId: 'POL-TPP-002',
+            docLbl: p('配套母版：POL-TPP-002', '配套母版：POL-TPP-002', 'Paired: POL-TPP-002', '関連規程：POL-TPP-002')
+          },
+          {
+            badge: p('8 大選型維度評分', '8 大选型维度评分', '8-CRITERIA SCORECARD', '8基準ベンダー評価表'),
+            title: p('跨國企業 IT 外包商（MSP）選型量化評分卡', '跨国企业 IT 外包商（MSP）选型量化评分卡', '8-Criteria Enterprise MSP Selection & SLA Evaluation Scorecard', 'マルチカントリーMSP選定・SLA比較8項目スコアカード'),
+            desc: p('從跨城市自有工程師覆蓋、雙語 SLA 響應、資訊安全認證到合約退出透明度逐項打分對比。', '从跨城市自有工程师覆盖、双语 SLA 响应、信息安全认证到合同退出透明度逐项打分对比。', 'Benchmark prospective IT providers across multi-city coverage, bilingual SLAs, ISO governance, and MSA exit clarity.', '複数都市カバー率、多言語SLA、セキュリティ統制、契約透明性を定量比較。'),
+            href: getLiveSiteUrl('/msp-selection-scorecard'),
+            cta: p('使用 MSP 選型評分卡 →', '使用 MSP 选型评分卡 →', 'Launch MSP Scorecard →', 'MSP選定スコアカード →'),
+            docId: 'POL-TPP-001',
+            docLbl: p('配套母版：POL-TPP-001', '配套母版：POL-TPP-001', 'Paired: POL-TPP-001', '関連規程：POL-TPP-001')
+          }
+        ];
         toolsEl.innerHTML = `
-          <div class="surface-card rounded-2xl p-6 sm:p-8 shadow-sm panel-fade-in">
-            <div class="grid lg:grid-cols-12 gap-8 items-center">
-              <div class="lg:col-span-7 space-y-5">
-                <div class="space-y-1.5">
-                  <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">${p('頻道·04 · 互動成本測算模型', '频道·04 · 互动成本测算模型', 'CH·04 · INTERACTIVE TCO & ROI SIMULATOR', 'CH·04 · インタラクティブTCO試算')}</div>
-                  <h2 class="text-xl sm:text-2xl font-bold text-[#0b1426] dark:text-white">${p('亞太彈性 IT 工時券服務對比自建全職 IT 編制年度成本計算器', '亚太弹性 IT 工时券服务对比自建全职 IT 编制年度成本计算器', 'APAC Elastic IT Token Service vs. In-House FTE Cost Calculator', 'APAC ITトークンサービス 対 自社専任エンジニア年間コスト試算')}</h2>
-                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">${p('拖動滑桿調整貴司亞太員工規模、營運國家數與月均工單量，即時測算年度 IT 人力節省比例。', '拖动滑杆调整贵司亚太员工规模、运营国家数与月均工单量，即时测算年度 IT 人力节省比例。', 'Drag the sliders for your APAC headcount, operating countries, and monthly ticket volume to model annual IT savings.', 'スライダーで社員数・拠点数・月間チケット数を調整し、年間コスト削減率を即時試算。')}</p>
+          <div class="space-y-6 panel-fade-in">
+            <div class="surface-card rounded-2xl p-6 sm:p-8 shadow-sm">
+              <div class="grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                  <div class="space-y-1.5">
+                    <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-amber-600 dark:text-amber-400">${p('頻道·04 · 互動成本測算模型', '频道·04 · 互动成本测算模型', 'CH·04 · INTERACTIVE TCO & ROI SIMULATOR', 'CH·04 · インタラクティブTCO試算')}</div>
+                    <h2 class="text-xl sm:text-2xl font-bold text-[#0b1426] dark:text-white">${p('亞太彈性 IT 工時券服務對比自建全職 IT 編制年度成本計算器', '亚太弹性 IT 工时券服务对比自建全职 IT 编制年度成本计算器', 'APAC Elastic IT Token Service vs. In-House FTE Cost Calculator', 'APAC ITトークンサービス 対 自社専任エンジニア年間コスト試算')}</h2>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">${p('拖動滑桿調整貴司亞太員工規模、營運國家數與月均工單量，即時測算年度 IT 人力節省比例。', '拖动滑杆调整贵司亚太员工规模、运营国家数与月均工单量，即时测算年度 IT 人力节省比例。', 'Drag the sliders for your APAC headcount, operating countries, and monthly ticket volume to model annual IT savings.', 'スライダーで社員数・拠点数・月間チケット数を調整し、年間コスト削減率を即時試算。')}</p>
+                  </div>
+                  <div class="space-y-4">
+                    <div>
+                      <div class="flex justify-between text-xs font-semibold mb-1.5"><span>${p('亞太區員工總數', '亚太区员工总数', 'APAC Employees', 'APAC従業員数')}</span><span id="hub-calc-emp-val" class="font-mono font-bold text-teal-700 dark:text-teal-300">120</span></div>
+                      <input id="hub-calc-emp" type="range" min="20" max="500" step="10" value="120" oninput="calcHubTokenRoi()" class="w-full accent-teal-600 cursor-pointer" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-xs font-semibold mb-1.5"><span>${p('跨國營運城市 / 法域數', '跨国运营城市 / 法域数', 'Operating Countries / Regions', '展開国・地域数')}</span><span id="hub-calc-cnt-val" class="font-mono font-bold text-teal-700 dark:text-teal-300">4</span></div>
+                      <input id="hub-calc-cnt" type="range" min="1" max="12" step="1" value="4" oninput="calcHubTokenRoi()" class="w-full accent-teal-600 cursor-pointer" />
+                    </div>
+                    <div>
+                      <div class="flex justify-between text-xs font-semibold mb-1.5"><span>${p('每人月均支援事件係數', '每人月均支持事件系数', 'Monthly Incidents per User', '1人あたり月間案件係数')}</span><span id="hub-calc-inc-val" class="font-mono font-bold text-teal-700 dark:text-teal-300">0.25</span></div>
+                      <input id="hub-calc-inc" type="range" min="0.1" max="0.6" step="0.05" value="0.25" oninput="calcHubTokenRoi()" class="w-full accent-teal-600 cursor-pointer" />
+                    </div>
+                  </div>
                 </div>
-                <div class="space-y-4">
-                  <div>
-                    <div class="flex justify-between text-xs font-semibold mb-1.5"><span>${p('亞太區員工總數', '亚太区员工总数', 'APAC Employees', 'APAC従業員数')}</span><span id="hub-calc-emp-val" class="font-mono font-bold text-teal-700 dark:text-teal-300">120</span></div>
-                    <input id="hub-calc-emp" type="range" min="20" max="500" step="10" value="120" oninput="calcHubTokenRoi()" class="w-full accent-teal-600 cursor-pointer" />
+                <div class="lg:col-span-5 reader-navy-cta rounded-2xl p-6 space-y-4">
+                  <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-teal-300">${p('年度預估成本對比（美元基準）', '年度预估成本对比（美元基准）', 'ESTIMATED ANNUAL TCO COMPARISON', '年間推定コスト比較（USD基準）')}</div>
+                  <div class="grid grid-cols-2 gap-3 border-y border-white/15 py-4">
+                    <div>
+                      <div class="text-[11px] text-slate-400">${p('自建全職 IT 團隊 / 年', '自建全职 IT 团队 / 年', 'In-House IT FTE / Yr', '自社専任採用 / 年')}</div>
+                      <div id="hub-res-fte" class="text-xl font-mono font-bold text-slate-300 line-through mt-1">$288K</div>
+                    </div>
+                    <div>
+                      <div class="text-[11px] text-teal-300">${p('博迅彈性服務預估 / 年', '博迅弹性服务预估 / 年', 'Brocent Managed / Yr', '博迅マネージド / 年')}</div>
+                      <div id="hub-res-tok" class="text-2xl font-mono font-bold text-white mt-1">$145K</div>
+                    </div>
                   </div>
-                  <div>
-                    <div class="flex justify-between text-xs font-semibold mb-1.5"><span>${p('跨國營運城市 / 法域數', '跨国运营城市 / 法域数', 'Operating Countries / Regions', '展開国・地域数')}</span><span id="hub-calc-cnt-val" class="font-mono font-bold text-teal-700 dark:text-teal-300">4</span></div>
-                    <input id="hub-calc-cnt" type="range" min="1" max="12" step="1" value="4" oninput="calcHubTokenRoi()" class="w-full accent-teal-600 cursor-pointer" />
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs text-slate-300">${p('預估年度綜合節省幅度', '预估年度综合节省幅度', 'Estimated Annual TCO Saving', '推定年間コスト削減率')}</span>
+                    <span id="hub-res-sav" class="text-2xl font-mono font-bold text-teal-300">50%</span>
                   </div>
-                  <div>
-                    <div class="flex justify-between text-xs font-semibold mb-1.5"><span>${p('每人月均支援事件係數', '每人月均支持事件系数', 'Monthly Incidents per User', '1人あたり月間案件係数')}</span><span id="hub-calc-inc-val" class="font-mono font-bold text-teal-700 dark:text-teal-300">0.25</span></div>
-                    <input id="hub-calc-inc" type="range" min="0.1" max="0.6" step="0.05" value="0.25" oninput="calcHubTokenRoi()" class="w-full accent-teal-600 cursor-pointer" />
+                  <div class="grid sm:grid-cols-2 gap-2">
+                    <button type="button" onclick="openDownloadModal('BESPOKE-CUSTOM')" class="h-10 px-3 rounded-lg bg-white text-[#0b1426] text-xs font-bold hover:bg-slate-100 transition">${p('索取專屬報價單 →', '索取专属报价单 →', 'Request Proposal →', '見積提案を依頼 →')}</button>
+                    <a href="${getLiveSiteUrl('/services/token-service')}" target="_blank" rel="noopener noreferrer" class="h-10 px-3 rounded-lg border border-white/25 text-white text-xs font-semibold inline-flex items-center justify-center hover:bg-white/10 transition">${p('工時券服務詳情 ↗', '工时券服务详情 ↗', 'Token Service Details ↗', 'トークン詳細 ↗')}</a>
                   </div>
                 </div>
               </div>
-              <div class="lg:col-span-5 reader-navy-cta rounded-2xl p-6 space-y-4">
-                <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-teal-300">${p('年度預估成本對比（美元基準）', '年度预估成本对比（美元基准）', 'ESTIMATED ANNUAL TCO COMPARISON', '年間推定コスト比較（USD基準）')}</div>
-                <div class="grid grid-cols-2 gap-3 border-y border-white/15 py-4">
-                  <div>
-                    <div class="text-[11px] text-slate-400">${p('自建全職 IT 團隊 / 年', '自建全职 IT 团队 / 年', 'In-House IT FTE / Yr', '自社専任採用 / 年')}</div>
-                    <div id="hub-res-fte" class="text-xl font-mono font-bold text-slate-300 line-through mt-1">$288K</div>
+            </div>
+
+            <!-- 3 Official Live Brocent Assessment & Scorecard Tools -->
+            <div class="grid md:grid-cols-3 gap-4">
+              ${officialTools.map(tl => `
+                <div class="surface-card rounded-xl p-5 flex flex-col justify-between gap-4 card-lift">
+                  <div class="space-y-2">
+                    <span class="inline-block px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-mono text-[10.5px] font-bold">${tl.badge}</span>
+                    <h3 class="text-sm sm:text-base font-bold text-[#0b1426] dark:text-white leading-snug">${tl.title}</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${tl.desc}</p>
                   </div>
-                  <div>
-                    <div class="text-[11px] text-teal-300">${p('博迅彈性服務預估 / 年', '博迅弹性服务预估 / 年', 'Brocent Managed / Yr', '博迅マネージド / 年')}</div>
-                    <div id="hub-res-tok" class="text-2xl font-mono font-bold text-white mt-1">$145K</div>
+                  <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                    <a href="${tl.href}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-teal-700 dark:text-teal-300 hover:underline">${tl.cta}</a>
+                    <button type="button" onclick="openReader('${tl.docId}')" class="text-[11px] font-mono text-slate-500 hover:text-teal-600">${tl.docLbl}</button>
                   </div>
                 </div>
-                <div class="flex items-center justify-between">
-                  <span class="text-xs text-slate-300">${p('預估年度綜合節省幅度', '预估年度综合节省幅度', 'Estimated Annual TCO Saving', '推定年間コスト削減率')}</span>
-                  <span id="hub-res-sav" class="text-2xl font-mono font-bold text-teal-300">50%</span>
-                </div>
-                <button type="button" onclick="openDownloadModal('BESPOKE-CUSTOM')" class="w-full h-10 rounded-lg bg-white text-[#0b1426] text-xs font-bold hover:bg-slate-100 transition">${p('索取貴司專屬亞太 IT 報價單 →', '索取贵司专属亚太 IT 报价单 →', 'Request Custom APAC IT Proposal →', '自社向け見積提案を依頼 →')}</button>
-              </div>
+              `).join('')}
             </div>
           </div>
         `;
@@ -5946,9 +6407,12 @@
       if (webEl) {
         webEl.innerHTML = `
           <div class="space-y-6 panel-fade-in">
-            <div class="space-y-1.5">
-              <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-rose-600 dark:text-rose-400">${p('頻道·05 · 高管實景簡報與研討會', '频道·05 · 高管实景简报与研讨会', 'CH·05 · ON-DEMAND EXECUTIVE BRIEFINGS', 'CH·05 · オンデマンド映像ブリーフィング')}</div>
-              <h2 class="text-xl sm:text-3xl font-bold text-[#0b1426] dark:text-white">${p('隨選播放：博迅亞太網路架構與金融合規桌面推演簡報', '随选播放：博迅亚太网络架构与金融合规桌面推演简报', 'On-Demand Video Briefings & Cybersecurity Tabletop Walkthroughs', 'オンデマンド配信：APACインフラ構築・金融サイバー演習解説')}</h2>
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div class="space-y-1.5">
+                <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-rose-600 dark:text-rose-400">${p('頻道·05 · 高管實景簡報與研討會', '频道·05 · 高管实景简报与研讨会', 'CH·05 · ON-DEMAND EXECUTIVE BRIEFINGS', 'CH·05 · オンデマンド映像ブリーフィング')}</div>
+                <h2 class="text-xl sm:text-3xl font-bold text-[#0b1426] dark:text-white">${p('隨選播放：博迅亞太網路架構與金融合規桌面推演簡報', '随选播放：博迅亚太网络架构与金融合规桌面推演简报', 'On-Demand Video Briefings & Cybersecurity Tabletop Walkthroughs', 'オンデマンド配信：APACインフラ構築・金融サイバー演習解説')}</h2>
+              </div>
+              <a href="${getLiveSiteUrl('/services/network-infrastructure')}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-teal-700 dark:text-teal-300 hover:underline shrink-0">${p('了解辦公室與工廠網路交鑰匙建設 →', '了解办公室与工厂网络交钥匙建设 →', 'Turnkey Office & Factory Network Service →', '拠点・工場ネットワーク構築詳細 →')}</a>
             </div>
             <div class="grid md:grid-cols-2 gap-6">
               <div onclick="openBriefingVideoModal()" class="surface-card rounded-2xl overflow-hidden cursor-pointer card-lift group">
@@ -5978,6 +6442,299 @@
       }
     }
 
+    // =========================================================================
+    // 360° CROSS-PILLAR INTERNAL LINK MESH & COMMERCIAL MONEY-PAGE ROUTER
+    // =========================================================================
+    function lookupAnyDocMeta(docId) {
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const allComp = getAllDocs(currentLang);
+      const c = allComp.find(d => d.id === docId);
+      if (c) {
+        return {
+          id: c.id,
+          title: c.title,
+          pillarBadge: p('第一支柱 · 金融監管套件', '第一支柱 · 金融监管套件', 'Pillar A · Regulatory GRC', '第1柱・金融規制対応')
+        };
+      }
+      const allPol = window.getItPolicies ? window.getItPolicies(currentLang) : [];
+      const pol = allPol.find(d => d.id === docId);
+      if (pol) {
+        return {
+          id: pol.id,
+          title: pol.title,
+          pillarBadge: p('第二支柱 · 企業 IT 制度', '第二支柱 · 企业 IT 制度', 'Pillar B · IT Governance', '第2柱・企業IT管理規程')
+        };
+      }
+      const allMan = window.getItManuals ? window.getItManuals(currentLang) : [];
+      const man = allMan.find(m => m.id === docId);
+      if (man) {
+        return {
+          id: man.id,
+          title: man.title,
+          pillarBadge: p('第三支柱 · 員工 SOP 手冊', '第三支柱 · 员工 SOP 手册', 'Pillar C · Employee SOP', '第3柱・社員向けSOP')
+        };
+      }
+      return null;
+    }
+
+    function getJurisdictionCommercialMeta(jur) {
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const map = {
+        hk: { path: '/hong-kong', name: p('香港駐場與金融合規 IT 支援', '香港驻场与金融合规 IT 支持', 'Hong Kong Managed IT & HKMA Support', '香港現地マネージドIT＆HKMA対応') },
+        sg: { path: '/locations/singapore', name: p('新加坡駐場與 MAS TRM 運維服務', '新加坡驻场与 MAS TRM 运维服务', 'Singapore Managed IT & MAS TRM Ops', 'シンガポール現地IT＆MAS対応') },
+        cn: { path: '/locations/china', name: p('中國內地跨城市雙語 IT 與等保合規', '中国内地跨城市双语 IT 与等保合规', 'Mainland China Bilingual IT & MLPS/PIPL Ops', '中国本土バイリンガルIT＆法規制対応') },
+        my: { path: '/locations/malaysia', name: p('馬來西亞駐場與 BNM RMiT 支援', '马来西亚驻场与 BNM RMiT 支持', 'Malaysia Managed IT & BNM RMiT Support', 'マレーシア現地IT＆BNM対応') },
+        tw: { path: '/locations/taiwan', name: p('台灣駐場與金管會資安合規支援', '台湾驻场与金管会资安合规支持', 'Taiwan Managed IT & FSC Compliance Ops', '台湾現地IT＆金管会コンプライアンス支援') },
+        vn: { path: '/locations/vietnam', name: p('越南駐場與 SBV 金融合規支援', '越南驻场与 SBV 金融合规支持', 'Vietnam Managed IT & SBV Compliance Ops', 'ベトナム現地IT＆SBV規制対応') },
+        uk: { path: '/locations/united-kingdom', name: p('英國倫敦金融營運韌性 IT 支援', '英国伦敦金融运营韧性 IT 支持', 'United Kingdom Managed IT & PRA/FCA Ops', '英国マネージドIT＆PRA/FCA運用レジリエンス') },
+        eu: { path: '/locations/poland', name: p('歐盟駐場與 DORA 營運韌性支援', '欧盟驻场与 DORA 运营韧性支持', 'European Union Managed IT & EU DORA Ops', 'EU現地IT＆DORA運用レジリエンス支援') },
+        us: { path: '/locations/united-states', name: p('美國企業駐場與 NYDFS/FDIC 合規支援', '美国企业驻场与 NYDFS/FDIC 合规支持', 'United States Managed IT & NYDFS/SEC Ops', '米国マネージドIT＆NYDFS/SEC対応') }
+      };
+      return map[jur] || map.hk;
+    }
+
+    function getDocEcosystemLinks(docId, jurKey) {
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const activeJur = ['hk', 'sg', 'cn', 'my', 'tw', 'vn', 'uk', 'eu', 'us'].includes(jurKey) ? jurKey : (['hk', 'sg', 'cn', 'my', 'tw', 'vn', 'uk', 'eu', 'us'].includes(currentJur) ? currentJur : 'hk');
+      const J = activeJur.toUpperCase();
+      const regMeta = getJurisdictionCommercialMeta(activeJur);
+
+      let crossIds = [];
+      let serviceLinks = [];
+
+      if (/^(IRP|PB|DISC|COMP|TTX)-/.test(docId)) {
+        if (docId.includes('-001') && docId.startsWith('PB-')) {
+          // Ransomware Playbook
+          crossIds = ['POL-IRC-002', 'POL-IRC-001', 'IT-SOP-EMG-RANSOM-STD', 'IT-SOP-M365-REC-STD'];
+          serviceLinks = [
+            { path: '/services/cloud-managed-backup', tag: p('災備與不可變備份', '灾备与不可变备份', 'Immutable Backup & DR', '不変バックアップ・DR'), title: p('雲端託管與防勒索離線備份服務', '云端托管与防勒索离线备份服务', 'Cloud Managed Immutable Backup & DRaaS', 'クラウド管理型・不変バックアップ基盤') },
+            { path: '/services/cybersecurity', tag: p('應急止血與隔離', '应急止血与隔离', 'Incident Containment', '緊急封じ込め支援'), title: p('企業網路安全防護與事件應變服務', '企业网络安全防护与事件响应服务', 'Managed Cybersecurity & Incident Response', 'マネージドサイバー防衛＆緊急対応') }
+          ];
+        } else if (docId.startsWith('PB-') && docId.endsWith('-002')) {
+          // Malware Playbook
+          crossIds = ['POL-AEP-002', 'POL-NET-001', 'IT-SOP-EMG-HACK-STD', 'IT-SOP-DEV-BITL-STD'];
+          serviceLinks = [
+            { path: '/services/cybersecurity', tag: p('終端隔離與 EDR', '终端隔离与 EDR', 'Endpoint EDR & SOC', 'EDR・端末隔離'), title: p('受管終端偵測響應與核心網分段加固', '受管终端检测响应与核心网分段加固', 'Managed Endpoint Protection & Network Segmentation', '端末EDR監視＆ネットワーク分離構築') },
+            { path: '/pricing/microsoft-365-security-audit', tag: p('US$1,600 固定價審計', 'US$1,600 固定价审计', 'Fixed US$1,600 Audit', 'US$1,600固定監査'), title: p('Microsoft 365 CIS 94 項安全基線審計', 'Microsoft 365 CIS 94 项安全基线审计', 'Microsoft 365 CIS 94-Control Security Audit', 'Microsoft 365 CIS 94項目セキュリティ診断') }
+          ];
+        } else if (docId.startsWith('PB-') && docId.endsWith('-003')) {
+          // Data Breach Playbook
+          crossIds = ['POL-DSP-003', 'POL-DSP-004', 'IT-SOP-EMG-LEAK-STD', 'IT-SOP-SEC-LABEL-STD'];
+          serviceLinks = [
+            { path: '/pricing/microsoft-365-security-audit', tag: p('防外洩與權限審計', '防外泄与权限审计', 'DLP & Sharing Audit', 'DLP・外部共有監査'), title: p('M365 外部共享、敏感標籤與隱藏規則審計', 'M365 外部共享、敏感标签与隐藏规则审计', 'M365 External Sharing, Purview DLP & Inbox Audit', 'M365外部共有・秘密度ラベル実機診断') },
+            { path: '/industries/financial-services', tag: p('金融行業合規運維', '金融行业合规运维', 'Regulated Banking IT', '金融業界向けIT運用'), title: p('受規管金融機構雙語合規 IT 託管專頁', '受规管金融机构双语合规 IT 托管专页', 'Financial Services Regulated IT Operations', '規制対象金融機関向けマネージドIT') }
+          ];
+        } else {
+          // IRP, COMP, DISC, TTX
+          crossIds = ['POL-IRC-001', 'POL-GOV-005', 'IT-SOP-SD-INC-STD', 'IT-SOP-SEC-PHISH-STD'];
+          serviceLinks = [
+            { path: '/industries/financial-services', tag: p('金融機構合規專頁', '金融机构合规专页', 'Financial Industry Hub', '金融機関向けIT支援'), title: p('銀行、券商與持牌機構合規 IT 運維方案', '银行、券商与持牌机构合规 IT 运维方案', 'Banking, Asset Management & Licensed FinTech IT', '銀行・証券・金融機関向け規制対応IT') },
+            { path: '/pricing/microsoft-365-security-audit', tag: p('技術配置差距實測', '技术配置差距实测', 'Technical Gap Audit', '技術ギャップ実機監査'), title: p('對照監管映射表的 M365 與基礎架構安全審計', '对照监管映射表的 M365 与基础架构安全审计', 'M365 CIS & Technical Control Verification Audit', '規制マッピング対照M365・基盤セキュリティ監査') }
+          ];
+        }
+        serviceLinks.unshift({ path: regMeta.path, tag: p('當地駐場工程交付', '当地驻场工程交付', 'Local Field & Regulatory Ops', '現地オンサイト体制'), title: regMeta.name });
+      } else if (docId.startsWith('POL-')) {
+        // Pillar B: 34 Enterprise IT Policies mapped by governance domain
+        if (docId === 'POL-GOV-004') {
+          crossIds = [`COMP-${J}-001`, 'POL-DSP-003', 'IT-SOP-APP-AI-STD', 'IT-SOP-SEC-LABEL-STD'];
+          serviceLinks = [
+            { path: '/services/ai-support', tag: p('企業 AI 落地與治理', '企业 AI 落地与治理', 'Enterprise AI Governance', '企業AI導入・統制'), title: p('企業級 Copilot / 私有 AI 安全部署與防外洩方案', '企业级 Copilot / 私有 AI 安全部署与防外泄方案', 'Enterprise AI & Copilot Guardrail Deployment', '企業向けCopilot・プライベートAI安全構築') },
+            { path: '/pricing/microsoft-365-security-audit', tag: p('AI 權限前置審計', 'AI 权限前置审计', 'Pre-Copilot Permission Audit', 'AI導入前権限監査'), title: p('M365 SharePoint 過度授權清理與 CIS 審計', 'M365 SharePoint 过度授权清理与 CIS 审计', 'M365 Over-Permissioning & CIS Security Audit', 'SharePoint過剰権限是正・M365診断') }
+          ];
+        } else if (docId.startsWith('POL-IAM-')) {
+          crossIds = [`IRP-${J}-001`, `PB-${J}-003`, 'IT-SOP-ENTRA-MFA-STD', 'IT-SOP-NET-VPN-STD'];
+          serviceLinks = [
+            { path: '/pricing/microsoft-365-security-audit', tag: p('US$1,600 固定價審計', 'US$1,600 固定价审计', 'Fixed US$1,600 Audit', 'US$1,600固定監査'), title: p('Entra ID 條件式存取、MFA 與特權角色實測審計', 'Entra ID 条件访问、MFA 与特权角色实测审计', 'Entra ID Conditional Access, MFA & PAM Audit', 'Entra ID条件付きアクセス・MFA実機監査') },
+            { path: '/services/cybersecurity', tag: p('零信任身分加固', '零信任身份加固', 'Zero-Trust IAM Hardening', 'ゼロトラストID強化'), title: p('企業零信任身分認證與 VPN 遠端存取加固', '企业零信任身份认证与 VPN 远程访问加固', 'Zero-Trust Identity & Secure Remote Access', 'ゼロトラスト認証・VPNリモート接続強化') }
+          ];
+        } else if (docId.startsWith('POL-AEP-')) {
+          crossIds = [`PB-${J}-002`, 'IT-SOP-MOB-INTUNE-STD', 'IT-SOP-LIFE-ONB-STD', 'IT-SOP-EMG-LAPTOP-STD'];
+          serviceLinks = [
+            { path: '/services/mdm-byod', tag: p('Intune 終端與 BYOD', 'Intune 终端与 BYOD', 'Intune MDM & BYOD', 'Intune MDM・BYOD管理'), title: p('企業行動裝置管理（MDM）與合規終端自動化部署', '企业移动设备管理（MDM）与合规终端自动化部署', 'Enterprise MDM, Intune Autopilot & BYOD Governance', 'Intune MDM・BYOD・端末自動キッティング') },
+            { path: '/services/it-asset-lifecycle', tag: p('全生命週期資產管理', '全生命周期资产管理', 'IT Asset Lifecycle', 'IT資産ライフサイクル'), title: p('跨國員工入離職設備採購、盤點與安全銷毀服務', '跨国员工入离职设备采购、盘点与安全销毁服务', 'APAC IT Asset Procurement, Staging & Secure Disposal', 'APAC端末調達・台帳管理・データ消去廃棄') }
+          ];
+        } else if (docId.startsWith('POL-NET-')) {
+          crossIds = [`PB-${J}-002`, `IRP-${J}-001`, 'IT-SOP-NET-WIFI-STD', 'IT-SOP-NET-VPN-STD'];
+          serviceLinks = [
+            { path: '/services/network-infrastructure', tag: p('核心網路與分段建設', '核心网络与分段建设', 'Network & Segmentation', 'NW構築・セグメント分離'), title: p('跨國辦公室與工廠網路架構、防火牆分段與無線覆蓋', '跨国办公室与工厂网络架构、防火墙分段与无线覆盖', 'Enterprise Network Segmentation, Firewall & Wi-Fi', '拠点ネットワーク分離・FW・無線LAN構築') },
+            { path: '/services/datacentre-cloud', tag: p('機房與混合雲運維', '机房与混合云运维', 'Datacentre & Hybrid Cloud', 'データセンター・クラウド'), title: p('企業核心機房、混合雲架構與補丁變更託管', '企业核心机房、混合云架构与补丁变更托管', 'Managed Datacentre, Cloud & Patch Operations', 'データセンター・クラウド基盤・パッチ運用') }
+          ];
+        } else if (docId.startsWith('POL-DSP-')) {
+          crossIds = [`PB-${J}-003`, `COMP-${J}-001`, 'IT-SOP-SEC-LABEL-STD', 'IT-SOP-M365-EXT-STD'];
+          serviceLinks = [
+            { path: '/pricing/microsoft-365-security-audit', tag: p('資料防外洩基線審計', '数据防外泄基线审计', 'Purview & DLP Audit', 'DLP・情報漏洩対策監査'), title: p('Microsoft 365 敏感資料外發與外部共享風險審計', 'Microsoft 365 敏感数据外发与外部共享风险审计', 'M365 Data Loss Prevention & External Sharing Audit', 'M365情報漏洩防止・外部共有リスク診断') },
+            { path: '/services/cybersecurity', tag: p('加密與合規防護', '加密与合规防护', 'Data Protection & DLP', 'データ暗号化・DLP運用'), title: p('跨境資料分類分級、端點 DLP 與加密落地服務', '跨境数据分类分级、端点 DLP 与加密落地服务', 'Enterprise Data Classification, DLP & Encryption', 'データ分類・エンドポイントDLP導入支援') }
+          ];
+        } else if (docId.startsWith('POL-IRC-')) {
+          crossIds = [`IRP-${J}-001`, `PB-${J}-001`, `TTX-${J}-001`, 'IT-SOP-EMG-RANSOM-STD'];
+          serviceLinks = [
+            { path: '/services/cloud-managed-backup', tag: p('RPO/RTO 災備驗證', 'RPO/RTO 灾备验证', 'Managed Backup & BCP', 'バックアップ・BCP対策'), title: p('企業級不可變備份、異地容災與定期恢復演練服務', '企业级不可变备份、异地容灾与定期恢复演练服务', 'Managed Immutable Backup, Disaster Recovery & Drills', '不変バックアップ・遠隔地DR・復旧訓練') },
+            { path: '/services/24-7-help-desk-it-support', tag: p('7×24 應急響應台', '7×24 应急响应台', '24/7 Incident Desk', '24時間365日緊急受付'), title: p('7×24 全天候多語種 IT 服務台與 P1 事件升級支援', '7×24 全天候多语种 IT 服务台与 P1 事件升级支持', '24/7 Multilingual Service Desk & P1 Escalation', '24時間多言語サービスデスク＆P1初動対応') }
+          ];
+        } else {
+          // POL-GOV, POL-SDC, POL-TPP
+          crossIds = [`COMP-${J}-001`, `IRP-${J}-001`, 'IT-SOP-SEC-PHISH-STD', 'IT-SOP-SD-REQ-STD'];
+          serviceLinks = [
+            { path: '/services/managed-services', tag: p('全託管 IT 治理落地', '全托管 IT 治理落地', 'Managed IT Governance', 'マネージドIT統制運用'), title: p('亞太跨國企業管理型 IT 外包與年度合規陪跑', '亚太跨国企业管理型 IT 外包与年度合规陪跑', 'APAC Managed IT Services & Continuous Governance', 'APACマネージドIT＆継続的ガバナンス運用') },
+            { path: '/services/token-service', tag: p('彈性顧問與工程工時', '弹性顾问与工程工时', 'Elastic Engineering Tokens', '弾力型エンジニアトークン'), title: p('按需調用博迅資安顧問與駐場工程師工時券方案', '按需调用博迅安全顾问与驻场工程师工时券方案', 'On-Demand Security & Field Engineering Token Pack', 'オンデマンド技術・セキュリティ支援トークン') }
+          ];
+        }
+      } else {
+        // Pillar C: 43 Frontline Employee IT SOPs
+        if (docId.includes('ENTRA') || docId.includes('SEC-')) {
+          crossIds = ['POL-IAM-002', 'POL-DSP-001', `PB-${J}-003`, 'IT-SOP-EMG-HACK-STD'];
+          serviceLinks = [
+            { path: '/pricing/microsoft-365-security-audit', tag: p('M365 帳號安全審計', 'M365 账号安全审计', 'M365 Identity Audit', 'M365 IDセキュリティ監査'), title: p('US$1,600 固定價 M365 CIS 租戶安全審計', 'US$1,600 固定价 M365 CIS 租户安全审计', 'Fixed US$1,600 Microsoft 365 CIS Security Audit', 'US$1,600固定 Microsoft 365 CIS診断') },
+            { path: '/services/24-7-help-desk-it-support', tag: p('員工自助＋7×24 服務台', '员工自助＋7×24 服务台', '24/7 User Helpdesk', '24時間社員サポートデスク'), title: p('雙語服務台承接全體員工密碼、MFA 與權限工單', '双语服务台承接全体员工密码、MFA 与权限工单', '24/7 Bilingual Helpdesk for Password, MFA & Access', 'パスワード・MFA・権限申請を代行する多言語デスク') }
+          ];
+        } else if (docId.includes('M365-') || docId.includes('APP-')) {
+          crossIds = ['POL-GOV-004', 'POL-DSP-003', 'POL-IRC-002', `PB-${J}-001`];
+          serviceLinks = [
+            { path: '/services/cloud-managed-backup', tag: p('M365 雲端備份保護', 'M365 云端备份保护', 'M365 Cloud Backup', 'M365クラウドバックアップ'), title: p('SharePoint / OneDrive / Exchange 獨立第三方防刪備份', 'SharePoint / OneDrive / Exchange 独立第三方防删备份', 'Managed M365 Backup for SharePoint, OneDrive & Mail', 'SharePoint・OneDrive・メール独立バックアップ') },
+            { path: '/services/ai-support', tag: p('M365 與 Copilot 賦能', 'M365 与 Copilot 赋能', 'M365 & Copilot Enablement', 'M365・Copilot活用支援'), title: p('企業 Microsoft 365 協作治理與 Copilot 安全落地', '企业 Microsoft 365 协作治理与 Copilot 安全落地', 'Enterprise M365 Governance & Copilot Enablement', 'M365ガバナンス整備＆Copilot安全導入') }
+          ];
+        } else if (docId.includes('MOB-') || docId.includes('LIFE-')) {
+          crossIds = ['POL-AEP-003', 'POL-AEP-001', 'POL-TPP-002', `PB-${J}-003`];
+          serviceLinks = [
+            { path: '/services/mdm-byod', tag: p('Intune 行動裝置管理', 'Intune 移动设备管理', 'Intune MDM & BYOD', 'Intune MDM・BYOD'), title: p('手機與筆電 Company Portal 自動化合規註冊託管', '手机与笔电 Company Portal 自动化合规注册托管', 'Managed Intune Company Portal & BYOD Enrollment', 'Company Portal自動登録・MDM運用代行') },
+            { path: '/services/it-asset-lifecycle', tag: p('入離職 Day-1 零等待', '入离职 Day-1 零等待', 'Day-1 Onboarding & Asset Ops', '入退社端末キッティング'), title: p('跨國新員工入職設備預裝、換機遷移與離職回收', '跨国新员工入职设备预装、换机迁移与离职回收', 'Turnkey Employee Onboarding, PC Refresh & Offboarding', '新入社員Day-1端末準備・PC更改・退職回収') }
+          ];
+        } else if (docId.includes('EMG-')) {
+          crossIds = [`IRP-${J}-001`, `PB-${J}-001`, 'POL-IRC-001', 'POL-AEP-002'];
+          serviceLinks = [
+            { path: '/services/cybersecurity', tag: p('黃金 15 分鐘緊急止損', '黄金 15 分钟紧急止损', 'Rapid Containment & EDR', '初動15分緊急封じ込め'), title: p('遠端鎖機擦除、被盜帳號封禁與勒索隔離應急服務', '远程锁机擦除、被盗账号封禁与勒索隔离应急服务', 'Emergency Remote Wipe, Account Lock & IR Containment', '遠隔データ消去・侵害ID遮断・緊急隔離対応') },
+            { path: '/services/24-7-help-desk-it-support', tag: p('7×24 P1 緊急熱線', '7×24 P1 紧急热线', '24/7 P1 Emergency Desk', '24時間P1緊急ホットライン'), title: p('全天候多語種 P1 資安事件接報與二線專家升級', '全天候多语种 P1 安全事件接报与二线专家升级', '24/7 Multilingual P1 Triage & Security Escalation', '24時間多言語P1受付＆専門チーム即時連携') }
+          ];
+        } else {
+          crossIds = ['POL-NET-001', 'POL-AEP-002', `IRP-${J}-001`, 'IT-SOP-EMG-HACK-STD'];
+          serviceLinks = [
+            { path: '/services/24-7-help-desk-it-support', tag: p('7×24 多語種服務台', '7×24 多语种服务台', '24/7 Bilingual Service Desk', '24時間バイリンガルデスク'), title: p('將 43 篇員工 SOP 交由博迅服務台按 SLA 閉環處理', '将 43 篇员工 SOP 交由博迅服务台按 SLA 闭环处理', 'Outsource All 43 End-User SOP Workflows to Brocent SLA Desk', '43手順書の日常サポートをSLA保証で一括代行') },
+            { path: '/services/token-service', tag: p('亞太 100+ 城市駐場', '亚太 100+ 城市驻场', '100+ Cities Field Dispatch', 'APAC 100+都市オンサイト'), title: p('會議室影音、網路打印機與辦公室現場故障工時券支援', '会议室影音、网络打印机与办公室现场故障工时券支持', 'On-Site AV, Wi-Fi & Endpoint Engineering via Elastic Tokens', '会議室AV・Wi-Fi・端末障害の現地駆けつけ支援') }
+          ];
+        }
+      }
+
+      const crossDocs = crossIds
+        .filter(id => id !== docId)
+        .map(lookupAnyDocMeta)
+        .filter(Boolean)
+        .slice(0, 3);
+
+      return { crossDocs, serviceLinks: serviceLinks.slice(0, 3), regMeta };
+    }
+
+    function renderPillarEcosystemBridge() {
+      const el = document.getElementById('pillar-ecosystem-bridge');
+      if (!el) return;
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const activeJur = ['hk', 'sg', 'cn', 'my', 'tw', 'vn', 'uk', 'eu', 'us'].includes(currentJur) ? currentJur : 'hk';
+      const J = activeJur.toUpperCase();
+      const regMeta = getJurisdictionCommercialMeta(activeJur);
+
+      const chain = [
+        {
+          active: currentLibraryTrack === 'compliance',
+          badge: p('第一層 · 董事會與監管通報', '第一层 · 董事会与监管通报', 'LAYER 1 · BOARD & REGULATOR', '第1層・経営層＆当局報告'),
+          title: p(`金融應急預案與劇本（IRP-${J}-001）`, `金融应急预案与剧本（IRP-${J}-001）`, `Regulatory IR Suite (IRP-${J}-001)`, `規制対応計画（IRP-${J}-001）`),
+          onclick: `openReader('IRP-${J}-001')`
+        },
+        {
+          active: currentLibraryTrack === 'it-policies',
+          badge: p('第二層 · 企業 IT 內控基線', '第二层 · 企业 IT 内控基线', 'LAYER 2 · ENTERPRISE POLICY', '第2層・社内IT統制規程'),
+          title: p('34 份管理制度（POL-GOV-001 等）', '34 份管理制度（POL-GOV-001 等）', '34 Governance Policies (POL-GOV-001)', '34管理規程（POL-GOV-001他）'),
+          onclick: `openReader('POL-GOV-001')`
+        },
+        {
+          active: currentLibraryTrack === 'it-manuals',
+          badge: p('第三層 · 全員日常執行動作', '第三层 · 全员日常执行动作', 'LAYER 3 · FRONTLINE SOP', '第3層・全社員標準手順'),
+          title: p('43 篇員工操作手冊（MFA / 防勒索）', '43 篇员工操作手册（MFA / 防勒索）', '43 Employee SOPs (MFA & Containment)', '43社員手順書（MFA・初動止血）'),
+          onclick: `openReader('IT-SOP-EMG-RANSOM-STD')`
+        }
+      ];
+
+      el.innerHTML = `
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-[#0e1525] p-3.5 sm:p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="inline-flex items-center gap-2 font-semibold text-[#0b1426] dark:text-slate-100">
+              <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+              <span>${p('全站三層治理聯動與商業目標頁導流：制度不懸空、SOP 可落地、當地團隊可接管', '全站三层治理联动与商业目标页导流：制度不悬空、SOP 可落地、当地团队可接管', '3-Layer Governance-to-Execution Mesh & Commercial Delivery Routing', '3層ガバナンス連動＆現地実装サービス導線：規程から日常運用まで一貫接続')}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[11.5px]">
+              <a href="${getLiveSiteUrl(regMeta.path)}" target="_blank" rel="noopener noreferrer" class="font-bold text-teal-700 dark:text-teal-300 hover:underline">${regMeta.name} ↗</a>
+              <a href="${getLiveSiteUrl('/pricing/microsoft-365-security-audit')}" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-600 dark:text-slate-300 hover:text-teal-600">${p('US$1,600 M365 安全審計 ↗', 'US$1,600 M365 安全审计 ↗', 'US$1,600 M365 CIS Audit ↗', 'US$1,600 M365監査 ↗')}</a>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-2.5">
+            ${chain.map(c => `
+              <button type="button" onclick="${c.onclick}" class="text-left rounded-xl px-3 py-2.5 border transition flex items-center justify-between gap-2 ${c.active ? 'bg-white dark:bg-[#162138] border-teal-500/60 shadow-sm' : 'bg-white/75 dark:bg-[#101829] border-slate-200/90 dark:border-slate-800 hover:border-teal-500/50'}">
+                <div class="min-w-0">
+                  <div class="text-[10px] font-mono font-bold ${c.active ? 'text-teal-700 dark:text-teal-300' : 'text-slate-500'}">${c.badge}</div>
+                  <div class="text-xs font-bold text-[#0b1426] dark:text-white truncate mt-0.5">${c.title}</div>
+                </div>
+                <span class="text-xs font-mono text-teal-600 dark:text-teal-400 shrink-0">→</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReaderEcosystemMesh(doc, jurKey) {
+      const container = document.getElementById('rv-ecosystem-mesh');
+      if (!container || !doc) return;
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const { crossDocs, serviceLinks } = getDocEcosystemLinks(doc.id, jurKey);
+
+      container.innerHTML = `
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f1626] p-4 sm:p-6 space-y-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+            <div>
+              <div class="text-[10.5px] font-mono font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">${p('360° 跨層級內控內鏈與商業落地配套', '360° 跨层级内控内链与商业落地配套', '360° CROSS-PILLAR INTERNAL LINKS & COMMERCIAL EXECUTION', '360° 階層横断リンク＆商用実装ソリューション')}</div>
+              <h2 class="text-sm sm:text-base font-bold text-[#0b1426] dark:text-white mt-0.5">${p('將本文檔與上下游管理制度、員工 SOP 及博迅專業交付服務無縫銜接', '将本文档与上下游管理制度、员工 SOP 及博迅专业交付服务无缝衔接', 'Connect This Document to Paired Policies, Frontline SOPs & Brocent Delivery Teams', '本文書と上下流の管理規程・社員SOP・ブロセント実装サービスを直結')}</h2>
+            </div>
+            <button type="button" onclick="exitReader(); document.getElementById('pricing-extension').scrollIntoView({ behavior: 'smooth' })" class="text-xs font-bold text-teal-700 dark:text-teal-300 hover:underline">${p('查看 4 步商務閉環（HK$38,000 訂製起）→', '查看 4 步商务闭环（HK$38,000 定制起）→', 'View 4-Stage Commercial Loop (From HK$38,000) →', '4段階商用パッケージ（HK$38,000〜）→')}</button>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-4">
+            <!-- Left Col: Cross-Pillar Internal Document Links -->
+            <div class="space-y-2.5">
+              <div class="text-xs font-bold text-slate-700 dark:text-slate-200">${p('上下游配套內控與操作母版（站內一鍵聯動閱讀）', '上下游配套内控与操作母版（站内一键联动阅读）', 'Paired Upstream & Downstream Internal Templates', '連動する上下流の社内規程・標準操作マニュアル')}</div>
+              <div class="space-y-2">
+                ${crossDocs.map(cd => `
+                  <button type="button" onclick="openReader('${cd.id}')" class="w-full text-left rounded-lg p-3 border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#131c30] hover:border-teal-500 transition flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2 text-[10.5px] font-mono">
+                        <span class="px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-800 dark:text-teal-300 font-bold">${cd.id}</span>
+                        <span class="text-slate-500 truncate">${cd.pillarBadge}</span>
+                      </div>
+                      <div class="text-xs font-bold text-[#0b1426] dark:text-white mt-1 truncate">${cd.title}</div>
+                    </div>
+                    <span class="text-xs font-mono font-bold text-teal-700 dark:text-teal-300 shrink-0">${p('閱讀 →', '阅读 →', 'Read →', '閲覧 →')}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Right Col: Commercial Target Money-Page Links -->
+            <div class="space-y-2.5">
+              <div class="text-xs font-bold text-slate-700 dark:text-slate-200">${p('博迅配套商業交付、技術審計與當地駐場服務', '博迅配套商业交付、技术审计与当地驻场服务', 'Matched Brocent Commercial Services & Technical Audits', '対応するブロセント商用監査・マネージド運用サービス')}</div>
+              <div class="space-y-2">
+                ${serviceLinks.map(sv => `
+                  <a href="${getLiveSiteUrl(sv.path)}" target="_blank" rel="noopener noreferrer" class="block rounded-lg p-3 border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-[#131c30] hover:border-teal-500 transition flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="text-[10.5px] font-mono font-bold text-teal-700 dark:text-teal-300">${sv.tag}</div>
+                      <div class="text-xs font-bold text-[#0b1426] dark:text-white mt-1 truncate">${sv.title}</div>
+                    </div>
+                    <span class="text-xs font-mono font-bold text-slate-500 dark:text-slate-300 shrink-0">↗</span>
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function calcHubTokenRoi() {
       const empEl = document.getElementById('hub-calc-emp');
       const cntEl = document.getElementById('hub-calc-cnt');
@@ -6001,6 +6758,7 @@
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        closeNavResMenu();
         closeDownloadModal();
         closeChangelogModal();
         closeBriefingVideoModal();
