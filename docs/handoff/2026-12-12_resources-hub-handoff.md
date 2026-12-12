@@ -56,6 +56,8 @@
 | `ea22839` | 全站源码 `apps/web/src` 香港用语替换：`資訊安全`/`資安` → `資訊保安`（12 文件、601 处，台湾内容 9 处豁免），附可重跑脚本 `scripts/hk-infosec-sweep.py` |
 | `e036b06` | `Navigation.astro` 资源菜单改为两列分组下拉（研究·工具 \| 下载·行业，20 个真实链接，手机版「行业」默认收起）；`translations.ts` 中 zh/zh-tw 缩短为「资源/資源」 |
 | `ebd4424` | Plan A 主体与阅读器同步：新增 `ResourcesHubHero`（桌面实景轮播、手机仅封面图）、`ResourcesChannelDock`（4 频道、无研讨会）、`ResourcesSectionBand`、`ResourcesCommercialLoop`（单源价格），并更新 4 语言 `/resources` 与 `ComplianceDocReaderPage`（点击/rAF 滚动高亮目录、CJK 排版、4 条相关服务/地区内链）；`astro check` 1,411 文件 0 错 0 警，Playwright 12/12 通过 |
+| `2d88e507` | 基于 2026-12-11 GSC 证据新增 `getJurisdictionSeoOverride` / `getDocumentSeoOverride`（`seoGeoData.ts`），接入 `ComplianceJurisdictionPage` 与 `ComplianceDocReaderPage`，将 SFC Type 9 / 9號牌、MAS TRM 外判清单、MLPS 2.0 备案、CIS M365 Benchmark、P1 事故定义与升级矩阵模板、Incident vs Service Request 写入 `<title>`、`<h1>` 与 JSON-LD（10 页 × 4 语言 = 40 页） |
+| `f368ff4e` | `scripts/` 历史发文脚本及文档元数据「資訊保安」清理（34 文件、86 处，排除禁用词表/规则脚本/台湾语境，含 `stamp_docx_branding.py` 与 `drive-manifest.json` 繁中作者字段） |
 
 ## 4. 已确定的设计决策
 
@@ -129,23 +131,20 @@
 
 ## 9. 待办与后续事项
 
-- ✅ 生产源码「資訊保安」全站替换已完成（`ea22839`，601 处）。**未覆盖**：Sanity 已发布博客正文、Google Drive 上的 DOCX 原件、以及 `scripts/` 历史发文脚本（如需同步请在新对话单独安排）。
+- ✅ 生产源码「資訊保安」全站替换已完成（`ea22839`，601 处）及 `scripts/` 历史发文脚本/元数据清理已完成（`f368ff4e`，34 文件、86 处）；Google Drive 合规原稿经全盘检索，含 `資訊安全`/`資安` 的均为台湾套组（`*-TW-001`，7 份，属豁免范围）。**未覆盖**：Sanity 已发布博客正文（本环境无 `SANITY_API_TOKEN` 写入凭证，如需在线更新请单独授权执行）。
 - ✅ Plan A 完整同步到 PR #65 已完成（`e036b06` + `ebd4424`）。
+- ✅ M365 审计定价核对完成：生产 `ResourcesCommercialLoop.astro` 与 `ComplianceDocReaderPage.astro` 均单源读取 `M365_AUDIT_BANDS[0].list`（US\$450 起，4 档 450 / 990 / 1,800 / 2,900），与预览页完全一致。
+- ✅ GSC 长尾词 H1/title 优化已完成（`2d88e507`）：SFC Type 9 / 9號牌、MAS TRM 外判清单、MLPS 2.0 备案、CIS Microsoft 365 Benchmark、P1 事故定义与升级矩阵模板、Incident vs Service Request（10 页 × 4 语言 = 40 页）。
+- ✅ 全量 Playwright QA 验收已完成（2026-12-12 17:09 UTC：`astro check` 1,411 文件 0 错 0 警，Playwright **46/46 PASSED**）。
 - ⏳ 等用户补完日文等翻译后，再做最终发布验收与合并（**严禁未经批准推送/合并 `master`**）。
-- 可选：各文档 H1/title 写入有 GSC 证据的长尾词（SFC Type 9 / 9號牌、MAS TRM 外判检查清单、CIS Microsoft 365 Benchmark、Escalation Matrix Template、P1 Incident）；确认 `M365` 审计定价是否完全沿用生产 `M365_AUDIT_BANDS`（US\$450 起）。
 
 ## 10. QA 脚本（在上一个对话的 scratch 目录中，新对话可能需要重建）
 
 | 脚本 | 检查内容 |
 | :--- | :--- |
-| `verify_nav_v2.py` | 4 种语言 × 1024/1180/1280/1440/1920px：下拉不出视口、20 个链接、无截断 |
-| `verify_holistic_plan_a.py` | Plan A 五层检查，并生成截图 |
-| `verify_mobile_ux.py` | 375 / 390px：无溢出、无重复图片 |
-| `verify_multimedia_hero_and_dock.py` | 多媒体 Hero 和频道栏（4 个页签） |
-| `verify_section03_collateral.py` | Section 03 照片卡片 |
-| `verify_remediation_gate.py preview` | 首屏 JS 体积、禁用字符、无 ZIP、XSS 检查 |
+| `verify_pr65_full_qa.py` | 合并全量验收：预览页 7 项 + 生产 4 语言 × 5 桌面分辨率导航 20 项 + 4 语言 `/resources` 与 375px 移动端 8 项 + 10 个核心页 GSC 长尾 `<title>`/`<h1>` 10 项 + 阅读器 1 项 |
 
-最近一次结果：全部通过（2026-12-12 15:23 UTC）。
+最近一次结果：全部通过（2026-12-12 17:09 UTC，46/46 PASSED）。
 
 ## 11. 沟通约定
 
