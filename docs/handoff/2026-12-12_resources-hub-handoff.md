@@ -53,6 +53,9 @@
 | 提交 | 内容 |
 | :--- | :--- |
 | `583b45f` | `translations.ts` 中 zh-tw 的 `nav.managedIt` 改为「IT外判」；`scripts/tw2hk.py` 改为把「資訊安全」和「資安」都转成「資訊保安」；CLAUDE.md 增加导航短名例外说明 |
+| `ea22839` | 全站源码 `apps/web/src` 香港用语替换：`資訊安全`/`資安` → `資訊保安`（12 文件、601 处，台湾内容 9 处豁免），附可重跑脚本 `scripts/hk-infosec-sweep.py` |
+| `e036b06` | `Navigation.astro` 资源菜单改为两列分组下拉（研究·工具 \| 下载·行业，20 个真实链接，手机版「行业」默认收起）；`translations.ts` 中 zh/zh-tw 缩短为「资源/資源」 |
+| `ebd4424` | Plan A 主体与阅读器同步：新增 `ResourcesHubHero`（桌面实景轮播、手机仅封面图）、`ResourcesChannelDock`（4 频道、无研讨会）、`ResourcesSectionBand`、`ResourcesCommercialLoop`（单源价格），并更新 4 语言 `/resources` 与 `ComplianceDocReaderPage`（点击/rAF 滚动高亮目录、CJK 排版、4 条相关服务/地区内链）；`astro check` 1,411 文件 0 错 0 警，Playwright 12/12 通过 |
 
 ## 4. 已确定的设计决策
 
@@ -124,12 +127,12 @@
 | 文案红线 | GOVERNANCE.md 约 L120–135 |
 | 数据文件 | `enterprise-it-policies-34.js`、`enterprise-it-manuals-36.js` |
 
-## 9. 待办（需要用户批准的已标出）
+## 9. 待办与后续事项
 
-1. **[待批准]** 生产全站把「資訊安全」和「資安」替换为「資訊保安」：约 614 + 525 处。台湾相关文案豁免。注意不要用简繁共用字的规则误改简体文案（稽核、智慧、存取、列印、相容、快取、巨集、着）。
-2. **[待批准]** 把 Plan A 完整同步到 PR #65。内容包括：资源两列下拉菜单、命名、多媒体 Hero、4 个频道页签、Section 视觉分割、阅读器改进、内链和商业导流。
-3. 等用户补完翻译后，再做发布验收。
-4. 可选：各文档的 H1/title 写入有证据的长尾词，例如 SFC Type 9 / 9號牌、MAS TRM 外判检查清单、CIS Microsoft 365 Benchmark、Escalation Matrix Template、P1 Incident。
+- ✅ 生产源码「資訊保安」全站替换已完成（`ea22839`，601 处）。**未覆盖**：Sanity 已发布博客正文、Google Drive 上的 DOCX 原件、以及 `scripts/` 历史发文脚本（如需同步请在新对话单独安排）。
+- ✅ Plan A 完整同步到 PR #65 已完成（`e036b06` + `ebd4424`）。
+- ⏳ 等用户补完日文等翻译后，再做最终发布验收与合并（**严禁未经批准推送/合并 `master`**）。
+- 可选：各文档 H1/title 写入有 GSC 证据的长尾词（SFC Type 9 / 9號牌、MAS TRM 外判检查清单、CIS Microsoft 365 Benchmark、Escalation Matrix Template、P1 Incident）；确认 `M365` 审计定价是否完全沿用生产 `M365_AUDIT_BANDS`（US\$450 起）。
 
 ## 10. QA 脚本（在上一个对话的 scratch 目录中，新对话可能需要重建）
 
