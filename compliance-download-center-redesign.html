@@ -717,12 +717,13 @@
     <!-- CHANNEL PANEL 3: DOWNLOAD CENTER (140 DOCS + PRICING + BROCHURES)   -->
     <!-- =================================================================== -->
     <div id="panel-tab-downloads" role="tabpanel">
-      <!-- MODULE 1: 3-PILLAR ENTERPRISE IT KNOWLEDGE & COMPLIANCE HUB -->
-      <section id="compliance-library" class="py-8 sm:py-14 border-b border-zinc-200 dark:border-zinc-800/80">
+      <!-- MODULE 1 (SECTION 01/03): 3-PILLAR ENTERPRISE IT KNOWLEDGE & COMPLIANCE HUB -->
+      <section id="compliance-library" class="py-8 sm:py-14 bg-white dark:bg-[#090d16]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-4">
             <div class="space-y-1.5 sm:space-y-2">
-              <div class="inline-flex items-center gap-2 text-[11px] font-semibold text-teal-700 dark:text-teal-400">
+              <div class="inline-flex flex-wrap items-center gap-2 text-[11px] font-semibold text-teal-700 dark:text-teal-400">
+                <span id="sec01-idx-pill" class="px-2 py-0.5 rounded font-mono font-bold bg-[#0b1426] text-white dark:bg-teal-400 dark:text-slate-950">01 / 03</span>
                 <span class="px-2 py-0.5 rounded bg-teal-500/10 border border-teal-500/30" data-i18n="lib_badge"></span>
                 <span data-i18n="lib_eyebrow"></span>
               </div>
@@ -754,13 +755,13 @@
         </div>
       </section>
 
-      <!-- MODULE 2: EXPANDED PRICING SECTION (HK$38,000 BESPOKE + AUDIT TIERS) -->
-      <section id="pricing-extension" class="py-12 sm:py-18 border-b border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-[#0c0c0f]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10" id="pricing-container"></div>
+      <!-- MODULE 2 (SECTION 02/03): EXPANDED PRICING SECTION (COOL SLATE ADVISORY PLANE) -->
+      <section id="pricing-extension" class="py-12 sm:py-16 border-t-2 border-slate-300/90 dark:border-slate-800 bg-[#eef3f9] dark:bg-[#0d1322]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-9" id="pricing-container"></div>
       </section>
 
-      <!-- MODULE 3: GENERAL DOWNLOADS (UPGRADED EXISTING BROCHURES & GUIDES) -->
-      <section id="general-downloads" class="py-10 sm:py-16">
+      <!-- MODULE 3 (SECTION 03/03): CORPORATE COLLATERAL, MSA & CAPABILITY SHELF (WARM LEDGER PLANE) -->
+      <section id="general-downloads" class="py-12 sm:py-16 border-t-2 border-[#0b1426] dark:border-teal-500/45 bg-[#f5f2ea] dark:bg-[#070b13]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8" id="general-container"></div>
       </section>
     </div>
@@ -3832,9 +3833,19 @@
     function renderPricing() {
       const p = UI[currentLang].pricing;
       const pL = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const sec01El = document.getElementById('sec01-idx-pill');
+      if (sec01El) sec01El.textContent = pL('第一部分 · 01/03', '第一部分 · 01/03', 'SECTION 01 / 03', 'セクション 01/03');
       const currs = ['HKD', 'USD', 'SGD', 'CNY', 'JPY'];
       document.getElementById('pricing-container').innerHTML = `
-        <div class="rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 grid lg:grid-cols-12 items-center">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-300/80 dark:border-slate-800">
+          <div class="inline-flex items-center gap-2.5 text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <span class="px-2.5 py-0.5 rounded font-mono font-bold bg-[#0b1426] text-white dark:bg-teal-400 dark:text-slate-950">${pL('第二部分 · 02/03', '第二部分 · 02/03', 'SECTION 02 / 03', 'セクション 02/03')}</span>
+            <span>${pL('顧問現場調研訂製與配套技術安全審計方案', '顾问现场调研定制与配套技术安全审计方案', 'BESPOKE ON-SITE TAILORING & TECHNICAL SECURITY AUDIT PACKAGES', '現地調査カスタム規程作成・技術セキュリティ監査プラン')}</span>
+          </div>
+          <a href="#general-downloads" class="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline">${pL('跳至商務協議與手冊下載 ↓', '跳至商务协议与手册下载 ↓', 'Jump to Agreements & Brochures ↓', 'サービス規約・資料一覧へ ↓')}</a>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/80 shadow-sm grid lg:grid-cols-12 items-center">
           <div class="lg:col-span-5 h-52 lg:h-full overflow-hidden group">
             <img src="./assets/images/bespoke-workshop-team.jpg" alt="Brocent On-Site Discovery & Bespoke Documentation Advisory" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom-hover" />
           </div>
@@ -3912,7 +3923,7 @@
                   ? `<div class="text-xl font-bold font-mono mt-1.5 text-zinc-950 dark:text-white js-price-usd-range" data-usd-low="${tier.usdLow}" data-usd-high="${tier.usdHigh}"></div>`
                   : `<div class="text-xl font-bold font-mono mt-1.5 text-zinc-950 dark:text-white js-price-usd-plus" data-usd="${tier.usdPlus}"></div>`);
               return `
-                <div class="surface-card rounded-lg p-6 ${tier.popular ? 'border-2 border-zinc-900 dark:border-zinc-400' : ''} flex flex-col">
+                <div class="surface-card rounded-xl p-6 shadow-sm ${tier.popular ? 'border-2 border-zinc-900 dark:border-zinc-400' : ''} flex flex-col">
                   <div class="flex items-center justify-between gap-2">
                     <div class="text-base font-semibold text-zinc-950 dark:text-white">${tier.name}</div>
                     ${tier.popular ? `<span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-zinc-200 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200">${tier.popLbl}</span>` : ''}
@@ -3933,52 +3944,208 @@
 
     function renderGeneral() {
       const g = UI[currentLang].general;
+      const pL = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
       const showMsa = currentGenFilter === 'all' || currentGenFilter === 'agreement';
       const cards = g.cards.filter(c => currentGenFilter === 'all' || c.cat === currentGenFilter);
+
+      const docPfx = pL('編號 · ', '编号 · ', 'DOC · ', '資料 · ');
+      const cardVisuals = {
+        'TOKEN-BROCHURE': {
+          img: './assets/media/collateral-token-office.webp',
+          alt: 'Brocent APAC Enterprise Workplace & Token Support Dispatch',
+          accent: 'bg-teal-600',
+          badgeCls: 'bg-teal-500/15 text-teal-800 dark:text-teal-300 border-teal-500/30',
+          docId: docPfx + 'BRO-TOK-16P',
+          chips: [
+            pL('19 個重點市場直派', '19 个重点市场直派', '19 Core Markets', '19重点市場対応'),
+            pL('20 / 30 / 50 小時同價包', '20 / 30 / 50 小时同价包', '20/30/50h Packs', '20/30/50時間パック'),
+            pL('7×24 全球技術中心', '7×24 全球技术中心', '24/7 GTAC Backed', '24時間365日GTAC')
+          ]
+        },
+        'APAC-IR-OVERVIEW': {
+          img: './assets/media/collateral-apac-ir-rack.webp',
+          alt: 'Brocent Core Security Rack & APAC Cyber Incident Containment',
+          accent: 'bg-rose-600',
+          badgeCls: 'bg-rose-500/15 text-rose-800 dark:text-rose-300 border-rose-500/30',
+          docId: docPfx + 'GDE-IR-16P',
+          chips: [
+            pL('香港 PDPO 通報檢核', '香港 PDPO 通报检核', 'HK PDPO Clocks', '香港PDPO報告'),
+            pL('中國個保法與網信辦', '中国个保法与网信办', 'China PIPL & CAC', '中国PIPL・網信弁'),
+            pL('新加坡 PDPA 與日本 APPI', '新加坡 PDPA 与日本 APPI', 'SG PDPA & JP APPI', 'SG PDPA・日本APPI')
+          ]
+        },
+        'PROFILE-2026': {
+          img: './assets/media/collateral-company-skyline.webp',
+          alt: 'Brocent Asia-Pacific Regional Hubs & Corporate Overview',
+          accent: 'bg-blue-600',
+          badgeCls: 'bg-blue-500/15 text-blue-800 dark:text-blue-300 border-blue-500/30',
+          docId: docPfx + 'CORP-2026-25P',
+          chips: [
+            pL('2007 年創立亞太團隊', '2007 年创立亚太团队', 'Est. 2007 in APAC', '2007年創業APAC体制'),
+            pL('100+ 亞太城市覆蓋', '100+ 亚太城市覆盖', '100+ APAC Cities', 'APAC 100+都市網'),
+            pL('多語服務台與雲端資安', '多语服务台与云端资安', 'Multilingual & Cloud', '多言語運用・クラウド')
+          ]
+        },
+        'CN-CLOUD-2026': {
+          img: './assets/media/collateral-china-cloud.webp',
+          alt: 'Enterprise Cloud Vault & Mainland China MLPS 2.0 Architecture',
+          accent: 'bg-amber-500',
+          badgeCls: 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-500/30',
+          docId: docPfx + 'GDE-CNC-28P',
+          chips: [
+            pL('等保 2.0 三級落地', '等保 2.0 三级落地', 'MLPS 2.0 Level 3', '等保2.0レベル3'),
+            pL('跨境數據合規評估', '跨境数据合规评估', 'PIPL Cross-Border', '越境データ移転対応'),
+            pL('阿里雲 · 騰訊雲 · AWS 中國', '阿里云 · 腾讯云 · AWS 中国', 'AliCloud · Tencent · AWS CN', '阿里雲・騰訊雲・AWS中国')
+          ]
+        },
+        'CLIENT-REFS': {
+          img: './assets/media/collateral-global-field.webp',
+          alt: 'Brocent Field Engineer Performing On-Site Ekahau Wireless Survey',
+          accent: 'bg-indigo-600',
+          badgeCls: 'bg-indigo-500/15 text-indigo-800 dark:text-indigo-300 border-indigo-500/30',
+          docId: docPfx + 'REF-GLB-48P',
+          chips: [
+            pL('68+ 國家現場工程實績', '68+ 国家现场工程实绩', '68+ Countries Delivered', '世界68カ国以上の実績'),
+            pL('金融機構與跨國零售門市', '金融机构与跨国零售门店', 'Banking & Global Retail', '金融・グローバル小売'),
+            pL('Ekahau 無線熱圖勘測', 'Ekahau 无线热图勘测', 'Ekahau RF Site Surveys', 'Ekahau無線サーベイ'),
+            pL('ISO 合規 IT 資產銷毀', 'ISO 合规 IT 资产销毁', 'Certified Blancco ITAD', '認定IT資産消去・処分')
+          ]
+        }
+      };
+
+      const msaClauses = [
+        pL('服務範圍與 L1–L3 職責矩陣', '服务范围与 L1–L3 职责矩阵', 'Scope & L1–L3 Matrix', '業務範囲・L1〜L3分担表'),
+        pL('SLA 響應等級與違約抵扣', 'SLA 响应等级与违约抵扣', 'SLA Tiers & Service Credits', 'SLA応答基準・減額規定'),
+        pL('資料保護與 DPA 處理附錄', '数据保护与 DPA 处理附录', 'Data Protection & DPA', 'データ保護・DPA条項'),
+        pL('責任上限與平滑退出機制', '责任上限与平滑退出机制', 'Liability Cap & Exit Terms', '責任上限・契約終了条項')
+      ];
+
       document.getElementById('general-container').innerHTML = `
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div class="space-y-1.5">
-            <div class="text-[11px] font-semibold tracking-wider text-zinc-500">${g.eyebrow}</div>
-            <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950 dark:text-white">${g.title}</h2>
+        <!-- SECTION 03 / 03 ARCHITECTURAL CHAPTER BANNER (UNMISTAKABLE VISUAL BREAK FROM PRICING) -->
+        <div class="reader-navy-cta rounded-2xl p-6 sm:p-8 shadow-lg relative overflow-hidden space-y-5">
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2.5 text-[11px]">
+              <span class="px-2.5 py-0.5 rounded font-mono font-bold bg-teal-400 text-slate-950">${pL('第三部分 · 03/03', '第三部分 · 03/03', 'SECTION 03 / 03', 'セクション 03/03')}</span>
+              <span class="font-mono font-semibold tracking-wider text-teal-300 uppercase">${g.eyebrow} · ${pL('企業商務協議與官方能力手冊館', '企业商务协议与官方能力手册馆', 'CORPORATE COLLATERAL & COMMERCIAL AGREEMENTS', '法人契約・公式パンフレット・実績集')}</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">${g.title}</h2>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">${pL('有別於上方審計定價方案，本專區公開博迅標準商業服務協議（簽約前即可透明審閱 SLA 與責任條款），並提供官方產品手冊、中國雲端合規指南與 68+ 國真實交付案例集 PDF 下載。', '有别于上方审计定价方案，本专区公开博迅标准商业服务协议（签约前即可透明审阅 SLA 与责任条款），并提供官方产品手册、中国云端合规指南与 68+ 国真实交付案例集 PDF 下载。', 'Distinct from advisory pricing above, this corporate publication shelf provides pre-contract commercial agreement transparency alongside official Brocent service brochures, China cloud guides, and 68+ country field delivery portfolios.', '上段の監査・カスタム料金とは独立した公式資料シェルフです。契約前に確認可能な標準サービス契約書（MSA）、公式サービス資料、中国クラウドガイド、68カ国以上の導入実績集を収録しています。')}</p>
           </div>
-          <div class="flex flex-wrap gap-1.5">
-            ${g.filters.map(f => `<button onclick="setGenFilter('${f[0]}')" class="px-3 py-1.5 rounded text-xs font-medium transition ${currentGenFilter === f[0] ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 border border-zinc-950 dark:border-white' : 'border border-zinc-300 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:border-zinc-500'}">${f[1]}</button>`).join('')}
+          <div class="pt-4 border-t border-white/15 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-slate-200">
+              <span class="px-2.5 py-1 rounded-md bg-white/10 border border-white/15">${pL('6 份官方受控 PDF', '6 份官方受控 PDF', '6 Official PDF Publications', '公式PDF資料 6点')}</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/10 border border-white/15">${pL('4 語標準商業條款公開', '4 语标准商业条款公开', '4-Language Pre-Sign MSA', '4言語の標準契約書公開')}</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/10 border border-white/15">${pL('68+ 國家一線案例實證', '68+ 国家一线案例实证', '68+ Countries Field Proof', '68カ国以上の現場実績')}</span>
+            </div>
+            <div class="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-white/10 border border-white/15 self-start lg:self-auto">
+              ${g.filters.map(f => `<button type="button" onclick="setGenFilter('${f[0]}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${currentGenFilter === f[0] ? 'bg-teal-400 text-slate-950 shadow-sm' : 'text-slate-200 hover:bg-white/10'}">${f[1]}</button>`).join('')}
+            </div>
           </div>
         </div>
 
+        <!-- FEATURED COMMERCIAL AGREEMENT SHOWCASE (SPLIT PHOTO + CLAUSE MATRIX) -->
         ${showMsa ? `
-        <div class="surface-card rounded-xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div class="space-y-2 max-w-2xl">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 text-[10px] font-semibold rounded bg-zinc-950 text-white dark:bg-white dark:text-zinc-950">${g.msaBadge}</span>
-              <span class="px-2 py-0.5 text-[10px] rounded border border-amber-500/40 text-amber-600 dark:text-amber-300 bg-amber-500/10">${g.msaDraft}</span>
-              <span class="text-[11px] text-zinc-500">${g.msaLangs}</span>
+        <article class="rounded-2xl overflow-hidden bg-white dark:bg-[#101726] border-2 border-[#0b1426]/15 dark:border-slate-700 shadow-md grid md:grid-cols-12 card-lift group">
+          <div class="md:col-span-4 flex flex-col bg-[#0b1426]">
+            <div class="relative aspect-[16/10] md:aspect-auto md:flex-1 overflow-hidden bg-slate-900">
+              <img src="./assets/media/collateral-msa-corporate.webp" alt="Brocent Managed IT Services Commercial Agreement" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom-hover" />
             </div>
-            <h3 class="text-base sm:text-lg font-semibold text-zinc-950 dark:text-white">${g.msaTitle}</h3>
-            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">${g.msaDesc}</p>
+            <div class="px-4 py-2.5 bg-[#0b1426] border-t border-white/10 flex items-center justify-between gap-2 text-[11px] font-mono">
+              <span class="text-teal-300 font-semibold">${docPfx}MSA-STD-V0.3</span>
+              <span class="text-slate-300">${pL('線上全文 ＋ PDF', '在线全文 ＋ PDF', 'ONLINE + PDF', 'WEB全文 + PDF')}</span>
+            </div>
           </div>
-          <div class="flex flex-col sm:flex-row md:flex-col gap-2 shrink-0 min-w-[200px]">
-            <a href="https://www.brocent.com/${currentLang === 'en' ? '' : currentLang + '/'}legal/managed-it-services-agreement" target="_blank" rel="noopener noreferrer" class="h-9 px-4 rounded text-xs font-semibold bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 hover:opacity-90 transition inline-flex items-center justify-center">${g.msaRead}</a>
-            <button onclick="openDownloadModal('MSA-V03')" class="h-9 px-4 rounded text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:border-zinc-500 transition">${g.msaDl}</button>
+          <div class="md:col-span-8 p-5 sm:p-7 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 text-[11px] font-bold rounded bg-[#0b1426] text-white dark:bg-white dark:text-slate-950">${g.msaBadge}</span>
+                <span class="px-2 py-0.5 text-[11px] font-mono font-semibold rounded border border-amber-500/40 text-amber-700 dark:text-amber-300 bg-amber-500/10">${g.msaDraft}</span>
+                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">${g.msaLangs}</span>
+              </div>
+              <h3 class="text-lg sm:text-xl font-bold text-[#0b1426] dark:text-white leading-snug">${g.msaTitle}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${g.msaDesc}</p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                ${msaClauses.map((cl, idx) => `
+                  <div class="px-2.5 py-2 rounded-lg bg-slate-50 dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 text-[11px]">
+                    <div class="font-mono text-[10px] text-teal-700 dark:text-teal-400 font-bold">§0${idx + 1}</div>
+                    <div class="font-semibold text-slate-800 dark:text-slate-200 mt-0.5 leading-snug">${cl}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+              <a href="https://www.brocent.com/${currentLang === 'en' ? '' : currentLang + '/'}legal/managed-it-services-agreement" target="_blank" rel="noopener noreferrer" class="h-10 px-5 rounded-lg text-xs font-semibold bg-[#0b1426] text-white dark:bg-white dark:text-slate-950 hover:opacity-90 transition inline-flex items-center justify-center">${g.msaRead}</a>
+              <button type="button" onclick="openDownloadModal('MSA-V03')" class="h-10 px-5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:border-teal-600 transition">${g.msaDl}</button>
+            </div>
           </div>
-        </div>` : ''}
+        </article>` : ''}
 
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          ${cards.map(c => `
-            <article class="doc-card rounded-xl p-5 flex flex-col justify-between gap-4 ${c.span ? 'md:col-span-2' : ''}">
-              <div class="space-y-2.5">
-                <div class="flex items-center justify-between text-[11px]">
-                  <span class="text-teal-700 dark:text-teal-400 font-semibold">${c.tag}</span>
-                  <span class="text-zinc-500">${c.meta}</span>
+        <!-- PHOTOGRAPHIC PUBLICATION SHELF (5 VERIFIED BROCHURES, GUIDES & PORTFOLIOS) -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          ${cards.map(c => {
+            const v = cardVisuals[c.code] || cardVisuals['TOKEN-BROCHURE'];
+            if (c.span) {
+              return `
+                <article class="md:col-span-2 rounded-2xl overflow-hidden bg-white dark:bg-[#101726] border border-slate-200/90 dark:border-slate-800 shadow-sm grid sm:grid-cols-12 card-lift group">
+                  <div class="sm:col-span-5 flex flex-col bg-slate-950 relative">
+                    <span class="h-1 w-full ${v.accent}"></span>
+                    <div class="relative aspect-[16/10] sm:aspect-auto sm:flex-1 overflow-hidden bg-slate-900">
+                      <img src="${v.img}" alt="${v.alt}" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom-hover" />
+                    </div>
+                    <div class="px-3.5 py-2 bg-[#0b1426] border-t border-white/10 flex items-center justify-between gap-2 text-[10.5px] font-mono">
+                      <span class="text-teal-300 font-semibold">${v.docId}</span>
+                      <span class="text-slate-300">${c.meta}</span>
+                    </div>
+                  </div>
+                  <div class="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
+                    <div class="space-y-2.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="px-2 py-0.5 rounded text-[10.5px] font-bold border ${v.badgeCls}">${c.tag}</span>
+                        <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">${c.meta}</span>
+                      </div>
+                      <h3 class="text-base sm:text-lg font-bold text-[#0b1426] dark:text-white leading-snug">${c.title}</h3>
+                      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${c.desc}</p>
+                      <div class="flex flex-wrap gap-1.5 pt-1">
+                        ${v.chips.map(ch => `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/90 text-[10.5px] font-medium text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">${ch}</span>`).join('')}
+                      </div>
+                    </div>
+                    <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+                      <span class="text-[11px] font-mono text-slate-500">${pL('匿名脫敏企業實績集', '匿名脱敏企业实绩集', 'Sanitized Enterprise Portfolio', '匿名化済み導入事例集')}</span>
+                      <button type="button" onclick="openDownloadModal('${c.code}')" class="h-9 px-4 rounded-lg text-xs font-semibold bg-[#0b1426] text-white dark:bg-white dark:text-slate-950 hover:opacity-90 transition shrink-0">${g.cardCta}</button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }
+            return `
+              <article class="rounded-2xl overflow-hidden bg-white dark:bg-[#101726] border border-slate-200/90 dark:border-slate-800 shadow-sm flex flex-col justify-between card-lift group">
+                <div>
+                  <span class="block h-1 w-full ${v.accent}"></span>
+                  <div class="aspect-[16/9] overflow-hidden bg-slate-900">
+                    <img src="${v.img}" alt="${v.alt}" loading="lazy" decoding="async" class="w-full h-full object-cover img-zoom-hover" />
+                  </div>
+                  <div class="px-4 py-2 bg-slate-100/90 dark:bg-slate-900/90 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 text-[10.5px] font-mono">
+                    <span class="font-semibold text-slate-700 dark:text-slate-300">${v.docId}</span>
+                    <span class="text-slate-500 dark:text-slate-400">${c.meta}</span>
+                  </div>
+                  <div class="p-5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="px-2 py-0.5 rounded text-[10.5px] font-bold border ${v.badgeCls}">${c.tag}</span>
+                    </div>
+                    <h3 class="text-sm sm:text-base font-bold text-[#0b1426] dark:text-white leading-snug">${c.title}</h3>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${c.desc}</p>
+                    <div class="flex flex-wrap gap-1.5 pt-1">
+                      ${v.chips.map(ch => `<span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/90 text-[10.5px] font-medium text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">${ch}</span>`).join('')}
+                    </div>
+                  </div>
                 </div>
-                <h3 class="text-sm sm:text-base font-semibold text-zinc-950 dark:text-white">${c.title}</h3>
-                <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">${c.desc}</p>
-              </div>
-              <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800">
-                <button onclick="openDownloadModal('${c.code}')" class="text-xs font-semibold text-zinc-950 dark:text-white hover:text-teal-600 dark:hover:text-teal-400 transition">${g.cardCta}</button>
-              </div>
-            </article>
-          `).join('')}
+                <div class="px-5 py-3.5 bg-slate-50/70 dark:bg-slate-900/40 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+                  <span class="text-[11px] font-mono text-slate-500">PDF</span>
+                  <button type="button" onclick="openDownloadModal('${c.code}')" class="inline-flex items-center gap-1 text-xs font-bold text-[#0b1426] dark:text-white hover:text-teal-700 dark:hover:text-teal-300 transition">${g.cardCta}</button>
+                </div>
+              </article>
+            `;
+          }).join('')}
         </div>
       `;
     }
