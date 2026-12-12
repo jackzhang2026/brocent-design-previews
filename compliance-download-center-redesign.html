@@ -297,6 +297,22 @@
       to { transform: translateY(0); opacity: 1; }
     }
     .sheet-animate { animation: slideUpSheet 0.22s cubic-bezier(0.16, 1, 0.3, 1); }
+    @media print {
+      header, nav, aside, #reading-progress-wrap, #rv-mobile-bar, #rv-mobile-drawer, #download-modal, #changelog-modal, #rv-pager-bar, .no-print { display: none !important; }
+      body, html.dark { background: #ffffff !important; color: #09090b !important; }
+      #rv-doc-running-header, #rv-doc-copyright-footer {
+        display: block !important;
+        background: #f8fafc !important;
+        color: #09090b !important;
+        border: 1px solid #cbd5e1 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      #rv-doc-running-header *, #rv-doc-copyright-footer *, .editorial-body, .editorial-body * {
+        color: #09090b !important;
+      }
+      @page { margin: 16mm 14mm; }
+    }
   </style>
 </head>
 <body class="antialiased overflow-x-hidden selection:bg-teal-500/20 selection:text-teal-300">
@@ -368,9 +384,12 @@
           <span class="py-3 sm:py-3.5 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-default" data-i18n="tab_tools"></span>
           <span class="py-3 sm:py-3.5 hover:text-zinc-900 dark:hover:text-zinc-200 cursor-default" data-i18n="tab_webinars"></span>
         </div>
-        <div class="hidden md:flex items-center gap-2 text-[11px] text-zinc-500 shrink-0">
-          <span class="inline-block w-1.5 h-1.5 rounded-full bg-teal-500"></span>
-          <span data-i18n="preview_badge"></span>
+        <div class="flex items-center gap-2.5 text-[11px] text-zinc-500 shrink-0 py-1.5">
+          <span class="hidden lg:inline-block w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+          <span class="hidden lg:inline" data-i18n="preview_badge"></span>
+          <button type="button" onclick="openChangelogModal()" id="hub-changelog-btn" class="px-2.5 py-1 rounded-full bg-teal-500/10 border border-teal-500/35 text-teal-700 dark:text-teal-300 font-semibold hover:bg-teal-500/20 transition whitespace-nowrap">
+            v2026.12.12 · 版本變更說明 →
+          </button>
         </div>
       </div>
     </div>
@@ -569,8 +588,12 @@
           <!-- CHAPTER PAGINATION & DIRECT CHAPTER SELECTOR BAR -->
           <div id="rv-pager-top" class="surface-elevated rounded-xl p-2.5 sm:px-4 sm:py-3 space-y-2 sm:space-y-0 sm:flex sm:flex-wrap sm:items-center sm:justify-between gap-2.5"></div>
 
-          <!-- MAIN DOCUMENT CONTENT CANVAS (Optimized Mobile Padding + Wide Table Scroll Shadows) -->
-          <article id="rv-article" class="editorial-body surface-card rounded-xl p-3.5 sm:p-8"></article>
+          <!-- MAIN DOCUMENT CONTENT CANVAS (With Embedded Running Header, Copyright Footer & Print Styling) -->
+          <div class="surface-card rounded-xl overflow-hidden">
+            <header id="rv-doc-running-header" class="px-3.5 sm:px-8 py-2 sm:py-2.5 bg-zinc-50/90 dark:bg-zinc-900/70 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] font-mono text-zinc-600 dark:text-zinc-400"></header>
+            <article id="rv-article" class="editorial-body p-3.5 sm:p-8"></article>
+            <footer id="rv-doc-copyright-footer" class="px-3.5 sm:px-8 py-4 bg-zinc-50/90 dark:bg-zinc-900/70 border-t border-zinc-200 dark:border-zinc-800 space-y-2.5"></footer>
+          </div>
 
           <!-- BOTTOM CHAPTER PAGINATION (Previous Chapter / Next Chapter) -->
           <div id="rv-chapter-pager" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3"></div>
@@ -615,6 +638,22 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VERSION CHANGELOG & RELEASE NOTES MODAL                               -->
+  <!-- ===================================================================== -->
+  <div id="changelog-modal" role="dialog" aria-modal="true" aria-labelledby="cl-modal-title" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-3xl max-h-[90vh] bg-white dark:bg-[#111114] border-t sm:border border-zinc-200 dark:border-zinc-800 rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col sheet-animate overflow-hidden">
+      <div class="px-5 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 flex items-start justify-between gap-3 shrink-0">
+        <div class="space-y-1">
+          <div id="cl-modal-eyebrow" class="text-[11px] font-mono font-bold text-teal-700 dark:text-teal-400"></div>
+          <h3 id="cl-modal-title" class="text-base sm:text-lg font-bold text-zinc-950 dark:text-white leading-snug"></h3>
+        </div>
+        <button type="button" onclick="closeChangelogModal()" class="w-8 h-8 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-500 hover:text-zinc-900 dark:hover:text-white flex items-center justify-center shrink-0">✕</button>
+      </div>
+      <div id="cl-modal-body" class="p-5 space-y-5 overflow-y-auto"></div>
     </div>
   </div>
 
@@ -2570,6 +2609,14 @@
       renderItBasketBar();
       renderPricing();
       renderGeneral();
+      const clHubBtn = document.getElementById('hub-changelog-btn');
+      if (clHubBtn) {
+        clHubBtn.textContent = currentLang === 'en'
+          ? 'v2026.12.12 · Changelog →'
+          : (currentLang === 'zh'
+            ? 'v2026.12.12 · 版本变更说明 →'
+            : (currentLang === 'ja' ? 'v2026.12.12 · 改訂履歴 →' : 'v2026.12.12 · 版本變更說明 →'));
+      }
       const mobTocInit = document.getElementById('mob-toc-btn-lbl');
       if (mobTocInit) mobTocInit.textContent = currentLang === 'en' ? 'Index' : (currentLang === 'ja' ? '目次' : (currentLang === 'zh' ? '章节索引' : '章節索引'));
       const mobDlInit = document.getElementById('mob-dl-btn');
@@ -3944,10 +3991,13 @@
       `;
 
       // Masthead
+      const latestTag = p('最新版本', '最新版本', 'LATEST', '最新版');
+      const clBtnTxt = p('2026-12-12 · 查看版本變更說明 →', '2026-12-12 · 查看版本变更说明 →', '2026-12-12 · View Changelog →', '2026-12-12 · 改訂履歴 →');
       document.getElementById('rv-masthead').innerHTML = `
         <div class="flex flex-wrap items-center gap-2 text-xs">
           <span class="px-2 py-0.5 font-mono font-bold rounded bg-zinc-950 text-white dark:bg-white dark:text-zinc-950">${doc.id}</span>
-          <span class="px-2 py-0.5 font-mono rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">${doc.version}</span>
+          <span class="px-2 py-0.5 font-mono font-semibold rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">${latestTag} · ${doc.version}</span>
+          <button type="button" onclick="openChangelogModal()" class="px-2 py-0.5 font-mono text-[11px] rounded bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700 hover:border-teal-500 transition">${clBtnTxt}</button>
           <span class="font-semibold ${doc.catColor}">${doc.category}</span>
           <span class="text-zinc-400">·</span>
           <span class="text-zinc-500">${doc.readMins} ${t.readTimeSuffix}</span>
@@ -3961,6 +4011,58 @@
         </div>
         ${govCompactHtml}
       `;
+
+      // Embedded Controlled Document Running Header & Running Copyright Footer
+      const brandLbl = p('博迅（Brocent）', '博迅（Brocent）', 'Brocent', '博迅（Brocent）');
+      const subjLbl = p('文件主題', '文档主题', 'Subject', '文書テーマ');
+      const authLbl = p('作者', '作者', 'Author', '著者');
+      const authName = p('博迅資深資訊安全與合規顧問團隊', '博迅资深信息安全与合规顾问团队', 'Brocent Senior Cybersecurity & GRC Advisory', '博迅シニアセキュリティ・GRC顧問チーム');
+      const copyLine = p('© 2026 博迅（Brocent）版權所有 · 保留所有權利', '© 2026 博迅（Brocent）版权所有 · 保留所有权利', '© 2026 Brocent. All Rights Reserved.', '© 2026 Brocent. All Rights Reserved.');
+      const noticeTitle = p('版權聲明與授權使用條款', '版权声明与授权使用条款', 'Copyright & Authorized Use Notice', '著作権表示および利用許諾条件');
+      const noticeBody = p(
+        '本文件及其章節架構、合規映射矩陣與實務表格之知識產權均歸博迅（Brocent）所有。授權企業內部合規、風控與 IT 團隊免費線上查閱及申請單篇可編輯 Word（.docx）母版用於內部制度建設；未經博迅書面授權，禁止去除版權頁眉頁腳或用於任何商業轉售與第三方再分發。',
+        '本文档及其章节架构、合规映射矩阵与实务表格之知识产权均归博迅（Brocent）所有。授权企业内部合规、风控与 IT 团队免费在线查阅及申请单篇可编辑 Word（.docx）母版用于内部制度建设；未经博迅书面授权，禁止去除版权页眉页脚或用于任何商业转售与第三方再分发。',
+        'All intellectual property rights in this document, its governance structure, regulatory mappings, and operational tables belong to Brocent. Authorized for internal corporate IT, risk, and compliance use only. Removing copyright headers/footers or unauthorized commercial redistribution is strictly prohibited.',
+        '本文書の知的財産権は博迅（Brocent）に帰属します。社内ガバナンス整備目的のオンライン閲覧および単一 Word（.docx）申請を許諾しますが、著作権表示・ヘッダー／フッターの削除や商業再配布を禁じます。'
+      );
+      const docxNote = p(
+        '✓ 下載之 Word（.docx）母版已同步嵌入博迅版權聲明及原生頁眉頁腳（版權、作者、主題、版本號）。',
+        '✓ 下载之 Word（.docx）母版已同步嵌入博迅版权声明及原生页眉页脚（版权、作者、主题、版本号）。',
+        '✓ Delivered Word (.docx) masters embed Brocent copyright notices & native headers/footers (Copyright, Author, Subject, Version).',
+        '✓ 納品 Word（.docx）には博迅著作権表示・ネイティブヘッダー／フッターが組み込まれています。'
+      );
+
+      const hdrEl = document.getElementById('rv-doc-running-header');
+      if (hdrEl) {
+        hdrEl.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0 flex-1">
+            <span class="font-bold text-zinc-950 dark:text-white tracking-wider shrink-0">${brandLbl}</span>
+            <span class="text-zinc-400 shrink-0">|</span>
+            <span class="truncate"><strong class="hidden sm:inline font-semibold text-zinc-800 dark:text-zinc-200">${subjLbl}：</strong>${doc.id} · ${doc.title}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="hidden md:inline">${authLbl}：${authName}</span>
+            <span class="hidden md:inline text-zinc-400">|</span>
+            <span class="text-teal-700 dark:text-teal-400 font-semibold">${doc.version}</span>
+          </div>
+        `;
+      }
+      const ftrEl = document.getElementById('rv-doc-copyright-footer');
+      if (ftrEl) {
+        ftrEl.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-600 dark:text-zinc-400">
+            <span class="font-semibold text-zinc-900 dark:text-zinc-100">${copyLine}</span>
+            <span>${authLbl}：${authName} · ${doc.id} (${doc.version})</span>
+          </div>
+          <div class="text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+            <strong class="text-zinc-800 dark:text-zinc-200">${noticeTitle}：</strong>${noticeBody}
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
+            <span class="text-teal-700 dark:text-teal-400">${docxNote}</span>
+            <button type="button" onclick="openChangelogModal()" class="font-semibold text-zinc-900 dark:text-white hover:text-teal-700 dark:hover:text-teal-400 underline underline-offset-2 shrink-0">${p('查看版本變更說明 →', '查看版本变更说明 →', 'View Version Changelog →', '改訂履歴を見る →')}</button>
+          </div>
+        `;
+      }
 
       // 4 KPI Cards
       document.getElementById('rv-kpis').innerHTML = doc.kpis.map(k => `
@@ -4720,6 +4822,91 @@
       document.getElementById('success-filename').textContent = `${code}${langSuffix}_Editable_Template.docx`;
     }
 
+    function openChangelogModal() {
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      document.getElementById('cl-modal-eyebrow').textContent = p('版本控制與修訂說明中心 · v2026.12.12', '版本控制与修订说明中心 · v2026.12.12', 'VERSION CONTROL & CHANGELOG · v2026.12.12', 'バージョン管理・改訂履歴 · v2026.12.12');
+      document.getElementById('cl-modal-title').textContent = p('全球合規內控與企業 IT 文件庫版本變更說明', '全球合规内控与企业 IT 文档库版本变更说明', 'Compliance & Enterprise IT Library — Version Changelog', 'コンプライアンス・企業ITドキュメント庫 改訂履歴');
+      const releases = [
+        {
+          ver: 'v2026.12.12',
+          date: '2026-12-12',
+          latest: true,
+          title: p('43 篇員工 IT 標準作業手冊（中繁雙語校準版）全量上線 ＋ 全站版權頁眉頁腳與版本追蹤啟用', '43 篇员工 IT 标准作业手册（简繁双语校准版）全量上线 ＋ 全站版权页眉页脚与版本追踪启用', 'All 43 Calibrated Chinese IT End-User SOP Manuals Live + Unified Copyright Headers/Footers & Changelog', '全43編 IT運用標準手順書（中国語校正版）完全公開 ＋ 著作権ヘッダー／フッター実装'),
+          summary: p('完成全部 43 篇企業 IT 手冊簡體與繁體校準版匯入（15 篇核心手冊升級至 v1.1，全站達 308 份純淨全文）；全站線上閱讀版與可下載 Word（.docx）母版統一嵌入博迅版權聲明與頁眉頁腳（版權、作者、主題、版本號）。', '完成全部 43 篇企业 IT 手册简体与繁体校准版导入（15 篇核心手册升级至 v1.1，全站达 308 份纯净全文）；全站在线阅读版与可下载 Word（.docx）母版统一嵌入博迅版权声明与页眉页脚（版权、作者、主题、版本号）。', 'Completed ingestion of all 43 calibrated Simplified & Traditional Chinese IT SOPs (15 upgraded to v1.1; 308 full-text editions live) and rolled out unified Brocent copyright notices and native headers/footers across online views and downloadable .docx masters.', '全43編の中国語校正版SOPを収録（うち15編をv1.1へ改訂・全308全文版）。オンライン版および配布用Word（.docx）に著作権表示・ヘッダー／フッターを統合しました。'),
+          docs: [
+            ['IT-SOP-M365-SP-STD', 'v1.1'],
+            ['IT-SOP-M365-ODSYNC-STD', 'v1.1'],
+            ['IT-SOP-NET-VPN-STD', 'v1.1'],
+            ['IT-SOP-APP-AI-STD', 'v1.0'],
+            ['IT-SOP-EMG-RANSOM-STD', 'v1.1'],
+            ['IT-SOP-EMG-LAPTOP-STD', 'v1.1']
+          ]
+        },
+        {
+          ver: 'v2026.12.11',
+          date: '2026-12-11',
+          latest: false,
+          title: p('新增台灣、英國、歐盟、越南、美國 5 大法域（35 份 v1.1）＋ 34 份企業 IT 政策三語全文上線', '新增台湾、英国、欧盟、越南、美国 5 大法域（35 份 v1.1）＋ 34 份企业 IT 政策三语全文上线', 'Added 5 New Jurisdictions (TW, UK, EU, VN, US — 35 v1.1 Docs) + 34 Enterprise IT Policies in EN/ZH/ZH-TW', '台湾・英国・EU・ベトナム・米国5法域（35文書 v1.1）新設 ＋ 企業ITポリシー34規程公開'),
+          summary: p('全球銀行合規庫擴展至 9 大司法管轄區（共 63 份實稿，補齊港新中馬 4 份 DISC 調研清單）；34 份通用企業 IT 管理政策全量上線中／英／繁三語無刪節全文。', '全球银行合规库扩展至 9 大司法管辖区（共 63 份实稿，补齐港新中马 4 份 DISC 调研清单）；34 份通用企业 IT 管理政策全量上线中／英／繁三语无删节全文。', 'Expanded global banking compliance library to 9 jurisdictions (63 real docs including DISC-HK/SG/CN/MY-001) and published all 34 Enterprise IT Management Policies in EN, ZH, and ZH-TW.', '銀行コンプライアンス庫を世界9法域（全63文書）へ拡大し、企業IT管理ポリシー34規程の英語・中国語全文を公開しました。'),
+          docs: [
+            ['IRP-TW-001', 'v1.1'],
+            ['IRP-UK-001', 'v1.1'],
+            ['IRP-EU-001', 'v1.1'],
+            ['IRP-US-001', 'v1.1'],
+            ['DISC-HK-001', 'v5.1'],
+            ['POL-GOV-004', 'v1.1']
+          ]
+        },
+        {
+          ver: 'v2026.12.10',
+          date: '2026-12-10',
+          latest: false,
+          title: p('亞太首批四大法域（香港 v5.1、新加坡 v1.1、中國內地 v1.1、馬來西亞 v1.1）合規庫首發', '亚太首批四大法域（香港 v5.1、新加坡 v1.1、中国内地 v1.1、马来西亚 v1.1）合规库首发', 'Initial Launch of APAC Core Banking Suites (HK v5.1, SG v1.1, CN v1.1, MY v1.1)', 'APAC主要4法域（香港 v5.1・SG v1.1・中国 v1.1・マレーシア v1.1）初回公開'),
+          summary: p('首批上線港、新、中、馬四地事件應變主計劃、三大核心應急劇本、合規映射矩陣與桌面推演套件，統一接入單篇表單領取及 HK$38,000 一口價現場調研訂製方案。', '首批上线港、新、中、马四地事件响应主计划、三大核心应急剧本、合规映射矩阵与桌面推演套件，统一接入单篇表单领取及 HK$38,000 一口价现场调研定制方案。', 'Initial release of HK, SG, CN, and MY banking IR plans, playbooks, compliance mappings, and TTX kits with single-document gated downloads and HK$38,000 bespoke tailoring.', '香港・シンガポール・中国本土・マレーシアの初回スイートを公開しました。'),
+          docs: [
+            ['IRP-HK-001', 'v5.1'],
+            ['IRP-SG-001', 'v1.1'],
+            ['IRP-CN-001', 'v1.1'],
+            ['IRP-MY-001', 'v1.1']
+          ]
+        }
+      ];
+      const bodyEl = document.getElementById('cl-modal-body');
+      bodyEl.innerHTML = releases.map(r => `
+        <div class="rounded-xl p-4 bg-zinc-50/80 dark:bg-zinc-900/60 border border-zinc-200 dark:border-zinc-800 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 text-[11px] font-mono font-bold rounded-full ${r.latest ? 'bg-teal-600 text-white' : 'bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300'}">${r.ver}</span>
+              <span class="text-xs font-mono text-zinc-500">${r.date}</span>
+            </div>
+            <span class="text-[11px] text-zinc-500">${p('博迅資深資訊安全與合規顧問團隊', '博迅资深信息安全与合规顾问团队', 'Brocent Senior Cybersecurity & GRC Advisory', '博迅シニアセキュリティ顧問チーム')}</span>
+          </div>
+          <h4 class="text-sm sm:text-base font-bold text-zinc-950 dark:text-white leading-snug">${r.title}</h4>
+          <p class="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">${r.summary}</p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${r.docs.map(d => `
+              <button type="button" onclick="closeChangelogModal(); openReader('${d[0]}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 hover:border-teal-500 transition">
+                <span class="font-mono font-bold text-zinc-950 dark:text-white">${d[0]}</span>
+                <span class="px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 font-mono text-[10px]">${d[1]}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      document.getElementById('changelog-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeChangelogModal() {
+      const m = document.getElementById('changelog-modal');
+      if (m) m.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('changelog-modal').addEventListener('click', e => {
+      if (e.target.id === 'changelog-modal') closeChangelogModal();
+    });
+
     document.getElementById('download-modal').addEventListener('click', e => {
       if (e.target.id === 'download-modal') closeDownloadModal();
     });
@@ -4727,6 +4914,7 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         closeDownloadModal();
+        closeChangelogModal();
         closeMobileToc();
       }
     });
