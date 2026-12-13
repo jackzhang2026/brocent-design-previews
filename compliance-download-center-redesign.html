@@ -613,84 +613,65 @@
       <div id="mm-hero-inner" class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-11 lg:py-13">
         <div id="mm-hero-grid" class="grid lg:grid-cols-12 gap-7 lg:gap-9 items-center">
           <!-- Left Cols (6 in Broadcast Mode, 12 in Compact Studio Mode) -->
-          <div id="mm-hero-left" class="lg:col-span-6 space-y-4 sm:space-y-5 panel-fade-in">
+          <div id="mm-hero-left" class="lg:col-span-6 min-w-0 space-y-4 sm:space-y-5 panel-fade-in">
             <div class="flex flex-wrap items-center gap-2.5 text-[11px]">
-              <span id="mm-hero-pill" class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 font-semibold tracking-wider text-teal-300 uppercase">
-                <span id="mm-hero-dot" class="w-2 h-2 rounded-full bg-teal-400 pulse-dot"></span>
-                <span id="mm-hero-eyebrow" data-i18n="hero_eyebrow"></span>
+              <span id="mm-hero-pill" class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 font-semibold tracking-wider text-teal-300 uppercase max-w-full">
+                <span id="mm-hero-dot" class="w-2 h-2 rounded-full bg-teal-400 shrink-0"></span>
+                <span id="mm-hero-eyebrow" class="truncate" data-i18n="hero_eyebrow"></span>
               </span>
               <button type="button" onclick="openChangelogModal()" id="hub-changelog-btn" class="px-2.5 py-1 rounded-full bg-teal-500/15 border border-teal-400/35 text-teal-200 font-mono text-[11px] font-semibold hover:bg-teal-500/25 transition whitespace-nowrap">
                 v2026.12.12 · 版本變更說明 →
               </button>
             </div>
 
-            <h1 id="mm-hero-title" class="text-2xl sm:text-4xl lg:text-[38px] font-bold tracking-tight leading-[1.18] text-white"></h1>
+            <h1 id="mm-hero-title" class="text-2xl sm:text-4xl lg:text-[38px] font-bold tracking-tight leading-[1.18] text-white break-words"></h1>
             <p id="mm-hero-desc" class="text-xs sm:text-[15px] text-slate-300 max-w-2xl leading-relaxed"></p>
 
             <!-- Dynamic Action / Search Row -->
-            <div id="mm-hero-actions" class="pt-0.5 flex flex-col sm:flex-row gap-2.5 max-w-xl">
-              <div id="mm-search-wrap" class="relative flex-1">
+            <div id="mm-hero-actions" class="pt-0.5 flex flex-col sm:flex-row gap-2.5 max-w-xl min-w-0">
+              <div id="mm-search-wrap" class="relative flex-1 min-w-0">
                 <svg class="w-4 h-4 text-slate-300 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
                 </svg>
                 <input id="doc-search" type="text" oninput="handleHeroSearchInput(this.value)" class="w-full h-11 pl-10 pr-4 text-xs sm:text-sm rounded-xl border transition focus:outline-none" />
               </div>
-              <button type="button" id="hero-briefing-btn" onclick="openBriefingVideoModal()" class="h-11 px-4 inline-flex items-center justify-center gap-2 rounded-xl text-xs font-semibold bg-teal-400 text-slate-950 hover:bg-teal-300 transition whitespace-nowrap shadow-md">
-                <span class="w-5 h-5 rounded-full bg-slate-950/15 inline-flex items-center justify-center text-[10px]">▶</span>
-                <span id="hero-briefing-lbl">觀看亞太實景簡報</span>
-              </button>
             </div>
 
             <!-- 4-Metric Dynamic Channel Telemetry Strip -->
             <div class="pt-3 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-y-2 sm:gap-y-0 sm:divide-x divide-dashed divide-white/15" id="hero-stats"></div>
           </div>
 
-          <!-- Right 6 Cols: Live 4-Reel Interactive Multimedia Console (Auto-hidden in Compact Tool/Webinar Mode!) -->
-          <div id="mm-hero-right" class="lg:col-span-6 panel-fade-in">
+          <!-- Right 6 Cols: Clean HD Field Photography Showcase (Videos retired pending HD remaster) -->
+          <div id="mm-hero-right" class="lg:col-span-6 min-w-0 panel-fade-in">
             <div class="rounded-2xl overflow-hidden border border-white/15 bg-[#0b1323] shadow-[0_24px_56px_-18px_rgba(0,0,0,0.75)]">
-              <!-- Console Top Telemetry Chrome -->
-              <div class="px-3.5 sm:px-4 py-2.5 bg-[#0e172a] border-b border-white/10 flex items-center justify-between gap-2 text-[11px] font-mono">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="inline-flex items-end gap-0.5 h-3 shrink-0" aria-hidden="true">
-                    <span class="w-0.5 h-2.5 bg-teal-400 eq-bar-1"></span>
-                    <span class="w-0.5 h-3 bg-teal-400 eq-bar-2"></span>
-                    <span class="w-0.5 h-2 bg-teal-400 eq-bar-3"></span>
-                  </span>
-                  <span id="reel-console-code" class="text-slate-200 font-semibold truncate">REEL 01/04 · CORE NETWORK &amp; BANKING GRC</span>
+              <!-- Console Top Bar (Single-line locked width, zero mobile overflow) -->
+              <div class="px-3.5 sm:px-4 py-2.5 bg-[#0e172a] border-b border-white/10 flex items-center justify-between gap-2 text-[11px] font-mono min-w-0">
+                <div class="flex items-center gap-2 min-w-0 flex-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-teal-400 shrink-0" aria-hidden="true"></span>
+                  <span id="reel-console-code" class="text-slate-200 font-semibold truncate">01/04 · CORE INFRASTRUCTURE &amp; BANKING GRC</span>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" id="reel-play-btn" onclick="toggleReelPlayback()" class="h-6 px-2 rounded bg-white/10 hover:bg-white/15 border border-white/15 text-[10px] text-slate-200 inline-flex items-center gap-1 transition">
-                    <span id="reel-play-ico">⏸</span>
-                    <span id="reel-play-txt">LIVE</span>
-                  </button>
-                  <button type="button" onclick="openBriefingVideoModal()" class="h-6 px-2 rounded bg-teal-500/20 hover:bg-teal-500/30 border border-teal-400/35 text-[10px] text-teal-200 font-semibold inline-flex items-center gap-1 transition">
-                    <span>⛶</span>
-                    <span id="reel-full-lbl">HD</span>
-                  </button>
-                </div>
+                <span id="reel-photo-badge" class="h-5 px-2 rounded bg-white/10 border border-white/15 text-[10px] text-teal-200 inline-flex items-center shrink-0">HD</span>
               </div>
 
-              <!-- Pure Unobstructed 16:9 HTML5 Live Video Viewport -->
+              <!-- Crisp 16:9 High-Resolution Still Photography Frame (Zero CLS) -->
               <div class="relative aspect-[16/9] bg-[#050911] overflow-hidden">
-                <video
-                  id="hero-reel-video"
-                  autoplay
-                  loop
-                  muted
-                  playsinline
-                  poster="./assets/media/reel-01-core-rack-poster.webp"
-                  src="./assets/media/reel-01-core-rack.mp4"
-                  class="w-full h-full object-cover transition-opacity duration-300"
-                ></video>
+                <img
+                  id="hero-reel-img"
+                  src="./assets/media/hero-01-server-room.webp"
+                  alt="Enterprise core infrastructure & compliance vault"
+                  width="1200"
+                  height="675"
+                  class="w-full h-full object-cover"
+                />
               </div>
 
-              <!-- Attached Below-Video Context Bar (Never Covers Video!) -->
-              <div class="px-3.5 sm:px-4 py-2.5 bg-[#0b1323] border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <!-- Attached Below-Image Context Bar (Locked single-line height, zero jump on switch) -->
+              <div class="px-3.5 sm:px-4 h-10 bg-[#0b1323] border-t border-white/10 flex items-center justify-between gap-2 text-xs min-w-0">
                 <p id="reel-caption-text" class="text-slate-200 text-[11.5px] sm:text-xs font-medium truncate flex-1 min-w-0"></p>
-                <button type="button" id="reel-context-cta" onclick="handleReelContextJump()" class="text-[11px] font-mono font-semibold text-teal-300 hover:text-teal-200 shrink-0 underline underline-offset-4"></button>
+                <button type="button" id="reel-context-cta" onclick="handleReelContextJump()" class="text-[11px] font-mono font-semibold text-teal-300 hover:text-teal-200 shrink-0 underline underline-offset-4 whitespace-nowrap"></button>
               </div>
 
-              <!-- 4-Slot Interactive Filmstrip Selector -->
+              <!-- 4-Slot Interactive Scene Selector (Manual switch only, zero auto-jump) -->
               <div id="reel-filmstrip" class="grid grid-cols-2 sm:grid-cols-4 border-t border-white/10 bg-[#070c17]"></div>
             </div>
           </div>
@@ -5570,63 +5551,96 @@
           code: '01',
           tag: p('金融資訊保安韌性', '金融安全韧性', 'Cyber & GRC', '金融サイバー'),
           metric: p('9 法域 63 母版', '9 法域 63 母版', '63 GRC Docs', '9法域・63文書'),
-          consoleCode: p('實景 01/04 · 金融核心網絡隔離與監管合規韌性', '实景 01/04 · 金融核心网络隔离与监管合规韧性', 'REEL 01/04 · CORE NETWORK ISOLATION & BANKING RESILIENCE', '映像 01/04 · コアネットワーク分離・規制対応'),
-          video: './assets/media/reel-01-core-rack.mp4',
-          poster: './assets/media/reel-01-core-rack-poster.webp',
-          caption: p('對齊 HKMA、MAS、DORA 與金規 24 號之結構化核心機櫃隔離與黃金 30 分鐘止血', '对齐 HKMA、MAS、DORA 与金规 24 号之结构化核心机柜隔离与黄金 30 分钟止血', 'Structured core switch segmentation & golden 30-minute containment aligned with HKMA, MAS & EU DORA', 'HKMA・MAS・EU DORA準拠のコアネットワーク隔離と初動封じ込め'),
-          cta: p('打開 9 法域合規套件 →', '打开 9 法域合规套件 →', 'Open 9-Region GRC Suites →', '9法域コンプライアンス集 →'),
+          consoleCode: p('01/04 · 核心機房與監管合規架構', '01/04 · 核心机房与监管合规架构', '01/04 · CORE INFRASTRUCTURE & GRC', '01/04 · コア基盤・規制対応'),
+          poster: './assets/media/hero-01-server-room.webp',
+          caption: p('對齊 HKMA、MAS、DORA 與金規 24 號之高可用架構與內控體系', '对齐 HKMA、MAS、DORA 与金规 24 号之高可用架构与内控体系', 'Resilient infrastructure & internal control frameworks aligned with HKMA, MAS & EU DORA', 'HKMA・MAS・EU DORA準拠の高可用インフラと内部統制体系'),
+          cta: p('9 法域合規 →', '9 法域合规 →', '9-Region GRC →', '9法域文書 →'),
           action: () => { selectHubChannel('tab-downloads'); selectLibraryTrack('compliance'); }
         },
         {
           code: '02',
-          tag: p('機房駐場工程', '机房驻场工程', 'Field Eng.', '現場技術支援'),
+          tag: p('物理與駐場保障', '物理与驻场保障', 'Field & Access', '現場・物理統制'),
           metric: p('100+ 國家及地區', '100+ 国家及地区', '100+ Countries', '100+か国'),
-          consoleCode: p('實景 02/04 · 核心機房架構與一線駐場工程師', '实景 02/04 · 核心机房架构与一线驻场工程师', 'REEL 02/04 · CORE RACK & ON-SITE FIELD ENGINEERING', '映像 02/04 · コアラック・オンサイト技術'),
-          video: './assets/media/reel-02-field-engineer.mp4',
-          poster: './assets/media/reel-02-field-engineer-poster.webp',
-          caption: p('博迅一線認證工程師執行核心機櫃跳線、變更審計與高可用割接', '博迅一线认证工程师执行核心机柜跳线、变更审计与高可用割接', 'Certified Brocent field engineers executing core rack patching & change-controlled cutovers', '認定フィールドエンジニアによるコアラック配線・変更管理作業'),
-          cta: p('測算亞太工時券節省率 →', '测算亚太工时券节省率 →', 'Model Elastic Token ROI →', 'トークンROIを試算 →'),
+          consoleCode: p('02/04 · 受規管機構門禁與駐場交付', '02/04 · 受监管机构门禁与驻场交付', '02/04 · REGULATED ACCESS & FIELD DELIVERY', '02/04 · 入退室管理・オンサイト支援'),
+          poster: './assets/media/hero-02-access-lobby.webp',
+          caption: p('覆蓋全球 100+ 國家及地區的合規駐場工程與物理訪問控制實務', '覆盖全球 100+ 国家及地区的合规驻场工程与物理访问控制实务', 'On-site field engineering & physical access governance across 100+ countries and territories', '世界100以上の国・地域での現地エンジニア支援と物理アクセス統制'),
+          cta: p('工時券測算 →', '工时券测算 →', 'Token ROI →', 'ROI試算 →'),
           action: () => { selectHubChannel('tab-tools'); }
         },
         {
           code: '03',
-          tag: p('災備與治理制度', '灾备与治理制度', 'Backup & Policy', '災対・IT規程'),
+          tag: p('企業 IT 治理制度', '企业 IT 治理制度', 'IT Governance', 'IT管理規程'),
           metric: p('34 份治理制度', '34 份治理制度', '34 Policies', '34管理規程'),
-          consoleCode: p('實景 03/04 · 企業級不可變備份陣列與內控治理制度', '实景 03/04 · 企业级不可变备份阵列与内控治理制度', 'REEL 03/04 · IMMUTABLE BACKUP VAULT & IT GOVERNANCE', '映像 03/04 · 不変バックアップ基盤・IT統制規程'),
-          video: './assets/media/reel-03-backup-vault.mp4',
-          poster: './assets/media/reel-03-backup-vault-poster.webp',
-          caption: p('企業級儲存陣列、離線備份保險庫與覆蓋八大治理模組之 34 份標準 IT 政策', '企业级存储阵列、离线备份保险库与覆盖八大治理模块之 34 份标准 IT 政策', 'Enterprise storage vaults paired with 34 standardized IT governance, IAM, cloud & BCP policies', 'エンタープライズ保管基盤と8領域34本の標準IT管理ポリシー体系'),
-          cta: p('查閱 34 份 IT 治理制度 →', '查阅 34 份 IT 治理制度 →', 'Inspect 34 IT Policies →', '34件のIT管理規程 →'),
+          consoleCode: p('03/04 · 金融中心架構與 34 份 IT 政策', '03/04 · 金融中心架构与 34 份 IT 政策', '03/04 · FINANCIAL HUB & 34 IT POLICIES', '03/04 · 金融拠点・34件のIT規程'),
+          poster: './assets/media/hero-03-financial-tower.webp',
+          caption: p('對標 ISO 27001 / NIST CSF 2.0，覆蓋八大治理模組之 34 份標準 IT 政策', '对标 ISO 27001 / NIST CSF 2.0，覆盖八大治理模块之 34 份标准 IT 政策', '34 standardized IT governance, IAM, cloud, AI & BCP policies mapped to ISO 27001 / NIST CSF 2.0', 'ISO 27001 / NIST CSF 2.0 準拠の8領域34本の標準IT管理ポリシー体系'),
+          cta: p('34 份 IT 政策 →', '34 份 IT 政策 →', '34 IT Policies →', '34件の規程 →'),
           action: () => { selectHubChannel('tab-downloads'); selectLibraryTrack('it-policies'); }
         },
         {
           code: '04',
-          tag: p('辦公現場與研究', '办公现场与研究', 'Workplace & SOP', '職場運用・調査'),
+          tag: p('辦公現場與 SOP', '办公现场与 SOP', 'Workplace SOP', '職場運用・SOP'),
           metric: p('43 篇雙語 SOP', '43 篇双语 SOP', '43 IT SOPs', '43件SOP'),
-          consoleCode: p('實景 04/04 · 亞太跨國辦公現場無線勘測與員工 SOP', '实景 04/04 · 亚太跨国办公现场无线勘测与员工 SOP', 'REEL 04/04 · APAC WORKPLACE TELEMETRY & END-USER SOPS', '映像 04/04 · APACオフィス電波実測・社員向けSOP'),
-          video: './assets/media/reel-04-site-survey.mp4',
-          poster: './assets/media/reel-04-site-survey-poster.webp',
-          caption: p('亞太高管辦公室實景頻譜勘測、標準化桌面交付與 43 篇員工自助標準作業手冊', '亚太高管办公室实景频谱勘测、标准化桌面交付与 43 篇员工自助标准作业手册', 'On-site APAC office spectrum validation paired with 43 bilingual end-user IT operating manuals', 'APACオフィスでの電波実測検収と43本の社員向け標準IT操作マニュアル'),
-          cta: p('瀏覽 43 篇員工 IT 手冊 →', '浏览 43 篇员工 IT 手册 →', 'Explore 43 User SOPs →', '43件の利用マニュアル →'),
+          consoleCode: p('04/04 · 標準化辦公與 43 篇員工手冊', '04/04 · 标准化办公与 43 篇员工手册', '04/04 · WORKPLACE OPS & 43 USER SOPS', '04/04 · オフィス運用・43件のSOP'),
+          poster: './assets/media/hero-04-enterprise-office.webp',
+          caption: p('亞太標準化辦公交付與 43 篇員工自助標準作業手冊（含應急止損指南）', '亚太标准化办公交付与 43 篇员工自助标准作业手册（含应急止损指南）', 'Standardized enterprise workplace delivery paired with 43 end-user IT operating manuals', '標準化されたオフィス運用と43本の社員向けIT操作・初動対応マニュアル'),
+          cta: p('43 篇員工手冊 →', '43 篇员工手册 →', '43 User SOPs →', '43件の手順書 →'),
           action: () => { selectHubChannel('tab-downloads'); selectLibraryTrack('it-manuals'); }
         }
       ];
     }
 
     function scheduleNextReel() {
-      if (reelTimer) clearTimeout(reelTimer);
-      if (reelPaused || activeDocId) return;
-      reelTimer = setTimeout(() => {
-        const reels = getHeroReels(currentLang);
-        selectHeroReel((activeReelIdx + 1) % reels.length, false);
-      }, 7000);
+      if (reelTimer) {
+        clearTimeout(reelTimer);
+        reelTimer = null;
+      }
+    }
+
+    function updateHeroMediaOnly() {
+      const p = (tw, cn, en, ja) => currentLang === 'en' ? en : (currentLang === 'zh' ? cn : (currentLang === 'ja' ? ja : tw));
+      const reels = getHeroReels(currentLang);
+      const r = reels[activeReelIdx] || reels[0];
+      const codeEl = document.getElementById('reel-console-code');
+      if (codeEl) codeEl.textContent = r.consoleCode;
+      const badgeEl = document.getElementById('reel-photo-badge');
+      if (badgeEl) badgeEl.textContent = p('高清實景', '高清实景', 'HD PHOTO', '高精細');
+      const capEl = document.getElementById('reel-caption-text');
+      if (capEl) capEl.textContent = r.caption;
+      const ctaEl = document.getElementById('reel-context-cta');
+      if (ctaEl) ctaEl.textContent = r.cta;
+      const img = document.getElementById('hero-reel-img');
+      if (img) {
+        if (img.getAttribute('src') !== r.poster) img.src = r.poster;
+        img.alt = r.caption;
+      }
+      const strip = document.getElementById('reel-filmstrip');
+      if (strip) {
+        strip.innerHTML = reels.map((item, i) => {
+          const act = i === activeReelIdx;
+          return `
+            <button
+              type="button"
+              onclick="selectHeroReel(${i}, true)"
+              aria-pressed="${act ? 'true' : 'false'}"
+              class="relative text-left px-3 py-2.5 min-w-0 transition border-r border-t sm:border-t-0 border-white/10 last:border-r-0 ${act ? 'bg-[#121e36] text-white' : 'bg-[#070c17] text-slate-400 hover:text-slate-200 hover:bg-white/5'}"
+            >
+              <span class="absolute top-0 left-0 right-0 h-[2px] ${act ? 'bg-teal-400' : 'bg-transparent'}"></span>
+              <div class="flex items-center justify-between gap-1 text-[10px] font-mono min-w-0">
+                <span class="shrink-0 ${act ? 'text-teal-300 font-bold' : 'text-slate-500'}">${item.code}</span>
+                <span class="truncate ${act ? 'text-slate-300' : 'text-slate-500'}">${item.metric}</span>
+              </div>
+              <div class="text-[11.5px] font-semibold mt-0.5 truncate">${item.tag}</div>
+            </button>
+          `;
+        }).join('');
+      }
     }
 
     function selectHeroReel(idx, manual = true) {
       const reels = getHeroReels(currentLang);
       activeReelIdx = ((idx % reels.length) + reels.length) % reels.length;
-      if (manual) reelPaused = false;
-      renderMultimediaHero(true);
+      updateHeroMediaOnly();
     }
 
     function toggleReelPlayback() {
@@ -5942,64 +5956,9 @@
         `).join('');
       }
 
-      // 2. Video Reel Console Telemetry (when in Full Broadcast Mode)
-      const brLbl = document.getElementById('hero-briefing-lbl');
-      if (brLbl) brLbl.textContent = p('觀看亞太實景簡報', '观看亚太实景简报', 'Watch Field Briefing', '現場ブリーフィング再生');
-      const codeEl = document.getElementById('reel-console-code');
-      if (codeEl) codeEl.textContent = r.consoleCode;
-      const capEl = document.getElementById('reel-caption-text');
-      if (capEl) capEl.textContent = r.caption;
-      const ctaEl = document.getElementById('reel-context-cta');
-      if (ctaEl) ctaEl.textContent = r.cta;
-      const playIco = document.getElementById('reel-play-ico');
-      const playTxt = document.getElementById('reel-play-txt');
-      if (playIco) playIco.textContent = reelPaused ? '▶' : '⏸';
-      if (playTxt) playTxt.textContent = reelPaused ? p('已暫停', '已暂停', 'PAUSED', '一時停止') : p('播放中', '播放中', 'LIVE', '再生中');
-      const fullLbl = document.getElementById('reel-full-lbl');
-      if (fullLbl) fullLbl.textContent = p('有聲簡報', '有声简报', 'Briefing', '全画面');
-
-      const vid = document.getElementById('hero-reel-video');
-      if (vid) {
-        if (cfg.compact) {
-          vid.pause();
-        } else if (swapVideo || vid.getAttribute('data-reel-idx') !== String(activeReelIdx)) {
-          vid.setAttribute('data-reel-idx', String(activeReelIdx));
-          vid.poster = r.poster;
-          if (vid.getAttribute('src') !== r.video) {
-            vid.src = r.video;
-            vid.load();
-          }
-          if (!reelPaused) vid.play().catch(() => {});
-        } else if (!reelPaused && vid.paused) {
-          vid.play().catch(() => {});
-        }
-      }
-
-      const strip = document.getElementById('reel-filmstrip');
-      if (strip) {
-        strip.innerHTML = reels.map((item, i) => {
-          const act = i === activeReelIdx;
-          return `
-            <button
-              type="button"
-              onclick="selectHeroReel(${i}, true)"
-              aria-pressed="${act ? 'true' : 'false'}"
-              class="relative text-left px-3 py-2.5 transition border-r border-t sm:border-t-0 border-white/10 last:border-r-0 ${act ? 'bg-[#121e36] text-white' : 'bg-[#070c17] text-slate-400 hover:text-slate-200 hover:bg-white/5'}"
-            >
-              <span class="absolute top-0 left-0 right-0 h-[2.5px] bg-white/10 overflow-hidden">
-                ${act ? `<span class="block h-full w-full bg-teal-400 reel-progress-active ${reelPaused ? 'reel-progress-paused' : ''}"></span>` : ''}
-              </span>
-              <div class="flex items-center justify-between gap-1 text-[10px] font-mono">
-                <span class="${act ? 'text-teal-300 font-bold' : 'text-slate-500'}">${item.code}</span>
-                <span class="truncate ${act ? 'text-slate-300' : 'text-slate-500'}">${item.metric}</span>
-              </div>
-              <div class="text-[11.5px] font-semibold mt-0.5 truncate">${item.tag}</div>
-            </button>
-          `;
-        }).join('');
-      }
-      if (!cfg.compact) scheduleNextReel();
-      else if (reelTimer) clearTimeout(reelTimer);
+      // 2. HD Field Photography Showcase (clean stills; videos retired pending HD remaster)
+      updateHeroMediaOnly();
+      scheduleNextReel();
     }
 
     function openBriefingVideoModal() {
