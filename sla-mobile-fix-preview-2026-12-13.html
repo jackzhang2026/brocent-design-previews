@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brocent 手机端表格与 SLA 文案修复预览（2026-12-13）</title>
+  <style>
+    :root { --bg: #0b0d12; --card: #12161f; --border: #232a38; --text: #f3f5f8; --muted: #98a2b3; --blue: #2C64EC; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans TC", sans-serif; background: var(--bg); color: var(--text); padding: 28px 18px 64px; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    h1 { font-size: 24px; margin: 0 0 8px; }
+    .sub { color: var(--muted); font-size: 14px; line-height: 1.6; margin: 0 0 28px; }
+    .badge { display: inline-block; background: rgba(44,100,236,.16); color: #7aa3ff; border: 1px solid rgba(44,100,236,.35); padding: 3px 10px; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 24px; }
+    .card { background: var(--card); border: 1px solid var(--border); padding: 16px; }
+    .card h2 { font-size: 15px; margin: 0 0 6px; }
+    .card p { font-size: 13px; color: var(--muted); margin: 0 0 14px; line-height: 1.5; }
+    .card img { width: 100%; height: auto; display: block; border: 1px solid var(--border); }
+    .wide { grid-column: 1 / -1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">BROCENT · 移动端表格与文案修复实测（375px / 1440px）</div>
+    <h1>SLA 页面 &amp; Co-Managed IT 手机端修复预览</h1>
+    <p class="sub">
+      已修复：1）四语 <code>/sla</code> 页面在 375px 手机端切换为堆叠卡片（彻底消除“定义”列单字竖排与右侧截断）；2）优先级矩阵全 5 列完整适配 375px 屏宽，零横向滚动；3）修正繁/简中文机翻词条（“第一反应/决议/关键的/中型/例行公事/严肃的/令牌服务”）；4）同步修复全站巡检发现的 <code>/services/co-managed-it-apac</code> RACI 矩阵手机端挤压问题。
+    </p>
+    <div class="grid">
+      <div class="card">
+        <h2>1. /zh-tw/sla — 手机端 P1–P5 堆叠卡片（375px）</h2>
+        <p>清晰展示级别徽章、完整定义与 2×2 响应/解决指标，零挤压、零裁切。</p>
+        <img src="assets/sla-mobile-fix-2026-12-13/zh-tw-sla-mobile-cards.png" alt="zh-tw SLA mobile cards" />
+      </div>
+      <div class="card">
+        <h2>2. /zh-tw/sla — 手机端优先级矩阵（375px）</h2>
+        <p>影响范围 × 紧急程度全部 5 列一屏完整呈现，无需左右拖拽；术语已全部中文化。</p>
+        <img src="assets/sla-mobile-fix-2026-12-13/zh-tw-sla-mobile-matrix.png" alt="zh-tw SLA mobile matrix" />
+      </div>
+      <div class="card">
+        <h2>3. /zh-tw/services/co-managed-it-apac — 手机端 RACI 卡片（375px）</h2>
+        <p>全站巡检顺带发现的同源挤压表格，已同步改为手机端堆叠卡片（覆盖四语）。</p>
+        <img src="assets/sla-mobile-fix-2026-12-13/zh-tw-comanaged-mobile-raci.png" alt="Co-Managed IT mobile RACI" />
+      </div>
+      <div class="card wide">
+        <h2>4. /zh-tw/sla — 桌面端 6 列表格复测（1440px）</h2>
+        <p>桌面端保持 6 列完整表格与修正后的专业中文表头（首次回應 / 遠程支援 / 現場支援 / 解決時限）。</p>
+        <img src="assets/sla-mobile-fix-2026-12-13/zh-tw-sla-desktop-table.png" alt="zh-tw SLA desktop table" />
+      </div>
+    </div>
+  </div>
+</body>
+</html>
