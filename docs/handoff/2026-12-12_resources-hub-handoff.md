@@ -135,8 +135,9 @@
 - ✅ Plan A 完整同步到 PR #65 已完成（`e036b06` + `ebd4424`）。
 - ✅ M365 审计定价核对完成：生产 `ResourcesCommercialLoop.astro` 与 `ComplianceDocReaderPage.astro` 均单源读取 `M365_AUDIT_BANDS[0].list`（US\$450 起，4 档 450 / 990 / 1,800 / 2,900），与预览页完全一致。
 - ✅ GSC 长尾词 H1/title 优化已完成（`2d88e507`）：SFC Type 9 / 9號牌、MAS TRM 外判清单、MLPS 2.0 备案、CIS Microsoft 365 Benchmark、P1 事故定义与升级矩阵模板、Incident vs Service Request（10 页 × 4 语言 = 40 页）。
-- ✅ 全量 Playwright QA 验收已完成（2026-12-12 17:09 UTC：`astro check` 1,411 文件 0 错 0 警，Playwright **46/46 PASSED**）。
-- ⏳ 等用户补完日文等翻译后，再做最终发布验收与合并（**严禁未经批准推送/合并 `master`**）。
+- ✅ 日文合规文库策略已落位（用户裁决 2026-12-12）：本次发布**不出合规文库日文全文版**，保留 `/ja` 概要导读页，并在 4 类日文入口（`/ja/resources` 下载区、`/ja/resources/compliance-library` 总览、法域页、单篇阅读器）展示统一提示条 `ComplianceJaNoticeBanner`（「日本語版全文は現在未公開です」+ 一键跳转英文/中文版）；Playwright 8/8 + `astro check` 1,412 文件 0 错 0 警通过。
+- ✅ 全量 Playwright QA 验收已完成（2026-12-12 17:09 UTC + 2026-12-13 02:09 UTC：46/46 + 8/8 PASSED）。
+- ⏳ 等待你确认是否放行最终合并与发布（**严禁未经批准推送/合并 `master`**）。
 
 ## 10. QA 脚本（在上一个对话的 scratch 目录中，新对话可能需要重建）
 
