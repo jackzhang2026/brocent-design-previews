@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>博迅 9 大核心置顶菜单页图文改造预览（2026-12-13 本地验收版）</title>
+  <style>
+    :root { --bg:#faf8f4; --card:#ffffff; --ink:#0b1426; --muted:#475569; --line:#e2e8f0; --teal:#0f766e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; }
+    header { background: #0b1426; color: #fff; padding: 36px 20px; border-bottom: 1px solid #1e293b; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .badge { display: inline-block; font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #5eead4; border: 1px solid rgba(94,234,212,.35); padding: 4px 10px; border-radius: 4px; }
+    h1 { margin: 12px 0 8px; font-size: clamp(22px, 4vw, 34px); line-height: 1.2; }
+    .sub { margin: 0; color: #cbd5e1; font-size: 14px; max-width: 720px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; font-size: 12px; color: #e2e8f0; }
+    .stats span { background: rgba(255,255,255,.08); padding: 6px 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,.12); }
+    main { padding: 32px 20px 64px; }
+    .grid { display: grid; gap: 28px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(11,20,38,.04); }
+    .card-head { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .card-num { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: .08em; }
+    .card-title { font-size: 17px; font-weight: 700; margin: 2px 0 0; }
+    .card-route { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+    .card-img { display: block; width: 100%; height: auto; background: #f1f5f9; }
+    .card-foot { padding: 12px 20px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); background: #fcfcfd; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="badge">BROCENT PRE-DEPLOY VISUAL REVIEW · 2026-12-13</span>
+      <h1>9 大核心置顶菜单页图文改造与 P0 对比度修复预览</h1>
+      <p class="sub">本页展示本地静态构建（尚未推送至 master、未消耗 Vercel 部署配额）的真实 Playwright 1440px 渲染截图。覆盖全部 4 语种共 34 个页面，统一采用零角标遮挡照片、图下高对比信息条与深/浅色双模适配。</p>
+      <div class="stats">
+        <span>9/9 页面 3/3 实景图加载正常</span>
+        <span>桌面 &amp; 375px 手机溢出 = 0px</span>
+        <span>ResourcesHubHero 按钮对比度 19.6:1</span>
+        <span>本地 5 重发版门禁 0 失败</span>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="grid">
+      <article class="card">
+        <div class="card-head">
+          <div><div class="card-num">01 / 09 · 覆盖 EN / ZH / ZH-TW / JA</div><h2 class="card-title">服务总览（Services Overview）</h2></div>
+          <span class="card-route">/zh/services/</span>
+        </div>
+        <img class="card-img" src="./assets/previews-2026-12-13/01-services.png" alt="服务总览实景图带" loading="eager" />
+        <div class="card-foot">首屏下方新增 3 列实景图带：多语种亚太服务台、企业级机房理线与核心网络、不可变备份与勒索应急防护。</div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div><div class="card-num">02 / 09 · 覆盖 EN / ZH / ZH-TW / JA</div><h2 class="card-title">管理型 IT 主页（Managed Services）</h2></div>
+          <span class="card-route">/zh/services/managed-services/</span>
+        </div>
+        <img class="card-img" src="./assets/previews-2026-12-13/02-managed-services.png" alt="管理型 IT 实景图带" loading="lazy" />
+        <div class="card-foot">新增日常交付实景图带，并同步修复深色卡片内 <code>Your in-house cost</code> 小标题对比度。</div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div><div class="card-num">03 / 09 · 覆盖 EN / ZH / ZH-TW</div><h2 class="card-title">网络安全主页（Cybersecurity）</h2></div>
+          <span class="card-route">/zh/services/cybersecurity/</span>
+        </div>
+        <img class="card-img" src="./assets/previews-2026-12-13/03-cybersecurity.png" alt="网络安全实景图带" loading="lazy" />
+        <div class="card-foot">新增纵深防御实景图带（防篡改备份、7×24 EDR/MDR、CIS 审计证据链），并修复深色卡片 <code>Real client result</code> 对比度。</div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div><div class="card-num">04 / 09 · 覆盖 EN / ZH / ZH-TW / JA</div><h2 class="card-title">香港本地落地页（Hong Kong · 严格香港用语）</h2></div>
+          <span class="card-route">/zh-tw/hong-kong/</span>
+        </div>
+        <img class="card-img" src="./assets/previews-2026-12-13/04-hong-kong.png" alt="香港本地落地页实景图带" loading="lazy" />
+        <div class="card-foot">新增香港本地工程交付实景图带（中环/九龙商业区、SFC 持牌金融与家办、机房与数据中心远端协助），繁中 100% 香港用语。</div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div><div class="card-num">05 / 09 · 覆盖 EN / ZH / ZH-TW / JA</div><h2 class="card-title">亚太跨国拓展页（Expand to Asia）</h2></div>
+          <span class="card-route">/zh/expand-to-asia/</span>
+        </div>
+        <img class="card-img" src="./assets/previews-2026-12-13/05-expand-to-asia.png" alt="亚太拓展实景图带" loading="lazy" />
+        <div class="card-foot">新增亚太 14 地布局、中国跨境 PIPL/等保 2.0 合规互联与新址拎包开业实景图带。</div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div><div class="card-num">06 / 09 · 覆盖 EN / ZH / ZH-TW / JA</div><h2 class="card-title">公司简介（About Brocent）</h2></div>
+          <span class="card-route">/zh/about/</span>
+        </div>
+        <img class="card-img" src="./assets/previews-2026-12-13/06-about.png" alt="公司简介实景图带" loading="lazy" />
+        <div class="card-foot">新增博迅工程文化、亚太 14 市场覆盖与 Ekahau 实测诊断实景图带。</div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div><div class="card-num">07 / 09 · 覆盖 EN / ZH / ZH-TW / JA</div><h2 class="card-title">AI 支持与治理（AI Support）</h2></div>
+          <span class="card-route">/zh/services/ai-support/</span>
+        </div>
+        <img class="card-img" src="./assets/previews-2026-12-13/07-ai-support.png" alt="AI 支持与治理实景图带" loading="lazy" />
+        <div class="card-foot">新增企业级 AI 治理实景图带（零信任权限收口、DLP 与合规边界、AI 使用规范赋能），并补齐首屏 CTA 深色模式高对比样式。</div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div><div class="card-num">08 / 09 · 覆盖 EN / ZH / ZH-TW</div><h2 class="card-title">专职驻场工程师（Full-Time Onsite IT）</h2></div>
+          <span class="card-route">/zh/services/full-time-onsite-it-support-services/</span>
+        </div>
+        <img class="card-img" src="./assets/previews-2026-12-13/08-onsite-staff.png" alt="专职驻场工程师实景图带" loading="lazy" />
+        <div class="card-foot">新增专职/半职驻场派驻、休假自动替补交接与写字楼/仓库/实验室全场景实景图带。</div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div><div class="card-num">09 / 09 · 覆盖 EN / ZH / ZH-TW / JA</div><h2 class="card-title">SLA 服务级别承诺（SLA）</h2></div>
+          <span class="card-route">/zh/sla/</span>
+        </div>
+        <img class="card-img" src="./assets/previews-2026-12-13/09-sla.png" alt="SLA 服务级别实景图带" loading="lazy" />
+        <div class="card-foot">新增 P1/P2 严重故障升级、7×24 核心监控与月度工单 SLA 达标率实证月报实景图带。</div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
