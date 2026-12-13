@@ -136,9 +136,12 @@
 - ✅ M365 审计定价核对完成：生产 `ResourcesCommercialLoop.astro` 与 `ComplianceDocReaderPage.astro` 均单源读取 `M365_AUDIT_BANDS[0].list`（US\$450 起，4 档 450 / 990 / 1,800 / 2,900），与预览页完全一致。
 - ✅ GSC 长尾词 H1/title 优化已完成（`2d88e507`）：SFC Type 9 / 9號牌、MAS TRM 外判清单、MLPS 2.0 备案、CIS Microsoft 365 Benchmark、P1 事故定义与升级矩阵模板、Incident vs Service Request（10 页 × 4 语言 = 40 页）。
 - ✅ 日文合规文库策略已落位（用户裁决 2026-12-12）：本次发布**不出合规文库日文全文版**，保留 `/ja` 概要导读页，并在 4 类日文入口（`/ja/resources` 下载区、`/ja/resources/compliance-library` 总览、法域页、单篇阅读器）展示统一提示条 `ComplianceJaNoticeBanner`（「日本語版全文は現在未公開です」+ 一键跳转英文/中文版）；Playwright 8/8 + `astro check` 1,412 文件 0 错 0 警通过。
-- ✅ 首屏手机端裁切修复与粗糙视频撤下（用户裁决 2026-12-12）：预览页与生产站 `ResourcesHubHero.astro` 均已补齐 `min-w-0` 与单行锁定高度、停止自动轮播跳动、撤下低码率带模糊块的旧视频，改用 4 张无模糊块且无重复的高清实景静态图（`cloud-backup-vault.webp`、`law-firms-hero.webp`、`financial-services-hero-1200.webp`、`professional-services-hero-1200.webp`）；逐元素右缘检测 `max_clip=0px`、4 槽切换跳动 `0.0px`（9/9 通过）；高清视频后续另立独立任务按 `brocent-video` V2.1 重做。
-- ✅ 全量 Playwright QA 验收已完成（46/46 + 8/8 + 9/9 PASSED）。
-- ⏳ 等待你确认是否放行最终合并与发布（**严禁未经批准推送/合并 `master`**）。
+- ✅ 首屏手机端裁切修复与粗糙视频撤下（用户裁决 2026-12-12）：预览页与生产站 `ResourcesHubHero.astro` 均已补齐 `min-w-0` 与单行锁定高度、停止自动轮播跳动、撤下低码率带模糊块的旧视频，改用 4 张无模糊块且无重复的高清实景静态图；逐元素右缘检测 `max_clip=0px`、4 槽切换跳动 `0.0px`（9/9 通过）。
+- ✅ 内链门禁全绿：`page-family-links.mjs --check` 由 26 项既有失败清零至 **`0 failure(s)`**（`bd81e535`）。
+- ✅ **2026-12-13 全套正式发布已完成（用户批准）**：
+  - Sanity：`docs/seo-geo/reports/sanity-backups/release-2026-12-13-backup.json` 已备份；58 篇就绪草稿已发布（16 篇 2027 新文 + 42 篇刷新，5 篇 `zh-tw` 同步清理）；83 篇存量已发布 `zh-tw` 香港用语全部清理归零；线上已发布 **1,770 篇**，24 篇未发布草稿（8 篇缺封面图 + 16 篇历史搁置）保持不动。
+  - 生产合并：以 `Brocent Dev <jack.zhang@brocent.com>` 身份记录 `docs/build-ledger.json` 并 `--no-ff` 合并 PR #65 至 `master`（`11da9817`），触发单次 Vercel 生产构建。
+- 后续独立待办：① 在 `manage.sanity.io` 轮换本轮对话中发送过的 Sanity Token；② 为 8 篇缺封面图新草稿补图后再发；③ 高清首屏视频按 `brocent-video` V2.1 规范另立专项制作。
 
 ## 10. QA 脚本（在上一个对话的 scratch 目录中，新对话可能需要重建）
 
