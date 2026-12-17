@@ -80,6 +80,9 @@
       <button onclick="switchTab('tab-rules', this)" class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 border border-zinc-300 bg-white hover:bg-zinc-100 transition">
         5. “去AI味”十条改稿军规与发版节奏
       </button>
+      <button onclick="switchTab('tab-audit', this)" class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 border border-teal-700 bg-teal-50 text-teal-950 hover:bg-teal-100 transition">
+        6. 二次查漏补缺 &amp; 15篇抽样复核（12/12 PASS）
+      </button>
     </nav>
 
     <!-- TAB 1: MASTER SCREENING & UPGRADE BATTLE PLAN -->
@@ -940,6 +943,109 @@
             <strong>Step 2（分批推进 Batch 3 Top 12）</strong>：完成 Batch 3 其余高潜文章草稿深耕与交叉核验。<br/>
             <strong>Step 3（单次生产发布窗口）</strong>：待 <code>2026-12-13</code> 密集构建滑出 7 天滚动窗口（<code>12-20</code> 预算重置后，或您指定的统一窗口），运行 <code>node scripts/release-preflight.mjs</code> 100% 对账 → <strong>先原子提升 Sanity 草稿并回查 0 跨语种错误 → 单次推送 <code>master</code> 静态构建 → 线上 HTTP 200 抽检 → 立即推送 Bing IndexNow</strong>。
           </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: SECOND-PASS GAP AUDIT & 15-DRAFT STRATIFIED SAMPLE REPORT -->
+    <section id="tab-audit" class="tab-panel hidden space-y-6">
+      <div class="bg-white border-2 border-zinc-900 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
+          <div>
+            <span class="text-xs font-mono font-bold text-teal-800 uppercase">SECOND-PASS ADVERSARIAL AUDIT · 2026-12-17 全量二次查漏补缺与分层抽样</span>
+            <h2 class="text-lg font-bold text-zinc-950 mt-1">156 篇 Sanity 草稿二次对抗式巡检修复清单 &amp; 15 篇四语分层抽样实测表</h2>
+          </div>
+          <span class="text-xs font-mono font-bold px-3 py-1 bg-emerald-900 text-white">12 / 12 GATES PASSED · 0 DEFECTS</span>
+        </div>
+
+        <!-- 7 Concrete Defects Caught & Fixed -->
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold text-zinc-950">一、 二次对抗式路由 / 代码级 AST 巡检查出并已 100% 修复的 7 类真实缺陷</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border border-zinc-300">
+              <thead class="bg-zinc-900 text-white text-left">
+                <tr>
+                  <th class="p-2.5 border-r border-zinc-700 w-36">缺陷类别</th>
+                  <th class="p-2.5 border-r border-zinc-700">查出问题详情（对照 <code>origin/master</code> 真实路由与治理红线）</th>
+                  <th class="p-2.5 w-52">草稿层修复结果</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200">
+                <tr>
+                  <td class="p-2.5 font-semibold text-rose-900 bg-rose-50/50">1. 真实 404 内链（3 处）</td>
+                  <td class="p-2.5"><code>icp-licensing-china-foreign-enterprises</code>（<code>en / zh-tw / ja</code>）首轮写入了设计预览稿路径 <code>/services/apac-web-development</code>，而线上 <code>services/[slug].astro</code> 真实路由为 <code>/services/web-development</code>。</td>
+                  <td class="p-2.5 font-mono text-emerald-800">3 处全部修正为 /{locale}/services/web-development（404 = 0）</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-rose-900 bg-rose-50/50">2. 301 重定向内链跳数（74 处）</td>
+                  <td class="p-2.5">对照 <code>vercel.json</code> 非域名条件重定向表，清单 C 与历史正文中存在指向 <code>/managed-it-support</code>（301 至各语种首页）、<code>/pricing/token-service</code>（301 至 <code>/pricing/dispatch-rates</code>）、<code>/services/managed-it-security-services</code> 及 <code>/zh/blog/posts/what-is-sla-it-support</code> 的单跳链接。</td>
+                  <td class="p-2.5 font-mono text-emerald-800">全部改写为直达 HTTP 200 规范路径（301 内链 = 0）</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-rose-900 bg-rose-50/50">3. 跨语种未加前缀内链（51 处）</td>
+                  <td class="p-2.5"><code>post-hkdc-relocation-{zh,zhtw,ja}</code>、<code>it-hardware-maintenance-services-asia-zhtw</code>、<code>wifi-site-survey-services-asia-{zh,zhtw,ja}</code> 等存量多语种正文残留未带 <code>/zh</code>、<code>/zh-tw</code>、<code>/ja</code> 前缀的英文内链。</td>
+                  <td class="p-2.5 font-mono text-emerald-800">逐条校验目标语种页面存在后补齐本地化前缀（跨语种漏前缀 = 0）</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-rose-900 bg-rose-50/50">4. 公众号尾巴与客户品牌/人名残留（19 篇）</td>
+                  <td class="p-2.5">清单 C 早期导入的零内链老文中查出 28 个 <code>———//联络我们//——— 作者：山见（英文机翻 Yamazumi）</code> 署名块、<code>hong-kong-broadband</code> 个人号“留言区告诉我”尾巴、机翻错词 <code>hardware gas pedals</code>（硬件加速器），以及未脱敏的 <code>Paya Lebar 壳牌/蜆殼/Shell 加油站</code> 与人名 <code>Jasmine</code>。</td>
+                  <td class="p-2.5 font-mono text-emerald-800">剥离全部 28 个署名/留言块，完成能源站点与欧洲品牌总监全面脱敏，并为 3 篇“四小时响应”补齐 Direct Answer + FAQ</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-amber-900 bg-amber-50/50">5. 违反 2026-10-08 实时价格铁律（8 篇）</td>
+                  <td class="p-2.5"><code>how-much-does-it-support-cost-hong-kong-{en,zh,zhtw}</code>、<code>it-support-services-singapore-pricing-sla-providers-2026-{en,zh,zhtw}</code> 及 2 篇香港搬迁文正文中，虽已挂载 <code>managedItPricing</code> 组件，但旧段落仍手写了 <code>HK$195/295/430</code>、<code>S$100/150/220</code> 等按用户月费死数字。</td>
+                  <td class="p-2.5 font-mono text-emerald-800">保留实时组件，正文中全部改写为引用上方实时价格表及 1.2× 灵活月付系数（硬编码月费 = 0）</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-amber-900 bg-amber-50/50">6. 日文 <code>FAQPage</code> Schema 标题抢占（2 篇）</td>
+                  <td class="p-2.5">复刻线上 <code>faqSchema.ts</code> 正则（<code>/faq|...|よくある質問|質問/i</code>）模拟发现：<code>backup-software-...-ja</code> 与 <code>service-request-vs-incident-ja</code> 前文普通 <code>H2</code> 含“5つの質問 / 3つの判断質問”，导致抽取器提前命中并返回 <code>null</code>。</td>
+                  <td class="p-2.5 font-mono text-emerald-800">将前文非 FAQ 副标题改为“確認すべき5項目 / 3つの判断基準”，8 条与 5 条 FAQ JSON-LD 正常触发</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 font-semibold text-amber-900 bg-amber-50/50">7. M365 白皮书繁体版 124 段对齐与港式词库收口</td>
+                  <td class="p-2.5">兑现 <code>2026-12-11-plan.md</code> 与本次 C2 承诺：<code>brocent-m365-3hour-incident-whitepaper-zh-tw</code> 原仅有 51 段节选（简中 124 段）；另查出少量存量 <code>zh-tw</code> 表格含 <code>伺服器 / 雲端運算 / RFMC</code> 及 16 篇英文 <code>seoTitle / metaDescription</code> 超长。</td>
+                  <td class="p-2.5 font-mono text-emerald-800">按官方 s2t+港式 IT 词表完整对齐至 124 段（含 /zh-tw 内链转换），台湾词/RFMC/超长 Meta 全部清零</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 15-Draft Stratified Sample Table -->
+        <div class="space-y-3 pt-2">
+          <h3 class="text-sm font-bold text-zinc-950">二、 15 篇四语分层抽样实测核验表（覆盖 A / Lost / Batch 3 / C 四大队列 × EN / ZH / ZH-TW / JA）</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border border-zinc-300">
+              <thead class="bg-zinc-100 text-zinc-900 text-left border-b border-zinc-300">
+                <tr>
+                  <th class="p-2 border-r border-zinc-200">分层队列</th>
+                  <th class="p-2 border-r border-zinc-200">Sanity 草稿 ID（语种）</th>
+                  <th class="p-2 border-r border-zinc-200">块数</th>
+                  <th class="p-2 border-r border-zinc-200">首屏 Direct Answer</th>
+                  <th class="p-2 border-r border-zinc-200"><code>FAQPage</code> 抽取数</th>
+                  <th class="p-2 border-r border-zinc-200">Meta 长度</th>
+                  <th class="p-2">抽样复核结论</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-200 font-mono text-[11px]">
+                <tr><td class="p-2 font-sans">A 全量重写</td><td class="p-2">mas-trm-checklist-...-en [en]</td><td class="p-2">42</td><td class="p-2 text-emerald-800">PASS</td><td class="p-2 text-emerald-800">5 Q&amp;As</td><td class="p-2">55 / 153</td><td class="p-2 font-sans text-zinc-700">Notice 644/655 时限、2026-06-15 家办豁免、0 写手日志泄露</td></tr>
+                <tr><td class="p-2 font-sans">A 全量重写</td><td class="p-2">db400942... (SFC 9号牌) [zh-tw]</td><td class="p-2">29</td><td class="p-2 text-emerald-800">PASS</td><td class="p-2 text-emerald-800">5 Q&amp;As</td><td class="p-2">38 / 83</td><td class="p-2 font-sans text-zinc-700">纯正港式金融 IT 术语、WINGS 四支柱、实时 HKD 价格块 + HK$38,000 定制包</td></tr>
+                <tr><td class="p-2 font-sans">A 全量重写</td><td class="p-2">managed-vs-co-managed-...-ja [ja]</td><td class="p-2">15</td><td class="p-2 text-emerald-800">PASS</td><td class="p-2 text-emerald-800">2 Q&amp;As</td><td class="p-2">39 / 107</td><td class="p-2 font-sans text-zinc-700">自然商务敬语、RACI 边界清晰、中国法人增值税发票与 /ja 内链完整</td></tr>
+                <tr><td class="p-2 font-sans">A 去故事重写</td><td class="p-2">cloud-backup-singapore-...-zh [zh]</td><td class="p-2">13</td><td class="p-2 text-emerald-800">PASS</td><td class="p-2 text-emerald-800">2 Q&amp;As</td><td class="p-2">37 / 71</td><td class="p-2 font-sans text-zinc-700">彻底剥离虚构故事，落地 3-2-1-1-0 Object Lock 与 PDPA Part 6A</td></tr>
+                <tr><td class="p-2 font-sans">Lost 外科加固</td><td class="p-2">post-hkdc-relocation-zhtw [zh-tw]</td><td class="p-2">105</td><td class="p-2 text-emerald-800">PASS</td><td class="p-2 text-emerald-800">8 Q&amp;As</td><td class="p-2">34 / 65</td><td class="p-2 font-sans text-zinc-700">将军澳/葵涌机房实务已注入；历史遗留英文内链已全部补齐 <code>/zh-tw</code> 前缀</td></tr>
+                <tr><td class="p-2 font-sans">Lost 外科加固</td><td class="p-2">wifi-site-survey-services-asia-en [en]</td><td class="p-2">99</td><td class="p-2 text-emerald-800">PASS (二次补齐)</td><td class="p-2 text-emerald-800">9 Q&amp;As</td><td class="p-2">58 / 154</td><td class="p-2 font-sans text-zinc-700">二次巡检补齐首屏 <code>blockquote</code>，metaDescription 压至 154 字符</td></tr>
+                <tr><td class="p-2 font-sans">Lost 外科加固</td><td class="p-2">microsoft-365-migration-malaysia-...-zh [zh]</td><td class="p-2">85</td><td class="p-2 text-emerald-800">PASS</td><td class="p-2 text-emerald-800">7 Q&amp;As</td><td class="p-2">30 / 87</td><td class="p-2 font-sans text-zinc-700">并购双租户共存路由、MX TTL 切换与马来西亚 PDPA 核查完整</td></tr>
+                <tr><td class="p-2 font-sans">Batch 3 升级</td><td class="p-2">1f2c37c6... (China ICP) [en]</td><td class="p-2">102</td><td class="p-2 text-emerald-800">PASS</td><td class="p-2 text-emerald-800">12 Q&amp;As</td><td class="p-2">58 / 146</td><td class="p-2 font-sans text-zinc-700">二次巡检将 <code>/services/apac-web-development</code> 修正为 <code>/services/web-development</code></td></tr>
+                <tr><td class="p-2 font-sans">Batch 3 升级</td><td class="p-2">e961afb7... (香港商业宽带) [zh]</td><td class="p-2">74</td><td class="p-2 text-emerald-800">PASS</td><td class="p-2 text-emerald-800">3 Q&amp;As</td><td class="p-2">30 / 80</td><td class="p-2 font-sans text-zinc-700">替换“老司机”标题，二次巡检彻底清除文末“留言区告诉我/欢迎关注”自媒体尾巴</td></tr>
+                <tr><td class="p-2 font-sans">Batch 3 升级</td><td class="p-2">m365-external-email-forwarding-...-zhtw [zh-tw]</td><td class="p-2">63</td><td class="p-2 text-emerald-800">PASS</td><td class="p-2 text-emerald-800">6 Q&amp;As</td><td class="p-2">26 / 92</td><td class="p-2 font-sans text-zinc-700">PowerShell 参数、CIS L1 基线与 US$450 M365 审计入口完整</td></tr>
+                <tr><td class="p-2 font-sans">Batch 3 升级</td><td class="p-2">claude-email-phishing-detection-ja [ja]</td><td class="p-2">58</td><td class="p-2 text-emerald-800">PASS</td><td class="p-2 text-emerald-800">6 Q&amp;As</td><td class="p-2">35 / 82</td><td class="p-2 font-sans text-zinc-700">60 处破折号清零，SOC 分诊自动化边界与日文合规内链准确</td></tr>
+                <tr><td class="p-2 font-sans">C 零内链老文</td><td class="p-2">1118dd1c... (四小时现场响应) [zh]</td><td class="p-2">29</td><td class="p-2 text-emerald-800">PASS (二次补齐)</td><td class="p-2 text-emerald-800">2 Q&amp;As (二次补齐)</td><td class="p-2">25 / 74</td><td class="p-2 font-sans text-zinc-700">二次巡检清除“山见”公众号尾巴、脱敏“壳牌/Jasmine”、消除套话并补齐 FAQ</td></tr>
+                <tr><td class="p-2 font-sans">C 2026成本反向链</td><td class="p-2">how-much-does-it-support-cost-hk-zhtw [zh-tw]</td><td class="p-2">119</td><td class="p-2 text-emerald-800">PASS</td><td class="p-2 text-emerald-800">8 Q&amp;As</td><td class="p-2">31 / 84</td><td class="p-2 font-sans text-zinc-700">二次巡检清除正文 9 处硬编码 HK$195/295/430，统一指向内嵌实时价格表与 2027 指南</td></tr>
+                <tr><td class="p-2 font-sans">C 术语精准消歧</td><td class="p-2">china-data-center-regions-...-zh [zh]</td><td class="p-2">59</td><td class="p-2 text-emerald-800">PASS</td><td class="p-2 text-emerald-800">7 Q&amp;As</td><td class="p-2">19 / 75</td><td class="p-2 font-sans text-zinc-700">“日常IT托管/企业级托管服务商”精准消歧为“日常机房托管/机房托管服务商”</td></tr>
+                <tr><td class="p-2 font-sans">C2 白皮书对齐</td><td class="p-2">brocent-m365-3hour-...-whitepaper-zh-tw [zh-tw]</td><td class="p-2 font-bold text-emerald-800">124 (51→124)</td><td class="p-2 text-emerald-800">PASS</td><td class="p-2 text-zinc-500">Whitepaper (冻结)</td><td class="p-2">29 / 73</td><td class="p-2 font-sans text-zinc-700">由 51 段节选完整升级为与简中 1:1 对齐的 124 段纯正港式繁体版，/zh-tw 内链全通</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
