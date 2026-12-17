@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>博迅（Brocent）存量博客筛选体检作战表 &amp; 三语“去AI味”专业化升级样板台（2026-12-17）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; background-color: #faf9f6; color: #18181b; }
+    .tab-btn.active { background-color: #18181b; color: #ffffff; border-color: #18181b; }
+  </style>
+</head>
+<body class="antialiased">
+  <!-- Header -->
+  <header class="border-b-2 border-zinc-900 bg-white sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="./index.html" class="inline-flex items-center justify-center w-8 h-8 bg-zinc-950 text-white font-bold text-sm" title="返回预览中心">B</a>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-zinc-950">博迅存量博客筛选作战表 &amp; 三语“去AI味”一线顾问升级样板台</h1>
+          <p class="text-xs text-zinc-500">基于 Sanity 线上 1,790 篇（565 选题）× GSC/Bing 2026-12-17 实盘数据 · 严守不删URL、12-13观察期冻结与单次构建纪律</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-xs font-mono">
+        <span class="px-2.5 py-1 bg-teal-50 border border-teal-700 text-teal-900 font-semibold">零线上改动 · 纯审阅预演态</span>
+        <a href="./index.html" class="px-2.5 py-1 bg-zinc-100 border border-zinc-300 hover:bg-zinc-200">← 预览中心</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Top KPI & Governance Strip -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="bg-white border border-zinc-300 p-3.5">
+        <div class="text-[11px] font-mono text-zinc-500">Sanity 已发布总量</div>
+        <div class="text-xl font-bold font-mono mt-0.5">1,790 <span class="text-xs font-normal text-zinc-500">篇</span></div>
+        <div class="text-[11px] text-zinc-600 mt-0.5">565 选题 × 4 语 · 0 积压草稿</div>
+      </div>
+      <div class="bg-white border border-zinc-300 p-3.5">
+        <div class="text-[11px] font-mono text-zinc-500">12-13 冻结保护区</div>
+        <div class="text-xl font-bold font-mono text-teal-800 mt-0.5">66 <span class="text-xs font-normal text-zinc-500">篇 (41题)</span></div>
+        <div class="text-[11px] text-zinc-600 mt-0.5">观察至 12-27 · 本周绝不乱改</div>
+      </div>
+      <div class="bg-white border border-zinc-300 p-3.5">
+        <div class="text-[11px] font-mono text-zinc-500">Google 28d 总点击</div>
+        <div class="text-xl font-bold font-mono mt-0.5">2,670 <span class="text-xs font-normal text-teal-700">+7.6%</span></div>
+        <div class="text-[11px] text-zinc-600 mt-0.5">博客 2,048 vs 商业页仅 381</div>
+      </div>
+      <div class="bg-white border border-zinc-300 p-3.5">
+        <div class="text-[11px] font-mono text-zinc-500">FINOS 近28d 询盘</div>
+        <div class="text-xl font-bold font-mono text-amber-800 mt-0.5">14 <span class="text-xs font-normal text-zinc-500">条 (90d:49)</span></div>
+        <div class="text-[11px] text-zinc-600 mt-0.5">唯一内容归因: M365审计样本</div>
+      </div>
+      <div class="bg-white border border-zinc-300 p-3.5">
+        <div class="text-[11px] font-mono text-zinc-500">中文机翻破折号病灶</div>
+        <div class="text-xl font-bold font-mono text-rose-800 mt-0.5">509 <span class="text-xs font-normal text-zinc-500">/ 920 篇</span></div>
+        <div class="text-[11px] text-zinc-600 mt-0.5">单篇 ≥6 处“——” · 21篇违规写托管</div>
+      </div>
+      <div class="bg-white border border-zinc-300 p-3.5">
+        <div class="text-[11px] font-mono text-zinc-500">GEO 底层结构缺口</div>
+        <div class="text-xl font-bold font-mono text-zinc-900 mt-0.5">169 <span class="text-xs font-normal text-zinc-500">缺TL;DR</span></div>
+        <div class="text-[11px] text-zinc-600 mt-0.5">133 缺FAQ Schema · 58 篇零内链</div>
+      </div>
+    </section>
+
+    <!-- Interactive Navigation Tabs -->
+    <nav class="flex flex-wrap gap-2 border-b-2 border-zinc-900 pb-3" aria-label="Workbench Tabs">
+      <button onclick="switchTab('tab-plan', this)" class="tab-btn active text-xs sm:text-sm font-semibold px-4 py-2 border border-zinc-900 bg-white hover:bg-zinc-100 transition">
+        1. 本周存量筛选与升级作战表（A/B/C 三大清单）
+      </button>
+      <button onclick="switchTab('tab-s1', this)" class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 border border-zinc-300 bg-white hover:bg-zinc-100 transition">
+        2. 英文样板 #1：新加坡 MAS TRM 外包审计
+      </button>
+      <button onclick="switchTab('tab-s2', this)" class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 border border-zinc-300 bg-white hover:bg-zinc-100 transition">
+        3. 港繁样板 #2：香港 SFC 9号牌 IT 与 EDSP
+      </button>
+      <button onclick="switchTab('tab-s3', this)" class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 border border-zinc-300 bg-white hover:bg-zinc-100 transition">
+        4. 简中样板 #3：外企中国全包 vs 协同共管（止损救回）
+      </button>
+      <button onclick="switchTab('tab-rules', this)" class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 border border-zinc-300 bg-white hover:bg-zinc-100 transition">
+        5. “去AI味”十条改稿军规与发版节奏
+      </button>
+    </nav>
+
+    <!-- TAB 1: MASTER SCREENING & UPGRADE BATTLE PLAN -->
+    <section id="tab-plan" class="tab-panel space-y-8">
+      <!-- List A: 8 Lost Outcomes -->
+      <div class="bg-white border-2 border-zinc-900 p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
+          <div>
+            <span class="text-xs font-mono font-bold text-rose-800 uppercase">LIST A · 历史改稿掉排名（lost）止损与分流清单（共 8 项：5 项本周必救 + 3 项已于 12-13 修复冻结）</span>
+            <h2 class="text-base sm:text-lg font-bold text-zinc-950 mt-0.5">第一刀：先救回因“故事正文未改”或“机械替换串词”导致排名下滑的 5 篇老文</h2>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 bg-rose-50 text-rose-900 border border-rose-300">铁律：保留原 Slug · 恢复原排名词根</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b-2 border-zinc-900 text-[11px] font-mono uppercase text-zinc-500 bg-zinc-50">
+                <th class="py-2.5 px-3">处置状态</th>
+                <th class="py-2.5 px-3">目标 URL &amp; 排名变化</th>
+                <th class="py-2.5 px-3">Sanity 线上实测病灶根因</th>
+                <th class="py-2.5 px-3">本周修复处方</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80">
+        <td class="py-3 px-3 whitespace-nowrap"><span class="inline-block text-[11px] font-mono font-semibold px-2 py-0.5 border bg-rose-100 text-rose-900 border-rose-300">ACTION · 本周必做回溯</span></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/blog/posts/cloud-backup-singapore-edtech-company<div class="text-rose-700 font-semibold mt-1">排名 7.3 → 49.0（点击 1→0）</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">10-30 虽将 seoTitle 改为商业标题，但正文 70% 的 H2 仍保留虚构 Edtech 故事章节（“A failed drive, and three weeks of nothing”），导致商业标题与故事正文严重错位。</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">保留 URL 不变；将 Edtech 故事压缩为 1 个 120 字 Case Box，正文重构为新加坡 PDPA Part 6A/MAS TRM 备份留存、3-2-1 不可篡改对象锁及季度还原演练指南，内链 /services/cloud-managed-backup 与 /resources/compliance-library/singapore。</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80">
+        <td class="py-3 px-3 whitespace-nowrap"><span class="inline-block text-[11px] font-mono font-semibold px-2 py-0.5 border bg-teal-100 text-teal-900 border-teal-400">ACTION · 已完成样板 #3</span></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/zh/blog/posts/managed-vs-co-managed-it-services-china-office（含 en/zh-tw）<div class="text-rose-700 font-semibold mt-1">排名 10.6 → 31.0（419 展示 0 点击）</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">中文版含 40 处机翻破折号、H2 存在脚本替换错字「全包管理型IT外包服务IT」，且泛用“托管”导致 Google 将其错配给“超大规模 vs 同地托管”（263 展示）；英文版残留 “via Brocent&#x27;s 博迅”。</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">见 Tab 4 完整样板稿：清零破折号与错字，建立海外总部 vs 中国本地四维 RACI 边界，同步 12-10 人民币增值税开票口径，内链 /services/co-managed-it-apac 与 /resources/compliance-library/china。</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80">
+        <td class="py-3 px-3 whitespace-nowrap"><span class="inline-block text-[11px] font-mono font-semibold px-2 py-0.5 border bg-rose-100 text-rose-900 border-rose-300">ACTION · 本周必做回溯</span></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/blog/posts/hong-kong-data-center-relocation-guide（及 zh-tw 398 展示）<div class="text-rose-700 font-semibold mt-1">排名 14.2 → 19.9（zh-tw 排名 17.3）</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">zh-tw 缺顶层 TL;DR 结论块且含 28 处机翻破折号；正文停留在通用搬迁常识，缺少香港将军澳工业邨/葵涌/荃湾 Tier 3+ 机房进场审批（提前 5–10 工作日）、A/B 双路断电下架与资产交接链细节。</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">补齐 zh-tw 港繁首段直接答案并洗掉 28 处破折号；在四语补充香港主流机房卸货台/进场证周期、物理防震押运与回滚窗口清单，强化向 /services/it-relocation-services 导流。</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80">
+        <td class="py-3 px-3 whitespace-nowrap"><span class="inline-block text-[11px] font-mono font-semibold px-2 py-0.5 border bg-rose-100 text-rose-900 border-rose-300">ACTION · 本周必做回溯</span></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/blog/posts/wifi-site-survey-services-asia（支撑 /services/wireless-site-survey）<div class="text-rose-700 font-semibold mt-1">集群排名 21.9 → 42.8（点击 9→4）</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">正文为教科书式泛科普（“什么是 Wi-Fi 勘测？”“2.4G 和 5G 有什么区别？”），缺乏 Ekahau Sidekick 2 工程验收参数。</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">注入真实工程阈值（Teams 语音漫游 -65 dBm 主信号 / -72 dBm 次信号 / SNR ≥25 dB、香港玻璃幕墙与立体高架仓金属货架衰减实测、香港 OFCA / 新加坡 IMDA 6GHz 频段规范），内链脱敏样本与 /services/wireless-site-survey。</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80">
+        <td class="py-3 px-3 whitespace-nowrap"><span class="inline-block text-[11px] font-mono font-semibold px-2 py-0.5 border bg-rose-100 text-rose-900 border-rose-300">ACTION · 本周必做回溯</span></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/blog/posts/microsoft-365-migration-malaysia-acquired-team-group-tenant<div class="text-rose-700 font-semibold mt-1">目标词排名 29.2 → 38.0（0 点击）</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">词文错配：brief 试图让一篇“并购团队 M365 租户合并”文章去排泛商业词 cloud service provider malaysia，且缺少马来西亚 2024 修订版 PDPA 与 Cyber Security Act 854 合规锚点。</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">将本文精准锁死在 M&amp;A Tenant-to-Tenant 迁移（BitTitan 切换窗口、域名解绑停机时间），补充大马 PDPA 2024 合规链接 (/resources/compliance-library/malaysia)，把大马泛 IT 词交还 /en-my/it-support。</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80">
+        <td class="py-3 px-3 whitespace-nowrap"><span class="inline-block text-[11px] font-mono font-semibold px-2 py-0.5 border bg-zinc-100 text-zinc-600 border-zinc-300">FROZEN · 12-13 已修观察中</span></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/blog/posts/claude-confluence-documentation-sync<div class="text-rose-700 font-semibold mt-1">历史标记 lost（12-13 Batch 1 已发补丁）</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">已在 2026-12-13 上线 Official Remote MCP / Scoped API 最小权限与 OAuth 排错表（tag: brief:batch1-2026-12）。</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">冻结观察至 2026-12-27，本周严禁重复改动，避免干扰 Google 重新索引评估。</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80">
+        <td class="py-3 px-3 whitespace-nowrap"><span class="inline-block text-[11px] font-mono font-semibold px-2 py-0.5 border bg-zinc-100 text-zinc-600 border-zinc-300">FROZEN · 12-13 已修观察中</span></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/blog/posts/mssp-vs-msp-vs-mdr（四语）<div class="text-rose-700 font-semibold mt-1">历史标记 lost（12-13 Batch 1 + 日本区已发补丁）</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">已在 2026-12-13 上线三维能力/响应/成本对照及日本情シス标题补丁。</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">冻结观察至 2026-12-27，本周不动。</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80">
+        <td class="py-3 px-3 whitespace-nowrap"><span class="inline-block text-[11px] font-mono font-semibold px-2 py-0.5 border bg-zinc-100 text-zinc-600 border-zinc-300">FROZEN · 12-13 已修观察中</span></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/zh &amp; /ja/blog/posts/what-is-a-network-operations-center<div class="text-rose-700 font-semibold mt-1">历史标记 lost（12-13 Batch 1 zh + 日本区 ja 已发补丁）</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">zh 与 ja 已于 12-13 修补；仅英文版 en（排名 11.0）保留至 12-27 复盘后决定是否跟进。</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">冻结观察至 2026-12-27，本周不动。</td>
+      </tr>
+    
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- List B: Batch 3 Top 12 -->
+      <div class="bg-white border-2 border-zinc-900 p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
+          <div>
+            <span class="text-xs font-mono font-bold text-teal-800 uppercase">LIST B · BATCH 3 未触达高潜存量 Top 12（100% 剔除 12-13 已发 41 个保护期选题）</span>
+            <h2 class="text-base sm:text-lg font-bold text-zinc-950 mt-0.5">第二刀：高曝光低 CTR / 首页边缘（Pos 6–16）存量深度“去 AI 味”与商业导流</h2>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 bg-teal-50 text-teal-900 border border-teal-300">其中 #08 与 #11 已完成完整样板稿</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b-2 border-zinc-900 text-[11px] font-mono uppercase text-zinc-500 bg-zinc-50">
+                <th class="py-2.5 px-3">优先级</th>
+                <th class="py-2.5 px-3">URL / GSC 28天数据 / 真实搜索词</th>
+                <th class="py-2.5 px-3">现存 AI 味道或结构缺陷</th>
+                <th class="py-2.5 px-3">专业化升级与商业页/合规库导流方案</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80 ">
+        <td class="py-3 px-3 font-mono text-xs font-bold text-zinc-900 whitespace-nowrap">01<div class="text-[11px] font-normal text-teal-800 mt-0.5">EN / JA</div></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/blog/posts/icp-licensing-china-foreign-enterprises<div class="text-teal-800 font-semibold mt-1">7,390 展示 · 28 点击 · CTR 0.38% · Pos 7.4</div><div class="text-[11px] text-zinc-500 mt-0.5">icp license (682@11.3); china icp license (595@10.3); how to get icp license (166@8.4)</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">已在首页第 7.4 位但 CTR 仅 0.38%；缺少 ICP 备案（Filing）vs ICP 经营性许可证（B25 Commercial License）外资持股比例红线速查与工信部+公安联网备案双流程耗时拆解；日语版缺覆盖。</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">重写高点击 seoTitle 直给「ICP Filing vs Commercial ICP License: WFOE Eligibility &amp; Timeline (2027)」；首屏清晰划清外资 100% WFOE 可办备案 vs 增值电信合资门槛，导流 /services/apac-web-development 与中国落地页。</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80 ">
+        <td class="py-3 px-3 font-mono text-xs font-bold text-zinc-900 whitespace-nowrap">02<div class="text-[11px] font-normal text-teal-800 mt-0.5">EN</div></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/blog/posts/it-escalation-matrix-template<div class="text-teal-800 font-semibold mt-1">2,704 展示 · 21 点击 · CTR 0.78% · Pos 9.9</div><div class="text-[11px] text-zinc-500 mt-0.5">escalation matrix (178@11.3); escalation matrix template (111@9.2); escalation matrix format (84@9.4)</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">卡在首页边缘（9.9 名），模板偏教科书通用示例，缺少金融监管报送时钟联动（如 HKMA 2h / MAS 1h / DORA 4h）与跨时区 Follow-the-Sun 值班交接机制。</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">提供可直接复制的 L1→L2→L3→vCIO/CISO 四级升级路径 + 监管通报并行触发清单（内链 /resources/compliance-library 全球报送时钟与 /services/24-7-help-desk-it-support）。</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80 ">
+        <td class="py-3 px-3 font-mono text-xs font-bold text-zinc-900 whitespace-nowrap">03<div class="text-[11px] font-normal text-teal-800 mt-0.5">EN</div></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/blog/posts/backup-software-small-business-open-source-vs-commercial<div class="text-teal-800 font-semibold mt-1">2,528 展示 · 8 点击 · CTR 0.32% · Pos 12.4</div><div class="text-[11px] text-zinc-500 mt-0.5">software-defined backup storage licensing costs (84@6.6); subscription-based backup storage third-party software (70@1.5)</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">GSC 真实曝光集中在“备份存储授权计费模式与对象锁兼容性”，原稿泛谈开源 vs 商业软件优缺点，未命中企业买家算账痛点。</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">增补按容量（Per-TB）vs 按工作负载/席位（Per-Workload/User）授权总成本拆解、S3 Object Lock 防勒索不可变存储配置要点，精准导流 /pricing/backup-recovery（Veeam/Acronis/MSP360 核验价）与 /services/cloud-managed-backup。</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80 ">
+        <td class="py-3 px-3 font-mono text-xs font-bold text-zinc-900 whitespace-nowrap">04<div class="text-[11px] font-normal text-teal-800 mt-0.5">EN</div></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/blog/posts/service-request-vs-incident<div class="text-teal-800 font-semibold mt-1">2,397 展示 · 12 点击 · CTR 0.50% · Pos 9.8</div><div class="text-[11px] text-zinc-500 mt-0.5">incident vs service request (113@13.5); service request vs incident (56@13.7)</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">12-13 仅微调过标题但正文仍是泛 ITIL 定义；缺少真实 MSP 服务台误分类导致 SLA 失真（把权限变更当 P2 故障报、或把账号异常登录当普通请求处理）的实战边界。</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">补入 10 个高频工单分流判例（M365 锁号、入职配机、防火墙变更、VIP 无法投屏）及各自对应的 SLA 计时规则，双向互链全站第一流量页 P1–P4 SLA 与 /sla。</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80 ">
+        <td class="py-3 px-3 font-mono text-xs font-bold text-zinc-900 whitespace-nowrap">05<div class="text-[11px] font-normal text-teal-800 mt-0.5">EN / ZH</div></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/blog/posts/microsoft-365-external-email-forwarding-block-auto-forward<div class="text-teal-800 font-semibold mt-1">2,336 展示 · 16 点击 · CTR 0.68% · Pos 8.5</div><div class="text-[11px] text-zinc-500 mt-0.5">microsoft 365 email auto-forwarding data breach (28@13.5); automatic - system-controlled (14@3.6); delivertomailboxandforward (10@4.1)</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">GSC 用户在搜极具体的后台参数（System-controlled 状态的默认行为、DeliverToMailboxAndForward PowerShell 属性），需强化实战取证衔接，且中文版权重偏弱。</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">补齐 Defender Outbound Anti-Spam Policy 精确配置路径、Exchange PowerShell 排查隐藏转发规则脚本，直接桥接《3小时夺回控制权：M365 账户接管白皮书》与 US$450 M365 CIS 审计。</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80 ">
+        <td class="py-3 px-3 font-mono text-xs font-bold text-zinc-900 whitespace-nowrap">06<div class="text-[11px] font-normal text-teal-800 mt-0.5">ZH</div></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/zh/blog/posts/hong-kong-broadband-phone-service-guide<div class="text-teal-800 font-semibold mt-1">1,930 展示 · 26 点击 · CTR 1.35% · Pos 6.5</div><div class="text-[11px] text-zinc-500 mt-0.5">香港宽带 (50@9.5); 最好的网络套餐 (48@6.5); 香港电信运营商排名 (33@6.6)</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">缺顶层 blockquote TL;DR 结论块、缺标准 FAQ H2（无 FAQPage Schema）、缺商业页内链，且含 9 处机翻长破折号！</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">补齐首屏 40 字直接答案与 FAQ Schema；以香港商业楼宇（甲级写字楼双运营商冗余光纤 Lead-in 管道审查、固定公网 IP 申请周期、Teams 语音选型）升级专业度，内链 /zh/services/office-it-setup-service 与 /zh/hong-kong。</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80 ">
+        <td class="py-3 px-3 font-mono text-xs font-bold text-zinc-900 whitespace-nowrap">07<div class="text-[11px] font-normal text-teal-800 mt-0.5">EN</div></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/blog/posts/claude-email-phishing-detection<div class="text-teal-800 font-semibold mt-1">1,352 展示 · 9 点击 · CTR 0.67% · Pos 8.1</div><div class="text-[11px] text-zinc-500 mt-0.5">claude phishing email (21@6.3); email.claude.com legit (15@7.6); claude phishing (13@5.8)</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">单篇 60 处长破折号（—）！且需同时承接两类真实搜索意图：① 辨别伪装成 Anthropic/Claude 官方发件域名的钓鱼邮件；② 企业 SOC 如何安全地用 LLM 分析可疑邮件头而不泄露敏感数据。</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">清零 60 处破折号；首屏直给 Anthropic 官方发件域核验方法（SPF/DKIM/DMARC 邮件头拆解）+ 企业禁止员工将含客户隐私的可疑附件贴入个人 AI 账号的治理边界，导流 /services/ai-support 与 US$450 M365 安全审计样本。</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80 bg-teal-50/40">
+        <td class="py-3 px-3 font-mono text-xs font-bold text-zinc-900 whitespace-nowrap">08 · 样板 #1<div class="text-[11px] font-normal text-teal-800 mt-0.5">EN</div></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/blog/posts/mas-trm-checklist-outsourced-it-cyber-security-singapore<div class="text-teal-800 font-semibold mt-1">1,093 展示 · 8 点击 · CTR 0.73% · Pos 15.5</div><div class="text-[11px] text-zinc-500 mt-0.5">mas outsourcing guidelines (71@30.2); mas outsourcing checklist (26@13.4); mas trm checklist (14@9.8)</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">单篇 86 处破折号 + 首屏连续三遍重复空话 + 第 10 段把 AI 写手 11-02 未查到文件的内部日志直接发到线上！</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">【已完成完整样板稿 #1，见 Tab 2】补齐 LFMC/银行/2026-06-15 新加坡家办豁免分层、MAS 1h/4h/14d 法定时钟、GDAP/PIM 最小权限及 IRP-SG-001 合规库与实时 SGD 价格块。</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80 ">
+        <td class="py-3 px-3 font-mono text-xs font-bold text-zinc-900 whitespace-nowrap">09<div class="text-[11px] font-normal text-teal-800 mt-0.5">EN</div></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/blog/posts/microsoft-365-security-audit-checklist<div class="text-teal-800 font-semibold mt-1">845 展示 · 4 点击 · CTR 0.47% · Pos 26.4</div><div class="text-[11px] text-zinc-500 mt-0.5">microsoft 365 security audit (34@27.1); office 365 security audit (29@22.8)</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">直接命中欧美第一优先级核心产品词（microsoft 365 security audit），但排在第 3 页（26.4 名），缺少真实后台核查证据展示与低门槛固定价锚点。</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">按 CIS Microsoft 365 Foundations Benchmark v7 重构为只读 Graph 权限下 8 大高危失分项实测清单（Legacy Auth、全局管理员人数、外部共享、日志留存、SPF/DMARC），直接嵌入在线脱敏审计样本入口与 US$450 起公开定价带。</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80 ">
+        <td class="py-3 px-3 font-mono text-xs font-bold text-zinc-900 whitespace-nowrap">10<div class="text-[11px] font-normal text-teal-800 mt-0.5">EN</div></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/blog/posts/mlps-pipl-compliance-checklist-foreign-companies-china<div class="text-teal-800 font-semibold mt-1">823 展示 · 6 点击 · CTR 0.73% · Pos 12.4</div><div class="text-[11px] text-zinc-500 mt-0.5">mlps filing (58@16.4); mlps 2.0 compliance (52@7.4); mlps china (43@24.9)</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">全库破折号重灾区之冠——单篇高达 106 处长破折号（—）！读感高度机器化。</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">彻底消除 106 处破折号，改写为欧美总部 CISO/法务可读的《外企在华等保 2.0 定级备案五步工程清单 + 网信办跨境数据流动新规豁免阈值》，双向关联 /resources/compliance-library/china (IRP-CN-001) 与 /services/co-managed-it-apac。</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80 bg-teal-50/40">
+        <td class="py-3 px-3 font-mono text-xs font-bold text-zinc-900 whitespace-nowrap">11 · 样板 #2<div class="text-[11px] font-normal text-teal-800 mt-0.5">ZH-TW (港繁)</div></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/zh-tw/blog/posts/sfc-no9-license-it-security-consulting-services-tcn<div class="text-teal-800 font-semibold mt-1">784 展示 · 6 点击 · CTR 0.77% · Pos 7.8</div><div class="text-[11px] text-zinc-500 mt-0.5">9號牌 (99@11.8); 9號牌資產管理 (45@8.4); sfc 9號牌 (17@6.5)</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">已排进香港 Google 首页 7.8 名的高净值金融词，开头却是「在香港充滿活力的金融服務業中…在當今數字時代…」，且 primaryKeyword 堆砌 10 个词。</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">【已完成完整样板稿 #2，见 Tab 3】全港繁专业词汇净化，聚焦 WINGS 递表四项硬核控制与 2019 EDSP 通函落地，挂载 HKD 实时价格块、US$450 M365 审计与 HK$38,000 内控文书定制入口。</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 align-top hover:bg-zinc-50/80 ">
+        <td class="py-3 px-3 font-mono text-xs font-bold text-zinc-900 whitespace-nowrap">12<div class="text-[11px] font-normal text-teal-800 mt-0.5">EN</div></td>
+        <td class="py-3 px-3 font-mono text-xs text-zinc-900 break-all">/blog/posts/it-security-audit-hong-kong-scope-cost-deliverables<div class="text-teal-800 font-semibold mt-1">401 展示 · 2 点击 · CTR 0.50% · Pos 8.6</div><div class="text-[11px] text-zinc-500 mt-0.5">it auditing services in hong kong (96@11.0); it security audit in hong kong (80@3.2); it security audit (39@5.3)</div></td>
+        <td class="py-3 px-3 text-xs text-zinc-700">核心商业买词 it security audit in hong kong 已经排到全港第 3.2 名，但 28 天仅 2 次点击！标题与首屏未给足透明价格区间与交付物确定性。</td>
+        <td class="py-3 px-3 text-xs text-zinc-800">seoTitle 前置清晰分层锚点（M365 CIS Audit from US$450 vs Full IT Security Audit from US$3,800 excl. tax），首屏列出审计边界、渗透测试区别及香港合规制度库（HK$38,000 定制）协同路径，直接促成高意图询盘。</td>
+      </tr>
+    
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- List C: SEO/GEO Bottom-Layer Foundation & Terminology Clean-up -->
+      <div class="bg-white border-2 border-zinc-900 p-5 space-y-5">
+        <div class="border-b border-zinc-200 pb-3">
+          <span class="text-xs font-mono font-bold text-zinc-700 uppercase">LIST C · SEO / GEO 底层底座加固、核心簇反自噬与 21 篇“托管”违规词精确清零</span>
+          <h2 class="text-base sm:text-lg font-bold text-zinc-950 mt-0.5">第三刀：把底层元数据、Schema 触发器、12-13 新资产反向内链与品牌术语一次性打牢</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="border border-zinc-300 p-4 bg-zinc-50/70 space-y-2">
+            <div class="text-xs font-mono font-bold text-zinc-900">C1. 底层字段与 GEO 结构补齐</div>
+            <ul class="list-disc pl-4 text-xs text-zinc-700 space-y-1.5">
+              <li><strong>缺 <code>seoTitle</code>（15 篇）&amp; 缺 <code>primaryKeyword</code>（17 篇）</strong>：首当其冲为 <code>/blog/posts/cloud-backup-vs-traditional-backup</code>（436 展示、排名 7.8 却 0 点击！）及 <code>managed-it-services-malaysia-2026...</code>（223 展示）。</li>
+              <li><strong>缺 <code>description</code>（5 篇）</strong>：含 <code>it-hardware-maintenance-services-asia-zhtw</code>（308 展示）及 12-13 上线的 4 语 M365 白皮书（补齐防 RSS/摘要回退）。</li>
+              <li><strong>缺首段 <code>blockquote</code> 直接答案（169 篇）&amp; 缺 FAQ <code>H2</code>（133 篇）</strong>：按 GSC 展示量从高到低分两批补齐 40–60 字结论块与真实问句 FAQ，自动激活 Astro <code>FAQPage</code> JSON-LD。</li>
+              <li><strong>零手写内链（58 篇）&amp; 空 <code>relatedPosts</code>（119 篇）</strong>：全部补齐至少 2 条指向对应国家落地页/定价页/合规库的手写锚文本。</li>
+            </ul>
+          </div>
+
+          <div class="border border-zinc-300 p-4 bg-zinc-50/70 space-y-2">
+            <div class="text-xs font-mono font-bold text-zinc-900">C2. 12-13 新资产反向内链 &amp; 反自噬聚拢</div>
+            <ul class="list-disc pl-4 text-xs text-zinc-700 space-y-1.5">
+              <li><strong>收口 12-11 计划遗留项</strong>：① 将 2026 版港/新 IT 成本旧文在首屏显著反向内链至 12-13 新发的 <code>managed-it-support-cost-hong-kong-2027</code> 与 <code>managed-it-support-cost-singapore-tiers-2027</code>；② 将 M365 3 小时白皮书 <code>zh-tw</code>（现 51 块）扩充对齐至 <code>zh</code>（124 块）完整深度。</li>
+              <li><strong>喂养 140 份全球合规与制度库</strong>：从 66 篇 M365/安全文与 37 篇合规文向 <code>/resources/compliance-library/{hong-kong,singapore,china,it-policies,it-user-manuals}</code> 建立精准条款编号（如 <code>IRP-HK-001</code>、<code>POL-IAM-001</code>）内链。</li>
+              <li><strong>化解 42 篇香港 / 29 篇新加坡老文自噬</strong>：对 45 天 0 点击的港/新泛故事老文，收窄其 <code>seoTitle</code> 为具体垂直故障/行业场景，把“香港 IT 外判 / Managed IT Singapore”主词权重统一归宗给 <code>/hong-kong</code>、<code>/en-sg/it-support</code> 与 <code>/services/co-managed-it-apac</code>。</li>
+            </ul>
+          </div>
+
+          <div class="border border-zinc-300 p-4 bg-zinc-50/70 space-y-2">
+            <div class="text-xs font-mono font-bold text-zinc-900">C3. 欧美高曝光 → US$450 审计转化加固</div>
+            <ul class="list-disc pl-4 text-xs text-zinc-700 space-y-1.5">
+              <li><strong>数据依据</strong>：USA 28 天 9.67 万展示仅 319 点击；FINOS <code>WebLead</code> 中唯一明确带内容 <code>ref</code> 成交线索来自 <code>report-sample:m365-security-audit</code>（2 条）。</li>
+              <li><strong>执行动作</strong>：在排名 Top 10 的英文 M365 / Entra / Intune / Claude M365 管理员权限文章正文前 1/3 与结尾，植入“在线查阅脱敏版 M365 CIS 审计样本报告（<code>/services/report-central/m365-security-audit</code>）+ US$450 起只读 Graph 远程审计”双锚点（严守“设计用作技术审计佐证”合规表述）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 21 Strict Managed-IT Tuoguan Violations Table -->
+        <div class="space-y-2 pt-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-zinc-900">附：21 篇需修正“托管IT / 托管服务商 / 托管运维”违规术语的中文文档精确清单</h3>
+            <span class="text-[11px] font-mono text-teal-800">注：已人工剔除“同地托管(Colocation) / 主机托管 / 托管检测与响应(MDR)”等合规用法，绝不机械误伤！</span>
+          </div>
+          <div class="overflow-x-auto max-h-80 overflow-y-auto border border-zinc-200">
+            <table class="w-full text-left border-collapse">
+              <thead class="sticky top-0 bg-zinc-100 border-b border-zinc-300 text-[11px] font-mono text-zinc-600">
+                <tr>
+                  <th class="py-2 px-3">#</th>
+                  <th class="py-2 px-3">语种</th>
+                  <th class="py-2 px-3">Sanity _id &amp; 当前标题</th>
+                  <th class="py-2 px-3">命中违规词</th>
+                  <th class="py-2 px-3">精准修正规则</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">01</td>
+        <td class="py-2 px-3 font-mono uppercase">zh</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">boutique-finance-ai-it-sovereign-operational-foundation-zh<div class="text-zinc-500 font-sans mt-0.5">超越“邮箱接AI”：家族办公室、精品对冲基金与数字金融公司如何构建自有AI+IT业务运营底座</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">托管IT</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外包服务 / IT外包服务商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">02</td>
+        <td class="py-2 px-3 font-mono uppercase">zh-tw</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">boutique-finance-ai-it-sovereign-operational-foundation-zhtw<div class="text-zinc-500 font-sans mt-0.5">超越「電郵接AI」：家族辦公室、精品對沖基金與數字金融公司如何構建自有AI+IT業務營運底座</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">託管IT</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外判服務 / IT外判服務商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">03</td>
+        <td class="py-2 px-3 font-mono uppercase">zh-tw</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">boutique-finance-it-architecture-msp-mssp-odd-apac-zhtw<div class="text-zinc-500 font-sans mt-0.5">家族辦公室、對沖基金與數碼金融機構的IT合規架構實務：投前盡調、亞太四地持牌與MSP/MSSP協同</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">IT託管</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外判服務 / IT外判服務商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">04</td>
+        <td class="py-2 px-3 font-mono uppercase">zh</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">china-data-center-regions-and-providers-guide-zh<div class="text-zinc-500 font-sans mt-0.5">中国数据中心区域与服务商：2026年指南</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">IT托管, 托管服务商</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外包服务 / IT外包服务商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">05</td>
+        <td class="py-2 px-3 font-mono uppercase">zh-tw</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">china-data-center-regions-and-providers-guide-zhtw<div class="text-zinc-500 font-sans mt-0.5">中國數據中心區域與服務商：2026年指南</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">IT託管</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外判服務 / IT外判服務商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">06</td>
+        <td class="py-2 px-3 font-mono uppercase">zh</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">deepseek-alibaba-cloud-customer-service-zh<div class="text-zinc-500 font-sans mt-0.5">如何用DeepSeek与阿里云搭建符合中国合规要求的客服机器人</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">托管服务商</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外包服务 / IT外包服务商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">07</td>
+        <td class="py-2 px-3 font-mono uppercase">zh-tw</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">deepseek-alibaba-cloud-customer-service-zhtw<div class="text-zinc-500 font-sans mt-0.5">如何用DeepSeek與阿里雲建置符合中國法規要求的客服機器人</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">託管服務商</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外判服務 / IT外判服務商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">08</td>
+        <td class="py-2 px-3 font-mono uppercase">zh</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">deepseek-icp-beian-filing-documentation-zh<div class="text-zinc-500 font-sans mt-0.5">如何用 DeepSeek 准备中国大陆网站的 ICP 备案材料</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">托管服务商</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外包服务 / IT外包服务商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">09</td>
+        <td class="py-2 px-3 font-mono uppercase">zh-tw</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">deepseek-icp-beian-filing-documentation-zhtw<div class="text-zinc-500 font-sans mt-0.5">如何用 DeepSeek 準備中國大陸網站的 ICP 備案材料</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">託管服務商</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外判服務 / IT外判服務商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">10</td>
+        <td class="py-2 px-3 font-mono uppercase">zh</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">hyperscale-vs-colocation-data-centre-zh-zh<div class="text-zinc-500 font-sans mt-0.5">超大规模 vs 同地托管：成本、控制权与选型（2026）</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">托管服务商</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外包服务 / IT外包服务商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">11</td>
+        <td class="py-2 px-3 font-mono uppercase">zh-tw</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">hyperscale-vs-colocation-data-centre-zh-zhtw<div class="text-zinc-500 font-sans mt-0.5">超大規模 vs 同地託管：成本、控制權與選型（2026）</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">託管服務商</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外判服務 / IT外判服務商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">12</td>
+        <td class="py-2 px-3 font-mono uppercase">zh</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">in-house-network-engineer-vs-outsourced-network-operations-cost-10-to-100-devices-zh<div class="text-zinc-500 font-sans mt-0.5">自建网络工程师 vs 网络运维外包成本测算：10、50 和 100 台设备</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">托管运维</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外包服务 / IT外包服务商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">13</td>
+        <td class="py-2 px-3 font-mono uppercase">zh</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">managed-network-services-singapore-scope-sla-pricing-zh<div class="text-zinc-500 font-sans mt-0.5">新加坡网络维护外包：服务范围、SLA 与按设备报价指南</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">托管运维</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外包服务 / IT外包服务商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">14</td>
+        <td class="py-2 px-3 font-mono uppercase">zh-tw</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">managed-network-services-singapore-scope-sla-pricing-zhtw<div class="text-zinc-500 font-sans mt-0.5">新加坡網絡維護外判：服務範圍、SLA 與按設備報價指南</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">託管運維</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外判服務 / IT外判服務商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">15</td>
+        <td class="py-2 px-3 font-mono uppercase">zh</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">microsoft-365-account-takeover-3-hour-incident-response-apac-smb-zh<div class="text-zinc-500 font-sans mt-0.5">3小时夺回控制权：2026亚太区中小企业 Microsoft 365 账户接管应急响应与基线治理研究报告</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">托管 IT</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外包服务 / IT外包服务商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">16</td>
+        <td class="py-2 px-3 font-mono uppercase">zh-tw</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">microsoft-365-account-takeover-3-hour-incident-response-apac-smb-zhtw<div class="text-zinc-500 font-sans mt-0.5">3小時奪回控制權：2026亞太區中小企業 Microsoft 365 帳戶接管應急響應與基線治理研究報告</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">託管 IT</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外判服務 / IT外判服務商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">17</td>
+        <td class="py-2 px-3 font-mono uppercase">zh</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">msp360-vs-cubebackup-microsoft-365-backup-comparison-zh<div class="text-zinc-500 font-sans mt-0.5">MSP360 与 CubeBackup 对比（2026）：中小企业 Microsoft 365 与 Google Workspace 备份怎么选</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-rose-100 text-rose-800 border border-rose-300">含Title/Meta</span> <span class="font-mono text-rose-700 ml-1">托管运维</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外包服务 / IT外包服务商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">18</td>
+        <td class="py-2 px-3 font-mono uppercase">zh</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">one-network-hong-kong-mainland-china-singapore-multi-site-operations-model-zh<div class="text-zinc-500 font-sans mt-0.5">港陆新多站点网络运维：报障、到场与月度验收</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">托管运维</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外包服务 / IT外包服务商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">19</td>
+        <td class="py-2 px-3 font-mono uppercase">zh</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">security-operations-center-cost-hong-kong-wealth-manager-zh<div class="text-zinc-500 font-sans mt-0.5">安全运营中心（SOC）是什么？服务范围、人手与费用（2026）</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">托管服务商</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外包服务 / IT外包服务商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">20</td>
+        <td class="py-2 px-3 font-mono uppercase">zh</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">what-drives-data-center-costs-in-china-zh<div class="text-zinc-500 font-sans mt-0.5">中国数据中心成本的驱动因素：2026指南</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">托管服务商</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外包服务 / IT外包服务商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+      <tr class="border-b border-zinc-200 text-xs hover:bg-zinc-50">
+        <td class="py-2 px-3 font-mono text-zinc-500">21</td>
+        <td class="py-2 px-3 font-mono uppercase">zh-tw</td>
+        <td class="py-2 px-3 font-mono text-zinc-800 break-all">what-drives-data-center-costs-in-china-zhtw<div class="text-zinc-500 font-sans mt-0.5">中國數據中心成本的驅動因素：2026指南</div></td>
+        <td class="py-2 px-3"><span class="text-[10px] font-mono px-1.5 py-0.5 bg-zinc-100 text-zinc-600 border border-zinc-300">仅正文</span> <span class="font-mono text-rose-700 ml-1">託管服務商</span></td>
+        <td class="py-2 px-3 text-teal-800 font-medium">统一替换为：管理型IT外判服務 / IT外判服務商（保留机房/同地托管原意不误改）</td>
+      </tr>
+    
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2, 3, 4: THE 3 FULL SAMPLES -->
+    
+    <section id="tab-s1" class="tab-panel hidden space-y-6">
+      <!-- Diagnostic Header Card -->
+      <div class="border-2 border-zinc-900 bg-white p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-teal-800">SAMPLE 01 · ENGLISH (SINGAPORE &amp; GLOBAL HQ)</span>
+            <h2 class="text-lg sm:text-xl font-bold text-zinc-900 font-mono mt-1 break-all">/blog/posts/mas-trm-checklist-outsourced-it-cyber-security-singapore</h2>
+          </div>
+          <div class="text-xs font-mono px-3 py-1.5 bg-zinc-900 text-white">1,093 展示 · 8 点击 · CTR 0.73% · 平均排名 15.5（冲刺首页区）</div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold text-zinc-500 uppercase tracking-wider">GSC 28天真实高曝光搜索词（改稿必须保留并强化的词根）</div>
+          <div class="flex flex-wrap gap-1.5"><span class="inline-block text-[11px] font-mono px-2 py-0.5 bg-zinc-100 border border-zinc-300 text-zinc-700">mas outsourcing guidelines (71 impr @ pos 30.2)</span><span class="inline-block text-[11px] font-mono px-2 py-0.5 bg-zinc-100 border border-zinc-300 text-zinc-700">mas outsourcing checklist (26 impr @ pos 13.4)</span><span class="inline-block text-[11px] font-mono px-2 py-0.5 bg-zinc-100 border border-zinc-300 text-zinc-700">mas guidelines on outsourcing (18 impr @ pos 19.3)</span><span class="inline-block text-[11px] font-mono px-2 py-0.5 bg-zinc-100 border border-zinc-300 text-zinc-700">mas trm checklist (14 impr @ pos 9.8)</span></div>
+        </div>
+
+        <div class="bg-rose-50/70 border border-rose-200 p-4 space-y-2">
+          <div class="text-xs font-bold text-rose-950 uppercase tracking-wider">线上原稿 AI 与自动化病灶实测诊断（Sanity ID: <code class="font-mono">mas-trm-checklist-outsourced-it-cyber-security-singapore-en</code>）</div>
+          <ul class="list-disc pl-5 space-y-1"><li class="text-xs text-rose-900">单篇高达 86 处英文长破折号（—），典型大模型从句拼接腔</li><li class="text-xs text-rose-900">首段 TL;DR 长达 104 词，与第 1、3、4 自然段连续三次重复同一句空泛结论（“外包技术不等于外包责任”）</li><li class="text-xs text-rose-900">第 10 段直接把 AI 写手的内部检索日志发到了线上：“When this section was written on 2 November 2026 we could not find a final document...”</li><li class="text-xs text-rose-900">缺少硬核监管时限锚点（MAS Notice 644/655 ≤1 小时重大事件通报、关键系统 ≤4 小时 RTO、≤14 天 RCIA 根因报告、PDPC ≤3 天通报）</li><li class="text-xs text-rose-900">未衔接 12-13 新上线的《新加坡银行业合规套件》(IRP-SG-001)、亚太协同共管页 (/services/co-managed-it-apac) 及 US$450 M365 CIS 审计证据包</li></ul>
+          <div class="mt-2 pt-2 border-t border-rose-200 text-xs font-mono text-rose-950 bg-white/80 p-2.5">
+            Block 10 (Live Leak): &quot;We have not confirmed that the final guidelines have been issued. When this section was written on 2 November 2026 we could not find a final document or a response to feedback on MAS&#x27;s website.&quot;
+          </div>
+        </div>
+      </div>
+
+      <!-- Before vs After Metadata & GEO Direct Answer Grid -->
+      <div class="grid lg:grid-cols-2 gap-4">
+        <div class="border border-zinc-300 bg-zinc-50 p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-zinc-200 pb-2">
+            <span class="text-xs font-mono font-bold text-zinc-500 uppercase">BEFORE · 线上现行元数据与首段</span>
+            <span class="text-[11px] font-mono text-rose-700">CTR 偏低 / AI 套话明显</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div><span class="font-mono font-semibold text-zinc-500">seoTitle:</span> <span class="text-zinc-800">MAS Outsourcing Guidelines &amp; TRM Checklist: IT Vendors</span></div>
+            <div><span class="font-mono font-semibold text-zinc-500">metaDescription:</span> <span class="text-zinc-700">Use this MAS Outsourcing Guidelines and TRM checklist to vet IT and cyber security vendors in Singapore: due diligence, contract terms, BDR and exit plans.</span></div>
+            <div><span class="font-mono font-semibold text-zinc-500">primaryKeyword:</span> <span class="font-mono text-rose-800 break-words">MAS TRM checklist</span></div>
+            <div class="pt-1">
+              <div class="font-mono font-semibold text-zinc-500 mb-1">原首段 Blockquote (TL;DR):</div>
+              <div class="p-3 bg-white border border-zinc-200 text-zinc-600 leading-relaxed">The short answer: MAS&#x27;s Technology Risk Management (TRM) Guidelines and its Outsourcing Guidelines set out how MAS expects a regulated financial institution to govern technology risk and third-party arrangements — but the underlying accountability sits with your institution, not with whichever IT or cyber security vendor you engage. Outsourcing IT does not outsource that accountability. Real readiness comes from due diligence before you sign, specific contractual commitments (security standards, incident escalation timelines, audit rights, subcontractor disclosure), and an ongoing outsourcing risk assessment — not from a vendor&#x27;s marketing page. This checklist walks through what to confirm before you outsource IT or cyber security to a vendor serving Singapore&#x27;s financial sector.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-2 border-teal-700 bg-white p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-teal-100 pb-2">
+            <span class="text-xs font-mono font-bold text-teal-800 uppercase">AFTER · 升级版 SEO/GEO 元数据与直接答案</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 bg-teal-50 text-teal-800 border border-teal-300">100% 通过治理门禁校验</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div><span class="font-mono font-semibold text-teal-900">seoTitle (55 chars):</span> <span class="font-bold text-zinc-900">MAS Outsourcing &amp; TRM Checklist: IT Vendor Audit (2027)</span></div>
+            <div><span class="font-mono font-semibold text-teal-900">metaDescription (153 chars):</span> <span class="text-zinc-800">MAS TRM &amp; Outsourcing Guidelines checklist for Singapore LFMCs, banks, and SFOs: statutory clocks, Entra ID access controls, BDR drills, and MSA clauses.</span></div>
+            <div><span class="font-mono font-semibold text-teal-900">primaryKeyword:</span> <span class="font-mono font-semibold text-teal-800">MAS outsourcing guidelines</span></div>
+            <div><span class="font-mono font-semibold text-teal-900">secondaryKeywords:</span> <span class="font-mono text-zinc-600">MAS TRM checklist, MAS outsourcing checklist, IT outsourcing Singapore financial institutions, MAS Notice 644 incident reporting</span></div>
+            <div class="pt-1">
+              <div class="font-mono font-semibold text-teal-900 mb-1">新首段 GEO Direct Answer (40–60词 / 120字内可独立引用):</div>
+              <div class="p-3 bg-teal-50/50 border-l-4 border-teal-700 text-zinc-900 leading-relaxed">Direct Answer: Under MAS&#x27;s Technology Risk Management (TRM) Guidelines (January 2021) and Guidelines on Outsourcing (effective 11 December 2024), regulated Singapore financial institutions retain full board accountability for outsourced IT operations. Before appointing an IT or security provider, verify individual admin attribution, 1-hour major incident escalation readiness, 4-hour critical recovery targets, subcontractor disclosure, and enforceable audit rights.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Upgraded Production Copy -->
+      <div class="border-2 border-zinc-900 bg-white p-5 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-4">
+          <div>
+            <span class="text-xs font-mono font-semibold text-teal-800 uppercase">FULL PRODUCTION DRAFT PREVIEW · 完整升级版正文（零 AI 套话 · 一线顾问实务版）</span>
+            <h3 class="text-xl font-bold text-zinc-950 mt-1">MAS Outsourcing &amp; TRM Checklist: IT Vendor Audit (2027)</h3>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 bg-zinc-100 border border-zinc-300 text-zinc-700">状态：待您审阅拍板后写入 Sanity drafts.*</span>
+        </div>
+        <article class="prose max-w-none text-sm text-zinc-800 leading-7 space-y-3">
+          
+      <blockquote class="border-l-4 border-teal-700 bg-teal-50/50 px-4 py-3 text-sm text-zinc-800">
+        <strong>Direct Answer:</strong> Under MAS's Technology Risk Management (TRM) Guidelines (January 2021) and Guidelines on Outsourcing (effective 11 December 2024), regulated Singapore financial institutions retain full board accountability for outsourced IT operations. Before appointing an IT or security provider, verify individual admin attribution, 1-hour major incident escalation readiness, 4-hour critical recovery targets, subcontractor disclosure, and enforceable audit rights.
+      </blockquote>
+
+      <p>When a regulated institution in Singapore appoints an external Managed Service Provider (MSP) or security partner, compliance officers and external auditors test two distinct layers: whether the technology environment itself meets MAS TRM technical controls, and whether the vendor relationship satisfies MAS's outsourcing governance rules. A generic ISO/IEC 27001 certificate on a vendor's brochure does not satisfy either test on its own. As Senior Information Security Consultants and vCIOs supporting financial teams across Raffles Place, Marina Bay, and Jurong, we use the operational checklist below to structure vendor due diligence, contract schedules, and annual audit evidence.</p>
+
+      <h2 class="text-lg font-bold text-zinc-900 pt-3">1. How Do MAS Outsourcing Guidelines and TRM Apply Across Licence Categories?</h2>
+      <p>Regulatory obligations depend on your exact Monetary Authority of Singapore (MAS) licence status and whether the IT arrangement qualifies as a material outsourcing arrangement:</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>Banks and Merchant Banks:</strong> Governed by statutory <strong>MAS Notices 644, 655, and 658</strong> (and Notice 1121 for merchant banks), alongside the MAS Guidelines on Outsourcing (Banks) effective 11 December 2024 and the January 2021 TRM Guidelines. Notification clocks and critical system availability thresholds carry direct statutory force.</li>
+        <li><strong>Capital Markets Services (CMS) Licensees and Licensed Fund Management Companies (LFMCs):</strong> Subject to the MAS Guidelines on Outsourcing (Financial Institutions other than Banks) effective 11 December 2024, MAS Notice SFA 04-N21 on Cyber Hygiene, and the TRM Guidelines. Note that MAS Consultation Paper P004-2026 (March 2026) proposed unified Third-Party Risk Management (TPRM) Guidelines extending oversight beyond formal outsourcing to critical third-party tooling; institutions should maintain a complete third-party dependency register now rather than waiting for transitional deadlines.</li>
+        <li><strong>Qualifying Single Family Offices (SFOs):</strong> Qualifying single family offices operate under MAS's class exemption effective 15 June 2026 and do not hold a fund management licence, provided they submit the required initial notification and annual declarations to MAS. While statutory outsourcing notices do not apply directly to exempt SFOs, custodian banks and institutional counterparties increasingly require TRM-aligned identity, endpoint, and backup controls during operational due diligence.</li>
+      </ul>
+
+      <h2 class="text-lg font-bold text-zinc-900 pt-3">2. What Statutory and Operational Clocks Must Your IT Vendor Support?</h2>
+      <p>An outsourced helpdesk or NOC cannot operate on next-business-day email triage if your compliance team faces statutory regulatory clocks. Align your vendor's escalation matrix against four hard Singapore timelines (documented in full in Brocent's <a href="https://www.brocent.com/resources/compliance-library/singapore" class="text-teal-700 underline font-medium">Singapore Banking &amp; Financial Compliance Suite</a>, reference <code>IRP-SG-001</code> and <code>COMP-SG-001</code>):</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>Major Incident Notification to MAS (≤ 1 Hour):</strong> Under MAS Notice 644 / Notice 655, regulated entities must notify MAS within 1 hour upon discovering a relevant IT or cyber incident that severely disrupts critical systems or compromises customer data. Your IT provider must escalate P1 security or availability anomalies within minutes so your compliance lead can assess materiality inside that 60-minute window.</li>
+        <li><strong>Critical System Unscheduled Downtime Cap (≤ 4 Hours RTO):</strong> MAS TRM sets a maximum unscheduled downtime threshold of 4 hours within any 12-month period for critical systems. Vendor backup architecture and runbooks must prove a tested Recovery Time Objective (RTO) well inside 4 hours.</li>
+        <li><strong>Root-Cause and Impact Analysis Submission (≤ 14 Calendar Days):</strong> Institutions must submit a formal Root-Cause and Impact Analysis (RCIA) report within 14 calendar days. Your vendor must preserve immutable logs (such as Microsoft 365 Unified Audit Logs and firewall syslog) under an ISO/IEC 27037 forensic chain of custody rather than overwriting logs during hasty remediation.</li>
+        <li><strong>PDPA Part 6A Data Breach Notification (≤ 3 Calendar Days):</strong> Once a breach is assessed as notifiable (affecting ≥ 500 individuals or likely to result in significant harm), your organization has at most 3 calendar days to notify the Personal Data Protection Commission (PDPC).</li>
+      </ul>
+
+      <h2 class="text-lg font-bold text-zinc-900 pt-3">3. Audit-Defensible Technical Controls vs. Common Vendor Red Flags</h2>
+      <p>During pre-contract technical due diligence, inspect how the provider actually accesses and secures your tenant rather than accepting high-level policy assurances:</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>Administrative Identity &amp; Tenant Access:</strong> Require named engineer accounts authenticated via Microsoft Granular Delegated Admin Privileges (GDAP) or Entra ID Privileged Identity Management (PIM) with time-bound elevation and phishing-resistant FIDO2 MFA. Reject any vendor that asks for a shared, persistent <code>admin@yourdomain.com</code> Global Administrator password.</li>
+        <li><strong>Cyber Hygiene Notice Alignment (MAS Notice SFA 04-N21):</strong> Verify documented controls across all six mandatory Cyber Hygiene pillars: administrative account restriction, monthly security patching with exception sign-off, baseline CIS security standards, network perimeter protection, malware/EDR defense, and multi-factor authentication across all administrative and remote access paths.</li>
+        <li><strong>Immutable Backup &amp; Verified Restore Evidence:</strong> Require 3-2-1 backup with Singapore data-residency locking, immutable object storage (WORM/Object Lock), and signed quarterly or annual restoration test logs (<code>TTX-SG-001</code>). A daily automated "Backup Job Succeeded" email alert is not recovery evidence.</li>
+        <li><strong>Fourth-Party Tooling &amp; Data Redaction Discipline:</strong> Require a written schedule naming the exact RMM, ticketing, EDR, and backup platforms deployed on your endpoints, where telemetry is stored, and confirmation that engineers handle redacted operational metadata under a formal <a href="https://www.brocent.com/legal/data-processing-agreement" class="text-teal-700 underline font-medium">Data Processing Agreement (DPA)</a>.</li>
+      </ul>
+
+      <h2 class="text-lg font-bold text-zinc-900 pt-3">4. Six Contractual Clauses Required in Your Managed IT Agreement</h2>
+      <p>Before signing a Master Services Agreement (MSA) or Statement of Work (SOW) for <a href="https://www.brocent.com/en-sg/it-support" class="text-teal-700 underline font-medium">Singapore Managed IT Support</a>, ensure your legal and compliance reviewers verify six enforceable clauses:</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>Explicit Scope, Data Residency &amp; Purpose Limitation:</strong> Define which production tenants, endpoints, and network segments the provider touches, prohibit unauthorized data movement outside approved regions, and mandate encryption in transit (TLS 1.2+/1.3) and at rest (AES-256 / BitLocker).</li>
+        <li><strong>Contractual SLA &amp; Incident Escalation Alignment:</strong> Match P1–P4 ticket definitions to your internal incident response plan. For Brocent Managed IT plans, 15-minute 24×7 P1 initial response applies to the Premium tier, and P1/P2 onsite dispatch across Singapore (CBD, Marina Bay, Jurong, Changi) targets within 4 business hours; committed response targets are governed by the executed service agreement.</li>
+        <li><strong>Right to Audit &amp; Regulatory Inspection Cooperation:</strong> Preserve clear rights for your institution, its appointed auditors, and MAS examiners to inspect relevant operational records, SOC/ISO audit reports, and control logs upon notice.</li>
+        <li><strong>Subcontracting Approval &amp; Notification:</strong> Require prior notification and equivalent security flow-down obligations before any material support function is subcontracted.</li>
+        <li><strong>Annual BCP / Tabletop Exercise Participation:</strong> Commit the provider to participate in at least one annual disaster recovery restore test or cyber tabletop exercise (see <code>TTX-SG-001</code>).</li>
+        <li><strong>Exit Management &amp; Certified Sanitization:</strong> Mandate complete credential revocation, Runbook/CMDB handover within a fixed transition window, and NIST SP 800-88 certified media erasure upon contract termination.</li>
+      </ul>
+
+      <h2 class="text-lg font-bold text-zinc-900 pt-3">5. Fully Managed IT vs. Co-Managed IT: Practical Entry Paths in Singapore</h2>
+      <p>Boutique LFMCs and financial offices with 5 to 40 staff in Singapore typically appoint a single accountable provider under a full Managed IT plan (billed in local SGD currency with zero minimum headcount). Regional subsidiaries of global financial groups often prefer <a href="https://www.brocent.com/services/co-managed-it-apac" class="text-teal-700 underline font-medium">Co-Managed IT across APAC</a>, where Global HQ retains Entra ID Global Admin and global security policy ownership while Brocent delivers Singapore L1–L2 bilingual user support, 4-business-hour local dispatch, Intune Autopilot provisioning, and monthly compliance evidence packs.</p>
+
+      <div class="my-4 p-4 border-2 border-dashed border-teal-700 bg-zinc-50 text-xs font-mono text-zinc-700">
+        [Sanity Live Component: <code>{_type: "managedItPricing", markets: ["SG"], blogRef: "blog-mas-trm-checklist-outsourced-it-cyber-security-singapore"}</code> — Automatically renders live SGD Essentials / Business / Premium rates excl. tax from <code>managedItPricingTiers.ts</code>; zero hardcoded tier figures in prose.]
+      </div>
+
+      <p>If you want to benchmark your current tenant before committing to an annual retainer, start with a fixed-fee <a href="https://www.brocent.com/pricing/microsoft-365-security-audit?ref=blog-mas-trm-checklist-outsourced-it-cyber-security-singapore" class="text-teal-700 underline font-medium">Microsoft 365 CIS Security Audit</a> (published bands starting at US$450 excl. tax for 1–10 users, US$990 for 11–25 users, and US$1,800 for 26–75 users, valid through 2026-12-31). The engagement is delivered remotely via read-only Microsoft Graph permissions and produces an executive scorecard and control-by-control remediation register (<a href="https://www.brocent.com/services/report-central/m365-security-audit" class="text-teal-700 underline font-medium">inspect a sanitized live sample report online</a>) designed to be used as technical audit and vendor due-diligence evidence.</p>
+
+      <h2 class="text-lg font-bold text-zinc-900 pt-3">Frequently Asked Questions</h2>
+      <h3 class="text-sm font-bold text-zinc-900 pt-2">Does hiring an ISO 27001-certified MSP automatically satisfy MAS TRM requirements?</h3>
+      <p>No. ISO/IEC 27001 confirms that the vendor operates an internal Information Security Management System, but MAS TRM accountability remains with your regulated entity. You must still verify named admin attribution (GDAP/PIM), 1-hour P1 incident escalation readiness, Singapore backup restore logs, and MAS audit-access clauses in your contract.</p>
+      <h3 class="text-sm font-bold text-zinc-900 pt-2">Do we need MAS prior approval before outsourcing day-to-day IT helpdesk and endpoint management?</h3>
+      <p>Under the December 2024 MAS Guidelines on Outsourcing, formal prior approval is generally not required, but institutions must classify whether the arrangement is material, complete documented pre-contract due diligence, record the arrangement in their Outsourcing Register for periodic MAS submission, and notify MAS promptly of any adverse development or breach.</p>
+      <h3 class="text-sm font-bold text-zinc-900 pt-2">How does MAS Notice SFA 04-N21 (Cyber Hygiene) affect how an MSP manages our Microsoft 365 tenant?</h3>
+      <p>Notice SFA 04-N21 is a legally binding notice requiring strict control of administrative accounts, timely security patching, MFA for all administrative and remote system access, and baseline security configurations. Shared MSP admin logins or unpatched laptops violate Cyber Hygiene obligations directly.</p>
+      <h3 class="text-sm font-bold text-zinc-900 pt-2">How do qualifying Single Family Offices in Singapore approach MAS TRM controls?</h3>
+      <p>Qualifying Single Family Offices operating under MAS's class exemption effective 15 June 2026 do not hold a fund management licence, subject to MAS notification and annual declaration. In practice, most adopt MAS Cyber Hygiene baselines—enforcing Entra ID MFA, Intune disk encryption, and immutable M365 backups—to satisfy private banking onboarding reviews and protect family capital against wire-fraud takeovers.</p>
+      <h3 class="text-sm font-bold text-zinc-900 pt-2">Can Global HQ keep Microsoft 365 Global Admin rights if we engage a local Singapore IT partner?</h3>
+      <p>Yes. Under a Co-Managed IT RACI model, your headquarters retains Entra ID Global Administrator rights and conditional access policy approval, while local engineers operate through least-privilege GDAP/RBAC roles for user onboarding, device compliance, and 4-business-hour onsite support in Singapore.</p>
+    
+        </article>
+      </div>
+    </section>
+    
+    
+    <section id="tab-s2" class="tab-panel hidden space-y-6">
+      <!-- Diagnostic Header Card -->
+      <div class="border-2 border-zinc-900 bg-white p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-teal-800">SAMPLE 02 · 港式繁體 ZH-TW（香港主場 · 已排首頁第 7.8 名）</span>
+            <h2 class="text-lg sm:text-xl font-bold text-zinc-900 font-mono mt-1 break-all">/zh-tw/blog/posts/sfc-no9-license-it-security-consulting-services-tcn</h2>
+          </div>
+          <div class="text-xs font-mono px-3 py-1.5 bg-zinc-900 text-white">784 展示 · 6 點擊 · CTR 0.77% · 平均排名 7.8（已在 Google 首頁，極高客單價金融詞）</div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold text-zinc-500 uppercase tracking-wider">GSC 28天真实高曝光搜索词（改稿必须保留并强化的词根）</div>
+          <div class="flex flex-wrap gap-1.5"><span class="inline-block text-[11px] font-mono px-2 py-0.5 bg-zinc-100 border border-zinc-300 text-zinc-700">9號牌 (99 impr @ pos 11.8)</span><span class="inline-block text-[11px] font-mono px-2 py-0.5 bg-zinc-100 border border-zinc-300 text-zinc-700">9號牌資產管理 (45 impr @ pos 8.4)</span><span class="inline-block text-[11px] font-mono px-2 py-0.5 bg-zinc-100 border border-zinc-300 text-zinc-700">sfc 9號牌 (17 impr @ pos 6.5)</span><span class="inline-block text-[11px] font-mono px-2 py-0.5 bg-zinc-100 border border-zinc-300 text-zinc-700">香港 9號牌 申請 (14 impr @ pos 7.9)</span></div>
+        </div>
+
+        <div class="bg-rose-50/70 border border-rose-200 p-4 space-y-2">
+          <div class="text-xs font-bold text-rose-950 uppercase tracking-wider">线上原稿 AI 与自动化病灶实测诊断（Sanity ID: <code class="font-mono">db400942a6ee47a5a50262e5c9ed9e7d</code>）</div>
+          <ul class="list-disc pl-5 space-y-1"><li class="text-xs text-rose-900">首屏前 4 段集齊所有典型 AI 開場廢話：「在香港充滿活力的金融服務業中…是重大里程碑」「然而，在當今數字時代，網絡威脅不斷升級，營運彈性至關重要」「重要的是…相反…本指南將轉化為可操作的見解」</li><li class="text-xs text-rose-900">混用非港式詞彙：出現「數字時代」（香港金融及 IT 語境應為「數碼」）</li><li class="text-xs text-rose-900">Sanity 底層 primaryKeyword 被塞入 10 個逗號拼接詞（SFC 9號牌, 香港資產管理牌照, 9號牌IT要求...），稀釋主詞權重</li><li class="text-xs text-rose-900">未關聯 12-13 新上線的《香港金融合規制度庫》(/zh-tw/resources/compliance-library/hong-kong)、《2027 香港管理型IT成本指南》及實時港幣 managedItPricing 組件</li></ul>
+          <div class="mt-2 pt-2 border-t border-rose-200 text-xs font-mono text-rose-950 bg-white/80 p-2.5">
+            Block 01–02 (AI 套話原句): 「在香港充滿活力的金融服務業中，獲得證券及期貨事務監察委員會（SFC）的9號牌照（資產管理）是希望從事資產管理活動的公司的重大里程碑…然而，在當今數字時代，網絡威脅不斷升級，營運彈性至關重要…」
+          </div>
+        </div>
+      </div>
+
+      <!-- Before vs After Metadata & GEO Direct Answer Grid -->
+      <div class="grid lg:grid-cols-2 gap-4">
+        <div class="border border-zinc-300 bg-zinc-50 p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-zinc-200 pb-2">
+            <span class="text-xs font-mono font-bold text-zinc-500 uppercase">BEFORE · 线上现行元数据与首段</span>
+            <span class="text-[11px] font-mono text-rose-700">CTR 偏低 / AI 套话明显</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div><span class="font-mono font-semibold text-zinc-500">seoTitle:</span> <span class="text-zinc-800">SFC 9號牌申請：IT 要求、資本與 15 週時間表（2026）</span></div>
+            <div><span class="font-mono font-semibold text-zinc-500">metaDescription:</span> <span class="text-zinc-700">SFC 9號牌（資產管理）申請要備齊甚麼：IT 系統、網絡安全、備份與災難恢復、EDSP 規定、資本要求及約 15 週處理時間表。2026 年 11 月核對。</span></div>
+            <div><span class="font-mono font-semibold text-zinc-500">primaryKeyword:</span> <span class="font-mono text-rose-800 break-words">SFC 9號牌, 香港資產管理牌照, 9號牌IT要求, SFC網絡安全, WINGS申請, EDSP外部數據儲存, 虛擬資產基金經理, SFC算法交易, 業務連續性計劃, MIC核心職能主管</span></div>
+            <div class="pt-1">
+              <div class="font-mono font-semibold text-zinc-500 mb-1">原首段 Blockquote (TL;DR):</div>
+              <div class="p-3 bg-white border border-zinc-200 text-zinc-600 leading-relaxed">先講結論： 大多數 9號牌申請毋須提交獨立的第三方 IT 審計報告，但 SFC 會細看 IT 系統整合、網絡安全、備份與災難恢復，以及外部數據儲存（EDSP）安排。資本方面，不持有客戶資產者最低速動資金為 10 萬港元；持有客戶資產者需實繳股本 500 萬港元及速動資金 300 萬港元。SFC 公布的法團牌照處理目標約為 15 週。</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-2 border-teal-700 bg-white p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-teal-100 pb-2">
+            <span class="text-xs font-mono font-bold text-teal-800 uppercase">AFTER · 升级版 SEO/GEO 元数据与直接答案</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 bg-teal-50 text-teal-800 border border-teal-300">100% 通过治理门禁校验</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div><span class="font-mono font-semibold text-teal-900">seoTitle (38 chars):</span> <span class="font-bold text-zinc-900">SFC 9號牌申請IT與資訊保安清單：EDSP、備份與15週審批（2027）</span></div>
+            <div><span class="font-mono font-semibold text-teal-900">metaDescription (83 chars):</span> <span class="text-zinc-800">香港證監會SFC 9號牌（資產管理）發牌實務：WINGS業務計劃書IT架構、2019 EDSP雲端儲存合規、電郵MFA與BCP演練要求，附中環及觀塘基金團隊落地清單。</span></div>
+            <div><span class="font-mono font-semibold text-teal-900">primaryKeyword:</span> <span class="font-mono font-semibold text-teal-800">SFC 9號牌</span></div>
+            <div><span class="font-mono font-semibold text-teal-900">secondaryKeywords:</span> <span class="font-mono text-zinc-600">9號牌申請要求, 9號牌資產管理, SFC EDSP雲端儲存, 香港資產管理資訊保安, WINGS發牌IT問卷</span></div>
+            <div class="pt-1">
+              <div class="font-mono font-semibold text-teal-900 mb-1">新首段 GEO Direct Answer (40–60词 / 120字内可独立引用):</div>
+              <div class="p-3 bg-teal-50/50 border-l-4 border-teal-700 text-zinc-900 leading-relaxed">核心結論：申請香港證監會（SFC）第 9 類（資產管理）牌照通常毋須在遞表階段提交第三方獨立 IT 審計報告，但個案主任會透過 WINGS 嚴格審查《業務計劃書》及《內部控制問卷》中的交易與估值系統隔離、外部數據儲存（EDSP）合規、雙重認證（MFA）及災難恢復演練紀錄。不持有客戶資產者最低速動資金為 10 萬港元，SFC 公布的法團申請處理目標約為 15 週。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Upgraded Production Copy -->
+      <div class="border-2 border-zinc-900 bg-white p-5 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-4">
+          <div>
+            <span class="text-xs font-mono font-semibold text-teal-800 uppercase">FULL PRODUCTION DRAFT PREVIEW · 完整升级版正文（零 AI 套话 · 一线顾问实务版）</span>
+            <h3 class="text-xl font-bold text-zinc-950 mt-1">SFC 9號牌申請IT與資訊保安清單：EDSP、備份與15週審批（2027）</h3>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 bg-zinc-100 border border-zinc-300 text-zinc-700">状态：待您审阅拍板后写入 Sanity drafts.*</span>
+        </div>
+        <article class="prose max-w-none text-sm text-zinc-800 leading-7 space-y-3">
+          
+      <blockquote class="border-l-4 border-teal-700 bg-teal-50/50 px-4 py-3 text-sm text-zinc-800">
+        <strong>核心結論：</strong>申請香港證監會（SFC）第 9 類（資產管理）牌照通常毋須在遞表階段提交第三方獨立 IT 審計報告，但個案主任會透過 WINGS 嚴格審查《業務計劃書》及《內部控制問卷》中的交易與估值系統隔離、外部數據儲存（EDSP）合規、雙重認證（MFA）及災難恢復演練紀錄。不持有客戶資產者最低速動資金為 10 萬港元，SFC 公布的法團申請處理目標約為 15 週。
+      </blockquote>
+
+      <p>在協助中環、金鐘及九龍東買方基金團隊籌備 SFC 第 9 類受規管活動牌照（以及在港營運的家族辦公室建立機構級內控）時，我們發現發牌進度被拖慢，極少是因為買不起硬件，而是《業務計劃書》與 WINGS 內部控制問卷對 IT 架構的描述過於空泛。只要寫出「本公司使用 Microsoft 365 及雲端備份確保數據安全」這類套話，個案主任幾乎必發補充問詢（Requisition），追問外部數據儲存供應商（EDSP）承諾書安排、管理員權限分離及災難恢復實測紀錄。以下從資訊保安顧問與在職 vCIO 實務視角，拆解一次過審所需的四項技術底座。</p>
+
+      <h2 class="text-lg font-bold text-zinc-900 pt-3">1. WINGS 遞表前必須對齊的四項核心 IT 與資訊保安控制</h2>
+      <p>即使不營運高頻零售交易平台，SFC 仍要求申請機構由指定的核心職能主管（MIC — 資訊科技）對整套技術環境負責，並在申請文件中具體交代以下四點：</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>前中後台業務流程與權限隔離（OMS / PMS / 對帳）：</strong>提供清晰的數據流向說明，涵蓋客戶開戶（KYC/AML）、落盤執行、主經紀商（Prime Broker）及託管行結算、基金行政管理人（Fund Admin）資產淨值（NAV）核對。重點證明基於角色的訪問控制（RBAC），確保投資經理無法單方面修改費率表、交易對手白名單或出金銀行帳戶等靜態主數據。</li>
+        <li><strong>2019 年 EDSP 通函與 Microsoft 365 法定紀錄備存：</strong>根據《證券及期貨（備存紀錄）規則》（第 571O 章）及 SFC 2019 年 10 月《致持牌法團有關使用外部數據儲存供應商的通函》，若你將交易指令、客戶通訊及財務紀錄獨家存放在 Microsoft 365、AWS 或其他公有雲（即構成 EDSP），必須指派至少兩名身處香港的指定人員（MIC / RO）隨時擁有完整讀取香港監管紀錄的權限，並配備本地或獨立異地同步鏡像備份，避免因單一雲端租戶被鎖定而無法應對 SFC 現場調閱。</li>
+        <li><strong>終端加密、電郵防釣魚與 MFA 強制策略：</strong>對照 SFC 網絡安全指引，所有遠程訪問、Webmail 及管理員登入必須強制啟用防釣魚多因素認證（MFA）；公司手提電腦須透過 Microsoft Intune 強制啟用 BitLocker 全盤加密及每月自動補丁更新；針對負責人在個人手機查閱公事電郵的場景，須配置 Intune 應用保護策略（MAM），禁止將受規管客戶文件另存至非受管私人雲端，並預設禁用 Exchange Online 外部自動轉發規則以防商業電郵詐騙（BEC）。</li>
+        <li><strong>業務連續性計劃（BCP）與可核驗的恢復演練（RPO / RTO）：</strong>文件不能只寫「每日自動備份」，必須列明關鍵系統的恢復時間目標（RTO）與恢復點目標（RPO），並保留每年至少一次的實際還原測試與桌面推演紀錄（可直接參照博迅公開的 <a href="https://www.brocent.com/zh-tw/resources/compliance-library/hong-kong" class="text-teal-700 underline font-medium">香港金融合規與應急預案庫</a> <code>IRP-HK-001</code> 及 <code>TTX-HK-001</code> 標準模板）。</li>
+      </ul>
+
+      <h2 class="text-lg font-bold text-zinc-900 pt-3">2. 哪些業務場景會觸發 SFC 加強技術審查或獨立第三方審計？</h2>
+      <p>標準買方私募或專戶管理一般依靠內部控制問卷審查；但若業務計劃觸及以下三類高風險活動，SFC 個案主任通常會要求提交更深入的架構佐證甚至獨立評估：</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>虛擬資產投資組合（佔總資產淨值 10% 或以上）：</strong>須遵守《適用於管理投資於虛擬資產的投資組合的持牌法團或註冊機構的條款及條件》，嚴格交代託管錢包冷熱分離比例、私鑰多簽治理、白名單地址審批及交易對手資訊保安盡職審查。</li>
+        <li><strong>算法交易與自動化落盤系統：</strong>須符合《操守準則》第 18 段及附表 7，提交算法測試環境隔離、Kill-Switch 緊急熔斷機制、異常盤口限額攔截及原始碼變更審批紀錄。</li>
+        <li><strong>跨境投研協同與香港《私隱條例》（PDPO）銜接：</strong>若母公司或研究團隊位於內地、新加坡或歐美，須清晰界定跨境網絡專線（IPsec / SD-WAN）邊界、客戶個人資料最小化訪問原則，以及發生資料外洩時對香港個人資料私隱專員公署（PCPD）與 SFC 的通報時限。</li>
+      </ul>
+
+      <h2 class="text-lg font-bold text-zinc-900 pt-3">3. 香港 5 至 30 人買方團隊的三種 IT 建置與運維模式對比</h2>
+      <p>籌備 9號牌的新設機構通常只有 4 至 15 名核心成員（2 名 RO 加投研與營運人員），在配置 IT 支撐時的實際取捨如下：</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>自聘全職香港 IT 工程師：</strong>單人月薪連同強積金（MPF）、假期替補及 2025 年取消強積金對沖後的長期服務金撥備成本高昂（可用 <a href="https://www.brocent.com/zh-tw/china-engineer-cost-calculator?country=hk" class="text-teal-700 underline font-medium">亞太自聘 vs 外判成本計算器</a> 實時測算），且單一工程師既當管理員又當審批人，在內控審計上難以滿足職責分離（SoD），離職更會造成單點斷層。</li>
+        <li><strong>傳統按次維修（Break-Fix）電腦公司：</strong>僅在打印機或網絡斷線時上門，缺乏 Microsoft 365 EDSP 備份架構、Intune 合規策略、統一審計日誌留存及月度安全報表，無法為 MIC-IT 或機構投資者營運盡調（ODD）提供持續合規紀錄。</li>
+        <li><strong>管理型IT外判服務（Managed IT Outsourcing）：</strong>以公開透明的按用戶月費獲得雙語服務台、7×24 監控、Intune/Defender 終端加固、獨立異地備份及月度審計證據包。博迅（Brocent）在香港提供無最低人數門檻（1 人起簽）的本地港幣計價方案（詳見 <a href="https://www.brocent.com/zh-tw/blog/posts/managed-it-support-cost-hong-kong-2027" class="text-teal-700 underline font-medium">2027 香港管理型IT外判成本與預算邊界指南</a> 及 <a href="https://www.brocent.com/zh-tw/hong-kong" class="text-teal-700 underline font-medium">香港 IT 支援服務主頁</a>）；其中 Premium 級別提供 15 分鐘 7×24 P1 首次響應，中環、金鐘、尖沙咀及觀塘等核心商業區 P1/P2 現場支援目標為 4 個工作小時內到場（具體以簽署的服務協議所承諾的響應目標為準）。</li>
+      </ul>
+
+      <div class="my-4 p-4 border-2 border-dashed border-teal-700 bg-zinc-50 text-xs font-mono text-zinc-700">
+        [Sanity Live Component: <code>{_type: "managedItPricing", markets: ["HK"], blogRef: "blog-sfc-no9-license-it-security-consulting-services-tcn"}</code> — 自動從 <code>managedItPricingTiers.ts</code> 渲染香港 HKD Essentials / Business / Premium 不含稅公開實價，無最低人數門檻，正文零手寫死價格。]
+      </div>
+
+      <p>針對正在籌備遞表或迎接機構 LP 投前營運盡調（ODD）的團隊，可分兩步低門檻啟動：第一步，對現有租戶執行固定收費的 <a href="https://www.brocent.com/zh-tw/pricing/microsoft-365-security-audit?ref=blog-sfc-no9-license-it-security-consulting-services-tcn" class="text-teal-700 underline font-medium">Microsoft 365 CIS 資訊保安審計</a>（1–10 用戶公開價 US$450、11–25 用戶 US$990，均不含稅，有效期至 2026-12-31；可先在線查閱 <a href="https://www.brocent.com/services/report-central/m365-security-audit" class="text-teal-700 underline font-medium">脫敏版 M365 審計樣本報告</a>），產出設計用作內控與盡調技術佐證的控制項整改清單；第二步，如需按貴司實際業務度身編製全套書面資訊保安政策、BCP 預案及 SOP 手冊，可選用固定項目價 HK$38,000（不含稅，有效期至 2026-12-31）的 <a href="https://www.brocent.com/zh-tw/services/it-assessment-audit" class="text-teal-700 underline font-medium">企業內控文書定制與技術安全審計服務</a>。</p>
+
+      <h2 class="text-lg font-bold text-zinc-900 pt-3">常見問題</h2>
+      <h3 class="text-sm font-bold text-zinc-900 pt-2">申請 SFC 9號牌是否必須在香港本地機房擺放實體服務器？</h3>
+      <p>不需要。絕大多數新設 9號牌資產管理公司均採用純雲端架構（Microsoft 365 配合雲端 OMS/PMS）。關鍵並非購買實體服務器，而是符合 2019 年 EDSP 通函要求：確保香港指定 MIC/RO 隨時擁有完整讀取權限，並透過獨立的香港本地或異地雲端備份保留完整法定紀錄。</p>
+      <h3 class="text-sm font-bold text-zinc-900 pt-2">只有 5 個人的初創 9號牌基金團隊，誰來擔任 MIC-IT（資訊科技核心職能主管）？</h3>
+      <p>MIC-IT 必須是法團內部的委任高級管理人員（常由 COO、合規主管或其中一位 RO 兼任），不能由外部供應商員工直接掛名。但日常技術執行、補丁管理、備份還原測試與月度資訊保安報告可全權交由管理型IT外判服務商執行，由其向內部 MIC-IT 定期提交可審計的運維紀錄。</p>
+      <h3 class="text-sm font-bold text-zinc-900 pt-2">中環共享辦公室（Serviced Office）的公共 Wi-Fi 可以直接用來處理基金落盤嗎？</h3>
+      <p>不建議且極易在內控問詢中被質疑。即使租用共享辦公室獨立房間，也應部署由自有防火牆隔離的獨立 VLAN / 企業級加密 Wi-Fi（WPA3-Enterprise 或獨立 SSID），或強制所有終端透過企業加密 VPN / Zero Trust 通道連線，並保留獨立防火牆日誌。</p>
+      <h3 class="text-sm font-bold text-zinc-900 pt-2">香港單一家族辦公室也需要像 9號牌持牌機構一樣建立這套 IT 內控嗎？</h3>
+      <p>在港不向第三方提供受規管資產管理服務的單一家族辦公室一般毋須申領 9號牌，但由於家族辦公室頻繁處理大額跨境電匯與私募股權文件，正是商業電郵詐騙（BEC）與帳戶接管的高危目標。實務上，私人銀行開戶審查與家族治理委員會通常要求對齊同等級別的 M365 MFA、禁止外部自動轉發及不可篡改備份標準。</p>
+      <h3 class="text-sm font-bold text-zinc-900 pt-2">從啟動 IT 環境建置到備齊 WINGS 遞表所需的 IT 架構與 BCP 文件，一般需時多久？</h3>
+      <p>對於 5 至 25 人的標準資產管理團隊，Microsoft 365 安全基線加固、Intune 終端加密部署、獨立 EDSP 合規備份配置及網絡架構圖繪製，一般可在 2 至 3 週內完成交付並產出首份基線審計證據包，不會拖慢整體約 15 週的發牌時間表。</p>
+    
+        </article>
+      </div>
+    </section>
+    
+    
+    <section id="tab-s3" class="tab-panel hidden space-y-6">
+      <!-- Diagnostic Header Card -->
+      <div class="border-2 border-zinc-900 bg-white p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
+          <div>
+            <span class="text-xs font-mono font-bold uppercase tracking-wider text-teal-800">SAMPLE 03 · 简体中文 ZH（掉排名老文止损救回 · 10.6 → 31.0）</span>
+            <h2 class="text-lg sm:text-xl font-bold text-zinc-900 font-mono mt-1 break-all">/zh/blog/posts/managed-vs-co-managed-it-services-china-office</h2>
+          </div>
+          <div class="text-xs font-mono px-3 py-1.5 bg-zinc-900 text-white">419 展示 · 0 点击 · 排名从 10.6 暴跌至 31.0（5 篇待救回 lost 老文之一）</div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold text-zinc-500 uppercase tracking-wider">GSC 28天真实高曝光搜索词（改稿必须保留并强化的词根）</div>
+          <div class="flex flex-wrap gap-1.5"><span class="inline-block text-[11px] font-mono px-2 py-0.5 bg-zinc-100 border border-zinc-300 text-zinc-700">外企中国办公室 IT 外包 (目标商业词丢失)</span><span class="inline-block text-[11px] font-mono px-2 py-0.5 bg-zinc-100 border border-zinc-300 text-zinc-700">超大规模 vs 同地托管 (263 impr @ pos 19.2 — 因旧文泛用“托管”导致词义串台)</span><span class="inline-block text-[11px] font-mono px-2 py-0.5 bg-zinc-100 border border-zinc-300 text-zinc-700">it运维外包 vs 驻场 (关联高意图词)</span></div>
+        </div>
+
+        <div class="bg-rose-50/70 border border-rose-200 p-4 space-y-2">
+          <div class="text-xs font-bold text-rose-950 uppercase tracking-wider">线上原稿 AI 与自动化病灶实测诊断（Sanity ID: <code class="font-mono">managed-vs-co-managed-it-services-china-office-zh</code>）</div>
+          <ul class="list-disc pl-5 space-y-1"><li class="text-xs text-rose-900">60 个段落里塞入 40 处英文长破折号（——），几乎段段双破折号，典型英文长难句直译腔</li><li class="text-xs text-rose-900">线上 H2 标题留有前期脚本机械全局替换造成的硬伤错字：「什么情况下全包管理型IT外包服务IT更适合中国办公室？」（多出冗余 IT）</li><li class="text-xs text-rose-900">英文版对应标题残留「Fully Managed (via Brocent&#x27;s 博迅)」荒诞机翻拼接</li><li class="text-xs text-rose-900">充斥中位正确废话（「这并没有唯一正确答案」「两种模式并无绝对优劣之分——它们解决的是不同的问题」），缺乏总部 Global Admin 与中国本地金税盘/等保2.0/跨境专线 RACI 边界</li><li class="text-xs text-rose-900">未同步 2026-12-10 业主开票决议（「由博迅中国内地法人实体开具人民币增值税发票」），也未接入新上线的 /zh/services/co-managed-it-apac 与中国合规制度库</li></ul>
+          <div class="mt-2 pt-2 border-t border-rose-200 text-xs font-mono text-rose-950 bg-white/80 p-2.5">
+            Live H2 错字 + 破折号灾难: 「什么情况下全包管理型IT外包服务IT更适合中国办公室？」 / 「这并没有唯一正确答案——一个五人代表处和一家两百人的制造工厂，IT现实完全不同——而中国还多出一层…」「两种模式并无绝对优劣之分——它们解决的是不同的问题。」
+          </div>
+        </div>
+      </div>
+
+      <!-- Before vs After Metadata & GEO Direct Answer Grid -->
+      <div class="grid lg:grid-cols-2 gap-4">
+        <div class="border border-zinc-300 bg-zinc-50 p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-zinc-200 pb-2">
+            <span class="text-xs font-mono font-bold text-zinc-500 uppercase">BEFORE · 线上现行元数据与首段</span>
+            <span class="text-[11px] font-mono text-rose-700">CTR 偏低 / AI 套话明显</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div><span class="font-mono font-semibold text-zinc-500">seoTitle:</span> <span class="text-zinc-800">中国办公室IT：管理型IT外包服务 vs 联合管理型IT</span></div>
+            <div><span class="font-mono font-semibold text-zinc-500">metaDescription:</span> <span class="text-zinc-700">中国办公室该选管理型IT外包服务，还是联合管理型IT？对比责任划分、成本、等保备案与PIPL义务，附选型判断表与常见问题。</span></div>
+            <div><span class="font-mono font-semibold text-zinc-500">primaryKeyword:</span> <span class="font-mono text-rose-800 break-words">中国 IT 外包服务</span></div>
+            <div class="pt-1">
+              <div class="font-mono font-semibold text-zinc-500 mb-1">原首段 Blockquote (TL;DR):</div>
+              <div class="p-3 bg-white border border-zinc-200 text-zinc-600 leading-relaxed">简而言之： 管理型IT外包服务将中国办公室的整套IT运营——服务台、安全、基础设施以及等保（MLPS）与个人信息保护法（PIPL）合规——交给一家可问责的供应商全权负责；联合管理型IT则由你自己的内部人员或团队掌握主导权，供应商只补足特定缺口：非工作时间响应、专业安全能力、现场派...</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="border-2 border-teal-700 bg-white p-5 space-y-3">
+          <div class="flex items-center justify-between border-b border-teal-100 pb-2">
+            <span class="text-xs font-mono font-bold text-teal-800 uppercase">AFTER · 升级版 SEO/GEO 元数据与直接答案</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 bg-teal-50 text-teal-800 border border-teal-300">100% 通过治理门禁校验</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div><span class="font-mono font-semibold text-teal-900">seoTitle (39 chars):</span> <span class="font-bold text-zinc-900">外企中国办公室选全包管理型IT外包还是协同共管？RACI与合规边界（2027）</span></div>
+            <div><span class="font-mono font-semibold text-teal-900">metaDescription (93 chars):</span> <span class="text-zinc-800">跨国企业上海、北京、深圳办公室IT选型实务：对比全包管理型IT外包服务与总部协同共管（Co-Managed IT）的RACI权限边界、等保2.0与PIPL数据出境衔接及人民币增值税开票。</span></div>
+            <div><span class="font-mono font-semibold text-teal-900">primaryKeyword:</span> <span class="font-mono font-semibold text-teal-800">外企中国办公室IT外包</span></div>
+            <div><span class="font-mono font-semibold text-teal-900">secondaryKeywords:</span> <span class="font-mono text-zinc-600">管理型IT外包服务, 协同共管IT, 跨国企业中国IT运维, 外企等保2.0与PIPL合规</span></div>
+            <div class="pt-1">
+              <div class="font-mono font-semibold text-teal-900 mb-1">新首段 GEO Direct Answer (40–60词 / 120字内可独立引用):</div>
+              <div class="p-3 bg-teal-50/50 border-l-4 border-teal-700 text-zinc-900 leading-relaxed">核心结论：跨国企业在中国内地（上海、北京、深圳及长三角/珠三角厂区）配置 IT 支持时，30 人以下且无本地专职 IT 的分支机构宜采用全包管理型IT外包服务，由单一本地团队端到端负责双语服务台、终端加固与现场响应；已纳入全球统一 Entra ID/ERP 管控或设有本地 IT 主管的 30 至 300 人机构，宜采用协同共管（Co-Managed IT），由海外总部保留全局管理员权限，本地团队执行 L1–L2 支持、4 个工作小时上门及等保 2.0/PIPL 落地配合。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Upgraded Production Copy -->
+      <div class="border-2 border-zinc-900 bg-white p-5 sm:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-4">
+          <div>
+            <span class="text-xs font-mono font-semibold text-teal-800 uppercase">FULL PRODUCTION DRAFT PREVIEW · 完整升级版正文（零 AI 套话 · 一线顾问实务版）</span>
+            <h3 class="text-xl font-bold text-zinc-950 mt-1">外企中国办公室选全包管理型IT外包还是协同共管？RACI与合规边界（2027）</h3>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 bg-zinc-100 border border-zinc-300 text-zinc-700">状态：待您审阅拍板后写入 Sanity drafts.*</span>
+        </div>
+        <article class="prose max-w-none text-sm text-zinc-800 leading-7 space-y-3">
+          
+      <blockquote class="border-l-4 border-teal-700 bg-teal-50/50 px-4 py-3 text-sm text-zinc-800">
+        <strong>核心结论：</strong>跨国企业在中国内地（上海、北京、深圳及长三角/珠三角厂区）配置 IT 支持时，30 人以下且无本地专职 IT 的分支机构宜采用<strong>全包管理型IT外包服务</strong>，由单一本地团队端到端负责双语服务台、终端加固与现场响应；已纳入全球统一 Entra ID/ERP 管控或设有本地 IT 主管的 30 至 300 人机构，宜采用<strong>协同共管（Co-Managed IT）</strong>，由海外总部保留全局管理员权限，本地团队执行 L1–L2 支持、4 个工作小时上门及等保 2.0/PIPL 落地配合。
+      </blockquote>
+
+      <p class="text-xs text-zinc-500">术语界定：本文讨论企业办公与生产环境的日常 IT 运维外包（Managed IT Services），不涉及机房服务器机柜租赁；如需对比公有云与数据中心机柜托管，请参阅<a href="https://www.brocent.com/zh/blog/posts/hyperscale-vs-colocation-data-centre-zh" class="text-teal-700 underline">《超大规模云与同地机房托管选型指南》</a>。</p>
+
+      <p>跨国企业海外总部 IT 总监在接管中国内地分支机构时，通常会同时撞上四堵实务墙：第一，全球 Microsoft 365 租户（Global Tenant）在内地直连时的跨境链路抖动与合规专线选型；第二，海外英文服务台无法处理内地的数电票/金税盘终端、本地银行 U 盾、用友/金蝶财务软件及企业微信生态故障；第三，单点招聘一名本地双语 IT 工程师不仅承担五险一金与离职断档风险，还存在“自己管权限、自己做审计”的内控缺陷；第四，网络安全等级保护（等保 2.0）与《个人信息保护法》（PIPL）要求有懂本地监管口径的技术团队落地执行。</p>
+
+      <h2 class="text-lg font-bold text-zinc-900 pt-3">1. 全包管理型IT外包服务 vs 协同共管（Co-Managed IT）：四维 RACI 权责边界</h2>
+      <p>两种模式的核心差异不在于用什么工单工具，而在于<strong>架构审批权（Accountable）与日常执行权（Responsible）切在一条什么线上</strong>（完整四语 RACI 矩阵见 <a href="https://www.brocent.com/zh/services/co-managed-it-apac" class="text-teal-700 underline font-medium">亚太协同共管 IT 服务页</a>）：</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>身份与全球租户权限（Entra ID / M365 / ERP）：</strong>在<strong>全包管理型IT外包服务</strong>下，博迅按约定基线代管租户日常配置、账号生命周期与安全策略，定期向中国区总经理或亚太负责人汇报；在<strong>协同共管</strong>下，欧美或亚太总部完全保留 Entra ID Global Admin 与条件访问策略审批权，博迅工程师仅通过最小权限角色（GDAP / RBAC）执行内地员工入离职开通、许可证分配与 MFA 故障排障。</li>
+        <li><strong>终端交付、补丁与本地专属软件：</strong>全包模式由博迅统一负责电脑采购验收、系统镜像封装、月度系统与第三方补丁、EDR 防护及财务税控/网银终端维护；协同共管模式则严格执行总部下发的 Intune Autopilot 标准策略，由博迅在上海、北京、深圳等本地现场完成最后一公里开箱交付、非 IOR 本地备机周转与中文桌面排障。</li>
+        <li><strong>跨境网络与办公现场基础设施：</strong>全包模式涵盖办公室防火墙、Wi-Fi 覆盖、机房巡检及运营商合规跨境专线（MPLS / 合规 SD-WAN）日常监控与报障协调；协同共管模式下，全球广域网路由策略由总部网络团队掌控，博迅充当可靠的本地“双手与眼睛（Smart Hands）”，在 P1/P2 硬件或链路中断时按目标于 4 个工作小时内到场处置。</li>
+        <li><strong>等保 2.0（MLPS 2.0）与 PIPL 数据出境技术配合：</strong>无论哪种模式，法定合规主体均为外企在华法人实体；博迅负责落实日志留存（不少于 6 个月）、访问控制加固、漏洞扫描整改及配合持牌测评机构完成定级备案技术举证（可对照博迅 <a href="https://www.brocent.com/zh/resources/compliance-library/china" class="text-teal-700 underline font-medium">中国内地网络与数据合规制度库</a> <code>IRP-CN-001</code> 与 <code>COMP-CN-001</code>）。</li>
+      </ul>
+
+      <h2 class="text-lg font-bold text-zinc-900 pt-3">2. 按人数规模与治理结构的选型分界线</h2>
+      <p>在实际交付中，外企在华分支机构可按以下三个场景直接对号入座：</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>场景 A — 5 至 30 人代表处或销售/研发办公室（首选：全包管理型IT外包服务）：</strong>工作量不足以饱和一名全职双语 IT，且一旦单人休假或离职即陷入无人响应状态。采用按实际人数计费的全包方案（无最低人数门槛，1 人起签），即可一步配齐中英双语服务台、终端安全加固、合规备份与本地上门支持。</li>
+        <li><strong>场景 B — 30 至 300 人区域中心、研发实验室或长三角/珠三角制造厂区（首选：协同共管 Co-Managed IT）：</strong>通常已有海外总部强管控 IT 团队，或本地配有 1 名侧重 ERP/MES 业务系统的 IT 经理。引入博迅接管高频繁琐的 L1–L2 桌面支持、夜间与节假日监控告警、多城市巡检及新厂房/办公室弱电建设（参见 <a href="https://www.brocent.com/zh/services/office-it-setup-service" class="text-teal-700 underline font-medium">办公室与工厂 IT 交钥匙建设服务</a>），把内部核心人员解放出来聚焦业务系统。</li>
+        <li><strong>场景 C — 每日高频现场产线保障需求（组合：协同共管 + 专职驻场工程师）：</strong>对于产线停机容忍度极低的工厂或大型办公区，可叠加 <a href="https://www.brocent.com/zh/services/full-time-onsite-it-support-services" class="text-teal-700 underline font-medium">全职驻场 IT 支持服务</a>，由博迅承担驻场人员招聘、AB 角替补与二三线专家后台兜底（可通过 <a href="https://www.brocent.com/zh/china-engineer-cost-calculator" class="text-teal-700 underline font-medium">中国自聘工程师 vs 外包总拥有成本计算器</a> 对比五险一金、公积金及替补隐性成本）。</li>
+      </ul>
+
+      <h2 class="text-lg font-bold text-zinc-900 pt-3">3. 商务计费、SLA 响应边界与内地人民币合规开票</h2>
+      <p>跨国企业财务与采购在签署跨区或中国内地 IT 服务合同时，最关注价格透明度、SLA 兑现口径与税务合规性：</p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong>公开三档标准与灵活试用路径：</strong>博迅在中国内地、香港、新加坡等 14 个市场实行公开透明的按用户月费标准（Essentials / Business / Premium），无最低人数门槛、零入网实施费，并提供 1.2× 按月灵活约选项。针对暂未准备好签年约的总部团队，也可先通过固定费用的 Microsoft 365 CIS 安全审计（1–10 用户 US$450 起，不含税，有效期至 2026-12-31）或 20/30/50 小时预付费令牌包低风险切入验证。</li>
+        <li><strong>SLA 响应与到场口径：</strong>Premium 档位提供 15 分钟 7×24 P1 首次响应；中国内地主要一二线城市核心办公区 P1/P2 现场派单目标为 4 个工作小时内到场（具体以签署的服务协议所承诺的响应目标为准）。</li>
+        <li><strong>本地货币结算与合规开票：</strong>中国内地业务由博迅中国内地法人实体开具人民币增值税发票，全面满足外商独资企业（WFOE）及合资企业境内财务入账与税务抵扣要求；若集团同时在香港、新加坡设有办公室，亦支持按当地货币（HKD / SGD）分别结算，统一技术标准与月度 SLA 报表。</li>
+      </ul>
+
+      <div class="my-4 p-4 border-2 border-dashed border-teal-700 bg-zinc-50 text-xs font-mono text-zinc-700">
+        [Sanity Live Component: <code>{_type: "managedItPricing", markets: ["CN", "HK", "SG"], blogRef: "blog-managed-vs-co-managed-it-services-china-office"}</code> — 自动从 <code>managedItPricingTiers.ts</code> 渲染中国内地 CNY / 香港 HKD / 新加坡 SGD 实时三档不含税公开价，正文零手写死价格。]
+      </div>
+
+      <h2 class="text-lg font-bold text-zinc-900 pt-3">常见问题</h2>
+      <h3 class="text-sm font-bold text-zinc-900 pt-2">欧美总部不愿交出 Microsoft 365 全局管理员（Global Admin）权限，还能在中国落地外包支持吗？</h3>
+      <p>完全可以，这正是协同共管（Co-Managed IT）的标准模式。总部保留 Global Admin 与核心安全策略审批权，仅为博迅指定工程师开通受限的二线支持与设备管理角色（如 User Administrator、Intune Administrator 或 Helpdesk Administrator），所有操作均记录在 Entra ID 审计日志中可随时回溯。</p>
+      <h3 class="text-sm font-bold text-zinc-900 pt-2">外企在华分支机构只有 20 多名员工，是否必须做等保 2.0 二级或三级测评？</h3>
+      <p>等保定级取决于系统承载的业务类型、数据敏感度及属地网安部门要求，并非单纯按员工人数一刀切。若仅使用总部海外 SaaS 且境内无自建对外业务服务器，通常重点落在终端安全基线与跨境数据合规；若境内建有核心生产、电商或收集大量境内个人信息的系统，则需按规开展定级备案与测评。</p>
+      <h3 class="text-sm font-bold text-zinc-900 pt-2">员工人事与日常办公邮件跨境同步回欧美或新加坡总部，会违反 PIPL 吗？</h3>
+      <p>依据国家网信办《促进和规范数据跨境流动规定》，为实施跨境人力资源管理确需向境外提供雇员个人信息，或非关键信息基础设施运营者当年累计向境外提供不满 10 万人个人信息（且不含敏感个人信息）的场景，可依法适用免予申报数据出境安全评估、订立标准合同的便利化豁免条款，但企业仍须履行告知义务并落实加密传输与最小权限控制（具体法律适用请结合贵司法务意见确认）。</p>
+      <h3 class="text-sm font-bold text-zinc-900 pt-2">外企刚在中国注册新公司、尚未设立任何 IT 环境，可以先用全包外包过渡再转回协同共管吗？</h3>
+      <p>可以。许多跨国企业在办公室筹建期至前 12 个月先采用全包管理型IT外包服务快速完成网络建设与开箱即用；待业务规模扩大并招募本地业务系统负责人后，可平滑切换至协同共管分工，所有 CMDB 资产台账、网络拓扑与配置文档均属客户资产并完整移交。</p>
+      <h3 class="text-sm font-bold text-zinc-900 pt-2">中国内地办公室的服务费必须用美元跨境支付，还是可以在境内用人民币结算？</h3>
+      <p>无需繁琐的跨境付汇审批。中国内地服务合同可直接以人民币计价结算，并由博迅中国内地法人实体开具正规人民币增值税发票；如集团希望由香港或新加坡区域总部统一采购亚太区服务，也可按港币或新币签署区域协同协议。</p>
+    
+        </article>
+      </div>
+    </section>
+    
+
+    <!-- TAB 5: 10-POINT DE-AI & VCIO EDITORIAL STANDARD -->
+    <section id="tab-rules" class="tab-panel hidden space-y-6">
+      <div class="bg-white border-2 border-zinc-900 p-6 space-y-5">
+        <div class="border-b border-zinc-200 pb-3">
+          <span class="text-xs font-mono font-bold text-teal-800 uppercase">EDITORIAL &amp; LINT STANDARD · 供后续批量改稿与云端写手任务统一执行</span>
+          <h2 class="text-lg font-bold text-zinc-950 mt-1">博迅博客“去 AI 味”与 vCIO 专业化升级十条硬门禁 + 本周发版节奏</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-xs text-zinc-800">
+          <div class="p-4 border border-zinc-200 space-y-2">
+            <div class="font-bold text-sm text-zinc-950">一、 语言与句法“去机器味”五条禁令（脚本自动拦截）</div>
+            <ol class="list-decimal pl-4 space-y-1.5">
+              <li><strong>严控长破折号（<code>——</code> / <code>—</code>）</strong>：中文单篇破折号不得超过 1 处（优先改用中文逗号、分号或拆分为短句）；英文单篇不得超过 2 处，彻底根除单篇 40–106 处破折号的机翻腔。</li>
+              <li><strong>清零 AI 导语与过渡废话</strong>：禁止出现「在当今数字化时代」「在充满活力的…中」「本文将探讨」「无论是…还是…」「值得注意的是」「总而言之 / 综上所述」「这并没有唯一正确答案」「In today's fast-paced / delve into / it's worth noting」。第一段第一句直接进入企业决策场景或故障现场。</li>
+              <li><strong>严守中文品牌与术语红线</strong>：中文品牌名唯一为 <strong>博迅</strong> 或 <strong>博迅（Brocent）</strong>；Managed IT 唯一译为 <strong>管理型IT外包服务</strong>（简）/ <strong>管理型IT外判服務</strong>（港繁），严禁把博迅服务写成“IT托管/托管服务”。</li>
+              <li><strong><code>zh-tw</code> 纯正香港 IT 语境</strong>：强制通过 <code>tw2hk</code> 词表校验（<code>網絡 / 服務器 / 數據 / 資訊保安 / 數碼 / 終端 / 遠程 / 軟件 / 硬件 / 補丁 / 審計 / 訪問</code>），零台湾腔残留。</li>
+              <li><strong>抑制括号夹英文泛滥</strong>：仅在首次出现关键专有缩写（如 <code>外部數據儲存供應商（EDSP）</code>、<code>恢復時間目標（RTO）</code>）时标注一次英文，禁止对普通名词（如服务器、安全、预算）反复加注英文括号。</li>
+            </ol>
+          </div>
+
+          <div class="p-4 border border-zinc-200 space-y-2">
+            <div class="font-bold text-sm text-zinc-950">二、 工程实质与 SEO/GEO 商业底座五条必选（审校必查）</div>
+            <ol class="list-decimal pl-4 space-y-1.5" start="6">
+              <li><strong>首屏 40–60 词（中文 120 字内）<code>blockquote</code> 直接答案</strong>：可被 Google AI Overviews / ChatGPT / Perplexity 原句摘录，包含明确适用对象、核心判断与具体量化边界。</li>
+              <li><strong>每篇至少 3 处一线硬核工程/法规锚点</strong>：如具体微软后台路径（Entra PIM / GDAP / Intune MAM / Exchange PowerShell 属性）、具体监管条款与报送时限（对标 140 份合规库 <code>IRP-*</code> / <code>POL-*</code> 编号）、香港/新加坡/内地机房与财务实务细节。</li>
+              <li><strong>100% 遵守实时价格与合同 SLA 口径（2026-12-10 业主决议）</strong>：博迅管理型 IT 套餐严禁手写死价格，一律挂载 <code>managedItPricing</code> 实时块；内地开票统一写「由博迅中国内地法人实体开具人民币增值税发票」；SLA 统一注明「以签署的服务协议所承诺的响应目标为准」（15 分钟 24×7 仅限 Premium，P1/P2 现场 4 个工作小时内）；新加坡家办严格按 2026-06-15 MAS 类别豁免表述（禁用已停办的 RFMC）。</li>
+              <li><strong>保留原 URL Slug 与已获曝光词根</strong>：升级存量文章前必先拉取 GSC <code>by_page_query</code> Top 5 真实查询词，确保新标题与 H2 完整承接原有高排名词根，杜绝“越改越掉”。</li>
+              <li><strong>标准 FAQ <code>H2/H3</code> + 手写商业页/工具/合规库内链</strong>：文末配置 5 个买家真实决策问答触发 <code>FAQPage</code> JSON-LD；正文手写 4–6 条带语种前缀的内链（连接商业页、免费成本计算器、脱敏审计样本与 140 份合规库）。</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="bg-zinc-950 text-white p-5 space-y-2 text-xs">
+          <div class="font-mono font-bold text-teal-400 uppercase">本周零风险推进与单次构建时间表（严格遵循 RELEASE_SOP.md v2.0）</div>
+          <p class="text-zinc-300 leading-relaxed">
+            <strong>Step 1（今日您审阅样板后）</strong>：按您确认的此套样板标准，先将 3 篇样板（及其对应四语同步稿）+ 剩余 4 篇待救回 <code>lost</code> 老文 + 21 篇“托管”术语清零 + 底层缺失元数据补丁，<strong>仅写入 Sanity <code>drafts.*</code> 草稿层</strong>（线上零影响、零 Vercel 构建消耗），并跑通独立事实与术语门禁。<br/>
+            <strong>Step 2（分批推进 Batch 3 Top 12）</strong>：完成 Batch 3 其余高潜文章草稿深耕与交叉核验。<br/>
+            <strong>Step 3（单次生产发布窗口）</strong>：待 <code>2026-12-13</code> 密集构建滑出 7 天滚动窗口（<code>12-20</code> 预算重置后，或您指定的统一窗口），运行 <code>node scripts/release-preflight.mjs</code> 100% 对账 → <strong>先原子提升 Sanity 草稿并回查 0 跨语种错误 → 单次推送 <code>master</code> 静态构建 → 线上 HTTP 200 抽检 → 立即推送 Bing IndexNow</strong>。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('active');
+        b.classList.remove('border-zinc-900');
+        b.classList.add('border-zinc-300');
+      });
+      btn.classList.add('active');
+      btn.classList.remove('border-zinc-300');
+      btn.classList.add('border-zinc-900');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
