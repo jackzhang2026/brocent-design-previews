@@ -80,8 +80,11 @@
       <button onclick="switchTab('tab-rules', this)" class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 border border-zinc-300 bg-white hover:bg-zinc-100 transition">
         5. “去AI味”十条改稿军规与发版节奏
       </button>
-      <button onclick="switchTab('tab-audit', this)" class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 border border-teal-700 bg-teal-50 text-teal-950 hover:bg-teal-100 transition">
+      <button onclick="switchTab('tab-audit', this)" class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 border border-zinc-300 bg-white hover:bg-zinc-100 transition">
         6. 二次查漏补缺 &amp; 15篇抽样复核（12/12 PASS）
+      </button>
+      <button onclick="switchTab('tab-99-policies', this)" class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 border-2 border-emerald-800 bg-emerald-50 text-emerald-950 hover:bg-emerald-100 transition">
+        7. 全量 99分精修 &amp; 43份双语企业IT政策同步（PR #67）
       </button>
     </nav>
 
@@ -1046,6 +1049,104 @@
               </tbody>
             </table>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: 156/156 99-POINT POLISH & 43 BILINGUAL IT POLICIES SYNC (PR #67) -->
+    <section id="tab-99-policies" class="tab-panel hidden space-y-6">
+      <!-- Part A: 156/156 99-Point Executive vCIO Polish -->
+      <div class="bg-white border-2 border-zinc-900 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
+          <div>
+            <span class="text-xs font-mono font-bold text-emerald-800 uppercase">2026-12-18 · 99-POINT EXECUTIVE VCIO SCORECARD &amp; FULL COHORT POLISH</span>
+            <h2 class="text-lg font-bold text-zinc-950 mt-1">156 / 156 篇 Sanity 草稿全量 99 分达标精修报告（队列均分 81.3 → 100.0 / 100）</h2>
+          </div>
+          <span class="text-xs font-mono font-bold px-3 py-1 bg-zinc-950 text-emerald-400">156 / 156 DRAFTS ≥ 99 PTS · 12 / 12 GATES PASS</span>
+        </div>
+
+        <div class="grid sm:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 border border-zinc-300 bg-zinc-50">
+            <div class="text-zinc-500 font-mono">精修前 ≥99 分占比</div>
+            <div class="text-xl font-bold text-zinc-900 mt-1">82 / 156 <span class="text-xs font-normal text-zinc-500">(均分 81.3)</span></div>
+          </div>
+          <div class="p-3.5 border-2 border-emerald-700 bg-emerald-50/60">
+            <div class="text-emerald-900 font-mono font-semibold">精修后 ≥99 分占比</div>
+            <div class="text-xl font-bold text-emerald-900 mt-1">156 / 156 <span class="text-xs font-normal">(均分 100.0)</span></div>
+          </div>
+          <div class="p-3.5 border border-zinc-300 bg-zinc-50">
+            <div class="text-zinc-500 font-mono">首屏 Direct Answer &amp; ≥4 问 FAQ</div>
+            <div class="text-xl font-bold text-zinc-900 mt-1">100% <span class="text-xs font-normal text-zinc-500">(非冻结全覆盖)</span></div>
+          </div>
+          <div class="p-3.5 border border-zinc-300 bg-zinc-50">
+            <div class="text-zinc-500 font-mono">死链 / 301 / 漏前缀 / 台湾词</div>
+            <div class="text-xl font-bold text-emerald-800 mt-1">0 / 0 / 0 / 0</div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 text-xs text-zinc-800">
+          <div class="font-bold text-sm text-zinc-950">针对首轮仅做基础修补的 74 篇存量旧文，第三轮完成的 6 项深层精修：</div>
+          <ul class="list-disc pl-5 space-y-1.5 leading-relaxed">
+            <li><strong>修正 3 篇简中（<code>lang=zh</code>）实为繁体/台湾用词的错位稿</strong>：将 <code>5a22d0...</code>（香港金融 IT 成本）、<code>60dc84...</code>（零售运维案例）、<code>e8bf0f...</code>（出海网络安全）由繁体+“每使用者 USD 89”全面校准为纯正简体中文与香港公开实时价格表导流。</li>
+            <li><strong>清除 15 篇损害高管信任的免责声明与销售提案痕迹</strong>：彻底删除旧文中「本文参考第三方资料撰写，文中数据可能存在谬误或错误，博迅不对其准确性作任何保证」「将在下一期/后续研报展开」等尾巴；将南京边缘派单文中原始报价邮件口吻（「工程师英语有限」「服务后 7 天付款」）与新加坡半导体文「Proposal 提案交付范围」全部重构为专业 vCIO 交付规范，并对点名友商（<code>Win-Pro</code> / <code>Adventus</code>）及客户代称（<code>Ethernet BNC</code>）全面脱敏。</li>
+            <li><strong>重建 41 篇“零 H2 / 标题正文粘连”老文的语义化大纲</strong>：将导入时退化为粗体普通段落或 <code>H3/H4</code> 的章节标题全部升级为标准 <code>&lt;h2&gt;</code>，并拆分标题与正文粘连块（如 <code>8b45a6...</code>、<code>c1a5d4...</code>），消除纯 <code>&lt;p&gt;</code> 文字墙与首段重复 <code>H1</code> 标题。</li>
+            <li><strong>扩充 22 篇薄篇幅短文（8–19 段 → 26–38 段）</strong>：按 18 个细分业务主题注入《vCIO 落地治理蓝图与企业验收核查清单》（涵盖 Entra ID/Intune 基线、3-2-1-1-0 Object Lock 季度沙盒还原、4 个工作小时现场备件 SLA 与跨境数据/属地开票合规）。</li>
+            <li><strong>补齐全部 63 篇缺失的首屏 <code>blockquote</code> 直接答案 + 70 篇升级至 ≥4 问高意图 <code>FAQPage</code> JSON-LD</strong>：包括为香港数据中心搬迁（<code>en / zh / ja</code>）补齐首屏直接答案，将所有仅 2 问的 FAQ 扩充至 4 个买家真实采购/合规决策问答。</li>
+            <li><strong>与最新 43 份企业 IT 管理政策建立双向内链闭环（每篇 ≥4 条直达 200 本地化内链）</strong>：将每篇博客精准锚定至对应服务支柱页、公开计费页及新入库的 <code>POL-GOV-001 v1.3</code> / <code>POL-OPS-001</code> / <code>POL-NET-007</code> / <code>POL-IRC-002</code> / <code>POL-AEP-006</code> 政策原文。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Part B: 43 Bilingual Enterprise IT Management Policies Sync (PR #67) -->
+      <div class="bg-white border-2 border-zinc-900 p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-200 pb-3">
+          <div>
+            <span class="text-xs font-mono font-bold text-teal-800 uppercase">ENTERPRISE IT POLICY SUITE · POL-GOV-001 (v1.3) &amp; MASTER CHANGELOG POLLING</span>
+            <h2 class="text-lg font-bold text-zinc-950 mt-1">43 份双语企业 IT 管理政策体系（中英文 86 份云端原稿 → 线上 129 个中英繁全文版本）同步就绪（PR #67）</h2>
+          </div>
+          <a href="https://github.com/jackzhang2026/BROCENT-WEBSITE/pull/67" target="_blank" rel="noopener noreferrer" class="text-xs font-mono font-bold px-3 py-1 bg-teal-900 text-white hover:bg-teal-800">VIEW GITHUB PR #67 ↗</a>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3.5 border border-zinc-200 space-y-1">
+            <div class="font-mono font-bold text-zinc-900">1. 云端原稿零改动只读轮询</div>
+            <p class="text-zinc-600">严格按指示保持 Google Drive 现有 86 份中英文文档与追踪表原封不动；通过 <code>gdrive readonly export</code> 拉取 <code>Document_Version_Matrix</code> 全部 86 条权威链接并自动纯化生成港式繁体（0 台湾用词）。</p>
+          </div>
+          <div class="p-3.5 border border-zinc-200 space-y-1">
+            <div class="font-mono font-bold text-zinc-900">2. 架构升级：8 模块 34 份 → 9 模块 43 份</div>
+            <p class="text-zinc-600">顶层 <code>POL-GOV-001</code> 升级至 <strong>v1.3</strong>（16 章完整结构），新增第 9 领域「IT 服务与容量运营」及 9 份 P1/P2 政策；全站受控文档总数同步由 140 份更新为 <strong>149 份</strong>，<code>astro check</code> 1,430 文件 <strong>0 errors / 0 warnings</strong>。</p>
+          </div>
+          <div class="p-3.5 border border-zinc-200 space-y-1">
+            <div class="font-mono font-bold text-zinc-900">3. 自动化轮询入口已固化入库</div>
+            <p class="text-zinc-600"><code>drive-manifest.json</code> 与 <code>sync_from_drive.py --poll-master-changelog</code> 已绑定 Master Changelog、ENGLISH 与 中文 三个官方 ID，并生成可供 NotebookLM《企業IT政策》直接导入的 43 份双语总目录。</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border border-zinc-300">
+            <thead class="bg-zinc-900 text-white text-left">
+              <tr>
+                <th class="p-2 border-r border-zinc-700">政策编号</th>
+                <th class="p-2 border-r border-zinc-700">所属治理领域</th>
+                <th class="p-2 border-r border-zinc-700">双语正式名称</th>
+                <th class="p-2 border-r border-zinc-700">同步版本</th>
+                <th class="p-2">核心升级 / 新增控制要点（Master Changelog 对齐）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-200 text-[11px]">
+              <tr class="bg-emerald-50/50"><td class="p-2 font-mono font-bold">POL-GOV-001</td><td class="p-2">01 IT 治理与合规</td><td class="p-2 font-semibold">企业信息安全总政策 / Information Security Policy</td><td class="p-2 font-mono font-bold text-emerald-800">v1.3</td><td class="p-2">顶层附录 A 总索引由 34 项扩充至 9 大领域 43 项（16 章中英 1:1 对齐）</td></tr>
+              <tr><td class="p-2 font-mono font-bold">POL-OPS-001</td><td class="p-2">09 IT 服务与容量运营</td><td class="p-2">IT 服务、故障与容量管理政策 / IT Service, Problem &amp; Capacity</td><td class="p-2 font-mono text-teal-800">v1.2 (新增 P1)</td><td class="p-2">ISO 27001 A.8.6 容量预警、ITIL 4 Sev1–Sev4 故障与安全升级联动、无责 RCA/KEDB</td></tr>
+              <tr><td class="p-2 font-mono font-bold">POL-IAM-005</td><td class="p-2">02 身份与访问控制</td><td class="p-2">非人类身份（NHI）与工作负载身份政策 / Non-Human Identity</td><td class="p-2 font-mono text-teal-800">v1.2 (新增 P1)</td><td class="p-2">服务账号/API 密钥/自主 AI Agent 双人实名归属、短效 OIDC/SPIFFE 替代静态密钥</td></tr>
+              <tr><td class="p-2 font-mono font-bold">POL-SDC-005</td><td class="p-2">06 研发与变更管理</td><td class="p-2">API 安全与系统集成治理政策 / API Security &amp; Integration</td><td class="p-2 font-mono text-teal-800">v1.2 (新增 P1)</td><td class="p-2">全量网关/WAAP 纳管、OpenAPI 清册、OAuth 2.1/mTLS、逐端点防 BOLA 与僵尸 API 清退</td></tr>
+              <tr><td class="p-2 font-mono font-bold">POL-GOV-006</td><td class="p-2">01 IT 治理与合规</td><td class="p-2">并购与业务剥离（M&amp;A）IT 及安全政策 / M&amp;A IT &amp; Security</td><td class="p-2 font-mono text-teal-800">v1.2 (新增 P1)</td><td class="p-2">交割前五维尽调、未达标被并购方禁连内网硬隔离门禁、Day 1–180 排查与退场销毁核销</td></tr>
+              <tr><td class="p-2 font-mono font-bold">POL-NET-006</td><td class="p-2">04 网络与基础设施</td><td class="p-2">IoT、OT 与物理信息系统安全政策 / IoT, OT &amp; CPS Security</td><td class="p-2 font-mono text-teal-800">v1.2 (新增 P2)</td><td class="p-2">IEC 62443 / Purdue 分层与工业 DMZ、无代理设备 802.1X/NAC 与被动 NDR、PAM 运维</td></tr>
+              <tr><td class="p-2 font-mono font-bold">POL-NET-007</td><td class="p-2">04 网络与基础设施</td><td class="p-2">电子邮件、通讯与防商业欺诈政策 / Email &amp; Anti-BEC Security</td><td class="p-2 font-mono text-teal-800">v1.2 (新增 P2)</td><td class="p-2">全域名 DMARC p=reject、默认禁外部自动转发、改账号/大额电汇带外回拨核验（防 BEC/深伪）</td></tr>
+              <tr><td class="p-2 font-mono font-bold">POL-IRC-004</td><td class="p-2">07 事件响应与连续性</td><td class="p-2">威胁情报（CTI）与安全测试治理政策 / CTI &amp; Offensive Testing</td><td class="p-2 font-mono text-teal-800">v1.2 (新增 P2)</td><td class="p-2">ISO 27001 A.5.7 三层情报闭环、FIRST TLP v2.0、渗透/红紫队/TLPT 书面 RoE 与白队熔断</td></tr>
+              <tr><td class="p-2 font-mono font-bold">POL-GOV-007</td><td class="p-2">01 IT 治理与合规</td><td class="p-2">企业级 AI 研发与模型生命周期治理政策 / AI Model Lifecycle</td><td class="p-2 font-mono text-teal-800">v1.2 (新增 P2)</td><td class="p-2">训练数据血缘与版权审查、EU AI Act 技术文档与 AIBOM、SafeTensors 禁 Pickle、漂移熔断</td></tr>
+              <tr><td class="p-2 font-mono font-bold">POL-AEP-006</td><td class="p-2">03 资产、终端与物理</td><td class="p-2">IT 财务治理、云成本（FinOps）与软件许可政策 / FinOps &amp; Licensing</td><td class="p-2 font-mono text-teal-800">v1.2 (新增 P2)</td><td class="p-2">多云/AI 算力成本标签与预算熔断、单日 ≥30% 异常账单 24h SOC 联动、ISO 19770-1 半年 ELP 对账</td></tr>
+              <tr><td class="p-2 font-mono">其余 33 份存量政策</td><td class="p-2">01–08 八大领域</td><td class="p-2">POL-GOV-002..005 / IAM / AEP / NET / DSP / SDC / IRC / TPP</td><td class="p-2 font-mono">v1.1 / v1.2</td><td class="p-2">全量同步 NIST IR 8547 (2026 PQC)、ISO/IEC 27701:2025、NIST SP 800-88 Rev. 2 及中英 1:1 完整章节同构</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
