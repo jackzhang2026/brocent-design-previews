@@ -22,7 +22,7 @@
         </div>
       </div>
       <div class="flex items-center gap-2 text-xs font-mono">
-        <span class="px-2.5 py-1 bg-emerald-50 border border-emerald-700 text-emerald-900 font-semibold">✓ 156篇 Sanity drafts.* 已写入 · 8项门禁 100% PASS</span>
+        <span class="px-2.5 py-1 bg-emerald-50 border border-emerald-700 text-emerald-900 font-semibold">✓ 172篇 Sanity drafts.* (100.0/100分) · 12项门禁 100% PASS</span>
         <a href="./index.html" class="px-2.5 py-1 bg-zinc-100 border border-zinc-300 hover:bg-zinc-200">← 预览中心</a>
       </div>
     </div>
@@ -32,9 +32,9 @@
     <!-- Top KPI & Governance Strip -->
     <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
       <div class="bg-white border border-zinc-300 p-3.5">
-        <div class="text-[11px] font-mono text-zinc-500">Sanity 线上 / 新暂存草稿</div>
-        <div class="text-xl font-bold font-mono mt-0.5">1,790 <span class="text-xs font-normal text-emerald-700">+156草稿</span></div>
-        <div class="text-[11px] text-zinc-600 mt-0.5">8项门禁PASS · 待12-20单次上线</div>
+        <div class="text-[11px] font-mono text-zinc-500">Sanity 线上 / 待发99+草稿</div>
+        <div class="text-xl font-bold font-mono mt-0.5">1,790 <span class="text-xs font-normal text-emerald-700">+172草稿</span></div>
+        <div class="text-[11px] text-zinc-600 mt-0.5">12/12门禁PASS · PR#67+PR#68待12-20</div>
       </div>
       <div class="bg-white border border-zinc-300 p-3.5">
         <div class="text-[11px] font-mono text-zinc-500">12-13 冻结保护区</div>
@@ -83,8 +83,11 @@
       <button onclick="switchTab('tab-audit', this)" class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 border border-zinc-300 bg-white hover:bg-zinc-100 transition">
         6. 二次查漏补缺 &amp; 15篇抽样复核（12/12 PASS）
       </button>
-      <button onclick="switchTab('tab-99-policies', this)" class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 border-2 border-emerald-800 bg-emerald-50 text-emerald-950 hover:bg-emerald-100 transition">
+      <button onclick="switchTab('tab-99-policies', this)" class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 border border-emerald-800 bg-emerald-50 text-emerald-950 hover:bg-emerald-100 transition">
         7. 全量 99分精修 &amp; 43份双语企业IT政策同步（PR #67）
+      </button>
+      <button onclick="switchTab('tab-competitor-counter', this)" class="tab-btn text-xs sm:text-sm font-semibold px-4 py-2 border-2 border-teal-800 bg-teal-50 text-teal-950 hover:bg-teal-100 transition">
+        8. 港·星·中竞品反制四项落地（172篇100分 + PR #68）
       </button>
     </nav>
 
@@ -1145,6 +1148,67 @@
               <tr><td class="p-2 font-mono font-bold">POL-GOV-007</td><td class="p-2">01 IT 治理与合规</td><td class="p-2">企业级 AI 研发与模型生命周期治理政策 / AI Model Lifecycle</td><td class="p-2 font-mono text-teal-800">v1.2 (新增 P2)</td><td class="p-2">训练数据血缘与版权审查、EU AI Act 技术文档与 AIBOM、SafeTensors 禁 Pickle、漂移熔断</td></tr>
               <tr><td class="p-2 font-mono font-bold">POL-AEP-006</td><td class="p-2">03 资产、终端与物理</td><td class="p-2">IT 财务治理、云成本（FinOps）与软件许可政策 / FinOps &amp; Licensing</td><td class="p-2 font-mono text-teal-800">v1.2 (新增 P2)</td><td class="p-2">多云/AI 算力成本标签与预算熔断、单日 ≥30% 异常账单 24h SOC 联动、ISO 19770-1 半年 ELP 对账</td></tr>
               <tr><td class="p-2 font-mono">其余 33 份存量政策</td><td class="p-2">01–08 八大领域</td><td class="p-2">POL-GOV-002..005 / IAM / AEP / NET / DSP / SDC / IRC / TPP</td><td class="p-2 font-mono">v1.1 / v1.2</td><td class="p-2">全量同步 NIST IR 8547 (2026 PQC)、ISO/IEC 27701:2025、NIST SP 800-88 Rev. 2 及中英 1:1 完整章节同构</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 8: HK / SG / CN COMPETITOR COUNTER 4 DELIVERABLES -->
+    <section id="tab-competitor-counter" class="tab-panel hidden space-y-6">
+      <div class="bg-white border-2 border-zinc-900 p-5 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-200 pb-4">
+          <div>
+            <span class="text-xs font-mono font-bold text-teal-800 uppercase">2026-12-18 港·星·中首页竞品监测精准反制 · 四项批准动作 100% 落地</span>
+            <h2 class="text-lg font-bold text-zinc-950 mt-0.5">0 额外 Vercel 构建配额消耗：并入 12-20 单次发布窗口（172 篇 100 分 Sanity 草稿 + PR #67 + PR #68）</h2>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 bg-emerald-50 border border-emerald-700 text-emerald-900 font-bold">12/12 门禁 PASS · 平均 100.0/100</span>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 border border-zinc-300 bg-zinc-50/60 space-y-2">
+            <div class="font-mono font-bold text-teal-900">动作 1 · Windows Server 2016（2027-01-12）停服倒计时 24 天四语旗舰指南</div>
+            <p class="text-zinc-700">针对 Topone 截流年底升级潮，在 Sanity <code>drafts.*</code> 新建四语（<code>en/zh/zh-tw/ja</code>）实战指南 <code>/blog/posts/windows-server-2016-end-of-support-2027-apac-migration-guide</code>（38 段，含 AD 域控严禁原地升级的并存迁移架构、Azure Arc 按月 ESU 首年 100% 全价算账 vs 第三方硬件维保 TPM 解耦、SFC/MAS/等保 2.0 审计止血四步清单），并从已排 Google 首页第 7.9–8.6 名的 <code>end-of-life-systems-cost-it-debt-business-impact</code> 四语研报植入显著双向导流框。</p>
+          </div>
+          <div class="p-4 border border-zinc-300 bg-zinc-50/60 space-y-2">
+            <div class="font-mono font-bold text-teal-900">动作 2 · 港/星《管理型IT外包 vs 自建内部IT团队》四语 8 篇存量拉升至 100 分</div>
+            <p class="text-zinc-700">彻底清除港繁版 <code>委外IT服務</code> 台湾用词与 <code>/services/managed-it-security-services</code> 301 跳转链接；注入新加坡 2026 年 1 月 CPF S$8,000 新上限雇主总账（年逾 S$9.6万–11.8万）、<strong>外资驻星全资子公司（本地持股 &lt;30%）无资格申领 PSG 津贴的零溢价选型方案</strong>（正面反制 Evernet 与 Techzu），以及香港 2025 年 5 月取消强积金（MPF）对冲后的刚性现金遣散实账与 <code>HK$100</code> 低价噱头拆解。</p>
+          </div>
+          <div class="p-4 border border-zinc-300 bg-zinc-50/60 space-y-2">
+            <div class="font-mono font-bold text-teal-900">动作 3 · 规范路由 <code>/apac-it-cost-calculator</code> + 港·星·中多地合并总账 + 按设备估算（PR #68）</div>
+            <p class="text-zinc-700">新增四语规范路由 <code>/{,zh/,zh-tw/,ja/}apac-it-cost-calculator</code>（保留 <code>/china-engineer-cost-calculator</code> 100% 兼容并 canonical 归一）；支持 <code>?market=hk|sg|cn</code> 与 <code>?mode=multihub</code> 直达；新增<strong>「港·星·中多地团队合并总账对比（三地各招专职 IT vs 博迅一份主协议统管）」</strong>与<strong>「网络/服务器按设备估算开关（直连 <code>infraOpsPricing.ts</code> 实时阶梯单价）」</strong>，正面截流 PTS 与上海声拓计算器流量。</p>
+          </div>
+          <div class="p-4 border border-zinc-300 bg-zinc-50/60 space-y-2">
+            <div class="font-mono font-bold text-teal-900">动作 4 · 全站最高曝光待救页 <code>/services/it-hardware-maintenance-services</code> 四语扩容（PR #68）</div>
+            <p class="text-zinc-700">针对 GSC 1,474 曝光 / 排名 37.3 的机房维保页，补齐<strong>「6 项可审计本地服务器机房预防性实体巡检清单（UPS 电池内阻/温控热差/结构化理线光衰/物理门禁日志/iDRAC SMART 亚健康/保固 EOSL 90-180 天预警）」</strong>与<strong>「拒绝免费送硬件/租机三年锁客三项主权保障（100% 产权与管理员密码归客户、公开按设备单价、6+ 亚太枢纽本币及内地法人人民币增值税发票结算）」</strong>。</p>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border border-zinc-300">
+            <thead class="bg-zinc-900 text-white text-left">
+              <tr>
+                <th class="p-2.5 border-r border-zinc-700">市场与对手钩子</th>
+                <th class="p-2.5 border-r border-zinc-700">博迅本次已落地反制资产</th>
+                <th class="p-2.5">校验状态（2026-12-18）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-200">
+              <tr>
+                <td class="p-2.5 font-semibold">香港：PTS（机房巡检+三地开票）、Topone（Server 2016 停服+HK$100）、Foreman（月租硬件）</td>
+                <td class="p-2.5">Server 2016 四语停服指南 + 硬件维保页 6 项机房实体巡检标准 + 港文取消 MPF 对冲实账与租机锁客拆解</td>
+                <td class="p-2.5 font-mono text-emerald-800 font-semibold">Sanity 100/100 + PR #68 就绪</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold">新加坡：Evernet（2026 薪资+CPF 算账）、Techzu / IT Block（PSG 津贴+跨平台+SLA）</td>
+                <td class="p-2.5"><code>/apac-it-cost-calculator?market=sg</code> + 新加坡文 CPF S$8,000 实账 &amp; 外资 &lt;30% 本地持股无 PSG 资格拆解</td>
+                <td class="p-2.5 font-mono text-emerald-800 font-semibold">Sanity 100/100 + PR #68 就绪</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-semibold">中国内地：思文利德（四步接管+免费送核心硬件）、上海声拓（按设备费用计算器）</td>
+                <td class="p-2.5">计算器「按网络/服务器设备数估算开关」+ 硬件维保页「零锁客产权自主 + 内地法人人民币增值税专票」</td>
+                <td class="p-2.5 font-mono text-emerald-800 font-semibold">0 违规“托管”词 · astro check 0 报错</td>
+              </tr>
             </tbody>
           </table>
         </div>
