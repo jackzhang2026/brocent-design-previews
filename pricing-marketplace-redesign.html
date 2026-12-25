@@ -1,0 +1,2675 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>博迅 Brocent 企业 IT 产品与服务商城（/pricing 全模块与 72 子页重构设计预览）</title>
+  <meta name="description" content="博迅（Brocent）官网 /pricing 及 72 个直售产品与服务子页面商城化设计迭代原型：涵盖管理型 IT 订阅、全球令牌工时包、M365 CIS 安全审计、按设备阶梯运维、交钥匙工程及 38+ 软硬件授权直采。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1426'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Inter,sans-serif' font-weight='800' font-size='18' fill='%23ffffff'%3EB%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      if (localStorage.getItem('brocent-preview-theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'PingFang SC', 'PingFang TC', 'Hiragino Sans', 'Noto Sans SC', 'Noto Sans TC', 'Microsoft YaHei', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-canvas: #f5f6f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef1f5;
+      --bg-paper: #f8f6f1;
+      --border-hairline: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-ink: #0b1426;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --brand-teal: #0f766e;
+      --brand-teal-hover: #115e59;
+      --brand-vermilion: #b91c1c;
+    }
+    html.dark {
+      --bg-canvas: #090d16;
+      --bg-surface: #111827;
+      --bg-subtle: #182235;
+      --bg-paper: #131c2e;
+      --border-hairline: #1f2d44;
+      --border-strong: #334663;
+      --text-ink: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --brand-teal: #14b8a6;
+      --brand-teal-hover: #2dd4bf;
+      --brand-vermilion: #f87171;
+    }
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .store-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .store-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 26px -14px rgba(11, 20, 38, 0.14);
+    }
+    html.dark .store-card:hover {
+      box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.55);
+    }
+    .ledger-paper {
+      background-color: var(--bg-paper);
+      border: 1px solid #dfd9cc;
+    }
+    html.dark .ledger-paper {
+      border-color: #24324a;
+    }
+    @keyframes viewEnter {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-anim { animation: viewEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    input[type="range"] {
+      accent-color: #0f766e;
+    }
+    html.dark input[type="range"] {
+      accent-color: #14b8a6;
+    }
+    @media (max-width: 640px) {
+      input, select, textarea { font-size: 16px !important; }
+      header select { font-size: 13px !important; }
+    }
+    @media print {
+      header, #iteration-bar, #mobile-cart-bar, #toast-container, .no-print { display: none !important; }
+      body, html.dark { background: #ffffff !important; color: #0b1426 !important; }
+      #print-quote-sheet { display: block !important; }
+      #main-app { display: none !important; }
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden selection:bg-teal-600/20">
+
+  <!-- ===================================================================== -->
+  <!-- 1. OFFICIAL BROCENT GLOBAL HEADER + STOREFRONT MEGA-DROPDOWN          -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#0b101b]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3">
+      <!-- Brand + Storefront Home Trigger -->
+      <div class="flex items-center gap-2.5 sm:gap-4 min-w-0">
+        <button type="button" id="brand-home-btn" onclick="switchView('hub')" class="flex items-center gap-1.5 sm:gap-2 text-left group shrink-0">
+          <span class="inline-flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 bg-slate-950 text-white dark:bg-white dark:text-slate-950 font-extrabold text-xs sm:text-sm tracking-tight">B</span>
+          <div class="leading-none">
+            <span class="font-extrabold tracking-[0.12em] text-xs sm:text-sm text-slate-950 dark:text-white">BROCENT</span>
+            <span id="hdr-store-tag" class="hidden md:inline-block ml-1.5 px-1.5 py-0.5 text-[10px] font-mono font-semibold uppercase bg-teal-50 text-teal-800 dark:bg-teal-950/70 dark:text-teal-300 border border-teal-200 dark:border-teal-800">STORE</span>
+          </div>
+        </button>
+
+        <!-- Primary Navigation with Store Mega-Dropdown -->
+        <nav class="hidden xl:flex items-center gap-0.5 text-xs font-medium text-slate-600 dark:text-slate-300">
+          <div class="relative" id="mega-nav-wrap">
+            <button type="button" id="mega-nav-btn" onclick="toggleMegaMenu(event)" class="px-2.5 py-1.5 rounded bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-semibold inline-flex items-center gap-1 whitespace-nowrap">
+              <span id="nav-lbl-store">企业商城 / 全部价格</span>
+              <span class="text-[10px] opacity-80">▾</span>
+            </button>
+            <!-- Mega Dropdown -->
+            <div id="mega-nav-panel" class="hidden absolute left-0 top-full mt-2 w-[44rem] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-5 z-50">
+              <div id="mega-nav-content"></div>
+            </div>
+          </div>
+          <button type="button" onclick="switchView('pdp-audit')" class="px-2 py-1.5 hover:text-teal-700 dark:hover:text-teal-300 transition whitespace-nowrap" id="nav-lbl-audit">M365 安全审计</button>
+          <button type="button" onclick="switchView('pdp-infra', 'infra')" class="px-2 py-1.5 hover:text-teal-700 dark:hover:text-teal-300 transition whitespace-nowrap" id="nav-lbl-infra">设备阶梯运维</button>
+          <button type="button" onclick="switchView('pdp-infra', 'dispatch')" class="px-2 py-1.5 hover:text-teal-700 dark:hover:text-teal-300 transition whitespace-nowrap" id="nav-lbl-token">全球令牌与派遣</button>
+          <button type="button" onclick="switchView('pdp-vendor', 'm365')" class="px-2 py-1.5 hover:text-teal-700 dark:hover:text-teal-300 transition whitespace-nowrap" id="nav-lbl-tools">软硬件授权直采</button>
+        </nav>
+      </div>
+
+      <!-- Global Commerce Controls: Market + Currency + Lang + Theme + Quote Bag -->
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <!-- Delivery Market (14 Markets) -->
+        <div class="hidden lg:flex items-center">
+          <label for="market-select" class="sr-only">Delivery Market</label>
+          <select id="market-select" onchange="setMarket(this.value)" class="h-8 pl-2 pr-6 text-xs font-medium rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-teal-600"></select>
+        </div>
+
+        <!-- Display Currency (7 Currencies) -->
+        <label for="currency-select" class="sr-only">Display Currency</label>
+        <select id="currency-select" onchange="setCurrency(this.value)" class="h-7 sm:h-8 w-[58px] sm:w-auto px-1 sm:px-2 text-xs font-mono font-semibold rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-teal-600">
+          <option value="HKD">HKD</option>
+          <option value="USD">USD</option>
+          <option value="SGD">SGD</option>
+          <option value="CNY">CNY</option>
+          <option value="JPY">JPY</option>
+          <option value="TWD">TWD</option>
+          <option value="EUR">EUR</option>
+        </select>
+
+        <!-- 4-Language Switcher -->
+        <label for="lang-select" class="sr-only">Language</label>
+        <select id="lang-select" onchange="setLang(this.value)" class="h-7 sm:h-8 w-[64px] sm:w-auto px-1 sm:px-2 text-xs font-medium rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-teal-600">
+          <option value="zh" selected>简体</option>
+          <option value="zh-tw">繁體</option>
+          <option value="en">EN</option>
+          <option value="ja">日本語</option>
+        </select>
+
+        <!-- Dark / Light Toggle -->
+        <button type="button" id="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme" class="h-7 w-7 sm:h-8 sm:w-8 inline-flex items-center justify-center rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-slate-500 transition text-xs shrink-0">
+          <span id="theme-icon">☾</span>
+        </button>
+
+        <!-- Procurement Quote Bag Trigger -->
+        <button type="button" id="header-cart-btn" onclick="toggleCart(true)" class="h-7 sm:h-8 px-2 sm:px-3.5 rounded bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-white text-xs font-semibold inline-flex items-center gap-1 sm:gap-1.5 transition shrink-0 shadow-sm whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span id="hdr-cart-label" class="hidden sm:inline">选购单</span>
+          <span id="hdr-cart-count" class="inline-flex items-center justify-center min-w-[17px] h-[17px] px-1 rounded-full bg-white text-teal-900 font-mono text-[10px] sm:text-[11px] font-bold tabular-nums">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. DESIGN ITERATION WORKBENCH BAR (COLLAPSIBLE FOR CLEAN DEMO MODE)   -->
+  <!-- ===================================================================== -->
+  <div id="iteration-bar" class="bg-slate-900 text-slate-200 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 space-y-1.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-[11px] min-w-0">
+          <span class="px-1.5 py-0.5 font-mono font-bold bg-teal-500/20 text-teal-300 border border-teal-500/40 shrink-0">V1 DESIGN ITERATION</span>
+          <span id="wb-subtitle" class="text-slate-300 font-medium truncate">商城总首页 + 4 大标准化商品子页模板（覆盖全站 72 个 /pricing/* 路由）</span>
+        </div>
+        <button type="button" onclick="toggleCleanMode()" id="clean-mode-btn" class="inline-flex items-center px-2 py-0.5 text-[11px] font-mono text-teal-300 hover:text-white border border-slate-700 rounded transition shrink-0 whitespace-nowrap">纯净客户视图</button>
+      </div>
+
+      <!-- 5 Interactive Prototype Views -->
+      <div class="flex items-center gap-1.5 overflow-x-auto sm:flex-wrap no-scrollbar pb-0.5" role="tablist" aria-label="Prototype Views">
+        <button type="button" data-view-tab="hub" onclick="switchView('hub')" class="wb-tab px-2.5 py-1 rounded text-xs font-semibold whitespace-nowrap transition"></button>
+        <button type="button" data-view-tab="pdp-audit" onclick="switchView('pdp-audit')" class="wb-tab px-2.5 py-1 rounded text-xs font-semibold whitespace-nowrap transition"></button>
+        <button type="button" data-view-tab="pdp-infra" onclick="switchView('pdp-infra')" class="wb-tab px-2.5 py-1 rounded text-xs font-semibold whitespace-nowrap transition"></button>
+        <button type="button" data-view-tab="pdp-vendor" onclick="switchView('pdp-vendor')" class="wb-tab px-2.5 py-1 rounded text-xs font-semibold whitespace-nowrap transition"></button>
+        <button type="button" data-view-tab="blueprint" onclick="switchView('blueprint')" class="wb-tab px-2.5 py-1 rounded text-xs font-semibold whitespace-nowrap transition"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating pill when Clean Customer Mode is active -->
+  <button type="button" id="restore-wb-btn" onclick="toggleCleanMode()" class="hidden fixed bottom-16 sm:bottom-5 left-4 z-40 px-3 py-1.5 rounded-full bg-slate-900/90 text-teal-300 border border-slate-700 text-xs font-mono shadow-lg hover:bg-slate-900 transition no-print">
+    ← 展开设计迭代切换栏
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- 3. MAIN DYNAMIC STOREFRONT APPLICATION STAGE                          -->
+  <!-- ===================================================================== -->
+  <main id="main-app" class="min-h-screen pb-20 sm:pb-14">
+    <!-- Dynamic content rendered by Storefront Engine -->
+    <div id="app-stage"></div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 4. TRUST & TRANSPARENCY FOOTER                                        -->
+  <!-- ===================================================================== -->
+  <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-10 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div id="footer-content"></div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 5. SLIDE-OVER ENTERPRISE PROCUREMENT BAG / FORMAL QUOTE DRAWER        -->
+  <!-- ===================================================================== -->
+  <div id="cart-backdrop" onclick="toggleCart(false)" class="hidden fixed inset-0 bg-slate-950/50 backdrop-blur-[2px] z-50 transition-opacity no-print"></div>
+  <aside id="cart-drawer" aria-label="Enterprise Quote Bag" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 z-50 transform translate-x-full transition-transform duration-200 flex flex-col shadow-2xl no-print">
+    <div id="cart-drawer-inner" class="flex flex-col h-full"></div>
+  </aside>
+
+  <!-- Mobile Sticky Bottom Checkout Bar -->
+  <div id="mobile-cart-bar" class="sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-4 py-2.5 flex items-center justify-between gap-3 shadow-lg">
+    <div>
+      <div id="mob-bar-label" class="text-[11px] text-slate-500 dark:text-slate-400">企业选购清单（官网同价）</div>
+      <div id="mob-bar-total" class="text-sm font-mono font-bold text-slate-950 dark:text-white tabular-nums">HK$0</div>
+    </div>
+    <button type="button" onclick="toggleCart(true)" class="px-4 py-2 rounded bg-teal-700 text-white text-xs font-semibold inline-flex items-center gap-1.5">
+      <span id="mob-bar-btn">查看选购单</span>
+      <span id="mob-bar-count" class="px-1.5 py-0.5 rounded-full bg-white text-teal-900 font-mono text-[11px] font-bold">0</span>
+    </button>
+  </div>
+
+  <!-- Toast Feedback Container -->
+  <div id="toast-container" class="fixed bottom-16 sm:bottom-6 right-4 sm:right-6 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- Printable Formal Quote BOM Sheet (for window.print()) -->
+  <section id="print-quote-sheet" class="hidden p-8 max-w-4xl mx-auto"></section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. VERIFIED CATALOG DATA + INTERACTIVE STOREFRONT ENGINE              -->
+  <!-- ===================================================================== -->
+  <script src="./assets/pricing-marketplace-data.js"></script>
+  <script>
+    (function () {
+      const DATA = window.BROCENT_STORE_DATA;
+
+      /* --- 4-LANGUAGE UI DICTIONARY --- */
+      const UI = {
+        zh: {
+          storeTag: "企业商城",
+          navStore: "企业商城 · 全部分类",
+          navAudit: "M365 安全审计",
+          navInfra: "设备阶梯运维",
+          navToken: "全球令牌与派遣",
+          navTools: "软硬件授权直采",
+          cartBtn: "选购单",
+          wbSub: "商城总首页 + 4 类标准化商品子页模板（覆盖全站 72 个 /pricing/* 页面）",
+          wbTabs: {
+            hub: "① /pricing 商城总首页",
+            "pdp-audit": "② 子页A：M365 审计详情页",
+            "pdp-infra": "③ 子页B：算力设备 & 派遣选配页",
+            "pdp-vendor": "④ 子页C/D：38+ 软硬件品牌馆",
+            blueprint: "⑤ 迭代对比 & 72 页重构蓝图"
+          },
+          hideWb: "纯净客户视图",
+          showWb: "← 展开设计迭代切换栏",
+          heroEyebrow: "BROCENT DIRECT STORE · 官网目录价即顾问书面报价",
+          heroTitle: "企业 IT 服务、安全审计与软硬件直采商城",
+          heroSub: "覆盖 14 个核心市场本地定价、100+ 国家现场工程师派遣及 38+ 国际软硬件品牌直供。支持多商品一键加入选购清单，即时生成未税与周期透明的正式报价单。",
+          termAnnual: "年约月付（标准目录价）",
+          termMonthly: "按月灵活无承诺（×1.2）",
+          marketLabel: "交付市场",
+          seatsLabel: "席位数",
+          addSeatsBtn: "+ 加入选购单",
+          tokenSpotTitle: "全球通用预付令牌包 & 按需派遣",
+          tokenSpotSub: "同一套工时覆盖远程工单与 100+ 国家现场上门，合约有效期内不过期。",
+          prepaidHr: "预付时薪",
+          postpaidHr: "后付时薪 (+5%)",
+          addPackBtn: "+ 加购 20h 令牌包",
+          configDispatchLink: "进入 100+ 国费率选配器 →",
+          promoWindow: "年终 IT 预算专享 · 截至 2026-12-31",
+          promoTitle: "M365 CIS 安全基准审计 · 限时 85 折",
+          promoDesc: "1–10 人档折后仅 US$382.50（原价 US$450），5–7 个工作日交付完整整改路线图。",
+          copyCode: "复制促销码",
+          viewAuditPdp: "选配人数档位 →",
+          searchPlaceholder: "搜索 70+ 项服务、软件或硬件（如：M365、FortiGate、CIS 审计、搬迁、Veeam、UniFi）...",
+          filterAll: "全部计费模式",
+          filterSub: "月度/年度订阅",
+          filterPrepaid: "预付工时包",
+          filterOnetime: "一次性审计·工程",
+          filterLicHw: "软硬件直采",
+          sortFeatured: "排序：主推与热销优先",
+          sortAsc: "排序：起步价从低到高",
+          sortDesc: "排序：起步价从高到低",
+          deptHeading: "商城商品馆导购",
+          samePriceTitle: "官网价即销售报价承诺",
+          samePriceBody: "不按人数或国家数暗箱议价，不设强制探索电话。所有标价均为未含税价（中国大陆 M365 渠道价含 6% 专票已单独标注），参考汇率截至 2026-11-06，价格有效期至 2026-12-31。",
+          exclTax: "未含税",
+          indicativeTag: "参考价（以书面报价确认为准）",
+          configureBtn: "选配详情",
+          addCartBtn: "+ 加入选购单",
+          showingCount: "当前展示 {n} 款直售产品与服务",
+          resetFilter: "重置筛选条件",
+          backToStore: "← 返回商城总首页 (/pricing)",
+          /* PDP A: M365 Audit */
+          auditBread: "信息安全与合规审计",
+          auditDeliverableTag: "真实交付物预览（已脱敏样本 · 零概念图）",
+          auditScoreTitle: "CIS Microsoft 365 Benchmark v3.1 高管审计评分卡样本",
+          auditTabs: ["① Entra ID 与条件访问", "② Exchange 防钓鱼与隐藏规则", "③ SharePoint / OneDrive 外链", "④ Teams 与 Purview 审计日志"],
+          auditScopeItems: [
+            ["全局管理员数量与紧急破玻璃账号核查", "Phishing-resistant MFA 与条件访问策略盲区", "高危旧版协议（Legacy Auth）与异常海外登录阻断", "第三方 OAuth 应用高危委托权限清理清单"],
+            ["恶意隐藏收件箱自动转发与删除规则逐账户排查", "SPF / DKIM / DMARC 强制拒收策略（p=reject）验证", "Safe Links / Safe Attachments 零日沙箱策略基线", "高管姓名仿冒（Impersonation）防欺诈名录校验"],
+            ["匿名任何人可访问（Anyone Links）历史外链清查", "外部来宾（Guest）过期访问自动回收生命周期", "敏感财务/人事文档 DLP 防泄漏阻断策略核验", "非托管私人设备网页下载与同步限制检查"],
+            ["统一审计日志（Unified Audit Log）留存天数核验", "外部租户匿名入会与录屏转写权限边界", "Teams 第三方插件白名单与外部域联邦聊天控制", "按 P1/P2/P3 工作量评估的 30-60-90 天整改路线图"]
+          ],
+          buyBoxTitle: "选择企业 M365 用户规模档位",
+          promoAppliedTag: "已自动套用年终 85 折码 YE26-M365AUDIT",
+          bundleAddonTitle: "常购搭配：审计后加固整改 20 小时令牌包",
+          bundleAddonDesc: "由博迅工程师按审计报告逐项落地条件访问、DMARC 与外链收敛（按当前市场预付时薪计价）。",
+          deliveryPromise: "授权只读 Global Reader 后 5–7 个工作日交付双语报告与高管复盘会",
+          /* PDP B: Infra & Dispatch */
+          pdpBModeInfra: "设备阶梯运维选配器 (/pricing/network-server-maintenance)",
+          pdpBModeDispatch: "全球令牌与现场派遣选配器 (/pricing/dispatch-rates)",
+          infraTitle: "网络设备与服务器按台阶梯运维选配器",
+          infraSub: "全球统一美元阶梯单价（超出阈值部分自动享受更低阶梯价）。网络与服务器合并月最低消费仅 US$99，按季度开票结算，年度内设备数波动 ±5% 免调价。",
+          netGroupLabel: "网络与机房硬件设备 (Network Estate)",
+          srvGroupLabel: "虚拟与物理服务器 (Server Estate)",
+          minFloorNote: "已应用合并月最低门槛 US$99.00",
+          minFloorMet: "已超过 US$99/月最低门槛，按实际阶梯总价计费",
+          addInfraBomBtn: "+ 将已选设备清单加入选购单",
+          dispatchTitle: "100+ 国家预付令牌工时包与现场派遣选配器",
+          dispatchSub: "单价先按精度取整再乘以小时数，确保账单分毫不差。19 个重点市场直接按当地货币报价开票。",
+          stepCountry: "1. 选择服务国家 / 地区",
+          stepTalent: "2. 选择工程师专业域",
+          stepLevel: "3. 选择工程师级别",
+          stepSla: "4. 响应时效与结算方式",
+          slaNbd: "次工作日到场 / 远程 (NBD · 标准价)",
+          slaS6: "当日 6 小时紧急到场 (15:00 前下单)",
+          modePre20: "预付 20 小时令牌包",
+          modePre30: "预付 30 小时令牌包",
+          modePre50: "预付 50 小时令牌包",
+          modePost2: "后付单次现场派遣（最低 2 小时 · +5%）",
+          addDispatchBtn: "+ 将该工时/派遣方案加入选购单",
+          /* PDP C/D: Aisles & Vendor Store */
+          aislesHeading: "第三方企业软件与硬件直采总馆 (/pricing/third-party-tools)",
+          aislesSub: "整合原分散在 3 层目录中的 6 大采购走廊与 45+ 品牌页面：支持港/新/中多币种对公统一账单、老租户平滑转入与「硬件/软件 + 博迅代维」一站式组合加购。",
+          vendorTabsLabel: "切换品牌直营专柜预览：",
+          regionTabHk: "中国香港 (HK$ 未税)",
+          regionTabSg: "新加坡 (S$ 未税)",
+          regionTabCn: "中国大陆 (CN¥ 含6%专票)",
+          attachServiceLabel: "连带选购博迅实施与托管服务（推荐组合）",
+          toggleMatrixBtn: "展开 / 收起采购专员完整参数与价格对比表",
+          /* Blueprint */
+          bpTitle: "设计迭代架构说明：为什么旧版感官差 vs 新版企业商城重构方案",
+          bpSub: "保持全部 72 个既有 SEO URL、Schema.org OfferCatalog 结构化数据与 TypeScript 单一价格源不变，将前端交互层统一重构为「1 个商城总馆 + 4 套电商商品详情页模板」。",
+          bpOldCol: "旧版痛点（平铺直竖的文字与宽表堆叠）",
+          bpNewCol: "新版商城设计（对标 AWS Marketplace / Ubiquiti Store / Cloudflare）",
+          /* Cart Drawer */
+          cartTitle: "企业选购清单 · 正式报价单草稿",
+          cartEmpty: "选购清单暂无商品。可在商城首页或任意子页面一键加入服务、工时包或软硬件授权。",
+          cartRecurringHdr: "周期性订阅与软件授权（按月折算参考）",
+          cartOnetimeHdr: "一次性审计·工程·硬件与预付工时包",
+          cartCompanyPh: "企业名称（选填，用于生成正式报价抬头）",
+          cartEmailPh: "接收正式书面报价单的企业邮箱",
+          printQuoteBtn: "打印 / 导出 PDF 报价清单 (BOM)",
+          submitQuoteBtn: "提交博迅顾问锁定官网同价 →",
+          quoteSubmittedMsg: "已生成锁价询价编号 #{id}！博迅顾问将按官网目录价直接出具盖章书面报价单，无需冗长探索电话。",
+          toastAdded: "已加入选购清单"
+        },
+        "zh-tw": {
+          storeTag: "企業商城",
+          navStore: "企業商城 · 全部分類",
+          navAudit: "M365 保安審計",
+          navInfra: "設備階梯運維",
+          navToken: "全球令牌與派遣",
+          navTools: "軟硬件授權直採",
+          cartBtn: "選購單",
+          wbSub: "商城總首頁 + 4 類標準化商品子頁模板（覆蓋全站 72 個 /pricing/* 頁面）",
+          wbTabs: {
+            hub: "① /pricing 商城總首頁",
+            "pdp-audit": "② 子頁A：M365 審計詳情頁",
+            "pdp-infra": "③ 子頁B：算力設備 & 派遣選配頁",
+            "pdp-vendor": "④ 子頁C/D：38+ 軟硬件品牌館",
+            blueprint: "⑤ 迭代對比 & 72 頁重構藍圖"
+          },
+          hideWb: "純淨客戶視圖",
+          showWb: "← 展開設計迭代切換欄",
+          heroEyebrow: "BROCENT DIRECT STORE · 官網目錄價即顧問書面報價",
+          heroTitle: "企業 IT 服務、資訊保安審計與軟硬件直採商城",
+          heroSub: "覆蓋 14 個核心市場本地定價、100+ 國家現場工程師派遣及 38+ 國際軟硬件品牌直供。支援多商品一鍵加入選購清單，即時生成未含稅與週期透明的正式報價單。",
+          termAnnual: "年約月付（標準目錄價）",
+          termMonthly: "按月靈活無承諾（×1.2）",
+          marketLabel: "交付市場",
+          seatsLabel: "席位數",
+          addSeatsBtn: "+ 加入選購單",
+          tokenSpotTitle: "全球通用預付令牌包 & 按需派遣",
+          tokenSpotSub: "同一套工時覆蓋遠程工單與 100+ 國家現場上門，合約有效期內不過期。",
+          prepaidHr: "預付時薪",
+          postpaidHr: "後付時薪 (+5%)",
+          addPackBtn: "+ 加購 20h 令牌包",
+          configDispatchLink: "進入 100+ 國費率選配器 →",
+          promoWindow: "年終 IT 預算專享 · 截至 2026-12-31",
+          promoTitle: "M365 CIS 保安基準審計 · 限時 85 折",
+          promoDesc: "1–10 人檔折後僅 US$382.50（原價 US$450），5–7 個工作日交付完整修復路線圖。",
+          copyCode: "複製促銷碼",
+          viewAuditPdp: "選配人數檔位 →",
+          searchPlaceholder: "搜尋 70+ 項服務、軟件或硬件（如：M365、FortiGate、CIS 審計、搬遷、Veeam、UniFi）...",
+          filterAll: "全部計費模式",
+          filterSub: "月度/年度訂閱",
+          filterPrepaid: "預付工時包",
+          filterOnetime: "一次性審計·工程",
+          filterLicHw: "軟硬件直採",
+          sortFeatured: "排序：主推與熱銷優先",
+          sortAsc: "排序：起步價從低到高",
+          sortDesc: "排序：起步價從高到低",
+          deptHeading: "商城商品館導購",
+          samePriceTitle: "官網價即銷售報價承諾",
+          samePriceBody: "不按人數或國家數暗箱議價，不設強制探索電話。所有標價均為未含稅價（中國內地 M365 渠道價含 6% 稅已單獨標註），參考匯率截至 2026-11-06，價格有效期至 2026-12-31。",
+          exclTax: "未含稅",
+          indicativeTag: "參考價（以書面報價確認為準）",
+          configureBtn: "選配詳情",
+          addCartBtn: "+ 加入選購單",
+          showingCount: "當前展示 {n} 款直售產品與服務",
+          resetFilter: "重設篩選條件",
+          backToStore: "← 返回商城總首頁 (/pricing)",
+          auditBread: "資訊保安與合規審計",
+          auditDeliverableTag: "真實交付物預覽（已脫敏樣本 · 零概念圖）",
+          auditScoreTitle: "CIS Microsoft 365 Benchmark v3.1 高管審計評分卡樣本",
+          auditTabs: ["① Entra ID 與條件存取", "② Exchange 防釣魚與隱藏規則", "③ SharePoint / OneDrive 外鏈", "④ Teams 與 Purview 審計日誌"],
+          auditScopeItems: [
+            ["全局管理員數量與緊急破玻璃賬號核查", "Phishing-resistant MFA 與條件存取策略盲區", "高危舊版協議（Legacy Auth）與異常海外登入阻斷", "第三方 OAuth 應用高危委託權限清理清單"],
+            ["惡意隱藏收件箱自動轉發與刪除規則逐賬戶排查", "SPF / DKIM / DMARC 強制拒收策略（p=reject）驗證", "Safe Links / Safe Attachments 零日沙箱策略基線", "高管姓名仿冒（Impersonation）防欺詐名錄校驗"],
+            ["匿名任何人可存取（Anyone Links）歷史外鏈清查", "外部來賓（Guest）過期存取自動回收生命週期", "敏感財務/人事文檔 DLP 防洩漏阻斷策略核驗", "非託管私人設備網頁下載與同步限制檢查"],
+            ["統一審計日誌（Unified Audit Log）留存天數核驗", "外部租戶匿名入會與錄屏轉寫權限邊界", "Teams 第三方插件白名單與外部域聯邦聊天控制", "按 P1/P2/P3 工作量評估的 30-60-90 天修復路線圖"]
+          ],
+          buyBoxTitle: "選擇企業 M365 用戶規模檔位",
+          promoAppliedTag: "已自動套用年終 85 折碼 YE26-M365AUDIT",
+          bundleAddonTitle: "常購搭配：審計後加固修復 20 小時令牌包",
+          bundleAddonDesc: "由博迅工程師按審計報告逐項落地條件存取、DMARC 與外鏈收斂（按當前市場預付時薪計價）。",
+          deliveryPromise: "授權唯讀 Global Reader 後 5–7 個工作日交付雙語報告與高管複盤會",
+          pdpBModeInfra: "設備階梯運維選配器 (/pricing/network-server-maintenance)",
+          pdpBModeDispatch: "全球令牌與現場派遣選配器 (/pricing/dispatch-rates)",
+          infraTitle: "網絡設備與伺服器按台階梯運維選配器",
+          infraSub: "全球統一美元階梯單價（超出閾值部分自動享受更低階梯價）。網絡與伺服器合併月最低消費僅 US$99，按季度開票結算，年度內設備數波動 ±5% 免調價。",
+          netGroupLabel: "網絡與機房硬件設備 (Network Estate)",
+          srvGroupLabel: "虛擬與實體伺服器 (Server Estate)",
+          minFloorNote: "已應用合併月最低門檻 US$99.00",
+          minFloorMet: "已超過 US$99/月最低門檻，按實際階梯總價計費",
+          addInfraBomBtn: "+ 將已選設備清單加入選購單",
+          dispatchTitle: "100+ 國家預付令牌工時包與現場派遣選配器",
+          dispatchSub: "單價先按精度取整再乘以小時數，確保賬單分毫不差。19 個重點市場直接按當地貨幣報價開票。",
+          stepCountry: "1. 選擇服務國家 / 地區",
+          stepTalent: "2. 選擇工程師專業域",
+          stepLevel: "3. 選擇工程師級別",
+          stepSla: "4. 響應時效與結算方式",
+          slaNbd: "次工作日到場 / 遠程 (NBD · 標準價)",
+          slaS6: "當日 6 小時緊急到場 (15:00 前下單)",
+          modePre20: "預付 20 小時令牌包",
+          modePre30: "預付 30 小時令牌包",
+          modePre50: "預付 50 小時令牌包",
+          modePost2: "後付單次現場派遣（最低 2 小時 · +5%）",
+          addDispatchBtn: "+ 將該工時/派遣方案加入選購單",
+          aislesHeading: "第三方企業軟件與硬件直採總館 (/pricing/third-party-tools)",
+          aislesSub: "整合原分散在 3 層目錄中的 6 大採購走廊與 45+ 品牌頁面：支援港/新/中多幣種對公統一賬單、舊租戶平滑轉入與「硬件/軟件 + 博迅代維」一站式組合加購。",
+          vendorTabsLabel: "切換品牌直營專櫃預覽：",
+          regionTabHk: "中國香港 (HK$ 未稅)",
+          regionTabSg: "新加坡 (S$ 未稅)",
+          regionTabCn: "中國內地 (CN¥ 含6%稅)",
+          attachServiceLabel: "連帶選購博迅實施與託管服務（推薦組合）",
+          toggleMatrixBtn: "展開 / 收起採購專員完整參數與價格對比表",
+          bpTitle: "設計迭代架構說明：為甚麼舊版感官差 vs 新版企業商城重構方案",
+          bpSub: "保持全部 72 個既有 SEO URL、Schema.org OfferCatalog 結構化數據與 TypeScript 單一價格源不變，將前端交互層統一重構為「1 個商城總館 + 4 套電商商品詳情頁模板」。",
+          bpOldCol: "舊版痛點（平鋪直豎的文字與寬表堆疊）",
+          bpNewCol: "新版商城設計（對標 AWS Marketplace / Ubiquiti Store / Cloudflare）",
+          cartTitle: "企業選購清單 · 正式報價單草稿",
+          cartEmpty: "選購清單暫無商品。可在商城首頁或任意子頁面一鍵加入服務、工時包或軟硬件授權。",
+          cartRecurringHdr: "週期性訂閱與軟件授權（按月折算參考）",
+          cartOnetimeHdr: "一次性審計·工程·硬件與預付工時包",
+          cartCompanyPh: "企業名稱（選填，用於生成正式報價抬頭）",
+          cartEmailPh: "接收正式書面報價單的企業電郵",
+          printQuoteBtn: "列印 / 匯出 PDF 報價清單 (BOM)",
+          submitQuoteBtn: "提交博迅顧問鎖定官網同價 →",
+          quoteSubmittedMsg: "已生成鎖價詢價編號 #{id}！博迅顧問將按官網目錄價直接出具書面報價單，無需冗長探索電話。",
+          toastAdded: "已加入選購清單"
+        },
+        en: {
+          storeTag: "STORE",
+          navStore: "IT Store · All Categories",
+          navAudit: "M365 CIS Audit",
+          navInfra: "Device Ops",
+          navToken: "Tokens & Dispatch",
+          navTools: "Software & Hardware",
+          cartBtn: "Quote Bag",
+          wbSub: "Storefront Hub + 4 Standardized Subpage Templates (powering all 72 /pricing/* routes)",
+          wbTabs: {
+            hub: "① /pricing Storefront Hub",
+            "pdp-audit": "② Subpage A: M365 Audit PDP",
+            "pdp-infra": "③ Subpage B: Estate & Dispatch Configurator",
+            "pdp-vendor": "④ Subpage C/D: 38+ Vendor Marketplace",
+            blueprint: "⑤ Before/After & 72-Route Blueprint"
+          },
+          hideWb: "Clean Storefront",
+          showWb: "← Show Iteration Bar",
+          heroEyebrow: "BROCENT DIRECT STORE · WEBSITE PRICE = WRITTEN CONSULTANT QUOTE",
+          heroTitle: "Enterprise IT Services, Security Audits & Licensing Storefront",
+          heroSub: "Published local pricing in 14 markets, field dispatch in 100+ countries, and 38+ authorized software & hardware brands. Configure SKUs and build an itemized written quote in one bag.",
+          termAnnual: "Annual Commitment (List)",
+          termMonthly: "Monthly Flex (List × 1.2)",
+          marketLabel: "Market",
+          seatsLabel: "Seats",
+          addSeatsBtn: "+ Add to Quote Bag",
+          tokenSpotTitle: "Prepaid Token Packs & Field Dispatch",
+          tokenSpotSub: "One hour pool for remote tickets and on-site visits across 100+ countries. Never expires within term.",
+          prepaidHr: "Prepaid / hr",
+          postpaidHr: "Postpaid / hr (+5%)",
+          addPackBtn: "+ Add 20h Token Pack",
+          configDispatchLink: "Open 100+ Country Rate Configurator →",
+          promoWindow: "Year-End Budget Offer · Through Dec 31, 2026",
+          promoTitle: "M365 CIS Security Audit · 15% Off",
+          promoDesc: "From US$382.50 one-time (list US$450, 1–10 users). Remediation roadmap in 5–7 business days.",
+          copyCode: "Copy Promo Code",
+          viewAuditPdp: "Select Headcount Band →",
+          searchPlaceholder: "Search 70+ services, licenses & hardware (e.g. M365, FortiGate, CIS Audit, Relocation, Veeam, UniFi)...",
+          filterAll: "All Billing Models",
+          filterSub: "Subscriptions",
+          filterPrepaid: "Prepaid Token Packs",
+          filterOnetime: "Fixed-Fee Audits & Projects",
+          filterLicHw: "Software & Hardware",
+          sortFeatured: "Sort: Featured First",
+          sortAsc: "Sort: Price Low to High",
+          sortDesc: "Sort: Price High to Low",
+          deptHeading: "Store Departments",
+          samePriceTitle: "Same Price as Sales Guarantee",
+          samePriceBody: "No hidden volume negotiations or forced discovery calls. All prices exclude tax (Mainland China M365 includes 6% VAT where noted). Indicative FX as of 2026-11-06; valid through 2026-12-31.",
+          exclTax: "excl. tax",
+          indicativeTag: "Indicative rate (confirmed on written quote)",
+          configureBtn: "Configure",
+          addCartBtn: "+ Add to Bag",
+          showingCount: "Showing {n} purchasable products & services",
+          resetFilter: "Reset filters",
+          backToStore: "← Back to Storefront Hub (/pricing)",
+          auditBread: "Security & CIS Audits",
+          auditDeliverableTag: "Authentic Anonymized Deliverable Preview",
+          auditScoreTitle: "Sample CIS Microsoft 365 Benchmark v3.1 Executive Scorecard",
+          auditTabs: ["① Entra ID & Conditional Access", "② Exchange & Hidden Rules", "③ SharePoint / OneDrive DLP", "④ Teams & Purview Audit Logs"],
+          auditScopeItems: [
+            ["Global Admin count & emergency break-glass account check", "Phishing-resistant MFA & Conditional Access gap audit", "Legacy authentication block & impossible-travel policy check", "High-risk third-party OAuth app consent inventory"],
+            ["Per-mailbox hidden forwarding & auto-delete rule forensic check", "SPF, DKIM & DMARC enforcement (p=reject) verification", "Defender Safe Links & Safe Attachments zero-day policy baseline", "Executive impersonation & domain spoofing protection check"],
+            ["Historical anonymous 'Anyone' sharing link exposure scan", "External guest lifecycle expiration & access review rules", "DLP policy verification for finance & HR sensitive repositories", "Unmanaged personal device web-only restriction check"],
+            ["Unified Audit Log retention window & alerting check", "External anonymous meeting join & recording/transcription bounds", "Third-party Teams app allowlist & external federation rules", "Prioritized 30-60-90 day remediation roadmap with effort sizing"]
+          ],
+          buyBoxTitle: "Select M365 Tenant Headcount Band",
+          promoAppliedTag: "15% Off Code YE26-M365AUDIT Auto-Applied",
+          bundleAddonTitle: "Frequently Bundled: 20-Hour Remediation Token Pack",
+          bundleAddonDesc: "Have Brocent engineers implement Conditional Access, DMARC & link cleanup from your report.",
+          deliveryPromise: "Report & executive readout delivered in 5–7 business days after Global Reader grant",
+          pdpBModeInfra: "Device Estate Calculator (/pricing/network-server-maintenance)",
+          pdpBModeDispatch: "Global Token & Dispatch Configurator (/pricing/dispatch-rates)",
+          infraTitle: "Graduated Network & Server Operations Configurator",
+          infraSub: "One global USD graduated list price per device/month. Combined monthly minimum US$99, billed quarterly with a ±5% annual device fluctuation band.",
+          netGroupLabel: "Network & Rack Estate",
+          srvGroupLabel: "Virtual & Physical Servers",
+          minFloorNote: "Combined US$99.00/mo minimum floor applied",
+          minFloorMet: "Above US$99/mo floor — billed at exact graduated device sum",
+          addInfraBomBtn: "+ Add Configured Estate to Quote Bag",
+          dispatchTitle: "100+ Country Token Pack & On-Site Dispatch Configurator",
+          dispatchSub: "Unit hourly rate is rounded first, then multiplied by pack hours so every invoice multiplies cleanly. Local currency billing in 19 key markets.",
+          stepCountry: "1. Country / Market",
+          stepTalent: "2. Engineer Specialty",
+          stepLevel: "3. Engineer Tier",
+          stepSla: "4. SLA & Settlement Mode",
+          slaNbd: "Next Business Day / Remote (NBD · Base)",
+          slaS6: "Same-Day 6-Hour Onsite (Order < 15:00 local)",
+          modePre20: "Prepaid 20-Hour Token Pack",
+          modePre30: "Prepaid 30-Hour Token Pack",
+          modePre50: "Prepaid 50-Hour Token Pack",
+          modePost2: "Postpaid Single Onsite Visit (2-hr min · +5%)",
+          addDispatchBtn: "+ Add Token / Dispatch Config to Quote Bag",
+          aislesHeading: "Third-Party Software & Hardware Marketplace (/pricing/third-party-tools)",
+          aislesSub: "Unifies 6 purchasing aisles and 45+ vendor catalogs: consolidated HK/SG/CN local invoicing, existing tenant transfer, and 1-click Managed Deployment attach.",
+          vendorTabsLabel: "Preview Flagship Brand Storefront:",
+          regionTabHk: "Hong Kong (HK$ excl. tax)",
+          regionTabSg: "Singapore (S$ excl. tax)",
+          regionTabCn: "Mainland China (CN¥ incl. 6% VAT)",
+          attachServiceLabel: "Bundle Brocent Deployment & Ongoing Ops (Recommended)",
+          toggleMatrixBtn: "Toggle Full Procurement Comparison Table",
+          bpTitle: "Design Iteration Blueprint: Flat Text Stack vs. Enterprise B2B Storefront",
+          bpSub: "Preserves all 72 SEO URLs, Schema.org OfferCatalog JSON-LD, and single-source TypeScript pricing modules while upgrading UI into 1 Hub + 4 Reusable Storefront PDPs.",
+          bpOldCol: "Legacy Pain Points (Flat Text & Wide Table Stacks)",
+          bpNewCol: "New Storefront UX (Benchmarked to AWS Marketplace / Ubiquiti / Cloudflare)",
+          cartTitle: "Enterprise Quote Bag · Written Quote Draft",
+          cartEmpty: "Your Quote Bag is empty. Add any subscription, token pack, audit, or software/hardware SKU from the store.",
+          cartRecurringHdr: "Recurring Subscriptions & Licenses (Monthly eq.)",
+          cartOnetimeHdr: "One-Time Audits, Projects, Hardware & Prepaid Packs",
+          cartCompanyPh: "Company Name (optional, for formal quote header)",
+          cartEmailPh: "Work Email to receive locked written quote",
+          printQuoteBtn: "Print / Export PDF Quote BOM",
+          submitQuoteBtn: "Lock Website Price with Consultant →",
+          quoteSubmittedMsg: "Quote Reference #{id} generated! A Brocent consultant will issue your formal written quote at these exact website prices — no discovery call required.",
+          toastAdded: "Added to Quote Bag"
+        },
+        ja: {
+          storeTag: "法人ストア",
+          navStore: "法人ITストア・全カテゴリ",
+          navAudit: "M365 CIS監査",
+          navInfra: "機器段階保守",
+          navToken: "トークン・現地派遣",
+          navTools: "ソフト・ハード調達",
+          cartBtn: "見積カート",
+          wbSub: "ストア総合トップ＋4種の標準商品詳細テンプレート（全72の /pricing/* ページを網羅）",
+          wbTabs: {
+            hub: "① /pricing ストア総合トップ",
+            "pdp-audit": "② 子ページA：M365監査詳細",
+            "pdp-infra": "③ 子ページB：機器保守＆派遣試算",
+            "pdp-vendor": "④ 子ページC/D：38社ソフト・ハード館",
+            blueprint: "⑤ 新旧比較＆72ページ設計図"
+          },
+          hideWb: "顧客向け表示",
+          showWb: "← 設計切替バーを表示",
+          heroEyebrow: "BROCENT DIRECT STORE · WEB公開価格＝正式見積価格",
+          heroTitle: "法人向けIT運用・セキュリティ監査・機器ライセンス直販ストア",
+          heroSub: "14市場の現地通貨プラン、100カ国以上のエンジニア派遣、38社以上の正規ソフト・ハードウェアを明朗価格で掲載。複数商品をカートにまとめて正式見積書を即時作成できます。",
+          termAnnual: "年間契約・月払い（標準定価）",
+          termMonthly: "月次契約・縛りなし（×1.2）",
+          marketLabel: "対象市場",
+          seatsLabel: "席数",
+          addSeatsBtn: "+ 見積カートに追加",
+          tokenSpotTitle: "プリペイドトークン＆オンサイト派遣",
+          tokenSpotSub: "リモート支援と100カ国以上の現地訪問に共通利用可能。契約期間中の失効なし。",
+          prepaidHr: "前払単価 / 時間",
+          postpaidHr: "後払単価 (+5%)",
+          addPackBtn: "+ 20hパックを追加",
+          configDispatchLink: "100カ国以上の派遣単価シミュレーター →",
+          promoWindow: "年末IT予算キャンペーン · 2026-12-31まで",
+          promoTitle: "M365 CISセキュリティ監査 · 15% OFF",
+          promoDesc: "1〜10名帯 US$382.50（定価 US$450）。5〜7営業日で是正ロードマップを納品。",
+          copyCode: "コードをコピー",
+          viewAuditPdp: "ユーザー数帯を選択 →",
+          searchPlaceholder: "70以上のサービス・ライセンス・機器を検索（例：M365, FortiGate, CIS, 移設, Veeam, UniFi）...",
+          filterAll: "すべての課金形態",
+          filterSub: "月額・年額サブスク",
+          filterPrepaid: "前払トークン",
+          filterOnetime: "スポット監査・構築",
+          filterLicHw: "ソフト・ハード調達",
+          sortFeatured: "並び順：注目・人気順",
+          sortAsc: "並び順：価格の安い順",
+          sortDesc: "並び順：価格の高い順",
+          deptHeading: "ストア部門ナビ",
+          samePriceTitle: "Web価格＝営業見積価格の保証",
+          samePriceBody: "不透明な値引き交渉やヒアリング電話の強要はありません。表示価格はすべて税別（中国本土M365のみ6%増値税込）。参考為替レート基準日：2026-11-06、有効期限：2026-12-31。",
+          exclTax: "税別",
+          indicativeTag: "参考価格（書面見積にて確定）",
+          configureBtn: "仕様選択",
+          addCartBtn: "+ カート追加",
+          showingCount: "{n} 件の直販サービス・製品を表示中",
+          resetFilter: "条件をリセット",
+          backToStore: "← ストア総合トップ (/pricing) に戻る",
+          auditBread: "セキュリティ・CIS監査",
+          auditDeliverableTag: "納品レポート実物サンプル（匿名化済）",
+          auditScoreTitle: "CIS Microsoft 365 Benchmark v3.1 経営層向けスコアカード例",
+          auditTabs: ["① Entra ID・条件付きアクセス", "② Exchange・不正転送ルール", "③ SharePoint / OneDrive外部共有", "④ Teams・Purview監査ログ"],
+          auditScopeItems: [
+            ["全体管理者数および緊急ブレークグラスアカウント点検", "フィッシング耐性MFAと条件付きアクセスの抜け穴監査", "レガシー認証ブロックと不審な海外ログイン遮断確認", "サードパーティOAuthアプリの過剰権限棚卸し"],
+            ["全メールボックスの隠し自動転送・削除ルール調査", "SPF / DKIM / DMARC（p=reject）強制ポリシー検証", "Safe Links / Safe Attachments ゼロデイ対策ベースライン", "役員なりすまし（Impersonation）防御設定チェック"],
+            ["匿名「すべてのユーザー」共有リンクの露出スキャン", "外部ゲストアカウントの有効期限・自動失効ルール", "財務・人事機密フォルダのDLP情報漏えい防止検証", "私物端末からのブラウザダウンロード制限チェック"],
+            ["統合監査ログ（Unified Audit Log）保持期間チェック", "外部匿名ユーザーの会議参加・録画文字起こし制限", "Teams外部連携ドメインおよびアプリ許可リスト確認", "工数見積付きの30-60-90日優先順位付き是正計画"]
+          ],
+          buyBoxTitle: "M365テナントのユーザー数帯を選択",
+          promoAppliedTag: "年末15%OFFコード YE26-M365AUDIT 自動適用済",
+          bundleAddonTitle: "同時購入推奨：監査後是正作業用 20時間トークンパック",
+          bundleAddonDesc: "監査レポートに基づき条件付きアクセスやDMARC設定を博迅エンジニアが代行実装します。",
+          deliveryPromise: "Global Reader閲覧権限付与後、5〜7営業日でレポート納品＆報告会実施",
+          pdpBModeInfra: "ネットワーク・サーバー台数試算 (/pricing/network-server-maintenance)",
+          pdpBModeDispatch: "世界100カ国トークン＆派遣試算 (/pricing/dispatch-rates)",
+          infraTitle: "ネットワーク機器・サーバー段階制保守シミュレーター",
+          infraSub: "世界共通USD段階単価（閾値超過分のみ低単価適用）。ネットワーク・サーバー合算の月額最低料金はUS$99、四半期請求（年間±5%の台数変動は価格据え置き）。",
+          netGroupLabel: "ネットワーク・ラック機器",
+          srvGroupLabel: "仮想・物理サーバー",
+          minFloorNote: "月額最低料金 US$99.00 が適用されています",
+          minFloorMet: "月額最低料金（US$99）超過 — 実台数の段階合計で請求",
+          addInfraBomBtn: "+ 試算した機器構成を見積カートに追加",
+          dispatchTitle: "100カ国対応トークンパック＆現地エンジニア派遣シミュレーター",
+          dispatchSub: "時間単価を先に丸めてからパック時間数を乗算するため端数ズレがありません。主要19市場は現地通貨建て請求に対応。",
+          stepCountry: "1. 国・地域を選択",
+          stepTalent: "2. エンジニア専門領域",
+          stepLevel: "3. 技術レベル",
+          stepSla: "4. 駆けつけSLAと精算方式",
+          slaNbd: "翌営業日訪問／リモート (NBD・標準)",
+          slaS6: "当日6時間オンサイト (現地15:00までの受付)",
+          modePre20: "前払 20時間トークンパック",
+          modePre30: "前払 30時間トークンパック",
+          modePre50: "前払 50時間トークンパック",
+          modePost2: "後払スポット現地派遣（最低2時間・+5%）",
+          addDispatchBtn: "+ この派遣・トークン構成をカートに追加",
+          aislesHeading: "サードパーティ製ソフト＆ハードウェア直販館 (/pricing/third-party-tools)",
+          aislesSub: "6つの調達カテゴリ・45以上のブランドページを統合。香港・シンガポール・中国での現地法人請求一本化や導入保守セット購入に対応。",
+          vendorTabsLabel: "主要ブランド売場を切替：",
+          regionTabHk: "香港 (HK$ 税別)",
+          regionTabSg: "シンガポール (S$ 税別)",
+          regionTabCn: "中国本土 (CN¥ 6%増値税込)",
+          attachServiceLabel: "博迅の導入構築・月額運用保守をセット追加（推奨）",
+          toggleMatrixBtn: "購買担当者向け全プラン詳細比較表を表示／隠す",
+          bpTitle: "設計刷新ブループリント：従来の縦積みテキスト vs 法人ECストア構造",
+          bpSub: "既存の全72ページのSEO URL・JSON-LD構造化データ・単一価格データソースを維持したまま、UIを「総合トップ＋4種のEC商品詳細テンプレート」へ刷新。",
+          bpOldCol: "従来の課題（文字と巨大テーブルの縦積み）",
+          bpNewCol: "新ストア設計（AWS Marketplace / Ubiquiti Store水準）",
+          cartTitle: "法人見積カート・正式見積ドラフト",
+          cartEmpty: "見積カートは空です。ストア内のプラン、トークン、監査、ソフト・機器を追加してください。",
+          cartRecurringHdr: "月額・年額サブスクリプション（月額換算目安）",
+          cartOnetimeHdr: "スポット監査・構築・機器購入・前払トークン",
+          cartCompanyPh: "貴社名（任意・見積書宛名用）",
+          cartEmailPh: "正式見積書を受け取る法人メールアドレス",
+          printQuoteBtn: "PDF / 印刷用見積明細 (BOM) を出力",
+          submitQuoteBtn: "Web公開価格で正式見積書を発行依頼 →",
+          quoteSubmittedMsg: "見積ロック番号 #{id} を発行しました。ヒアリング電話なしで、Web公開価格と同額の正式見積書をお送りします。",
+          toastAdded: "見積カートに追加しました"
+        }
+      };
+
+      /* --- STATE --- */
+      const state = {
+        lang: "zh",
+        market: "HK",
+        currency: "HKD",
+        term: "annual", // 'annual' | 'monthly'
+        view: "hub", // 'hub' | 'pdp-audit' | 'pdp-infra' | 'pdp-vendor' | 'blueprint'
+        cleanMode: false,
+        /* Hub state */
+        heroTier: "business",
+        heroSeats: 25,
+        dept: "all",
+        billingFilter: "all",
+        sortBy: "featured",
+        search: "",
+        /* PDP Audit state */
+        auditBandId: "b", // 11-25 users
+        auditTabIdx: 0,
+        auditBundleToken: true,
+        /* PDP Infra / Dispatch state */
+        pdpBSubmode: "infra", // 'infra' | 'dispatch'
+        infraQty: { fw: 2, sw: 4, ap: 12, ups: 1, vs: 2, ps: 0 },
+        dispCountry: "HK",
+        dispTalent: "EUC",
+        dispLevel: "L1",
+        dispSla: "NBD",
+        dispPack: "pre20", // pre20 | pre30 | pre50 | post2
+        /* PDP Vendor state */
+        vendorKey: "m365", // 'm365' | 'hardware' | 'security_saas'
+        vendorRegion: "HK", // 'HK' | 'SG' | 'CN'
+        vendorQtys: {
+          "m365-basic": 0, "m365-standard": 20, "m365-premium": 5, "m365-intune": 0, "m365-copilot": 3,
+          "hw-u7-pro": 4, "hw-udm-pro-max": 1, "hw-fg-60f": 1, "hw-syno-ds923": 1, "hw-syno-rs1221": 0,
+          "sec-cs-go": 0, "sec-cs-pro": 25, "sec-bd-gz": 0, "sec-veeam-dp": 4, "sec-acronis-cp": 0
+        },
+        vendorAttachOps: true,
+        showFullMatrix: false,
+        /* Cart state (pre-seeded with 2 realistic items so visitor sees immediate B2B cart power) */
+        cartOpen: false,
+        quoteSubmittedId: null,
+        companyName: "",
+        workEmail: "",
+        cart: [
+          {
+            uid: "seed-mit-biz-hk",
+            sku: "BCS-MIT-BIZ",
+            recurring: true,
+            qty: 20,
+            unitUsd: (295 / 7.84),
+            nativeCur: "HKD",
+            nativeUnit: 295,
+            nativeLabel: "HK$295",
+            title: { zh: "管理型 IT 外包 — Business 商业版 (中国香港 · 年约月付)", "zh-tw": "管理型 IT 外包 — Business 商業版 (中國香港 · 年約月付)", en: "Managed IT — Business (Hong Kong · Annual)", ja: "マネージドIT — Business (香港・年契約)" },
+            unitLabel: { zh: "/ 用户 / 月", "zh-tw": "/ 用戶 / 月", en: "/ user / mo", ja: "/ ユーザー / 月" }
+          },
+          {
+            uid: "seed-m365-audit-b",
+            sku: "BCS-SEC-M365",
+            recurring: false,
+            qty: 1,
+            unitUsd: 841.50,
+            nativeCur: "USD",
+            nativeUnit: 841.50,
+            nativeLabel: "US$841.50 (YE26-M365AUDIT -15%)",
+            title: { zh: "Microsoft 365 CIS 安全基准审计 (11–25 人档 · 年终 85 折)", "zh-tw": "Microsoft 365 CIS 保安基準審計 (11–25 人檔 · 年終 85 折)", en: "M365 CIS Security Audit (11–25 users · 15% Off)", ja: "M365 CISセキュリティ監査 (11〜25名帯・15%OFF)" },
+            unitLabel: { zh: "一次性固定价", "zh-tw": "一次性固定價", en: "one-time fixed", ja: "スポット定額" }
+          }
+        ]
+      };
+
+      /* --- HELPERS --- */
+      function t() { return UI[state.lang]; }
+      function loc(obj) { return typeof obj === "string" ? obj : (obj[state.lang] || obj.en || ""); }
+      function getMarket(id) {
+        return DATA.markets.find(m => m.id === (id || state.market)) || DATA.markets[0];
+      }
+      function getAllDispatchCountries() {
+        return [...DATA.markets, ...DATA.extraDispatchMarkets];
+      }
+      function cleanRound(val, decimals) {
+        if (decimals > 0) return Math.round(val * 100) / 100;
+        if (val >= 1000) return Math.round(val / 10) * 10;
+        if (val >= 100) return Math.round(val / 5) * 5;
+        return Math.round(val);
+      }
+      function fmtCurrencyAmount(amount) {
+        const meta = DATA.currencies[state.currency];
+        if (state.currency === "USD") {
+          const v = Math.round(amount * 100) / 100;
+          const s = Number.isInteger(v) ? v.toLocaleString("en-US") : v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          return `${meta.symbol}${s}`;
+        }
+        const s = amount.toLocaleString("en-US", {
+          minimumFractionDigits: meta.decimals,
+          maximumFractionDigits: meta.decimals
+        });
+        return `${meta.symbol}${s}`;
+      }
+      function fmtDisplayFromUsd(usd, exactUsd) {
+        const meta = DATA.currencies[state.currency];
+        if (state.currency === "USD") {
+          const v = exactUsd ? usd : Math.round(usd * 100) / 100;
+          return fmtCurrencyAmount(v);
+        }
+        const conv = cleanRound(usd * meta.rateToUsd, meta.decimals);
+        return fmtCurrencyAmount(conv);
+      }
+      function getCartItemDisplayLine(item) {
+        const meta = DATA.currencies[state.currency];
+        let unitDisp;
+        if (item.nativeCur && item.nativeCur === state.currency && typeof item.nativeUnit === "number") {
+          unitDisp = meta.decimals === 0 ? Math.round(item.nativeUnit) : Math.round(item.nativeUnit * 100) / 100;
+        } else if (state.currency === "USD") {
+          unitDisp = Math.round(item.unitUsd * 100) / 100;
+        } else {
+          unitDisp = cleanRound(item.unitUsd * meta.rateToUsd, meta.decimals);
+        }
+        return meta.decimals === 0 ? Math.round(unitDisp * item.qty) : Math.round(unitDisp * item.qty * 100) / 100;
+      }
+      function fmtNative(sym, num) {
+        const isInt = Math.abs(num - Math.round(num)) < 0.005;
+        const s = isInt ? Math.round(num).toLocaleString("en-US") : num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return `${sym}${s}`;
+      }
+
+      /* Calculate official PriceBoard hourly rate for market/talent/level/sla/mode */
+      function calcDispatchRate(countryId, talentId, levelId, slaId, isPostpaid) {
+        const c = getAllDispatchCountries().find(x => x.id === countryId) || DATA.markets[0];
+        const b = c.board;
+        const tal = DATA.dispatchTalents.find(x => x.id === talentId) || DATA.dispatchTalents[0];
+        const lvlFactor = tal.levels[levelId] || 1;
+        const slaFactor = (slaId === "SBD6H" && b.s6 !== null) ? (1 + b.s6) : 1;
+        const postFactor = isPostpaid ? 1.05 : 1;
+        const rawUsd = b.usd * tal.factor * lvlFactor * slaFactor * postFactor;
+        const roundedUsd = Math.round(rawUsd * 100) / 100;
+        let localUnit, sym;
+        if (b.cur === "USD" || !b.key) {
+          localUnit = roundedUsd;
+          sym = "US$";
+        } else {
+          const rawLocal = b.usd * b.rate * tal.factor * lvlFactor * slaFactor * postFactor;
+          localUnit = b.rate >= 100 ? Math.round(rawLocal / 10) * 10 : Math.round(rawLocal);
+          sym = b.sym;
+        }
+        return { usdHr: roundedUsd, localHr: localUnit, sym, cur: (b.cur === "USD" || !b.key) ? "USD" : b.cur, hasS6: b.s6 !== null, s6Pct: b.s6 ? Math.round(b.s6 * 100) : 0, country: c };
+      }
+
+      /* Graduated tier calculation for Network & Server Ops */
+      function calcGraduatedDevice(deviceObj, qty) {
+        if (!qty || qty <= 0) return { usd: 0, breakdown: [] };
+        let total = 0;
+        const breakdown = [];
+        for (const tier of deviceObj.tiers) {
+          if (qty < tier.min) continue;
+          const upper = tier.max === null ? qty : Math.min(qty, tier.max);
+          const countInTier = upper - tier.min + 1;
+          if (countInTier > 0) {
+            const sub = countInTier * tier.usd;
+            total += sub;
+            breakdown.push({ count: countInTier, rate: tier.usd, range: tier.max ? `${tier.min}–${tier.max}` : `${tier.min}+` });
+          }
+        }
+        return { usd: Math.round(total * 100) / 100, breakdown };
+      }
+
+      /* Price display for a Storefront Product Card */
+      function getProductPriceInfo(p) {
+        const m = getMarket();
+        if (p.pricingMode === "market_seat") {
+          const val = m.seats[p.seatTier][state.term];
+          const usdEq = m.currency === "USD" ? val : val / (DATA.currencies[m.currency]?.rateToUsd || m.board.rate || 1);
+          const unitMap = {
+            zh: state.term === "annual" ? "/ 用户 / 月（年约）" : "/ 用户 / 月（月付）",
+            "zh-tw": state.term === "annual" ? "/ 用戶 / 月（年約）" : "/ 用戶 / 月（月付）",
+            en: state.term === "annual" ? "/ user / mo (annual)" : "/ user / mo (monthly)",
+            ja: state.term === "annual" ? "/ ユーザー / 月 (年契約)" : "/ ユーザー / 月 (月次)"
+          };
+          return {
+            main: fmtNative(m.symbol, val),
+            oldPrice: null,
+            unit: unitMap[state.lang],
+            usdUnit: usdEq,
+            nativeCur: m.currency,
+            nativeUnit: val,
+            indicative: m.indicative
+          };
+        }
+        if (p.pricingMode === "token_pack") {
+          const r = calcDispatchRate(m.id, "EUC", "L1", "NBD", false);
+          return {
+            main: `${fmtNative(r.sym, r.localHr)}`,
+            oldPrice: null,
+            unit: { zh: "/ 小时（20/30/50h 预付包）", "zh-tw": "/ 小時（20/30/50h 預付包）", en: "/ hour (20/30/50h pack)", ja: "/ 時間 (20/30/50hパック)" }[state.lang],
+            usdUnit: r.usdHr * 20,
+            nativeCur: r.cur,
+            nativeUnit: r.localHr * 20,
+            isPack20: true,
+            packNative: fmtNative(r.sym, r.localHr * 20),
+            indicative: false
+          };
+        }
+        if (p.pricingMode === "postpaid_visit") {
+          const r = calcDispatchRate(m.id, "EUC", "L1", "NBD", true);
+          return {
+            main: `${fmtNative(r.sym, r.localHr)}`,
+            oldPrice: null,
+            unit: { zh: "/ 小时（后付 · 2h 起）", "zh-tw": "/ 小時（後付 · 2h 起）", en: "/ hour (postpaid · 2h min)", ja: "/ 時間 (後払・最低2h)" }[state.lang],
+            usdUnit: r.usdHr * 2,
+            nativeCur: r.cur,
+            nativeUnit: r.localHr * 2,
+            packNative: fmtNative(r.sym, r.localHr * 2),
+            indicative: false
+          };
+        }
+        if (p.pricingMode === "market_custom") {
+          const mp = p.marketPrices[m.id];
+          if (mp) {
+            const sym = m.symbol;
+            const usdEq = mp / (DATA.currencies[m.currency]?.rateToUsd || 1);
+            return { main: fmtNative(sym, mp), oldPrice: null, unit: loc(p.unit), usdUnit: usdEq, nativeCur: m.currency, nativeUnit: mp, indicative: false };
+          }
+          return { main: fmtDisplayFromUsd(p.marketPrices.defaultUsd, true), oldPrice: null, unit: loc(p.unit), usdUnit: p.marketPrices.defaultUsd, nativeCur: "USD", nativeUnit: p.marketPrices.defaultUsd, indicative: false };
+        }
+        if (p.pricingMode === "m365_region") {
+          const rp = p.regionPrices[m.id];
+          if (rp) {
+            const usdEq = rp.val / (DATA.currencies[m.currency]?.rateToUsd || 1);
+            return { main: fmtNative(rp.sym, rp.val), oldPrice: null, unit: loc(p.unit), usdUnit: usdEq, nativeCur: m.currency, nativeUnit: rp.val, indicative: false, cnVat: m.id === "CN" };
+          }
+          return { main: fmtDisplayFromUsd(p.regionPrices.defaultUsd, true), oldPrice: null, unit: loc(p.unit), usdUnit: p.regionPrices.defaultUsd, nativeCur: "USD", nativeUnit: p.regionPrices.defaultUsd, indicative: true };
+        }
+        /* usd_fixed */
+        return {
+          main: fmtDisplayFromUsd(p.usd, true),
+          oldPrice: p.listUsd ? fmtDisplayFromUsd(p.listUsd, true) : null,
+          unit: loc(p.unit),
+          usdUnit: p.usd,
+          nativeCur: "USD",
+          nativeUnit: p.usd,
+          indicative: false
+        };
+      }
+
+      /* Crisp architectural SVG product visuals (Anti-AI-Slop Swiss Technical Schematics) */
+      function renderProductVisual(p) {
+        if (p.visualType === "photo" && p.photo) {
+          return `
+            <div class="relative h-36 bg-slate-900 overflow-hidden border-b border-slate-200 dark:border-slate-800">
+              <img src="${p.photo}" alt="${loc(p.title)}" class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent"></div>
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 text-[10px] font-mono font-semibold bg-slate-950/80 text-white border border-white/15">${p.sku}</span>
+              ${p.promoTag ? `<span class="absolute top-2.5 right-2.5 px-2 py-0.5 text-[10px] font-mono font-bold bg-red-700 text-white">${p.promoTag}</span>` : ""}
+              <span class="absolute bottom-2 left-2.5 right-2.5 text-[11px] font-medium text-teal-200 truncate">${loc(p.badge)}</span>
+            </div>
+          `;
+        }
+        if (p.visualType === "brand") {
+          return `
+            <div class="relative h-32 bg-slate-50 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between overflow-hidden">
+              <div class="space-y-1.5 z-10 max-w-[70%]">
+                <span class="inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">${p.sku}</span>
+                <div class="text-[11px] font-semibold text-teal-800 dark:text-teal-300 leading-snug">${loc(p.badge)}</div>
+              </div>
+              <div class="w-14 h-14 rounded-lg flex items-center justify-center font-mono font-extrabold text-sm tracking-tight text-white shadow-sm shrink-0" style="background-color:${p.brandColor || '#0f766e'}">
+                ${p.brandMark}
+              </div>
+            </div>
+          `;
+        }
+        /* Technical Swiss SVG schematic header */
+        const svgIcons = {
+          "schematic-desk": `<svg class="w-12 h-12 text-teal-700 dark:text-teal-400 opacity-85" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="10" width="36" height="24" rx="2"/><path d="M16 40h16M24 34v6M13 18h10M13 23h22M13 28h15"/><circle cx="35" cy="18" r="2.5"/></svg>`,
+          "schematic-247": `<svg class="w-12 h-12 text-slate-800 dark:text-teal-300 opacity-85" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 4"/><path d="M10 24h3M35 24h3M24 10v3M24 35v3"/></svg>`,
+          "schematic-token": `<svg class="w-12 h-12 text-teal-700 dark:text-teal-400 opacity-85" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="12" width="34" height="24" rx="2"/><path d="M15 12v24M33 12v24M20 21h8M20 27h8"/></svg>`,
+          "schematic-dispatch": `<svg class="w-12 h-12 text-slate-700 dark:text-slate-300 opacity-85" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M24 41s13-10.4 13-21a13 13 0 10-26 0c0 10.6 13 21 13 21z"/><circle cx="24" cy="20" r="4.5"/></svg>`,
+          "schematic-shield": `<svg class="w-12 h-12 text-teal-700 dark:text-teal-400 opacity-85" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M24 7l14 5v11c0 9.5-6 16.5-14 19-8-2.5-14-9.5-14-19V12l14-5z"/><path d="M18 24l4 4 8-8"/></svg>`,
+          "schematic-radar": `<svg class="w-12 h-12 text-slate-800 dark:text-teal-300 opacity-85" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="9"/><path d="M24 24l11-11"/><circle cx="31" cy="17" r="2" fill="currentColor"/></svg>`,
+          "schematic-mail": `<svg class="w-12 h-12 text-teal-700 dark:text-teal-400 opacity-85" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="12" width="36" height="24" rx="2"/><path d="M7 14l17 12 17-12"/></svg>`,
+          "schematic-terminal": `<svg class="w-12 h-12 text-slate-800 dark:text-slate-200 opacity-85" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="10" width="36" height="28" rx="2"/><path d="M14 20l6 5-6 5M24 30h10"/></svg>`,
+          "schematic-backup": `<svg class="w-12 h-12 text-teal-700 dark:text-teal-400 opacity-85" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="24" cy="14" rx="14" ry="5"/><path d="M10 14v10c0 2.8 6.3 5 14 5s14-2.2 14-5V14"/><path d="M10 24v10c0 2.8 6.3 5 14 5s14-2.2 14-5V24"/></svg>`,
+          "schematic-cloud": `<svg class="w-12 h-12 text-teal-700 dark:text-teal-400 opacity-85" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 34h20a8 8 0 001-15.9A11 11 0 0014.4 16 7 7 0 0015 34z"/></svg>`,
+          "schematic-wifi": `<svg class="w-12 h-12 text-teal-700 dark:text-teal-400 opacity-85" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 19a22 22 0 0132 0M13 25a15 15 0 0122 0M18 31a8 8 0 0112 0"/><circle cx="24" cy="36" r="2" fill="currentColor"/></svg>`,
+          "schematic-migration": `<svg class="w-12 h-12 text-teal-700 dark:text-teal-400 opacity-85" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="14" width="13" height="20" rx="1.5"/><rect x="28" y="14" width="13" height="20" rx="1.5"/><path d="M21 24h6m-2-3l3 3-3 3"/></svg>`
+        };
+        return `
+          <div class="relative h-32 bg-[#f8f9fb] dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 px-4 py-3 flex items-center justify-between">
+            <div class="space-y-1.5 max-w-[72%]">
+              <span class="inline-block px-1.5 py-0.5 text-[10px] font-mono font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">${p.sku}</span>
+              <div class="text-[11px] font-semibold text-teal-800 dark:text-teal-300 leading-snug">${loc(p.badge)}</div>
+            </div>
+            <div class="shrink-0">${svgIcons[p.visualType] || svgIcons["schematic-desk"]}</div>
+          </div>
+        `;
+      }
+
+      /* --- CART ACTIONS --- */
+      window.addToCartItem = function (item) {
+        state.quoteSubmittedId = null;
+        const existing = state.cart.find(x => x.uid === item.uid);
+        if (existing) {
+          existing.qty += item.qty;
+        } else {
+          state.cart.push(item);
+        }
+        updateCartBadges();
+        renderCartDrawer();
+        showToast(`${t().toastAdded}: ${loc(item.title)}`);
+      };
+
+      window.quickAddProduct = function (prodId) {
+        const p = DATA.products.find(x => x.id === prodId);
+        if (!p) return;
+        const pi = getProductPriceInfo(p);
+        const m = getMarket();
+        let qty = p.defaultQty || 1;
+        let unitUsd = pi.usdUnit;
+        let titleSuffix = "";
+        if (p.pricingMode === "market_seat") {
+          titleSuffix = ` (${loc(m.name)} · ${state.term === "annual" ? "Annual" : "Monthly"})`;
+        } else if (p.pricingMode === "token_pack") {
+          qty = 1;
+          titleSuffix = ` (20h · ${loc(m.name)})`;
+        } else if (p.pricingMode === "postpaid_visit") {
+          qty = 1;
+          titleSuffix = ` (2h Visit · ${loc(m.name)})`;
+        }
+        window.addToCartItem({
+          uid: `${p.id}-${m.id}-${state.term}`,
+          sku: p.sku,
+          recurring: p.billingType === "subscription" || p.billingType === "license",
+          qty: qty,
+          unitUsd: unitUsd,
+          nativeCur: pi.nativeCur,
+          nativeUnit: pi.nativeUnit,
+          nativeLabel: pi.packNative || pi.main,
+          title: {
+            zh: loc(p.title) + titleSuffix,
+            "zh-tw": (p.title["zh-tw"] || loc(p.title)) + titleSuffix,
+            en: p.title.en + titleSuffix,
+            ja: p.title.ja + titleSuffix
+          },
+          unitLabel: p.unit || { zh: pi.unit, "zh-tw": pi.unit, en: pi.unit, ja: pi.unit }
+        });
+      };
+
+      window.addHeroManagedIt = function () {
+        const m = getMarket();
+        const val = m.seats[state.heroTier][state.term];
+        const usdEq = m.currency === "USD" ? val : val / (DATA.currencies[m.currency]?.rateToUsd || m.board.rate || 1);
+        const tierNames = { essentials: "Essentials", business: "Business", premium: "Premium" };
+        const skuMap = { essentials: "BCS-MIT-ESS", business: "BCS-MIT-BIZ", premium: "BCS-MIT-PRM" };
+        window.addToCartItem({
+          uid: `mit-${state.heroTier}-${m.id}-${state.term}`,
+          sku: skuMap[state.heroTier],
+          recurring: true,
+          qty: state.heroSeats,
+          unitUsd: usdEq,
+          nativeCur: m.currency,
+          nativeUnit: val,
+          nativeLabel: fmtNative(m.symbol, val),
+          title: {
+            zh: `管理型 IT 外包 — ${tierNames[state.heroTier]} (${loc(m.name)})`,
+            "zh-tw": `管理型 IT 外包 — ${tierNames[state.heroTier]} (${m.name["zh-tw"]})`,
+            en: `Managed IT — ${tierNames[state.heroTier]} (${m.name.en})`,
+            ja: `マネージドIT — ${tierNames[state.heroTier]} (${m.name.ja})`
+          },
+          unitLabel: { zh: "/ 用户 / 月", "zh-tw": "/ 用戶 / 月", en: "/ user / mo", ja: "/ ユーザー / 月" }
+        });
+      };
+
+      window.updateCartQty = function (uid, delta) {
+        state.quoteSubmittedId = null;
+        const idx = state.cart.findIndex(x => x.uid === uid);
+        if (idx === -1) return;
+        state.cart[idx].qty += delta;
+        if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+        updateCartBadges();
+        renderCartDrawer();
+      };
+
+      window.removeCartItem = function (uid) {
+        state.quoteSubmittedId = null;
+        state.cart = state.cart.filter(x => x.uid !== uid);
+        updateCartBadges();
+        renderCartDrawer();
+      };
+
+      function showToast(msg) {
+        const box = document.getElementById("toast-container");
+        const el = document.createElement("div");
+        el.className = "px-3.5 py-2.5 rounded bg-slate-950 text-white dark:bg-teal-600 text-xs font-medium shadow-xl border border-slate-800 flex items-center gap-2 view-anim";
+        el.innerHTML = `<span class="text-teal-400 dark:text-white font-bold">✓</span><span>${msg}</span>`;
+        box.appendChild(el);
+        setTimeout(() => { el.remove(); }, 2600);
+      }
+
+      window.copyPromoCode = function () {
+        try { navigator.clipboard.writeText("YE26-M365AUDIT"); } catch (e) {}
+        showToast("YE26-M365AUDIT (-15% M365 CIS Audit)");
+      };
+
+      function calcCartTotals() {
+        let recurringDisp = 0;
+        let onetimeDisp = 0;
+        let totalCount = 0;
+        for (const item of state.cart) {
+          totalCount += 1;
+          const lineDisp = getCartItemDisplayLine(item);
+          if (item.recurring) recurringDisp += lineDisp;
+          else onetimeDisp += lineDisp;
+        }
+        return { recurringDisp, onetimeDisp, totalCount };
+      }
+
+      function updateCartBadges() {
+        const { recurringDisp, onetimeDisp, totalCount } = calcCartTotals();
+        document.getElementById("hdr-cart-count").textContent = totalCount;
+        document.getElementById("mob-bar-count").textContent = totalCount;
+        document.getElementById("mob-bar-total").textContent = fmtCurrencyAmount(recurringDisp + onetimeDisp);
+      }
+
+      /* --- RENDER HEADER & MEGA MENU --- */
+      function renderChrome() {
+        const ui = t();
+        document.getElementById("hdr-store-tag").textContent = ui.storeTag;
+        document.getElementById("nav-lbl-store").textContent = ui.navStore;
+        document.getElementById("nav-lbl-audit").textContent = ui.navAudit;
+        document.getElementById("nav-lbl-infra").textContent = ui.navInfra;
+        document.getElementById("nav-lbl-token").textContent = ui.navToken;
+        document.getElementById("nav-lbl-tools").textContent = ui.navTools;
+        document.getElementById("hdr-cart-label").textContent = ui.cartBtn;
+        document.getElementById("wb-subtitle").textContent = ui.wbSub;
+        document.getElementById("clean-mode-btn").textContent = ui.hideWb;
+        document.getElementById("restore-wb-btn").textContent = ui.showWb;
+        document.getElementById("mob-bar-btn").textContent = ui.cartBtn;
+
+        /* Market Dropdown */
+        const mSel = document.getElementById("market-select");
+        mSel.innerHTML = DATA.markets.map(m =>
+          `<option value="${m.id}" ${m.id === state.market ? "selected" : ""}>${loc(m.name)} (${m.currency})</option>`
+        ).join("");
+        document.getElementById("currency-select").value = state.currency;
+        document.getElementById("lang-select").value = state.lang;
+
+        /* Workbench Tabs */
+        document.querySelectorAll(".wb-tab").forEach(btn => {
+          const v = btn.getAttribute("data-view-tab");
+          btn.textContent = ui.wbTabs[v];
+          if (v === state.view) {
+            btn.className = "wb-tab px-2.5 py-1 rounded text-xs font-semibold whitespace-nowrap bg-teal-600 text-white";
+          } else {
+            btn.className = "wb-tab px-2.5 py-1 rounded text-xs font-medium whitespace-nowrap text-slate-300 hover:bg-slate-800 hover:text-white transition";
+          }
+        });
+
+        /* Mega Menu Content */
+        document.getElementById("mega-nav-content").innerHTML = `
+          <div class="grid grid-cols-12 gap-5">
+            <div class="col-span-7 space-y-1.5">
+              <div class="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-2">${ui.deptHeading}</div>
+              ${DATA.departments.filter(d => d.id !== "all").map(d => `
+                <button type="button" onclick="selectDeptFromMega('${d.id}')" class="w-full text-left px-2.5 py-2 rounded hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-between group transition">
+                  <span class="text-xs font-semibold text-slate-900 dark:text-white group-hover:text-teal-700 dark:group-hover:text-teal-300">${loc(d.name)}</span>
+                  <span class="text-[11px] font-mono text-slate-400">${d.count} SKUs →</span>
+                </button>
+              `).join("")}
+            </div>
+            <div class="col-span-5 border-l border-slate-200 dark:border-slate-800 pl-4 flex flex-col justify-between">
+              <div class="p-3.5 ledger-paper space-y-2">
+                <div class="text-[10px] font-mono font-bold text-red-700 dark:text-red-400 uppercase">${ui.promoWindow}</div>
+                <div class="text-xs font-bold text-slate-950 dark:text-white">${ui.promoTitle}</div>
+                <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">${ui.promoDesc}</p>
+                <button type="button" onclick="toggleMegaMenu(); switchView('pdp-audit')" class="text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline">${ui.viewAuditPdp}</button>
+              </div>
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500">
+                FX: ${DATA.meta.fxDate} · Valid: ${DATA.meta.validUntil} (${ui.exclTax})
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =================================================================== */
+      /* VIEW 1: /pricing FLAGSHIP ENTERPRISE STOREFRONT HUB                 */
+      /* =================================================================== */
+      function renderHubView() {
+        const ui = t();
+        const m = getMarket();
+        const heroSeatRate = m.seats[state.heroTier][state.term];
+        const tokenRate = calcDispatchRate(m.id, "EUC", "L1", "NBD", false);
+        const postRate = calcDispatchRate(m.id, "EUC", "L1", "NBD", true);
+
+        /* Filter & Sort Products */
+        let list = DATA.products.filter(p => {
+          if (state.dept !== "all" && p.dept !== state.dept) return false;
+          if (state.billingFilter === "sub" && p.billingType !== "subscription") return false;
+          if (state.billingFilter === "prepaid" && p.billingType !== "prepaid") return false;
+          if (state.billingFilter === "onetime" && p.billingType !== "onetime") return false;
+          if (state.billingFilter === "lichw" && p.billingType !== "license" && p.billingType !== "hardware") return false;
+          if (state.search.trim()) {
+            const q = state.search.trim().toLowerCase();
+            const hay = `${p.sku} ${loc(p.title)} ${loc(p.subtitle)} ${loc(p.badge)} ${(loc(p.specs) || []).join(" ")}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        if (state.sortBy === "asc") {
+          list.sort((a, b) => getProductPriceInfo(a).usdUnit - getProductPriceInfo(b).usdUnit);
+        } else if (state.sortBy === "desc") {
+          list.sort((a, b) => getProductPriceInfo(b).usdUnit - getProductPriceInfo(a).usdUnit);
+        } else {
+          list.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+        }
+
+        return `
+          <div class="view-anim">
+            <!-- STOREFRONT HERO MERCHANDISING SHOWCASE -->
+            <section class="bg-white dark:bg-[#0d1422] border-b border-slate-200 dark:border-slate-800">
+              <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-9">
+                <!-- Title + Market/Term Quick Bar -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+                  <div class="space-y-1.5 max-w-3xl">
+                    <div class="text-[11px] font-mono font-semibold tracking-wider text-teal-800 dark:text-teal-400">${ui.heroEyebrow}</div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">${ui.heroTitle}</h1>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${ui.heroSub}</p>
+                  </div>
+
+                  <!-- Mobile Market Selector + Annual/Monthly Billing Switch -->
+                  <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <select onchange="setMarket(this.value)" aria-label="Market Mobile" class="md:hidden h-9 px-2.5 text-xs font-medium rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white">
+                      ${DATA.markets.map(mk => `<option value="${mk.id}" ${mk.id === state.market ? "selected" : ""}>${loc(mk.name)} (${mk.currency})</option>`).join("")}
+                    </select>
+                    <div class="inline-flex rounded border border-slate-300 dark:border-slate-700 p-0.5 bg-slate-100 dark:bg-slate-800/90 text-xs">
+                      <button type="button" onclick="setTerm('annual')" class="px-2.5 py-1 rounded-sm font-semibold transition ${state.term === 'annual' ? 'bg-white dark:bg-slate-950 text-slate-950 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400'}">${ui.termAnnual}</button>
+                      <button type="button" onclick="setTerm('monthly')" class="px-2.5 py-1 rounded-sm font-semibold transition ${state.term === 'monthly' ? 'bg-white dark:bg-slate-950 text-slate-950 dark:text-white shadow-sm' : 'text-slate-600 dark:text-slate-400'}">${ui.termMonthly}</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 3-CARD MERCHANDISED HERO BENTO (Replaces flat 3 text boxes) -->
+                <div class="mt-6 grid lg:grid-cols-12 gap-5">
+                  <!-- Card 1 (7 Cols): Flagship Managed IT Seat Configurator Showcase -->
+                  <div class="lg:col-span-7 store-card p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden">
+                    <div class="space-y-4">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="px-2 py-0.5 text-[11px] font-mono font-semibold bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800">FLAGSHIP · ${loc(m.name)} (${m.currency})</span>
+                        <span class="text-[11px] font-mono text-slate-500">${ui.exclTax} · Valid ${DATA.meta.validUntil}</span>
+                      </div>
+
+                      <!-- 3 Plan Tier Selector Tabs -->
+                      <div class="grid grid-cols-3 gap-2">
+                        ${["essentials", "business", "premium"].map(tier => {
+                          const active = state.heroTier === tier;
+                          const rate = m.seats[tier][state.term];
+                          const labels = {
+                            essentials: { t: "Essentials", d: { zh: "远程工作日支持", "zh-tw": "遠程工作日支援", en: "Remote 5×9 Desk", ja: "平日リモート" }[state.lang] },
+                            business: { t: "Business ★", d: { zh: "含每月 1 次上门", "zh-tw": "含每月 1 次上門", en: "1× Onsite / mo", ja: "月1回訪問込" }[state.lang] },
+                            premium: { t: "Premium", d: { zh: "7×24 + 每月 2 次上门", "zh-tw": "7×24 + 每月 2 次上門", en: "24×7 + 2× Onsite", ja: "24×7＋月2回訪問" }[state.lang] }
+                          }[tier];
+                          return `
+                            <button type="button" onclick="setHeroTier('${tier}')" class="p-3 text-left border transition ${active ? 'border-teal-700 dark:border-teal-400 bg-teal-50/50 dark:bg-teal-950/30' : 'border-slate-200 dark:border-slate-800 hover:border-slate-400'}">
+                              <div class="text-xs font-bold text-slate-950 dark:text-white">${labels.t}</div>
+                              <div class="mt-1 font-mono text-sm sm:text-base font-extrabold text-teal-800 dark:text-teal-300 tabular-nums">${fmtNative(m.symbol, rate)}</div>
+                              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">${labels.d}</div>
+                            </button>
+                          `;
+                        }).join("")}
+                      </div>
+                    </div>
+
+                    <!-- Bottom Config Bar inside Flagship Card -->
+                    <div class="mt-5 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div class="flex items-center gap-3">
+                        <div>
+                          <div class="text-[11px] text-slate-500">${ui.seatsLabel}</div>
+                          <div class="mt-0.5 inline-flex items-center border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900">
+                            <button type="button" onclick="stepHeroSeats(-5)" class="w-8 h-8 font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800">−</button>
+                            <input type="number" min="1" max="500" value="${state.heroSeats}" onchange="setHeroSeats(this.value)" class="w-14 h-8 text-center font-mono text-xs font-bold bg-transparent border-x border-slate-200 dark:border-slate-700 focus:outline-none" />
+                            <button type="button" onclick="stepHeroSeats(5)" class="w-8 h-8 font-mono font-bold hover:bg-slate-100 dark:hover:bg-slate-800">+</button>
+                          </div>
+                        </div>
+                        <div>
+                          <div class="text-[11px] text-slate-500">${m.indicative ? ui.indicativeTag : `${loc(m.name)} · ${ui.exclTax}`}</div>
+                          <div class="font-mono text-lg sm:text-xl font-extrabold text-slate-950 dark:text-white tabular-nums">
+                            ${fmtNative(m.symbol, heroSeatRate * state.heroSeats)} <span class="text-xs font-normal text-slate-500">/ mo</span>
+                          </div>
+                        </div>
+                      </div>
+                      <button type="button" onclick="addHeroManagedIt()" class="h-10 px-5 rounded bg-slate-950 hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 text-white text-xs font-semibold transition shrink-0">
+                        ${ui.addSeatsBtn}
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Right Column (5 Cols): Token Pack Card + Year-End Promo Offer Card -->
+                  <div class="lg:col-span-5 flex flex-col gap-4">
+                    <!-- Top-Right: Token & Dispatch Merchandising Card -->
+                    <div class="store-card p-4 sm:p-5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div class="flex items-center justify-between text-[11px] font-mono text-slate-500">
+                          <span class="font-semibold text-slate-800 dark:text-slate-200">BCS-TKN · 100+ COUNTRIES</span>
+                          <span>20h / 30h / 50h</span>
+                        </div>
+                        <h2 class="mt-1 text-sm sm:text-base font-bold text-slate-950 dark:text-white">${ui.tokenSpotTitle}</h2>
+                        <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">${ui.tokenSpotSub}</p>
+                        <div class="mt-3 grid grid-cols-2 gap-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-800">
+                          <div>
+                            <div class="text-[11px] text-slate-500">${ui.prepaidHr} (${loc(m.name)})</div>
+                            <div class="font-mono text-base font-extrabold text-slate-950 dark:text-white tabular-nums">${fmtNative(tokenRate.sym, tokenRate.localHr)}</div>
+                          </div>
+                          <div>
+                            <div class="text-[11px] text-slate-500">${ui.postpaidHr}</div>
+                            <div class="font-mono text-base font-bold text-slate-700 dark:text-slate-300 tabular-nums">${fmtNative(postRate.sym, postRate.localHr)}</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                        <button type="button" onclick="switchView('pdp-infra', 'dispatch')" class="text-xs font-semibold text-teal-700 dark:text-teal-300 hover:underline">${ui.configDispatchLink}</button>
+                        <button type="button" onclick="quickAddProduct('token-pack-20')" class="px-3 py-1.5 rounded border border-slate-300 dark:border-slate-700 hover:border-slate-900 dark:hover:border-white text-xs font-semibold transition">${ui.addPackBtn}</button>
+                      </div>
+                    </div>
+
+                    <!-- Bottom-Right: Year-End Promo Spotlight -->
+                    <div class="ledger-paper p-4 sm:p-5 border-l-4 border-l-red-700 dark:border-l-red-500 flex flex-col justify-between">
+                      <div>
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-red-700 dark:text-red-400">${ui.promoWindow}</span>
+                          <button type="button" onclick="copyPromoCode()" class="px-2 py-0.5 text-[10px] font-mono font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-red-600 transition">YE26-M365AUDIT ⧉</button>
+                        </div>
+                        <h2 class="mt-1 text-sm sm:text-base font-bold text-slate-950 dark:text-white">${ui.promoTitle}</h2>
+                        <p class="mt-1 text-xs text-slate-700 dark:text-slate-300">${ui.promoDesc}</p>
+                      </div>
+                      <div class="mt-3 flex items-center justify-between gap-2">
+                        <div class="font-mono text-sm font-extrabold text-red-700 dark:text-red-400 tabular-nums">
+                          ${fmtDisplayFromUsd(382.5, true)} <span class="text-xs font-normal line-through text-slate-400 ml-1">${fmtDisplayFromUsd(450, true)}</span>
+                        </div>
+                        <button type="button" onclick="switchView('pdp-audit')" class="px-3 py-1.5 rounded bg-red-700 hover:bg-red-800 text-white text-xs font-semibold transition">${ui.viewAuditPdp}</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- STOREFRONT CATALOG WORKSPACE (SEARCH + FACET SIDEBAR + SKU GRID) -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-7">
+              <!-- Search & Billing Facet Toolbar -->
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="relative flex-1">
+                  <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"/></svg>
+                  <input id="store-search-input" type="search" value="${state.search.replace(/"/g, '&quot;')}" oninput="setSearch(this.value)" placeholder="${ui.searchPlaceholder}" class="w-full h-9 pl-9 pr-3 text-xs sm:text-sm rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white focus:outline-none focus:border-teal-600" />
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${[
+                    { id: "all", l: ui.filterAll },
+                    { id: "sub", l: ui.filterSub },
+                    { id: "prepaid", l: ui.filterPrepaid },
+                    { id: "onetime", l: ui.filterOnetime },
+                    { id: "lichw", l: ui.filterLicHw }
+                  ].map(f => `
+                    <button type="button" onclick="setBillingFilter('${f.id}')" class="px-2.5 py-1.5 rounded text-xs font-medium border transition ${state.billingFilter === f.id ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-950 dark:border-white font-semibold' : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-slate-400'}">${f.l}</button>
+                  `).join("")}
+                  <select onchange="setSortBy(this.value)" aria-label="Sort SKUs" class="h-8 px-2 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">
+                    <option value="featured" ${state.sortBy === "featured" ? "selected" : ""}>${ui.sortFeatured}</option>
+                    <option value="asc" ${state.sortBy === "asc" ? "selected" : ""}>${ui.sortAsc}</option>
+                    <option value="desc" ${state.sortBy === "desc" ? "selected" : ""}>${ui.sortDesc}</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Mobile Horizontal Department Chips -->
+              <div class="lg:hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar py-3">
+                ${DATA.departments.map(d => `
+                  <button type="button" onclick="setDept('${d.id}')" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition ${state.dept === d.id ? 'bg-teal-700 text-white border-teal-700' : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800'}">
+                    ${loc(d.name)} (${d.count})
+                  </button>
+                `).join("")}
+              </div>
+
+              <!-- Desktop 12-Col Split: Left Sticky Department Rail (3) + Right SKU Grid (9) -->
+              <div class="mt-2 lg:mt-5 grid lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Sticky Department Rail -->
+                <aside class="hidden lg:block lg:col-span-3 sticky top-20 space-y-4">
+                  <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3">
+                    <div class="px-2 pb-2 mb-2 border-b border-slate-100 dark:border-slate-800 text-[11px] font-mono font-bold uppercase tracking-wider text-slate-400">${ui.deptHeading}</div>
+                    <div class="space-y-1">
+                      ${DATA.departments.map(d => {
+                        const active = state.dept === d.id;
+                        return `
+                          <button type="button" onclick="setDept('${d.id}')" class="w-full text-left px-2.5 py-2 rounded text-xs flex items-center justify-between gap-2 transition ${active ? 'bg-teal-700 text-white font-semibold' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                            <span class="truncate">${loc(d.name)}</span>
+                            <span class="font-mono text-[11px] ${active ? 'text-teal-100' : 'text-slate-400'}">${d.count}</span>
+                          </button>
+                        `;
+                      }).join("")}
+                    </div>
+                  </div>
+
+                  <!-- Quick Subpage Template Jumpers -->
+                  <div class="ledger-paper p-4 space-y-2">
+                    <div class="text-xs font-bold text-slate-950 dark:text-white">${ui.samePriceTitle}</div>
+                    <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">${ui.samePriceBody}</p>
+                  </div>
+                </aside>
+
+                <!-- Right Merchandised SKU Grid -->
+                <div class="lg:col-span-9">
+                  <div class="flex items-center justify-between mb-3 text-xs text-slate-500 dark:text-slate-400">
+                    <span>${ui.showingCount.replace("{n}", list.length)}</span>
+                    ${(state.dept !== "all" || state.billingFilter !== "all" || state.search) ? `<button type="button" onclick="resetCatalogFilters()" class="text-teal-700 dark:text-teal-400 font-semibold hover:underline">${ui.resetFilter}</button>` : ""}
+                  </div>
+
+                  <div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                    ${list.map(p => {
+                      const pi = getProductPriceInfo(p);
+                      const specs = loc(p.specs) || [];
+                      return `
+                        <article class="store-card group flex flex-col justify-between overflow-hidden">
+                          <div>
+                            ${renderProductVisual(p)}
+                            <div class="p-4 space-y-2.5">
+                              <h3 class="text-sm font-bold text-slate-950 dark:text-white leading-snug group-hover:text-teal-700 dark:group-hover:text-teal-300 transition">
+                                <button type="button" onclick="openProductSubpage('${p.id}')" class="text-left">${loc(p.title)}</button>
+                              </h3>
+                              <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">${loc(p.subtitle)}</p>
+                              <ul class="pt-1 space-y-1">
+                                ${specs.map(s => `
+                                  <li class="text-[11px] text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                                    <span class="w-1 h-1 rounded-full bg-teal-600 shrink-0"></span>
+                                    <span class="truncate">${s}</span>
+                                  </li>
+                                `).join("")}
+                              </ul>
+                            </div>
+                          </div>
+
+                          <div class="px-4 pb-4 pt-3 border-t border-slate-100 dark:border-slate-800/90 space-y-3 bg-slate-50/50 dark:bg-slate-900/40">
+                            <div>
+                              <div class="flex items-baseline gap-1.5 flex-wrap">
+                                <span class="font-mono text-lg font-extrabold text-slate-950 dark:text-white tabular-nums">${pi.main}</span>
+                                ${pi.oldPrice ? `<span class="font-mono text-xs line-through text-slate-400 tabular-nums">${pi.oldPrice}</span>` : ""}
+                              </div>
+                              <div class="text-[11px] text-slate-500 dark:text-slate-400">${pi.unit} · ${pi.cnVat ? "含6%专票" : ui.exclTax}</div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                              <button type="button" onclick="openProductSubpage('${p.id}')" class="h-8 px-2.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-slate-900 dark:hover:border-white text-xs font-semibold text-slate-800 dark:text-slate-200 transition">
+                                ${ui.configureBtn}
+                              </button>
+                              <button type="button" onclick="quickAddProduct('${p.id}')" class="h-8 px-2.5 rounded bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-white text-xs font-semibold transition">
+                                ${ui.addCartBtn}
+                              </button>
+                            </div>
+                          </div>
+                        </article>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      /* =================================================================== */
+      /* VIEW 2: SUBPAGE TEMPLATE A — FIXED-FEE AUDIT PDP (/pricing/m365...) */
+      /* =================================================================== */
+      function renderAuditPdpView() {
+        const ui = t();
+        const band = DATA.m365AuditBands.find(b => b.id === state.auditBandId) || DATA.m365AuditBands[1];
+        const m = getMarket();
+        const tokenRate = calcDispatchRate(m.id, "EUC", "L2", "NBD", false);
+        const tokenPackUsd = tokenRate.usdHr * 20;
+        const totalUsd = band.promoUsd + (state.auditBundleToken ? tokenPackUsd : 0);
+
+        return `
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 view-anim">
+            <!-- Breadcrumb -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-slate-800 text-xs">
+              <button type="button" onclick="switchView('hub')" class="font-semibold text-teal-700 dark:text-teal-400 hover:underline">${ui.backToStore}</button>
+              <span class="font-mono text-[11px] text-slate-400">ROUTE: /pricing/microsoft-365-security-audit (Template A · 10 Pages)</span>
+            </div>
+
+            <!-- 2-COLUMN E-COMMERCE PDP: LEFT DELIVERABLE & SCOPE (7) + RIGHT STICKY BUY BOX (5) -->
+            <div class="mt-6 grid lg:grid-cols-12 gap-7 items-start">
+              <!-- Left 7 Cols -->
+              <div class="lg:col-span-7 space-y-6">
+                <div>
+                  <div class="inline-flex items-center gap-2 text-[11px] font-mono font-bold text-teal-800 dark:text-teal-300">
+                    <span>SKU: BCS-SEC-M365</span>
+                    <span>·</span>
+                    <span>CIS BENCHMARK v3.1</span>
+                  </div>
+                  <h1 class="mt-1.5 text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+                    ${loc(DATA.products.find(x => x.id === "m365-cis-audit").title)}
+                  </h1>
+                  <p class="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    ${loc(DATA.products.find(x => x.id === "m365-cis-audit").subtitle)}
+                  </p>
+                </div>
+
+                <!-- Authentic Boardroom CIS Scorecard Forensic Preview (Anti-AI-Slop Visual) -->
+                <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 overflow-hidden shadow-sm">
+                  <div class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between text-xs">
+                    <span class="font-mono font-semibold">${ui.auditScoreTitle}</span>
+                    <span class="px-2 py-0.5 text-[10px] font-mono bg-teal-500/20 text-teal-300 border border-teal-500/40">${ui.auditDeliverableTag}</span>
+                  </div>
+                  <div class="p-4 sm:p-5 space-y-4">
+                    <div class="grid grid-cols-3 gap-3 text-center">
+                      <div class="p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60">
+                        <div class="text-[11px] text-red-800 dark:text-red-300">Audit Baseline</div>
+                        <div class="mt-0.5 font-mono text-xl font-extrabold text-red-700 dark:text-red-400">41 / 100</div>
+                        <div class="text-[10px] font-mono text-red-600 dark:text-red-400">14 Critical Gaps</div>
+                      </div>
+                      <div class="p-3 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60">
+                        <div class="text-[11px] text-amber-900 dark:text-amber-300">Hidden Rules / OAuth</div>
+                        <div class="mt-0.5 font-mono text-xl font-extrabold text-amber-800 dark:text-amber-400">3 Flagged</div>
+                        <div class="text-[10px] font-mono text-amber-700 dark:text-amber-400">External Forward</div>
+                      </div>
+                      <div class="p-3 bg-teal-50 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-900/60">
+                        <div class="text-[11px] text-teal-900 dark:text-teal-300">Post-Remediation Target</div>
+                        <div class="mt-0.5 font-mono text-xl font-extrabold text-teal-800 dark:text-teal-300">94 / 100</div>
+                        <div class="text-[10px] font-mono text-teal-700 dark:text-teal-400">CIS Level 1 + L2</div>
+                      </div>
+                    </div>
+
+                    <!-- Sample CIS Controls Table -->
+                    <div class="overflow-x-auto border border-slate-200 dark:border-slate-800">
+                      <table class="w-full text-xs border-collapse">
+                        <thead>
+                          <tr class="bg-slate-50 dark:bg-slate-800/80 text-left border-b border-slate-200 dark:border-slate-700">
+                            <th class="py-2 px-3 font-mono">CIS Control</th>
+                            <th class="py-2 px-3">Check Finding (Anonymized Sample)</th>
+                            <th class="py-2 px-3 font-mono text-right">Status</th>
+                          </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-mono text-[11px]">
+                          <tr>
+                            <td class="py-2 px-3 font-semibold">CIS 1.1.3</td>
+                            <td class="py-2 px-3 font-sans">Ensure between 2 and 4 Global Admins are designated (Found: 9)</td>
+                            <td class="py-2 px-3 text-right text-red-700 dark:text-red-400 font-bold">FAIL · P1</td>
+                          </tr>
+                          <tr>
+                            <td class="py-2 px-3 font-semibold">CIS 2.1.3</td>
+                            <td class="py-2 px-3 font-sans">Block auto-forwarding to external domains on Exchange Online</td>
+                            <td class="py-2 px-3 text-right text-red-700 dark:text-red-400 font-bold">FAIL · P1</td>
+                          </tr>
+                          <tr>
+                            <td class="py-2 px-3 font-semibold">CIS 5.2.2</td>
+                            <td class="py-2 px-3 font-sans">Require phishing-resistant MFA for privileged Entra roles</td>
+                            <td class="py-2 px-3 text-right text-amber-700 dark:text-amber-400 font-bold">WARN · P2</td>
+                          </tr>
+                          <tr>
+                            <td class="py-2 px-3 font-semibold">CIS 7.2.1</td>
+                            <td class="py-2 px-3 font-sans">SharePoint external 'Anyone' links expire within ≤ 30 days</td>
+                            <td class="py-2 px-3 text-right text-teal-700 dark:text-teal-400 font-bold">PASS</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 4-Domain Interactive Scope Tabs (Replaces long vertical text wall) -->
+                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 space-y-4">
+                  <div class="flex flex-wrap gap-1.5 border-b border-slate-200 dark:border-slate-800 pb-3">
+                    ${ui.auditTabs.map((tab, idx) => `
+                      <button type="button" onclick="setAuditTab(${idx})" class="px-3 py-1.5 rounded text-xs font-semibold transition ${state.auditTabIdx === idx ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'}">${tab}</button>
+                    `).join("")}
+                  </div>
+                  <ul class="grid sm:grid-cols-2 gap-3">
+                    ${ui.auditScopeItems[state.auditTabIdx].map(item => `
+                      <li class="p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 text-xs text-slate-800 dark:text-slate-200 flex items-start gap-2">
+                        <span class="text-teal-700 dark:text-teal-400 font-bold">✓</span>
+                        <span>${item}</span>
+                      </li>
+                    `).join("")}
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Right 5 Cols: Sticky E-Commerce Buy Box -->
+              <aside class="lg:col-span-5 sticky top-20 bg-white dark:bg-slate-900 border-2 border-slate-900 dark:border-teal-500/70 p-5 sm:p-6 space-y-5 shadow-lg">
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
+                  <h2 class="text-sm sm:text-base font-bold text-slate-950 dark:text-white">${ui.buyBoxTitle}</h2>
+                  <span class="px-2 py-0.5 text-[10px] font-mono font-bold bg-red-700 text-white">-15% PROMO</span>
+                </div>
+
+                <!-- 4 Headcount Band Radio Cards -->
+                <div class="space-y-2">
+                  ${DATA.m365AuditBands.map(b => {
+                    const active = state.auditBandId === b.id;
+                    return `
+                      <button type="button" onclick="setAuditBand('${b.id}')" class="w-full p-3.5 text-left border flex items-center justify-between transition ${active ? 'border-teal-700 dark:border-teal-400 bg-teal-50/50 dark:bg-teal-950/30 ring-1 ring-teal-700 dark:ring-teal-400' : 'border-slate-200 dark:border-slate-800 hover:border-slate-400'}">
+                        <div class="flex items-center gap-2.5">
+                          <span class="w-4 h-4 rounded-full border flex items-center justify-center ${active ? 'border-teal-700 dark:border-teal-400' : 'border-slate-400'}">
+                            ${active ? '<span class="w-2 h-2 rounded-full bg-teal-700 dark:bg-teal-400"></span>' : ''}
+                          </span>
+                          <span class="text-xs sm:text-sm font-bold text-slate-950 dark:text-white">${loc(b.label)}</span>
+                        </div>
+                        <div class="text-right font-mono tabular-nums">
+                          <span class="text-xs line-through text-slate-400 mr-1.5">${fmtDisplayFromUsd(b.listUsd, true)}</span>
+                          <span class="text-sm sm:text-base font-extrabold text-teal-800 dark:text-teal-300">${fmtDisplayFromUsd(b.promoUsd, true)}</span>
+                        </div>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+
+                <div class="px-3 py-2 bg-red-50/80 dark:bg-red-950/30 border border-red-200 dark:border-red-900/60 text-[11px] font-mono text-red-800 dark:text-red-300 flex items-center justify-between">
+                  <span>${ui.promoAppliedTag}</span>
+                  <span>Valid 2026-12-31</span>
+                </div>
+
+                <!-- Frequently Bundled Remediation Pack Cross-Sell -->
+                <label class="block p-3.5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                  <div class="flex items-start gap-2.5">
+                    <input type="checkbox" ${state.auditBundleToken ? "checked" : ""} onchange="toggleAuditBundle(this.checked)" class="mt-0.5 rounded text-teal-700 focus:ring-0" />
+                    <div class="flex-1 space-y-1">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-slate-950 dark:text-white">${ui.bundleAddonTitle}</span>
+                        <span class="font-mono text-xs font-bold text-teal-800 dark:text-teal-300">+${fmtDisplayFromUsd(tokenPackUsd, false)}</span>
+                      </div>
+                      <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">${ui.bundleAddonDesc}</p>
+                    </div>
+                  </div>
+                </label>
+
+                <!-- Total & CTA -->
+                <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                  <div class="flex items-baseline justify-between">
+                    <span class="text-xs text-slate-500">Total (${ui.exclTax})</span>
+                    <span class="font-mono text-2xl font-extrabold text-slate-950 dark:text-white tabular-nums">${fmtDisplayFromUsd(totalUsd, true)}</span>
+                  </div>
+                  <button type="button" onclick="addConfiguredAuditToCart()" class="w-full h-11 rounded bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-white text-sm font-bold transition shadow-sm">
+                    ${ui.addSeatsBtn}
+                  </button>
+                  <p class="text-[11px] text-slate-500 text-center">${ui.deliveryPromise}</p>
+                </div>
+              </aside>
+            </div>
+          </div>
+        `;
+      }
+
+      window.addConfiguredAuditToCart = function () {
+        const band = DATA.m365AuditBands.find(b => b.id === state.auditBandId) || DATA.m365AuditBands[1];
+        window.addToCartItem({
+          uid: `m365-audit-${band.id}`,
+          sku: "BCS-SEC-M365",
+          recurring: false,
+          qty: 1,
+          unitUsd: band.promoUsd,
+          nativeLabel: `US$${band.promoUsd.toFixed(2)}`,
+          title: {
+            zh: `Microsoft 365 CIS 安全基准审计 (${band.label.zh} · YE26-M365AUDIT)`,
+            "zh-tw": `Microsoft 365 CIS 保安基準審計 (${band.label["zh-tw"]} · YE26-M365AUDIT)`,
+            en: `M365 CIS Security Audit (${band.label.en} · YE26-M365AUDIT)`,
+            ja: `M365 CISセキュリティ監査 (${band.label.ja} · YE26-M365AUDIT)`
+          },
+          unitLabel: { zh: "一次性固定价", "zh-tw": "一次性固定價", en: "one-time", ja: "スポット定額" }
+        });
+        if (state.auditBundleToken) {
+          const m = getMarket();
+          const r = calcDispatchRate(m.id, "EUC", "L2", "NBD", false);
+          window.addToCartItem({
+            uid: `remediation-20h-${m.id}`,
+            sku: "BCS-TKN-20H-L2",
+            recurring: false,
+            qty: 1,
+            unitUsd: r.usdHr * 20,
+            nativeLabel: fmtNative(r.sym, r.localHr * 20),
+            title: {
+              zh: `审计后加固实施 20h 预付令牌包 (L2 · ${m.name.zh})`,
+              "zh-tw": `審計後加固實施 20h 預付令牌包 (L2 · ${m.name["zh-tw"]})`,
+              en: `Post-Audit Remediation 20h Token Pack (L2 · ${m.name.en})`,
+              ja: `監査後是正用 20hトークンパック (L2 · ${m.name.ja})`
+            },
+            unitLabel: { zh: "20 小时预付包", "zh-tw": "20 小時預付包", en: "20-hr pack", ja: "20時間パック" }
+          });
+        }
+        toggleCart(true);
+      };
+
+      /* =================================================================== */
+      /* VIEW 3: SUBPAGE TEMPLATE B — INFRA & DISPATCH CONFIGURATORS         */
+      /* =================================================================== */
+      function renderInfraDispatchPdpView() {
+        const ui = t();
+        return `
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 view-anim">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-slate-800 text-xs">
+              <button type="button" onclick="switchView('hub')" class="font-semibold text-teal-700 dark:text-teal-400 hover:underline">${ui.backToStore}</button>
+              <span class="font-mono text-[11px] text-slate-400">Template B · Cloud-Style Calculator PDP (3 Routes)</span>
+            </div>
+
+            <!-- Dual Configurator Switcher -->
+            <div class="mt-5 inline-flex flex-wrap rounded border border-slate-300 dark:border-slate-700 p-1 bg-white dark:bg-slate-900 gap-1">
+              <button type="button" onclick="setPdpBSubmode('infra')" class="px-3.5 py-2 rounded text-xs font-bold transition ${state.pdpBSubmode === 'infra' ? 'bg-slate-900 text-white dark:bg-teal-600' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">${ui.pdpBModeInfra}</button>
+              <button type="button" onclick="setPdpBSubmode('dispatch')" class="px-3.5 py-2 rounded text-xs font-bold transition ${state.pdpBSubmode === 'dispatch' ? 'bg-slate-900 text-white dark:bg-teal-600' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">${ui.pdpBModeDispatch}</button>
+            </div>
+
+            ${state.pdpBSubmode === "infra" ? renderInfraCalcBody() : renderDispatchCalcBody()}
+          </div>
+        `;
+      }
+
+      function renderInfraCalcBody() {
+        const ui = t();
+        let rawSumUsd = 0;
+        const lines = DATA.infraDevices.map(dev => {
+          const qty = state.infraQty[dev.id] || 0;
+          const res = calcGraduatedDevice(dev, qty);
+          rawSumUsd += res.usd;
+          return { dev, qty, usd: res.usd, breakdown: res.breakdown };
+        });
+        const billedUsd = rawSumUsd > 0 ? Math.max(99, rawSumUsd) : 99;
+        const floorActive = rawSumUsd < 99;
+
+        const renderDevCard = (row) => {
+          const { dev, qty, usd } = row;
+          const tStr = dev.tiers.map(tr => `${tr.max ? tr.min + '–' + tr.max : tr.min + '+'}: US$${tr.usd.toFixed(2)}`).join(" · ");
+          return `
+            <div class="p-4 bg-white dark:bg-slate-900 border ${qty > 0 ? 'border-teal-600/70' : 'border-slate-200 dark:border-slate-800'} space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="text-sm font-bold text-slate-950 dark:text-white">${loc(dev.name)}</h3>
+                  <p class="text-[11px] text-slate-500">${loc(dev.spec)}</p>
+                </div>
+                <div class="text-right font-mono shrink-0">
+                  <div class="text-sm font-extrabold text-slate-950 dark:text-white tabular-nums">${fmtDisplayFromUsd(usd, true)}<span class="text-[11px] font-normal text-slate-400">/mo</span></div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <input type="range" min="0" max="${dev.maxSlider}" value="${qty}" oninput="setInfraDeviceQty('${dev.id}', this.value)" class="flex-1 h-1.5 cursor-pointer" />
+                <div class="inline-flex items-center border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
+                  <button type="button" onclick="setInfraDeviceQty('${dev.id}', ${Math.max(0, qty - 1)})" class="w-7 h-7 font-mono font-bold">−</button>
+                  <input type="number" min="0" max="500" value="${qty}" onchange="setInfraDeviceQty('${dev.id}', this.value)" class="w-12 h-7 text-center font-mono text-xs font-bold bg-transparent border-x border-slate-200 dark:border-slate-700 focus:outline-none" />
+                  <button type="button" onclick="setInfraDeviceQty('${dev.id}', ${qty + 1})" class="w-7 h-7 font-mono font-bold">+</button>
+                </div>
+              </div>
+              <div class="text-[10px] font-mono text-slate-500 dark:text-slate-400">Graduated Tiers: ${tStr}</div>
+            </div>
+          `;
+        };
+
+        return `
+          <div class="mt-6 grid lg:grid-cols-12 gap-7 items-start">
+            <div class="lg:col-span-7 space-y-5">
+              <div>
+                <h1 class="text-2xl font-extrabold text-slate-950 dark:text-white">${ui.infraTitle}</h1>
+                <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${ui.infraSub}</p>
+              </div>
+              <div class="space-y-2.5">
+                <div class="text-xs font-mono font-bold uppercase text-teal-800 dark:text-teal-400">${ui.netGroupLabel}</div>
+                ${lines.filter(l => l.dev.grp === "net").map(renderDevCard).join("")}
+              </div>
+              <div class="space-y-2.5 pt-2">
+                <div class="text-xs font-mono font-bold uppercase text-teal-800 dark:text-teal-400">${ui.srvGroupLabel}</div>
+                ${lines.filter(l => l.dev.grp === "srv").map(renderDevCard).join("")}
+              </div>
+            </div>
+
+            <!-- Right Sticky Live Graduated BOM -->
+            <aside class="lg:col-span-5 sticky top-20 bg-white dark:bg-slate-900 border-2 border-slate-900 dark:border-teal-500/70 p-5 sm:p-6 space-y-4 shadow-lg">
+              <div class="flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+                <img src="./assets/turnkey-build/real-cisco-aruba-rack.webp" alt="Managed Rack" class="w-14 h-14 object-cover rounded border border-slate-200" />
+                <div>
+                  <div class="text-[10px] font-mono font-bold text-teal-700 dark:text-teal-400">SKU: BCS-OPS-INFRA · v5.2</div>
+                  <div class="text-sm font-bold text-slate-950 dark:text-white">24/7 NOC & Patching BOM</div>
+                  <div class="text-[11px] text-slate-500">Quarterly billing · ±5% band</div>
+                </div>
+              </div>
+
+              <div class="space-y-2 text-xs max-h-60 overflow-y-auto">
+                ${lines.filter(l => l.qty > 0).map(l => `
+                  <div class="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800">
+                    <span class="text-slate-700 dark:text-slate-200 font-medium">${loc(l.dev.name)} <span class="font-mono text-slate-400">×${l.qty}</span></span>
+                    <span class="font-mono font-bold tabular-nums">${fmtDisplayFromUsd(l.usd, true)}</span>
+                  </div>
+                `).join("") || `<div class="text-slate-400 py-3">0 devices selected (Min US$99/mo)</div>`}
+              </div>
+
+              <div class="px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-mono text-slate-600 dark:text-slate-300">
+                ${floorActive ? ui.minFloorNote : ui.minFloorMet}
+              </div>
+
+              <div class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                <div class="flex items-baseline justify-between">
+                  <span class="text-xs text-slate-500">Monthly Total (${ui.exclTax})</span>
+                  <span class="font-mono text-2xl font-extrabold text-slate-950 dark:text-white tabular-nums">${fmtDisplayFromUsd(billedUsd, true)}<span class="text-xs font-normal text-slate-500">/mo</span></span>
+                </div>
+                <button type="button" onclick="addInfraEstateToCart(${billedUsd.toFixed(2)})" class="w-full h-11 rounded bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 text-white text-xs sm:text-sm font-bold transition">
+                  ${ui.addInfraBomBtn}
+                </button>
+              </div>
+            </aside>
+          </div>
+        `;
+      }
+
+      window.addInfraEstateToCart = function (billedUsd) {
+        const summary = DATA.infraDevices
+          .filter(d => (state.infraQty[d.id] || 0) > 0)
+          .map(d => `${d.id.toUpperCase()}×${state.infraQty[d.id]}`)
+          .join(", ") || "Min Floor";
+        window.addToCartItem({
+          uid: `infra-bom-${summary}`,
+          sku: "BCS-OPS-INFRA",
+          recurring: true,
+          qty: 1,
+          unitUsd: Number(billedUsd),
+          nativeLabel: `US$${Number(billedUsd).toFixed(2)}`,
+          title: {
+            zh: `网络与服务器托管运维 (${summary})`,
+            "zh-tw": `網絡與伺服器託管運維 (${summary})`,
+            en: `Network & Server Maintenance (${summary})`,
+            ja: `NW・サーバー運用保守 (${summary})`
+          },
+          unitLabel: { zh: "/ 月（按季结算）", "zh-tw": "/ 月（按季結算）", en: "/ mo (quarterly)", ja: "/ 月（四半期請求）" }
+        });
+        toggleCart(true);
+      };
+
+      function renderDispatchCalcBody() {
+        const ui = t();
+        const countries = getAllDispatchCountries();
+        const isPost = state.dispPack === "post2";
+        const hours = state.dispPack === "pre50" ? 50 : state.dispPack === "pre30" ? 30 : state.dispPack === "pre20" ? 20 : 2;
+        const activeLevel = state.dispTalent === "WIFI" ? "L1" : state.dispLevel;
+        const rate = calcDispatchRate(state.dispCountry, state.dispTalent, activeLevel, state.dispSla, isPost);
+        const packLocal = rate.localHr * hours;
+        const packUsd = rate.usdHr * hours;
+
+        return `
+          <div class="mt-6 grid lg:grid-cols-12 gap-7 items-start">
+            <div class="lg:col-span-7 space-y-5">
+              <div>
+                <h1 class="text-2xl font-extrabold text-slate-950 dark:text-white">${ui.dispatchTitle}</h1>
+                <p class="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${ui.dispatchSub}</p>
+              </div>
+
+              <!-- Step 1: Country -->
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-2.5">
+                <div class="text-xs font-bold text-slate-950 dark:text-white">${ui.stepCountry}</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  ${countries.map(c => `
+                    <button type="button" onclick="setDispCountry('${c.id}')" class="px-2.5 py-2 text-left rounded border text-xs transition ${state.dispCountry === c.id ? 'border-teal-700 bg-teal-50/60 dark:bg-teal-950/40 dark:border-teal-400 font-bold text-slate-950 dark:text-white' : 'border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-slate-400'}">
+                      <div class="truncate">${loc(c.name)}</div>
+                      <div class="font-mono text-[10px] text-slate-400">${c.board.cur} · US$${c.board.usd}/h base</div>
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <!-- Step 2 & 3: Specialty + Level -->
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-4">
+                <div class="space-y-2">
+                  <div class="text-xs font-bold text-slate-950 dark:text-white">${ui.stepTalent}</div>
+                  <div class="grid sm:grid-cols-2 gap-2">
+                    ${DATA.dispatchTalents.map(tal => `
+                      <button type="button" onclick="setDispTalent('${tal.id}')" class="p-3 text-left rounded border text-xs transition ${state.dispTalent === tal.id ? 'border-teal-700 bg-teal-50/60 dark:bg-teal-950/40 dark:border-teal-400 font-bold' : 'border-slate-200 dark:border-slate-800 hover:border-slate-400'}">
+                        <div>${loc(tal.label)}</div>
+                        <div class="font-mono text-[10px] text-slate-400 mt-0.5">${tal.code} · ×${tal.factor}</div>
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="text-xs font-bold text-slate-950 dark:text-white">${ui.stepLevel}</div>
+                  <div class="grid grid-cols-3 gap-2">
+                    ${["L1", "L2", "L3"].map(lvl => {
+                      const disabled = state.dispTalent === "WIFI" && lvl !== "L1";
+                      const active = activeLevel === lvl;
+                      return `
+                        <button type="button" ${disabled ? "disabled" : ""} onclick="setDispLevel('${lvl}')" class="p-2.5 rounded border text-xs font-mono font-bold transition ${disabled ? 'opacity-40 cursor-not-allowed border-slate-200' : active ? 'border-teal-700 bg-teal-700 text-white' : 'border-slate-200 dark:border-slate-800 hover:border-slate-400'}">${lvl}</button>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 4: SLA & Pack Size -->
+              <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 space-y-4">
+                <div class="text-xs font-bold text-slate-950 dark:text-white">${ui.stepSla}</div>
+                <div class="grid sm:grid-cols-2 gap-2">
+                  <button type="button" onclick="setDispSla('NBD')" class="p-3 text-left rounded border text-xs transition ${state.dispSla === 'NBD' ? 'border-teal-700 bg-teal-50/60 dark:bg-teal-950/40 font-bold' : 'border-slate-200 dark:border-slate-800'}">${ui.slaNbd}</button>
+                  <button type="button" onclick="setDispSla('SBD6H')" class="p-3 text-left rounded border text-xs transition ${state.dispSla === 'SBD6H' ? 'border-teal-700 bg-teal-50/60 dark:bg-teal-950/40 font-bold' : 'border-slate-200 dark:border-slate-800'}">${ui.slaS6} (+${rate.s6Pct}%)</button>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-2 pt-1">
+                  ${[
+                    { id: "pre20", l: ui.modePre20 },
+                    { id: "pre30", l: ui.modePre30 },
+                    { id: "pre50", l: ui.modePre50 },
+                    { id: "post2", l: ui.modePost2 }
+                  ].map(pk => `
+                    <button type="button" onclick="setDispPack('${pk.id}')" class="p-3 text-left rounded border text-xs transition ${state.dispPack === pk.id ? 'border-slate-950 dark:border-white bg-slate-900 text-white dark:bg-white dark:text-slate-950 font-bold' : 'border-slate-200 dark:border-slate-800 hover:border-slate-400'}">${pk.l}</button>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Sticky Token Summary -->
+            <aside class="lg:col-span-5 sticky top-20 bg-white dark:bg-slate-900 border-2 border-slate-900 dark:border-teal-500/70 p-5 sm:p-6 space-y-4 shadow-lg">
+              <div class="pb-3 border-b border-slate-200 dark:border-slate-800">
+                <div class="text-[10px] font-mono font-bold text-teal-700 dark:text-teal-400">PRICE BOARD · UPDATED ${DATA.meta.priceBoardUpdated}</div>
+                <h2 class="text-base font-bold text-slate-950 dark:text-white mt-0.5">${loc(rate.country.name)} · ${state.dispTalent} ${activeLevel} (${state.dispSla})</h2>
+              </div>
+
+              <div class="space-y-2 text-xs">
+                <div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800">
+                  <span class="text-slate-500">Unit Hourly Rate (${ui.exclTax})</span>
+                  <span class="font-mono font-bold">${fmtNative(rate.sym, rate.localHr)} / hr (US$${rate.usdHr.toFixed(2)})</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800">
+                  <span class="text-slate-500">Hours Selected</span>
+                  <span class="font-mono font-bold">${hours} hrs (${isPost ? 'Postpaid +5%' : 'Prepaid Token Pack'})</span>
+                </div>
+              </div>
+
+              <div class="pt-2 space-y-3">
+                <div class="flex items-baseline justify-between">
+                  <span class="text-xs text-slate-500">Contract Native Total</span>
+                  <span class="font-mono text-2xl font-extrabold text-slate-950 dark:text-white tabular-nums">${fmtNative(rate.sym, packLocal)}</span>
+                </div>
+                <div class="text-[11px] font-mono text-slate-500 text-right">≈ ${fmtDisplayFromUsd(packUsd, true)} (${state.currency})</div>
+                <button type="button" onclick="addDispatchConfigToCart()" class="w-full h-11 rounded bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 text-white text-xs sm:text-sm font-bold transition">
+                  ${ui.addDispatchBtn}
+                </button>
+              </div>
+            </aside>
+          </div>
+        `;
+      }
+
+      window.addDispatchConfigToCart = function () {
+        const isPost = state.dispPack === "post2";
+        const hours = state.dispPack === "pre50" ? 50 : state.dispPack === "pre30" ? 30 : state.dispPack === "pre20" ? 20 : 2;
+        const activeLevel = state.dispTalent === "WIFI" ? "L1" : state.dispLevel;
+        const rate = calcDispatchRate(state.dispCountry, state.dispTalent, activeLevel, state.dispSla, isPost);
+        window.addToCartItem({
+          uid: `disp-${state.dispCountry}-${state.dispTalent}-${activeLevel}-${state.dispSla}-${state.dispPack}`,
+          sku: isPost ? `BCS-DSP-${state.dispCountry}` : `BCS-TKN-${hours}H-${state.dispCountry}`,
+          recurring: false,
+          qty: 1,
+          unitUsd: rate.usdHr * hours,
+          nativeLabel: fmtNative(rate.sym, rate.localHr * hours),
+          title: {
+            zh: `${rate.country.name.zh} ${isPost ? '后付现场派遣 2h' : `预付 ${hours}h 令牌包`} (${state.dispTalent} ${activeLevel} · ${state.dispSla})`,
+            "zh-tw": `${rate.country.name["zh-tw"]} ${isPost ? '後付現場派遣 2h' : `預付 ${hours}h 令牌包`} (${state.dispTalent} ${activeLevel} · ${state.dispSla})`,
+            en: `${rate.country.name.en} ${isPost ? 'Postpaid 2h Dispatch' : `${hours}h Token Pack`} (${state.dispTalent} ${activeLevel} · ${state.dispSla})`,
+            ja: `${rate.country.name.ja} ${isPost ? '後払2h派遣' : `${hours}hトークン`} (${state.dispTalent} ${activeLevel} · ${state.dispSla})`
+          },
+          unitLabel: { zh: `${hours} 小时总价`, "zh-tw": `${hours} 小時總價`, en: `${hours}-hr total`, ja: `${hours}時間合計` }
+        });
+        toggleCart(true);
+      };
+
+      /* =================================================================== */
+      /* VIEW 4: SUBPAGE TEMPLATE C & D — 38+ VENDOR AISLES & BRAND STORE PDP*/
+      /* =================================================================== */
+      function renderVendorMarketplaceView() {
+        const ui = t();
+        const cat = DATA.vendorCatalogs[state.vendorKey];
+        const isM365 = state.vendorKey === "m365";
+        const isHw = state.vendorKey === "hardware";
+
+        /* Compute current selected lines in active brand store */
+        let selectedLines = [];
+        let subtotalUsd = 0;
+        for (const sku of cat.skus) {
+          const q = state.vendorQtys[sku.id] || 0;
+          if (q <= 0) continue;
+          let unitUsd = sku.usd || 0;
+          let nativeStr = "";
+          if (isM365) {
+            const rp = sku.prices[state.vendorRegion];
+            unitUsd = rp.usd;
+            nativeStr = fmtNative(rp.sym, rp.val);
+          } else {
+            nativeStr = `US$${sku.usd.toFixed(2)}`;
+          }
+          subtotalUsd += unitUsd * q;
+          selectedLines.push({ sku, q, unitUsd, nativeStr });
+        }
+        const attachUsd = state.vendorAttachOps ? (isM365 ? 800 : isHw ? 47.47 : 150) : 0;
+
+        return `
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 view-anim space-y-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-slate-800 text-xs">
+              <button type="button" onclick="switchView('hub')" class="font-semibold text-teal-700 dark:text-teal-400 hover:underline">${ui.backToStore}</button>
+              <span class="font-mono text-[11px] text-slate-400">Template C & D · 6 Aisles + 45+ Vendor Pages (${cat.route})</span>
+            </div>
+
+            <!-- PART 1: 6 COMMERCIAL AISLE CARDS (/pricing/third-party-tools) -->
+            <section class="space-y-3">
+              <div>
+                <h1 class="text-2xl font-extrabold text-slate-950 dark:text-white">${ui.aislesHeading}</h1>
+                <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-4xl">${ui.aislesSub}</p>
+              </div>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                ${DATA.aisles.map(a => `
+                  <button type="button" onclick="setVendorKey('${a.pdpJump}')" class="store-card p-4 text-left flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
+                        <span>${a.route}</span>
+                        <span>${a.subPagesCount} Pages</span>
+                      </div>
+                      <h2 class="mt-1 text-sm font-bold text-slate-950 dark:text-white">${loc(a.title)}</h2>
+                      <p class="mt-1 text-xs text-slate-600 dark:text-slate-400">${loc(a.desc)}</p>
+                    </div>
+                    <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-1">
+                      ${a.vendors.slice(0, 5).map(v => `<span class="px-1.5 py-0.5 text-[10px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${v}</span>`).join("")}
+                      ${a.vendors.length > 5 ? `<span class="px-1.5 py-0.5 text-[10px] font-mono text-teal-700 dark:text-teal-300">+${a.vendors.length - 5}</span>` : ""}
+                    </div>
+                  </button>
+                `).join("")}
+              </div>
+            </section>
+
+            <!-- PART 2: FLAGSHIP VENDOR / HARDWARE CONFIGURABLE PDP -->
+            <section class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-5">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-xs font-bold text-slate-500 mr-1">${ui.vendorTabsLabel}</span>
+                  ${[
+                    { k: "m365", l: "Microsoft 365 & Copilot" },
+                    { k: "hardware", l: "Fortinet · UniFi · Synology" },
+                    { k: "security_saas", l: "CrowdStrike · Bitdefender · Veeam" }
+                  ].map(tab => `
+                    <button type="button" onclick="setVendorKey('${tab.k}')" class="px-3 py-1.5 rounded text-xs font-bold border transition ${state.vendorKey === tab.k ? 'bg-teal-700 text-white border-teal-700' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200'}">${tab.l}</button>
+                  `).join("")}
+                </div>
+
+                ${isM365 ? `
+                  <div class="inline-flex rounded border border-slate-300 dark:border-slate-700 p-0.5 bg-white dark:bg-slate-900 text-xs">
+                    ${[
+                      { id: "HK", l: ui.regionTabHk },
+                      { id: "SG", l: ui.regionTabSg },
+                      { id: "CN", l: ui.regionTabCn }
+                    ].map(r => `
+                      <button type="button" onclick="setVendorRegion('${r.id}')" class="px-2.5 py-1 rounded-sm font-semibold transition ${state.vendorRegion === r.id ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950' : 'text-slate-600 dark:text-slate-300'}">${r.l}</button>
+                    `).join("")}
+                  </div>
+                ` : ""}
+              </div>
+
+              <div class="grid lg:grid-cols-12 gap-7 items-start">
+                <!-- Left 8 Cols: Selectable E-Commerce Seat/Hardware Cards -->
+                <div class="lg:col-span-8 space-y-3">
+                  <div class="text-xs font-mono text-slate-500">${cat.brand} · Updated ${cat.updated} · ${loc(cat.tagline)}</div>
+                  ${cat.skus.map(sku => {
+                    const qty = state.vendorQtys[sku.id] || 0;
+                    const priceStr = isM365
+                      ? fmtNative(sku.prices[state.vendorRegion].sym, sku.prices[state.vendorRegion].val)
+                      : fmtDisplayFromUsd(sku.usd, true);
+                    const unitLbl = isM365 ? "/ user / mo" : isHw ? "/ unit" : "/ yr";
+                    return `
+                      <div class="p-4 bg-white dark:bg-slate-900 border ${qty > 0 ? 'border-teal-600 ring-1 ring-teal-600/30' : 'border-slate-200 dark:border-slate-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition">
+                        <div class="space-y-1.5 flex-1">
+                          <div class="flex items-center gap-2">
+                            <span class="font-mono text-[10px] px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${sku.code}</span>
+                            ${sku.popular ? `<span class="text-[10px] font-mono font-bold px-1.5 py-0.5 bg-teal-100 text-teal-900 dark:bg-teal-900/60 dark:text-teal-200">BESTSELLER</span>` : ""}
+                          </div>
+                          <h3 class="text-sm font-bold text-slate-950 dark:text-white">${loc(sku.name)}</h3>
+                          <p class="text-xs text-slate-600 dark:text-slate-400">${loc(sku.desc)}</p>
+                          <div class="flex flex-wrap gap-1.5 pt-0.5">
+                            ${sku.features.map(f => `<span class="text-[10px] px-2 py-0.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">${f}</span>`).join("")}
+                          </div>
+                        </div>
+
+                        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800">
+                          <div class="text-right">
+                            <div class="font-mono text-base sm:text-lg font-extrabold text-slate-950 dark:text-white tabular-nums">${priceStr}</div>
+                            <div class="text-[11px] text-slate-500">${unitLbl}</div>
+                          </div>
+                          <div class="inline-flex items-center border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
+                            <button type="button" onclick="stepVendorQty('${sku.id}', -1)" class="w-8 h-8 font-mono font-bold hover:bg-slate-200 dark:hover:bg-slate-800">−</button>
+                            <input type="number" min="0" max="999" value="${qty}" onchange="setVendorQty('${sku.id}', this.value)" class="w-12 h-8 text-center font-mono text-xs font-bold bg-transparent border-x border-slate-200 dark:border-slate-700 focus:outline-none" />
+                            <button type="button" onclick="stepVendorQty('${sku.id}', 1)" class="w-8 h-8 font-mono font-bold hover:bg-slate-200 dark:hover:bg-slate-800">+</button>
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+
+                  <!-- Collapsible Raw Matrix Accordion (Keeps SEO table without overwhelming visual layout!) -->
+                  <div class="pt-2">
+                    <button type="button" onclick="toggleFullMatrix()" class="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline inline-flex items-center gap-1">
+                      <span>${state.showFullMatrix ? "▾" : "▸"} ${ui.toggleMatrixBtn}</span>
+                    </button>
+                    ${state.showFullMatrix ? `
+                      <div class="mt-3 overflow-x-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                        <table class="w-full text-xs border-collapse">
+                          <thead>
+                            <tr class="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-left">
+                              <th class="py-2.5 px-3">SKU</th>
+                              <th class="py-2.5 px-3">Plan / Appliance</th>
+                              ${isM365 ? `<th class="py-2.5 px-3 text-right">HK (HK$)</th><th class="py-2.5 px-3 text-right">SG (S$)</th><th class="py-2.5 px-3 text-right">CN (CN¥)</th>` : `<th class="py-2.5 px-3 text-right">List (USD)</th><th class="py-2.5 px-3 text-right">Display (${state.currency})</th>`}
+                            </tr>
+                          </thead>
+                          <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-mono">
+                            ${cat.skus.map(s => `
+                              <tr>
+                                <td class="py-2 px-3 text-slate-500">${s.code}</td>
+                                <td class="py-2 px-3 font-sans font-semibold">${loc(s.name)}</td>
+                                ${isM365
+                                  ? `<td class="py-2 px-3 text-right">HK$${s.prices.HK.val.toFixed(2)}</td><td class="py-2 px-3 text-right">S$${s.prices.SG.val.toFixed(2)}</td><td class="py-2 px-3 text-right">CN¥${s.prices.CN.val.toFixed(2)}</td>`
+                                  : `<td class="py-2 px-3 text-right">US$${s.usd.toFixed(2)}</td><td class="py-2 px-3 text-right">${fmtDisplayFromUsd(s.usd, true)}</td>`}
+                              </tr>
+                            `).join("")}
+                          </tbody>
+                        </table>
+                      </div>
+                    ` : ""}
+                  </div>
+                </div>
+
+                <!-- Right 4 Cols: Sticky Brand Order Summary + Managed Ops Attach -->
+                <aside class="lg:col-span-4 sticky top-20 bg-white dark:bg-slate-900 border-2 border-slate-900 dark:border-teal-500/70 p-5 space-y-4 shadow-lg">
+                  <div class="pb-3 border-b border-slate-200 dark:border-slate-800">
+                    <div class="text-[10px] font-mono font-bold text-teal-700 dark:text-teal-400">DIRECT PROCUREMENT</div>
+                    <h3 class="text-base font-bold text-slate-950 dark:text-white">${cat.brand}</h3>
+                  </div>
+
+                  <div class="space-y-2 text-xs max-h-56 overflow-y-auto">
+                    ${selectedLines.map(l => `
+                      <div class="flex items-center justify-between gap-2 py-1 border-b border-slate-100 dark:border-slate-800">
+                        <span class="truncate text-slate-700 dark:text-slate-200">${loc(l.sku.name)} <span class="font-mono text-slate-400">×${l.q}</span></span>
+                        <span class="font-mono font-bold shrink-0">${fmtDisplayFromUsd(l.unitUsd * l.q, true)}</span>
+                      </div>
+                    `).join("") || `<div class="text-slate-400 py-2">Adjust +/- steppers on any SKU</div>`}
+                  </div>
+
+                  <!-- Attach Brocent Managed Service Cross-Sell -->
+                  <label class="block p-3 bg-teal-50/60 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800 cursor-pointer text-xs">
+                    <div class="flex items-start gap-2">
+                      <input type="checkbox" ${state.vendorAttachOps ? "checked" : ""} onchange="toggleVendorAttach(this.checked)" class="mt-0.5 rounded text-teal-700" />
+                      <div>
+                        <div class="font-bold text-slate-950 dark:text-white">${ui.attachServiceLabel}</div>
+                        <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
+                          ${isM365 ? `+ M365 Tenant Migration / Deployment (${fmtDisplayFromUsd(800, true)} one-time)` : isHw ? `+ Firewall/Network Monthly NOC Ops (${fmtDisplayFromUsd(47.47, true)}/mo)` : `+ Managed Vulnerability & EDR Triage (${fmtDisplayFromUsd(150, true)}/mo)`}
+                        </div>
+                      </div>
+                    </div>
+                  </label>
+
+                  <div class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                    <div class="flex items-baseline justify-between">
+                      <span class="text-xs text-slate-500">Selected Total</span>
+                      <span class="font-mono text-xl font-extrabold text-slate-950 dark:text-white tabular-nums">${fmtDisplayFromUsd(subtotalUsd + attachUsd, true)}</span>
+                    </div>
+                    <button type="button" onclick="addVendorSelectionToCart()" class="w-full h-10 rounded bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 text-white text-xs font-bold transition">
+                      ${ui.addSeatsBtn}
+                    </button>
+                  </div>
+                </aside>
+              </div>
+            </section>
+          </div>
+        `;
+      }
+
+      window.addVendorSelectionToCart = function () {
+        const cat = DATA.vendorCatalogs[state.vendorKey];
+        const isM365 = state.vendorKey === "m365";
+        const isHw = state.vendorKey === "hardware";
+        let addedAny = false;
+        for (const sku of cat.skus) {
+          const q = state.vendorQtys[sku.id] || 0;
+          if (q <= 0) continue;
+          addedAny = true;
+          const unitUsd = isM365 ? sku.prices[state.vendorRegion].usd : sku.usd;
+          const nativeLabel = isM365 ? fmtNative(sku.prices[state.vendorRegion].sym, sku.prices[state.vendorRegion].val) : `US$${sku.usd.toFixed(2)}`;
+          window.addToCartItem({
+            uid: `lic-${sku.id}-${isM365 ? state.vendorRegion : 'GLB'}`,
+            sku: sku.code,
+            recurring: !isHw,
+            qty: q,
+            unitUsd: isHw ? unitUsd : (state.vendorKey === "security_saas" ? unitUsd / 12 : unitUsd),
+            nativeLabel: nativeLabel,
+            title: {
+              zh: `${sku.name.zh}${isM365 ? ` (${state.vendorRegion})` : ""}`,
+              "zh-tw": `${sku.name["zh-tw"]}${isM365 ? ` (${state.vendorRegion})` : ""}`,
+              en: `${sku.name.en}${isM365 ? ` (${state.vendorRegion})` : ""}`,
+              ja: `${sku.name.ja}${isM365 ? ` (${state.vendorRegion})` : ""}`
+            },
+            unitLabel: isM365 ? { zh: "/ 用户 / 月", "zh-tw": "/ 用戶 / 月", en: "/ user / mo", ja: "/ ユーザー / 月" }
+              : isHw ? { zh: "/ 台（硬件直采）", "zh-tw": "/ 台（硬件直採）", en: "/ unit", ja: "/ 台" }
+              : { zh: "/ 月（按年折算）", "zh-tw": "/ 月（按年折算）", en: "/ mo (annualized)", ja: "/ 月（年額換算）" }
+          });
+        }
+        if (state.vendorAttachOps) {
+          addedAny = true;
+          if (isM365) {
+            window.addToCartItem({
+              uid: "attach-m365-migr", sku: "BCS-PRJ-MIGR", recurring: false, qty: 1, unitUsd: 800, nativeLabel: "US$800",
+              title: { zh: "Microsoft 365 租户迁移与部署服务", "zh-tw": "Microsoft 365 租戶遷移與部署服務", en: "M365 Migration & Deployment Project", ja: "M365 移行・初期展開プロジェクト" },
+              unitLabel: { zh: "一次性项目", "zh-tw": "一次性項目", en: "one-time project", ja: "スポット構築" }
+            });
+          } else if (isHw) {
+            window.addToCartItem({
+              uid: "attach-fw-ops", sku: "BCS-OPS-FW1", recurring: true, qty: 1, unitUsd: 47.47, nativeLabel: "US$47.47",
+              title: { zh: "防火墙/网关 7×24 托管监控与固件代维", "zh-tw": "防火牆/閘道 7×24 託管監控與韌體代維", en: "Managed Firewall 24/7 NOC Operations", ja: "FW 24/7監視・ファーム保守" },
+              unitLabel: { zh: "/ 设备 / 月", "zh-tw": "/ 設備 / 月", en: "/ device / mo", ja: "/ 台 / 月" }
+            });
+          }
+        }
+        if (addedAny) toggleCart(true);
+      };
+
+      /* =================================================================== */
+      /* VIEW 5: DESIGN ITERATION BLUEPRINT & 72-ROUTE ARCHITECTURE MAP      */
+      /* =================================================================== */
+      function renderBlueprintView() {
+        const ui = t();
+        const bpCards = {
+          zh: [
+            ["01 · MERCHANDISING", "视觉商品卡替代纯文字堆叠", "每款产品配标准 SKU 编码、实拍/技术架构图、3 条交付规格标签与单行明码标价。"],
+            ["02 · FACETED DISCOVERY", "7 大商品馆导购 + 全局快搜", "解决原本藏在 3 层子目录里的 45+ 软硬件与专项服务“找不到”的问题，1 秒筛选计费模式。"],
+            ["03 · SPLIT PDP BUY-BOX", "子页面统一「左交付物·右选配框」", "告别从头滚到底的长文大表；右侧吸顶选配框实时算价，并智能推荐「审计+整改」「硬件+代维」连带加购。"],
+            ["04 · UNIFIED QUOTE BAG", "跨页面企业选购车 & BOM 锁价", "自动分离「月度 OpEx 订阅」与「一次性项目/硬件 CapEx」，一键导出正式 PDF 报价清单。"]
+          ],
+          "zh-tw": [
+            ["01 · MERCHANDISING", "視覺商品卡替代純文字堆疊", "每款產品配標準 SKU 編碼、實拍/技術架構圖、3 條交付規格標籤與單行明碼標價。"],
+            ["02 · FACETED DISCOVERY", "7 大商品館導購 + 全局快搜", "解決原本藏在 3 層子目錄裡的 45+ 軟硬件與專項服務「找不到」的問題，1 秒篩選計費模式。"],
+            ["03 · SPLIT PDP BUY-BOX", "子頁面統一「左交付物·右選配框」", "告別從頭滾到底的長文大表；右側吸頂選配框即時算價，並智能推薦「審計+修復」「硬件+代維」連帶加購。"],
+            ["04 · UNIFIED QUOTE BAG", "跨頁面企業選購車 & BOM 鎖價", "自動分離「月度 OpEx 訂閱」與「一次性項目/硬件 CapEx」，一鍵匯出正式 PDF 報價清單。"]
+          ],
+          en: [
+            ["01 · MERCHANDISING", "Visual SKU Cards Replace Text Walls", "Every offering carries a SKU code, verified photo or technical schematic, 3 spec pills & clear starting price."],
+            ["02 · FACETED DISCOVERY", "7 Store Departments + Instant Search", "Surfaces 45+ buried vendor catalogs and project services in 1 click with billing-model filters."],
+            ["03 · SPLIT PDP BUY-BOX", "2-Column Deliverable + Sticky Buy Box", "Replaces vertical prose/table stacks with interactive configurators and smart cross-sell bundles."],
+            ["04 · UNIFIED QUOTE BAG", "Cross-Page Quote Cart & Formal BOM", "Separates recurring monthly OpEx from one-time CapEx/packs and exports a print-ready written quote."]
+          ],
+          ja: [
+            ["01 · MERCHANDISING", "商品カード化で文字の縦積みを解消", "全商品にSKUコード、実写・構成図、3つの仕様タグ、明朗な開始価格を表示。"],
+            ["02 · FACETED DISCOVERY", "7部門ナビ＋即時キーワード検索", "3階層奥に埋もれていた45以上のブランド・構築サービスを1クリックで絞り込み。"],
+            ["03 · SPLIT PDP BUY-BOX", "左：成果物サンプル／右：固定購入枠", "長文と巨大表の縦スクロールを廃止し、リアルタイム試算と保守セット提案を実装。"],
+            ["04 · UNIFIED QUOTE BAG", "全ページ共通カート＆正式見積BOM", "月額費用とスポット初期費用を自動分離し、Web公開価格のまま見積明細を即時出力。"]
+          ]
+        }[state.lang];
+        const tblHdr = {
+          zh: ["全站 72 个 /pricing/* 路由模板映射表（零 URL 变更 · 100% 复用现有 TypeScript 价格源）", "商城模板与路由数", "覆盖官网现有 URL 路由", "点击预览此模板 →"],
+          "zh-tw": ["全站 72 個 /pricing/* 路由模板映射表（零 URL 變更 · 100% 複用現有 TypeScript 價格源）", "商城模板與路由數", "覆蓋官網現有 URL 路由", "點擊預覽此模板 →"],
+          en: ["72 /pricing/* Route Refactor Map (Zero URL Changes · 100% Shared TypeScript Price Sources)", "Storefront Template", "Covered Live Routes", "Preview Template →"],
+          ja: ["全72 /pricing/* ルート設計マップ（URL変更なし・既存TypeScript価格データ100%共用）", "テンプレート・対象数", "対象URLルート", "このテンプレートを見る →"]
+        }[state.lang];
+
+        return `
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-7 view-anim space-y-7">
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+              <div class="text-[11px] font-mono font-bold text-teal-700 dark:text-teal-400">ARCHITECTURE & UX ITERATION SPECIFICATION · 72 ROUTES × 4 LOCALES = 288 PAGES</div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white">${ui.bpTitle}</h1>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-4xl leading-relaxed">${ui.bpSub}</p>
+
+              <!-- 4 Core Design Upgrades -->
+              <div class="pt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${bpCards.map(c => `
+                  <div class="p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1">
+                    <div class="font-mono text-xs font-bold text-teal-700 dark:text-teal-300">${c[0]}</div>
+                    <div class="text-sm font-bold">${c[1]}</div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400">${c[2]}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- 72-Route Template Mapping Table -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+              <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between text-xs">
+                <span class="font-bold">${tblHdr[0]}</span>
+                <span class="font-mono text-teal-300">Astro Component Refactor Plan</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse min-w-[760px]">
+                  <thead>
+                    <tr class="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-left">
+                      <th class="py-3 px-4 w-52">${tblHdr[1]}</th>
+                      <th class="py-3 px-4 w-64">${tblHdr[2]}</th>
+                      <th class="py-3 px-4">${ui.bpOldCol}</th>
+                      <th class="py-3 px-4">${ui.bpNewCol}</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-800 align-top">
+                    ${DATA.architectureMap.map((row, i) => {
+                      const jump = ["hub", "pdp-audit", "pdp-infra", "pdp-vendor"][i];
+                      return `
+                        <tr>
+                          <td class="py-4 px-4">
+                            <div class="font-bold text-slate-950 dark:text-white">${row.template}</div>
+                            <div class="mt-1 inline-block px-2 py-0.5 font-mono text-[11px] bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800">${row.count} Routes (×4)</div>
+                            <div class="mt-2">
+                              <button type="button" onclick="switchView('${jump}')" class="text-teal-700 dark:text-teal-400 font-semibold hover:underline">${tblHdr[3]}</button>
+                            </div>
+                          </td>
+                          <td class="py-4 px-4 font-mono text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">${row.routes}</td>
+                          <td class="py-4 px-4 text-slate-600 dark:text-slate-400 leading-relaxed">${loc(row.oldIssue)}</td>
+                          <td class="py-4 px-4 text-slate-900 dark:text-slate-200 font-medium leading-relaxed">${loc(row.newDesign)}</td>
+                        </tr>
+                      `;
+                    }).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =================================================================== */
+      /* CART DRAWER & PRINTABLE FORMAL QUOTE BOM                            */
+      /* =================================================================== */
+      function renderCartDrawer() {
+        const ui = t();
+        const { recurringDisp, onetimeDisp } = calcCartTotals();
+        const recItems = state.cart.filter(x => x.recurring);
+        const oneItems = state.cart.filter(x => !x.recurring);
+
+        const renderLine = (item) => `
+          <div class="p-3 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-mono text-[10px] text-slate-400">${item.sku}</div>
+                <div class="text-xs font-bold text-slate-950 dark:text-white leading-snug">${loc(item.title)}</div>
+              </div>
+              <button type="button" onclick="removeCartItem('${item.uid}')" aria-label="Remove" class="text-slate-400 hover:text-red-600 text-xs px-1">✕</button>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <div class="inline-flex items-center border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
+                <button type="button" onclick="updateCartQty('${item.uid}', -1)" class="w-6 h-6 font-mono text-xs font-bold">−</button>
+                <span class="px-2.5 font-mono text-xs font-bold tabular-nums">${item.qty}</span>
+                <button type="button" onclick="updateCartQty('${item.uid}', 1)" class="w-6 h-6 font-mono text-xs font-bold">+</button>
+              </div>
+              <div class="text-right font-mono">
+                <div class="text-xs font-extrabold text-slate-950 dark:text-white tabular-nums">${fmtCurrencyAmount(getCartItemDisplayLine(item))}</div>
+                <div class="text-[10px] text-slate-500">${loc(item.unitLabel)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("cart-drawer-inner").innerHTML = `
+          <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-950 dark:text-white">${ui.cartTitle}</h2>
+              <div class="text-[11px] font-mono text-slate-500">${state.currency} · ${ui.exclTax} · Valid ${DATA.meta.validUntil}</div>
+            </div>
+            <button type="button" onclick="toggleCart(false)" class="w-8 h-8 rounded border border-slate-200 dark:border-slate-700 text-sm">✕</button>
+          </div>
+
+          <div class="flex-1 overflow-y-auto p-5 space-y-5">
+            ${state.cart.length === 0 ? `
+              <div class="py-12 text-center text-xs text-slate-500 leading-relaxed">${ui.cartEmpty}</div>
+            ` : `
+              ${recItems.length > 0 ? `
+                <div class="space-y-2">
+                  <div class="text-[11px] font-mono font-bold uppercase text-teal-700 dark:text-teal-400">${ui.cartRecurringHdr}</div>
+                  ${recItems.map(renderLine).join("")}
+                </div>
+              ` : ""}
+              ${oneItems.length > 0 ? `
+                <div class="space-y-2">
+                  <div class="text-[11px] font-mono font-bold uppercase text-slate-500">${ui.cartOnetimeHdr}</div>
+                  ${oneItems.map(renderLine).join("")}
+                </div>
+              ` : ""}
+            `}
+          </div>
+
+          ${state.cart.length > 0 ? `
+            <div class="p-5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 space-y-3">
+              <div class="space-y-1 text-xs">
+                <div class="flex justify-between">
+                  <span class="text-slate-600 dark:text-slate-400">${ui.cartRecurringHdr}</span>
+                  <span class="font-mono font-bold tabular-nums">${fmtCurrencyAmount(recurringDisp)} / mo</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-600 dark:text-slate-400">${ui.cartOnetimeHdr}</span>
+                  <span class="font-mono font-bold tabular-nums">${fmtCurrencyAmount(onetimeDisp)}</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-2 pt-1">
+                <input type="text" value="${state.companyName}" oninput="setCompanyField(this.value)" placeholder="${ui.cartCompanyPh}" class="h-8 px-2.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900" />
+                <input type="email" value="${state.workEmail}" oninput="setEmailField(this.value)" placeholder="${ui.cartEmailPh}" class="h-8 px-2.5 text-xs rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900" />
+              </div>
+
+              ${state.quoteSubmittedId ? `
+                <div class="p-3 bg-teal-50 dark:bg-teal-950/50 border border-teal-300 dark:border-teal-700 text-xs text-teal-900 dark:text-teal-200 leading-relaxed">
+                  ${ui.quoteSubmittedMsg.replace("{id}", state.quoteSubmittedId)}
+                </div>
+              ` : ""}
+
+              <div class="grid grid-cols-1 gap-2">
+                <button type="button" onclick="submitFormalQuote()" class="h-10 rounded bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">
+                  ${ui.submitQuoteBtn}
+                </button>
+                <button type="button" onclick="printQuoteBom()" class="h-9 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold hover:border-slate-900 transition">
+                  ${ui.printQuoteBtn}
+                </button>
+              </div>
+            </div>
+          ` : ""}
+        `;
+      }
+
+      function renderFooter() {
+        const ui = t();
+        const brandTitle = {
+          zh: "博迅集团 Brocent Group · 企业 IT 产品与服务直售商城 (/pricing)",
+          "zh-tw": "博迅集團 Brocent Group · 企業 IT 產品與服務直售商城 (/pricing)",
+          en: "Brocent Group · Enterprise IT Direct Storefront (/pricing)",
+          ja: "博迅グループ Brocent Group · 法人IT製品・サービス直販ストア (/pricing)"
+        }[state.lang];
+        document.getElementById("footer-content").innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+            <div class="space-y-1">
+              <div class="font-bold text-slate-900 dark:text-white">${brandTitle}</div>
+              <div>${ui.samePriceBody}</div>
+            </div>
+            <div class="font-mono text-[11px] shrink-0">
+              accounts@brocent.com · 100+ Countries · Since 2007
+            </div>
+          </div>
+        `;
+      }
+
+      /* --- MAIN RENDER ORCHESTRATOR --- */
+      function renderAll(preserveSearchFocus) {
+        renderChrome();
+        const stage = document.getElementById("app-stage");
+        if (state.view === "hub") stage.innerHTML = renderHubView();
+        else if (state.view === "pdp-audit") stage.innerHTML = renderAuditPdpView();
+        else if (state.view === "pdp-infra") stage.innerHTML = renderInfraDispatchPdpView();
+        else if (state.view === "pdp-vendor") stage.innerHTML = renderVendorMarketplaceView();
+        else if (state.view === "blueprint") stage.innerHTML = renderBlueprintView();
+        renderFooter();
+        updateCartBadges();
+        renderCartDrawer();
+
+        if (preserveSearchFocus) {
+          const inp = document.getElementById("store-search-input");
+          if (inp) {
+            inp.focus();
+            inp.setSelectionRange(inp.value.length, inp.value.length);
+          }
+        }
+      }
+
+      /* --- GLOBAL EVENT HANDLERS --- */
+      window.switchView = function (view, subParam) {
+        state.view = view;
+        if (view === "pdp-infra" && subParam) state.pdpBSubmode = subParam;
+        if (view === "pdp-vendor" && subParam) state.vendorKey = subParam;
+        document.getElementById("mega-nav-panel").classList.add("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        renderAll(false);
+      };
+
+      window.openProductSubpage = function (prodId) {
+        const p = DATA.products.find(x => x.id === prodId);
+        if (!p) return;
+        if (p.pdpTarget === "pdp-audit") return window.switchView("pdp-audit");
+        if (p.pdpTarget === "pdp-infra") return window.switchView("pdp-infra", "infra");
+        if (p.pdpTarget === "pdp-dispatch") return window.switchView("pdp-infra", "dispatch");
+        if (p.pdpTarget === "pdp-vendor-m365") return window.switchView("pdp-vendor", "m365");
+        if (p.pdpTarget === "pdp-vendor-hw") return window.switchView("pdp-vendor", "hardware");
+        if (p.pdpTarget === "pdp-vendor-sec" || p.pdpTarget === "pdp-vendor-backup") return window.switchView("pdp-vendor", "security_saas");
+        if (p.pdpTarget === "pdp-aisles") return window.switchView("pdp-vendor", "m365");
+        /* hub-plans: scroll to top hero configurator and select that tier */
+        if (p.seatTier) {
+          state.heroTier = p.seatTier;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          renderAll(false);
+        }
+      };
+
+      window.setLang = function (l) {
+        state.lang = l;
+        document.documentElement.lang = l === "zh" ? "zh-CN" : l === "zh-tw" ? "zh-Hant" : l;
+        renderAll(false);
+      };
+      window.setMarket = function (m) {
+        state.market = m;
+        state.dispCountry = m;
+        const mk = getMarket(m);
+        if (DATA.currencies[mk.currency]) state.currency = mk.currency;
+        if (["HK", "SG", "CN"].includes(m)) state.vendorRegion = m;
+        renderAll(false);
+      };
+      window.setCurrency = function (c) { state.currency = c; renderAll(false); };
+      window.setTerm = function (tm) { state.term = tm; renderAll(false); };
+      window.setHeroTier = function (tr) { state.heroTier = tr; renderAll(false); };
+      window.stepHeroSeats = function (d) { state.heroSeats = Math.max(1, state.heroSeats + d); renderAll(false); };
+      window.setHeroSeats = function (v) { state.heroSeats = Math.max(1, parseInt(v, 10) || 1); renderAll(false); };
+      window.setDept = function (d) { state.dept = d; renderAll(false); };
+      window.selectDeptFromMega = function (d) {
+        state.view = "hub";
+        state.dept = d;
+        document.getElementById("mega-nav-panel").classList.add("hidden");
+        renderAll(false);
+      };
+      window.setBillingFilter = function (f) { state.billingFilter = f; renderAll(false); };
+      window.setSortBy = function (s) { state.sortBy = s; renderAll(false); };
+      window.setSearch = function (q) { state.search = q; renderAll(true); };
+      window.resetCatalogFilters = function () { state.dept = "all"; state.billingFilter = "all"; state.search = ""; renderAll(false); };
+
+      /* PDP A handlers */
+      window.setAuditBand = function (id) { state.auditBandId = id; renderAll(false); };
+      window.setAuditTab = function (idx) { state.auditTabIdx = idx; renderAll(false); };
+      window.toggleAuditBundle = function (checked) { state.auditBundleToken = checked; renderAll(false); };
+
+      /* PDP B handlers */
+      window.setPdpBSubmode = function (m) { state.pdpBSubmode = m; renderAll(false); };
+      window.setInfraDeviceQty = function (id, val) { state.infraQty[id] = Math.max(0, parseInt(val, 10) || 0); renderAll(false); };
+      window.setDispCountry = function (c) { state.dispCountry = c; renderAll(false); };
+      window.setDispTalent = function (tl) { state.dispTalent = tl; renderAll(false); };
+      window.setDispLevel = function (lv) { state.dispLevel = lv; renderAll(false); };
+      window.setDispSla = function (sl) { state.dispSla = sl; renderAll(false); };
+      window.setDispPack = function (pk) { state.dispPack = pk; renderAll(false); };
+
+      /* PDP C/D handlers */
+      window.setVendorKey = function (k) { state.vendorKey = k; renderAll(false); };
+      window.setVendorRegion = function (r) { state.vendorRegion = r; renderAll(false); };
+      window.stepVendorQty = function (id, d) { state.vendorQtys[id] = Math.max(0, (state.vendorQtys[id] || 0) + d); renderAll(false); };
+      window.setVendorQty = function (id, v) { state.vendorQtys[id] = Math.max(0, parseInt(v, 10) || 0); renderAll(false); };
+      window.toggleVendorAttach = function (c) { state.vendorAttachOps = c; renderAll(false); };
+      window.toggleFullMatrix = function () { state.showFullMatrix = !state.showFullMatrix; renderAll(false); };
+
+      /* Chrome & Cart handlers */
+      window.toggleMegaMenu = function (e) {
+        if (e) e.stopPropagation();
+        document.getElementById("mega-nav-panel").classList.toggle("hidden");
+      };
+      document.addEventListener("click", function (e) {
+        const wrap = document.getElementById("mega-nav-wrap");
+        if (wrap && !wrap.contains(e.target)) {
+          document.getElementById("mega-nav-panel").classList.add("hidden");
+        }
+      });
+
+      window.toggleCleanMode = function () {
+        state.cleanMode = !state.cleanMode;
+        document.getElementById("iteration-bar").classList.toggle("hidden", state.cleanMode);
+        document.getElementById("restore-wb-btn").classList.toggle("hidden", !state.cleanMode);
+      };
+
+      window.toggleTheme = function () {
+        const isDark = document.documentElement.classList.toggle("dark");
+        document.getElementById("theme-icon").textContent = isDark ? "☀" : "☾";
+        try { localStorage.setItem("brocent-preview-theme", isDark ? "dark" : "light"); } catch (e) {}
+      };
+
+      window.toggleCart = function (open) {
+        state.cartOpen = open;
+        document.getElementById("cart-backdrop").classList.toggle("hidden", !open);
+        document.getElementById("cart-drawer").classList.toggle("translate-x-full", !open);
+      };
+
+      window.setCompanyField = function (v) { state.companyName = v; };
+      window.setEmailField = function (v) { state.workEmail = v; };
+
+      window.submitFormalQuote = function () {
+        state.quoteSubmittedId = "BCS-2026-" + Math.floor(100000 + Math.random() * 900000);
+        renderCartDrawer();
+      };
+
+      window.printQuoteBom = function () {
+        const ui = t();
+        const { recurringDisp, onetimeDisp } = calcCartTotals();
+        const sheet = document.getElementById("print-quote-sheet");
+        sheet.innerHTML = `
+          <div style="border-bottom:2px solid #0b1426;padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;">
+            <div>
+              <div style="font-weight:800;font-size:20px;letter-spacing:0.1em;">BROCENT 博迅</div>
+              <div style="font-size:12px;color:#475569;">Enterprise IT Storefront · Indicative Written Quote BOM</div>
+            </div>
+            <div style="text-align:right;font-family:monospace;font-size:11px;">
+              <div>Currency: ${state.currency} (${ui.exclTax})</div>
+              <div>FX Ref: ${DATA.meta.fxDate} · Valid: ${DATA.meta.validUntil}</div>
+              ${state.companyName ? `<div>Prepared for: ${state.companyName}</div>` : ""}
+            </div>
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:18px;">
+            <thead>
+              <tr style="border-bottom:1px solid #94a3b8;text-align:left;">
+                <th style="padding:8px 4px;">SKU</th>
+                <th style="padding:8px 4px;">Product / Service</th>
+                <th style="padding:8px 4px;text-align:right;">Qty</th>
+                <th style="padding:8px 4px;text-align:right;">Subtotal (${state.currency})</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${state.cart.map(i => `
+                <tr style="border-bottom:1px solid #e2e8f0;">
+                  <td style="padding:8px 4px;font-family:monospace;">${i.sku}</td>
+                  <td style="padding:8px 4px;">${loc(i.title)} (${loc(i.unitLabel)})</td>
+                  <td style="padding:8px 4px;text-align:right;font-family:monospace;">${i.qty}</td>
+                  <td style="padding:8px 4px;text-align:right;font-family:monospace;font-weight:700;">${fmtCurrencyAmount(getCartItemDisplayLine(i))}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+          <div style="text-align:right;font-family:monospace;font-size:13px;space-y:4px;">
+            <div>Recurring Monthly Subtotal: <strong>${fmtCurrencyAmount(recurringDisp)} / mo</strong></div>
+            <div>One-Time / Prepaid / Hardware Subtotal: <strong>${fmtCurrencyAmount(onetimeDisp)}</strong></div>
+          </div>
+          <p style="margin-top:20px;font-size:11px;color:#64748b;">${ui.samePriceBody}</p>
+        `;
+        window.print();
+      };
+
+      /* Initialize theme icon & URL query params (?lang=en&view=pdp-audit) */
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("lang") && UI[params.get("lang")]) state.lang = params.get("lang");
+      if (params.get("view")) state.view = params.get("view");
+      if (document.documentElement.classList.contains("dark")) {
+        document.getElementById("theme-icon").textContent = "☀";
+      }
+      renderAll(false);
+    })();
+  </script>
+</body>
+</html>
