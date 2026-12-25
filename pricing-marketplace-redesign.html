@@ -232,7 +232,7 @@
     <!-- 4. E-COMMERCE SERVICE ASSURANCE & FOOTER                          -->
     <!-- ================================================================= -->
     <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 mt-auto no-print">
-      <div id="mall-footer-inner" class="max-w-7xl mx-auto px-4 sm:px-6 py-9"></div>
+      <div id="mall-footer-inner" class="max-w-7xl mx-auto px-4 sm:px-6 pt-9 pb-24 sm:pb-9"></div>
     </footer>
   </div>
 
@@ -275,16 +275,18 @@
   <section id="print-bom-sheet" class="hidden p-8 max-w-4xl mx-auto"></section>
 
   <!-- =================================================================== -->
-  <!-- 8. DATA MODULES + V4 GLOBAL MEGA-MALL ENGINE                        -->
+  <!-- 8. DATA MODULES + V5 GLOBAL MEGA-MALL ENGINE                        -->
   <!-- =================================================================== -->
   <script src="./assets/pricing-marketplace-data.js"></script>
   <script src="./assets/pricing-finos-expansion.js"></script>
   <script src="./assets/pricing-mall-v3-catalog.js"></script>
   <script src="./assets/pricing-mall-v4-scale.js"></script>
+  <script src="./assets/pricing-pdp-standard.js"></script>
   <script>
     (function () {
       const BASE = window.BROCENT_STORE_DATA;
       const MALL = window.BROCENT_MALL_V3;
+      const STD = window.BROCENT_PDP_STANDARD;
 
       /* --- 4-LOCALE GLOBAL MEGA-MALL UI COPY --- */
       const I18N = {
@@ -661,12 +663,13 @@
         }
       };
 
-      /* --- GLOBAL STATE --- */
+      /* --- GLOBAL STATE (Synced with Independent Product Pages via localStorage) --- */
+      const sharedInit = (STD && STD.loadSharedState && STD.loadSharedState()) || {};
       const state = {
-        lang: "zh",
-        countryId: "HK", // Any of 142 ISO2 codes!
-        currency: "HKD", // Any of 19 currencies!
-        mode: "home", // 'home' | 'catalog' | 'pdp'
+        lang: sharedInit.lang || "zh",
+        countryId: sharedInit.countryId || "HK", // Any of 142 ISO2 codes!
+        currency: sharedInit.currency || "HKD", // Any of 19 currencies!
+        mode: "home", // 'home' | 'catalog'
         slideIdx: 0,
         homeHoverDept: "pc-office",
         hdrMegaDept: "pc-office",
@@ -704,10 +707,10 @@
         /* Cart & Quote */
         cartOpen: false,
         inspectorOpen: false,
-        companyName: "",
-        workEmail: "",
+        companyName: sharedInit.companyName || "",
+        workEmail: sharedInit.workEmail || "",
         quoteId: null,
-        cart: [
+        cart: Array.isArray(sharedInit.cart) ? sharedInit.cart : [
           {
             uid: "seed-mit-hk-biz",
             sku: "BCS-MIT-BIZ",
@@ -736,6 +739,31 @@
           }
         ]
       };
+
+      function persistSharedStore() {
+        if (!STD || !STD.saveSharedState) return;
+        STD.saveSharedState({
+          lang: state.lang,
+          countryId: state.countryId,
+          currency: state.currency,
+          cart: state.cart,
+          companyName: state.companyName,
+          workEmail: state.workEmail
+        });
+      }
+
+      window.addEventListener("storage", function (e) {
+        if (e.key === "brocent_mall_v5_shared_state" && STD && STD.loadSharedState) {
+          const s = STD.loadSharedState();
+          if (s) {
+            if (s.countryId) state.countryId = s.countryId;
+            if (s.currency) state.currency = s.currency;
+            if (s.lang) state.lang = s.lang;
+            if (Array.isArray(s.cart)) state.cart = s.cart;
+            renderApp(false);
+          }
+        }
+      });
 
       /* --- CORE HELPERS & 142-COUNTRY PRICING ENGINE --- */
       function ui() { return I18N[state.lang]; }
@@ -1105,11 +1133,20 @@
         `;
       }
 
+      function getIndependentPdpHref(prodId, skuCode) {
+        let u = `./pricing-product-detail.html?id=${encodeURIComponent(prodId)}`;
+        if (skuCode) u += `&sku=${encodeURIComponent(skuCode)}`;
+        if (state.countryId) u += `&country=${encodeURIComponent(state.countryId)}`;
+        if (state.lang && state.lang !== "zh") u += `&lang=${encodeURIComponent(state.lang)}`;
+        return u;
+      }
+
       function renderMallProductCard(p) {
         const sp = getCardStartingPrice(p);
         const deliv = getCountryDeliveryBadge(p);
+        const href = getIndependentPdpHref(p.id);
         return `
-          <article onclick="openPdp('${p.id}')" class="mall-card group cursor-pointer flex flex-col justify-between overflow-hidden">
+          <a href="${href}" onclick="persistSharedStore()" class="mall-card group cursor-pointer flex flex-col justify-between overflow-hidden">
             <div>
               ${renderProductThumb(p)}
               <div class="p-3 sm:p-3.5 pb-2 space-y-1.5">
@@ -1135,11 +1172,11 @@
                   ${sp.old ? `<div class="text-[10px] text-slate-400 line-through tabular-nums mt-0.5">${sp.old}</div>` : ""}
                 `}
               </div>
-              <button type="button" onclick="event.stopPropagation(); openPdp('${p.id}')" class="h-7 sm:h-8 px-2.5 sm:px-3 rounded-full bg-teal-50 hover:bg-teal-700 text-teal-800 hover:text-white dark:bg-teal-950/80 dark:text-teal-300 dark:hover:bg-teal-600 dark:hover:text-white border border-teal-200 dark:border-teal-800 text-[11px] font-bold shrink-0 transition">
+              <span class="h-7 sm:h-8 px-2.5 sm:px-3 rounded-full bg-teal-50 group-hover:bg-teal-700 text-teal-800 group-hover:text-white dark:bg-teal-950/80 dark:text-teal-300 dark:group-hover:bg-teal-600 dark:group-hover:text-white border border-teal-200 dark:border-teal-800 text-[11px] font-bold shrink-0 inline-flex items-center transition">
                 ${ui().selectSpecBtn}
-              </button>
+              </span>
             </div>
-          </article>
+          </a>
         `;
       }
 
@@ -2626,110 +2663,19 @@
         toast(`${ui().addedToast}：${v.sku} × ${qty}`);
       };
 
-      /* PDP Navigation */
+      /* Independent Product Page Navigation */
       window.openPdp = function (prodId) {
         const p = MALL.products.find(x => x.id === prodId);
         if (!p) return;
-        const defVar = p.variants.find(v => v.default) || p.variants[0];
-        window.openPdpVariant(prodId, defVar.id);
+        persistSharedStore();
+        window.location.href = getIndependentPdpHref(p.id);
       };
       window.openPdpVariant = function (prodId, varId) {
         const p = MALL.products.find(x => x.id === prodId);
         if (!p) return;
         const vr = p.variants.find(v => v.id === varId) || p.variants[0];
-        state.pdpPrevMode = state.mode === "pdp" ? (state.pdpPrevMode || "home") : state.mode;
-        state.mode = "pdp";
-        state.pdpId = p.id;
-        state.pdpVariantId = vr.id;
-        state.pdpSecSpecId = p.secondarySpecs ? p.secondarySpecs[0].id : null;
-        const minTier = vr.tiers ? vr.tiers[0].min : 1;
-        state.pdpQty = p.fixedQty ? 1 : Math.max(minTier, p.defaultQty || 1);
-        state.pdpAddon = !!p.addon;
-        state.pdpGalleryIdx = 0;
-        state.pdpDetailTab = 0;
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        renderApp(false);
-      };
-      window.goBackFromPdp = function () {
-        state.mode = state.pdpPrevMode === "catalog" ? "catalog" : "home";
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        renderApp(false);
-      };
-      window.selectPdpVariant = function (varId) {
-        const p = getActivePdpProduct();
-        const vr = p.variants.find(x => x.id === varId);
-        if (!vr) return;
-        state.pdpVariantId = varId;
-        if (vr.tiers && state.pdpQty < vr.tiers[0].min) state.pdpQty = vr.tiers[0].min;
-        renderApp(false);
-      };
-      window.selectPdpSecSpec = function (ssId) { state.pdpSecSpecId = ssId; renderApp(false); };
-      window.setPdpGallery = function (idx) { state.pdpGalleryIdx = idx; renderApp(false); };
-      window.setPdpDetailTab = function (idx) { state.pdpDetailTab = idx; renderApp(false); };
-      window.setPdpRegion = function (r) { state.pdpRegion = r; renderApp(false); };
-      window.setPdpTerm = function (tm) { state.pdpTerm = tm; renderApp(false); };
-      window.setPdpSubSpec = function (sp) { state.pdpSubSpec = sp; renderApp(false); };
-      window.togglePdpAddon = function (chk) { state.pdpAddon = chk; renderApp(false); };
-      window.stepPdpQty = function (d) {
-        const p = getActivePdpProduct(), v = getActivePdpVariant(p);
-        const minAllowed = v.tiers ? v.tiers[0].min : 1;
-        state.pdpQty = Math.max(minAllowed, state.pdpQty + d);
-        renderApp(false);
-      };
-      window.setPdpQty = function (val) {
-        const p = getActivePdpProduct(), v = getActivePdpVariant(p);
-        const minAllowed = v.tiers ? v.tiers[0].min : 1;
-        state.pdpQty = Math.max(minAllowed, parseInt(val, 10) || minAllowed);
-        renderApp(false);
-      };
-
-      window.commitPdpToCart = function (openNow) {
-        const p = getActivePdpProduct(), v = getActivePdpVariant(p), cty = getCountry();
-        const qty = p.fixedQty ? 1 : state.pdpQty;
-        const ev = evaluateProductVariant(p, v, qty);
-        const sec = p.secondarySpecs ? (p.secondarySpecs.find(s => s.id === state.pdpSecSpecId) || p.secondarySpecs[0]) : null;
-        const secTag = sec ? ` · ${loc(sec.label)}` : "";
-        const ctxTag = ` (${loc(cty.name)})`;
-
-        upsertCartItem({
-          uid: `pdp-${p.id}-${v.id}-${sec ? sec.id : ''}-${cty.id}-${ev.activeTierMin || ''}`,
-          sku: v.sku,
-          productId: p.id,
-          recurring: ev.recurring,
-          isRfq: ev.isRfq,
-          qty,
-          unitUsd: ev.recurring ? (ev.unitUsd * ev.monthlyFactor) : ev.unitUsd,
-          nativeCur: ev.nativeCur,
-          nativeUnit: ev.recurring ? (ev.nativeUnit * ev.monthlyFactor) : ev.nativeUnit,
-          title: {
-            zh: `${p.title.zh} — ${v.label.zh}${secTag}${ctxTag}`,
-            "zh-tw": `${p.title["zh-tw"]} — ${v.label["zh-tw"]}${secTag}${ctxTag}`,
-            en: `${p.title.en} — ${v.label.en}${secTag}${ctxTag}`,
-            ja: `${p.title.ja} — ${v.label.ja}${secTag}${ctxTag}`
-          },
-          unitText: ev.monthlyFactor < 1
-            ? { zh: "席/月(折算)", "zh-tw": "席/月(折算)", en: "user/mo (eq.)", ja: "席/月(換算)" }
-            : p.unitLabel
-        });
-
-        if (p.addon && state.pdpAddon) {
-          const aQty = p.addon.perUnit ? qty : 1;
-          upsertCartItem({
-            uid: `addon-${p.addon.sku}-${cty.id}`,
-            sku: p.addon.sku,
-            productId: p.id,
-            recurring: !!p.addon.recurring,
-            isRfq: false,
-            qty: aQty,
-            unitUsd: p.addon.usd,
-            nativeCur: "USD",
-            nativeUnit: p.addon.usd,
-            title: p.addon.label,
-            unitText: p.addon.recurring ? { zh: "月", "zh-tw": "月", en: "mo", ja: "月" } : { zh: "项/台", "zh-tw": "項/台", en: "service", ja: "式" }
-          });
-        }
-        if (openNow) openCartDrawer(true);
-        else toast(`${ui().addedToast}：${v.sku}`);
+        persistSharedStore();
+        window.location.href = getIndependentPdpHref(p.id, vr ? vr.sku : "");
       };
 
       /* Country Modal Handlers */
@@ -2748,6 +2694,7 @@
         const c = getCountry(iso2);
         if (BASE.currencies[c.currency]) state.currency = c.currency;
         if (["HK", "SG", "CN"].includes(iso2)) state.pdpRegion = iso2;
+        persistSharedStore();
         openCountryModal(false);
         toast(`已切换至 ${loc(c.name)} (${c.currency} · ${c.hub})`);
         renderApp(false);
@@ -2806,6 +2753,7 @@
         state.quoteId = null;
         const found = state.cart.find(x => x.uid === item.uid);
         if (found) found.qty += item.qty; else state.cart.push(item);
+        persistSharedStore();
         renderCartAndMobileBar();
       }
       window.stepCartUid = function (uid, d) {
@@ -2814,11 +2762,13 @@
         if (idx === -1) return;
         state.cart[idx].qty += d;
         if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+        persistSharedStore();
         renderCartAndMobileBar();
       };
       window.removeCartUid = function (uid) {
         state.quoteId = null;
         state.cart = state.cart.filter(x => x.uid !== uid);
+        persistSharedStore();
         renderCartAndMobileBar();
       };
       window.openCartDrawer = function (open) {
@@ -2880,10 +2830,11 @@
       window.setSlide = function (i) { state.slideIdx = i; renderApp(false); };
       window.stepSlide = function (d) { state.slideIdx = (state.slideIdx + d + MALL.heroSlides.length) % MALL.heroSlides.length; renderApp(false); };
       window.copyVoucher = function () { try { navigator.clipboard.writeText("YE26-M365AUDIT"); } catch (e) {} toast("已复制优惠码 YE26-M365AUDIT（结算立享 85 折）"); };
-      window.changeCurrency = function (c) { state.currency = c; renderApp(false); };
+      window.changeCurrency = function (c) { state.currency = c; persistSharedStore(); renderApp(false); };
       window.changeLang = function (l) {
         state.lang = l;
         document.documentElement.lang = l === "zh" ? "zh-CN" : l === "zh-tw" ? "zh-Hant" : l;
+        persistSharedStore();
         renderApp(false);
       };
       window.toggleDarkTheme = function () {
@@ -2915,7 +2866,7 @@
         setTimeout(() => el.remove(), 2400);
       }
 
-      /* URL Deep Links (?country=SG&cat=server-power&view=mpn&product=dell-hpe-rack-servers or ?sku=C9200L-24P-4X-E) */
+      /* URL Deep Links (?country=SG&cat=server-power&view=mpn&q=ThinkPad or ?product=/sku= -> forward to independent PDP) */
       const qs = new URLSearchParams(window.location.search);
       if (qs.get("lang") && I18N[qs.get("lang")]) state.lang = qs.get("lang");
       if (qs.get("country") && MALL.countries142.some(c => c.id === qs.get("country").toUpperCase())) {
@@ -2924,33 +2875,35 @@
         if (BASE.currencies[c.currency]) state.currency = c.currency;
         if (["HK", "SG", "CN"].includes(c.id)) state.pdpRegion = c.id;
       }
-      if (qs.get("view") === "mpn") { state.mode = "catalog"; state.viewMode = "mpn"; }
-      if (qs.get("cat")) { state.mode = "catalog"; state.cat = qs.get("cat"); }
-      if (qs.get("brand")) { state.mode = "catalog"; state.brand = qs.get("brand"); }
-      if (document.documentElement.classList.contains("dark")) {
-        document.getElementById("theme-toggle-btn").textContent = "☀";
-      }
       const deepTarget = (qs.get("product") || qs.get("sku") || "").trim();
-      let openedDeepPdp = false;
       if (deepTarget) {
+        persistSharedStore();
         const directProd = MALL.products.find(p => p.id.toLowerCase() === deepTarget.toLowerCase());
         if (directProd) {
-          window.openPdp(directProd.id);
-          openedDeepPdp = true;
-        } else {
-          for (const p of MALL.products) {
-            const matchVar = p.variants.find(v => v.sku.toLowerCase() === deepTarget.toLowerCase() || v.id.toLowerCase() === deepTarget.toLowerCase());
-            if (matchVar) {
-              window.openPdpVariant(p.id, matchVar.id);
-              openedDeepPdp = true;
-              break;
-            }
+          window.location.replace(getIndependentPdpHref(directProd.id));
+          return;
+        }
+        for (const p of MALL.products) {
+          const matchVar = p.variants.find(v => v.sku.toLowerCase() === deepTarget.toLowerCase() || v.id.toLowerCase() === deepTarget.toLowerCase());
+          if (matchVar) {
+            window.location.replace(getIndependentPdpHref(p.id, matchVar.sku));
+            return;
           }
         }
       }
-      if (!openedDeepPdp) {
-        renderApp(false);
+      if (qs.get("view") === "mpn") { state.mode = "catalog"; state.viewMode = "mpn"; }
+      if (qs.get("cat")) { state.mode = "catalog"; state.cat = qs.get("cat"); }
+      if (qs.get("brand")) { state.mode = "catalog"; state.brand = qs.get("brand"); }
+      if (qs.get("q")) {
+        state.mode = "catalog";
+        state.search = qs.get("q");
+        setTimeout(() => { const inp = document.getElementById("mall-search-input"); if (inp) inp.value = state.search; }, 0);
       }
+      if (document.documentElement.classList.contains("dark")) {
+        document.getElementById("theme-toggle-btn").textContent = "☀";
+      }
+      persistSharedStore();
+      renderApp(false);
     })();
   </script>
 </body>
