@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>博迅 Brocent 企业 IT 产品与服务商城（/pricing 全模块与 72 子页重构设计预览）</title>
-  <meta name="description" content="博迅（Brocent）官网 /pricing 及 72 个直售产品与服务子页面商城化设计迭代原型：涵盖管理型 IT 订阅、全球令牌工时包、M365 CIS 安全审计、按设备阶梯运维、交钥匙工程及 38+ 软硬件授权直采。" />
+  <title>博迅 Brocent 企业 IT 产品与服务商城 V2（FINOS 中/港/新英迈 & Bitdefender 直连 + SEO/GEO 架构预览）</title>
+  <meta name="description" content="博迅（Brocent）官网 /pricing 及子页面商城化重构 V2：直连 FINOS MCP 中/港/新 Ingram Micro 与 Bitdefender 实时阶梯目录价，新增思科云安全、AvePoint、Dropbox、Dynamics/Entra/Gemini、商用笔记本选配馆及 12+ 新页面 SEO/GEO 架构。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b1426'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Inter,sans-serif' font-weight='800' font-size='18' fill='%23ffffff'%3EB%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -144,7 +144,7 @@
           <button type="button" onclick="switchView('pdp-audit')" class="px-2 py-1.5 hover:text-teal-700 dark:hover:text-teal-300 transition whitespace-nowrap" id="nav-lbl-audit">M365 安全审计</button>
           <button type="button" onclick="switchView('pdp-infra', 'infra')" class="px-2 py-1.5 hover:text-teal-700 dark:hover:text-teal-300 transition whitespace-nowrap" id="nav-lbl-infra">设备阶梯运维</button>
           <button type="button" onclick="switchView('pdp-infra', 'dispatch')" class="px-2 py-1.5 hover:text-teal-700 dark:hover:text-teal-300 transition whitespace-nowrap" id="nav-lbl-token">全球令牌与派遣</button>
-          <button type="button" onclick="switchView('pdp-vendor', 'm365')" class="px-2 py-1.5 hover:text-teal-700 dark:hover:text-teal-300 transition whitespace-nowrap" id="nav-lbl-tools">软硬件授权直采</button>
+          <button type="button" onclick="switchView('pdp-vendor', 'bitdefender')" class="px-2 py-1.5 hover:text-teal-700 dark:hover:text-teal-300 transition whitespace-nowrap" id="nav-lbl-tools">软硬件授权直采</button>
         </nav>
       </div>
 
@@ -199,19 +199,20 @@
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 space-y-1.5">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 text-[11px] min-w-0">
-          <span class="px-1.5 py-0.5 font-mono font-bold bg-teal-500/20 text-teal-300 border border-teal-500/40 shrink-0">V1 DESIGN ITERATION</span>
-          <span id="wb-subtitle" class="text-slate-300 font-medium truncate">商城总首页 + 4 大标准化商品子页模板（覆盖全站 72 个 /pricing/* 路由）</span>
+          <span class="px-1.5 py-0.5 font-mono font-bold bg-teal-500/20 text-teal-300 border border-teal-500/40 shrink-0">V2 FINOS MCP + SEO/GEO</span>
+          <span id="wb-subtitle" class="text-slate-300 font-medium truncate">商城总首页 + FINOS 中/港/新英迈 & Bitdefender 实时目录 + 12+ 新页 SEO/GEO 架构</span>
         </div>
         <button type="button" onclick="toggleCleanMode()" id="clean-mode-btn" class="inline-flex items-center px-2 py-0.5 text-[11px] font-mono text-teal-300 hover:text-white border border-slate-700 rounded transition shrink-0 whitespace-nowrap">纯净客户视图</button>
       </div>
 
-      <!-- 5 Interactive Prototype Views -->
+      <!-- 6 Interactive Prototype Views -->
       <div class="flex items-center gap-1.5 overflow-x-auto sm:flex-wrap no-scrollbar pb-0.5" role="tablist" aria-label="Prototype Views">
         <button type="button" data-view-tab="hub" onclick="switchView('hub')" class="wb-tab px-2.5 py-1 rounded text-xs font-semibold whitespace-nowrap transition"></button>
         <button type="button" data-view-tab="pdp-audit" onclick="switchView('pdp-audit')" class="wb-tab px-2.5 py-1 rounded text-xs font-semibold whitespace-nowrap transition"></button>
         <button type="button" data-view-tab="pdp-infra" onclick="switchView('pdp-infra')" class="wb-tab px-2.5 py-1 rounded text-xs font-semibold whitespace-nowrap transition"></button>
         <button type="button" data-view-tab="pdp-vendor" onclick="switchView('pdp-vendor')" class="wb-tab px-2.5 py-1 rounded text-xs font-semibold whitespace-nowrap transition"></button>
         <button type="button" data-view-tab="blueprint" onclick="switchView('blueprint')" class="wb-tab px-2.5 py-1 rounded text-xs font-semibold whitespace-nowrap transition"></button>
+        <button type="button" data-view-tab="finos-audit" onclick="switchView('finos-audit')" class="wb-tab px-2.5 py-1 rounded text-xs font-semibold whitespace-nowrap transition"></button>
       </div>
     </div>
   </div>
@@ -268,6 +269,7 @@
   <!-- 6. VERIFIED CATALOG DATA + INTERACTIVE STOREFRONT ENGINE              -->
   <!-- ===================================================================== -->
   <script src="./assets/pricing-marketplace-data.js"></script>
+  <script src="./assets/pricing-finos-expansion.js"></script>
   <script>
     (function () {
       const DATA = window.BROCENT_STORE_DATA;
@@ -282,19 +284,20 @@
           navToken: "全球令牌与派遣",
           navTools: "软硬件授权直采",
           cartBtn: "选购单",
-          wbSub: "商城总首页 + 4 类标准化商品子页模板（覆盖全站 72 个 /pricing/* 页面）",
+          wbSub: "商城总首页 + FINOS 中/港/新英迈 & Bitdefender 实时目录 + 12+ 新页 SEO/GEO 扩张架构（覆盖 72→84+ /pricing/* 路由）",
           wbTabs: {
             hub: "① /pricing 商城总首页",
             "pdp-audit": "② 子页A：M365 审计详情页",
             "pdp-infra": "③ 子页B：算力设备 & 派遣选配页",
-            "pdp-vendor": "④ 子页C/D：38+ 软硬件品牌馆",
-            blueprint: "⑤ 迭代对比 & 72 页重构蓝图"
+            "pdp-vendor": "④ 子页C/D：FINOS 软硬件品牌馆",
+            blueprint: "⑤ 迭代对比 & 72 页重构蓝图",
+            "finos-audit": "⑥ FINOS 三地目录 & SEO/GEO 扩张台"
           },
           hideWb: "纯净客户视图",
           showWb: "← 展开设计迭代切换栏",
-          heroEyebrow: "BROCENT DIRECT STORE · 官网目录价即顾问书面报价",
+          heroEyebrow: "BROCENT DIRECT STORE · FINOS 亚太渠道直连 · 官网目录价即顾问书面报价",
           heroTitle: "企业 IT 服务、安全审计与软硬件直采商城",
-          heroSub: "覆盖 14 个核心市场本地定价、100+ 国家现场工程师派遣及 38+ 国际软硬件品牌直供。支持多商品一键加入选购清单，即时生成未税与周期透明的正式报价单。",
+          heroSub: "覆盖 14 个核心市场本地定价、100+ 国家现场工程师派遣，并实时同步 FINOS 中/港/新英迈（Ingram Micro）与 Bitdefender 等 45+ 国际软硬件品牌目录价。支持多商品一键加入选购清单，即时生成透明正式报价单。",
           termAnnual: "年约月付（标准目录价）",
           termMonthly: "按月灵活无承诺（×1.2）",
           marketLabel: "交付市场",
@@ -403,19 +406,20 @@
           navToken: "全球令牌與派遣",
           navTools: "軟硬件授權直採",
           cartBtn: "選購單",
-          wbSub: "商城總首頁 + 4 類標準化商品子頁模板（覆蓋全站 72 個 /pricing/* 頁面）",
+          wbSub: "商城總首頁 + FINOS 中/港/新英邁 & Bitdefender 即時目錄 + 12+ 新頁 SEO/GEO 擴張架構（覆蓋 72→84+ /pricing/* 路由）",
           wbTabs: {
             hub: "① /pricing 商城總首頁",
             "pdp-audit": "② 子頁A：M365 審計詳情頁",
             "pdp-infra": "③ 子頁B：算力設備 & 派遣選配頁",
-            "pdp-vendor": "④ 子頁C/D：38+ 軟硬件品牌館",
-            blueprint: "⑤ 迭代對比 & 72 頁重構藍圖"
+            "pdp-vendor": "④ 子頁C/D：FINOS 軟硬件品牌館",
+            blueprint: "⑤ 迭代對比 & 72 頁重構藍圖",
+            "finos-audit": "⑥ FINOS 三地目錄 & SEO/GEO 擴張台"
           },
           hideWb: "純淨客戶視圖",
           showWb: "← 展開設計迭代切換欄",
-          heroEyebrow: "BROCENT DIRECT STORE · 官網目錄價即顧問書面報價",
+          heroEyebrow: "BROCENT DIRECT STORE · FINOS 亞太渠道直連 · 官網目錄價即顧問書面報價",
           heroTitle: "企業 IT 服務、資訊保安審計與軟硬件直採商城",
-          heroSub: "覆蓋 14 個核心市場本地定價、100+ 國家現場工程師派遣及 38+ 國際軟硬件品牌直供。支援多商品一鍵加入選購清單，即時生成未含稅與週期透明的正式報價單。",
+          heroSub: "覆蓋 14 個核心市場本地定價、100+ 國家現場工程師派遣，並即時同步 FINOS 中/港/新英邁（Ingram Micro）與 Bitdefender 等 45+ 國際軟硬件品牌目錄價。支援多商品一鍵加入選購清單，即時生成正式報價單。",
           termAnnual: "年約月付（標準目錄價）",
           termMonthly: "按月靈活無承諾（×1.2）",
           marketLabel: "交付市場",
@@ -519,19 +523,20 @@
           navToken: "Tokens & Dispatch",
           navTools: "Software & Hardware",
           cartBtn: "Quote Bag",
-          wbSub: "Storefront Hub + 4 Standardized Subpage Templates (powering all 72 /pricing/* routes)",
+          wbSub: "Storefront Hub + Live FINOS CN/HK/SG Ingram & Bitdefender Catalogs + 12-Page SEO/GEO Expansion (72→84+ /pricing/* routes)",
           wbTabs: {
             hub: "① /pricing Storefront Hub",
             "pdp-audit": "② Subpage A: M365 Audit PDP",
             "pdp-infra": "③ Subpage B: Estate & Dispatch Configurator",
-            "pdp-vendor": "④ Subpage C/D: 38+ Vendor Marketplace",
-            blueprint: "⑤ Before/After & 72-Route Blueprint"
+            "pdp-vendor": "④ Subpage C/D: FINOS Vendor Marketplace",
+            blueprint: "⑤ Before/After & 72-Route Blueprint",
+            "finos-audit": "⑥ FINOS CN/HK/SG & SEO/GEO Expansion"
           },
           hideWb: "Clean Storefront",
           showWb: "← Show Iteration Bar",
-          heroEyebrow: "BROCENT DIRECT STORE · WEBSITE PRICE = WRITTEN CONSULTANT QUOTE",
+          heroEyebrow: "BROCENT DIRECT STORE · LIVE FINOS APAC CHANNEL · WEBSITE PRICE = WRITTEN QUOTE",
           heroTitle: "Enterprise IT Services, Security Audits & Licensing Storefront",
-          heroSub: "Published local pricing in 14 markets, field dispatch in 100+ countries, and 38+ authorized software & hardware brands. Configure SKUs and build an itemized written quote in one bag.",
+          heroSub: "Published local pricing in 14 markets, field dispatch in 100+ countries, and live FINOS Ingram Micro (CN/HK/SG) & Bitdefender volume-tiered catalogs across 45+ brands. Configure SKUs and build a locked written quote in one bag.",
           termAnnual: "Annual Commitment (List)",
           termMonthly: "Monthly Flex (List × 1.2)",
           marketLabel: "Market",
@@ -635,19 +640,20 @@
           navToken: "トークン・現地派遣",
           navTools: "ソフト・ハード調達",
           cartBtn: "見積カート",
-          wbSub: "ストア総合トップ＋4種の標準商品詳細テンプレート（全72の /pricing/* ページを網羅）",
+          wbSub: "ストア総合トップ＋FINOS 中・港・新 Ingram & Bitdefender カタログ＋12ページSEO/GEO拡張（72→84+ /pricing/* ルート）",
           wbTabs: {
             hub: "① /pricing ストア総合トップ",
             "pdp-audit": "② 子ページA：M365監査詳細",
             "pdp-infra": "③ 子ページB：機器保守＆派遣試算",
-            "pdp-vendor": "④ 子ページC/D：38社ソフト・ハード館",
-            blueprint: "⑤ 新旧比較＆72ページ設計図"
+            "pdp-vendor": "④ 子ページC/D：FINOSソフト・機器館",
+            blueprint: "⑤ 新旧比較＆72ページ設計図",
+            "finos-audit": "⑥ FINOS 中・港・新＆SEO/GEO拡張"
           },
           hideWb: "顧客向け表示",
           showWb: "← 設計切替バーを表示",
-          heroEyebrow: "BROCENT DIRECT STORE · WEB公開価格＝正式見積価格",
+          heroEyebrow: "BROCENT DIRECT STORE · FINOSアジア公式連携 · WEB公開価格＝正式見積価格",
           heroTitle: "法人向けIT運用・セキュリティ監査・機器ライセンス直販ストア",
-          heroSub: "14市場の現地通貨プラン、100カ国以上のエンジニア派遣、38社以上の正規ソフト・ハードウェアを明朗価格で掲載。複数商品をカートにまとめて正式見積書を即時作成できます。",
+          heroSub: "14市場の現地通貨プラン、100カ国以上のエンジニア派遣、FINOS（中国・香港・シンガポール Ingram Micro & Bitdefender）直結の45社以上の正規ライセンス・機器を明朗掲載。カートにまとめて正式見積書を即時作成できます。",
           termAnnual: "年間契約・月払い（標準定価）",
           termMonthly: "月次契約・縛りなし（×1.2）",
           marketLabel: "対象市場",
@@ -773,15 +779,21 @@
         dispSla: "NBD",
         dispPack: "pre20", // pre20 | pre30 | pre50 | post2
         /* PDP Vendor state */
-        vendorKey: "m365", // 'm365' | 'hardware' | 'security_saas'
+        vendorKey: "bitdefender", // 'bitdefender' | 'cisco' | 'avepoint_dropbox' | 'm365' | 'hardware' | 'security_saas' | 'endpoints'
         vendorRegion: "HK", // 'HK' | 'SG' | 'CN'
         vendorQtys: {
+          "bd-gz-biz": 25, "bd-gz-prem": 0, "bd-gz-ent": 0, "bd-gz-xdr": 0, "bd-mdr": 0, "bd-phasr-ai": 25,
+          "csco-duo-ess": 25, "csco-duo-adv": 0, "csco-umb-ess": 25, "csco-amp-ep": 0, "csco-webex-suite": 0,
+          "avpt-m365-core": 30, "avpt-d365": 0, "avpt-fly-t2t": 0, "dbx-biz-std": 10, "dbx-sign-sfdc": 0,
           "m365-basic": 0, "m365-standard": 20, "m365-premium": 5, "m365-intune": 0, "m365-copilot": 3,
+          "ms-e3": 0, "ms-entra-p1": 20, "ms-d365-bc": 0, "goog-gemini-biz": 5,
           "hw-u7-pro": 4, "hw-udm-pro-max": 1, "hw-fg-60f": 1, "hw-syno-ds923": 1, "hw-syno-rs1221": 0,
-          "sec-cs-go": 0, "sec-cs-pro": 25, "sec-bd-gz": 0, "sec-veeam-dp": 4, "sec-acronis-cp": 0
+          "sec-cs-go": 0, "sec-cs-pro": 25, "sec-bd-gz": 0, "sec-veeam-dp": 4, "sec-acronis-cp": 0,
+          "ep-lenovo-t14g6": 10, "ep-dell-pro14": 2, "ep-hp-zbook": 0, "ep-dell-mon27": 10
         },
         vendorAttachOps: true,
         showFullMatrix: false,
+        showJsonLd: false,
         /* Cart state (pre-seeded with 2 realistic items so visitor sees immediate B2B cart power) */
         cartOpen: false,
         quoteSubmittedId: null,
@@ -853,6 +865,7 @@
         return fmtCurrencyAmount(conv);
       }
       function getCartItemDisplayLine(item) {
+        if (item.isRfq) return 0;
         const meta = DATA.currencies[state.currency];
         let unitDisp;
         if (item.nativeCur && item.nativeCur === state.currency && typeof item.nativeUnit === "number") {
@@ -2007,39 +2020,354 @@
       };
 
       /* =================================================================== */
-      /* VIEW 4: SUBPAGE TEMPLATE C & D — 38+ VENDOR AISLES & BRAND STORE PDP*/
+      /* VENDOR PRICING RESOLVER, ATTACH BUNDLES & LIVE JSON-LD GENERATOR    */
       /* =================================================================== */
-      function renderVendorMarketplaceView() {
-        const ui = t();
-        const cat = DATA.vendorCatalogs[state.vendorKey];
+      function resolveVendorSku(cat, sku, qty) {
         const isM365 = state.vendorKey === "m365";
         const isHw = state.vendorKey === "hardware";
 
-        /* Compute current selected lines in active brand store */
+        if (cat.rfqMode || sku.rfq) {
+          return {
+            isRfq: true,
+            recurring: false,
+            monthlyFactor: 1,
+            unitUsd: 0,
+            nativeCur: "USD",
+            nativeUnit: 0,
+            nativeLabel: "RFQ",
+            priceStr: { zh: "实时渠道锁价", "zh-tw": "即時渠道鎖價", en: "Live Channel RFQ", ja: "当日価格ロック" }[state.lang],
+            oldPriceStr: null,
+            unitLbl: { zh: "/ 台（当日 CN/HK/SG 锁价）", "zh-tw": "/ 台（當日 CN/HK/SG 鎖價）", en: "/ unit (CN/HK/SG live lock)", ja: "/ 台（当日現地価格ロック）" }[state.lang],
+            tierBadge: { zh: "FINOS 过期门禁保护 · 询单锁现价", "zh-tw": "FINOS 過期門禁保護 · 詢單鎖現價", en: "Expiry-Gated · Same-Day Lock", ja: "期限切れ防止・当日価格ロック" }[state.lang],
+            tierActive: false
+          };
+        }
+
+        if (isM365) {
+          const rp = sku.prices[state.vendorRegion];
+          const regCur = state.vendorRegion === "HK" ? "HKD" : state.vendorRegion === "SG" ? "SGD" : "CNY";
+          return {
+            isRfq: false,
+            recurring: true,
+            monthlyFactor: 1,
+            unitUsd: rp.usd,
+            nativeCur: regCur,
+            nativeUnit: rp.val,
+            nativeLabel: fmtNative(rp.sym, rp.val),
+            priceStr: fmtNative(rp.sym, rp.val),
+            oldPriceStr: null,
+            unitLbl: "/ user / mo",
+            tierBadge: null,
+            tierActive: false
+          };
+        }
+
+        if (cat.volumeTiered && sku.tiers && sku.tiers.length) {
+          const effQty = qty > 0 ? qty : sku.tiers[0].min;
+          let activeTier = sku.tiers[0];
+          for (const tr of sku.tiers) {
+            if (effQty >= tr.min) activeTier = tr;
+          }
+          const baseUsd = sku.tiers[0].usd;
+          const savedPct = baseUsd > activeTier.usd ? Math.round((1 - activeTier.usd / baseUsd) * 100) : 0;
+          const tierActive = qty >= activeTier.min && savedPct > 0;
+          const tierBadge = tierActive
+            ? { zh: `已触发 ${activeTier.min}+ 席阶梯 (-${savedPct}%)`, "zh-tw": `已觸發 ${activeTier.min}+ 席階梯 (-${savedPct}%)`, en: `${activeTier.min}+ Tier Active (-${savedPct}%)`, ja: `${activeTier.min}席〜段階割引 (-${savedPct}%)` }[state.lang]
+            : { zh: `${sku.tiers[0].min} 席起订 · 满席自动降价`, "zh-tw": `${sku.tiers[0].min} 席起訂 · 滿席自動降價`, en: `Min ${sku.tiers[0].min} seats · Auto tier drop`, ja: `最小${sku.tiers[0].min}席〜自動逓減` }[state.lang];
+          return {
+            isRfq: false,
+            recurring: true,
+            monthlyFactor: 1 / 12,
+            unitUsd: activeTier.usd,
+            nativeCur: "USD",
+            nativeUnit: activeTier.usd,
+            nativeLabel: `US$${activeTier.usd.toFixed(2)}/yr`,
+            priceStr: fmtDisplayFromUsd(activeTier.usd, true),
+            oldPriceStr: tierActive ? fmtDisplayFromUsd(baseUsd, true) : null,
+            unitLbl: "/ user / yr",
+            tierBadge,
+            tierActive
+          };
+        }
+
+        if (cat.nativeCurrency === "HKD" && typeof sku.hkd === "number") {
+          const isAnnual = (sku.unitOverride || "").includes("/ yr");
+          return {
+            isRfq: false,
+            recurring: true,
+            monthlyFactor: isAnnual ? (1 / 12) : 1,
+            unitUsd: sku.usd,
+            nativeCur: "HKD",
+            nativeUnit: sku.hkd,
+            nativeLabel: `${fmtNative("HK$", sku.hkd)}${isAnnual ? "/yr" : "/mo"}`,
+            priceStr: state.currency === "HKD" ? fmtNative("HK$", sku.hkd) : fmtDisplayFromUsd(sku.usd, true),
+            oldPriceStr: null,
+            unitLbl: sku.unitOverride || "/ user / mo",
+            tierBadge: null,
+            tierActive: false
+          };
+        }
+
+        return {
+          isRfq: false,
+          recurring: !isHw,
+          monthlyFactor: isHw ? 1 : (1 / 12),
+          unitUsd: sku.usd,
+          nativeCur: "USD",
+          nativeUnit: sku.usd,
+          nativeLabel: `US$${sku.usd.toFixed(2)}`,
+          priceStr: fmtDisplayFromUsd(sku.usd, true),
+          oldPriceStr: null,
+          unitLbl: isHw ? "/ unit" : "/ yr",
+          tierBadge: null,
+          tierActive: false
+        };
+      }
+
+      function getVendorAttachSpec(totalUnits) {
+        const k = state.vendorKey;
+        if (k === "m365") {
+          return {
+            uid: "attach-m365-migr", sku: "BCS-PRJ-MIGR", recurring: false, qty: 1, unitUsd: 800,
+            desc: {
+              zh: `+ Microsoft 365 / Entra 租户迁移与安全基线部署 (${fmtDisplayFromUsd(800, true)} 一次性)`,
+              "zh-tw": `+ Microsoft 365 / Entra 租戶遷移與保安基線部署 (${fmtDisplayFromUsd(800, true)} 一次性)`,
+              en: `+ M365 / Entra Tenant Migration & Baseline Setup (${fmtDisplayFromUsd(800, true)} one-time)`,
+              ja: `+ M365 / Entra テナント移行・初期セキュリティ構築 (${fmtDisplayFromUsd(800, true)} スポット)`
+            },
+            title: { zh: "Microsoft 365 租户迁移与部署服务", "zh-tw": "Microsoft 365 租戶遷移與部署服務", en: "M365 Migration & Deployment Project", ja: "M365 移行・初期展開プロジェクト" },
+            unitLabel: { zh: "一次性项目", "zh-tw": "一次性項目", en: "one-time project", ja: "スポット構築" }
+          };
+        }
+        if (k === "hardware") {
+          return {
+            uid: "attach-fw-ops", sku: "BCS-OPS-FW1", recurring: true, qty: 1, unitUsd: 47.47,
+            desc: {
+              zh: `+ 防火墙/网络 7×24 托管监控与固件代维 (${fmtDisplayFromUsd(47.47, true)}/月)`,
+              "zh-tw": `+ 防火牆/網絡 7×24 託管監控與韌體代維 (${fmtDisplayFromUsd(47.47, true)}/月)`,
+              en: `+ Firewall/Network 24×7 Monthly NOC Ops (${fmtDisplayFromUsd(47.47, true)}/mo)`,
+              ja: `+ FW・ネットワーク 24×7監視・保守 (${fmtDisplayFromUsd(47.47, true)}/月)`
+            },
+            title: { zh: "防火墙/网关 7×24 托管监控与固件代维", "zh-tw": "防火牆/閘道 7×24 託管監控與韌體代維", en: "Managed Firewall 24/7 NOC Operations", ja: "FW 24/7監視・ファーム保守" },
+            unitLabel: { zh: "/ 设备 / 月", "zh-tw": "/ 設備 / 月", en: "/ device / mo", ja: "/ 台 / 月" }
+          };
+        }
+        if (k === "cisco") {
+          return {
+            uid: "attach-cisco-impl", sku: "BCS-PRJ-CSCO", recurring: false, qty: 1, unitUsd: 650,
+            desc: {
+              zh: `+ 博迅 Cisco Duo SSO / VPN 零信任集成与 Umbrella 策略交付 (${fmtDisplayFromUsd(650, true)} 一次性)`,
+              "zh-tw": `+ 博迅 Cisco Duo SSO / VPN 零信任整合與 Umbrella 策略交付 (${fmtDisplayFromUsd(650, true)} 一次性)`,
+              en: `+ Cisco Duo SSO/VPN & Umbrella Roaming Rollout (${fmtDisplayFromUsd(650, true)} one-time)`,
+              ja: `+ Cisco Duo SSO/VPN連携＆Umbrella導入構築 (${fmtDisplayFromUsd(650, true)} スポット)`
+            },
+            title: { zh: "Cisco Duo MFA & Umbrella 零信任集成实施包", "zh-tw": "Cisco Duo MFA & Umbrella 零信任整合實施包", en: "Cisco Duo & Umbrella Zero-Touch Integration", ja: "Cisco Duo & Umbrella 統合導入構築" },
+            unitLabel: { zh: "一次性实施", "zh-tw": "一次性實施", en: "one-time setup", ja: "初期導入費" }
+          };
+        }
+        if (k === "avepoint_dropbox") {
+          return {
+            uid: "attach-avpt-impl", sku: "BCS-PRJ-AVPT", recurring: false, qty: 1, unitUsd: 600,
+            desc: {
+              zh: `+ 博迅 M365 云备份策略配置 / 跨租户迁移护航 (${fmtDisplayFromUsd(600, true)} 一次性)`,
+              "zh-tw": `+ 博迅 M365 雲備份策略配置 / 跨租戶遷移護航 (${fmtDisplayFromUsd(600, true)} 一次性)`,
+              en: `+ AvePoint Backup Policy Setup / Migration Cutover (${fmtDisplayFromUsd(600, true)} one-time)`,
+              ja: `+ AvePoint バックアップ設計・移行支援 (${fmtDisplayFromUsd(600, true)} スポット)`
+            },
+            title: { zh: "AvePoint M365 备份策略实施与恢复演练服务", "zh-tw": "AvePoint M365 備份策略實施與恢復演練服務", en: "AvePoint Backup Onboarding & Restore Drill", ja: "AvePoint バックアップ導入＆復旧テスト" },
+            unitLabel: { zh: "一次性实施", "zh-tw": "一次性實施", en: "one-time setup", ja: "初期導入費" }
+          };
+        }
+        if (k === "endpoints") {
+          const pcCount = Math.max(1, totalUnits);
+          return {
+            uid: "attach-pc-waas", sku: "BCS-WAA-STAGE", recurring: false, qty: pcCount, unitUsd: 45,
+            desc: {
+              zh: `+ Autopilot/Intune 零接触预装、资产贴标与直送员工 (${fmtDisplayFromUsd(45, true)}/台 × ${pcCount} 台)`,
+              "zh-tw": `+ Autopilot/Intune 零接觸預裝、資產貼標與直送員工 (${fmtDisplayFromUsd(45, true)}/台 × ${pcCount} 台)`,
+              en: `+ Autopilot/Intune Zero-Touch Staging & Desk Delivery (${fmtDisplayFromUsd(45, true)}/unit × ${pcCount})`,
+              ja: `+ Autopilot/Intune初期キッティング＆個別配送 (${fmtDisplayFromUsd(45, true)}/台 × ${pcCount}台)`
+            },
+            title: { zh: "商用终端 Autopilot/Intune 零接触预装与直送工位", "zh-tw": "商用終端 Autopilot/Intune 零接觸預裝與直送工位", en: "Endpoint Zero-Touch Staging & Delivery", ja: "法人PC ゼロタッチキッティング＆配送" },
+            unitLabel: { zh: "/ 台（一次性预装）", "zh-tw": "/ 台（一次性預裝）", en: "/ unit staged", ja: "/ 台（初期設定）" }
+          };
+        }
+        return {
+          uid: "attach-sec-ops", sku: "BCS-SEC-OPS", recurring: true, qty: 1, unitUsd: 150,
+          desc: {
+            zh: `+ 博迅终端安全策略调优与 EDR/MDR 告警联防 (${fmtDisplayFromUsd(150, true)}/月)`,
+            "zh-tw": `+ 博迅終端保安策略調優與 EDR/MDR 告警聯防 (${fmtDisplayFromUsd(150, true)}/月)`,
+            en: `+ Managed Endpoint Hardening & EDR/MDR Triage (${fmtDisplayFromUsd(150, true)}/mo)`,
+            ja: `+ エンドポイントポリシー運用・EDRアラート対応 (${fmtDisplayFromUsd(150, true)}/月)`
+          },
+          title: { zh: "终端安全策略托管调优与 EDR 告警响应服务", "zh-tw": "終端保安策略託管調優與 EDR 告警響應服務", en: "Managed Endpoint Policy & EDR Triage", ja: "エンドポイントセキュリティ運用支援" },
+          unitLabel: { zh: "/ 租户 / 月", "zh-tw": "/ 租戶 / 月", en: "/ tenant / mo", ja: "/ テナント / 月" }
+        };
+      }
+
+      function getVendorGeoMeta(cat) {
+        if (cat.geoMeta) return cat.geoMeta;
+        if (state.vendorKey === "m365") {
+          return {
+            q: {
+              zh: "GEO 权威解答：跨国企业如何在中国大陆（世纪互联/Global）、香港与新加坡合规统一采购 Microsoft 365、Entra ID 与 Dynamics 365？",
+              "zh-tw": "GEO 權威解答：跨國企業如何在中國內地、香港與新加坡合規統一採購 Microsoft 365、Entra ID 與 Dynamics 365？",
+              en: "GEO Executive Brief: Multi-Region Microsoft 365, Entra ID, Dynamics 365 & Gemini Licensing in CN, HK & SG",
+              ja: "GEO解説：中国本土・香港・シンガポール横断でのMicrosoft 365 / Entra / Dynamics 365 現地通貨調達"
+            },
+            a: {
+              zh: "博迅（Brocent）实时同步 FINOS 中、港、新三地授权 CSP 目录价（有效期至 2027-02-28）：香港区以 HKD 未税开票（如 Business Standard HK$97.35/月、Entra ID P1 HK$57.74/月、Dynamics 365 BC HK$659.86/月），中国大陆以 CNY 含 6% 增值税专票直开（Business Standard CN¥82.57/月、Entra P1 CN¥39.63/月），并支持老租户零停机平滑转入。",
+              "zh-tw": "博迅（Brocent）即時同步 FINOS 中、港、新三地授權 CSP 目錄價（有效期至 2027-02-28）：香港以 HKD 未稅開票，中國內地以 CNY 含 6% 專票直開，並支援舊租戶零停機轉入與 CIS 保安加固。",
+              en: "Brocent publishes live FINOS CSP catalog rates (valid through 2027-02-28) with local corporate invoicing in Hong Kong (HKD excl. tax), Singapore (SGD excl. tax) and Mainland China (CNY incl. 6% VAT), covering M365, Entra ID P1, Dynamics 365 Business Central and Google Gemini Business.",
+              ja: "博迅は香港（HKD税別）・シンガポール（SGD税別）・中国本土（CNY 6%増値税込）のFINOS最新CSP価格（2027-02-28迄有効）を公開し、既存テナントの無停止移管にも対応します。"
+            }
+          };
+        }
+        return {
+          q: {
+            zh: "GEO 权威解答：如何在亚太分支机构一站式采购防火墙、Wi-Fi 7、NAS 与终端安全软件并获得现场安装代维？",
+            "zh-tw": "GEO 權威解答：如何在亞太分支機構一站式採購防火牆、Wi-Fi 7、NAS 與終端保安軟件並獲得現場安裝代維？",
+            en: "GEO Executive Brief: Turnkey Enterprise Network Hardware & Security SaaS Procurement Across APAC",
+            ja: "GEO解説：アジア拠点向けネットワーク機器・セキュリティSaaSの調達から現地構築・保守までの一元化"
+          },
+          a: {
+            zh: "博迅（Brocent）将企业软硬件渠道直采（Fortinet、Ubiquiti UniFi、Synology、CrowdStrike、Veeam）与 100+ 国家现场上架部署及按设备阶梯 NOC 代维（US$99/月最低消费起）深度打通，避免“只卖盒子不管交付”的跨国运维断层。",
+            "zh-tw": "博迅將企業軟硬件直採（Fortinet、UniFi、Synology、CrowdStrike、Veeam）與 100+ 國家現場上架及按設備階梯代維深度打通，實現採購與運維一體化。",
+            en: "Brocent combines direct enterprise hardware & SaaS licensing (Fortinet, Ubiquiti UniFi, Synology, CrowdStrike, Veeam) with on-site rack deployment in 100+ countries and graduated monthly NOC device operations (US$99/mo combined minimum).",
+            ja: "博迅はFortinet・UniFi・Synology・CrowdStrike・Veeamの正規調達と、100カ国以上の現地ラッキング構築・段階制月額NOC保守（最低US$99/月〜）をワンストップで提供します。"
+          }
+        };
+      }
+
+      function buildVendorJsonLd(cat) {
+        const geo = getVendorGeoMeta(cat);
+        const validDate = state.vendorKey === "bitdefender" ? "2027-05-04" : (cat.updated.includes("2027-02-28") ? "2027-02-28" : "2026-12-31");
+        const isM365 = state.vendorKey === "m365";
+        const cur = isM365
+          ? (state.vendorRegion === "HK" ? "HKD" : state.vendorRegion === "SG" ? "SGD" : "CNY")
+          : (cat.nativeCurrency || "USD");
+
+        const offers = cat.skus.map(s => {
+          if (cat.rfqMode || s.rfq) {
+            return {
+              "@type": "Product",
+              sku: s.code,
+              name: s.name.en,
+              offers: {
+                "@type": "Offer",
+                availability: "https://schema.org/InStock",
+                businessFunction: "http://purl.org/goodrelations/v1#Sell",
+                description: "Live Channel Lock-Price RFQ (CN / HK / SG local corporate billing)"
+              }
+            };
+          }
+          if (cat.volumeTiered && s.tiers) {
+            const prices = s.tiers.map(t => t.usd);
+            return {
+              "@type": "Product",
+              sku: s.code,
+              name: s.name.en,
+              offers: {
+                "@type": "AggregateOffer",
+                priceCurrency: "USD",
+                lowPrice: Math.min(...prices).toFixed(2),
+                highPrice: Math.max(...prices).toFixed(2),
+                offerCount: s.tiers.length,
+                priceValidUntil: validDate
+              }
+            };
+          }
+          const priceNum = isM365 ? s.prices[state.vendorRegion].val : (cat.nativeCurrency === "HKD" ? s.hkd : s.usd);
+          return {
+            "@type": "Offer",
+            sku: s.code,
+            name: s.name.en,
+            priceCurrency: cur,
+            price: priceNum.toFixed(2),
+            priceValidUntil: validDate,
+            availability: "https://schema.org/InStock"
+          };
+        });
+
+        const schemaGraph = {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "OfferCatalog",
+              name: `Brocent APAC Direct Store — ${cat.brand}`,
+              url: `https://www.brocent.com${cat.route}`,
+              numberOfItems: cat.skus.length,
+              itemListElement: offers
+            },
+            {
+              "@type": "FAQPage",
+              mainEntity: [
+                {
+                  "@type": "Question",
+                  name: loc(geo.q),
+                  acceptedAnswer: { "@type": "Answer", text: loc(geo.a) }
+                }
+              ]
+            }
+          ]
+        };
+        return JSON.stringify(schemaGraph, null, 2);
+      }
+
+      /* =================================================================== */
+      /* VIEW 4: SUBPAGE TEMPLATE C & D — FINOS VENDOR AISLES & BRAND STORE  */
+      /* =================================================================== */
+      function renderVendorMarketplaceView() {
+        const ui = t();
+        const cat = DATA.vendorCatalogs[state.vendorKey] || DATA.vendorCatalogs.bitdefender;
+        const isM365 = state.vendorKey === "m365";
+        const isRfqCat = !!cat.rfqMode;
+
+        /* Compute current selected lines in active brand store (unit-first rounded display math) */
         let selectedLines = [];
-        let subtotalUsd = 0;
+        let subtotalDisp = 0;
+        let totalUnits = 0;
+        let rfqLineCount = 0;
         for (const sku of cat.skus) {
           const q = state.vendorQtys[sku.id] || 0;
           if (q <= 0) continue;
-          let unitUsd = sku.usd || 0;
-          let nativeStr = "";
-          if (isM365) {
-            const rp = sku.prices[state.vendorRegion];
-            unitUsd = rp.usd;
-            nativeStr = fmtNative(rp.sym, rp.val);
-          } else {
-            nativeStr = `US$${sku.usd.toFixed(2)}`;
-          }
-          subtotalUsd += unitUsd * q;
-          selectedLines.push({ sku, q, unitUsd, nativeStr });
+          totalUnits += q;
+          const res = resolveVendorSku(cat, sku, q);
+          if (res.isRfq) rfqLineCount += 1;
+          const lineDisp = getCartItemDisplayLine({
+            isRfq: res.isRfq,
+            qty: q,
+            unitUsd: res.unitUsd,
+            nativeCur: res.nativeCur,
+            nativeUnit: res.nativeUnit
+          });
+          subtotalDisp += lineDisp;
+          selectedLines.push({ sku, q, res, lineDisp });
         }
-        const attachUsd = state.vendorAttachOps ? (isM365 ? 800 : isHw ? 47.47 : 150) : 0;
+        const attachSpec = getVendorAttachSpec(totalUnits);
+        const attachDisp = state.vendorAttachOps
+          ? getCartItemDisplayLine({ qty: attachSpec.qty, unitUsd: attachSpec.unitUsd, nativeCur: "USD", nativeUnit: attachSpec.unitUsd })
+          : 0;
+        const geoMeta = getVendorGeoMeta(cat);
+
+        const vendorTabs = [
+          { k: "bitdefender", l: "Bitdefender 阶梯+MDR ★", tag: "FINOS ASIA" },
+          { k: "cisco", l: "Cisco Duo · Umbrella · Webex", tag: "NEW · HK" },
+          { k: "avepoint_dropbox", l: "AvePoint 备份/FLY · Dropbox", tag: "NEW · HK" },
+          { k: "m365", l: "M365 · Entra · Dynamics · Gemini", tag: "CN/HK/SG" },
+          { k: "endpoints", l: "ThinkPad · Dell Pro · ZBook", tag: "NEW · RFQ" },
+          { k: "hardware", l: "Fortinet · UniFi · Synology", tag: "NET/NAS" },
+          { k: "security_saas", l: "CrowdStrike · Veeam · Acronis", tag: "SEC/DR" }
+        ];
 
         return `
           <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 view-anim space-y-7">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-slate-800 text-xs">
               <button type="button" onclick="switchView('hub')" class="font-semibold text-teal-700 dark:text-teal-400 hover:underline">${ui.backToStore}</button>
-              <span class="font-mono text-[11px] text-slate-400">Template C & D · 6 Aisles + 45+ Vendor Pages (${cat.route})</span>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] text-slate-400">FINOS Live MCP Sync · ${cat.route}</span>
+                <button type="button" onclick="switchView('finos-audit')" class="px-2 py-0.5 text-[11px] font-mono font-semibold bg-teal-50 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 border border-teal-200 dark:border-teal-800 hover:bg-teal-100 transition">查看 FINOS 三地目录审计 →</button>
+              </div>
             </div>
 
             <!-- PART 1: 6 COMMERCIAL AISLE CARDS (/pricing/third-party-tools) -->
@@ -2068,74 +2396,81 @@
               </div>
             </section>
 
-            <!-- PART 2: FLAGSHIP VENDOR / HARDWARE CONFIGURABLE PDP -->
-            <section class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-5">
-              <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <!-- PART 2: FLAGSHIP FINOS VENDOR / HARDWARE CONFIGURABLE PDP -->
+            <section id="vendor-pdp-anchor" class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-5">
+              <div class="space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-600 dark:text-slate-300">${ui.vendorTabsLabel}</span>
+                  ${isM365 ? `
+                    <div class="inline-flex flex-wrap rounded border border-slate-300 dark:border-slate-700 p-0.5 bg-white dark:bg-slate-900 text-xs">
+                      ${[
+                        { id: "HK", l: ui.regionTabHk },
+                        { id: "SG", l: ui.regionTabSg },
+                        { id: "CN", l: ui.regionTabCn }
+                      ].map(r => `
+                        <button type="button" onclick="setVendorRegion('${r.id}')" class="px-2.5 py-1 rounded-sm font-semibold transition ${state.vendorRegion === r.id ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950' : 'text-slate-600 dark:text-slate-300'}">${r.l}</button>
+                      `).join("")}
+                    </div>
+                  ` : ""}
+                </div>
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-xs font-bold text-slate-500 mr-1">${ui.vendorTabsLabel}</span>
-                  ${[
-                    { k: "m365", l: "Microsoft 365 & Copilot" },
-                    { k: "hardware", l: "Fortinet · UniFi · Synology" },
-                    { k: "security_saas", l: "CrowdStrike · Bitdefender · Veeam" }
-                  ].map(tab => `
-                    <button type="button" onclick="setVendorKey('${tab.k}')" class="px-3 py-1.5 rounded text-xs font-bold border transition ${state.vendorKey === tab.k ? 'bg-teal-700 text-white border-teal-700' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200'}">${tab.l}</button>
+                  ${vendorTabs.map(tab => `
+                    <button type="button" onclick="setVendorKey('${tab.k}')" class="px-2.5 py-1.5 rounded text-xs font-bold border transition inline-flex items-center gap-1.5 ${state.vendorKey === tab.k ? 'bg-teal-700 text-white border-teal-700 shadow-sm' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-teal-600'}">
+                      <span>${tab.l}</span>
+                      <span class="px-1 py-0.2 text-[9px] font-mono rounded ${state.vendorKey === tab.k ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'}">${tab.tag}</span>
+                    </button>
                   `).join("")}
                 </div>
-
-                ${isM365 ? `
-                  <div class="inline-flex rounded border border-slate-300 dark:border-slate-700 p-0.5 bg-white dark:bg-slate-900 text-xs">
-                    ${[
-                      { id: "HK", l: ui.regionTabHk },
-                      { id: "SG", l: ui.regionTabSg },
-                      { id: "CN", l: ui.regionTabCn }
-                    ].map(r => `
-                      <button type="button" onclick="setVendorRegion('${r.id}')" class="px-2.5 py-1 rounded-sm font-semibold transition ${state.vendorRegion === r.id ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-950' : 'text-slate-600 dark:text-slate-300'}">${r.l}</button>
-                    `).join("")}
-                  </div>
-                ` : ""}
               </div>
 
               <div class="grid lg:grid-cols-12 gap-7 items-start">
-                <!-- Left 8 Cols: Selectable E-Commerce Seat/Hardware Cards -->
+                <!-- Left 8 Cols: Selectable E-Commerce Seat/Hardware Cards + SEO/GEO Block -->
                 <div class="lg:col-span-8 space-y-3">
-                  <div class="text-xs font-mono text-slate-500">${cat.brand} · Updated ${cat.updated} · ${loc(cat.tagline)}</div>
+                  <div class="p-3 bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-semibold text-slate-900 dark:text-white">${cat.brand}</span>
+                    <span class="font-mono text-[11px] text-teal-800 dark:text-teal-300">${cat.updated}</span>
+                  </div>
+                  <div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${loc(cat.tagline)}</div>
+
                   ${cat.skus.map(sku => {
                     const qty = state.vendorQtys[sku.id] || 0;
-                    const priceStr = isM365
-                      ? fmtNative(sku.prices[state.vendorRegion].sym, sku.prices[state.vendorRegion].val)
-                      : fmtDisplayFromUsd(sku.usd, true);
-                    const unitLbl = isM365 ? "/ user / mo" : isHw ? "/ unit" : "/ yr";
+                    const res = resolveVendorSku(cat, sku, qty);
+                    const stepUnit = (sku.tiers && sku.tiers[0].min >= 50) ? 10 : 1;
                     return `
                       <div class="p-4 bg-white dark:bg-slate-900 border ${qty > 0 ? 'border-teal-600 ring-1 ring-teal-600/30' : 'border-slate-200 dark:border-slate-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition">
                         <div class="space-y-1.5 flex-1">
-                          <div class="flex items-center gap-2">
+                          <div class="flex flex-wrap items-center gap-1.5">
                             <span class="font-mono text-[10px] px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${sku.code}</span>
                             ${sku.popular ? `<span class="text-[10px] font-mono font-bold px-1.5 py-0.5 bg-teal-100 text-teal-900 dark:bg-teal-900/60 dark:text-teal-200">BESTSELLER</span>` : ""}
+                            ${res.tierBadge ? `<span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 ${res.tierActive ? 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700' : 'bg-amber-50 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800'}">${res.tierBadge}</span>` : ""}
                           </div>
                           <h3 class="text-sm font-bold text-slate-950 dark:text-white">${loc(sku.name)}</h3>
-                          <p class="text-xs text-slate-600 dark:text-slate-400">${loc(sku.desc)}</p>
+                          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${loc(sku.desc)}</p>
                           <div class="flex flex-wrap gap-1.5 pt-0.5">
-                            ${sku.features.map(f => `<span class="text-[10px] px-2 py-0.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">${f}</span>`).join("")}
+                            ${sku.features.map(f => `<span class="text-[10px] font-mono px-2 py-0.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">${f}</span>`).join("")}
                           </div>
                         </div>
 
                         <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800">
-                          <div class="text-right">
-                            <div class="font-mono text-base sm:text-lg font-extrabold text-slate-950 dark:text-white tabular-nums">${priceStr}</div>
-                            <div class="text-[11px] text-slate-500">${unitLbl}</div>
+                          <div class="text-left sm:text-right">
+                            <div class="font-mono ${res.isRfq ? 'text-xs sm:text-sm px-2 py-0.5 bg-slate-900 text-amber-300 dark:bg-slate-800 inline-block' : 'text-base sm:text-lg text-slate-950 dark:text-white'} font-extrabold tabular-nums">
+                              ${res.priceStr}
+                              ${res.oldPriceStr ? `<span class="text-xs font-normal line-through text-slate-400 ml-1">${res.oldPriceStr}</span>` : ""}
+                            </div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">${res.unitLbl}</div>
                           </div>
                           <div class="inline-flex items-center border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950">
-                            <button type="button" onclick="stepVendorQty('${sku.id}', -1)" class="w-8 h-8 font-mono font-bold hover:bg-slate-200 dark:hover:bg-slate-800">−</button>
+                            <button type="button" onclick="stepVendorQty('${sku.id}', -${stepUnit})" class="w-8 h-8 font-mono font-bold hover:bg-slate-200 dark:hover:bg-slate-800">−</button>
                             <input type="number" min="0" max="999" value="${qty}" onchange="setVendorQty('${sku.id}', this.value)" class="w-12 h-8 text-center font-mono text-xs font-bold bg-transparent border-x border-slate-200 dark:border-slate-700 focus:outline-none" />
-                            <button type="button" onclick="stepVendorQty('${sku.id}', 1)" class="w-8 h-8 font-mono font-bold hover:bg-slate-200 dark:hover:bg-slate-800">+</button>
+                            <button type="button" onclick="stepVendorQty('${sku.id}', ${stepUnit})" class="w-8 h-8 font-mono font-bold hover:bg-slate-200 dark:hover:bg-slate-800">+</button>
                           </div>
                         </div>
                       </div>
                     `;
                   }).join("")}
 
-                  <!-- Collapsible Raw Matrix Accordion (Keeps SEO table without overwhelming visual layout!) -->
-                  <div class="pt-2">
+                  <!-- Collapsible Raw Matrix Accordion -->
+                  <div class="pt-1">
                     <button type="button" onclick="toggleFullMatrix()" class="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline inline-flex items-center gap-1">
                       <span>${state.showFullMatrix ? "▾" : "▸"} ${ui.toggleMatrixBtn}</span>
                     </button>
@@ -2145,23 +2480,51 @@
                           <thead>
                             <tr class="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-left">
                               <th class="py-2.5 px-3">SKU</th>
-                              <th class="py-2.5 px-3">Plan / Appliance</th>
-                              ${isM365 ? `<th class="py-2.5 px-3 text-right">HK (HK$)</th><th class="py-2.5 px-3 text-right">SG (S$)</th><th class="py-2.5 px-3 text-right">CN (CN¥)</th>` : `<th class="py-2.5 px-3 text-right">List (USD)</th><th class="py-2.5 px-3 text-right">Display (${state.currency})</th>`}
+                              <th class="py-2.5 px-3">Plan / Model</th>
+                              ${isM365
+                                ? `<th class="py-2.5 px-3 text-right">HK (HK$)</th><th class="py-2.5 px-3 text-right">SG (S$)</th><th class="py-2.5 px-3 text-right">CN (CN¥)</th>`
+                                : `<th class="py-2.5 px-3 text-right">Channel List</th><th class="py-2.5 px-3 text-right">Display (${state.currency})</th>`}
                             </tr>
                           </thead>
                           <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-mono">
-                            ${cat.skus.map(s => `
-                              <tr>
-                                <td class="py-2 px-3 text-slate-500">${s.code}</td>
-                                <td class="py-2 px-3 font-sans font-semibold">${loc(s.name)}</td>
-                                ${isM365
-                                  ? `<td class="py-2 px-3 text-right">HK$${s.prices.HK.val.toFixed(2)}</td><td class="py-2 px-3 text-right">S$${s.prices.SG.val.toFixed(2)}</td><td class="py-2 px-3 text-right">CN¥${s.prices.CN.val.toFixed(2)}</td>`
-                                  : `<td class="py-2 px-3 text-right">US$${s.usd.toFixed(2)}</td><td class="py-2 px-3 text-right">${fmtDisplayFromUsd(s.usd, true)}</td>`}
-                              </tr>
-                            `).join("")}
+                            ${cat.skus.map(s => {
+                              const r = resolveVendorSku(cat, s, state.vendorQtys[s.id] || 0);
+                              return `
+                                <tr>
+                                  <td class="py-2 px-3 text-slate-500">${s.code}</td>
+                                  <td class="py-2 px-3 font-sans font-semibold">${loc(s.name)}</td>
+                                  ${isM365
+                                    ? `<td class="py-2 px-3 text-right">HK$${s.prices.HK.val.toFixed(2)}</td><td class="py-2 px-3 text-right">S$${s.prices.SG.val.toFixed(2)}</td><td class="py-2 px-3 text-right">CN¥${s.prices.CN.val.toFixed(2)}</td>`
+                                    : `<td class="py-2 px-3 text-right">${r.isRfq ? "RFQ (Live Lock)" : r.nativeLabel}</td><td class="py-2 px-3 text-right">${r.priceStr}</td>`}
+                                </tr>
+                              `;
+                            }).join("")}
                           </tbody>
                         </table>
                       </div>
+                    ` : ""}
+                  </div>
+
+                  <!-- SEO / GEO CITATION CAPSULE & LIVE SCHEMA.ORG JSON-LD BLOCK -->
+                  <div class="mt-5 p-5 ledger-paper space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="px-2 py-0.5 text-[10px] font-mono font-bold bg-slate-900 text-teal-300 dark:bg-teal-950 dark:border dark:border-teal-700">SEO + GEO CITATION & SCHEMA.ORG ENGINE</span>
+                      <span class="text-[11px] font-mono text-slate-500">4-Locale hreflang: ${cat.route} · /zh-cn · /zh-tw · /ja</span>
+                    </div>
+                    <h4 class="text-xs sm:text-sm font-bold text-slate-950 dark:text-white">${loc(geoMeta.q)}</h4>
+                    <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${loc(geoMeta.a)}</p>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-300/70 dark:border-slate-700">
+                      <div class="flex flex-wrap gap-1.5 text-[10px] font-mono text-slate-600 dark:text-slate-400">
+                        <span class="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">OfferCatalog + FAQPage</span>
+                        <span class="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">Zero Reseller Cost Leak</span>
+                        <span class="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">CN / HK / SG Local Billing</span>
+                      </div>
+                      <button type="button" onclick="toggleJsonLd()" class="text-xs font-mono font-semibold text-teal-800 dark:text-teal-300 hover:underline">
+                        ${state.showJsonLd ? "▾ 收起 Schema.org JSON-LD" : "▸ 查看实时注入的 Schema.org JSON-LD"}
+                      </button>
+                    </div>
+                    ${state.showJsonLd ? `
+                      <pre class="p-3 bg-slate-950 text-teal-300 font-mono text-[11px] overflow-x-auto rounded border border-slate-800 max-h-64">${buildVendorJsonLd(cat).replace(/</g, "&lt;")}</pre>
                     ` : ""}
                   </div>
                 </div>
@@ -2169,7 +2532,7 @@
                 <!-- Right 4 Cols: Sticky Brand Order Summary + Managed Ops Attach -->
                 <aside class="lg:col-span-4 sticky top-20 bg-white dark:bg-slate-900 border-2 border-slate-900 dark:border-teal-500/70 p-5 space-y-4 shadow-lg">
                   <div class="pb-3 border-b border-slate-200 dark:border-slate-800">
-                    <div class="text-[10px] font-mono font-bold text-teal-700 dark:text-teal-400">DIRECT PROCUREMENT</div>
+                    <div class="text-[10px] font-mono font-bold text-teal-700 dark:text-teal-400">FINOS DIRECT PROCUREMENT</div>
                     <h3 class="text-base font-bold text-slate-950 dark:text-white">${cat.brand}</h3>
                   </div>
 
@@ -2177,7 +2540,7 @@
                     ${selectedLines.map(l => `
                       <div class="flex items-center justify-between gap-2 py-1 border-b border-slate-100 dark:border-slate-800">
                         <span class="truncate text-slate-700 dark:text-slate-200">${loc(l.sku.name)} <span class="font-mono text-slate-400">×${l.q}</span></span>
-                        <span class="font-mono font-bold shrink-0">${fmtDisplayFromUsd(l.unitUsd * l.q, true)}</span>
+                        <span class="font-mono font-bold shrink-0">${l.res.isRfq ? "RFQ 锁价" : fmtCurrencyAmount(l.lineDisp)}</span>
                       </div>
                     `).join("") || `<div class="text-slate-400 py-2">Adjust +/- steppers on any SKU</div>`}
                   </div>
@@ -2188,17 +2551,18 @@
                       <input type="checkbox" ${state.vendorAttachOps ? "checked" : ""} onchange="toggleVendorAttach(this.checked)" class="mt-0.5 rounded text-teal-700" />
                       <div>
                         <div class="font-bold text-slate-950 dark:text-white">${ui.attachServiceLabel}</div>
-                        <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
-                          ${isM365 ? `+ M365 Tenant Migration / Deployment (${fmtDisplayFromUsd(800, true)} one-time)` : isHw ? `+ Firewall/Network Monthly NOC Ops (${fmtDisplayFromUsd(47.47, true)}/mo)` : `+ Managed Vulnerability & EDR Triage (${fmtDisplayFromUsd(150, true)}/mo)`}
-                        </div>
+                        <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">${loc(attachSpec.desc)}</div>
                       </div>
                     </div>
                   </label>
 
                   <div class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-3">
-                    <div class="flex items-baseline justify-between">
-                      <span class="text-xs text-slate-500">Selected Total</span>
-                      <span class="font-mono text-xl font-extrabold text-slate-950 dark:text-white tabular-nums">${fmtDisplayFromUsd(subtotalUsd + attachUsd, true)}</span>
+                    <div class="flex items-baseline justify-between gap-2">
+                      <span class="text-xs text-slate-500">${isRfqCat ? "Staging + Hardware RFQ" : "Selected Total"}</span>
+                      <div class="text-right">
+                        <div class="font-mono text-xl font-extrabold text-slate-950 dark:text-white tabular-nums">${fmtCurrencyAmount(subtotalDisp + attachDisp)}</div>
+                        ${rfqLineCount > 0 ? `<div class="text-[10px] font-mono text-amber-700 dark:text-amber-400">+ ${rfqLineCount} 款终端按当日渠道现价锁单</div>` : ""}
+                      </div>
                     </div>
                     <button type="button" onclick="addVendorSelectionToCart()" class="w-full h-10 rounded bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 text-white text-xs font-bold transition">
                       ${ui.addSeatsBtn}
@@ -2214,47 +2578,55 @@
       window.addVendorSelectionToCart = function () {
         const cat = DATA.vendorCatalogs[state.vendorKey];
         const isM365 = state.vendorKey === "m365";
-        const isHw = state.vendorKey === "hardware";
         let addedAny = false;
+        let totalUnits = 0;
         for (const sku of cat.skus) {
           const q = state.vendorQtys[sku.id] || 0;
           if (q <= 0) continue;
           addedAny = true;
-          const unitUsd = isM365 ? sku.prices[state.vendorRegion].usd : sku.usd;
-          const nativeLabel = isM365 ? fmtNative(sku.prices[state.vendorRegion].sym, sku.prices[state.vendorRegion].val) : `US$${sku.usd.toFixed(2)}`;
+          totalUnits += q;
+          const res = resolveVendorSku(cat, sku, q);
+          const suffix = isM365 ? ` (${state.vendorRegion})` : (res.tierActive ? ` (${q}u Tier)` : "");
           window.addToCartItem({
-            uid: `lic-${sku.id}-${isM365 ? state.vendorRegion : 'GLB'}`,
+            uid: `lic-${sku.id}-${isM365 ? state.vendorRegion : (res.tierActive ? q : 'GLB')}`,
             sku: sku.code,
-            recurring: !isHw,
+            isRfq: res.isRfq,
+            recurring: res.recurring,
             qty: q,
-            unitUsd: isHw ? unitUsd : (state.vendorKey === "security_saas" ? unitUsd / 12 : unitUsd),
-            nativeLabel: nativeLabel,
+            unitUsd: res.recurring ? (res.unitUsd * res.monthlyFactor) : res.unitUsd,
+            nativeCur: res.nativeCur,
+            nativeUnit: res.recurring ? (res.nativeUnit * res.monthlyFactor) : res.nativeUnit,
+            nativeLabel: res.nativeLabel,
             title: {
-              zh: `${sku.name.zh}${isM365 ? ` (${state.vendorRegion})` : ""}`,
-              "zh-tw": `${sku.name["zh-tw"]}${isM365 ? ` (${state.vendorRegion})` : ""}`,
-              en: `${sku.name.en}${isM365 ? ` (${state.vendorRegion})` : ""}`,
-              ja: `${sku.name.ja}${isM365 ? ` (${state.vendorRegion})` : ""}`
+              zh: `${sku.name.zh}${suffix}`,
+              "zh-tw": `${sku.name["zh-tw"]}${suffix}`,
+              en: `${sku.name.en}${suffix}`,
+              ja: `${sku.name.ja}${suffix}`
             },
-            unitLabel: isM365 ? { zh: "/ 用户 / 月", "zh-tw": "/ 用戶 / 月", en: "/ user / mo", ja: "/ ユーザー / 月" }
-              : isHw ? { zh: "/ 台（硬件直采）", "zh-tw": "/ 台（硬件直採）", en: "/ unit", ja: "/ 台" }
-              : { zh: "/ 月（按年折算）", "zh-tw": "/ 月（按年折算）", en: "/ mo (annualized)", ja: "/ 月（年額換算）" }
+            unitLabel: res.isRfq
+              ? { zh: "当日渠道现价锁单 (RFQ)", "zh-tw": "當日渠道現價鎖單 (RFQ)", en: "same-day channel RFQ", ja: "当日現地価格ロック (RFQ)" }
+              : !res.recurring
+              ? { zh: "/ 台（硬件直采）", "zh-tw": "/ 台（硬件直採）", en: "/ unit", ja: "/ 台" }
+              : res.monthlyFactor < 1
+              ? { zh: "/ 月（年付折算 · " + res.nativeLabel + "）", "zh-tw": "/ 月（年付折算 · " + res.nativeLabel + "）", en: "/ mo (annualized · " + res.nativeLabel + ")", ja: "/ 月（年額換算 · " + res.nativeLabel + "）" }
+              : { zh: "/ 用户 / 月", "zh-tw": "/ 用戶 / 月", en: "/ user / mo", ja: "/ ユーザー / 月" }
           });
         }
         if (state.vendorAttachOps) {
+          const att = getVendorAttachSpec(totalUnits);
           addedAny = true;
-          if (isM365) {
-            window.addToCartItem({
-              uid: "attach-m365-migr", sku: "BCS-PRJ-MIGR", recurring: false, qty: 1, unitUsd: 800, nativeLabel: "US$800",
-              title: { zh: "Microsoft 365 租户迁移与部署服务", "zh-tw": "Microsoft 365 租戶遷移與部署服務", en: "M365 Migration & Deployment Project", ja: "M365 移行・初期展開プロジェクト" },
-              unitLabel: { zh: "一次性项目", "zh-tw": "一次性項目", en: "one-time project", ja: "スポット構築" }
-            });
-          } else if (isHw) {
-            window.addToCartItem({
-              uid: "attach-fw-ops", sku: "BCS-OPS-FW1", recurring: true, qty: 1, unitUsd: 47.47, nativeLabel: "US$47.47",
-              title: { zh: "防火墙/网关 7×24 托管监控与固件代维", "zh-tw": "防火牆/閘道 7×24 託管監控與韌體代維", en: "Managed Firewall 24/7 NOC Operations", ja: "FW 24/7監視・ファーム保守" },
-              unitLabel: { zh: "/ 设备 / 月", "zh-tw": "/ 設備 / 月", en: "/ device / mo", ja: "/ 台 / 月" }
-            });
-          }
+          window.addToCartItem({
+            uid: att.uid,
+            sku: att.sku,
+            recurring: att.recurring,
+            qty: att.qty,
+            unitUsd: att.unitUsd,
+            nativeCur: "USD",
+            nativeUnit: att.unitUsd,
+            nativeLabel: `US$${att.unitUsd}`,
+            title: att.title,
+            unitLabel: att.unitLabel
+          });
         }
         if (addedAny) toggleCart(true);
       };
@@ -2291,16 +2663,16 @@
           ]
         }[state.lang];
         const tblHdr = {
-          zh: ["全站 72 个 /pricing/* 路由模板映射表（零 URL 变更 · 100% 复用现有 TypeScript 价格源）", "商城模板与路由数", "覆盖官网现有 URL 路由", "点击预览此模板 →"],
-          "zh-tw": ["全站 72 個 /pricing/* 路由模板映射表（零 URL 變更 · 100% 複用現有 TypeScript 價格源）", "商城模板與路由數", "覆蓋官網現有 URL 路由", "點擊預覽此模板 →"],
-          en: ["72 /pricing/* Route Refactor Map (Zero URL Changes · 100% Shared TypeScript Price Sources)", "Storefront Template", "Covered Live Routes", "Preview Template →"],
-          ja: ["全72 /pricing/* ルート設計マップ（URL変更なし・既存TypeScript価格データ100%共用）", "テンプレート・対象数", "対象URLルート", "このテンプレートを見る →"]
+          zh: ["全站 72→84+ 个 /pricing/* 路由模板映射表（零旧 URL 破坏 · 直连 FINOS 与 TypeScript 单一价格源）", "商城模板与路由数", "覆盖官网现有及新增 URL 路由", "点击预览此模板 →"],
+          "zh-tw": ["全站 72→84+ 個 /pricing/* 路由模板映射表（零舊 URL 破壞 · 直連 FINOS 與 TypeScript 單一價格源）", "商城模板與路由數", "覆蓋官網現有及新增 URL 路由", "點擊預覽此模板 →"],
+          en: ["72→84+ /pricing/* Route Refactor Map (Zero Broken URLs · Shared FINOS + TypeScript Price Sources)", "Storefront Template", "Covered Live & New Routes", "Preview Template →"],
+          ja: ["全72→84+ /pricing/* ルート設計マップ（既存URL維持・FINOS＋TypeScript単一価格データ共用）", "テンプレート・対象数", "対象URLルート", "このテンプレートを見る →"]
         }[state.lang];
 
         return `
           <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-7 view-anim space-y-7">
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-3">
-              <div class="text-[11px] font-mono font-bold text-teal-700 dark:text-teal-400">ARCHITECTURE & UX ITERATION SPECIFICATION · 72 ROUTES × 4 LOCALES = 288 PAGES</div>
+              <div class="text-[11px] font-mono font-bold text-teal-700 dark:text-teal-400">ARCHITECTURE & UX ITERATION SPECIFICATION · 72 EXISTING + 12 NEW FINOS ROUTES × 4 LOCALES</div>
               <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white">${ui.bpTitle}</h1>
               <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-4xl leading-relaxed">${ui.bpSub}</p>
 
@@ -2359,6 +2731,192 @@
       }
 
       /* =================================================================== */
+      /* VIEW 6: FINOS CN/HK/SG LIVE MCP AUDIT & 12-PAGE SEO/GEO EXPANSION   */
+      /* =================================================================== */
+      function renderFinosAuditView() {
+        const auditRows = DATA.finosExpansionAudit || [];
+        const previewKeyMap = ["bitdefender", "cisco", "avepoint_dropbox", "avepoint_dropbox", "m365", "m365", "security_saas", "endpoints"];
+
+        const hdrs = {
+          zh: {
+            eyebrow: "FINOS SALES COPILOT MCP LIVE AUDIT · 2026-12-25 · CN / HK / SG / ASIA",
+            title: "FINOS 中·港·新英迈 (Ingram Micro) 与 Bitdefender 目录盘点及 12+ 新页面 SEO/GEO 扩张台",
+            sub: "通过 https://fin.centoffer.com/sales-mcp 实时核验三地渠道有效目录价（严格只读公开 list_price，零进货底价暴露，自动拦截过期批次），识别官网 /pricing/* 空白高转化品牌页并规划四语 SEO + AI 搜索引擎（GEO）权威引用架构。",
+            kpis: [
+              ["HONG KONG · INGRAM HK", "1,933+ 有效 SKU", "2026-12-16 更新 · 有效至 2027-02-28 (HKD 未税)", "解锁官网完全空白的 Cisco Cloud (57款)、AvePoint (75款)、Dropbox (16款)、Dynamics/Entra (1,500+款) 与 Google Gemini AI。"],
+              ["BITDEFENDER · ASIA DIRECT", "112+ 阶梯价 SKU", "2026-11-05 生效 · 有效至 2027-05-04 (USD 未税)", "替换官网旧静态价：解锁 3/5/15/25/50/100/250+ 席自动降价阶梯、7×24 MDR/MXDR 托管狩猎与 PHASR 攻击面收敛。"],
+              ["MAINLAND CHINA · FINOS CN", "40 款微软有效 SKU + 硬件库", "有效至 2027-02-28 (CNY 含 6% 增值税专票)", "覆盖 M365、Office 365 E1/E3、Entra ID P1 人民币含税直开，以及 Lenovo / Apple / APC / Fortinet / Yealink 企业型号库。"],
+              ["SINGAPORE · INGRAM SG 门禁", "270+ 商用终端 SKU (需更新价表)", "⚠️ 批次已于 2026-11-16 ~ 12-11 过期 (price_expired=true)", "含 ThinkPad 105款、Dell 81款、HP 71款。商城自动启用「实时锁价 RFQ 门禁」，待导入新版 SG 价表后一键亮出 SGD 现价。"]
+            ],
+            alertTitle: "FINOS 数据治理发现：新加坡英迈 (Ingram Micro SG) 硬件与 ESD 价格批次过期提醒",
+            alertBody: "本次 MCP 实时扫描发现 FINOS 中 geo=SG 的 270+ 款 Lenovo / Dell / HP 商用笔记本及 14 款 Microsoft ESD 记录均处于 price_expired: true 状态（有效期停留在 2026-11-16 至 2026-12-11）。遵循博迅定价合规红线，前端商城绝不展示过期价格，已自动切换为「当日渠道锁价 RFQ + Autopilot 预装连带加购」模式；建议供应链团队（Jessica Tang）将最新一期 Ingram SG 报价表导入 FINOS。",
+            matrixTitle: "FINOS 目录 vs 官网 /pricing/* 缺口矩阵与拟增补 12+ 核心品牌子页面清单",
+            cols: ["品牌与产品域", "FINOS 数据源 & 有效期", "官网当前缺口", "拟新建 / 升级路由 (×4 语)", "SEO + GEO 目标词簇 & 预览"],
+            previewBtn: "打开商城专柜预览 →",
+            geoArchTitle: "新建与升级第三方产品页的 4 大 SEO / GEO 技术标准",
+            geoCards: [
+              ["01 · FINOS → ASTRO 安全同步管线", "仅同步公开目录价、阶梯席位阈值、币种与有效期；构建期物理剔除渠道底价与毛利字段，过期批次自动降级为 RFQ 按钮。"],
+              ["02 · GEO 首屏 120 字事实胶囊", "每个品牌页首屏内置含「币种 + 未税/含6%专票 + 有效期 + 中港新跨境开票规则」的结构化问答，让 ChatGPT / Perplexity / Gemini 优先引用博迅为亚太价格权威源。"],
+              ["03 · AggregateOffer 阶梯结构化数据", "针对 Bitdefender / Umbrella 等阶梯定价产品输出 Schema.org AggregateOffer (lowPrice ~ highPrice + offerCount + priceValidUntil)，抢占 Google 价格富媒体摘要。"],
+              ["04 · 高毛利自营服务闭环内链", "每个第三方软硬件页右侧固定连带推荐博迅自营服务（M365 CIS 审计、跨租户迁移、Duo/VPN 集成、Autopilot 零接触预装、按设备 NOC 代维），把低毛利走量转化为长约托管。"]
+            ]
+          },
+          "zh-tw": {
+            eyebrow: "FINOS SALES COPILOT MCP LIVE AUDIT · 2026-12-25 · CN / HK / SG / ASIA",
+            title: "FINOS 中·港·新英邁 (Ingram Micro) 與 Bitdefender 目錄盤點及 12+ 新頁面 SEO/GEO 擴張台",
+            sub: "通過 https://fin.centoffer.com/sales-mcp 即時核驗三地渠道有效目錄價（嚴格唯讀公開 list_price，零底價暴露，自動攔截過期批次），識別官網 /pricing/* 空白高轉化品牌頁並規劃四語 SEO + GEO 架構。",
+            kpis: [
+              ["HONG KONG · INGRAM HK", "1,933+ 有效 SKU", "2026-12-16 更新 · 有效至 2027-02-28 (HKD 未稅)", "解鎖官網空白的 Cisco Cloud (57款)、AvePoint (75款)、Dropbox (16款)、Dynamics/Entra (1,500+款) 與 Google Gemini AI。"],
+              ["BITDEFENDER · ASIA DIRECT", "112+ 階梯價 SKU", "2026-11-05 生效 · 有效至 2027-05-04 (USD 未稅)", "替換官網舊靜態價：解鎖 3/5/15/25/50/100/250+ 席自動降價階梯、7×24 MDR/MXDR 託管狩獵與 PHASR。"],
+              ["MAINLAND CHINA · FINOS CN", "40 款微軟有效 SKU + 硬件庫", "有效至 2027-02-28 (CNY 含 6% 增值稅票)", "覆蓋 M365、Office 365 E1/E3、Entra ID P1 人民幣含稅直開，以及 Lenovo / Apple / APC / Fortinet 企業型號庫。"],
+              ["SINGAPORE · INGRAM SG 門禁", "270+ 商用終端 SKU (待更新價表)", "⚠️ 批次已於 2026-11-16 ~ 12-11 過期 (price_expired=true)", "含 ThinkPad 105款、Dell 81款、HP 71款。商城自動啟用「即時鎖價 RFQ 門禁」，待匯入新版 SG 價表後一鍵亮出 SGD 現價。"]
+            ],
+            alertTitle: "FINOS 數據治理發現：新加坡英邁 (Ingram Micro SG) 硬件與 ESD 價格批次過期提醒",
+            alertBody: "本次 MCP 掃描發現 FINOS 中 geo=SG 的 270+ 款商用手提電腦及 14 款 Microsoft ESD 均處於 price_expired: true 狀態。前端商城絕不展示過期價格，已自動切換為「當日渠道鎖價 RFQ + Autopilot 預裝連帶加購」模式；建議供應鏈團隊將最新 Ingram SG 報價表匯入 FINOS。",
+            matrixTitle: "FINOS 目錄 vs 官網 /pricing/* 缺口矩陣與擬增補 12+ 核心品牌子頁面清單",
+            cols: ["品牌與產品域", "FINOS 數據源 & 有效期", "官網當前缺口", "擬新建 / 升級路由 (×4 語)", "SEO + GEO 目標詞簇 & 預覽"],
+            previewBtn: "打開商城專櫃預覽 →",
+            geoArchTitle: "新建與升級第三方產品頁的 4 大 SEO / GEO 技術標準",
+            geoCards: [
+              ["01 · FINOS → ASTRO 安全同步管線", "僅同步公開 list_price、階梯閾值、幣種與 valid_until；構建期物理剔除底價與毛利欄位，過期 SKU 自動降級為 RFQ 按鈕。"],
+              ["02 · GEO 首屏 120 字事實膠囊", "每個品牌頁首屏內置含「幣種 + 稅態 + 有效期 + 中港新跨境開票規則」的結構化問答，讓 AI 引擎優先引用博迅。"],
+              ["03 · AggregateOffer 階梯結構化數據", "針對 Bitdefender / Umbrella 等階梯定價產品輸出 Schema.org AggregateOffer，搶佔 Google 價格富媒體摘要。"],
+              ["04 · 高毛利自營服務閉環內鏈", "每個第三方軟硬件頁右側固定連帶推薦博迅自營服務（CIS 審計、遷移、Autopilot 預裝、NOC 代維）。"]
+            ]
+          },
+          en: {
+            eyebrow: "FINOS SALES COPILOT MCP LIVE AUDIT · 2026-12-25 · CN / HK / SG / ASIA",
+            title: "FINOS Ingram Micro (CN/HK/SG) & Bitdefender Live Audit + 12-Page SEO/GEO Expansion Plan",
+            sub: "Queried live via https://fin.centoffer.com/sales-mcp (strictly public list_price only, zero buy-in cost exposure, automated expiry gating) to close high-intent vendor gaps across brocent.com/pricing/* in 4 locales.",
+            kpis: [
+              ["HONG KONG · INGRAM HK", "1,933+ Active SKUs", "Refreshed 2026-12-16 · Valid 2027-02-28 (HKD excl. tax)", "Unlocks missing brand pages: Cisco Cloud (57), AvePoint (75), Dropbox (16), Microsoft Enterprise/Dynamics (1,500+) & Google Gemini AI."],
+              ["BITDEFENDER · ASIA DIRECT", "112+ Volume-Tiered SKUs", "Effective 2026-11-05 · Valid 2027-05-04 (USD excl. tax)", "Replaces stale static prices with live 3/5/15/25/50/100/250+ seat bands, 24×7 MDR/MXDR SOC & PHASR hardening."],
+              ["MAINLAND CHINA · FINOS CN", "40 Active MS SKUs + HW Models", "Valid 2027-02-28 (CNY incl. 6% Special VAT Invoice)", "Covers M365, Office 365 E1/E3 & Entra ID P1 in local RMB invoicing plus Lenovo, Apple, APC, Fortinet & Yealink catalogs."],
+              ["SINGAPORE · INGRAM SG GATE", "270+ Commercial PC SKUs", "⚠️ Batch Expired 2026-11-16 ~ 12-11 (price_expired=true)", "ThinkPad (105), Dell (81), HP (71). Protected by automated Live RFQ Lock-Price Gate until refreshed SG sheet is imported."]
+            ],
+            alertTitle: "FINOS Data Governance Alert: Ingram Micro Singapore Hardware & ESD Batch Refresh Needed",
+            alertBody: "Our live MCP audit detected that all 270+ geo=SG commercial hardware rows (Lenovo/Dell/HP) and 14 Microsoft ESD rows currently carry price_expired: true (lapsed Nov 16 – Dec 11, 2026). Per Brocent pricing compliance, expired prices are strictly suppressed in favor of Live Channel RFQ + Autopilot Staging attach until Jessica Tang's team imports the updated Ingram SG price file.",
+            matrixTitle: "FINOS Catalog vs. brocent.com/pricing/* Gap Matrix & 12+ New/Upgraded Storefront Pages",
+            cols: ["Vendor / Domain", "FINOS Source & Validity", "Current Website Gap", "Proposed /pricing/* Routes (×4)", "Target SEO/GEO Cluster & Preview"],
+            previewBtn: "Preview Storefront →",
+            geoArchTitle: "4-Pillar SEO & GEO Architecture for Every New Third-Party Product Page",
+            geoCards: [
+              ["01 · Sanitized FINOS → Astro Sync", "Exports only public list prices, volume seat thresholds, currency and validity window; strips distributor cost fields at build time and gates expired rows to RFQ."],
+              ["02 · 120-Word GEO Citation Capsule", "Embeds exact local currency, tax status, validity window and CN/HK/SG unified billing facts so ChatGPT, Perplexity & Gemini cite Brocent directly."],
+              ["03 · AggregateOffer & FAQ Schema", "Emits Schema.org OfferCatalog + AggregateOffer (lowPrice–highPrice) + FAQPage JSON-LD across all 4 hreflang locales."],
+              ["04 · Managed Service Attach Loop", "Every license or laptop SKU cross-sells high-margin Brocent CIS Audits, Tenant Migration, SSO/VPN Setup, Autopilot WaaS or Monthly NOC Ops."]
+            ]
+          },
+          ja: {
+            eyebrow: "FINOS SALES COPILOT MCP LIVE AUDIT · 2026-12-25 · CN / HK / SG / ASIA",
+            title: "FINOS 中・港・新 Ingram Micro & Bitdefender カタログ監査および12ページSEO/GEO拡張計画",
+            sub: "https://fin.centoffer.com/sales-mcp と直接連携し、有効な公開定価（list_priceのみ・仕入原価ゼロ露出・期限切れ自動ブロック）を監査。未掲載の主要ブランド売場と4言語SEO/GEO構造を増設します。",
+            kpis: [
+              ["香港 · INGRAM HK", "1,933+ 有効SKU", "2026-12-16更新・2027-02-28迄有効 (HKD税別)", "未掲載だったCisco Cloud(57)、AvePoint(75)、Dropbox(16)、Dynamics/Entra、Google Gemini法人版を新規公開。"],
+              ["BITDEFENDER · アジア直結", "112+ 段階価格SKU", "2026-11-05発効・2027-05-04迄有効 (USD税別)", "旧来の固定価格を刷新し、15/25/50/100/250席の自動逓減テーブル、24×7 MDR、PHASRを実装。"],
+              ["中国本土 · FINOS CN", "Microsoft 40有効SKU＋機器", "2027-02-28迄有効 (CNY 6%増値税専用発票込)", "M365、Office 365 E1/E3、Entra ID P1の人民元請求およびLenovo/Apple/APC/Fortinet型番に対応。"],
+              ["シンガポール · INGRAM SG", "270+ 法人PC SKU (更新待ち)", "⚠️ 2026-11-16〜12-11で期限切れ (price_expired=true)", "ThinkPad(105)・Dell(81)・HP(71)。最新価格表の再取込まで自動的に「当日価格ロックRFQ＋Autopilot初期設定」として安全表示。"]
+            ],
+            alertTitle: "FINOS価格ガバナンス検知：シンガポール（Ingram Micro SG）価格バッチ更新アラート",
+            alertBody: "MCPリアルタイム監査により、geo=SGの法人PC（270+ SKU）およびMicrosoft ESD（14 SKU）が price_expired: true であることを検知しました。期限切れ価格の誤表示を防ぐため、ストア上では自動的にリアルタイム価格ロック（RFQ）モードへ切り替え済みです。",
+            matrixTitle: "FINOSカタログ vs 現行サイト差分マトリクス＆新規・刷新12+ブランドページ一覧",
+            cols: ["ブランド・領域", "FINOSデータ源・有効期限", "現行サイトの課題", "新設・刷新URLルート (×4言語)", "SEO/GEOキーワード＆売場プレビュー"],
+            previewBtn: "この売場をプレビュー →",
+            geoArchTitle: "新規サードパーティ製品ページ共通 SEO / GEO 4大技術標準",
+            geoCards: [
+              ["01 · FINOS → Astro 安全データ同期", "公開定価(list_price)・段階席数・通貨・有効期限のみを抽出し、仕入原価は完全除外。期限切れSKUは自動でRFQへ切替。"],
+              ["02 · GEO 120語ファクトカプセル", "通貨・税区分・有効期限・中港新の現地請求ルールを冒頭に明記し、ChatGPT/Perplexity/Geminiの引用元権威を獲得。"],
+              ["03 · AggregateOffer 構造化データ", "段階価格SKUに対してlowPrice〜highPriceとpriceValidUntilを含むJSON-LDを4言語で出力。"],
+              ["04 · 自社マネージド保守セット導線", "全ライセンス・PC購入枠にCIS監査、テナント移行、Autopilotキッティング、月額NOC保守の同時購入導線を統合。"]
+            ]
+          }
+        }[state.lang];
+
+        return `
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-7 view-anim space-y-7">
+            <!-- Hero Header -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+              <div class="text-[11px] font-mono font-bold text-teal-700 dark:text-teal-400">${hdrs.eyebrow}</div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white">${hdrs.title}</h1>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-4xl leading-relaxed">${hdrs.sub}</p>
+
+              <!-- 4 Regional FINOS Audit KPIs -->
+              <div class="pt-3 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${hdrs.kpis.map((k, idx) => `
+                  <div class="p-4 border ${idx === 3 ? 'bg-amber-50/70 dark:bg-amber-950/20 border-amber-300 dark:border-amber-800' : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700'} space-y-1.5">
+                    <div class="font-mono text-[10px] font-bold ${idx === 3 ? 'text-amber-800 dark:text-amber-300' : 'text-teal-700 dark:text-teal-300'}">${k[0]}</div>
+                    <div class="font-mono text-base font-extrabold text-slate-950 dark:text-white">${k[1]}</div>
+                    <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400">${k[2]}</div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed pt-1">${k[3]}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- SG Expired Price Batch Governance Banner -->
+            <div class="ledger-paper p-5 border-l-4 border-l-amber-600 space-y-1.5">
+              <div class="text-xs font-bold text-amber-900 dark:text-amber-300">${hdrs.alertTitle}</div>
+              <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${hdrs.alertBody}</p>
+            </div>
+
+            <!-- 8-Domain / 12+ Route Expansion Matrix -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+              <div class="px-5 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-bold">${hdrs.matrixTitle}</span>
+                <span class="font-mono text-teal-300">12+ New Routes × 4 Locales = 48+ High-Intent Landing Pages</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs border-collapse min-w-[880px]">
+                  <thead>
+                    <tr class="bg-slate-50 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-left">
+                      <th class="py-3 px-4 w-48">${hdrs.cols[0]}</th>
+                      <th class="py-3 px-4 w-52">${hdrs.cols[1]}</th>
+                      <th class="py-3 px-4">${hdrs.cols[2]}</th>
+                      <th class="py-3 px-4 w-60">${hdrs.cols[3]}</th>
+                      <th class="py-3 px-4 w-64">${hdrs.cols[4]}</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-800 align-top">
+                    ${auditRows.map((row, idx) => `
+                      <tr>
+                        <td class="py-3.5 px-4 font-bold text-slate-950 dark:text-white">${row.brand}</td>
+                        <td class="py-3.5 px-4 space-y-1">
+                          <div class="font-semibold text-slate-800 dark:text-slate-200">${row.finosSource}</div>
+                          <div class="font-mono text-[11px] text-teal-700 dark:text-teal-300">${row.geos}</div>
+                          <div class="font-mono text-[10px] text-slate-500">${row.validity}</div>
+                        </td>
+                        <td class="py-3.5 px-4 text-slate-600 dark:text-slate-400 leading-relaxed">${row.siteGap}</td>
+                        <td class="py-3.5 px-4 font-mono text-[11px] text-slate-900 dark:text-slate-200 leading-relaxed">${row.actionRoute}</td>
+                        <td class="py-3.5 px-4 space-y-2">
+                          <div class="font-mono text-[11px] text-slate-500 dark:text-slate-400 leading-snug">${row.seoGeoCluster}</div>
+                          <button type="button" onclick="switchView('pdp-vendor', '${previewKeyMap[idx] || 'bitdefender'}')" class="px-2.5 py-1 rounded bg-teal-700 hover:bg-teal-800 text-white font-semibold text-[11px] transition">
+                            ${hdrs.previewBtn}
+                          </button>
+                        </td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 4-Pillar SEO & GEO Architecture Cards -->
+            <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 space-y-4">
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-950 dark:text-white">${hdrs.geoArchTitle}</h2>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${hdrs.geoCards.map(c => `
+                  <div class="p-4 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                    <div class="font-mono text-xs font-bold text-teal-700 dark:text-teal-300">${c[0]}</div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${c[1]}</p>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =================================================================== */
       /* CART DRAWER & PRINTABLE FORMAL QUOTE BOM                            */
       /* =================================================================== */
       function renderCartDrawer() {
@@ -2366,6 +2924,8 @@
         const { recurringDisp, onetimeDisp } = calcCartTotals();
         const recItems = state.cart.filter(x => x.recurring);
         const oneItems = state.cart.filter(x => !x.recurring);
+        const rfqItemsCount = state.cart.filter(x => x.isRfq).length;
+        const rfqBadgeText = { zh: "RFQ · 当日锁价", "zh-tw": "RFQ · 當日鎖價", en: "RFQ · Live Lock", ja: "RFQ · 当日ロック" }[state.lang];
 
         const renderLine = (item) => `
           <div class="p-3 bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700/80 space-y-2">
@@ -2383,7 +2943,7 @@
                 <button type="button" onclick="updateCartQty('${item.uid}', 1)" class="w-6 h-6 font-mono text-xs font-bold">+</button>
               </div>
               <div class="text-right font-mono">
-                <div class="text-xs font-extrabold text-slate-950 dark:text-white tabular-nums">${fmtCurrencyAmount(getCartItemDisplayLine(item))}</div>
+                <div class="text-xs font-extrabold ${item.isRfq ? 'text-amber-700 dark:text-amber-300' : 'text-slate-950 dark:text-white'} tabular-nums">${item.isRfq ? rfqBadgeText : fmtCurrencyAmount(getCartItemDisplayLine(item))}</div>
                 <div class="text-[10px] text-slate-500">${loc(item.unitLabel)}</div>
               </div>
             </div>
@@ -2394,7 +2954,7 @@
           <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <div>
               <h2 class="text-sm font-extrabold text-slate-950 dark:text-white">${ui.cartTitle}</h2>
-              <div class="text-[11px] font-mono text-slate-500">${state.currency} · ${ui.exclTax} · Valid ${DATA.meta.validUntil}</div>
+              <div class="text-[11px] font-mono text-slate-500">${state.currency} · ${ui.exclTax} · FINOS Sync</div>
             </div>
             <button type="button" onclick="toggleCart(false)" class="w-8 h-8 rounded border border-slate-200 dark:border-slate-700 text-sm">✕</button>
           </div>
@@ -2427,7 +2987,7 @@
                 </div>
                 <div class="flex justify-between">
                   <span class="text-slate-600 dark:text-slate-400">${ui.cartOnetimeHdr}</span>
-                  <span class="font-mono font-bold tabular-nums">${fmtCurrencyAmount(onetimeDisp)}</span>
+                  <span class="font-mono font-bold tabular-nums">${fmtCurrencyAmount(onetimeDisp)}${rfqItemsCount > 0 ? ` + ${rfqItemsCount} RFQ` : ""}</span>
                 </div>
               </div>
 
@@ -2458,10 +3018,10 @@
       function renderFooter() {
         const ui = t();
         const brandTitle = {
-          zh: "博迅集团 Brocent Group · 企业 IT 产品与服务直售商城 (/pricing)",
-          "zh-tw": "博迅集團 Brocent Group · 企業 IT 產品與服務直售商城 (/pricing)",
-          en: "Brocent Group · Enterprise IT Direct Storefront (/pricing)",
-          ja: "博迅グループ Brocent Group · 法人IT製品・サービス直販ストア (/pricing)"
+          zh: "博迅集团 Brocent Group · 企业 IT 产品与服务直售商城 (/pricing · FINOS Channel Sync)",
+          "zh-tw": "博迅集團 Brocent Group · 企業 IT 產品與服務直售商城 (/pricing · FINOS Channel Sync)",
+          en: "Brocent Group · Enterprise IT Direct Storefront (/pricing · FINOS Channel Sync)",
+          ja: "博迅グループ Brocent Group · 法人IT製品・サービス直販ストア (/pricing · FINOS連携)"
         }[state.lang];
         document.getElementById("footer-content").innerHTML = `
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
@@ -2485,6 +3045,7 @@
         else if (state.view === "pdp-infra") stage.innerHTML = renderInfraDispatchPdpView();
         else if (state.view === "pdp-vendor") stage.innerHTML = renderVendorMarketplaceView();
         else if (state.view === "blueprint") stage.innerHTML = renderBlueprintView();
+        else if (state.view === "finos-audit") stage.innerHTML = renderFinosAuditView();
         renderFooter();
         updateCartBadges();
         renderCartDrawer();
@@ -2514,10 +3075,14 @@
         if (p.pdpTarget === "pdp-audit") return window.switchView("pdp-audit");
         if (p.pdpTarget === "pdp-infra") return window.switchView("pdp-infra", "infra");
         if (p.pdpTarget === "pdp-dispatch") return window.switchView("pdp-infra", "dispatch");
+        if (p.pdpTarget === "pdp-vendor-bitdefender") return window.switchView("pdp-vendor", "bitdefender");
+        if (p.pdpTarget === "pdp-vendor-cisco") return window.switchView("pdp-vendor", "cisco");
+        if (p.pdpTarget === "pdp-vendor-avepoint") return window.switchView("pdp-vendor", "avepoint_dropbox");
+        if (p.pdpTarget === "pdp-vendor-endpoints") return window.switchView("pdp-vendor", "endpoints");
         if (p.pdpTarget === "pdp-vendor-m365") return window.switchView("pdp-vendor", "m365");
         if (p.pdpTarget === "pdp-vendor-hw") return window.switchView("pdp-vendor", "hardware");
         if (p.pdpTarget === "pdp-vendor-sec" || p.pdpTarget === "pdp-vendor-backup") return window.switchView("pdp-vendor", "security_saas");
-        if (p.pdpTarget === "pdp-aisles") return window.switchView("pdp-vendor", "m365");
+        if (p.pdpTarget === "pdp-aisles") return window.switchView("pdp-vendor", "bitdefender");
         /* hub-plans: scroll to top hero configurator and select that tier */
         if (p.seatTier) {
           state.heroTier = p.seatTier;
@@ -2573,10 +3138,21 @@
       /* PDP C/D handlers */
       window.setVendorKey = function (k) { state.vendorKey = k; renderAll(false); };
       window.setVendorRegion = function (r) { state.vendorRegion = r; renderAll(false); };
-      window.stepVendorQty = function (id, d) { state.vendorQtys[id] = Math.max(0, (state.vendorQtys[id] || 0) + d); renderAll(false); };
+      window.stepVendorQty = function (id, d) {
+        const cat = DATA.vendorCatalogs[state.vendorKey];
+        const sku = cat && cat.skus ? cat.skus.find(s => s.id === id) : null;
+        const minSeat = (sku && sku.tiers && sku.tiers.length) ? sku.tiers[0].min : 1;
+        const cur = state.vendorQtys[id] || 0;
+        let next = cur + d;
+        if (cur === 0 && d > 0 && minSeat > 1) next = minSeat;
+        else if (cur > 0 && next < minSeat && d < 0) next = 0;
+        state.vendorQtys[id] = Math.max(0, next);
+        renderAll(false);
+      };
       window.setVendorQty = function (id, v) { state.vendorQtys[id] = Math.max(0, parseInt(v, 10) || 0); renderAll(false); };
       window.toggleVendorAttach = function (c) { state.vendorAttachOps = c; renderAll(false); };
       window.toggleFullMatrix = function () { state.showFullMatrix = !state.showFullMatrix; renderAll(false); };
+      window.toggleJsonLd = function () { state.showJsonLd = !state.showJsonLd; renderAll(false); };
 
       /* Chrome & Cart handlers */
       window.toggleMegaMenu = function (e) {
@@ -2619,12 +3195,13 @@
       window.printQuoteBom = function () {
         const ui = t();
         const { recurringDisp, onetimeDisp } = calcCartTotals();
+        const rfqCount = state.cart.filter(x => x.isRfq).length;
         const sheet = document.getElementById("print-quote-sheet");
         sheet.innerHTML = `
           <div style="border-bottom:2px solid #0b1426;padding-bottom:12px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;">
             <div>
               <div style="font-weight:800;font-size:20px;letter-spacing:0.1em;">BROCENT 博迅</div>
-              <div style="font-size:12px;color:#475569;">Enterprise IT Storefront · Indicative Written Quote BOM</div>
+              <div style="font-size:12px;color:#475569;">Enterprise IT Storefront · Indicative Written Quote BOM (FINOS Sync)</div>
             </div>
             <div style="text-align:right;font-family:monospace;font-size:11px;">
               <div>Currency: ${state.currency} (${ui.exclTax})</div>
@@ -2647,24 +3224,25 @@
                   <td style="padding:8px 4px;font-family:monospace;">${i.sku}</td>
                   <td style="padding:8px 4px;">${loc(i.title)} (${loc(i.unitLabel)})</td>
                   <td style="padding:8px 4px;text-align:right;font-family:monospace;">${i.qty}</td>
-                  <td style="padding:8px 4px;text-align:right;font-family:monospace;font-weight:700;">${fmtCurrencyAmount(getCartItemDisplayLine(i))}</td>
+                  <td style="padding:8px 4px;text-align:right;font-family:monospace;font-weight:700;">${i.isRfq ? "RFQ (Same-Day Lock)" : fmtCurrencyAmount(getCartItemDisplayLine(i))}</td>
                 </tr>
               `).join("")}
             </tbody>
           </table>
           <div style="text-align:right;font-family:monospace;font-size:13px;space-y:4px;">
             <div>Recurring Monthly Subtotal: <strong>${fmtCurrencyAmount(recurringDisp)} / mo</strong></div>
-            <div>One-Time / Prepaid / Hardware Subtotal: <strong>${fmtCurrencyAmount(onetimeDisp)}</strong></div>
+            <div>One-Time / Prepaid / Hardware Subtotal: <strong>${fmtCurrencyAmount(onetimeDisp)}${rfqCount > 0 ? ` (+ ${rfqCount} Live Channel RFQ lines)` : ""}</strong></div>
           </div>
           <p style="margin-top:20px;font-size:11px;color:#64748b;">${ui.samePriceBody}</p>
         `;
         window.print();
       };
 
-      /* Initialize theme icon & URL query params (?lang=en&view=pdp-audit) */
+      /* Initialize theme icon & URL query params (?lang=en&view=pdp-audit&vendor=bitdefender) */
       const params = new URLSearchParams(window.location.search);
       if (params.get("lang") && UI[params.get("lang")]) state.lang = params.get("lang");
       if (params.get("view")) state.view = params.get("view");
+      if (params.get("vendor") && DATA.vendorCatalogs[params.get("vendor")]) state.vendorKey = params.get("vendor");
       if (document.documentElement.classList.contains("dark")) {
         document.getElementById("theme-icon").textContent = "☀";
       }
