@@ -32,18 +32,18 @@
   </script>
   <style>
     :root {
-      --mall-bg: #f4f5f7;
+      --mall-bg: #f5f5f7;
       --mall-surface: #ffffff;
-      --mall-border: #e5e7eb;
-      --mall-ink: #111827;
-      --mall-price: #d92d20;
+      --mall-border: rgba(0, 0, 0, 0.08);
+      --mall-ink: #1d1d1f;
+      --mall-price: #1d1d1f;
     }
     html.dark {
-      --mall-bg: #0b0f17;
-      --mall-surface: #131b2a;
-      --mall-border: #243248;
-      --mall-ink: #f8fafc;
-      --mall-price: #f87171;
+      --mall-bg: #000000;
+      --mall-surface: #161617;
+      --mall-border: rgba(255, 255, 255, 0.1);
+      --mall-ink: #f5f5f7;
+      --mall-price: #f5f5f7;
     }
     body {
       background-color: var(--mall-bg);
@@ -55,14 +55,14 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .sku-pill-active {
-      border-color: #0f766e !important;
-      background-color: rgba(15, 118, 110, 0.06);
-      box-shadow: inset 0 0 0 1px #0f766e;
+      border-color: #0071e3 !important;
+      background-color: rgba(0, 113, 227, 0.05);
+      box-shadow: 0 0 0 1.5px #0071e3;
     }
     html.dark .sku-pill-active {
-      border-color: #2dd4bf !important;
-      background-color: rgba(20, 184, 166, 0.14);
-      box-shadow: inset 0 0 0 1px #2dd4bf;
+      border-color: #2997ff !important;
+      background-color: rgba(41, 151, 255, 0.12);
+      box-shadow: 0 0 0 1.5px #2997ff;
     }
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(4px); }
@@ -76,58 +76,63 @@
       #checkout-root { display: none !important; }
     }
   </style>
+  <link rel="stylesheet" href="./assets/pricing-apple-dell-v7.css" />
 </head>
-<body class="overflow-x-hidden selection:bg-teal-600/20">
+<body class="overflow-x-hidden selection:bg-[#0071e3]/20">
 
   <div id="checkout-root" class="min-h-screen flex flex-col">
-    <!-- 1. TOP TRUST & UTILITY BAR -->
-    <div class="bg-slate-900 text-slate-200 text-xs border-b border-slate-800 no-print">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 h-8 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-3 min-w-0">
-          <a href="./pricing-marketplace-redesign.html" class="font-semibold text-white hover:text-teal-300 transition truncate">← 继续逛商城</a>
-          <span class="hidden sm:inline-block px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 border border-teal-500/30 font-mono text-[11px]">11法人 × 142国税务引擎 (V6.1)</span>
-          <span class="hidden xl:inline text-slate-300">🔒 支持本地含税直签 · 香港/新加坡/波兰跨境免税签约 · 付款后门户自助开票</span>
+    <!-- 1. APPLE/DELL ARCHITECTURAL GLOBAL RIBBON -->
+    <div class="bg-[#1d1d1f] text-[#d2d2d7] text-xs border-b border-white/10 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <a href="./pricing-marketplace-redesign.html" class="font-medium text-white hover:text-[#2997ff] transition truncate">← Brocent Store</a>
+          <span class="hidden sm:inline text-white/20">|</span>
+          <span class="hidden sm:inline-block font-mono text-[11px] text-[#a1a1a6]">11 Legal Entities · T1–T6 Global Tax &amp; Settlement Engine</span>
         </div>
 
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button type="button" onclick="openCountryModal(true)" class="h-6 px-2 rounded bg-slate-800 border border-slate-700 text-[11px] font-semibold text-teal-300 inline-flex items-center gap-1 max-w-[140px] sm:max-w-none truncate">
-            <span>📍</span><span id="hdr-country-short">中国香港 (HK)</span><span>▾</span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="openCountryModal(true)" class="h-6 px-2.5 rounded-full bg-white/10 text-[11px] font-medium text-white inline-flex items-center gap-1.5 max-w-[145px] sm:max-w-none truncate">
+            <span id="hdr-country-short">Hong Kong (HK)</span>
           </button>
 
           <label for="top-cur-sel" class="sr-only">Currency</label>
-          <select id="top-cur-sel" onchange="changeCurrency(this.value)" class="h-6 px-1.5 rounded bg-slate-800 text-slate-100 border border-slate-700 font-mono text-[11px] font-semibold focus:outline-none"></select>
+          <select id="top-cur-sel" onchange="changeCurrency(this.value)" class="h-6 px-2 rounded-md bg-white/10 text-white border border-white/15 font-mono text-[11px] font-medium focus:outline-none"></select>
 
-          <button type="button" onclick="openEntityModal(true)" class="h-6 px-2.5 rounded bg-amber-600 hover:bg-amber-500 text-white font-mono text-[11px] font-bold inline-flex items-center gap-1 transition">
-            <span>🏢</span><span class="hidden sm:inline">博迅11法人与税务规则库</span><span class="sm:hidden">11法人</span>
+          <button type="button" onclick="openEntityModal(true)" class="h-6 px-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-mono text-[11px] font-medium inline-flex items-center gap-1 transition">
+            <span class="hidden sm:inline">11 Legal Entities &amp; Tax Rules</span><span class="sm:hidden">11 Entities</span>
           </button>
 
-          <button type="button" onclick="openApiSpecModal(true)" class="hidden lg:inline-flex h-6 px-2.5 rounded bg-teal-700 hover:bg-teal-600 text-white font-mono text-[11px] font-bold items-center gap-1 transition">
-            <span>📐</span><span>官网↔FINOS契约</span>
+          <button type="button" onclick="openApiSpecModal(true)" class="hidden lg:inline-flex h-6 px-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-mono text-[11px] font-medium items-center gap-1 transition">
+            <span>FINOS API Contract</span>
           </button>
 
-          <button type="button" id="theme-toggle-btn" onclick="toggleDarkTheme()" aria-label="Toggle Theme" class="w-6 h-6 rounded bg-slate-800 border border-slate-700 text-slate-200 hover:text-white inline-flex items-center justify-center text-[11px]">☾</button>
+          <button type="button" id="theme-toggle-btn" onclick="toggleDarkTheme()" aria-label="Toggle Theme" class="w-6 h-6 rounded-md bg-white/10 border border-white/15 text-white/80 hover:text-white inline-flex items-center justify-center text-[11px]">◐</button>
         </div>
       </div>
     </div>
 
-    <!-- 2. CHECKOUT STEPPER HEADER -->
-    <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs no-print">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5">
-          <a href="./pricing-marketplace-redesign.html" class="flex items-center gap-2">
-            <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-950 dark:bg-white text-white dark:text-slate-950 font-extrabold text-sm sm:text-base inline-flex items-center justify-center">B</span>
-            <div>
-              <div class="flex items-center gap-1.5 leading-none">
-                <span class="font-extrabold tracking-wider text-sm sm:text-base text-slate-950 dark:text-white">BROCENT</span>
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-teal-700 text-white">企业收银台</span>
+    <!-- 2. APPLE FROSTED GLASS CHECKOUT HEADER -->
+    <header class="sticky top-0 z-40 ads-glass-nav no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <a href="./pricing-marketplace-redesign.html" class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-lg bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] font-bold text-sm inline-flex items-center justify-center">B</span>
+            <div class="leading-none">
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold tracking-tight text-sm sm:text-[15px] text-[#1d1d1f] dark:text-white">Brocent</span>
+                <span class="text-xs font-medium text-[#6e6e73] dark:text-[#a1a1a6]">Enterprise Checkout</span>
               </div>
-              <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">11 Legal Entities · T1–T6 Global Tax &amp; Settlement Engine</div>
+              <div class="text-[10px] text-[#86868b] mt-0.5">Zero Pre-Registration · Auto-Saved Draft · Post-Payment E-Invoice</div>
             </div>
           </a>
         </div>
 
-        <!-- 3-Step Visual Progress Funnel -->
-        <div id="checkout-stepper" class="flex items-center gap-1.5 sm:gap-3 text-[11px] sm:text-xs font-bold"></div>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="shareCheckoutBag()" class="h-8 px-3.5 rounded-full border border-black/[0.1] dark:border-white/[0.14] hover:border-[#0071e3] bg-white dark:bg-[#161617] text-xs font-medium text-[#0071e3] dark:text-[#2997ff] inline-flex items-center gap-1.5 transition">
+            <span>复制跨设备 / 转交财务审批链接</span>
+          </button>
+          <div id="checkout-stepper" class="hidden md:flex items-center gap-2 text-xs font-semibold"></div>
+        </div>
       </div>
     </header>
 
@@ -135,38 +140,38 @@
     <main id="checkout-stage" class="flex-1 pb-24 sm:pb-14"></main>
 
     <!-- 4. FOOTER -->
-    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 mt-auto no-print">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-7 pb-24 sm:pb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500">
+    <footer class="bg-white dark:bg-[#161617] border-t border-black/[0.08] dark:border-white/[0.1] mt-auto no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-7 pb-24 sm:pb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#6e6e73]">
         <div>
-          <strong class="text-slate-900 dark:text-white">博迅（Brocent）全球 11 法人 × 6 大标准交易引擎 (V6.1)</strong>
-          <span class="block sm:inline sm:ml-2">支持本地子公司含税直签、香港/新加坡/波兰跨境免税签约、三角硬件采购进项税自动补偿及付款后门户自助申领各国政府电子税票。</span>
+          <strong class="text-[#1d1d1f] dark:text-white">Brocent 11 Legal Entities × T1–T6 Global Transaction &amp; Tax Engine (V7)</strong>
+          <span class="block sm:inline sm:ml-2">Local subsidiary deductible e-invoices, HK/SG/PL 0% offshore contracting, and post-payment self-service statutory invoicing.</span>
         </div>
         <div class="flex items-center gap-2 shrink-0 flex-wrap">
-          <button type="button" onclick="openEntityModal(true)" class="px-3 py-1.5 rounded-lg bg-amber-600 text-white font-mono font-bold hover:bg-amber-500 transition">🏢 查看全球 11 法人台账与 T1–T6 规则</button>
-          <button type="button" onclick="openApiSpecModal(true)" class="px-3 py-1.5 rounded-lg bg-slate-900 text-teal-300 dark:bg-slate-800 font-mono font-bold hover:bg-slate-800 transition">📐 官网↔FINOS API 契约</button>
-          <a href="./pricing-marketplace-redesign.html" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 font-bold">返回商城</a>
+          <button type="button" onclick="openEntityModal(true)" class="px-3.5 py-1.5 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] text-[#1d1d1f] dark:text-white font-medium hover:bg-black/[0.08] transition">11 Legal Entities Registry</button>
+          <button type="button" onclick="openApiSpecModal(true)" class="px-3.5 py-1.5 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] text-[#1d1d1f] dark:text-white font-medium hover:bg-black/[0.08] transition">FINOS API Contract</button>
+          <a href="./pricing-marketplace-redesign.html" class="px-3.5 py-1.5 rounded-full border border-black/[0.1] dark:border-white/[0.14] text-[#1d1d1f] dark:text-white font-medium">Return to Store</a>
         </div>
       </div>
     </footer>
   </div>
 
   <!-- 5. 142-COUNTRY MODAL -->
-  <div id="country-modal" role="dialog" aria-modal="true" aria-label="Select Delivery Country" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto no-print">
-    <div id="country-modal-inner" class="max-w-4xl mx-auto my-3 sm:my-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden"></div>
+  <div id="country-modal" role="dialog" aria-modal="true" aria-label="Select Delivery Country" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto no-print">
+    <div id="country-modal-inner" class="max-w-4xl mx-auto my-3 sm:my-6 bg-white dark:bg-[#161617] rounded-[22px] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl overflow-hidden"></div>
   </div>
 
   <!-- 6. BROCENT.COM <-> FINOS PRODUCTION API CONTRACT & RBAC SPEC MODAL -->
-  <div id="api-spec-modal" role="dialog" aria-modal="true" aria-label="Website to FINOS Integration Contract" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto no-print">
-    <div id="api-spec-modal-inner" class="max-w-5xl mx-auto my-3 sm:my-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden"></div>
+  <div id="api-spec-modal" role="dialog" aria-modal="true" aria-label="Website to FINOS Integration Contract" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto no-print">
+    <div id="api-spec-modal-inner" class="max-w-5xl mx-auto my-3 sm:my-6 bg-white dark:bg-[#161617] rounded-[22px] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl overflow-hidden"></div>
   </div>
 
   <!-- 6B. BROCENT 11 LEGAL ENTITIES & T1-T6 GLOBAL TRANSACTION RULEBOOK MODAL -->
-  <div id="entity-modal" role="dialog" aria-modal="true" aria-label="Brocent 11 Legal Entities and Tax Rules" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto no-print">
-    <div id="entity-modal-inner" class="max-w-6xl mx-auto my-3 sm:my-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden"></div>
+  <div id="entity-modal" role="dialog" aria-modal="true" aria-label="Brocent 11 Legal Entities and Tax Rules" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto no-print">
+    <div id="entity-modal-inner" class="max-w-6xl mx-auto my-3 sm:my-6 bg-white dark:bg-[#161617] rounded-[22px] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl overflow-hidden"></div>
   </div>
 
   <!-- 7. MOBILE STICKY SUBMIT BAR -->
-  <div id="mobile-checkout-bar" class="sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-3 py-2 shadow-lg no-print"></div>
+  <div id="mobile-checkout-bar" class="sm:hidden fixed bottom-0 left-0 right-0 z-30 ads-glass-nav border-t border-black/[0.08] px-3 py-2 shadow-lg no-print"></div>
 
   <!-- Toast -->
   <div id="toast-box" class="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-50 space-y-2 pointer-events-none no-print"></div>
@@ -181,6 +186,7 @@
   <script src="./assets/pricing-mall-v4-scale.js"></script>
   <script src="./assets/pricing-pdp-standard.js"></script>
   <script src="./assets/pricing-entity-tax-engine.js"></script>
+  <script src="./assets/pricing-apple-dell-v7.js"></script>
   <script>
     (function () {
       const BASE = window.BROCENT_STORE_DATA;
@@ -265,48 +271,44 @@
         }
       };
 
+      const draft = (window.BROCENT_V7 && window.BROCENT_V7.loadCheckoutDraft()) || {};
+
       const state = {
         lang: saved.lang || "zh",
         countryId: saved.countryId || "HK",
-        buyerCountryId: saved.countryId || "HK",
+        buyerCountryId: saved.buyerCountryId || draft.buyerCountryId || saved.countryId || "HK",
         currency: saved.currency || "HKD",
-        step: "checkout", // 'checkout' | 'confirmed'
-        /* Step 1: Identity Mode ('new_guest' = 0-registration silent FINOS account | 'returning_otp' = existing FINOS customer) */
+        step: "checkout",
         authMode: "new_guest",
         otpEmail: "procurement@apex-capital.hk",
         otpSent: false,
         otpCode: "882910",
         verifiedProfile: null,
-        /* Global 11-Entity & Tax Engine Controls */
-        contractPreference: "local_tax_invoice", // 'local_tax_invoice' | 'offshore_hub'
+        contractPreference: saved.contractPreference || draft.contractPreference || "local_tax_invoice",
         needLocalTaxInvoice: false,
         hasValidEuVat: true,
         activeScenarioKey: "",
-        /* Buyer Form Fields */
-        workEmail: saved.workEmail || "",
-        companyName: saved.companyName || "",
-        contactName: "",
-        phone: "",
-        poNumber: "",
-        taxId: "",
-        shippingAddress: "",
-        tenantMode: "existing", // 'existing' | 'new_tenant'
-        tenantDomain: "",
-        /* Step 3: Three-Track Settlement ('instant_pay' | 'formal_quote_wire' | 'net30_credit') */
-        payTrack: "formal_quote_wire",
-        instantMethod: "card", // 'card' | 'fps_paynow'
-        voucherInput: "YE26-M365AUDIT",
-        voucherApplied: true,
+        workEmail: draft.workEmail || saved.workEmail || "",
+        companyName: draft.companyName || saved.companyName || "",
+        contactName: draft.contactName || "",
+        phone: draft.phone || "",
+        poNumber: draft.poNumber || "",
+        taxId: draft.taxId || "",
+        shippingAddress: draft.shippingAddress || "",
+        tenantMode: "existing",
+        tenantDomain: draft.tenantDomain || "",
+        payTrack: draft.payTrack || "formal_quote_wire",
+        instantMethod: "card",
+        voucherInput: "",
+        voucherApplied: false,
         agreeTerms: true,
         formError: "",
-        /* Post-Order FINOS Handover & Post-Payment Self-Service E-Invoice State */
         submittedOrder: null,
-        portalPreviewRole: "billing_buyer", // 'billing_buyer' | 'it_operator'
+        portalPreviewRole: "billing_buyer",
         einvoiceFormOpen: false,
         einvoiceIssued: false,
         einvoiceTaxIdInput: "",
         einvoiceBranchInput: "00000 (Head Office)",
-        /* Modals */
         countryModalOpen: false,
         countrySearch: "",
         countryCont: "all",
@@ -316,16 +318,43 @@
       };
 
       function persistShared() {
-        if (!STD || !STD.saveSharedState) return;
-        STD.saveSharedState({
-          lang: state.lang,
-          countryId: state.countryId,
-          currency: state.currency,
-          cart: state.cart,
-          companyName: state.companyName,
-          workEmail: state.workEmail
-        });
+        if (STD && STD.saveSharedState) {
+          STD.saveSharedState({
+            lang: state.lang,
+            countryId: state.countryId,
+            buyerCountryId: state.buyerCountryId,
+            contractPreference: state.contractPreference,
+            currency: state.currency,
+            cart: state.cart,
+            companyName: state.companyName,
+            workEmail: state.workEmail
+          });
+        }
+        if (window.BROCENT_V7 && window.BROCENT_V7.saveCheckoutDraft) {
+          window.BROCENT_V7.saveCheckoutDraft({
+            workEmail: state.workEmail,
+            companyName: state.companyName,
+            contactName: state.contactName,
+            phone: state.phone,
+            poNumber: state.poNumber,
+            taxId: state.taxId,
+            shippingAddress: state.shippingAddress,
+            tenantDomain: state.tenantDomain,
+            buyerCountryId: state.buyerCountryId,
+            contractPreference: state.contractPreference,
+            payTrack: state.payTrack
+          });
+        }
       }
+
+      window.shareCheckoutBag = function () {
+        persistShared();
+        if (window.BROCENT_V7) {
+          window.BROCENT_V7.copyShareLink(state, window.location.href.split("?")[0], function () {
+            toast("跨设备 / 转交财务老板审批专属链接已复制，在任意手机或电脑点开即可 1 秒还原完整清单与税额！");
+          });
+        }
+      };
 
       function loc(v) { return typeof v === "string" ? v : (v ? (v[state.lang] || v.zh || v.en || "") : ""); }
       function getCountry(iso2) {
@@ -475,9 +504,9 @@
           <div class="flex items-center justify-between gap-2.5">
             <div class="min-w-0">
               <div class="text-[10px] text-slate-500 truncate">${tx.modeCode} · ${ent.code}签约 (${state.currency})</div>
-              <div class="font-mono text-sm font-extrabold text-[#d92d20] dark:text-red-400 tabular-nums truncate">${fmtAmount(comp.dueNow)}${comp.rfqCount ? ` + ${comp.rfqCount}项锁价` : ""}</div>
+              <div class="font-mono text-sm font-extrabold text-[#1d1d1f] dark:text-white tabular-nums truncate">${fmtAmount(comp.dueNow)}${comp.rfqCount ? ` + ${comp.rfqCount}项锁价` : ""}</div>
             </div>
-            <button type="button" onclick="submitEnterpriseOrder()" class="px-4 h-10 rounded-full bg-[#d92d20] text-white text-xs font-extrabold shrink-0 shadow-md">
+            <button type="button" onclick="submitEnterpriseOrder()" class="px-4 h-10 rounded-full ads-btn-primary text-xs shrink-0">
               ${state.payTrack === "instant_pay" ? "立即支付下单" : state.payTrack === "net30_credit" ? "授信一键下单" : "生成正式锁价单"}
             </button>
           </div>
@@ -603,57 +632,61 @@
                       </div>
 
                       <div class="space-y-1">
-                        <label class="font-bold text-slate-700 dark:text-slate-200">采购联系人姓名 <span class="text-red-500">*</span></label>
-                        <input id="inp-contact" type="text" value="${state.contactName}" oninput="state.contactName=this.value" placeholder="如：张经理 / Alex Wong" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
+                        <label class="font-bold text-slate-700 dark:text-slate-200">采购联系人姓名 <span class="text-[#0071e3]">*</span></label>
+                        <input id="inp-contact" type="text" value="${state.contactName}" oninput="state.contactName=this.value;persistShared()" placeholder="如：张经理 / Alex Wong" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
                       </div>
 
                       <div class="space-y-1">
                         <label class="font-bold text-slate-700 dark:text-slate-200">联系电话 / WhatsApp / 微信</label>
-                        <input type="tel" value="${state.phone}" oninput="state.phone=this.value" placeholder="+852 / +65 / +86 手机号码（用于紧急交付确认）" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
+                        <input type="tel" value="${state.phone}" oninput="state.phone=this.value;persistShared()" placeholder="+852 / +65 / +86 手机号码（用于紧急交付确认）" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
                       </div>
 
                       <div class="space-y-1">
                         <label class="font-bold text-slate-700 dark:text-slate-200">交付与服务执行国家 (142国)</label>
                         <button type="button" onclick="openCountryModal(true)" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 flex items-center justify-between font-bold">
-                          <span>📍 ${loc(cty.name)} (${cty.iso3} · ${cty.hub})</span>
-                          <span class="text-teal-700 dark:text-teal-400 text-[11px]">切换 ▾</span>
+                          <span>${loc(cty.name)} (${cty.iso3} · ${cty.hub})</span>
+                          <span class="text-[#0071e3] dark:text-[#2997ff] text-[11px]">切换 ›</span>
                         </button>
                       </div>
 
                       <div class="space-y-1">
                         <label class="font-bold text-slate-700 dark:text-slate-200">贵司内部采购单号 PO# / 税号（选填）</label>
-                        <input type="text" value="${state.poNumber || state.taxId}" oninput="state.poNumber=this.value" placeholder="${cty.id === 'CN' ? '选填：统一社会信用代码（开6%专票用）或 PO#' : '选填：内部 PO 编号或 VAT/UEN 税号（可后补）'}" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
+                        <input type="text" value="${state.poNumber || state.taxId}" oninput="state.poNumber=this.value;persistShared()" placeholder="${cty.id === 'CN' ? '选填：统一社会信用代码（开6%专票用）或 PO#' : '选填：内部 PO 编号或 VAT/UEN 税号（可后补）'}" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
                       </div>
+                    </div>
+                    <div class="pt-1 flex items-center justify-between text-[11px] text-[#6e6e73]">
+                      <span>草稿与采购清单已在本机自动持久化保存（关闭页面不丢失）</span>
+                      <button type="button" onclick="shareCheckoutBag()" class="font-medium text-[#0071e3] dark:text-[#2997ff] hover:underline">换电脑或转交老板审批？复制专属链接 ›</button>
                     </div>
                   </section>
 
                   <!-- BLOCK 2: SMART DELIVERY & CONDITIONAL FINOS SIGNING CENTER GATE -->
-                  <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4 shadow-2xs text-xs">
+                  <section class="ads-card p-4 sm:p-6 space-y-4 text-xs">
                     <div class="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-                      <span class="w-6 h-6 rounded-full bg-slate-900 dark:bg-teal-600 text-white font-mono text-xs font-extrabold inline-flex items-center justify-center">2</span>
-                      <h2 class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">商品开通、收货与协议签署方式（按购物车品项智能匹配）</h2>
+                      <span class="w-6 h-6 rounded-full bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] font-mono text-xs font-bold inline-flex items-center justify-center">2</span>
+                      <h2 class="text-sm sm:text-base font-semibold text-[#1d1d1f] dark:text-white">商品开通、收货与协议签署方式（按清单品项自动匹配）</h2>
                     </div>
 
                     ${comp.hasCloud ? `
-                      <div class="p-3.5 rounded-xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-900 space-y-2">
-                        <div class="font-extrabold text-blue-950 dark:text-blue-200">⚡ 云端软件授权交付配置（1–4 工作小时原厂云直发）</div>
+                      <div class="p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] space-y-2">
+                        <div class="font-semibold text-[#1d1d1f] dark:text-white">云端软件授权交付配置（1–4 工作小时原厂云直发）</div>
                         <div class="flex flex-wrap gap-2">
-                          <button type="button" onclick="state.tenantMode='existing';renderPage()" class="px-3 py-1.5 rounded-lg border font-bold ${state.tenantMode === 'existing' ? 'bg-white dark:bg-slate-900 border-blue-600 text-blue-800 dark:text-blue-300' : 'border-slate-200 dark:border-slate-700 text-slate-600'}">注入现有企业租户 / 控制台</button>
-                          <button type="button" onclick="state.tenantMode='new_tenant';renderPage()" class="px-3 py-1.5 rounded-lg border font-bold ${state.tenantMode === 'new_tenant' ? 'bg-white dark:bg-slate-900 border-blue-600 text-blue-800 dark:text-blue-300' : 'border-slate-200 dark:border-slate-700 text-slate-600'}">免费新建企业独立官方租户</button>
+                          <button type="button" onclick="state.tenantMode='existing';renderPage()" class="px-3 py-1.5 rounded-full border font-semibold ${state.tenantMode === 'existing' ? 'sku-pill-active text-[#0071e3]' : 'border-black/[0.1] dark:border-white/[0.14] text-[#6e6e73]'}">注入现有企业租户 / 控制台</button>
+                          <button type="button" onclick="state.tenantMode='new_tenant';renderPage()" class="px-3 py-1.5 rounded-full border font-semibold ${state.tenantMode === 'new_tenant' ? 'sku-pill-active text-[#0071e3]' : 'border-black/[0.1] dark:border-white/[0.14] text-[#6e6e73]'}">免费新建企业独立官方租户</button>
                         </div>
                         ${state.tenantMode === "existing" ? `
-                          <input type="text" value="${state.tenantDomain}" oninput="state.tenantDomain=this.value" placeholder="选填现有租户主域名（如 company.com 或 company.onmicrosoft.com，亦可下单后由顾问对接）" class="w-full h-9 px-3 rounded-lg border border-blue-200 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs" />
-                        ` : `<div class="text-[11px] text-slate-600 dark:text-slate-300">✓ 博迅 CSP 团队将按贵司企业邮箱域名免费初始化全新官方独立租户，并将最高 Global Admin 权限 100% 移交贵司。</div>`}
+                          <input type="text" value="${state.tenantDomain}" oninput="state.tenantDomain=this.value;persistShared()" placeholder="选填现有租户主域名（如 company.com 或 company.onmicrosoft.com）" class="w-full h-9 px-3 rounded-xl border border-black/[0.12] dark:border-white/[0.14] bg-white dark:bg-black font-mono text-xs" />
+                        ` : `<div class="text-[11px] text-[#6e6e73]">✓ 博迅 CSP 团队将按贵司企业邮箱域名免费初始化全新官方独立租户，并将最高 Global Admin 权限 100% 移交贵司。</div>`}
                       </div>
                     ` : ""}
 
                     ${comp.hasHardware ? `
-                      <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+                      <div class="p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] space-y-2">
                         <div class="flex items-center justify-between">
-                          <span class="font-extrabold text-slate-900 dark:text-white">📦 物理硬件收货地址（由 ${cty.hub} 授权总代仓直发 ${loc(cty.name)}）</span>
-                          <span class="font-mono text-[10px] text-teal-700 dark:text-teal-300">自动适配 ${cty.id} 电源插头与当地保修</span>
+                          <span class="font-semibold text-[#1d1d1f] dark:text-white">物理硬件收货地址（由 ${cty.hub} 授权总代仓直发 ${loc(cty.name)}）</span>
+                          <span class="font-mono text-[10px] text-[#0071e3] dark:text-[#2997ff]">自动适配 ${cty.id} 电源制式与当地联保</span>
                         </div>
-                        <input type="text" value="${state.shippingAddress}" oninput="state.shippingAddress=this.value" placeholder="输入 ${loc(cty.name)} 办公室或机房详细收货地址（支持在正式锁价单确认后补充多地分批寄送地址）" class="w-full h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+                        <input type="text" value="${state.shippingAddress}" oninput="state.shippingAddress=this.value;persistShared()" placeholder="输入 ${loc(cty.name)} 办公室或机房详细收货地址" class="w-full h-9 px-3 rounded-xl border border-black/[0.12] dark:border-white/[0.14] bg-white dark:bg-black text-xs" />
                       </div>
                     ` : ""}
 
@@ -890,49 +923,49 @@
                       </span>
                     </label>
 
-                    <button type="button" onclick="submitEnterpriseOrder()" class="hidden sm:flex w-full h-12 rounded-xl bg-[#d92d20] hover:bg-red-700 text-white text-sm font-extrabold items-center justify-center gap-2 shadow-md transition">
+                    <button type="button" onclick="submitEnterpriseOrder()" class="hidden sm:flex w-full h-12 rounded-full ads-btn-primary text-sm items-center justify-center gap-2">
                       <span>${primaryBtnLabel}</span>
                     </button>
                   </section>
                 </div>
 
                 <!-- ========================================================= -->
-                <!-- RIGHT 5 COLS: LIVE ORDER SUMMARY & EDITABLE CART          -->
+                <!-- RIGHT 5 COLS: APPLE BAG & LIVE T1-T6 TAX LEDGER           -->
                 <!-- ========================================================= -->
-                <aside class="lg:col-span-5 min-w-0 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4 lg:sticky lg:top-20 shadow-2xs text-xs">
-                  <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                <aside class="lg:col-span-5 min-w-0 ads-card p-5 sm:p-6 space-y-4 lg:sticky lg:top-20 text-xs">
+                  <div class="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.08] pb-3">
                     <div>
-                      <h2 class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">订单商品与税务结算明细 (${state.cart.length} 项)</h2>
-                      <div class="text-[11px] text-slate-500">买方：${tx.buyerIso} → 交付：${loc(cty.name)} (${cty.id}) · 签约：${ent.code}</div>
+                      <h2 class="text-sm sm:text-base font-semibold text-[#1d1d1f] dark:text-white">企业采购袋与税务结算明细 (${state.cart.length} 项)</h2>
+                      <div class="text-[11px] text-[#6e6e73]">买方：${tx.buyerIso} → 交付：${loc(cty.name)} (${cty.id}) · 签约法人：${ent.code}</div>
                     </div>
-                    <a href="./pricing-marketplace-redesign.html" class="text-[11px] font-bold text-teal-700 dark:text-teal-400 hover:underline">+ 继续加购</a>
+                    <a href="./pricing-marketplace-redesign.html" class="text-xs font-medium text-[#0071e3] dark:text-[#2997ff] hover:underline">+ 继续选购</a>
                   </div>
 
                   <div class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
                     ${state.cart.map(it => {
                       const sub = getCartLineSubtotal(it);
                       return `
-                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+                        <div class="p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] space-y-2">
                           <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
-                              <a href="./pricing-product-detail.html?id=${encodeURIComponent(it.productId)}&country=${state.countryId}" class="font-bold text-slate-900 dark:text-white hover:text-teal-700 leading-snug block">${loc(it.title)}</a>
-                              <div class="flex items-center gap-2 mt-0.5 font-mono text-[10px] text-slate-400">
+                              <a href="./pricing-product-detail.html?id=${encodeURIComponent(it.productId)}&country=${state.countryId}" class="font-semibold text-[#1d1d1f] dark:text-white hover:text-[#0071e3] leading-snug block">${loc(it.title)}</a>
+                              <div class="flex items-center gap-2 mt-0.5 font-mono text-[10px] text-[#86868b]">
                                 <span>MPN: ${it.sku}</span>
                                 <span>·</span>
-                                <span>${it.isHardware ? "物理硬件 (PHYSICAL_HW)" : it.recurring ? "云/托管订阅 OpEx" : "技术服务/审计"}</span>
+                                <span>${it.isHardware ? "Physical Hardware" : it.recurring ? "Subscription (OpEx)" : "Engineering / Audit"}</span>
                               </div>
                             </div>
-                            <button type="button" onclick="removeItem('${it.uid}')" aria-label="Remove item" class="text-slate-400 hover:text-red-500">✕</button>
+                            <button type="button" onclick="removeItem('${it.uid}')" aria-label="Remove item" class="text-[#86868b] hover:text-[#1d1d1f]">✕</button>
                           </div>
-                          <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/60 dark:border-slate-700/60">
-                            <div class="inline-flex items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-                              <button type="button" onclick="stepItem('${it.uid}', -1)" class="w-6 h-6 font-bold">−</button>
-                              <span class="px-2.5 font-mono font-bold tabular-nums">${it.qty}</span>
-                              <button type="button" onclick="stepItem('${it.uid}', 1)" class="w-6 h-6 font-bold">+</button>
+                          <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-black/[0.05] dark:border-white/[0.06]">
+                            <div class="inline-flex items-center rounded-full border border-black/[0.1] dark:border-white/[0.14] bg-white dark:bg-black">
+                              <button type="button" onclick="stepItem('${it.uid}', -1)" class="w-6 h-6 font-semibold">−</button>
+                              <span class="px-2.5 font-mono font-semibold tabular-nums">${it.qty}</span>
+                              <button type="button" onclick="stepItem('${it.uid}', 1)" class="w-6 h-6 font-semibold">+</button>
                             </div>
-                            <div class="text-right font-mono font-extrabold ${it.isRfq ? 'text-amber-700 dark:text-amber-400' : 'text-slate-900 dark:text-white'} tabular-nums">
-                              ${it.isRfq ? "当日渠道锁价 (2h)" : fmtAmount(sub)}
-                              <span class="text-[10px] font-normal text-slate-400 ml-0.5">/${loc(it.unitText)}</span>
+                            <div class="text-right font-mono font-semibold text-[#1d1d1f] dark:text-white tabular-nums">
+                              ${it.isRfq ? "2h Channel Price Lock" : fmtAmount(sub)}
+                              <span class="text-[10px] font-normal text-[#86868b] ml-0.5">/${loc(it.unitText)}</span>
                             </div>
                           </div>
                         </div>
@@ -940,35 +973,40 @@
                     }).join("")}
                   </div>
 
-                  <!-- Promo Code Strip -->
-                  <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
-                    <input type="text" value="${state.voucherInput}" oninput="state.voucherInput=this.value" placeholder="输入企业优惠码" class="flex-1 h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-[11px]" />
-                    <span class="px-2.5 py-1 rounded-lg bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300 font-mono text-[10px] font-bold border border-red-200 dark:border-red-800">✓ YE26 已生效</span>
+                  <!-- Cross-Device & CFO/Approver Shareable Bag Link Card -->
+                  <div class="p-3 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-[11px] font-semibold text-[#1d1d1f] dark:text-white">跨设备接力 / 转交老板或财务付款</div>
+                      <div class="text-[10px] text-[#6e6e73] truncate">免登录一键还原完整采购清单与 11 国税额</div>
+                    </div>
+                    <button type="button" onclick="shareCheckoutBag()" class="px-3 py-1.5 rounded-full bg-white dark:bg-[#161617] border border-black/[0.1] dark:border-white/[0.14] hover:border-[#0071e3] text-[11px] font-semibold text-[#0071e3] dark:text-[#2997ff] shrink-0 transition">
+                      复制专属链接
+                    </button>
                   </div>
 
                   <!-- Financial & Tax Engine Totals Breakdown -->
-                  <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-2">
+                  <div class="p-4 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] space-y-2.5">
                     <div class="flex justify-between">
-                      <span class="text-slate-500">未税目录净额合计 (Net Excl. Tax)</span>
-                      <span class="font-mono font-extrabold text-slate-900 dark:text-white tabular-nums">${fmtAmount(comp.netSubtotal)}</span>
+                      <span class="text-[#6e6e73]">未税目录净额合计 (Net Excl. Tax)</span>
+                      <span class="font-mono font-semibold text-[#1d1d1f] dark:text-white tabular-nums">${fmtAmount(comp.netSubtotal)}</span>
                     </div>
                     ${comp.hwUpliftAmt > 0 ? `
                       <div class="flex justify-between text-amber-800 dark:text-amber-300">
-                        <span>硬件异地本地完税与调拨溢价 (+${tx.hwCrossBorderUpliftPct}%)</span>
-                        <span class="font-mono font-extrabold tabular-nums">+${fmtAmount(comp.hwUpliftAmt)}</span>
+                        <span>跨境异地本地硬件完税与调拨缓冲 (+${tx.hwCrossBorderUpliftPct}%)</span>
+                        <span class="font-mono font-semibold tabular-nums">+${fmtAmount(comp.hwUpliftAmt)}</span>
                       </div>
                     ` : ""}
-                    <div class="flex justify-between ${comp.totalTaxAmt === 0 ? 'text-teal-700 dark:text-teal-300' : 'text-slate-700 dark:text-slate-200'}">
+                    <div class="flex justify-between ${comp.totalTaxAmt === 0 ? 'text-[#0071e3] dark:text-[#2997ff]' : 'text-[#1d1d1f] dark:text-white'}">
                       <span>法定销项税 (${tx.outputServiceTaxPct === 0 && tx.outputGoodsTaxPct === 0 ? '0% 跨境免税/零税率' : ent.taxName})</span>
-                      <span class="font-mono font-extrabold tabular-nums">${comp.totalTaxAmt === 0 ? fmtAmount(0) + ' (免税)' : '+' + fmtAmount(comp.totalTaxAmt)}</span>
+                      <span class="font-mono font-semibold tabular-nums">${comp.totalTaxAmt === 0 ? fmtAmount(0) + ' (0%)' : '+' + fmtAmount(comp.totalTaxAmt)}</span>
                     </div>
-                    <div class="flex justify-between text-[11px] text-slate-400">
+                    <div class="flex justify-between text-[11px] text-[#6e6e73]">
                       <span>签约及开票法人</span>
-                      <span class="font-mono truncate max-w-[210px]">${ent.legalName}</span>
+                      <span class="font-mono truncate max-w-[210px] text-[#1d1d1f] dark:text-white">${ent.legalName}</span>
                     </div>
-                    <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-baseline justify-between">
-                      <span class="font-extrabold text-slate-900 dark:text-white">${state.payTrack === "instant_pay" ? "本次含税/落地应付总额" : "本次锁价结算总额"}</span>
-                      <span class="font-mono text-lg sm:text-xl font-extrabold text-[#d92d20] dark:text-red-400 tabular-nums">
+                    <div class="pt-2.5 border-t border-black/[0.08] dark:border-white/[0.1] flex items-baseline justify-between">
+                      <span class="font-semibold text-sm text-[#1d1d1f] dark:text-white">${state.payTrack === "instant_pay" ? "应付总额" : "正式锁价总额"}</span>
+                      <span class="font-mono text-xl font-semibold text-[#1d1d1f] dark:text-white tabular-nums tracking-tight">
                         ${fmtAmount(comp.dueNow)}${comp.rfqCount ? ` + ${comp.rfqCount} RFQ` : ""}
                       </span>
                     </div>
@@ -976,6 +1014,8 @@
                 </aside>
               </div>
             `}
+
+            ${window.BROCENT_V7 ? window.BROCENT_V7.renderRecentlyViewedHtml({ lang: state.lang, countryId: state.countryId }) : ""}
           </div>
         `;
       }
@@ -1040,7 +1080,7 @@
                 </div>
                 <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
                   <div class="text-slate-400">${isPaid ? "已结算/挂账总额" : "14天锁定总价"}</div>
-                  <div class="font-mono font-extrabold text-[#d92d20] dark:text-red-400 mt-0.5">${fmtAmount(ord.dueNow, ord.currency)}${ord.rfqCount ? ` + ${ord.rfqCount} RFQ` : ""}</div>
+                  <div class="font-mono font-extrabold text-[#1d1d1f] dark:text-white mt-0.5">${fmtAmount(ord.dueNow, ord.currency)}${ord.rfqCount ? ` + ${ord.rfqCount} RFQ` : ""}</div>
                 </div>
               </div>
             </section>

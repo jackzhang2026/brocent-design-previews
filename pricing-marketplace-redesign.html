@@ -32,18 +32,18 @@
   </script>
   <style>
     :root {
-      --mall-bg: #f4f5f7;
+      --mall-bg: #f5f5f7;
       --mall-surface: #ffffff;
-      --mall-border: #e5e7eb;
-      --mall-ink: #111827;
-      --mall-price: #d92d20;
+      --mall-border: rgba(0, 0, 0, 0.08);
+      --mall-ink: #1d1d1f;
+      --mall-price: #1d1d1f;
     }
     html.dark {
-      --mall-bg: #0b0f17;
-      --mall-surface: #131b2a;
-      --mall-border: #243248;
-      --mall-ink: #f8fafc;
-      --mall-price: #f87171;
+      --mall-bg: #000000;
+      --mall-surface: #161617;
+      --mall-border: rgba(255, 255, 255, 0.1);
+      --mall-ink: #f5f5f7;
+      --mall-price: #f5f5f7;
     }
     body {
       background-color: var(--mall-bg);
@@ -55,35 +55,35 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .studio-stage {
-      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f1f4f9 100%);
+      background: linear-gradient(180deg, #fbfbfd 0%, #f2f2f5 100%);
     }
     html.dark .studio-stage {
-      background: radial-gradient(circle at 50% 42%, #202d42 0%, #151e2e 100%);
+      background: linear-gradient(180deg, #222225 0%, #19191b 100%);
     }
     .mall-card {
       background-color: var(--mall-surface);
       border: 1px solid var(--mall-border);
-      border-radius: 12px;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
+      border-radius: 20px;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.2s ease;
     }
     .mall-card:hover {
-      transform: translateY(-2px);
-      border-color: #cbd5e1;
-      box-shadow: 0 12px 26px -12px rgba(15, 23, 42, 0.13);
+      transform: translateY(-3px);
+      border-color: #d2d2d7;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.075);
     }
     html.dark .mall-card:hover {
-      border-color: #3b4f6e;
-      box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.55);
+      border-color: #424245;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
     }
     .sku-pill-active {
-      border-color: #0f766e !important;
-      background-color: rgba(15, 118, 110, 0.06);
-      box-shadow: inset 0 0 0 1px #0f766e;
+      border-color: #0071e3 !important;
+      background-color: rgba(0, 113, 227, 0.05);
+      box-shadow: 0 0 0 1.5px #0071e3;
     }
     html.dark .sku-pill-active {
-      border-color: #2dd4bf !important;
-      background-color: rgba(20, 184, 166, 0.14);
-      box-shadow: inset 0 0 0 1px #2dd4bf;
+      border-color: #2997ff !important;
+      background-color: rgba(41, 151, 255, 0.12);
+      box-shadow: 0 0 0 1.5px #2997ff;
     }
     .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -99,127 +99,130 @@
       #mall-root { display: none !important; }
     }
   </style>
+  <link rel="stylesheet" href="./assets/pricing-apple-dell-v7.css" />
 </head>
 <body class="overflow-x-hidden selection:bg-teal-600/20">
 
   <div id="mall-root" class="min-h-screen flex flex-col">
     <!-- ================================================================= -->
-    <!-- 1. TOP GLOBAL ENTERPRISE UTILITY BAR (142国覆盖 · 19币种 · 4语言) -->
+    <!-- 1. APPLE/DELL ARCHITECTURAL GLOBAL RIBBON (142 Countries · 19 Currencies) -->
     <!-- ================================================================= -->
-    <div class="bg-slate-900 text-slate-200 text-xs border-b border-slate-800 no-print">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 h-8 flex items-center justify-between gap-2">
-        <div class="hidden sm:flex items-center gap-4 truncate">
-          <span id="utl-official" class="font-semibold text-white truncate">博迅（Brocent）全球企业直营商城</span>
-          <span id="utl-scale-pill" class="px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 border border-teal-500/30 font-mono text-[11px]">142 国交付 · 128,640+ SKU</span>
-          <span id="utl-promise" class="hidden lg:inline text-slate-300">✓ 官网明码实价 = 正式书面合同报价</span>
+    <div class="bg-[#1d1d1f] text-[#d2d2d7] text-xs border-b border-white/10 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-2">
+        <div class="hidden sm:flex items-center gap-3.5 truncate">
+          <span id="utl-official" class="font-medium text-white tracking-tight truncate">Brocent Store</span>
+          <span class="text-white/20">|</span>
+          <span id="utl-scale-pill" class="font-mono text-[11px] text-[#a1a1a6]">142 Countries · 11 Legal Entities · 128,640+ SKUs</span>
+          <span id="utl-promise" class="hidden lg:inline text-[#a1a1a6]">Published Price = Formal Contract Quote</span>
         </div>
 
-        <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 shrink-0">
+        <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-2 shrink-0">
           <!-- Mobile Country Trigger -->
-          <button type="button" onclick="openCountryModal(true)" class="sm:hidden h-6 px-2 rounded bg-slate-800 border border-slate-700 text-[11px] font-semibold text-teal-300 inline-flex items-center gap-1 truncate max-w-[145px]">
-            <span>📍</span><span id="mob-country-lbl" class="truncate">中国香港</span><span>▾</span>
+          <button type="button" onclick="openCountryModal(true)" class="sm:hidden h-6 px-2.5 rounded-full bg-white/10 text-[11px] font-medium text-white inline-flex items-center gap-1.5 truncate max-w-[155px]">
+            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 010 18M12 3a14.5 14.5 0 000 18"/></svg>
+            <span id="mob-country-lbl" class="truncate">Hong Kong</span>
           </button>
 
-          <div class="flex items-center gap-1.5 sm:gap-2">
+          <div class="flex items-center gap-2">
             <!-- 19-Currency Switcher -->
             <label for="top-cur-sel" class="sr-only">Currency</label>
-            <select id="top-cur-sel" onchange="changeCurrency(this.value)" class="h-6 px-1.5 rounded bg-slate-800 text-slate-100 border border-slate-700 font-mono text-[11px] font-semibold focus:outline-none focus:border-teal-400"></select>
+            <select id="top-cur-sel" onchange="changeCurrency(this.value)" class="h-6 px-2 rounded-md bg-white/10 text-white border border-white/15 font-mono text-[11px] font-medium focus:outline-none focus:border-[#2997ff]"></select>
 
             <!-- 4-Language Switcher -->
             <label for="top-lang-sel" class="sr-only">Language</label>
-            <select id="top-lang-sel" onchange="changeLang(this.value)" class="h-6 px-1.5 rounded bg-slate-800 text-slate-100 border border-slate-700 text-[11px] focus:outline-none focus:border-teal-400">
-              <option value="zh">简体</option>
-              <option value="zh-tw">繁體</option>
-              <option value="en">EN</option>
+            <select id="top-lang-sel" onchange="changeLang(this.value)" class="h-6 px-2 rounded-md bg-white/10 text-white border border-white/15 text-[11px] focus:outline-none focus:border-[#2997ff]">
+              <option value="zh">简体中文</option>
+              <option value="zh-tw">繁體中文</option>
+              <option value="en">English</option>
               <option value="ja">日本語</option>
             </select>
 
             <!-- Dark Mode -->
-            <button type="button" id="theme-toggle-btn" onclick="toggleDarkTheme()" aria-label="Toggle Theme" class="w-6 h-6 rounded bg-slate-800 border border-slate-700 text-slate-200 hover:text-white inline-flex items-center justify-center text-[11px]">☾</button>
+            <button type="button" id="theme-toggle-btn" onclick="toggleDarkTheme()" aria-label="Toggle Theme" class="w-6 h-6 rounded-md bg-white/10 border border-white/15 text-white/80 hover:text-white inline-flex items-center justify-center text-[11px]">◐</button>
           </div>
         </div>
       </div>
     </div>
 
     <!-- ================================================================= -->
-    <!-- 2. STICKY MEGA-MALL HEADER (LOGO + 142国配送选择 + 全部分类 + 搜索/BOM + 购物车) -->
+    <!-- 2. APPLE FROSTED GLASS STICKY STORE SUB-NAV                       -->
     <!-- ================================================================= -->
-    <header class="sticky top-0 z-40 bg-white/95 dark:bg-[#111827]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs no-print">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3">
-        <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-y-2 gap-x-2.5 sm:gap-x-4">
-          <!-- Left: Brand + Amazon-Style "Deliver to 142 Countries" Pill + Mega-Category Flyout -->
-          <div class="order-1 flex items-center gap-2 sm:gap-3 shrink-0">
-            <button type="button" onclick="goMallHome()" class="flex items-center gap-2 text-left group">
-              <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-950 dark:bg-white text-white dark:text-slate-950 font-extrabold text-sm sm:text-base inline-flex items-center justify-center shadow-xs">B</span>
-              <div>
-                <div class="flex items-center gap-1.5 leading-none">
-                  <span class="font-extrabold tracking-wider text-sm sm:text-base text-slate-950 dark:text-white">BROCENT</span>
-                  <span id="hdr-mall-badge" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-teal-700 text-white">商城</span>
+    <header class="sticky top-0 z-40 ads-glass-nav no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+        <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-y-2.5 gap-x-3 sm:gap-x-5">
+          <!-- Left: Brand Lockup + Country Pill + All Categories -->
+          <div class="order-1 flex items-center gap-2.5 sm:gap-3.5 shrink-0">
+            <button type="button" onclick="goMallHome()" class="flex items-center gap-2.5 text-left group">
+              <span class="w-8 h-8 rounded-lg bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] font-bold text-sm inline-flex items-center justify-center tracking-tight">B</span>
+              <div class="leading-none">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-bold tracking-tight text-sm sm:text-[15px] text-[#1d1d1f] dark:text-white">Brocent</span>
+                  <span id="hdr-mall-badge" class="text-xs font-medium text-[#6e6e73] dark:text-[#a1a1a6]">Store</span>
                 </div>
-                <div id="hdr-mall-sub" class="hidden xl:block text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Global Enterprise IT Store</div>
+                <div id="hdr-mall-sub" class="hidden xl:block text-[10px] text-[#86868b] mt-0.5">Enterprise Procurement</div>
               </div>
             </button>
 
-            <!-- Amazon-Style Global 142-Country Delivery Trigger (Desktop/Tablet) -->
-            <button type="button" id="hdr-country-btn" onclick="openCountryModal(true)" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-teal-600 bg-slate-50 dark:bg-slate-800/80 text-left transition">
-              <span class="text-sm leading-none">📍</span>
+            <!-- Delivery Country Pill (Monochrome Globe SVG) -->
+            <button type="button" id="hdr-country-btn" onclick="openCountryModal(true)" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full border border-black/[0.08] dark:border-white/[0.12] hover:border-[#0071e3] bg-black/[0.03] dark:bg-white/[0.06] text-left transition">
+              <svg class="w-3.5 h-3.5 text-[#1d1d1f] dark:text-white shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 010 18M12 3a14.5 14.5 0 000 18"/></svg>
               <div class="leading-tight">
-                <div id="hdr-deliver-lbl" class="text-[10px] text-slate-500 dark:text-slate-400">交付国家 (142国)</div>
-                <div class="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-1">
+                <div id="hdr-deliver-lbl" class="text-[10px] text-[#6e6e73] dark:text-[#a1a1a6]">Delivery Country</div>
+                <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white flex items-center gap-1">
                   <span id="hdr-country-name">中国香港</span>
-                  <span id="hdr-country-iso" class="font-mono text-[10px] px-1 rounded bg-teal-100 dark:bg-teal-900/70 text-teal-800 dark:text-teal-300">HK</span>
-                  <span class="text-[10px] opacity-60">▾</span>
+                  <span id="hdr-country-iso" class="font-mono text-[10px] text-[#0071e3] dark:text-[#2997ff]">HK</span>
                 </div>
               </div>
             </button>
 
             <!-- 3-Level All-Categories Mega-Menu Trigger -->
             <div class="relative hidden lg:block" id="mega-cat-wrap">
-              <button type="button" onclick="toggleHeaderMega(event)" class="h-10 px-3 rounded-xl bg-slate-100 hover:bg-slate-200/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-bold text-slate-800 dark:text-slate-100 inline-flex items-center gap-1.5 transition">
-                <svg class="w-4 h-4 text-teal-700 dark:text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+              <button type="button" onclick="toggleHeaderMega(event)" class="h-9 px-3.5 rounded-full bg-black/[0.04] hover:bg-black/[0.08] dark:bg-white/[0.08] dark:hover:bg-white/[0.14] text-xs font-semibold text-[#1d1d1f] dark:text-white inline-flex items-center gap-1.5 transition">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
                 <span id="hdr-all-cats-btn">全部分类</span>
-                <span class="text-[10px] opacity-70">▾</span>
               </button>
-              <!-- 2-Pane 3-Level Mega Flyout -->
-              <div id="header-mega-panel" class="hidden absolute left-0 top-full mt-2 w-[54rem] bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden z-50"></div>
+              <div id="header-mega-panel" class="hidden absolute left-0 top-full mt-2.5 w-[54rem] bg-white dark:bg-[#161617] rounded-[20px] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl overflow-hidden z-50"></div>
             </div>
           </div>
 
-          <!-- Center: Smart Autocomplete MPN Search Box + BOM Bulk Order Trigger -->
+          <!-- Center: Apple Spotlight-Style MPN Search + Dell BOM Matcher -->
           <div class="order-3 w-full md:order-2 md:w-auto md:flex-1 max-w-2xl relative" id="search-box-wrap">
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-2">
               <form onsubmit="submitSearchForm(event)" class="relative flex-1 flex items-center">
-                <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"/></svg>
-                <input id="mall-search-input" type="search" autocomplete="off" onfocus="onSearchFocus()" oninput="onSearchInput(this.value)" placeholder="搜索 12.8万+ 商品名称、品牌或原厂料号 (MPN)：如 21QG002MSG、C9200L、M365、Bitdefender..." class="w-full h-9 sm:h-10 pl-9 sm:pl-10 pr-16 sm:pr-20 rounded-full border-2 border-teal-700/80 dark:border-teal-500/80 bg-slate-50 dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:bg-white dark:focus:bg-slate-950 focus:border-teal-700" />
-                <button type="submit" id="hdr-search-btn" class="absolute right-1 top-1 bottom-1 px-3.5 sm:px-4 rounded-full bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition">搜索</button>
+                <svg class="w-4 h-4 text-[#86868b] absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"/></svg>
+                <input id="mall-search-input" type="search" autocomplete="off" onfocus="onSearchFocus()" oninput="onSearchInput(this.value)" placeholder="Search 128,600+ products, brands, or OEM MPNs..." class="w-full h-9 pl-9 pr-16 rounded-full border border-black/[0.1] dark:border-white/[0.14] bg-black/[0.03] dark:bg-white/[0.06] text-xs sm:text-[13px] text-[#1d1d1f] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-black focus:border-[#0071e3] transition" />
+                <button type="submit" id="hdr-search-btn" class="absolute right-1 top-1 bottom-1 px-3.5 rounded-full bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] text-[11px] font-semibold transition">搜索</button>
               </form>
 
-              <!-- Quick BOM / Bulk Part-Number Matcher Button -->
-              <button type="button" onclick="openBomModal(true)" id="hdr-bom-btn" class="h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-full border border-slate-300 dark:border-slate-700 hover:border-teal-600 bg-white dark:bg-slate-800 text-[11px] sm:text-xs font-bold text-slate-700 dark:text-slate-200 shrink-0 inline-flex items-center gap-1 transition" title="批量输入原厂料号或采购清单快速配单">
-                <span>📋</span><span id="hdr-bom-lbl">BOM批量配单</span>
+              <!-- Dell Premier Bulk BOM Quick-Order -->
+              <button type="button" onclick="openBomModal(true)" id="hdr-bom-btn" class="h-9 px-3 rounded-full border border-black/[0.1] dark:border-white/[0.14] hover:border-[#0071e3] bg-white dark:bg-white/[0.06] text-xs font-medium text-[#1d1d1f] dark:text-white shrink-0 inline-flex items-center gap-1.5 transition" title="Bulk MPN / BOM Matcher">
+                <svg class="w-3.5 h-3.5 text-[#0071e3] dark:text-[#2997ff]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                <span id="hdr-bom-lbl">BOM配单</span>
               </button>
             </div>
 
-            <!-- Live Search Autocomplete Dropdown (Categories + Exact MPNs) -->
-            <div id="search-suggest-panel" class="hidden absolute left-0 right-0 top-11 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl z-50 overflow-hidden"></div>
-
-            <div id="hot-keywords-bar" class="hidden xl:flex items-center gap-3 mt-1 px-2 text-[11px] text-slate-500 dark:text-slate-400 truncate"></div>
+            <div id="search-suggest-panel" class="hidden absolute left-0 right-0 top-11 bg-white dark:bg-[#161617] rounded-[18px] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl z-50 overflow-hidden"></div>
+            <div id="hot-keywords-bar" class="hidden"></div>
           </div>
 
-          <!-- Right: Shopping Cart -->
+          <!-- Right: Share Bag Link + Apple Shopping Bag -->
           <div class="order-2 md:order-3 flex items-center gap-2 shrink-0">
-            <button type="button" id="hdr-cart-trigger" onclick="openCartDrawer(true)" class="h-8 sm:h-10 px-3 sm:px-4 rounded-full bg-slate-950 hover:bg-slate-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-white text-xs font-bold inline-flex items-center gap-1.5 sm:gap-2 shadow-xs transition">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-              <span id="hdr-cart-txt">购物车</span>
-              <span id="hdr-cart-badge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white font-mono text-[11px] font-extrabold inline-flex items-center justify-center tabular-nums">0</span>
+            <button type="button" onclick="shareCurrentBag()" class="hidden sm:inline-flex h-9 px-3 rounded-full border border-black/[0.1] dark:border-white/[0.14] hover:border-[#0071e3] text-xs font-medium text-[#1d1d1f] dark:text-white items-center gap-1.5 transition" title="Copy cross-device / approval bag link">
+              <svg class="w-3.5 h-3.5 text-[#0071e3] dark:text-[#2997ff]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+              <span class="hidden lg:inline">分享清单</span>
+            </button>
+            <button type="button" id="hdr-cart-trigger" onclick="openCartDrawer(true)" class="h-9 px-3.5 rounded-full ads-btn-primary text-xs font-semibold inline-flex items-center gap-2 shadow-2xs transition">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a3 3 0 016 0v2"/></svg>
+              <span id="hdr-cart-txt">采购袋</span>
+              <span id="hdr-cart-badge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-white/20 text-white font-mono text-[11px] font-bold inline-flex items-center justify-center tabular-nums">0</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Active Country Fulfillment & SLA Context Ribbon -->
-      <div class="bg-teal-50/70 dark:bg-slate-900/90 border-t border-teal-100 dark:border-slate-800 text-[11px]">
-        <div id="country-fulfillment-strip" class="max-w-7xl mx-auto px-3 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-slate-700 dark:text-slate-300"></div>
+      <!-- Subtle Architectural Fulfillment Context Bar -->
+      <div class="bg-[#fbfbfd]/90 dark:bg-black/60 border-t border-black/[0.05] dark:border-white/[0.06] text-[11px]">
+        <div id="country-fulfillment-strip" class="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[#6e6e73] dark:text-[#a1a1a6]"></div>
       </div>
     </header>
 
@@ -231,7 +234,7 @@
     <!-- ================================================================= -->
     <!-- 4. E-COMMERCE SERVICE ASSURANCE & FOOTER                          -->
     <!-- ================================================================= -->
-    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 mt-auto no-print">
+    <footer class="bg-white dark:bg-[#161617] border-t border-black/[0.08] dark:border-white/[0.1] mt-auto no-print">
       <div id="mall-footer-inner" class="max-w-7xl mx-auto px-4 sm:px-6 pt-9 pb-24 sm:pb-9"></div>
     </footer>
   </div>
@@ -239,33 +242,33 @@
   <!-- =================================================================== -->
   <!-- 5. GLOBAL 142-COUNTRY DELIVERY & TAX SELECTOR MODAL                 -->
   <!-- =================================================================== -->
-  <div id="country-modal" role="dialog" aria-modal="true" aria-label="Select Delivery Country" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto no-print">
-    <div id="country-modal-inner" class="max-w-4xl mx-auto my-3 sm:my-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden"></div>
+  <div id="country-modal" role="dialog" aria-modal="true" aria-label="Select Delivery Country" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto no-print">
+    <div id="country-modal-inner" class="max-w-4xl mx-auto my-3 sm:my-6 bg-white dark:bg-[#161617] rounded-[22px] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl overflow-hidden"></div>
   </div>
 
   <!-- =================================================================== -->
   <!-- 6. QUICK BOM / BULK PART-NUMBER (MPN) MATCHER MODAL                 -->
   <!-- =================================================================== -->
-  <div id="bom-modal" role="dialog" aria-modal="true" aria-label="Bulk BOM Quick Order" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto no-print">
-    <div id="bom-modal-inner" class="max-w-3xl mx-auto my-4 sm:my-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden"></div>
+  <div id="bom-modal" role="dialog" aria-modal="true" aria-label="Bulk BOM Quick Order" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto no-print">
+    <div id="bom-modal-inner" class="max-w-3xl mx-auto my-4 sm:my-8 bg-white dark:bg-[#161617] rounded-[22px] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl overflow-hidden"></div>
   </div>
 
   <!-- =================================================================== -->
   <!-- 7. SHOPPING CART & FORMAL QUOTE CHECKOUT DRAWER                     -->
   <!-- =================================================================== -->
-  <div id="cart-overlay" onclick="openCartDrawer(false)" class="hidden fixed inset-0 bg-slate-950/50 backdrop-blur-[1px] z-50 no-print"></div>
-  <aside id="cart-panel" aria-label="Shopping Cart" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 z-50 transform translate-x-full transition-transform duration-200 flex flex-col shadow-2xl no-print"></aside>
+  <div id="cart-overlay" onclick="openCartDrawer(false)" class="hidden fixed inset-0 bg-black/40 backdrop-blur-[2px] z-50 no-print"></div>
+  <aside id="cart-panel" aria-label="Shopping Bag" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white dark:bg-[#161617] border-l border-black/[0.08] dark:border-white/[0.12] z-50 transform translate-x-full transition-transform duration-200 flex flex-col shadow-2xl no-print"></aside>
 
   <!-- Mobile Facet Filter Drawer (for 375px Catalog Shelf) -->
-  <div id="mob-filter-overlay" onclick="toggleMobileFacetDrawer(false)" class="hidden fixed inset-0 bg-slate-950/50 z-50 no-print"></div>
-  <aside id="mob-filter-drawer" class="fixed top-0 left-0 bottom-0 w-80 max-w-[86vw] bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 z-50 transform -translate-x-full transition-transform duration-200 overflow-y-auto p-4 no-print"></aside>
+  <div id="mob-filter-overlay" onclick="toggleMobileFacetDrawer(false)" class="hidden fixed inset-0 bg-black/50 z-50 no-print"></div>
+  <aside id="mob-filter-drawer" class="fixed top-0 left-0 bottom-0 w-80 max-w-[86vw] bg-white dark:bg-[#161617] border-r border-black/[0.08] dark:border-white/[0.12] z-50 transform -translate-x-full transition-transform duration-200 overflow-y-auto p-4 no-print"></aside>
 
   <!-- Mobile Sticky Bottom App Bar -->
-  <div id="mobile-bottom-bar" class="sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-3 py-2 shadow-lg no-print"></div>
+  <div id="mobile-bottom-bar" class="sm:hidden fixed bottom-0 left-0 right-0 z-30 ads-glass-nav border-t border-black/[0.08] px-3 py-2 shadow-lg no-print"></div>
 
   <!-- Stakeholder 142-Country × 100k-SKU Technical & FINOS Architecture Modal -->
-  <div id="inspector-modal" role="dialog" aria-modal="true" aria-label="100k SKU & FINOS Architecture" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto no-print">
-    <div id="inspector-modal-body" class="max-w-5xl mx-auto my-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden"></div>
+  <div id="inspector-modal" role="dialog" aria-modal="true" aria-label="100k SKU & FINOS Architecture" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto no-print">
+    <div id="inspector-modal-body" class="max-w-5xl mx-auto my-4 bg-white dark:bg-[#161617] rounded-[22px] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl overflow-hidden"></div>
   </div>
 
   <!-- Toast Notification -->
@@ -275,13 +278,14 @@
   <section id="print-bom-sheet" class="hidden p-8 max-w-4xl mx-auto"></section>
 
   <!-- =================================================================== -->
-  <!-- 8. DATA MODULES + V5 GLOBAL MEGA-MALL ENGINE                        -->
+  <!-- 8. DATA MODULES + V7 APPLE × DELL ENTERPRISE STOREFRONT ENGINE      -->
   <!-- =================================================================== -->
   <script src="./assets/pricing-marketplace-data.js"></script>
   <script src="./assets/pricing-finos-expansion.js"></script>
   <script src="./assets/pricing-mall-v3-catalog.js"></script>
   <script src="./assets/pricing-mall-v4-scale.js"></script>
   <script src="./assets/pricing-pdp-standard.js"></script>
+  <script src="./assets/pricing-apple-dell-v7.js"></script>
   <script>
     (function () {
       const BASE = window.BROCENT_STORE_DATA;
@@ -989,12 +993,12 @@
       function getCountryDeliveryBadge(product) {
         const c = getCountry();
         if (product.delivery === "cloud") {
-          return { icon: "⚡", text: { zh: `${c.id} 云端 1–4h 开通`, "zh-tw": `${c.id} 雲端 1–4h 開通`, en: `${c.id} Cloud 1–4h`, ja: `${c.id} クラウド即時` }[state.lang], cls: "text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60" };
+          return { text: { zh: `${c.id} 云端 1–4h 开通`, "zh-tw": `${c.id} 雲端 1–4h 開通`, en: `${c.id} Cloud 1–4h`, ja: `${c.id} クラウド即時` }[state.lang], cls: "text-[#0066cc] dark:text-[#2997ff] bg-[#0071e3]/[0.08]" };
         }
         if (product.delivery === "engineer") {
-          return { icon: "🔧", text: { zh: `${loc(c.name)}自营交付`, "zh-tw": `${loc(c.name)}自營交付`, en: `${c.id} Onsite Ready`, ja: `${loc(c.name)}現地対応` }[state.lang], cls: "text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60" };
+          return { text: { zh: `${loc(c.name)}自营 SLA`, "zh-tw": `${loc(c.name)}自營 SLA`, en: `${c.id} Onsite SLA`, ja: `${loc(c.name)}現地対応` }[state.lang], cls: "text-[#1d1d1f] dark:text-[#f5f5f7] bg-black/[0.05] dark:bg-white/[0.1]" };
         }
-        return { icon: "📦", text: { zh: `${c.hub} 仓配直供`, "zh-tw": `${c.hub} 倉配直供`, en: `${c.hub} Supply`, ja: `${c.hub} 現地調達` }[state.lang], cls: "text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800" };
+        return { text: { zh: `${c.hub} 总代直供`, "zh-tw": `${c.hub} 總代直供`, en: `${c.hub} Supply`, ja: `${c.hub} 正規流通` }[state.lang], cls: "text-[#6e6e73] dark:text-[#a1a1a6] bg-black/[0.04] dark:bg-white/[0.08]" };
       }
 
       function getCartLineSubtotal(item) {
@@ -1019,7 +1023,7 @@
         return { recTotal, oneTotal, rfqCount, itemCount: state.cart.length };
       }
 
-      /* --- DEPARTMENT ICONS --- */
+      /* --- ARCHITECTURAL 1.5PX MONOCHROME DEPARTMENT ICONS --- */
       function getCatIconSvg(icon) {
         const icons = {
           grid: `<path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>`,
@@ -1034,7 +1038,7 @@
           headset: `<path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0z"/>`,
           building: `<path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>`
         };
-        return `<svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">${icons[icon] || icons.grid}</svg>`;
+        return `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">${icons[icon] || icons.grid}</svg>`;
       }
 
       /* --- 2-PANE 3-LEVEL MEGA-MENU RENDERER --- */
@@ -1043,43 +1047,41 @@
         const hoverFn = isHeaderFlyout ? "setHdrMegaDept" : "setHomeHoverDept";
         return `
           <div class="grid grid-cols-12 min-h-[360px]">
-            <!-- Left 4 Cols: 10 L1 Mega-Departments -->
-            <div class="col-span-4 bg-slate-50 dark:bg-slate-950/70 border-r border-slate-200 dark:border-slate-800 py-2">
+            <div class="col-span-4 bg-[#f5f5f7] dark:bg-black/60 border-r border-black/[0.06] dark:border-white/[0.08] py-2.5">
               ${MALL.megaDepartments.map(d => {
                 const active = d.id === dept.id;
                 return `
-                  <button type="button" onmouseenter="${hoverFn}('${d.id}')" onclick="filterByDeptAndL2('${d.id}', 'all')" class="w-full px-3.5 py-2 text-left flex items-center justify-between gap-2 text-xs transition ${active ? 'bg-white dark:bg-slate-900 font-extrabold text-teal-700 dark:text-teal-300 border-l-3 border-teal-700' : 'text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-900/50'}">
-                    <span class="flex items-center gap-2 truncate">
-                      <span class="text-teal-700 dark:text-teal-400 shrink-0">${getCatIconSvg(d.icon)}</span>
+                  <button type="button" onmouseenter="${hoverFn}('${d.id}')" onclick="filterByDeptAndL2('${d.id}', 'all')" class="w-full px-4 py-2 text-left flex items-center justify-between gap-2 text-xs transition ${active ? 'bg-white dark:bg-[#161617] font-semibold text-[#0071e3] dark:text-[#2997ff]' : 'text-[#1d1d1f] dark:text-[#d2d2d7] hover:bg-white/60 dark:hover:bg-white/[0.04]'}">
+                    <span class="flex items-center gap-2.5 truncate">
+                      <span class="shrink-0 opacity-80">${getCatIconSvg(d.icon)}</span>
                       <span class="truncate">${loc(d.name)}</span>
                     </span>
-                    <span class="font-mono text-[10px] text-slate-400 shrink-0">${(d.skuCount / 1000).toFixed(1)}k</span>
+                    <span class="font-mono text-[10px] text-[#86868b] shrink-0">${(d.skuCount / 1000).toFixed(1)}k</span>
                   </button>
                 `;
               }).join("")}
             </div>
 
-            <!-- Right 8 Cols: L2 Sub-Categories + L3 Leaf Tags + Brand Shortcuts -->
-            <div class="col-span-8 p-5 flex flex-col justify-between bg-white dark:bg-slate-900">
+            <div class="col-span-8 p-6 flex flex-col justify-between bg-white dark:bg-[#161617]">
               <div class="space-y-4">
-                <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
+                <div class="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.08] pb-3">
                   <div>
-                    <div class="text-sm font-extrabold text-slate-950 dark:text-white">${loc(dept.name)}</div>
-                    <div class="text-[11px] text-slate-500 font-mono">Category Capacity: ${dept.skuCount.toLocaleString("en-US")} Enterprise SKUs · Global 142-Country Delivery</div>
+                    <div class="text-sm font-semibold text-[#1d1d1f] dark:text-white">${loc(dept.name)}</div>
+                    <div class="text-[11px] text-[#6e6e73] font-mono">${dept.skuCount.toLocaleString("en-US")} Enterprise SKUs · 142-Country Delivery</div>
                   </div>
-                  <button type="button" onclick="filterByDeptAndL2('${dept.id}', 'all')" class="px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300 text-xs font-bold hover:bg-teal-700 hover:text-white transition">进入该馆 →</button>
+                  <button type="button" onclick="filterByDeptAndL2('${dept.id}', 'all')" class="px-3.5 py-1.5 rounded-full ads-btn-primary text-xs">浏览全系 ›</button>
                 </div>
 
                 <div class="space-y-3.5">
                   ${dept.groups.map(g => `
                     <div class="grid grid-cols-12 gap-2 items-start text-xs">
-                      <button type="button" onclick="filterByDeptAndL2('${dept.id}', '${g.id}')" class="col-span-4 text-left font-bold text-slate-900 dark:text-white hover:text-teal-700 dark:hover:text-teal-300 flex items-center gap-1">
+                      <button type="button" onclick="filterByDeptAndL2('${dept.id}', '${g.id}')" class="col-span-4 text-left font-semibold text-[#1d1d1f] dark:text-white hover:text-[#0071e3] flex items-center gap-1">
                         <span>${loc(g.name)}</span>
-                        <span class="font-mono text-[10px] text-slate-400">(${g.skuCount.toLocaleString()})</span>
+                        <span class="font-mono text-[10px] text-[#86868b]">(${g.skuCount.toLocaleString()})</span>
                       </button>
                       <div class="col-span-8 flex flex-wrap gap-1.5">
                         ${g.leaves.map(lf => `
-                          <button type="button" onclick="filterByDeptAndL2('${dept.id}', '${g.id}')" class="px-2 py-0.5 rounded bg-slate-100 hover:bg-teal-50 dark:bg-slate-800 dark:hover:bg-teal-950 text-[11px] text-slate-600 hover:text-teal-800 dark:text-slate-300 dark:hover:text-teal-200 transition">${lf}</button>
+                          <button type="button" onclick="filterByDeptAndL2('${dept.id}', '${g.id}')" class="px-2.5 py-0.5 rounded-full bg-[#f5f5f7] hover:bg-[#0071e3]/10 dark:bg-white/[0.06] text-[11px] text-[#6e6e73] hover:text-[#0071e3] dark:text-[#d2d2d7] transition">${lf}</button>
                         `).join("")}
                       </div>
                     </div>
@@ -1087,10 +1089,10 @@
                 </div>
               </div>
 
-              <div class="pt-3 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2 flex-wrap">
-                <span class="text-[11px] font-bold text-slate-400">主力授权品牌：</span>
+              <div class="pt-3 mt-4 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] font-medium text-[#86868b]">Authorized Vendors:</span>
                 ${(dept.featuredBrands || []).map(b => `
-                  <button type="button" onclick="filterByBrand('${b}')" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-teal-600 text-[11px] font-bold text-slate-700 dark:text-slate-200">${b}</button>
+                  <button type="button" onclick="filterByBrand('${b}')" class="px-2.5 py-1 rounded-full border border-black/[0.08] dark:border-white/[0.12] hover:border-[#0071e3] text-[11px] font-medium text-[#1d1d1f] dark:text-white">${b}</button>
                 `).join("")}
               </div>
             </div>
@@ -1098,35 +1100,26 @@
         `;
       }
 
-      /* --- PRODUCT THUMB & SPU SHELF CARD --- */
+      /* --- APPLE GALLERY STUDIO STAGE + DELL DDS MERCHANDISING CARD --- */
       function renderProductThumb(p) {
-        let ribbonHtml = "";
-        if (p.ribbon) {
-          const rColors = {
-            sale: "bg-red-600 text-white",
-            hot: "bg-amber-600 text-white",
-            tier: "bg-teal-700 text-white",
-            new: "bg-blue-600 text-white",
-            brand: "bg-slate-900 text-white dark:bg-slate-700"
-          };
-          ribbonHtml = `<span class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-md text-[10px] font-bold shadow-2xs ${rColors[p.ribbonType] || rColors.brand}">${loc(p.ribbon)}</span>`;
-        }
+        const primarySku = (p.variants && p.variants[0]) ? p.variants[0].sku : p.id.toUpperCase();
+        const mpnChip = `<span class="absolute top-3 left-3 z-10 px-2 py-0.5 rounded-full bg-white/85 dark:bg-black/60 backdrop-blur-md border border-black/[0.06] dark:border-white/[0.1] font-mono text-[10px] font-medium text-[#6e6e73] dark:text-[#d2d2d7]">${primarySku}</span>`;
         const varCountPill = p.variants.length > 1
-          ? `<span class="absolute bottom-2 right-2 z-10 px-1.5 py-0.5 rounded bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700 font-mono text-[10px] font-semibold text-slate-600 dark:text-slate-300">${p.variants.length} 规格可选</span>`
+          ? `<span class="absolute bottom-2.5 right-3 z-10 px-2 py-0.5 rounded-full bg-white/90 dark:bg-black/65 border border-black/[0.06] dark:border-white/[0.1] text-[10px] font-medium text-[#6e6e73] dark:text-[#d2d2d7]">${p.variants.length} configurations</span>`
           : "";
 
         if (p.photoUrl) {
           return `
-            <div class="relative aspect-[4/3] w-full overflow-hidden rounded-t-[11px] bg-slate-100 dark:bg-slate-800">
-              ${ribbonHtml}${varCountPill}
-              <img src="${p.photoUrl}" alt="${loc(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="relative aspect-[16/10] w-full overflow-hidden rounded-t-[19px] studio-stage">
+              ${mpnChip}${varCountPill}
+              <img src="${p.photoUrl}" alt="${loc(p.title)}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
             </div>
           `;
         }
         return `
-          <div class="relative aspect-[4/3] w-full studio-stage rounded-t-[11px] p-3 sm:p-4 flex items-center justify-center overflow-hidden">
-            ${ribbonHtml}${varCountPill}
-            <div class="w-full h-full flex items-center justify-center group-hover:scale-[1.04] transition-transform duration-300">
+          <div class="relative aspect-[16/10] w-full studio-stage rounded-t-[19px] p-4 flex items-center justify-center overflow-hidden border-b border-black/[0.04] dark:border-white/[0.05]">
+            ${mpnChip}${varCountPill}
+            <div class="w-full h-full flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-300">
               ${MALL.getStudioSvg(p.visual)}
             </div>
           </div>
@@ -1146,34 +1139,34 @@
         const deliv = getCountryDeliveryBadge(p);
         const href = getIndependentPdpHref(p.id);
         return `
-          <a href="${href}" onclick="persistSharedStore()" class="mall-card group cursor-pointer flex flex-col justify-between overflow-hidden">
+          <a href="${href}" onclick="recordCardClick('${p.id}')" class="mall-card group cursor-pointer flex flex-col justify-between overflow-hidden">
             <div>
               ${renderProductThumb(p)}
-              <div class="p-3 sm:p-3.5 pb-2 space-y-1.5">
-                <div class="flex items-center justify-between gap-1 text-[11px]">
-                  <span class="font-bold text-slate-500 dark:text-slate-400 truncate">${p.brand}</span>
-                  <span class="px-1.5 py-0.2 rounded text-[10px] font-semibold truncate ${deliv.cls}">${deliv.icon} ${deliv.text}</span>
+              <div class="p-4 sm:p-5 pb-3 space-y-2">
+                <div class="flex items-center justify-between gap-2 text-[11px]">
+                  <span class="font-semibold uppercase tracking-wider text-[#6e6e73] dark:text-[#a1a1a6] truncate">${p.brand}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-medium truncate ${deliv.cls}">${deliv.text}</span>
                 </div>
-                <h3 class="text-xs sm:text-[14px] font-bold text-slate-900 dark:text-white leading-snug line-clamp-2 min-h-[2.45rem] group-hover:text-teal-700 dark:group-hover:text-teal-300 transition-colors">${loc(p.title)}</h3>
-                <p class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1">${loc(p.oneLiner)}</p>
+                <h3 class="text-[14px] sm:text-[15px] font-semibold text-[#1d1d1f] dark:text-white leading-snug line-clamp-2 min-h-[2.6rem] group-hover:text-[#0071e3] dark:group-hover:text-[#2997ff] transition-colors">${loc(p.title)}</h3>
+                <p class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] line-clamp-2 leading-relaxed">${loc(p.oneLiner)}</p>
               </div>
             </div>
 
-            <div class="px-3 sm:px-3.5 pb-3 sm:pb-3.5 pt-1.5 flex items-end justify-between gap-1.5">
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-black/[0.05] dark:border-white/[0.06] flex items-end justify-between gap-2">
               <div class="min-w-0">
                 ${sp.isRfq ? `
-                  <div class="text-xs sm:text-sm font-extrabold text-amber-700 dark:text-amber-400 truncate">${sp.main}</div>
-                  <div class="text-[10px] text-slate-400 truncate">/ ${loc(p.unitLabel)}</div>
+                  <div class="text-sm font-semibold text-[#1d1d1f] dark:text-white truncate">${sp.main}</div>
+                  <div class="text-[11px] text-[#6e6e73] truncate">${loc(p.unitLabel)} · 2h Lock</div>
                 ` : `
+                  <div class="text-[11px] text-[#86868b]">From</div>
                   <div class="flex items-baseline gap-1 flex-wrap">
-                    <span class="text-sm sm:text-lg font-extrabold text-[#d92d20] dark:text-red-400 tabular-nums leading-none">${sp.main}</span>
-                    <span class="text-[10px] text-slate-500 dark:text-slate-400">/${loc(p.unitLabel)} ${ui().fromSuffix}</span>
+                    <span class="text-base sm:text-[19px] font-semibold text-[#1d1d1f] dark:text-white tabular-nums tracking-tight leading-none">${sp.main}</span>
+                    <span class="text-[11px] text-[#6e6e73] dark:text-[#a1a1a6]">/ ${loc(p.unitLabel)}</span>
                   </div>
-                  ${sp.old ? `<div class="text-[10px] text-slate-400 line-through tabular-nums mt-0.5">${sp.old}</div>` : ""}
                 `}
               </div>
-              <span class="h-7 sm:h-8 px-2.5 sm:px-3 rounded-full bg-teal-50 group-hover:bg-teal-700 text-teal-800 group-hover:text-white dark:bg-teal-950/80 dark:text-teal-300 dark:group-hover:bg-teal-600 dark:group-hover:text-white border border-teal-200 dark:border-teal-800 text-[11px] font-bold shrink-0 inline-flex items-center transition">
-                ${ui().selectSpecBtn}
+              <span class="h-8 px-3.5 rounded-full bg-[#f5f5f7] group-hover:bg-[#0071e3] text-[#0071e3] group-hover:text-white dark:bg-white/[0.08] dark:text-[#2997ff] dark:group-hover:bg-[#2997ff] dark:group-hover:text-black text-xs font-semibold shrink-0 inline-flex items-center gap-1 transition">
+                <span>${ui().selectSpecBtn}</span><span>›</span>
               </span>
             </div>
           </a>
@@ -1181,156 +1174,179 @@
       }
 
       /* =================================================================== */
-      /* VIEW A: GLOBAL MEGA-MALL HOMEPAGE (10大类三级飞出菜单 + 轮播 + 楼层) */
+      /* VIEW A: APPLE STORE × DELL PREMIER ENTERPRISE HOMEPAGE (V7)         */
       /* =================================================================== */
       function renderMallHomepage() {
         const t = ui();
-        const slide = MALL.heroSlides[state.slideIdx] || MALL.heroSlides[0];
-        const deals = MALL.products.filter(p => p.hotDeal).slice(0, 4);
+        const cty = getCountry();
+        const deals = MALL.products.filter(p => p.hotDeal || p.bestseller).slice(0, 4);
+        const heroCopy = {
+          zh: {
+            lead: "商城。",
+            sub: "以企业级标准，一站直采全球 IT 软硬件与现场工程。",
+            ctaAll: "浏览全部 128,640+ 目录",
+            ctaBom: "BOM 料号批量配单",
+            ctaCheckout: "前往一屏结算与税务中心",
+            sp1Title: "全球 142 国统一交付",
+            sp1Sub: "英迈总代仓配 + 当地工程师上门与 1–4h 云端直发",
+            sp2Title: "11 家博迅直属法人主体",
+            sp2Sub: "自由切换本地含税专票或香港/新加坡/波兰 0% 跨境签约",
+            shelves: [
+              { lead: "企业高频精选。", sub: "跨国分支机构统一标准选型与阶梯目录价。", items: deals, cat: "all" },
+              { lead: "商用终端与协作空间。", sub: "ThinkPad、MacBook ABM、Dell 工作站与 Teams 会议室硬件。", items: MALL.products.filter(p => ["pc-office", "peripherals-av"].includes(p.cat)).slice(0, 8), cat: "pc-office" },
+              { lead: "数据中心、企业网络与存储。", sub: "机架服务器、FortiGate 防火墙、思科/UniFi 网络与群晖存储。", items: MALL.products.filter(p => ["server-power", "network-nas"].includes(p.cat)).slice(0, 8), cat: "network-nas" },
+              { lead: "正版云订阅与网络安全。", sub: "Microsoft 365、Bitdefender、Cisco Duo 与云备份授权。", items: MALL.products.filter(p => ["cloud-suite", "cyber-sec", "backup-migr", "os-db-infra"].includes(p.cat)).slice(0, 8), cat: "cloud-suite" },
+              { lead: "全球 IT 托管与交钥匙工程。", sub: "包月 IT 运维、142 国通用工时包与 CIS 安全基准深度审计。", items: MALL.products.filter(p => ["managed-ops", "audit-project"].includes(p.cat)).slice(0, 8), cat: "managed-ops" }
+            ]
+          },
+          "zh-tw": {
+            lead: "商城。",
+            sub: "以企業級標準，一站直採全球 IT 軟硬件與現場工程。",
+            ctaAll: "瀏覽全部 128,640+ 目錄",
+            ctaBom: "BOM 料號批量配單",
+            ctaCheckout: "前往一屏結算與稅務中心",
+            sp1Title: "全球 142 國統一交付",
+            sp1Sub: "總代倉配 + 當地工程師上門與 1–4h 雲端直發",
+            sp2Title: "11 家博迅直屬法人主體",
+            sp2Sub: "自由切換當地含稅發票或香港/新加坡/波蘭 0% 跨境簽約",
+            shelves: [
+              { lead: "企業高頻精選。", sub: "跨國分支機構統一標準選型與階梯目錄價。", items: deals, cat: "all" },
+              { lead: "商用終端與協作空間。", sub: "ThinkPad、MacBook ABM、Dell 工作站與 Teams 會議室硬件。", items: MALL.products.filter(p => ["pc-office", "peripherals-av"].includes(p.cat)).slice(0, 8), cat: "pc-office" },
+              { lead: "數據中心、企業網絡與儲存。", sub: "機架伺服器、FortiGate 防火牆、Cisco/UniFi 網絡與 Synology 儲存。", items: MALL.products.filter(p => ["server-power", "network-nas"].includes(p.cat)).slice(0, 8), cat: "network-nas" },
+              { lead: "正版雲訂閱與資訊保安。", sub: "Microsoft 365、Bitdefender、Cisco Duo 與雲端備份授權。", items: MALL.products.filter(p => ["cloud-suite", "cyber-sec", "backup-migr", "os-db-infra"].includes(p.cat)).slice(0, 8), cat: "cloud-suite" },
+              { lead: "全球 IT 託管與交鑰匙工程。", sub: "包月 IT 運維、142 國通用工時包與 CIS 保安基準深度審計。", items: MALL.products.filter(p => ["managed-ops", "audit-project"].includes(p.cat)).slice(0, 8), cat: "managed-ops" }
+            ]
+          },
+          en: {
+            lead: "Store.",
+            sub: "The enterprise way to procure IT hardware, cloud licenses, and global field engineering.",
+            ctaAll: "Browse All 128,640+ SKUs",
+            ctaBom: "Bulk BOM Matcher",
+            ctaCheckout: "One-Screen Checkout & Tax Engine",
+            sp1Title: "142-Country Unified Delivery",
+            sp1Sub: "Ingram Micro local stock, 1–4h CSP provisioning & onsite field engineers",
+            sp2Title: "11 Brocent Legal Entities",
+            sp2Sub: "Onshore statutory e-invoice or 0% HK / SG / PL offshore contracting",
+            shelves: [
+              { lead: "Enterprise Essentials.", sub: "Standardized global selections with transparent volume pricing.", items: deals, cat: "all" },
+              { lead: "Client Devices & Workspaces.", sub: "Commercial laptops, workstations, and Teams Rooms hardware.", items: MALL.products.filter(p => ["pc-office", "peripherals-av"].includes(p.cat)).slice(0, 8), cat: "pc-office" },
+              { lead: "Infrastructure, Network & Storage.", sub: "Rack servers, FortiGate NGFW, Wi-Fi 7, and enterprise NAS.", items: MALL.products.filter(p => ["server-power", "network-nas"].includes(p.cat)).slice(0, 8), cat: "network-nas" },
+              { lead: "Cloud & Cybersecurity.", sub: "Official Microsoft CSP, Bitdefender MDR, Zero Trust & Backup.", items: MALL.products.filter(p => ["cloud-suite", "cyber-sec", "backup-migr", "os-db-infra"].includes(p.cat)).slice(0, 8), cat: "cloud-suite" },
+              { lead: "Managed IT & Field Engineering.", sub: "Monthly managed support, 142-country token packs & CIS audits.", items: MALL.products.filter(p => ["managed-ops", "audit-project"].includes(p.cat)).slice(0, 8), cat: "managed-ops" }
+            ]
+          },
+          ja: {
+            lead: "ストア。",
+            sub: "法人グレードのITハードウェア、正規クラウド、世界142カ国エンジニア派遣を一括調達。",
+            ctaAll: "全 128,640+ SKU を一覧",
+            ctaBom: "BOM 型番一括見積",
+            ctaCheckout: "ワンストップ決済・11法人税務画面へ",
+            sp1Title: "世界142カ国への統一納品",
+            sp1Sub: "正規ディストリビュータ在庫・1〜4hクラウド発行・現地オンサイト派遣",
+            sp2Title: "世界11現地法人エンティティ",
+            sp2Sub: "日本適格請求書などの現地契約、または香港/SG/PL 0%税契約を選択可能",
+            shelves: [
+              { lead: "法人定番セレクション。", sub: "グローバル拠点の標準調達モデルと数量階層価格。", items: deals, cat: "all" },
+              { lead: "法人PC・ワークスペース機器。", sub: "ThinkPad、MacBook、ワークステーション、会議室システム。", items: MALL.products.filter(p => ["pc-office", "peripherals-av"].includes(p.cat)).slice(0, 8), cat: "pc-office" },
+              { lead: "サーバー・ネットワーク・ストレージ。", sub: "PowerEdge、FortiGate、Cisco/UniFi、Synology法人NAS。", items: MALL.products.filter(p => ["server-power", "network-nas"].includes(p.cat)).slice(0, 8), cat: "network-nas" },
+              { lead: "クラウド＆サイバーセキュリティ。", sub: "Microsoft 365、Bitdefender、ゼロトラスト、クラウドバックアップ。", items: MALL.products.filter(p => ["cloud-suite", "cyber-sec", "backup-migr", "os-db-infra"].includes(p.cat)).slice(0, 8), cat: "cloud-suite" },
+              { lead: "マネージドIT＆現地エンジニアリング。", sub: "月額保守、142カ国対応トークン、CISセキュリティ監査。", items: MALL.products.filter(p => ["managed-ops", "audit-project"].includes(p.cat)).slice(0, 8), cat: "managed-ops" }
+            ]
+          }
+        }[state.lang] || {};
+
+        const recentShelfHtml = window.BROCENT_V7
+          ? window.BROCENT_V7.renderRecentlyViewedHtml({ lang: state.lang, countryId: state.countryId })
+          : "";
 
         return `
-          <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 sm:pt-5 space-y-7 sm:space-y-9 fade-in">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 space-y-10 sm:space-y-14 fade-in">
 
-            <!-- 1. CLASSIC MEGA-MALL FIRST SCREEN (Left 10-Dept Hover Flyout + Center Carousel + Right Guarantees) -->
-            <section class="relative grid lg:grid-cols-12 gap-4 items-stretch" onmouseleave="hideHomeFlyout()">
-              <!-- Left 3 Cols: 10 Mega-Departments Directory -->
-              <nav aria-label="10 Mega Departments" class="hidden lg:flex lg:col-span-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 py-2 px-1.5 flex-col justify-between shadow-2xs z-20">
-                ${MALL.megaDepartments.map(d => `
-                  <button type="button" onmouseenter="showHomeFlyout('${d.id}')" onclick="filterByDeptAndL2('${d.id}', 'all')" class="w-full px-2.5 py-1.5 rounded-xl hover:bg-teal-50/80 dark:hover:bg-slate-800 flex items-center justify-between gap-2 text-left group transition">
-                    <div class="flex items-center gap-2 min-w-0">
-                      <span class="text-slate-500 dark:text-teal-400 group-hover:text-teal-700 shrink-0">${getCatIconSvg(d.icon)}</span>
-                      <span class="text-xs font-bold text-slate-800 dark:text-slate-100 group-hover:text-teal-800 dark:group-hover:text-teal-300 truncate">${loc(d.name)}</span>
-                    </div>
-                    <span class="font-mono text-[10px] text-slate-400 group-hover:text-teal-700 shrink-0">${(d.skuCount / 1000).toFixed(1)}k ›</span>
-                  </button>
-                `).join("")}
-              </nav>
-
-              <!-- Hover L2/L3 Flyout Overlay on Homepage -->
-              <div id="home-mega-flyout" class="hidden lg:hidden absolute left-[25%] right-0 top-0 bottom-0 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-2xl z-30 p-5 overflow-y-auto"></div>
-
-              <!-- Center 6 Cols: Promotional Banner Carousel -->
-              <div class="lg:col-span-6 relative rounded-2xl overflow-hidden text-white p-6 sm:p-8 flex flex-col justify-between min-h-[260px] sm:min-h-[346px] shadow-xs" style="background: ${slide.bgAccent};">
-                <div class="grid sm:grid-cols-12 gap-4 items-center my-auto">
-                  <div class="sm:col-span-7 space-y-3 z-10">
-                    <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-white/15 border border-white/20">${loc(slide.tag)}</span>
-                    <h1 class="text-xl sm:text-2xl font-extrabold leading-tight tracking-tight">${loc(slide.title)}</h1>
-                    <p class="text-xs sm:text-[13px] text-slate-200/95 leading-relaxed">${loc(slide.sub)}</p>
-                    <div class="pt-1 flex flex-wrap items-center gap-2.5">
-                      <button type="button" onclick="openPdp('${slide.actionProductId}')" class="px-5 py-2.5 rounded-full bg-white text-slate-950 hover:bg-teal-50 text-xs font-extrabold shadow-md transition">${loc(slide.cta)}</button>
-                      <button type="button" onclick="filterByDeptAndL2('all', 'all')" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-white text-xs font-semibold transition">${t.browseAllBtn}</button>
-                    </div>
-                  </div>
-                  <div class="hidden sm:flex sm:col-span-5 items-center justify-center">
-                    <div class="w-full p-3 rounded-2xl bg-white/95 shadow-2xl">${MALL.getStudioSvg(slide.visual)}</div>
-                  </div>
-                </div>
-                <div class="flex items-center justify-between pt-4 z-10">
-                  <div class="flex items-center gap-2">
-                    ${MALL.heroSlides.map((s, idx) => `<button type="button" onclick="setSlide(${idx})" aria-label="Slide ${idx + 1}" class="h-2 rounded-full transition-all ${idx === state.slideIdx ? 'w-7 bg-white' : 'w-2 bg-white/40 hover:bg-white/70'}"></button>`).join("")}
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <button type="button" onclick="stepSlide(-1)" aria-label="Prev" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold">‹</button>
-                    <button type="button" onclick="stepSlide(1)" aria-label="Next" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-xs font-bold">›</button>
-                  </div>
+            <!-- 1. APPLE STORE SPLIT ARCHITECTURAL HERO -->
+            <section class="grid lg:grid-cols-12 gap-8 items-end">
+              <div class="lg:col-span-8 space-y-5">
+                <h1 class="text-3xl sm:text-[44px] font-semibold leading-[1.12] tracking-[-0.028em]">
+                  <span class="text-[#1d1d1f] dark:text-white">${heroCopy.lead}</span>
+                  <span class="text-[#6e6e73] dark:text-[#a1a1a6]"> ${heroCopy.sub}</span>
+                </h1>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button type="button" onclick="filterByDeptAndL2('all', 'all')" class="h-10 px-5 rounded-full ads-btn-primary text-xs sm:text-[13px]">${heroCopy.ctaAll}</button>
+                  <button type="button" onclick="openBomModal(true)" class="h-10 px-4 rounded-full bg-white dark:bg-[#161617] border border-black/[0.1] dark:border-white/[0.14] hover:border-[#0071e3] text-xs sm:text-[13px] font-medium text-[#1d1d1f] dark:text-white transition">${heroCopy.ctaBom}</button>
+                  <a href="./pricing-checkout.html?country=${encodeURIComponent(cty.id)}" onclick="persistSharedStore()" class="h-10 px-4 rounded-full bg-white dark:bg-[#161617] border border-black/[0.1] dark:border-white/[0.14] hover:border-[#0071e3] text-xs sm:text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff] inline-flex items-center gap-1 transition">
+                    <span>${heroCopy.ctaCheckout}</span><span>›</span>
+                  </a>
                 </div>
               </div>
 
-              <!-- Right 3 Cols: Voucher + 142-Country Scale Guarantees -->
-              <aside class="hidden lg:flex lg:col-span-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 flex-col justify-between shadow-2xs">
-                <div class="p-3 rounded-xl bg-red-50/80 dark:bg-red-950/30 border border-dashed border-red-300 dark:border-red-800 space-y-1">
-                  <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-extrabold text-red-700 dark:text-red-300">${t.couponTitle}</span>
-                    <span class="px-1.5 py-0.5 rounded bg-red-600 text-white font-mono text-[10px] font-bold">-15%</span>
+              <div class="lg:col-span-4 space-y-3.5 lg:pl-4">
+                <div class="flex items-start gap-3">
+                  <span class="w-9 h-9 rounded-full bg-white dark:bg-[#161617] border border-black/[0.08] dark:border-white/[0.12] inline-flex items-center justify-center shrink-0 text-[#1d1d1f] dark:text-white">
+                    ${window.BROCENT_V7 ? window.BROCENT_V7.ICONS.globe : ""}
+                  </span>
+                  <div class="text-xs">
+                    <div class="font-semibold text-[#1d1d1f] dark:text-white">${heroCopy.sp1Title}</div>
+                    <div class="text-[#6e6e73] dark:text-[#a1a1a6] mt-0.5 leading-relaxed">${heroCopy.sp1Sub}</div>
                   </div>
-                  <div class="text-[11px] text-slate-600 dark:text-slate-300">${t.couponSub}</div>
-                  <button type="button" onclick="copyVoucher()" class="w-full mt-1 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-red-200 dark:border-red-700 text-[11px] font-mono font-bold text-red-700 dark:text-red-300 hover:bg-red-600 hover:text-white transition">YE26-M365AUDIT · ${t.copyCoupon}</button>
                 </div>
-
-                <div class="space-y-2 my-2.5">
-                  <div class="text-xs font-extrabold text-slate-900 dark:text-white">${t.trustHeading}</div>
-                  ${t.trustItems.map(item => `
-                    <div class="flex items-start gap-2">
-                      <span class="w-4 h-4 rounded-full bg-teal-100 dark:bg-teal-900/60 text-teal-800 dark:text-teal-300 text-[10px] font-bold inline-flex items-center justify-center shrink-0 mt-0.5">✓</span>
-                      <div class="leading-tight">
-                        <div class="text-xs font-bold text-slate-800 dark:text-slate-100">${item[0]}</div>
-                        <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${item[1]}</div>
-                      </div>
-                    </div>
-                  `).join("")}
+                <div class="flex items-start gap-3">
+                  <span class="w-9 h-9 rounded-full bg-white dark:bg-[#161617] border border-black/[0.08] dark:border-white/[0.12] inline-flex items-center justify-center shrink-0 text-[#1d1d1f] dark:text-white">
+                    ${window.BROCENT_V7 ? window.BROCENT_V7.ICONS.building : ""}
+                  </span>
+                  <div class="text-xs">
+                    <div class="font-semibold text-[#1d1d1f] dark:text-white">${heroCopy.sp2Title}</div>
+                    <div class="text-[#6e6e73] dark:text-[#a1a1a6] mt-0.5 leading-relaxed">${heroCopy.sp2Sub}</div>
+                  </div>
                 </div>
+              </div>
+            </section>
 
-                <button type="button" onclick="openBomModal(true)" class="w-full py-2 rounded-xl bg-teal-50 hover:bg-teal-700 text-teal-800 hover:text-white dark:bg-teal-950 dark:text-teal-300 text-xs font-bold border border-teal-200 dark:border-teal-800 transition">
-                  📋 粘贴型号清单 · BOM 批量配单 →
+            <!-- 2. APPLE STORE VISUAL CATEGORY ICON TRAY (10 Clean Monochrome Architectural Tiles) -->
+            <section aria-label="Product Categories" class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5 sm:gap-3">
+              ${MALL.megaDepartments.map(d => `
+                <button type="button" onclick="filterByDeptAndL2('${d.id}', 'all')" class="ads-card ads-card-interactive p-3.5 flex flex-col items-center text-center gap-2 group min-w-0">
+                  <span class="w-11 h-11 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.06] text-[#1d1d1f] dark:text-white group-hover:text-[#0071e3] dark:group-hover:text-[#2997ff] flex items-center justify-center transition-colors">
+                    ${getCatIconSvg(d.icon)}
+                  </span>
+                  <span class="text-xs font-semibold text-[#1d1d1f] dark:text-white leading-tight line-clamp-2 w-full">${loc(d.short)}</span>
+                  <span class="font-mono text-[10px] text-[#86868b]">${(d.skuCount / 1000).toFixed(1)}k SKUs</span>
                 </button>
-              </aside>
+              `).join("")}
             </section>
 
-            <!-- 2. 10-DEPARTMENT VISUAL ICON RIBBON ("金刚区" — Mobile 5x2 / Desktop 10x1 with SKU capacity!) -->
-            <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-2.5 sm:p-5 shadow-2xs">
-              <div class="grid grid-cols-5 lg:grid-cols-10 gap-1.5 sm:gap-3">
-                ${MALL.megaDepartments.map(d => `
-                  <button type="button" onclick="filterByDeptAndL2('${d.id}', 'all')" class="flex flex-col items-center text-center gap-1 p-1 sm:p-1.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 group transition min-w-0">
-                    <span class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-white shadow-2xs group-hover:scale-105 transition-transform" style="background-color: ${d.color};">
-                      ${getCatIconSvg(d.icon)}
-                    </span>
-                    <span class="text-[10px] sm:text-[11px] font-bold text-slate-800 dark:text-slate-100 leading-tight line-clamp-2 w-full">${loc(d.short)}</span>
-                    <span class="hidden sm:inline font-mono text-[10px] text-slate-400">${(d.skuCount / 1000).toFixed(1)}k SKU</span>
-                  </button>
-                `).join("")}
-              </div>
-            </section>
+            <!-- 3. PERSISTENT 90-DAY RECENTLY VIEWED FOOTPRINT SHELF -->
+            ${recentShelfHtml}
 
-            <!-- 3. 24+ AUTHORIZED BRAND PAVILION BAR -->
-            <section class="space-y-2.5">
-              <div class="flex items-center justify-between">
-                <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">${t.brandWallTitle}</h2>
-                <button type="button" onclick="filterByDeptAndL2('all', 'all')" class="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline">${t.browseAllBtn}</button>
+            <!-- 4. AUTHORIZED VENDOR PAVILION STRIP (24+ Enterprise OEMs) -->
+            <section class="space-y-3">
+              <div class="flex items-baseline justify-between">
+                <h2 class="text-sm font-semibold text-[#6e6e73] dark:text-[#a1a1a6] uppercase tracking-wider">${t.brandWallTitle}</h2>
+                <button type="button" onclick="filterByDeptAndL2('all', 'all')" class="text-xs font-medium text-[#0071e3] dark:text-[#2997ff] hover:underline">${t.browseAllBtn}</button>
               </div>
               <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
                 ${MALL.brands.filter(b => b.id !== "all").map(b => `
-                  <button type="button" onclick="filterByBrand('${b.id}')" class="px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-teal-600 shrink-0 flex items-center gap-2 shadow-2xs transition">
-                    <span class="w-2 h-2 rounded-full" style="background-color:${b.color || '#0f766e'}"></span>
-                    <span class="text-xs font-bold text-slate-800 dark:text-slate-100 whitespace-nowrap">${loc(b.name)}</span>
-                    ${b.badge ? `<span class="text-[10px] px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 whitespace-nowrap">${b.badge}</span>` : ""}
+                  <button type="button" onclick="filterByBrand('${b.id}')" class="px-3.5 py-2 rounded-full bg-white dark:bg-[#161617] border border-black/[0.08] dark:border-white/[0.1] hover:border-[#0071e3] shrink-0 flex items-center gap-2 transition">
+                    <span class="text-xs font-semibold text-[#1d1d1f] dark:text-white whitespace-nowrap">${loc(b.name)}</span>
+                    ${b.badge ? `<span class="text-[10px] text-[#86868b] whitespace-nowrap">${b.badge}</span>` : ""}
                   </button>
                 `).join("")}
               </div>
             </section>
 
-            <!-- 4. FEATURED DEALS FLOOR -->
-            <section class="space-y-3.5">
-              <div class="flex items-center gap-2.5">
-                <span class="px-2 py-0.5 rounded-md bg-red-600 text-white text-xs font-extrabold">HOT</span>
-                <h2 class="text-base sm:text-xl font-extrabold text-slate-950 dark:text-white">${t.dealsFloorTitle}</h2>
-                <span class="hidden sm:inline text-xs text-slate-500 dark:text-slate-400">${t.dealsFloorSub}</span>
-              </div>
-              <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-                ${deals.map(renderMallProductCard).join("")}
-              </div>
-            </section>
-
-            <!-- 5. 4 MEGA FLOORS (1F 终端会议 · 2F 服务器网络 · 3F 云与安全 · 4F 全球IT托管工程) -->
-            ${t.floors.map(fl => {
-              const floorProds = MALL.products.filter(p => fl.cats.includes(p.cat)).slice(0, 8);
-              return `
-                <section class="space-y-3.5 pt-2">
-                  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
-                    <div>
-                      <div class="flex items-center gap-2 flex-wrap">
-                        <span class="px-2 py-0.5 rounded bg-slate-900 dark:bg-teal-700 text-white font-mono text-[11px] font-bold">${fl.badge}</span>
-                        <h2 class="text-base sm:text-xl font-extrabold text-slate-950 dark:text-white">${fl.title}</h2>
-                      </div>
-                      <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${fl.sub}</p>
-                    </div>
-                    <button type="button" onclick="filterByDeptAndL2('${fl.cats[0]}', 'all')" class="text-xs font-bold text-teal-700 dark:text-teal-400 hover:underline self-start sm:self-auto shrink-0">${t.moreInFloor}</button>
-                  </div>
-                  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-                    ${floorProds.map(renderMallProductCard).join("")}
-                  </div>
-                </section>
-              `;
-            }).join("")}
+            <!-- 5. APPLE TWO-TONE EDITORIAL PRODUCT SHELVES -->
+            ${(heroCopy.shelves || []).map(sh => `
+              <section class="space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                  <h2 class="text-xl sm:text-[26px] font-semibold tracking-[-0.022em] leading-snug">
+                    <span class="text-[#1d1d1f] dark:text-white">${sh.lead}</span>
+                    <span class="text-[#6e6e73] dark:text-[#a1a1a6] font-normal text-base sm:text-xl"> ${sh.sub}</span>
+                  </h2>
+                  <button type="button" onclick="filterByDeptAndL2('${sh.cat}', 'all')" class="text-xs sm:text-[13px] font-medium text-[#0071e3] dark:text-[#2997ff] hover:underline shrink-0">${t.moreInFloor}</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                  ${sh.items.map(renderMallProductCard).join("")}
+                </div>
+              </section>
+            `).join("")}
           </div>
         `;
       }
@@ -1572,7 +1588,7 @@
                         <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 shadow-2xs">
                           <div class="flex items-center justify-between gap-2">
                             <button type="button" onclick="openPdpVariant('${p.id}', '${v.id}')" class="font-mono text-xs font-extrabold text-teal-700 dark:text-teal-300 truncate">${v.sku}</button>
-                            <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold shrink-0 ${deliv.cls}">${deliv.icon} ${deliv.text}</span>
+                            <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold shrink-0 ${deliv.cls}">${deliv.text}</span>
                           </div>
                           <button type="button" onclick="openPdpVariant('${p.id}', '${v.id}')" class="block text-left">
                             <div class="text-xs font-bold text-slate-900 dark:text-white leading-snug">${loc(v.label)}</div>
@@ -1580,7 +1596,7 @@
                           </button>
                           <div class="pt-1.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                             <div class="min-w-0">
-                              <span class="font-mono text-sm font-extrabold ${ev.isRfq ? 'text-amber-700 dark:text-amber-400' : 'text-[#d92d20] dark:text-red-400'}">${ev.displayPrice}</span>
+                              <span class="font-mono text-sm font-extrabold ${ev.isRfq ? 'text-amber-700 dark:text-amber-400' : 'text-[#1d1d1f] dark:text-white'}">${ev.displayPrice}</span>
                               <span class="text-[10px] text-slate-400">/ ${loc(p.unitLabel)}</span>
                             </div>
                             <div class="inline-flex items-center gap-1.5 shrink-0">
@@ -1624,10 +1640,10 @@
                                   <div class="text-[11px] text-slate-500 line-clamp-1">${loc(p.title)}</div>
                                 </td>
                                 <td class="py-3 px-3 align-middle">
-                                  <span class="px-2 py-0.5 rounded text-[10px] font-semibold whitespace-nowrap ${deliv.cls}">${deliv.icon} ${deliv.text}</span>
+                                  <span class="px-2 py-0.5 rounded text-[10px] font-semibold whitespace-nowrap ${deliv.cls}">${deliv.text}</span>
                                 </td>
                                 <td class="py-3 px-3 align-middle text-right font-mono">
-                                  <div class="font-extrabold ${ev.isRfq ? 'text-amber-700 dark:text-amber-400' : 'text-[#d92d20] dark:text-red-400'}">${ev.displayPrice}</div>
+                                  <div class="font-extrabold ${ev.isRfq ? 'text-amber-700 dark:text-amber-400' : 'text-[#1d1d1f] dark:text-white'}">${ev.displayPrice}</div>
                                   <div class="text-[10px] text-slate-400">/ ${loc(p.unitLabel)}</div>
                                 </td>
                                 <td class="py-3 px-3 align-middle text-right">
@@ -1838,15 +1854,14 @@
                   </div>
 
                   <!-- Price & Wholesale Tier Ladder Panel -->
-                  <div class="p-4 rounded-2xl bg-[#fff8f6] dark:bg-slate-800/80 border border-red-100 dark:border-slate-700 space-y-3">
+                  <div class="p-4 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.05] border border-black/[0.06] dark:border-white/[0.08] space-y-3">
                     <div class="flex flex-wrap items-baseline justify-between gap-2">
                       <div class="flex items-baseline gap-2.5 flex-wrap">
-                        <span class="text-xs font-semibold text-slate-500">${t.priceBoxLbl}</span>
-                        <span class="text-2xl sm:text-3xl font-extrabold text-[#d92d20] dark:text-red-400 tabular-nums">${ev.displayPrice}</span>
-                        <span class="text-xs text-slate-600 dark:text-slate-300">/ ${loc(p.unitLabel)}</span>
-                        ${ev.oldDisplayPrice ? `<span class="text-xs text-slate-400 line-through tabular-nums">${t.origPriceLbl} ${ev.oldDisplayPrice}</span>` : ""}
+                        <span class="text-xs font-medium text-[#6e6e73]">Published List Price</span>
+                        <span class="text-2xl sm:text-3xl font-semibold text-[#1d1d1f] dark:text-white tabular-nums">${ev.displayPrice}</span>
+                        <span class="text-xs text-[#6e6e73] dark:text-[#a1a1a6]">/ ${loc(p.unitLabel)}</span>
+                        ${ev.oldDisplayPrice ? `<span class="text-xs text-[#86868b] line-through tabular-nums">${ev.oldDisplayPrice}</span>` : ""}
                       </div>
-                      ${p.id === "m365-cis-audit" ? `<span class="px-2 py-0.5 rounded bg-red-600 text-white font-mono text-[11px] font-bold">YE26-M365AUDIT (-15%)</span>` : ""}
                     </div>
 
                     ${ev.tierList ? `
@@ -1981,7 +1996,7 @@
                       ` : `<div></div>`}
                       <div class="text-right">
                         <div class="text-[11px] text-slate-500">${t.subtotalLbl}</div>
-                        <div class="text-xl sm:text-2xl font-extrabold text-[#d92d20] dark:text-red-400 tabular-nums">
+                        <div class="text-xl sm:text-2xl font-extrabold text-[#1d1d1f] dark:text-white tabular-nums">
                           ${ev.isRfq ? (addonDisp > 0 ? `${fmtAmount(addonDisp)} + RFQ` : t.rfqPriceTxt) : fmtAmount(mainLineDisp + addonDisp)}
                         </div>
                       </div>
@@ -2042,7 +2057,7 @@
                               <td class="py-3 px-4 font-mono text-xs text-slate-500">${vr.sku}</td>
                               <td class="py-3 px-4 font-bold text-slate-900 dark:text-white">${loc(vr.label)}</td>
                               <td class="py-3 px-4 font-mono text-xs text-slate-600 dark:text-slate-400">${tierNote}</td>
-                              <td class="py-3 px-4 text-right font-mono font-extrabold text-[#d92d20] dark:text-red-400">${vev.displayPrice}</td>
+                              <td class="py-3 px-4 text-right font-mono font-extrabold text-[#1d1d1f] dark:text-white">${vev.displayPrice}</td>
                             </tr>
                           `;
                         }).join("")}
@@ -2204,7 +2219,7 @@
                       return `<tr><td class="py-2 px-3 font-mono text-amber-600">人工寻源 RFQ</td><td class="py-2 px-3 text-slate-500">长尾非标料号 “${r.raw}”（提交后由英迈/总代库人工配单）</td><td class="py-2 px-3 text-right font-mono">${r.qty}</td><td class="py-2 px-3 text-right font-mono text-amber-600">实时锁价</td></tr>`;
                     }
                     const ev = evaluateProductVariant(r.p, r.v, r.qty);
-                    return `<tr><td class="py-2 px-3 font-mono font-bold text-teal-700 dark:text-teal-300">${r.v.sku}</td><td class="py-2 px-3 font-semibold">${loc(r.v.label)}</td><td class="py-2 px-3 text-right font-mono font-bold">${r.qty}</td><td class="py-2 px-3 text-right font-mono font-extrabold text-[#d92d20] dark:text-red-400">${ev.displayPrice}</td></tr>`;
+                    return `<tr><td class="py-2 px-3 font-mono font-bold text-teal-700 dark:text-teal-300">${r.v.sku}</td><td class="py-2 px-3 font-semibold">${loc(r.v.label)}</td><td class="py-2 px-3 text-right font-mono font-bold">${r.qty}</td><td class="py-2 px-3 text-right font-mono font-extrabold text-[#1d1d1f] dark:text-white">${ev.displayPrice}</td></tr>`;
                   }).join("")}
                 </tbody>
               </table>
@@ -2263,12 +2278,12 @@
                 ${matchedMpns.map(({ p, v }) => {
                   const ev = evaluateProductVariant(p, v, v.tiers ? v.tiers[0].min : 1);
                   return `
-                    <button type="button" onclick="hideSearchSuggest(); openPdpVariant('${p.id}', '${v.id}')" class="w-full px-2.5 py-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center justify-between gap-3 text-left">
+                    <button type="button" onclick="hideSearchSuggest(); openPdpVariant('${p.id}', '${v.id}')" class="w-full px-2.5 py-2 rounded-lg hover:bg-black/[0.04] dark:hover:bg-white/[0.06] flex items-center justify-between gap-3 text-left">
                       <div class="min-w-0">
-                        <span class="font-mono text-[11px] font-bold text-teal-700 dark:text-teal-300 mr-1.5">${v.sku}</span>
-                        <span class="font-semibold text-slate-900 dark:text-white truncate">${loc(v.label)}</span>
+                        <span class="font-mono text-[11px] font-semibold text-[#0071e3] dark:text-[#2997ff] mr-1.5">${v.sku}</span>
+                        <span class="font-medium text-[#1d1d1f] dark:text-white truncate">${loc(v.label)}</span>
                       </div>
-                      <span class="font-mono font-extrabold text-[#d92d20] dark:text-red-400 shrink-0">${ev.displayPrice}</span>
+                      <span class="font-mono font-semibold text-[#1d1d1f] dark:text-white shrink-0 tabular-nums">${ev.displayPrice}</span>
                     </button>
                   `;
                 }).join("")}
@@ -2278,6 +2293,33 @@
         `;
         panel.classList.remove("hidden");
       }
+
+      window.recordCardClick = function (prodId) {
+        persistSharedStore();
+        try {
+          const p = MALL.products.find(x => x.id === prodId);
+          if (p && window.BROCENT_V7) {
+            const sp = getCardStartingPrice(p);
+            window.BROCENT_V7.recordProductView({
+              id: p.id,
+              sku: (p.variants && p.variants[0]) ? p.variants[0].sku : p.id.toUpperCase(),
+              brand: p.brand,
+              title: p.title,
+              unitLabel: p.unitLabel,
+              priceDisplay: sp.main
+            });
+          }
+        } catch (e) {}
+      };
+
+      window.shareCurrentBag = function () {
+        persistSharedStore();
+        if (window.BROCENT_V7) {
+          window.BROCENT_V7.copyShareLink(state, null, function () {
+            toast(state.lang === "en" ? "Shareable procurement bag link copied to clipboard." : "跨设备 / 转交财务审批专属链接已复制，在任意手机或电脑打开即可还原当前清单");
+          });
+        }
+      };
 
       /* --- HEADER, COUNTRY STRIP, CART & STAKEHOLDER ARCHITECTURE MODAL --- */
       function renderHeaderAndFooter() {
@@ -2297,51 +2339,38 @@
         document.getElementById("hdr-bom-lbl").textContent = t.bomLbl;
         document.getElementById("hdr-cart-txt").textContent = t.cartTxt;
 
-        /* 19 Currencies Selector */
         const curSel = document.getElementById("top-cur-sel");
         curSel.innerHTML = Object.values(BASE.currencies).map(c =>
           `<option value="${c.code}" ${c.code === state.currency ? "selected" : ""}>${c.label || c.code}</option>`
         ).join("");
         document.getElementById("top-lang-sel").value = state.lang;
 
-        /* Country Fulfillment Context Strip */
         document.getElementById("country-fulfillment-strip").innerHTML = `
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span>🌍 当前交付地：<strong class="text-slate-950 dark:text-white">${loc(cty.name)} (${cty.iso3})</strong></span>
-            <span>📦 硬件调拨仓：<strong class="font-mono">${cty.hub}</strong></span>
-            <span>🧾 结算发票：<strong>${cty.localBilling ? `本地 ${cty.currency} 对公发票/账单` : '跨境 USD / EUR 企业统一账单'}</strong></span>
-            <span class="hidden md:inline">🔧 当地现场工程师：<strong class="font-mono">US$${cty.usdHr}/h 起 (NBD${cty.s6 !== null ? ' & 当日6h急修' : ''})</strong></span>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+            <span>Delivery: <strong class="text-[#1d1d1f] dark:text-white font-semibold">${loc(cty.name)} (${cty.iso3})</strong></span>
+            <span>Logistics Hub: <strong class="font-mono text-[#1d1d1f] dark:text-white">${cty.hub}</strong></span>
+            <span>Tax &amp; Billing: <strong class="text-[#1d1d1f] dark:text-white">${cty.localBilling ? `${cty.currency} Local Subsidiary / 0% Offshore` : '0% Cross-Border Hub (USD / EUR / HKD)'}</strong></span>
+            <span class="hidden md:inline">Field Engineering: <strong class="font-mono text-[#1d1d1f] dark:text-white">US$${cty.usdHr}/h (NBD${cty.s6 !== null ? ' / 6h' : ''})</strong></span>
           </div>
-          <button type="button" onclick="openCountryModal(true)" class="font-bold text-teal-700 dark:text-teal-300 hover:underline shrink-0">切换全球 142 国 →</button>
+          <button type="button" onclick="openCountryModal(true)" class="font-medium text-[#0071e3] dark:text-[#2997ff] hover:underline shrink-0">Change Country (142) ›</button>
         `;
 
-        /* Hot Keywords */
-        document.getElementById("hot-keywords-bar").innerHTML = `
-          <span class="font-semibold">${t.hotLabel}</span>
-          ${t.hotWords.map(w => `<button type="button" onclick="quickKeyword('${w}')" class="hover:text-teal-700 dark:hover:text-teal-300 transition">${w}</button>`).join("")}
-        `;
-
-        /* Header 2-Pane Mega-Menu */
         document.getElementById("header-mega-panel").innerHTML = buildTwoPaneMegaHtml(state.hdrMegaDept, true);
 
-        /* Footer */
         document.getElementById("mall-footer-inner").innerHTML = `
-          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 pb-7 border-b border-slate-200 dark:border-slate-800">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 pb-8 border-b border-black/[0.06] dark:border-white/[0.08]">
             ${t.trustItems.map(item => `
-              <div class="flex items-start gap-3">
-                <span class="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 font-extrabold text-sm inline-flex items-center justify-center shrink-0">✓</span>
-                <div>
-                  <div class="text-sm font-extrabold text-slate-900 dark:text-white">${item[0]}</div>
-                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">${item[1]}</div>
-                </div>
+              <div class="space-y-1">
+                <div class="text-sm font-semibold text-[#1d1d1f] dark:text-white">${item[0]}</div>
+                <div class="text-xs text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">${item[1]}</div>
               </div>
             `).join("")}
           </div>
-          <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-            <div>© Brocent Group 博迅集团 · 全球 142 国企业 IT 软硬件与托管服务官方直营商城 (/pricing · 128,640+ SKU Architecture)</div>
+          <div class="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#6e6e73] dark:text-[#a1a1a6]">
+            <div>© Brocent Group 博迅集团 · Global 142-Country Enterprise IT Storefront (11 Legal Entities · 128,640+ SKUs)</div>
             <div class="flex flex-wrap items-center gap-3">
               <span class="font-mono">accounts@brocent.com</span>
-              <button type="button" id="footer-inspector-btn" onclick="toggleInspectorModal(true)" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-[11px] font-bold text-slate-700 dark:text-slate-200 transition">${t.inspectorBtn}</button>
+              <button type="button" id="footer-inspector-btn" onclick="toggleInspectorModal(true)" class="px-3.5 py-1.5 rounded-full bg-[#f5f5f7] hover:bg-black/[0.08] dark:bg-white/[0.08] text-[11px] font-medium text-[#1d1d1f] dark:text-white transition">${t.inspectorBtn}</button>
             </div>
           </div>
         `;
@@ -2357,80 +2386,80 @@
         const oneItems = state.cart.filter(x => !x.recurring);
 
         const renderCartRow = (it) => `
-          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
+          <div class="p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.05] space-y-2">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <div class="font-mono text-[10px] text-slate-400">${it.sku}</div>
-                <button type="button" onclick="openCartDrawer(false); openPdp('${it.productId || 'managed-it-plan'}')" class="text-left text-xs font-bold text-slate-900 dark:text-white hover:text-teal-700 leading-snug">${loc(it.title)}</button>
+                <div class="font-mono text-[10px] text-[#86868b]">${it.sku}</div>
+                <button type="button" onclick="openCartDrawer(false); openPdp('${it.productId || 'managed-it-plan'}')" class="text-left text-xs font-semibold text-[#1d1d1f] dark:text-white hover:text-[#0071e3] leading-snug">${loc(it.title)}</button>
               </div>
-              <button type="button" onclick="removeCartUid('${it.uid}')" class="text-slate-400 hover:text-red-600 text-xs px-1">✕</button>
+              <button type="button" onclick="removeCartUid('${it.uid}')" class="text-[#86868b] hover:text-[#1d1d1f] dark:hover:text-white text-xs px-1">✕</button>
             </div>
             <div class="flex items-center justify-between pt-1">
-              <div class="inline-flex items-center rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900">
-                <button type="button" onclick="stepCartUid('${it.uid}', -1)" class="w-6 h-6 font-mono text-xs font-bold">−</button>
-                <span class="px-2.5 font-mono text-xs font-bold tabular-nums">${it.qty}</span>
-                <button type="button" onclick="stepCartUid('${it.uid}', 1)" class="w-6 h-6 font-mono text-xs font-bold">+</button>
+              <div class="inline-flex items-center rounded-full border border-black/[0.1] dark:border-white/[0.14] bg-white dark:bg-black">
+                <button type="button" onclick="stepCartUid('${it.uid}', -1)" class="w-6 h-6 font-mono text-xs font-semibold">−</button>
+                <span class="px-2.5 font-mono text-xs font-semibold tabular-nums">${it.qty}</span>
+                <button type="button" onclick="stepCartUid('${it.uid}', 1)" class="w-6 h-6 font-mono text-xs font-semibold">+</button>
               </div>
               <div class="text-right">
-                <div class="font-mono text-xs font-extrabold ${it.isRfq ? 'text-amber-700 dark:text-amber-300' : 'text-[#d92d20] dark:text-red-400'} tabular-nums">
+                <div class="font-mono text-xs font-semibold text-[#1d1d1f] dark:text-white tabular-nums">
                   ${it.isRfq ? t.rfqPriceTxt : fmtAmount(getCartLineSubtotal(it))}
                 </div>
-                <div class="text-[10px] text-slate-400">${loc(it.unitText)}</div>
+                <div class="text-[10px] text-[#86868b]">${loc(it.unitText)}</div>
               </div>
             </div>
           </div>
         `;
 
         document.getElementById("cart-panel").innerHTML = `
-          <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div class="px-5 py-4 border-b border-black/[0.08] dark:border-white/[0.1] flex items-center justify-between">
             <div>
-              <h2 class="text-sm font-extrabold text-slate-950 dark:text-white">${t.cartHeader}</h2>
-              <div class="text-[11px] text-slate-500">📍 ${loc(cty.name)} (${cty.id}) · ${state.currency} · 官网同价保障</div>
+              <h2 class="text-sm font-semibold text-[#1d1d1f] dark:text-white">${t.cartHeader}</h2>
+              <div class="text-[11px] text-[#6e6e73]">${loc(cty.name)} (${cty.id}) · ${state.currency} · Auto-saved locally</div>
             </div>
-            <button type="button" onclick="openCartDrawer(false)" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 text-sm">✕</button>
+            <button type="button" onclick="openCartDrawer(false)" class="w-8 h-8 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] text-sm">✕</button>
           </div>
           <div class="flex-1 overflow-y-auto p-4 space-y-4">
-            ${state.cart.length === 0 ? `<div class="py-16 text-center text-xs text-slate-500">${t.cartEmpty}</div>` : `
-              ${recItems.length ? `<div class="space-y-2"><div class="text-[11px] font-bold text-teal-700 dark:text-teal-400">${t.cartRecGroup}</div>${recItems.map(renderCartRow).join("")}</div>` : ""}
-              ${oneItems.length ? `<div class="space-y-2"><div class="text-[11px] font-bold text-slate-500">${t.cartOneGroup}</div>${oneItems.map(renderCartRow).join("")}</div>` : ""}
+            ${state.cart.length === 0 ? `<div class="py-16 text-center text-xs text-[#6e6e73]">${t.cartEmpty}</div>` : `
+              ${recItems.length ? `<div class="space-y-2"><div class="text-[11px] font-semibold uppercase tracking-wider text-[#6e6e73]">${t.cartRecGroup}</div>${recItems.map(renderCartRow).join("")}</div>` : ""}
+              ${oneItems.length ? `<div class="space-y-2"><div class="text-[11px] font-semibold uppercase tracking-wider text-[#6e6e73]">${t.cartOneGroup}</div>${oneItems.map(renderCartRow).join("")}</div>` : ""}
             `}
           </div>
           ${state.cart.length > 0 ? `
-            <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 space-y-2.5">
+            <div class="p-4 border-t border-black/[0.08] dark:border-white/[0.1] bg-[#fbfbfd] dark:bg-black/40 space-y-2.5">
               <div class="space-y-1 text-xs">
-                <div class="flex justify-between"><span class="text-slate-500">${t.cartRecGroup}</span><span class="font-mono font-extrabold text-slate-900 dark:text-white tabular-nums">${fmtAmount(recTotal)} / mo</span></div>
-                <div class="flex justify-between"><span class="text-slate-500">${t.cartOneGroup}</span><span class="font-mono font-extrabold text-[#d92d20] dark:text-red-400 tabular-nums">${fmtAmount(oneTotal)}${rfqCount ? ` + ${rfqCount} RFQ` : ""}</span></div>
+                <div class="flex justify-between"><span class="text-[#6e6e73]">${t.cartRecGroup}</span><span class="font-mono font-semibold text-[#1d1d1f] dark:text-white tabular-nums">${fmtAmount(recTotal)} / mo</span></div>
+                <div class="flex justify-between"><span class="text-[#6e6e73]">${t.cartOneGroup}</span><span class="font-mono font-semibold text-[#1d1d1f] dark:text-white tabular-nums">${fmtAmount(oneTotal)}${rfqCount ? ` + ${rfqCount} RFQ` : ""}</span></div>
               </div>
-              <div class="text-[11px] text-slate-500 leading-snug">
-                ✓ 支持新客免注册秒锁正式报价单 / 在线即付，老客邮箱验证码一键调取 Net 30 月结账期
-              </div>
-              <a href="./pricing-checkout.html?country=${encodeURIComponent(state.countryId)}" onclick="persistSharedStore()" class="w-full h-11 rounded-xl bg-[#d92d20] hover:bg-red-700 text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 shadow-xs transition">
-                <span>去企业收银台结算 / 生成正式锁价单 →</span>
+              <a href="./pricing-checkout.html?country=${encodeURIComponent(state.countryId)}" onclick="persistSharedStore()" class="w-full h-11 rounded-full ads-btn-primary text-xs inline-flex items-center justify-center gap-1.5">
+                <span>前往一屏企业结算与锁价中心 ›</span>
               </a>
-              <button type="button" onclick="printFormalBom()" class="w-full h-9 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold">${t.printBomCta}</button>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="shareCurrentBag()" class="h-9 rounded-full border border-black/[0.1] dark:border-white/[0.14] bg-white dark:bg-[#161617] text-[11px] font-medium text-[#0071e3] dark:text-[#2997ff]">复制跨设备/审批链接</button>
+                <button type="button" onclick="printFormalBom()" class="h-9 rounded-full border border-black/[0.1] dark:border-white/[0.14] bg-white dark:bg-[#161617] text-[11px] font-medium">${t.printBomCta}</button>
+              </div>
             </div>
           ` : ""}
         `;
 
-        const mobQuoteShort = { zh: "立即报价", "zh-tw": "立即報價", en: "Instant Quote", ja: "今すぐ見積" }[state.lang];
+        const mobQuoteShort = { zh: "去结算", "zh-tw": "去結算", en: "Checkout", ja: "決済へ" }[state.lang];
         const mobBar = document.getElementById("mobile-bottom-bar");
         if (state.mode === "pdp") {
           mobBar.innerHTML = `
             <div class="flex items-center gap-2">
-              <button type="button" onclick="goMallHome()" class="px-2 py-1 flex flex-col items-center text-[10px] text-slate-600 dark:text-slate-300 shrink-0"><span class="text-sm">🏠</span><span>${t.homeCrumb}</span></button>
-              <button type="button" onclick="openCartDrawer(true)" class="px-2 py-1 flex flex-col items-center text-[10px] text-slate-600 dark:text-slate-300 shrink-0"><span class="text-sm">🛒</span><span>${t.cartTxt}(${itemCount})</span></button>
-              <button type="button" onclick="commitPdpToCart(false)" class="flex-1 h-10 rounded-full bg-teal-700 text-white text-xs font-extrabold whitespace-nowrap">${t.addToCartCta}</button>
-              <button type="button" onclick="commitPdpToCart(true)" class="flex-1 h-10 rounded-full bg-[#d92d20] text-white text-xs font-extrabold whitespace-nowrap">${mobQuoteShort}</button>
+              <button type="button" onclick="goMallHome()" class="px-2.5 py-1 text-xs font-medium text-[#1d1d1f] dark:text-white shrink-0">${t.homeCrumb}</button>
+              <button type="button" onclick="openCartDrawer(true)" class="px-2.5 py-1 text-xs font-medium text-[#0071e3] shrink-0">${t.cartTxt}(${itemCount})</button>
+              <button type="button" onclick="commitPdpToCart(false)" class="flex-1 h-10 rounded-full ads-btn-obsidian text-xs whitespace-nowrap">${t.addToCartCta}</button>
+              <button type="button" onclick="commitPdpToCart(true)" class="flex-1 h-10 rounded-full ads-btn-primary text-xs whitespace-nowrap">${mobQuoteShort}</button>
             </div>
           `;
         } else {
           mobBar.innerHTML = `
             <div class="flex items-center justify-between gap-3">
               <div>
-                <div class="text-[10px] text-slate-500">${t.cartTxt} (${itemCount}) · ${cty.id}</div>
-                <div class="font-mono text-sm font-extrabold text-[#d92d20] dark:text-red-400 tabular-nums">${fmtAmount(recTotal + oneTotal)}${rfqCount ? ` + ${rfqCount} RFQ` : ""}</div>
+                <div class="text-[10px] text-[#6e6e73]">${t.cartTxt} (${itemCount}) · ${cty.id}</div>
+                <div class="font-mono text-sm font-semibold text-[#1d1d1f] dark:text-white tabular-nums">${fmtAmount(recTotal + oneTotal)}${rfqCount ? ` + ${rfqCount} RFQ` : ""}</div>
               </div>
-              <button type="button" onclick="openCartDrawer(true)" class="px-4 h-9 rounded-full bg-slate-950 dark:bg-teal-600 text-white text-xs font-extrabold whitespace-nowrap">${t.cartTxt} · ${mobQuoteShort}</button>
+              <button type="button" onclick="openCartDrawer(true)" class="px-4 h-9 rounded-full ads-btn-primary text-xs whitespace-nowrap">${t.cartTxt} · ${mobQuoteShort}</button>
             </div>
           `;
         }

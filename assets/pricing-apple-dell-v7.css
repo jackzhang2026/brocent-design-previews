@@ -1,0 +1,151 @@
+/* ==========================================================================
+ * Brocent Global Enterprise Storefront — V7 Design System
+ * Synthesis of Apple Online Store (Spatial Gallery, #F5F5F7 Canvas, #1D1D1F Ink,
+ * Frosted Glass Sub-Nav, Tactile 2px #0071E3 Selection Rings) & Dell Design
+ * System DDS v2 (Structured Technical Density, MPN Precision, B2B Rigor).
+ * ========================================================================== */
+
+:root {
+  --ads-canvas: #f5f5f7;
+  --ads-surface: #ffffff;
+  --ads-stage: #f5f5f7;
+  --ads-ink: #1d1d1f;
+  --ads-secondary: #6e6e73;
+  --ads-tertiary: #86868b;
+  --ads-border: rgba(0, 0, 0, 0.08);
+  --ads-border-strong: #d2d2d7;
+  --ads-accent: #0071e3;
+  --ads-accent-hover: #0077ed;
+  --ads-accent-soft: rgba(0, 113, 227, 0.08);
+  --ads-emerald: #006e4f;
+  --mall-bg: #f5f5f7;
+  --mall-surface: #ffffff;
+  --mall-border: rgba(0, 0, 0, 0.08);
+  --mall-ink: #1d1d1f;
+  --mall-price: #1d1d1f;
+}
+
+html.dark {
+  --ads-canvas: #000000;
+  --ads-surface: #161617;
+  --ads-stage: #1d1d1f;
+  --ads-ink: #f5f5f7;
+  --ads-secondary: #a1a1a6;
+  --ads-tertiary: #6e6e73;
+  --ads-border: rgba(255, 255, 255, 0.1);
+  --ads-border-strong: #424245;
+  --ads-accent: #2997ff;
+  --ads-accent-hover: #40a2ff;
+  --ads-accent-soft: rgba(41, 151, 255, 0.14);
+  --ads-emerald: #30d158;
+  --mall-bg: #000000;
+  --mall-surface: #161617;
+  --mall-border: rgba(255, 255, 255, 0.1);
+  --mall-ink: #f5f5f7;
+  --mall-price: #f5f5f7;
+}
+
+body {
+  background-color: var(--ads-canvas) !important;
+  color: var(--ads-ink) !important;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, .ads-display {
+  letter-spacing: -0.026em;
+}
+
+/* Apple Frosted Glass Sticky Navigation */
+.ads-glass-nav {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: saturate(180%) blur(20px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
+  border-bottom: 1px solid var(--ads-border) !important;
+}
+
+html.dark .ads-glass-nav {
+  background-color: rgba(22, 22, 23, 0.82) !important;
+}
+
+/* Apple Store Gallery Card + Dell DDS Precision Elevation */
+.mall-card,
+.ads-card {
+  background-color: var(--ads-surface) !important;
+  border: 1px solid var(--ads-border) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.028), 0 1px 2px rgba(0, 0, 0, 0.02);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.2s ease !important;
+}
+
+.mall-card:hover,
+.ads-card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: var(--ads-border-strong) !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.075), 0 2px 6px rgba(0, 0, 0, 0.03) !important;
+}
+
+html.dark .mall-card:hover,
+html.dark .ads-card-interactive:hover {
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Studio Visual Stage inside Product Cards & PDP */
+.studio-stage {
+  background: linear-gradient(180deg, #fbfbfd 0%, #f2f2f5 100%) !important;
+}
+
+html.dark .studio-stage {
+  background: linear-gradient(180deg, #222225 0%, #19191b 100%) !important;
+}
+
+/* Apple Tactile Configurator Option Ring (2px Cobalt #0071E3) */
+.sku-pill-active,
+.ads-option-active {
+  border-color: var(--ads-accent) !important;
+  background-color: var(--ads-surface) !important;
+  box-shadow: 0 0 0 1.5px var(--ads-accent) !important;
+}
+
+/* Primary Cobalt CTA & Secondary Obsidian CTA */
+.ads-btn-primary {
+  background-color: var(--ads-accent) !important;
+  color: #ffffff !important;
+  border-radius: 980px;
+  font-weight: 600;
+  transition: background-color 0.18s ease, transform 0.15s ease;
+}
+
+.ads-btn-primary:hover {
+  background-color: var(--ads-accent-hover) !important;
+}
+
+.ads-btn-obsidian {
+  background-color: #1d1d1f !important;
+  color: #ffffff !important;
+  border-radius: 980px;
+  font-weight: 600;
+  transition: opacity 0.18s ease;
+}
+
+html.dark .ads-btn-obsidian {
+  background-color: #f5f5f7 !important;
+  color: #1d1d1f !important;
+}
+
+.ads-btn-obsidian:hover {
+  opacity: 0.88;
+}
+
+/* Dell DDS Clean Two-Column Technical Specification Table */
+.dds-spec-row:nth-child(odd) {
+  background-color: rgba(0, 0, 0, 0.018);
+}
+
+html.dark .dds-spec-row:nth-child(odd) {
+  background-color: rgba(255, 255, 255, 0.03);
+}
