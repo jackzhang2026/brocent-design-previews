@@ -2396,17 +2396,17 @@
             `}
           </div>
           ${state.cart.length > 0 ? `
-            <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 space-y-3">
+            <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 space-y-2.5">
               <div class="space-y-1 text-xs">
                 <div class="flex justify-between"><span class="text-slate-500">${t.cartRecGroup}</span><span class="font-mono font-extrabold text-slate-900 dark:text-white tabular-nums">${fmtAmount(recTotal)} / mo</span></div>
                 <div class="flex justify-between"><span class="text-slate-500">${t.cartOneGroup}</span><span class="font-mono font-extrabold text-[#d92d20] dark:text-red-400 tabular-nums">${fmtAmount(oneTotal)}${rfqCount ? ` + ${rfqCount} RFQ` : ""}</span></div>
               </div>
-              <div class="space-y-2">
-                <input type="text" value="${state.companyName}" oninput="state.companyName=this.value" placeholder="${t.companyInput}" class="w-full h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
-                <input type="email" value="${state.workEmail}" oninput="state.workEmail=this.value" placeholder="${t.emailInput}" class="w-full h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+              <div class="text-[11px] text-slate-500 leading-snug">
+                ✓ 支持新客免注册秒锁正式报价单 / 在线即付，老客邮箱验证码一键调取 Net 30 月结账期
               </div>
-              ${state.quoteId ? `<div class="p-3 rounded-xl bg-teal-50 dark:bg-teal-950 border border-teal-300 dark:border-teal-700 text-xs text-teal-900 dark:text-teal-200 leading-relaxed">${t.quoteSuccess.replace("{id}", state.quoteId).replace("{country}", loc(cty.name))}</div>` : ""}
-              <button type="button" onclick="generateQuoteLock()" class="w-full h-10 rounded-xl bg-[#d92d20] hover:bg-red-700 text-white text-xs font-extrabold transition">${t.submitQuoteCta}</button>
+              <a href="./pricing-checkout.html?country=${encodeURIComponent(state.countryId)}" onclick="persistSharedStore()" class="w-full h-11 rounded-xl bg-[#d92d20] hover:bg-red-700 text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 shadow-xs transition">
+                <span>去企业收银台结算 / 生成正式锁价单 →</span>
+              </a>
               <button type="button" onclick="printFormalBom()" class="w-full h-9 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold">${t.printBomCta}</button>
             </div>
           ` : ""}
