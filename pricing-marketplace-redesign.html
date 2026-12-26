@@ -336,9 +336,9 @@
           facetDept: "一级与二级商品类目",
           facetDelivery: "供货与交付方式",
           delivAll: "全部交付方式",
-          delivCloud: "⚡ 云端授权 (1–4h 全球下发)",
-          delivChannel: "📦 硬件渠道仓配 (当地行货)",
-          delivEng: "🔧 博迅自营工程师服务",
+          delivCloud: "云端授权 (1–4h 全球下发)",
+          delivChannel: "硬件渠道仓配 (当地行货)",
+          delivEng: "博迅自营工程师服务",
           facetBrand: "品牌筛选（可搜字母）",
           facetPrice: "单价区间 (USD 等值)",
           sortSynth: "综合推荐",
@@ -430,9 +430,9 @@
           facetDept: "一級與二級商品類目",
           facetDelivery: "供貨與交付方式",
           delivAll: "全部交付方式",
-          delivCloud: "⚡ 雲端授權 (1–4h 全球下發)",
-          delivChannel: "📦 硬件渠道倉配 (當地行貨)",
-          delivEng: "🔧 博迅自營工程師服務",
+          delivCloud: "雲端授權 (1–4h 全球下發)",
+          delivChannel: "硬件渠道倉配 (當地行貨)",
+          delivEng: "博迅自營工程師服務",
           facetBrand: "品牌篩選",
           facetPrice: "單價區間 (USD 等值)",
           sortSynth: "綜合推薦",
@@ -522,9 +522,9 @@
           facetDept: "Departments & Subcategories",
           facetDelivery: "Fulfillment Mode",
           delivAll: "All Modes",
-          delivCloud: "⚡ Cloud License (1–4h Global)",
-          delivChannel: "📦 Local Distributor Stock",
-          delivEng: "🔧 Brocent Field Engineering",
+          delivCloud: "Cloud License (1–4h Global)",
+          delivChannel: "Local Distributor Stock",
+          delivEng: "Brocent Field Engineering",
           facetBrand: "Filter by Brand",
           facetPrice: "Unit Price Band (USD eq.)",
           sortSynth: "Featured",
@@ -614,9 +614,9 @@
           facetDept: "カテゴリー階層",
           facetDelivery: "提供・納品形態",
           delivAll: "すべて",
-          delivCloud: "⚡ クラウド即時発行 (1〜4h)",
-          delivChannel: "📦 現地正規代理店在庫",
-          delivEng: "🔧 博迅エンジニア現地作業",
+          delivCloud: "クラウド即時発行 (1〜4h)",
+          delivChannel: "現地正規代理店在庫",
+          delivEng: "博迅エンジニア現地作業",
           facetBrand: "ブランド絞り込み",
           facetPrice: "単価帯 (USD換算)",
           sortSynth: "おすすめ順",
@@ -1373,7 +1373,7 @@
             <!-- 142-Country Eligibility Pill -->
             <div class="p-3 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800 space-y-1.5">
               <div class="flex items-center justify-between">
-                <span class="font-bold text-teal-900 dark:text-teal-200">📍 ${loc(cty.name)} (${cty.id})</span>
+                <span class="font-bold text-teal-900 dark:text-teal-200">${loc(cty.name)} (${cty.id})</span>
                 <button type="button" onclick="openCountryModal(true)" class="text-[11px] font-bold text-teal-700 dark:text-teal-300 underline">切换国家</button>
               </div>
               <div class="text-[11px] text-slate-600 dark:text-slate-300">✓ 已自动过滤支持 ${loc(cty.name)} 仓配或云端下发的商品 (${cty.hub})</div>
@@ -1524,7 +1524,7 @@
                 ${state.search.trim() ? `<span>›</span><span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 font-mono">“${state.search.trim()}”</span>` : ""}
               </div>
               <div class="flex items-center gap-2">
-                <button type="button" onclick="toggleMobileFacetDrawer(true)" class="lg:hidden px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-bold text-xs">⚡ 筛选条件</button>
+                <button type="button" onclick="toggleMobileFacetDrawer(true)" class="lg:hidden px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-bold text-xs">筛选条件</button>
                 <span class="font-mono text-[11px] text-slate-500">品类容量 ${(activeCatObj.skuCount || MALL.totalIndexedSkus).toLocaleString()} SKU</span>
               </div>
             </div>
@@ -1844,7 +1844,7 @@
                   <!-- 142-Country Delivery Readiness Bar inside Buy Box -->
                   <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <div class="flex items-center gap-2">
-                      <span>📍</span>
+                      
                       <span>交付至 <strong class="text-slate-950 dark:text-white">${loc(cty.name)} (${cty.iso3})</strong>：</span>
                       <span class="text-teal-700 dark:text-teal-300 font-semibold">
                         ${p.delivery === 'cloud' ? '✓ 全球云端 1–4h 激活' : p.delivery === 'engineer' ? `✓ 支持当地工程师上门 (NBD${cty.s6 !== null ? '/6h' : ''})` : `✓ ${cty.hub} 渠道仓供货`}
@@ -1934,7 +1934,7 @@
                       <div class="space-y-1.5">
                         <div class="text-xs font-bold text-slate-700 dark:text-slate-200">${t.chooseMarket}</div>
                         <button type="button" onclick="openCountryModal(true)" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold flex items-center justify-between">
-                          <span>📍 ${loc(cty.name)} (${cty.currency})</span><span class="text-teal-700">切换 142 国 ▾</span>
+                          <span>${loc(cty.name)} (${cty.currency})</span><span class="text-teal-700">切换 142 国 ▾</span>
                         </button>
                       </div>
                       <div class="space-y-1.5">
@@ -1952,7 +1952,7 @@
                       <div class="space-y-1.5">
                         <div class="text-xs font-bold text-slate-700 dark:text-slate-200">${t.chooseMarket}</div>
                         <button type="button" onclick="openCountryModal(true)" class="w-full sm:w-80 h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold flex items-center justify-between">
-                          <span>📍 ${loc(cty.name)} (${cty.iso3} · L1 基线 US$${cty.usdHr}/h)</span><span class="text-teal-700">切换 ▾</span>
+                          <span>${loc(cty.name)} (${cty.iso3} · L1 基线 US$${cty.usdHr}/h)</span><span class="text-teal-700">切换 ▾</span>
                         </button>
                       </div>
                       <div class="space-y-1.5">
@@ -2151,8 +2151,8 @@
                       <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">${c.id} · ${c.currency}</span>
                     </div>
                     <div class="flex items-center justify-between text-[10px] text-slate-500 font-mono">
-                      <span>${c.localBilling ? '🏢 本地币种开票' : `📦 ${c.hub} 跨境`}</span>
-                      <span>🔧 US$${c.usdHr}/h${c.s6 !== null ? ' · ⚡6h' : ''}</span>
+                      <span>${c.localBilling ? '本地币种开票' : `${c.hub} 跨境`}</span>
+                      <span>US$${c.usdHr}/h${c.s6 !== null ? ' · 6h' : ''}</span>
                     </div>
                   </button>
                 `;

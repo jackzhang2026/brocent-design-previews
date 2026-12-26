@@ -1103,7 +1103,7 @@
 
               <!-- Deliverables Box -->
               <div class="p-4 sm:p-5 rounded-xl bg-teal-50/50 dark:bg-teal-950/20 border border-teal-200 dark:border-teal-800/70 space-y-3">
-                <div class="text-xs sm:text-sm font-extrabold text-teal-950 dark:text-teal-200">📦 下单后您将收到的标准交付物 / 授权凭证清单：</div>
+                <div class="text-xs sm:text-sm font-extrabold text-teal-950 dark:text-teal-200">下单后您将收到的标准交付物 / 授权凭证清单：</div>
                 <ul class="grid md:grid-cols-2 gap-2.5 text-xs text-slate-700 dark:text-slate-200">
                   ${dossier.deliverables.map(item => `
                     <li class="flex items-start gap-2">
@@ -1138,7 +1138,7 @@
                   <span class="font-mono text-[11px] font-bold text-teal-700 dark:text-teal-400">SECTION 05 · 142-COUNTRY BILLING, TAX &amp; FIELD DISPATCH</span>
                   <h2 class="text-base sm:text-xl font-extrabold text-slate-950 dark:text-white mt-0.5">全球 142 国本地化结算开票与现场售后保障（当前核验：${loc(cty.name)}）</h2>
                 </div>
-                <button type="button" onclick="openCountryModal(true)" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-teal-700 hover:text-white dark:bg-slate-800 text-xs font-bold transition">📍 切换其他交付国家核验 ▾</button>
+                <button type="button" onclick="openCountryModal(true)" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-teal-700 hover:text-white dark:bg-slate-800 text-xs font-bold transition">切换其他交付国家核验 ▾</button>
               </div>
 
               <div class="grid md:grid-cols-3 gap-4 text-xs">
@@ -1192,7 +1192,7 @@
               <!-- 100k-SKU Standardized Page Generation & Live JSON-LD Inspector -->
               <div class="pt-3 border-t border-slate-200 dark:border-slate-800 no-print">
                 <button type="button" onclick="toggleSchemaView()" class="w-full p-3.5 rounded-xl bg-slate-900 text-white flex items-center justify-between gap-3 text-xs font-bold hover:bg-slate-800 transition">
-                  <span>⚙️ 查看「10万+ SKU 标准化独立商品页模版引擎」原理 &amp; 本页实时生成的 Schema.org JSON-LD（SEO / AI GEO 结构化数据）</span>
+                  <span>查看「10万+ SKU 标准化独立商品页模版引擎」原理 &amp; 本页实时生成的 Schema.org JSON-LD（SEO / AI GEO 结构化数据）</span>
                   <span class="font-mono text-teal-300">${state.showSchemaJson ? '收起 ▲' : '展开检阅 ▼'}</span>
                 </button>
                 ${state.showSchemaJson ? `
@@ -1367,8 +1367,8 @@
                     <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 shrink-0">${c.id} · ${c.currency}</span>
                   </div>
                   <div class="flex items-center justify-between text-[10px] text-slate-500 font-mono">
-                    <span>${c.localBilling ? '🏢 本地币种开票' : `📦 ${c.hub} 跨境`}</span>
-                    <span>🔧 US$${c.usdHr}/h${c.s6 !== null ? ' · ⚡6h' : ''}</span>
+                    <span>${c.localBilling ? '本地币种开票' : `${c.hub} 跨境`}</span>
+                    <span>US$${c.usdHr}/h${c.s6 !== null ? ' · 6h' : ''}</span>
                   </div>
                 </button>
               `).join("")}
