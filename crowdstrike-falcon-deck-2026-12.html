@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>博迅（Brocent）｜CrowdStrike Falcon 全系订阅功能详解与横向对比（14页 PDF / PPTX 手机直览版）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      background-color: #0b162c;
+      color: #f8fafc;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-teal-500 selection:text-white">
+  <!-- Sticky Top Action Header (Mobile-first) -->
+  <header class="sticky top-0 z-40 border-b border-slate-800 bg-[#0e1e38]/95 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <a href="./index.html" class="shrink-0 inline-flex items-center justify-center w-7 h-7 bg-white text-[#102346] font-extrabold text-xs rounded-sm" title="返回预览中心">B</a>
+        <div class="min-w-0">
+          <p class="text-xs sm:text-sm font-bold text-white truncate">CrowdStrike Falcon 全系订阅详解与横向对比</p>
+          <p class="text-[11px] text-slate-400 truncate">博迅（Brocent）销售胶片 · 14 页高清版 · 2026-12-25 核实</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 w-full sm:w-auto">
+        <a
+          href="./docs/crowdstrike-falcon-2026-12/BROCENT_CrowdStrike_Falcon_Product_Comparison_2026-12_CN.pdf"
+          target="_blank"
+          rel="noopener"
+          class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-bold bg-teal-500 hover:bg-teal-400 text-slate-950 rounded-sm transition shadow-sm"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3M6 20h12a2 2 0 002-2V8l-6-6H6a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          <span>打开 / 保存 PDF 版</span>
+        </a>
+        <a
+          href="./docs/crowdstrike-falcon-2026-12/BROCENT_CrowdStrike_Falcon_Product_Comparison_2026-12_CN.pptx"
+          download="BROCENT_CrowdStrike_Falcon_Product_Comparison_2026-12_CN.pptx"
+          class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 rounded-sm transition"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+          <span>下载可编辑 PPTX</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Horizontal Quick-Jump Slide Strip -->
+    <div class="border-t border-slate-800/80 bg-[#0b162c]/90">
+      <div id="jumpBar" class="max-w-5xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] font-medium">
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Reading Tip & Mode Switcher -->
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 pt-4 pb-1 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
+    <p class="text-[11px] sm:text-xs text-slate-300">
+      手机可直接上下滑动或<strong>双指放大</strong>阅读全部 14 页（2400×1350 超清渲染），点击任一页面可全屏横屏查看；也可点击顶部按钮直接用系统原生阅读器打开 PDF。
+    </p>
+    <div class="inline-flex rounded-sm border border-slate-700 overflow-hidden text-[11px] shrink-0">
+      <button id="btnScrollMode" type="button" class="px-2.5 py-1 bg-teal-600 text-white font-semibold">纵向连读（推荐手机）</button>
+      <button id="btnSingleMode" type="button" class="px-2.5 py-1 bg-slate-900 text-slate-300 hover:bg-slate-800">单页翻页</button>
+    </div>
+  </div>
+
+  <!-- Single-Slide Pager View (Hidden by default) -->
+  <section id="singleView" class="hidden max-w-5xl mx-auto px-3 sm:px-6 py-4">
+    <div class="bg-[#102346] border border-slate-700 rounded-sm overflow-hidden shadow-xl">
+      <div class="px-3.5 py-2.5 border-b border-slate-700/80 flex items-center justify-between gap-2">
+        <span id="singleLabel" class="text-xs font-bold text-teal-300 truncate"></span>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="prevBtn" type="button" class="px-2.5 py-1 text-xs bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-sm">← 上一页</button>
+          <span id="pageCounter" class="text-xs font-mono px-2 text-slate-300">01 / 14</span>
+          <button id="nextBtn" type="button" class="px-2.5 py-1 text-xs bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold rounded-sm">下一页 →</button>
+        </div>
+      </div>
+      <div class="bg-black">
+        <img id="singleImg" src="./docs/crowdstrike-falcon-2026-12/slide-01.webp" alt="Slide 01" class="w-full h-auto block cursor-zoom-in" />
+      </div>
+      <div id="singleNote" class="px-4 py-3 text-xs text-slate-300 bg-slate-900/90 border-t border-slate-800 leading-relaxed"></div>
+    </div>
+  </section>
+
+  <!-- Vertical Continuous Scroll View (Default for Mobile) -->
+  <main id="scrollView" class="max-w-5xl mx-auto px-2.5 sm:px-6 py-4 space-y-5 pb-16">
+  </main>
+
+  <!-- Fullscreen Zoom Lightbox -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/95 flex flex-col">
+    <div class="px-4 py-3 flex items-center justify-between border-b border-slate-800 text-xs text-slate-200">
+      <span id="lbTitle" class="font-semibold truncate pr-3"></span>
+      <button id="lbClose" type="button" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 border border-slate-600 rounded-sm font-semibold shrink-0">关闭全屏 ✕</button>
+    </div>
+    <div class="flex-1 overflow-auto flex items-center justify-center p-2">
+      <img id="lbImg" src="" alt="" class="max-w-none w-full sm:w-auto sm:max-w-full sm:max-h-full object-contain" />
+    </div>
+  </div>
+
+  <script>
+    const SLIDES = [
+      { num: "01", short: "01 封面", title: "封面｜单一轻量探针 × 五级订阅阶梯速览", note: "演讲提示：本手册基于 2026-12-25 CrowdStrike 官网最新公开目录价、英国 G-Cloud 15 政府采购公开目录基准，以及博迅对香港 ACW 与新加坡 Westcon-Comstor 授权渠道的核实规则编制。" },
+      { num: "02", short: "02 架构与分水岭", title: "架构与选型总览｜选型前必须厘清的三大决策分水岭", note: "核心提醒：① Go/Pro 仅属 EPP 防毒，真 EDR 从 Enterprise 起步；② OverWatch 只负责猎杀预警，凌晨 2 点人工遏制需明确由博迅协同托管或原厂 Complete 兜底；③ 中国大陆无原厂直营且受 2026-01 监管限制。" },
+      { num: "03", short: "03 公开价格表", title: "2026-12 公开定价总览｜年付 vs 月付目录价与授权边界", note: "官网自助年付比月付节省 23%–44%；50+ 台企业采购不设固定静态批发价表，均通过区域授权总代按终端主体实行 Deal Registration 项目报备核价。" },
+      { num: "04", short: "04 Go vs Pro", title: "基础防毒层（EPP）｜Falcon Go vs. Falcon Pro 深度对比", note: "Falcon Go 硬性上限 100 台；Falcon Pro 解除上限并增加主机防火墙集中统管与 90 天检测进程树，但两款均不含持续 EDR 遥测与 RTR 远程隔离，无法通过网安险 EDR 核保。" },
+      { num: "05", short: "05 Enterprise ★", title: "企业真 EDR 基线 ★｜Falcon Enterprise 六大核心模块详解", note: "默认内含 Falcon Insight XDR 飞行记录仪、Real-Time Response (RTR) 远程隔离命令行、7×24 OverWatch 人类威胁狩猎、Falcon Fusion SOAR 及 Charlotte AI（每月 50 点额度）。" },
+      { num: "06", short: "06 Elite & Flex", title: "身份防线与弹性池｜Falcon Elite 与 Falcon Flex 模块换仓机制", note: "在 Enterprise 基础上打通 Falcon Discover（盲区影子资产卫生）与 Next-Gen Identity（AD / Entra ID 实时身份威胁检测 ITDR），支持 Falcon Flex 年度预承诺额度池按需切换。" },
+      { num: "07", short: "07 Complete MDR", title: "原厂 7×24 闭环托管｜Falcon Complete Agentic MDR 与百万美元赔付担保", note: "原厂专家通过 RTR 远程执行 1 分钟级手术式清理恢复（无需客户重装系统），英国 G-Cloud 15 公开基准 £240/台/年，商业多模块区间 US$25–$45/台/月，附最高 US$100万–$200万 入侵赔付担保。" },
+      { num: "08", short: "08 矩阵(1-10)", title: "横向功能对比矩阵（一）｜防毒 EPP、EDR/XDR 遥测与主动狩猎（第 1–10 项）", note: "可直接用于客户招投标技术偏离表：清晰展示 Go / Pro / Enterprise ★ / Elite & Flex / Complete MDR 在防毒、USB、防火墙、威胁情报、EDR、RTR、OverWatch、SOAR 与 SIEM 上的精确边界。" },
+      { num: "09", short: "09 矩阵(11-20)", title: "横向功能对比矩阵（二）｜身份、资产卫生、AI 与服务担保（第 11–20 项）", note: "第 16、17 项（7×24 凌晨人工远程手术级清理恢复 + Breach Prevention Warranty 入侵赔付担保）是区分『买软件授权』与『买原厂结果兜底』的核心条款。" },
+      { num: "10", short: "10 凌晨接警 RACI", title: "运维落地真相｜周日凌晨 2:00 发生入侵告警，到底谁来动手处置？", note: "对比纯 EPP 自管、Enterprise 纯软件自管、Enterprise + 博迅亚太双语协同托管 ★、Falcon Complete 原厂全包 MDR 在四大响应阶段的真实责任方与 M365/网络协同范围。" },
+      { num: "11", short: "11 六大增购模块", title: "横向扩展生态｜无需增装第二个客户端的六大高频 Add-Ons", note: "全部复用现有 <1% CPU 单探针：高频首选 Spotlight 无扫描器实时 CVE 漏洞评估（ExPRT.AI 优先级）与 Next-Gen Identity 混合域控/Entra 身份防护。" },
+      { num: "12", short: "12 25-500台预算", title: "年度预算测算｜25–500 台终端目录预算对照表与博迅三重降本路径", note: "签约/续约前先由博迅清洗 10%–18% 报废未退域及 VDI 克隆重复 Sensor ID，并通过 50+ / 250+ 渠道 Deal Registration 报备与多年锁价优化 TCO。" },
+      { num: "13", short: "13 大陆/亚太合规", title: "区域合规采购指南｜中国大陆禁售红线与港澳新日授权总代路由", note: "中国大陆无原厂直营与云节点且受 2026-01 监管指引限制，境内本土/人民币专票客户推荐切换 Bitdefender GravityZone 或 ESET；港澳蒙（ACW 独家总代）、新加坡（Westcon-Comstor SG / Exclusive Networks）、日本（Macnica）实行一单一报备多币种结算。" },
+      { num: "14", short: "14 选型决策树", title: "快速选型与交付｜四象限对号入座指南与博迅三步落地流程", note: "收尾行动项：确认①签约与部署国家分布、②Win/Mac/Linux 服务器与终端准确台数、③夜间告警接手模式，即可启动渠道报备锁价与 15 天沙盒 PoC。" }
+    ];
+
+    const jumpBar = document.getElementById("jumpBar");
+    const scrollView = document.getElementById("scrollView");
+    const singleView = document.getElementById("singleView");
+    const btnScrollMode = document.getElementById("btnScrollMode");
+    const btnSingleMode = document.getElementById("btnSingleMode");
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbTitle = document.getElementById("lbTitle");
+    const lbClose = document.getElementById("lbClose");
+
+    let currentIdx = 0;
+    let isSingleMode = false;
+
+    function openLightbox(idx) {
+      const s = SLIDES[idx];
+      lbImg.src = `./docs/crowdstrike-falcon-2026-12/slide-${s.num}.webp`;
+      lbImg.alt = s.title;
+      lbTitle.textContent = `第 ${s.num} / 14 页 · ${s.title}`;
+      lightbox.classList.remove("hidden");
+    }
+
+    lbClose.addEventListener("click", () => lightbox.classList.add("hidden"));
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.add("hidden");
+    });
+
+    SLIDES.forEach((s, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "shrink-0 px-2.5 py-1 rounded-sm bg-slate-800/90 hover:bg-teal-600 hover:text-white text-slate-200 border border-slate-700 transition";
+      btn.textContent = s.short;
+      btn.addEventListener("click", () => {
+        if (isSingleMode) {
+          renderSingle(idx);
+        } else {
+          const el = document.getElementById(`slide-${s.num}`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+      jumpBar.appendChild(btn);
+
+      const card = document.createElement("article");
+      card.id = `slide-${s.num}`;
+      card.className = "scroll-mt-28 bg-[#102346] border border-slate-700/90 rounded-sm overflow-hidden shadow-lg";
+      card.innerHTML = `
+        <div class="px-3.5 py-2 border-b border-slate-800 flex items-center justify-between gap-2 bg-[#0d1c38]">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="shrink-0 inline-block px-1.5 py-0.5 text-[10px] font-mono font-bold bg-teal-500/20 text-teal-300 border border-teal-500/40 rounded-sm">${s.num} / 14</span>
+            <h2 class="text-xs sm:text-sm font-semibold text-white truncate">${s.title}</h2>
+          </div>
+          <button type="button" data-zoom="${idx}" class="shrink-0 text-[11px] text-teal-300 hover:text-teal-200 font-medium">全屏放大 ⤢</button>
+        </div>
+        <div class="bg-white">
+          <img
+            src="./docs/crowdstrike-falcon-2026-12/slide-${s.num}.webp"
+            alt="${s.title}"
+            loading="${idx < 3 ? "eager" : "lazy"}"
+            data-zoom="${idx}"
+            class="w-full h-auto block cursor-zoom-in"
+          />
+        </div>
+        <details class="bg-slate-900/90 border-t border-slate-800 text-xs text-slate-300">
+          <summary class="px-3.5 py-2 cursor-pointer select-none text-[11px] text-slate-400 hover:text-slate-200 font-medium">展开本页宣讲要点（Speaker Notes）</summary>
+          <p class="px-3.5 pb-3 pt-0.5 leading-relaxed text-slate-200">${s.note}</p>
+        </details>
+      `;
+      scrollView.appendChild(card);
+    });
+
+    scrollView.addEventListener("click", (e) => {
+      const target = e.target.closest("[data-zoom]");
+      if (target) openLightbox(Number(target.getAttribute("data-zoom")));
+    });
+
+    function renderSingle(idx) {
+      currentIdx = (idx + SLIDES.length) % SLIDES.length;
+      const s = SLIDES[currentIdx];
+      document.getElementById("singleLabel").textContent = s.title;
+      document.getElementById("pageCounter").textContent = `${s.num} / 14`;
+      const img = document.getElementById("singleImg");
+      img.src = `./docs/crowdstrike-falcon-2026-12/slide-${s.num}.webp`;
+      img.alt = s.title;
+      img.onclick = () => openLightbox(currentIdx);
+      document.getElementById("singleNote").textContent = s.note;
+    }
+
+    document.getElementById("prevBtn").addEventListener("click", () => renderSingle(currentIdx - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => renderSingle(currentIdx + 1));
+
+    btnScrollMode.addEventListener("click", () => {
+      isSingleMode = false;
+      scrollView.classList.remove("hidden");
+      singleView.classList.add("hidden");
+      btnScrollMode.className = "px-2.5 py-1 bg-teal-600 text-white font-semibold";
+      btnSingleMode.className = "px-2.5 py-1 bg-slate-900 text-slate-300 hover:bg-slate-800";
+    });
+
+    btnSingleMode.addEventListener("click", () => {
+      isSingleMode = true;
+      scrollView.classList.add("hidden");
+      singleView.classList.remove("hidden");
+      btnSingleMode.className = "px-2.5 py-1 bg-teal-600 text-white font-semibold";
+      btnScrollMode.className = "px-2.5 py-1 bg-slate-900 text-slate-300 hover:bg-slate-800";
+      renderSingle(currentIdx);
+    });
+  </script>
+</body>
+</html>
