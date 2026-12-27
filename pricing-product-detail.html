@@ -210,8 +210,8 @@
   <div id="cart-overlay" onclick="openCartDrawer(false)" class="hidden fixed inset-0 bg-black/40 backdrop-blur-[2px] z-50 no-print"></div>
   <aside id="cart-panel" aria-label="Shopping Bag" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white dark:bg-[#161617] border-l border-black/[0.08] dark:border-white/[0.12] z-50 transform translate-x-full transition-transform duration-200 flex flex-col shadow-2xl no-print"></aside>
 
-  <!-- 6B. HIGH-RES 1200x900 MULTI-ANGLE HARDWARE / CONSOLE LIGHTBOX MODAL -->
-  <div id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="High-Resolution Product Gallery" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center no-print">
+  <!-- 6B. HIGH-RES 1200x900 MULTI-ANGLE HARDWARE / CONSOLE / DELIVERABLE LIGHTBOX MODAL -->
+  <div id="gallery-lightbox" onclick="if(event.target===this)openLightbox(false)" role="dialog" aria-modal="true" aria-label="High-Resolution Product Gallery" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center no-print">
     <div id="gallery-lightbox-inner" class="w-full max-w-5xl bg-white dark:bg-[#161617] rounded-[24px] border border-black/[0.08] dark:border-white/[0.15] shadow-2xl overflow-hidden"></div>
   </div>
 
@@ -570,18 +570,18 @@
         `;
       }
 
-      /* Representative Quick-Switch Showcase across Hardware Multi-Angle, Software Consoles, Services & Off-Shelf Lifecycle */
+      /* Representative Quick-Switch Showcase across all 4 V9 Visual Categories + Lifecycle States */
       const SHOWCASE_PRODUCTS = [
-        { id: "fortinet-fortigate", tag: "4角度硬件 · FortiGate 60F" },
-        { id: "ubiquiti-unifi-network", tag: "机架网络 · UniFi Pro Max" },
-        { id: "synology-enterprise-nas", tag: "8盘存储 · 群晖 RS1221+" },
-        { id: "lenovo-thinkpad-enterprise", tag: "商用笔电 · ThinkPad X1" },
-        { id: "dell-hpe-rack-servers", tag: "双路服务器 · PowerEdge" },
-        { id: "microsoft-365-csp", tag: "云端订阅 · Microsoft 365" },
-        { id: "bitdefender-gravityzone", tag: "阶梯安全 · Bitdefender" },
-        { id: "managed-it-plan", tag: "自营服务 · 包月IT托管" },
-        { id: "m365-cis-audit", tag: "报告样张 · CIS安全审计" },
-        { id: "microsoft-office365-e3-legacy", tag: "仅存量续费 · O365 Legacy" },
+        { id: "fortinet-fortigate", tag: "① 硬件4角度 · FortiGate 60F" },
+        { id: "ubiquiti-unifi-network", tag: "① 机架网络 · UniFi Pro Max" },
+        { id: "apc-smart-ups-rack", tag: "① 机架电源 · APC UPS" },
+        { id: "lenovo-thinkpad-enterprise", tag: "① 商用笔电 · ThinkPad X1" },
+        { id: "microsoft-365-csp", tag: "② 第三方软件 · Microsoft 365" },
+        { id: "bitdefender-gravityzone", tag: "② 软件+原生后台 · Bitdefender" },
+        { id: "oem-prosupport-forticare", tag: "③ 第三方原厂维保 · OEM Care" },
+        { id: "managed-it-plan", tag: "④ 自有服务立牌 · 包月IT托管" },
+        { id: "m365-cis-audit", tag: "④ 自有服务+样张 · CIS审计" },
+        { id: "office-turnkey-setup", tag: "④ 弱电总包+热力图 · 新办建设" },
         { id: "fortinet-fortigate-60e-eos", tag: "已下架EOS · FG-60E归档" }
       ];
 
@@ -662,6 +662,9 @@
           });
         }
 
+        const thumbGridCls = gal.slides.length === 2 ? "grid-cols-2" : gal.slides.length === 3 ? "grid-cols-3" : "grid-cols-4";
+        const isSlideZoomable = curSlide.zoomable !== false;
+
         document.getElementById("pdp-main").innerHTML = `
           <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 sm:pt-7 space-y-7">
 
@@ -690,7 +693,7 @@
               </div>
 
               <div class="pt-2 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px]">
-                <span class="font-medium text-[#86868b] shrink-0 mr-1">快捷检阅样板:</span>
+                <span class="font-medium text-[#86868b] shrink-0 mr-1">4类视觉规范样板:</span>
                 ${SHOWCASE_PRODUCTS.map(sp => `
                   <a href="./pricing-product-detail.html?id=${sp.id}&country=${state.countryId}" onclick="switchProductInPlace(event, '${sp.id}')" class="px-3 py-1 rounded-full border whitespace-nowrap font-medium transition ${sp.id === p.id ? 'bg-[#1d1d1f] text-white border-[#1d1d1f] dark:bg-white dark:text-[#1d1d1f]' : 'border-black/[0.1] dark:border-white/[0.12] text-[#6e6e73] dark:text-[#d2d2d7] hover:border-[#0071e3]'}">${sp.tag}</a>
                 `).join("")}
@@ -700,63 +703,65 @@
               </div>
             </div>
 
-            <!-- B. INDUSTRY BENCHMARK SPLIT CONFIGURATOR STAGE (CDW × DELL PREMIER × UBIQUITI UI STORE) -->
+            <!-- B. INDUSTRY BENCHMARK SPLIT CONFIGURATOR STAGE (APPLE × UBIQUITI × CDW × DELL) -->
             <section class="ads-card p-5 sm:p-8 lg:p-9">
               <div class="grid lg:grid-cols-12 gap-8 sm:gap-10 items-start">
 
-                <!-- LEFT 5 COLS: STICKY MULTI-ANGLE OEM GALLERY + HIGH-RES LIGHTBOX + PROVENANCE -->
+                <!-- LEFT 5 COLS: STICKY 4-TIER UNIFIED VISUAL STAGE + SMART LIGHTBOX + PROVENANCE -->
                 <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-3.5">
-                  <!-- Main 4:3 (1200x900) Normalized Gallery Stage -->
+                  <!-- Main 4:3 (1200x900) Normalized Studio Stage -->
                   <div class="aspect-[4/3] w-full rounded-[20px] bg-[#f5f5f7] dark:bg-[#1c1c1e] border border-black/[0.08] dark:border-white/[0.1] overflow-hidden relative group">
-                    <div onclick="openLightbox(true)" class="w-full h-full cursor-zoom-in">
+                    <div ${isSlideZoomable ? 'onclick="openLightbox(true)" class="w-full h-full cursor-zoom-in"' : 'class="w-full h-full"'}>
                       ${V8.renderPdpGallerySlideHtml(p, safeGalIdx, cty, state.lang)}
                     </div>
 
-                    <!-- Top-left Angle Indicator Pill -->
+                    <!-- Top-left Angle / Visual Type Indicator Pill -->
                     <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-black/70 text-white backdrop-blur-md font-mono text-[10px] font-medium pointer-events-none">
-                      ${safeGalIdx + 1} / ${gal.slides.length} · ${curSlide.tag}
+                      ${gal.slides.length > 1 ? `${safeGalIdx + 1} / ${gal.slides.length} · ${curSlide.tag}` : curSlide.tag}
                     </div>
 
-                    <!-- Top-right Click-to-Zoom High-Res Lightbox Trigger -->
-                    <button type="button" onclick="openLightbox(true)" class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-white/90 hover:bg-[#0071e3] text-[#1d1d1f] hover:text-white dark:bg-black/75 dark:text-white border border-black/[0.08] dark:border-white/[0.15] text-[10px] font-semibold inline-flex items-center gap-1 shadow-xs transition">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14zM11 8v6M8 11h6"/></svg>
-                      <span>${state.lang === "en" ? "Zoom 1200×900" : "高清放大检视"}</span>
-                    </button>
+                    <!-- Top-right Click-to-Zoom High-Res Lightbox Trigger (ONLY on real zoomable hardware/UI/deliverable slides!) -->
+                    ${isSlideZoomable ? `
+                      <button type="button" onclick="openLightbox(true)" class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-white/90 hover:bg-[#0071e3] text-[#1d1d1f] hover:text-white dark:bg-black/75 dark:text-white border border-black/[0.08] dark:border-white/[0.15] text-[10px] font-semibold inline-flex items-center gap-1 shadow-xs transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14zM11 8v6M8 11h6"/></svg>
+                        <span>${state.lang === "en" ? "Zoom 1200×900" : "高清放大检视"}</span>
+                      </button>
+                    ` : ""}
 
-                    <!-- Prev / Next Angle Controls -->
+                    <!-- Prev / Next Angle Controls (ONLY when multi-slide gallery exists) -->
                     ${gal.slides.length > 1 ? `
                       <button type="button" onclick="stepGalleryIdx(-1)" aria-label="Previous angle" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/85 hover:bg-white dark:bg-black/70 text-[#1d1d1f] dark:text-white border border-black/[0.08] inline-flex items-center justify-center shadow-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition">‹</button>
                       <button type="button" onclick="stepGalleryIdx(1)" aria-label="Next angle" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/85 hover:bg-white dark:bg-black/70 text-[#1d1d1f] dark:text-white border border-black/[0.08] inline-flex items-center justify-center shadow-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition">›</button>
                     ` : ""}
                   </div>
 
-                  <!-- Active Angle Technical Callout Caption -->
+                  <!-- Active Visual Callout Caption -->
                   <div class="px-3.5 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.08] text-[11px] text-[#1d1d1f] dark:text-[#d2d2d7] leading-relaxed">
                     <span class="font-mono font-semibold text-[#0071e3] dark:text-[#2997ff] mr-1.5">[${curSlide.tag}]</span>${curSlide.caption}
                   </div>
 
-                  <!-- 4-Angle Visual Thumbnail Strip (Front / Ports / Rear PSU / Rack or Console) -->
-                  <div class="grid grid-cols-4 gap-2">
-                    ${gal.slides.map((sl, idx) => `
-                      <button type="button" onclick="setGalleryIdx(${idx})" class="rounded-xl border overflow-hidden text-left bg-[#f5f5f7] dark:bg-[#1c1c1e] transition ${safeGalIdx === idx ? 'sku-pill-active' : 'border-black/[0.08] dark:border-white/[0.1] opacity-80 hover:opacity-100 hover:border-black/25'}">
-                        <div class="aspect-[4/3] w-full overflow-hidden bg-[#f5f5f7] dark:bg-[#1c1c1e]">
-                          <img src="${sl.src}" alt="${sl.tag}" class="w-full h-full ${gal.visualType === 'hardware' ? 'object-contain' : 'object-cover object-top'}" loading="lazy" />
-                        </div>
-                        <div class="px-1.5 py-1 bg-white dark:bg-[#161617] border-t border-black/[0.05] dark:border-white/[0.07] text-[10px] font-semibold truncate ${safeGalIdx === idx ? 'text-[#0071e3] dark:text-[#2997ff]' : 'text-[#6e6e73] dark:text-[#a1a1a6]'}">${sl.tag}</div>
-                      </button>
-                    `).join("")}
-                  </div>
+                  <!-- Visual Thumbnail Strip (Rendered ONLY when product genuinely has >1 slides — zero fake 4-slot padding!) -->
+                  ${gal.slides.length > 1 ? `
+                    <div class="grid ${thumbGridCls} gap-2">
+                      ${gal.slides.map((sl, idx) => `
+                        <button type="button" onclick="setGalleryIdx(${idx})" class="rounded-xl border overflow-hidden text-left bg-[#f5f5f7] dark:bg-[#1c1c1e] transition ${safeGalIdx === idx ? 'sku-pill-active' : 'border-black/[0.08] dark:border-white/[0.1] opacity-80 hover:opacity-100 hover:border-black/25'}">
+                          <div class="aspect-[4/3] w-full overflow-hidden bg-[#f5f5f7] dark:bg-[#1c1c1e]">
+                            <img src="${sl.src}" alt="${sl.tag}" class="w-full h-full object-contain" loading="lazy" />
+                          </div>
+                          <div class="px-1.5 py-1 bg-white dark:bg-[#161617] border-t border-black/[0.05] dark:border-white/[0.07] text-[10px] font-semibold truncate ${safeGalIdx === idx ? 'text-[#0071e3] dark:text-[#2997ff]' : 'text-[#6e6e73] dark:text-[#a1a1a6]'}">${sl.tag}</div>
+                        </button>
+                      `).join("")}
+                    </div>
+                  ` : ""}
 
                   <!-- Authorized OEM Provenance & Pricebook Card -->
                   <div class="p-4 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.08] space-y-2.5 text-xs">
                     <div class="flex items-center justify-between gap-2 border-b border-black/[0.06] dark:border-white/[0.08] pb-2.5">
                       <div class="flex items-center gap-2.5 min-w-0">
-                        ${gal.brandMeta.logo
-                          ? `<img src="${gal.brandMeta.logo}" alt="${p.brand}" class="h-5 w-auto max-w-[90px] object-contain" />`
-                          : `<span class="px-2 py-0.5 rounded bg-[#1d1d1f] text-white font-mono text-[10px] font-bold">${gal.brandMeta.monogram || p.brand}</span>`}
+                        <img src="${gal.brandMeta.logo}" alt="${p.brand}" class="h-5 w-auto max-w-[90px] object-contain" />
                         <span class="text-[11px] font-semibold text-[#1d1d1f] dark:text-white truncate">${gal.brandMeta.partnerTier}</span>
                       </div>
-                      <span class="font-mono text-[10px] text-[#0071e3] dark:text-[#2997ff] shrink-0">${gal.visualType === "hardware" ? "OEM Studio 4:3" : gal.visualType === "software" ? "Official CSP" : "Brocent Direct"}</span>
+                      <span class="font-mono text-[10px] text-[#0071e3] dark:text-[#2997ff] shrink-0">${gal.visualType === "hardware" ? "OEM Studio 4:3" : gal.visualType === "software" ? "Digital License" : gal.visualType === "oem_service" ? "OEM Care Pack" : "Brocent SLA"}</span>
                     </div>
                     <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6e6e73]">
                       <span>SPU: <strong class="font-mono text-[#1d1d1f] dark:text-white">${p.id.toUpperCase()}</strong></span>
@@ -1490,11 +1495,16 @@
         const gal = V8.getGalleryDefinition(p, state.lang);
         const safeIdx = Math.min(state.galleryIdx, gal.slides.length - 1);
         const curSlide = gal.slides[safeIdx] || gal.slides[0];
+        const lbEyebrow = gal.visualType === "hardware"
+          ? "1200×900 OEM HARDWARE STUDIO INSPECTION"
+          : gal.visualType === "software"
+            ? "1200×900 NATIVE ADMIN CONSOLE UI INSPECTION"
+            : "1200×900 DELIVERABLE REPORT & ENGINEERING SAMPLE";
 
         document.getElementById("gallery-lightbox-inner").innerHTML = `
           <div class="px-5 py-3.5 border-b border-black/[0.08] dark:border-white/[0.12] flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <div class="font-mono text-[10px] text-[#0071e3] dark:text-[#2997ff] uppercase">${p.brand} · MPN ${v.sku} · 1200×900 OEM STUDIO INSPECTION</div>
+              <div class="font-mono text-[10px] text-[#0071e3] dark:text-[#2997ff] uppercase">${p.brand} · MPN ${v.sku} · ${lbEyebrow}</div>
               <div class="text-xs sm:text-sm font-semibold text-[#1d1d1f] dark:text-white truncate">${loc(p.title)} — [${safeIdx + 1}/${gal.slides.length}] ${curSlide.tag}</div>
             </div>
             <button type="button" onclick="openLightbox(false)" aria-label="Close High-Res Lightbox" class="w-8 h-8 rounded-full bg-[#f5f5f7] dark:bg-white/[0.1] text-sm font-semibold shrink-0">✕</button>
@@ -1641,6 +1651,13 @@
         renderPage();
       };
       window.openLightbox = function (open) {
+        if (open) {
+          const p = getActiveProduct();
+          const gal = V8.getGalleryDefinition(p, state.lang);
+          const safeIdx = Math.min(state.galleryIdx, gal.slides.length - 1);
+          const curSlide = gal.slides[safeIdx] || gal.slides[0];
+          if (curSlide && curSlide.zoomable === false) return;
+        }
         state.lightboxOpen = Boolean(open);
         renderLightboxModal();
       };

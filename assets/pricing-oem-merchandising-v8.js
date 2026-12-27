@@ -25,312 +25,383 @@
      ========================================================================= */
   var BRAND_META = {
     Microsoft: { logo: "./assets/logos/microsoft.svg", partnerTier: "Microsoft CSP Direct Partner", accent: "#0071e3", platforms: "Win · macOS · iOS · Android · Web" },
-    Bitdefender: { logo: "./assets/logos/bitdefender.png", partnerTier: "Bitdefender APAC Tier-3 Partner", accent: "#e11d48", platforms: "Win · macOS · Linux · Server · Cloud" },
+    Bitdefender: { logo: "./assets/logos/bitdefender-mark.svg", partnerTier: "Bitdefender APAC Tier-3 Partner", accent: "#e11d48", platforms: "Win · macOS · Linux · Server · Cloud" },
     Cisco: { logo: "./assets/logos/cisco.svg", partnerTier: "Cisco Authorized Partner", accent: "#0284c7", platforms: "Cloud · iOS · Android · Win · macOS" },
-    AvePoint: { logo: null, monogram: "AVP", partnerTier: "AvePoint Authorized MSP Partner", accent: "#be123c", platforms: "M365 · Exchange · SharePoint · Teams" },
+    AvePoint: { logo: "./assets/logos/avepoint.svg", partnerTier: "AvePoint Authorized MSP Partner", accent: "#be123c", platforms: "M365 · Exchange · SharePoint · Teams" },
     Google: { logo: "./assets/logos/google-workspace.svg", partnerTier: "Google Cloud & Workspace Partner", accent: "#1d4ed8", platforms: "Web · iOS · Android · Gemini AI" },
-    Dropbox: { logo: null, monogram: "DBX", partnerTier: "Dropbox Business Channel Partner", accent: "#0061ff", platforms: "Win · macOS · Web · iOS · Android" },
+    Dropbox: { logo: "./assets/logos/dropbox.svg", partnerTier: "Dropbox Business Channel Partner", accent: "#0061ff", platforms: "Win · macOS · Web · iOS · Android" },
     CrowdStrike: { logo: "./assets/logos/crowdstrike.svg", partnerTier: "CrowdStrike Falcon Channel Partner", accent: "#dc2626", platforms: "Win · macOS · Linux · K8s Sensor" },
     Veeam: { logo: "./assets/logos/veeam.svg", partnerTier: "Veeam VCSP & ProPartner", accent: "#059669", platforms: "VMware · Hyper-V · Win/Linux · Cloud" },
-    Acronis: { logo: null, monogram: "ACR", partnerTier: "Acronis Cyber Cloud Partner", accent: "#0284c7", platforms: "Bare-Metal · VM · M365 · Endpoint" },
+    Acronis: { logo: "./assets/logos/acronis.png", partnerTier: "Acronis Cyber Cloud Partner", accent: "#0284c7", platforms: "Bare-Metal · VM · M365 · Endpoint" },
     Adobe: { logo: "./assets/logos/adobe-acrobat.svg", partnerTier: "Adobe VIP Marketplace Reseller", accent: "#dc2626", platforms: "Win · macOS · Web · Adobe Sign" },
     Okta: { logo: "./assets/logos/okta.svg", partnerTier: "Okta Workforce Identity Partner", accent: "#1d4ed8", platforms: "7,000+ SAML / OIDC / SCIM Apps" },
     "1Password": { logo: "./assets/logos/1password.svg", partnerTier: "1Password Enterprise Partner", accent: "#0284c7", platforms: "Win · macOS · iOS · Android · CLI" },
-    DigiCert: { logo: null, monogram: "DC", partnerTier: "DigiCert CertCentral Partner", accent: "#0369a1", platforms: "TLS 1.3 · OV / EV · Wildcard · SAN" },
+    DigiCert: { logo: "./assets/logos/digicert.svg", partnerTier: "DigiCert CertCentral Partner", accent: "#0369a1", platforms: "TLS 1.3 · OV / EV · Wildcard · SAN" },
     KnowBe4: { logo: "./assets/logos/knowbe4.svg", partnerTier: "KnowBe4 Authorized Channel Partner", accent: "#ea580c", platforms: "Cloud KMSAT · M365 / GWS PhishER" },
     Jamf: { logo: "./assets/logos/jamf.svg", partnerTier: "Jamf Enterprise Apple MDM Partner", accent: "#4f46e5", platforms: "macOS · iOS · iPadOS · tvOS · ABM" },
     Splashtop: { logo: "./assets/logos/splashtop.png", partnerTier: "Splashtop Enterprise Partner", accent: "#0284c7", platforms: "Win · macOS · iOS · Android SOS" },
     Fortinet: { logo: "./assets/logos/fortinet.svg", partnerTier: "Fortinet Engage Partner", accent: "#dc2626", platforms: "FortiOS · FortiASIC SOC4 · FortiGuard" },
     Ubiquiti: { logo: "./assets/logos/ubiquiti.svg", partnerTier: "Enterprise UniFi Integrator", accent: "#0071e3", platforms: "UniFi OS · Wi-Fi 7 · 10G SFP+" },
     Synology: { logo: "./assets/logos/synology.svg", partnerTier: "Synology Enterprise Partner", accent: "#334155", platforms: "DSM 7.2 · Active Backup · Btrfs" },
-    Lenovo: { logo: null, monogram: "LEN", partnerTier: "Ingram Micro Authorized Commercial", accent: "#e11d48", platforms: "ThinkPad · ThinkCentre · Autopilot" },
-    Dell: { logo: null, monogram: "DELL", partnerTier: "Ingram Micro Commercial & Server", accent: "#0071e3", platforms: "Latitude · Precision · PowerEdge" },
-    Apple: { logo: null, monogram: "MAC", partnerTier: "Commercial ABM Zero-Touch Channel", accent: "#1d1d1f", platforms: "Apple Silicon · ABM Pre-Enrolled" },
-    Yealink: { logo: null, monogram: "YLK", partnerTier: "Certified Teams & Zoom Rooms AV", accent: "#0d9488", platforms: "Teams Rooms · Zoom Rooms · BYOD" },
-    CommScope: { logo: null, monogram: "CAT6A", partnerTier: "Enterprise Workspace & Cabling", accent: "#0369a1", platforms: "Thunderbolt 4 · Cat6A · Fiber" },
-    Kingston: { logo: null, monogram: "KTC", partnerTier: "Kingston Server Premier Datacenter", accent: "#be123c", platforms: "DDR5 ECC RDIMM · Enterprise NVMe" },
-    APC: { logo: null, monogram: "APC", partnerTier: "Schneider Electric APC Partner", accent: "#059669", platforms: "Smart-UPS On-Line 2U · NMC3" },
-    Brocent: { logo: "./assets/logos/brocent-logo.png", monogram: "BCS", partnerTier: "Brocent Direct Global SLA (142 Countries)", accent: "#0071e3", platforms: "11 Legal Entities · 24×7 Multilingual Desk" }
+    Lenovo: { logo: "./assets/logos/lenovo.svg", partnerTier: "Ingram Micro Authorized Commercial", accent: "#e11d48", platforms: "ThinkPad · ThinkCentre · Autopilot" },
+    Dell: { logo: "./assets/logos/dell.svg", partnerTier: "Ingram Micro Commercial & Server", accent: "#0071e3", platforms: "Latitude · Precision · PowerEdge" },
+    Apple: { logo: "./assets/logos/apple.svg", partnerTier: "Commercial ABM Zero-Touch Channel", accent: "#1d1d1f", platforms: "Apple Silicon · ABM Pre-Enrolled" },
+    Yealink: { logo: "./assets/logos/yealink.png", partnerTier: "Certified Teams & Zoom Rooms AV", accent: "#0d9488", platforms: "Teams Rooms · Zoom Rooms · BYOD" },
+    CommScope: { logo: "./assets/logos/commscope.svg", partnerTier: "Enterprise Workspace & Cabling", accent: "#0369a1", platforms: "Thunderbolt 4 · Cat6A · Fiber" },
+    Kingston: { logo: "./assets/logos/kingston.svg", partnerTier: "Kingston Server Premier Datacenter", accent: "#be123c", platforms: "DDR5 ECC RDIMM · Enterprise NVMe" },
+    APC: { logo: "./assets/logos/apc.svg", partnerTier: "Schneider Electric APC Partner", accent: "#059669", platforms: "Smart-UPS On-Line 2U · NMC3" },
+    HPE: { logo: "./assets/logos/hpe.svg", partnerTier: "Authorized Enterprise Server & Care", accent: "#01a982", platforms: "ProLiant · Pointnext · ProSupport" },
+    Brocent: { logo: "./assets/logos/brocent-logo-alpha.png", partnerTier: "Brocent Direct Global SLA (142 Countries)", accent: "#0071e3", platforms: "11 Legal Entities · 24×7 Multilingual Desk" }
   };
 
   /* =========================================================================
-     2. COMPLETE MULTI-ANGLE HARDWARE, SOFTWARE & SERVICE GALLERY REGISTRY
-     Every product ID maps to its visualType ('hardware' | 'software' | 'service')
-     and an array of 4 authentic gallery slides.
+     2. V9 4-CATEGORY UNIFIED PRODUCT VISUAL REGISTRY (APPLE × UBIQUITI × CDW × DELL)
+     - Category 1 ('hardware'): Pure #F5F5F7 Multi-Angle OEM Hardware Cutouts + Numbered Port Specs (Zoomable)
+     - Category 2 ('software'): Standardized Official Digital Software License Plate (+ Same-Brand Native UI only)
+     - Category 3 ('oem_service'): Standardized Third-Party OEM Care & Support Contract Plate
+     - Category 4 ('service'): Standardized Brocent Official SLA Blueprint Plate (+ Boardroom Deliverable Samples only)
      ========================================================================= */
   var PRODUCT_GALLERIES = {
-    /* ---------------- TYPE H: ENTERPRISE HARDWARE (4 REAL OEM ANGLES EACH) ---------------- */
+    /* ---------------- CATEGORY 1: ENTERPRISE HARDWARE (4 PURE STUDIO ANGLES EACH) ---------------- */
     "fortinet-fortigate": {
       visualType: "hardware",
       modelCode: "FG-60F / FG-100F",
       slides: [
-        { src: "./assets/oem/fortigate-1-hero.webp", tag: { zh: "正面 45° 真机主视图", "zh-tw": "正面 45° 真機主視圖", en: "Front 3/4 Studio View", ja: "前面 3/4 スタジオ外観" }, caption: { zh: "FortiGate 60F 企业桌面/机架式全金属无风扇静音机身，内置 FortiSOC4 专用安全芯片", en: "FortiGate 60F fanless metal chassis powered by FortiSOC4 SD-WAN ASIC" } },
-        { src: "./assets/oem/fortigate-2-ports.webp", tag: { zh: "前背板 10 端口接口详图", "zh-tw": "前背板 10 端口介面詳圖", en: "Front & Rear I/O Port Callout", ja: "前面LED・背面10ポート配列図" }, caption: { zh: "背板配备 2× GE WAN + 1× DMZ + 2× FortiLink + 5× GE 内网口 + RJ45 Console 串口", en: "Rear panel: 2x GE WAN, 1x DMZ, 2x FortiLink, 5x Internal GE RJ45 & Console port" } },
-        { src: "./assets/oem/fortigate-3-console.webp", tag: { zh: "FortiOS 7.6 管理控制台", "zh-tw": "FortiOS 7.6 管理控制台", en: "FortiOS 7.6 Security Fabric UI", ja: "FortiOS 7.6 管理コンソール" }, caption: { zh: "原生集成应用识别 SD-WAN、IPS 入侵防御、SSL 深度检测与硬件加速监控面板", en: "Converged FortiOS 7.6 dashboard showing Security Fabric & ASIC offload telemetry" } },
-        { src: "./assets/oem/fortigate-4-sdwan.webp", tag: { zh: "FortiManager 多分支组网", "zh-tw": "FortiManager 多分支組網", en: "Central SD-WAN & UTP Console", ja: "FortiManager SD-WAN統合管理" }, caption: { zh: "支持跨国总部与分支零接触 ZTP 下发策略及 FortiGuard UTP 威胁订阅统一监控", en: "Centralized multi-branch SD-WAN overlay & FortiGuard UTP subscription status" } }
+        { src: "./assets/oem/fortigate-1-hero.webp", zoomable: true, tag: { zh: "正面 45° 真机主视图", "zh-tw": "正面 45° 真機主視圖", en: "Front 3/4 Studio View", ja: "前面 3/4 スタジオ外観" }, caption: { zh: "FortiGate 60F 企业全金属无风扇静音机身，内置 FortiSOC4 专用硬件加速芯片", en: "FortiGate 60F fanless metal chassis powered by FortiSOC4 SD-WAN ASIC" } },
+        { src: "./assets/oem/fortigate-2-ports.webp", zoomable: true, tag: { zh: "正前面板状态指示灯平视图", "zh-tw": "正前面板狀態指示燈平視圖", en: "1:1 Front LED Bezel View", ja: "前面ステータスLEDパネル正面図" }, caption: { zh: "前面板配备电源、HA 高可用双机热备状态灯及 10 端口双色链路速率/活动 LED 矩阵", en: "Front panel featuring PWR, STATUS, HA indicators and 10-port link/speed LED matrix" } },
+        { src: "./assets/oem/fortigate-3-console.webp", zoomable: true, tag: { zh: "正后面板 10 端口物理接口图", "zh-tw": "正後面板 10 端口物理介面圖", en: "1:1 Rear 10-Port RJ45 I/O", ja: "背面 10× GE RJ45・Console端子正面図" }, caption: { zh: "背板直视：DC+12V 电源口、USB 3.0、RJ45 Console 串口、2× WAN、DMZ、2× FortiLink 及 5× 内网千兆口", en: "Rear panel: 12V DC, USB, RJ45 Console, WAN1/2, DMZ, FortiLink A/B & 5x Internal GE ports" } },
+        { src: "./assets/oem/fortigate-4-sdwan.webp", zoomable: true, tag: { zh: "带编号端口定义工程导览图", "zh-tw": "帶編號端口定義工程導覽圖", en: "Numbered Ports & Slots Map", ja: "ポート番号・インターフェース仕様図" }, caption: { zh: "原厂 1–6 号接口对照表：放大可逐口核对 USB、Console、双 WAN、DMZ、FortiLink 与内网交换口定义", en: "Official 1–6 numbered port specification diagram for network rack & patch-cord planning" } }
       ]
     },
     "ubiquiti-unifi-network": {
       visualType: "hardware",
-      modelCode: "UDM-Pro-Max / U7-Pro-Max",
+      modelCode: "UDM-Pro-Max",
       slides: [
-        { src: "./assets/oem/unifi-1-hero.webp", tag: { zh: "机架 45° 真机主视图", "zh-tw": "機架 45° 真機主視圖", en: "1U Rack 3/4 Studio View", ja: "1Uラック 3/4 外観" }, caption: { zh: "UniFi Dream Machine Pro Max 1U 铝合金 CNC 机箱，支持 5 Gbps IPS 全开吞吐", en: "UDM-Pro-Max 1U CNC aluminum chassis supporting 5 Gbps IPS routing" } },
-        { src: "./assets/oem/unifi-2-front.webp", tag: { zh: "前面板触控屏与双盘位", "zh-tw": "前面板觸控屏與雙槽位", en: "Front LCM & Dual NVR Bays & Ports", ja: "前面タッチパネル・8x GbE・SFP+" }, caption: { zh: "1.3 英寸彩色状态触控屏、双 3.5 寸 RAID 硬盘仓、8× GbE RJ45 + 双 10G SFP+ 万兆口", en: "1.3\" LCM touchscreen, dual NVR RAID bays, 8x GbE RJ45 + 2x 10G SFP+ WAN/LAN" } },
-        { src: "./assets/oem/unifi-3-rear.webp", tag: { zh: "19英寸机柜安装与背板电源", "zh-tw": "19吋機櫃安裝與背板電源", en: "19\" Rack Mount & Rear RPS Input", ja: "19インチラック搭載・背面電源部" }, caption: { zh: "支持标准机柜导轨安装及 UniFi SmartPower USP-RPS 冗余直流热备电源输入", en: "Standard 19-inch 1U rack installation with rear AC & SmartPower RPS failover input" } },
-        { src: "./assets/oem/unifi-4-u7pro.webp", tag: { zh: "配套 U7 Pro Max Wi-Fi 7 AP", "zh-tw": "配套 U7 Pro Max Wi-Fi 7 AP", en: "Companion U7 Pro Max Wi-Fi 7 AP", ja: "U7 Pro Max Wi-Fi 7 天井AP" }, caption: { zh: "8 空间流三频 2.4/5/6 GHz Wi-Fi 7 吸顶式企业 AP，内置独立频谱扫描射频引擎", en: "8-stream tri-band 6 GHz Wi-Fi 7 ceiling AP with dedicated spectral scanning engine" } }
+        { src: "./assets/oem/unifi-1-hero.webp", zoomable: true, tag: { zh: "1U 机架 45° 真机主视图", "zh-tw": "1U 機架 45° 真機主視圖", en: "1U Rack 3/4 Studio View", ja: "1Uラック 3/4 外観" }, caption: { zh: "UniFi Dream Machine Pro Max 1U CNC 铝合金机箱，支持 5 Gbps IPS 全开吞吐", en: "UDM-Pro-Max 1U CNC aluminum chassis supporting 5 Gbps IPS routing" } },
+        { src: "./assets/oem/unifi-2-front.webp", zoomable: true, tag: { zh: "正前面板触控屏与万兆端口图", "zh-tw": "正前面板觸控屏與萬兆端口圖", en: "1:1 Front LCM, NVR & SFP+", ja: "前面タッチ画面・NVRベイ・10G SFP+" }, caption: { zh: "1.3 英寸彩色触控屏、双 3.5 寸 RAID 监控硬盘托架、8× GbE RJ45 + 2× 10G SFP+ 万兆光口", en: "1.3\" LCM touchscreen, dual RAID NVR bays, 8x GbE RJ45 + 2x 10G SFP+ WAN/LAN ports" } },
+        { src: "./assets/oem/unifi-3-rear.webp", zoomable: true, tag: { zh: "正后面板 AC 与 RPS 冗余电源", "zh-tw": "正後面板 AC 與 RPS 冗餘電源", en: "1:1 Rear RPS & AC Power View", ja: "背面 USP-RPS冗長電源＆AC入力" }, caption: { zh: "背板配备宽幅 100–240V AC 电源接口及 UniFi SmartPower USP-RPS 直流冗余电源热备接口", en: "Rear panel equipped with universal AC inlet and SmartPower USP-RPS redundant DC failover input" } },
+        { src: "./assets/oem/unifi-4-u7pro.webp", zoomable: true, tag: { zh: "原厂包装随附机柜挂耳与配件", "zh-tw": "原廠包裝隨附機櫃掛耳與配件", en: "In the Box — Rack Ears & Kit", ja: "同梱品（19インチラック金具・電源コード）" }, caption: { zh: "随箱标配 19 英寸标准机柜不锈钢安装挂耳、笼母螺丝包、防滑脚垫、认证跳线与国标/当地制式电源线", en: "Includes 19\" stainless rack-mount ears, cage nuts, locking power cord & patch cable" } }
       ]
     },
     "synology-enterprise-nas": {
       visualType: "hardware",
       modelCode: "RS1221+ / RS1221RP+",
       slides: [
-        { src: "./assets/oem/synology-1-hero.webp", tag: { zh: "前面板 8 盘位直视图", "zh-tw": "前面板 8 槽位直視圖", en: "Front 8-Bay Hot-Swap View", ja: "前面 8ベイ ホットスワップ外観" }, caption: { zh: "Synology RackStation RS1221+ 2U 8 盘位热插拔托架，带物理安全盘位锁", en: "Synology RS1221+ 2U 8-bay hot-swap SATA SSD/HDD trays with key locks" } },
-        { src: "./assets/oem/synology-2-front.webp", tag: { zh: "机身 45° 短进深主视图", "zh-tw": "機身 45° 短進深主視圖", en: "3/4 Short-Depth Chassis View", ja: "短奥行き 2U シャーシ斜視図" }, caption: { zh: "仅 30–38cm 短机身进深设计，无需深型服务器机柜即可轻松装入办公室双柱/标准弱电机柜", en: "Compact 30–38 cm short-depth 2U enclosure fits standard office wall & 2-post racks" } },
-        { src: "./assets/oem/synology-4-angle.webp", tag: { zh: "背板四千兆口与万兆扩展槽", "zh-tw": "背板四千兆口與萬兆擴充槽", en: "Rear 4× GbE, PCIe 10GbE & Dual Fans", ja: "背面 4x 1GbE・PCIeスロット・冷却ファン" }, caption: { zh: "背板原生 4× 1GbE 链路聚合网口、eSATA 扩充口、PCIe 3.0 x8 万兆网卡槽及双模块化风扇", en: "Rear panel: 4x 1GbE RJ45, eSATA expansion, PCIe 3.0 x8 10GbE slot & dual modular fans" } },
-        { src: "./assets/oem/synology-3-rear.webp", tag: { zh: "侧面机架导轨安装结构", "zh-tw": "側面機架導軌安裝結構", en: "Side Profile & Sliding Rail Mounts", ja: "側面プロファイル・レール取付部" }, caption: { zh: "兼容 RKS-02 滑动导轨套件，方便机房不停机抽出维护与更换硬盘", en: "Side chassis mounting points compatible with Synology RKS-02 sliding rail kit" } }
+        { src: "./assets/oem/synology-1-hero.webp", zoomable: true, tag: { zh: "2U 短进深机架 45° 主视图", "zh-tw": "2U 短進深機架 45° 主視圖", en: "3/4 Short-Depth 2U View", ja: "短奥行き 2U シャーシ斜視図" }, caption: { zh: "Synology RackStation RS1221+ 仅 30–38cm 短机身进深设计，可直接装入标准浅型弱电机柜与双柱机架", en: "Compact 30–38 cm short-depth 2U enclosure fits standard office wall & 2-post racks" } },
+        { src: "./assets/oem/synology-2-front.webp", zoomable: true, tag: { zh: "正前面板 8 盘位热插拔托架", "zh-tw": "正前面板 8 槽位熱插拔托架", en: "1:1 Front 8-Bay Hot-Swap", ja: "前面 8ベイ ホットスワップ正面図" }, caption: { zh: "前置 8 个 3.5/2.5 英寸 SATA HDD/SSD 热插拔硬盘托架，均配独立状态灯与防误拔物理钥匙锁", en: "8 hot-swap 3.5\"/2.5\" SATA drive bays with individual drive LEDs and physical key locks" } },
+        { src: "./assets/oem/synology-4-angle.webp", zoomable: true, tag: { zh: "正后面板四千兆口与万兆槽", "zh-tw": "正後面板四千兆口與萬兆槽", en: "1:1 Rear 4× GbE & PCIe Slot", ja: "背面 4x 1GbE・PCIe万兆スロット・双ファン" }, caption: { zh: "背板原生 4× 1GbE 聚合网口、Console 口、eSATA 扩充口、PCIe 3.0 x8 万兆网卡插槽及双模块化风扇", en: "Rear I/O: 4x 1GbE RJ45, Console, eSATA expansion, PCIe 3.0 x8 10GbE slot & dual modular fans" } },
+        { src: "./assets/oem/synology-3-rear.webp", zoomable: true, tag: { zh: "机身侧面滑动导轨锁点结构", "zh-tw": "機身側面滑動導軌鎖點結構", en: "Side Profile & Rail Mounts", ja: "側面プロファイル・RKS-02レール取付部" }, caption: { zh: "侧面预留标准 RKS-02 滑动导轨安装孔位，方便机房不停机抽出维护", en: "Side chassis mounting points compatible with Synology RKS-02 sliding rail kit" } }
       ]
     },
     "lenovo-thinkpad-enterprise": {
       visualType: "hardware",
       modelCode: "ThinkPad X1 Carbon Gen 12 / T14 Gen 5",
       slides: [
-        { src: "./assets/oem/thinkpad-1-hero.webp", tag: { zh: "正面左侧 45° 展开主视图", "zh-tw": "正面左側 45° 展開主視圖", en: "Left 3/4 Open Studio View", ja: "左斜め前面オープン外観" }, caption: { zh: "航空级碳纤维与再生镁铝合金机身，1.09 kg 超轻薄商用旗舰，通过 MIL-STD-810H 军规测试", en: "1.09 kg carbon-fiber & recycled magnesium chassis tested to MIL-STD-810H standards" } },
-        { src: "./assets/oem/thinkpad-2-front.webp", tag: { zh: "右侧 45° 与通信天线栏", "zh-tw": "右側 45° 與通訊天線欄", en: "Right 3/4 & Communications Bar", ja: "右斜め外観・FHD IRカメラバー" }, caption: { zh: "顶部集成 FHD + 红外人脸识别摄像头（带物理防窥快门）与 AI 降噪双阵列麦克风", en: "Communications Bar housing FHD + Windows Hello IR camera with physical privacy shutter" } },
-        { src: "./assets/oem/thinkpad-3-ports-left.webp", tag: { zh: "正面屏幕与防泼溅小红点键盘", "zh-tw": "正面螢幕與防潑濺小紅點鍵盤", en: "16:10 Anti-Glare Display & TrackPoint", ja: "16:10非光沢画面・TrackPointキーボード" }, caption: { zh: "14 英寸 16:10 低蓝光防眩光屏 + 经典防泼溅背光 TrackPoint 键盘与玻璃触控板", en: "14\" 16:10 Eyesafe anti-glare display, spill-resistant backlit keyboard & glass TrackPad" } },
-        { src: "./assets/oem/thinkpad-4-ports-right.webp", tag: { zh: "雷电 4 / USB-A / HDMI 全接口", "zh-tw": "Thunderbolt 4 / HDMI 全介面", en: "Dual Thunderbolt 4, USB-A & HDMI 2.1", ja: "Thunderbolt 4・USB-A・HDMI 2.1搭載" }, caption: { zh: "无需转接头自带 2× Thunderbolt 4 + 2× USB-A 5Gbps + 全尺寸 HDMI 2.1 会议投屏口", en: "No-dongle enterprise I/O: 2x Thunderbolt 4, 2x USB-A 5Gbps, HDMI 2.1 & optional 5G WWAN" } }
+        { src: "./assets/oem/thinkpad-1-hero.webp", zoomable: true, tag: { zh: "左侧 45° 展开影棚主视图", "zh-tw": "左側 45° 展開影棚主視圖", en: "Left 3/4 Open Studio View", ja: "左斜め前面オープン外観" }, caption: { zh: "航空级碳纤维与再生镁铝合金机身，1.09 kg 超轻薄商用旗舰，通过 MIL-STD-810H 军规测试", en: "1.09 kg carbon-fiber & recycled magnesium chassis tested to MIL-STD-810H standards" } },
+        { src: "./assets/oem/thinkpad-2-front.webp", zoomable: true, tag: { zh: "右侧 45° 与顶部通信阵列栏", "zh-tw": "右側 45° 與頂部通訊陣列欄", en: "Right 3/4 & Camera Bar", ja: "右斜め外観・FHD IRカメラバー" }, caption: { zh: "顶部集成 FHD + 红外人脸识别摄像头（带物理防窥快门）与 AI 降噪双阵列麦克风", en: "Communications Bar housing FHD + Windows Hello IR camera with physical privacy shutter" } },
+        { src: "./assets/oem/thinkpad-3-ports-left.webp", zoomable: true, tag: { zh: "正视 16:10 防眩屏与小红点键盘", "zh-tw": "正視 16:10 防眩屏與小紅點鍵盤", en: "Front Display & TrackPoint", ja: "16:10非光沢画面・TrackPointキーボード" }, caption: { zh: "14 英寸 16:10 低蓝光防眩光屏 + 经典防泼溅背光 TrackPoint 键盘与玻璃触控板", en: "14\" 16:10 Eyesafe anti-glare display, spill-resistant backlit keyboard & glass TrackPad" } },
+        { src: "./assets/oem/thinkpad-4-ports-right.webp", zoomable: true, tag: { zh: "双雷电 4 / USB-A / HDMI 接口", "zh-tw": "雙 Thunderbolt 4 / HDMI 介面", en: "Dual TB4, USB-A & HDMI 2.1", ja: "Thunderbolt 4・USB-A・HDMI 2.1搭載" }, caption: { zh: "无需转接头自带 2× Thunderbolt 4 + 2× USB-A 5Gbps + 全尺寸 HDMI 2.1 会议投屏口", en: "No-dongle enterprise I/O: 2x Thunderbolt 4, 2x USB-A 5Gbps, HDMI 2.1 & optional 5G WWAN" } }
       ]
     },
     "dell-hp-workstations": {
       visualType: "hardware",
       modelCode: "Latitude 5450 / Precision 3591",
       slides: [
-        { src: "./assets/oem/dell-laptop-1-hero.webp", tag: { zh: "正面直视展开主视图", "zh-tw": "正面直視展開主視圖", en: "Front Open Studio View", ja: "正面オープン・スタジオ外観" }, caption: { zh: "Dell Latitude 5450 14 英寸企业主力商用本，搭载 Intel Core Ultra vPro 与硬件级 SafeBIOS", en: "Dell Latitude 5450 commercial laptop with Intel Core Ultra vPro & Dell SafeBIOS" } },
-        { src: "./assets/oem/dell-laptop-2-front.webp", tag: { zh: "机身 45° 开合与散热风道", "zh-tw": "機身 45° 開合與散熱風道", en: "3/4 Chassis & Right I/O Ports", ja: "斜め背面・右側面RJ45/USBポート" }, caption: { zh: "保留企业刚需原生千兆 RJ45 有线网口、HDMI 2.1、双 USB-A 及防盗锁孔", en: "Built-in RJ45 Gigabit Ethernet, HDMI 2.1, dual USB-A 3.2 & wedge lock slot" } },
-        { src: "./assets/oem/dell-laptop-3-ports.webp", tag: { zh: "侧面双雷电 4 接口剖面图", "zh-tw": "側面雙 Thunderbolt 4 介面圖", en: "Left Profile — Dual Thunderbolt 4", ja: "左側面プロファイル・Thunderbolt 4" }, caption: { zh: "左侧配备双 Thunderbolt 4 (USB4) 全功能供电/显示接口及可选企业智能卡读卡器", en: "Left side profile showing dual Thunderbolt 4 Type-C Power Delivery & SmartCard option" } },
-        { src: "./assets/oem/dell-laptop-4-rear.webp", tag: { zh: "A 面顶盖商业质感实拍", "zh-tw": "A 面頂蓋商業質感實拍", en: "Titan Gray Top Cover View", ja: "タイタングレー天板外観" }, caption: { zh: "泰坦灰防指纹商用涂层顶盖，支持出厂预注 Windows Autopilot 硬件哈希直发全球员工", en: "Titan Gray commercial chassis eligible for factory Windows Autopilot hash enrollment" } }
+        { src: "./assets/oem/dell-laptop-1-hero.webp", zoomable: true, tag: { zh: "正面直视展开主视图", "zh-tw": "正面直視展開主視圖", en: "Front Open Studio View", ja: "正面オープン・スタジオ外観" }, caption: { zh: "Dell Latitude 5450 14 英寸企业主力商用本，搭载 Intel Core Ultra vPro 与硬件级 SafeBIOS", en: "Dell Latitude 5450 commercial laptop with Intel Core Ultra vPro & Dell SafeBIOS" } },
+        { src: "./assets/oem/dell-laptop-2-front.webp", zoomable: true, tag: { zh: "右侧 45° 千兆 RJ45 与 HDMI 口", "zh-tw": "右側 45° 千兆 RJ45 與 HDMI 口", en: "3/4 Right I/O — RJ45 & HDMI", ja: "右側面 RJ45有線LAN・HDMI 2.1・USB-A" }, caption: { zh: "保留企业刚需原生千兆 RJ45 有线网口、HDMI 2.1、双 USB-A 3.2 及防盗锁孔", en: "Built-in RJ45 Gigabit Ethernet, HDMI 2.1, dual USB-A 3.2 & wedge lock slot" } },
+        { src: "./assets/oem/dell-laptop-3-ports.webp", zoomable: true, tag: { zh: "左侧正剖面双雷电 4 接口图", "zh-tw": "左側正剖面雙 Thunderbolt 4 圖", en: "Left Profile — Dual TB4", ja: "左側面プロファイル・デュアルTB4" }, caption: { zh: "左侧配备双 Thunderbolt 4 (USB4) 全功能供电/显示接口及可选企业智能卡读卡器", en: "Left side profile showing dual Thunderbolt 4 Type-C Power Delivery & SmartCard option" } },
+        { src: "./assets/oem/dell-laptop-4-rear.webp", zoomable: true, tag: { zh: "泰坦灰防指纹顶盖俯视图", "zh-tw": "泰坦灰防指紋頂蓋俯視圖", en: "Titan Gray Top Cover View", ja: "タイタングレー天板外観" }, caption: { zh: "泰坦灰商用涂层顶盖，支持出厂预注 Windows Autopilot 硬件哈希直发全球员工", en: "Titan Gray commercial chassis eligible for factory Windows Autopilot hash enrollment" } }
       ]
     },
     "apple-macbook-commercial": {
       visualType: "hardware",
       modelCode: "MacBook Pro 14\" / 16\" (ABM Direct)",
       slides: [
-        { src: "./assets/oem/macbook-1-hero.webp", tag: { zh: "正面 Liquid Retina XDR 视图", "zh-tw": "正面 Liquid Retina XDR 視圖", en: "Front Liquid Retina XDR View", ja: "正面 Liquid Retina XDR 外観" }, caption: { zh: "14 / 16 英寸深空黑商用 MacBook Pro，出厂直绑贵司 Apple Business Manager (ABM) Org ID", en: "14\"/16\" Space Black MacBook Pro pre-enrolled into your Apple Business Manager Org ID" } },
-        { src: "./assets/oem/macbook-2-angle.webp", tag: { zh: "机身侧面流线与屏幕厚度", "zh-tw": "機身側面流線與螢幕厚度", en: "Angled Unibody Profile View", ja: "スペースブラック筐体アングル" }, caption: { zh: "阳极氧化抗指纹深空黑一体成型铝金属机身，最长 24 小时跨国差旅续航", en: "Anodized fingerprint-resistant Space Black aluminum unibody with up to 24-hr battery" } },
-        { src: "./assets/oem/macbook-3-ports.webp", tag: { zh: "俯视妙控键盘与 Touch ID", "zh-tw": "俯視巧控鍵盤與 Touch ID", en: "Top-Down Keyboard & Touch ID", ja: "キーボード配列＆Touch ID上面図" }, caption: { zh: "支持按交付国免费指定 US 英文、繁体中文、日文 JIS 或欧版 ISO 原厂键盘布局", en: "Configurable at order with US English, Traditional Chinese, Japanese JIS, or UK/EU ISO keyboard" } },
-        { src: "./assets/oem/macbook-4-top.webp", tag: { zh: "左右两侧全尺寸商用端口", "zh-tw": "左右兩側全尺寸商用端口", en: "Left & Right I/O Port Profiles", ja: "左右側面ポート配列（MagSafe 3・TB・HDMI）" }, caption: { zh: "左侧 MagSafe 3 + 双雷电端口 + 耳机孔；右侧全尺寸 HDMI + 第三个雷电口 + SDXC 卡槽", en: "Left: MagSafe 3, 2x Thunderbolt, Audio; Right: HDMI, 3rd Thunderbolt & SDXC slot" } }
+        { src: "./assets/oem/macbook-1-hero.webp", zoomable: true, tag: { zh: "正面 Liquid Retina XDR 视图", "zh-tw": "正面 Liquid Retina XDR 視圖", en: "Front Liquid Retina XDR View", ja: "正面 Liquid Retina XDR 外観" }, caption: { zh: "14 / 16 英寸深空黑商用 MacBook Pro，出厂直绑贵司 Apple Business Manager (ABM) Org ID", en: "14\"/16\" Space Black MacBook Pro pre-enrolled into your Apple Business Manager Org ID" } },
+        { src: "./assets/oem/macbook-2-angle.webp", zoomable: true, tag: { zh: "一体成型铝金属机身侧面流线", "zh-tw": "一體成型鋁金屬機身側面流線", en: "Angled Unibody Profile View", ja: "スペースブラック筐体アングル" }, caption: { zh: "阳极氧化抗指纹深空黑一体成型铝金属机身，最长 24 小时跨国差旅续航", en: "Anodized fingerprint-resistant Space Black aluminum unibody with up to 24-hr battery" } },
+        { src: "./assets/oem/macbook-3-ports.webp", zoomable: true, tag: { zh: "俯视妙控键盘布局与 Touch ID", "zh-tw": "俯視巧控鍵盤佈局與 Touch ID", en: "Top-Down Keyboard & Touch ID", ja: "キーボード配列＆Touch ID上面図" }, caption: { zh: "支持按交付国免费指定 US 英文、繁体中文、日文 JIS 或欧版 ISO 原厂键盘布局", en: "Configurable at order with US English, Traditional Chinese, Japanese JIS, or UK/EU ISO keyboard" } },
+        { src: "./assets/oem/macbook-4-top.webp", zoomable: true, tag: { zh: "左右两侧全尺寸端口正剖面图", "zh-tw": "左右兩側全尺寸端口正剖面圖", en: "Left & Right I/O Port Profiles", ja: "左右側面ポート配列（MagSafe 3・TB・HDMI）" }, caption: { zh: "左侧 MagSafe 3 + 双雷电端口 + 耳机孔；右侧全尺寸 HDMI + 第三个雷电口 + SDXC 卡槽", en: "Left: MagSafe 3, 2x Thunderbolt, Audio; Right: HDMI, 3rd Thunderbolt & SDXC slot" } }
       ]
     },
     "commercial-mini-desktops": {
       visualType: "hardware",
       modelCode: "ThinkCentre M70q Gen 5 / OptiPlex Micro",
       slides: [
-        { src: "./assets/oem/thinkcentre-1-hero.webp", tag: { zh: "显示器背挂一体部署视图", "zh-tw": "顯示器背掛一體部署視圖", en: "VESA Monitor-Back Mount View", ja: "VESAモニター背面マウント構成" }, caption: { zh: "1L 微型商用主机可直接隐藏挂载于显示器背部 VESA 支架，打造极简无杂线前台与工位", en: "1L Tiny desktop mounts cleanly behind VESA monitors for zero-clutter corporate desks" } },
-        { src: "./assets/oem/thinkcentre-2-front.webp", tag: { zh: "侧后方 45° 支架安装结构", "zh-tw": "側後方 45° 支架安裝結構", en: "Rear-Side VESA Sandwich Kit View", ja: "背面VESAブラケット装着斜視図" }, caption: { zh: "免工具快拆机箱设计，IT 运维人员 30 秒即可完成内存与双 M.2 NVMe 硬盘扩容", en: "Tool-less chassis access lets IT swap SO-DIMM RAM and dual M.2 NVMe SSDs in 30 seconds" } },
-        { src: "./assets/oem/thinkcentre-3-rear.webp", tag: { zh: "主机立式与三屏输出组合", "zh-tw": "主機立式與三屏輸出組合", en: "1L Chassis + commercial Monitor Pair", ja: "1L本体＋法人ディスプレイ構成" }, caption: { zh: "原生支持 HDMI 2.1 + DisplayPort 1.4a + 可选第三视频口三屏异显输出及键盘快捷键开机", en: "Supports 3 independent 4K displays (HDMI 2.1 + DP 1.4a + Flex IO) with Smart Power-On" } },
-        { src: "./assets/oem/thinkcentre-4-desk.webp", tag: { zh: "博迅企业工位双屏批量交付实景", "zh-tw": "博迅企業工位雙屏批量交付實景", en: "Brocent Day-1 Dual-Monitor Rollout", ja: "博迅によるオフィス2画面設置実績" }, caption: { zh: "博迅工程师团队在客户新办公室完成的商用微型主机 + 双显示器标准化理线交付现场", en: "Verified Brocent Day-1 corporate workspace deployment with dual-display cable dressing" } }
+        { src: "./assets/oem/thinkcentre-1-hero.webp", zoomable: true, tag: { zh: "1L 微型商用主机立式主视图", "zh-tw": "1L 微型商用主機立式主視圖", en: "1L Tiny Chassis 3/4 View", ja: "1L超小型デスクトップ本体外観" }, caption: { zh: "1 升超紧凑金属机箱，搭载桌面级 Intel Core vPro 处理器，支持免工具 30 秒快拆扩容", en: "1-liter enterprise metal desktop powered by desktop-socket Intel Core vPro processors" } },
+        { src: "./assets/oem/thinkcentre-2-front.webp", zoomable: true, tag: { zh: "主机前置 USB-C 与音频接口视角", "zh-tw": "主機前置 USB-C 與音訊介面視角", en: "Front Bezel USB-C & Fast USB-A", ja: "前面 USB-C・高速USB-A端子アングル" }, caption: { zh: "前置高速 USB-C、Always-On 快充 USB-A 与耳麦口；背板原生支持 HDMI 2.1 + DP 1.4a 三屏异显", en: "Front high-speed USB-C & Always-On USB-A; rear HDMI 2.1 + DP 1.4a + Flex IO triple-4K output" } },
+        { src: "./assets/oem/thinkcentre-3-rear.webp", zoomable: true, tag: { zh: "显示器 VESA 背挂一体部署形态", "zh-tw": "顯示器 VESA 背掛一體部署形態", en: "VESA Monitor-Back Mount View", ja: "VESAモニター背面マウント一体構成" }, caption: { zh: "可直接隐藏挂载于商用显示器背部 VESA 支架，打造零杂线极简企业工位与前台", en: "Mounts cleanly behind VESA commercial displays for zero-clutter corporate workspaces" } },
+        { src: "./assets/oem/thinkcentre-4-desk.webp", zoomable: true, tag: { zh: "背部 VESA 快拆夹具支架结构图", "zh-tw": "背部 VESA 快拆夾具支架結構圖", en: "Rear VESA Sandwich Bracket", ja: "背面VESAブラケット装着斜視図" }, caption: { zh: "原厂 VESA 夹具滑轨设计，不拆卸显示器即可单手抽出主机维护，支持键盘 Alt+P 快捷开机", en: "Factory VESA rail bracket allows tool-free chassis slide-out and keyboard Smart Power-On" } }
       ]
     },
     "dell-hpe-rack-servers": {
       visualType: "hardware",
       modelCode: "PowerEdge R660xs / R760xs · ProLiant DL380",
       slides: [
-        { src: "./assets/oem/poweredge-1-hero.webp", tag: { zh: "正面 45° 1U 机架主视图", "zh-tw": "正面 45° 1U 機架主視圖", en: "1U Rack Server 3/4 Studio View", ja: "1Uラックサーバー 3/4 外観" }, caption: { zh: "Dell PowerEdge R660xs 双路第五代至强可扩展机架服务器，专为虚拟化与高密数据库优化", en: "Dell PowerEdge R660xs dual-socket Xeon Scalable 1U server for virtualization & VDI" } },
-        { src: "./assets/oem/poweredge-2-front.webp", tag: { zh: "前面板 2.5寸热插拔硬盘仓", "zh-tw": "前面板 2.5吋熱插拔硬碟倉", en: "Front 8×/10× 2.5\" Hot-Swap Bays", ja: "前面 2.5インチ NVMe/SAS ベイ＆ベゼル" }, caption: { zh: "前置最多 10 个 2.5 英寸 SAS/SATA/NVMe 热插拔盘位、iDRAC Direct Micro-AB 管理口及液晶状态栏", en: "Front hot-plug 2.5\" SAS/NVMe bays, PERC H755 hardware RAID & iDRAC9 Direct port" } },
-        { src: "./assets/oem/poweredge-3-rear.webp", tag: { zh: "背板双冗余电源与 OCP 网卡", "zh-tw": "背板雙冗餘電源與 OCP 網卡", en: "Rear Dual Hot-Plug PSU & OCP 3.0", ja: "背面 冗長電源(PSU)・OCP 3.0・PCIeスロット" }, caption: { zh: "背板配备 1+1 热插拔钛金级双冗余电源、独立 iDRAC9 带外网口、OCP 3.0 万兆/25G 网卡位及 PCIe 4.0/5.0 槽", en: "Rear 1+1 redundant hot-swap PSUs, dedicated iDRAC9 GbE, OCP 3.0 10G/25G NIC & PCIe risers" } },
-        { src: "./assets/oem/poweredge-4-rack.webp", tag: { zh: "博迅机房上架与原厂 4h 维保现场", "zh-tw": "博迅機房上架與原廠 4h 維保現場", en: "Data Center Rack & Slide-Rail Install", ja: "データセンター42Uラック搭載実績" }, caption: { zh: "支持选配原厂 3年/5年 ProSupport 7×24×4h 关键业务现场备件换修及博迅机房上架调试", en: "Available with 3Yr/5Yr 24x7x4hr mission-critical onsite support & Brocent rack commissioning" } }
+        { src: "./assets/oem/poweredge-1-hero.webp", zoomable: true, tag: { zh: "1U 双路机架服务器 45° 主视图", "zh-tw": "1U 雙路機架伺服器 45° 主視圖", en: "1U Rack Server 3/4 Studio View", ja: "1Uラックサーバー 3/4 外観" }, caption: { zh: "Dell PowerEdge R660xs 双路至强可扩展 1U 机架服务器，专为高密虚拟化与数据库打造", en: "Dell PowerEdge R660xs dual-socket Xeon Scalable 1U server for virtualization & VDI" } },
+        { src: "./assets/oem/poweredge-2-front.webp", zoomable: true, tag: { zh: "正前面板 2.5寸热插拔 NVMe/SAS 仓", "zh-tw": "正前面板 2.5吋熱插拔硬碟倉", en: "1:1 Front 10× 2.5\" Drive Bays", ja: "前面 2.5インチ NVMe/SAS ホットプラグベイ" }, caption: { zh: "前置最多 10 个 2.5 英寸 SAS/SATA/NVMe 热插拔硬盘位、PERC H755 硬件阵列与 iDRAC Direct 管理口", en: "Front hot-plug 2.5\" SAS/NVMe bays, PERC H755 hardware RAID & iDRAC9 Direct port" } },
+        { src: "./assets/oem/poweredge-3-rear.webp", zoomable: true, tag: { zh: "背板双冗余电源与 OCP 3.0 规格图", "zh-tw": "背板雙冗餘電源與 OCP 3.0 規格圖", en: "Rear 1+1 PSU, iDRAC9 & OCP 3.0", ja: "背面 1+1冗長電源・iDRAC9・OCP 3.0仕様" }, caption: { zh: "背板架构：1+1 热插拔钛金双冗余电源、独立 iDRAC9 带外网口、OCP 3.0 万兆/25G 网卡位及 PCIe Gen5 扩展槽", en: "Rear architecture: 1+1 hot-plug Titanium PSUs, dedicated iDRAC9 GbE, OCP 3.0 10G/25G & PCIe Gen5" } },
+        { src: "./assets/oem/poweredge-4-rack.webp", zoomable: true, tag: { zh: "原厂蜂窝防尘安全锁前面板视图", "zh-tw": "原廠蜂窩防塵安全鎖前面板視圖", en: "Optional Locking Security Bezel", ja: "純正セキュリティロックベゼル装着外観" }, caption: { zh: "可选配原厂物理钥匙锁金属蜂窝前面板，防止托管机柜内硬盘被误拔", en: "Optional factory key-locked metallic security bezel prevents unauthorized drive removal in colocation racks" } }
       ]
     },
     "cisco-catalyst-meraki-switches": {
       visualType: "hardware",
       modelCode: "Catalyst C1300 / Meraki MS130 PoE+",
       slides: [
-        { src: "./assets/oem/cisco-switch-1-hero.webp", tag: { zh: "24口千兆 PoE+ + 4万兆前面板", "zh-tw": "24口千兆 PoE+ + 4萬兆前面板", en: "24-Port GbE PoE+ & 4× SFP+ Front", ja: "24ポートPoE+＋4x SFP+ 前面パネル" }, caption: { zh: "24× 千兆 802.3at PoE+ 供电端口（370W 预算）+ 4× 独立 SFP/SFP+ 光口上联", en: "24x GbE 802.3at PoE+ ports (370W budget) + 4x dedicated SFP/SFP+ fiber uplinks" } },
-        { src: "./assets/oem/cisco-switch-2-48p.webp", tag: { zh: "48口高密楼层接入型号前面板", "zh-tw": "48口高密樓層接入型號前面板", en: "48-Port High-Density PoE+ Model", ja: "48ポート高密度 PoE+ (740W) モデル前面" }, caption: { zh: "48× 千兆 PoE+ 高密接入型号（最高 740W 供电），单台即可驱动全层 Wi-Fi 7 AP、IP 话机与门禁", en: "48-port PoE+ configuration delivering up to 740W for high-density Wi-Fi 7 APs & VoIP" } },
-        { src: "./assets/oem/cisco-switch-3-rear.webp", tag: { zh: "交换机背板散热与电源锁扣结构", "zh-tw": "交換機背板散熱與電源鎖扣結構", en: "Rear Chassis Cooling & AC Inlet", ja: "背面ファン排気・電源コネクタロック部" }, caption: { zh: "静音温控风扇排风背板、防脱落电源线固定卡扣与机柜接地端子", en: "Rear acoustic fan exhaust, power cord retention clip & chassis grounding lug" } },
-        { src: "./assets/oem/cisco-switch-4-rack.webp", tag: { zh: "博迅核心机柜规范跳线交付实景", "zh-tw": "博迅核心機櫃規範跳線交付實景", en: "Brocent Core Switch Rack Dressing", ja: "博迅によるコアスイッチ配線実装例" }, caption: { zh: "博迅弱电与网络工程团队交付的企业核心思科交换机柜与双标签跳线施工实拍", en: "Verified Brocent enterprise switch rack installation with labeled Cat6A & OM4 fiber patching" } }
+        { src: "./assets/oem/cisco-switch-1-hero.webp", zoomable: true, tag: { zh: "思科 Catalyst 1300 系列 45° 实拍图", "zh-tw": "思科 Catalyst 1300 系列 45° 實拍圖", en: "Catalyst 1300 Family 3/4 View", ja: "Catalyst 1300 シリーズ 3/4 外観" }, caption: { zh: "Cisco Catalyst 1300 企业全网管二/三层千兆 PoE+ 接入交换机家族（8口 / 24口 / 48口 + SFP+ 光口上联）", en: "Cisco Catalyst 1300 managed Layer 2/3 PoE+ enterprise switches with 1G/10G SFP+ fiber uplinks" } },
+        { src: "./assets/oem/cisco-switch-2-48p.webp", zoomable: true, tag: { zh: "24口千兆 PoE+ + 4光口前面板图", "zh-tw": "24口千兆 PoE+ + 4光口前面板圖", en: "1:1 24-Port PoE+ & 4× SFP+ Front", ja: "24ポートPoE+＋4x SFP+ 前面パネル図" }, caption: { zh: "24× 千兆 802.3at PoE+ 供电端口（375W 供电预算）+ 4× 独立万兆 SFP+ 上联光口正视图", en: "1:1 Front panel: 24x GbE 802.3at PoE+ ports (375W budget) + 4x dedicated SFP+ fiber uplinks" } },
+        { src: "./assets/oem/cisco-switch-3-rear.webp", zoomable: true, tag: { zh: "48口高密 PoE+ (740W) 前面板图", "zh-tw": "48口高密 PoE+ (740W) 前面板圖", en: "1:1 48-Port High-Density PoE+", ja: "48ポート高密度 PoE+ (740W) 前面パネル図" }, caption: { zh: "48× 千兆 PoE+ 高密楼层接入型号（最高 740W 供电），单台驱动整层 Wi-Fi 7 AP、IP 话机与门禁", en: "48-port PoE+ configuration delivering up to 740W for high-density Wi-Fi 7 APs & VoIP" } },
+        { src: "./assets/oem/cisco-switch-4-rack.webp", zoomable: true, tag: { zh: "正后面板散热风道与防脱电源口", "zh-tw": "正後面板散熱風道與防脫電源口", en: "1:1 Rear Cooling & Locking AC", ja: "背面ファン排気・電源コードロック端子図" }, caption: { zh: "背板静音温控风扇排风设计、防松脱电源线锁扣及机柜标准接地端子", en: "Rear acoustic fan exhaust, power cord retention clip & chassis grounding lug" } }
       ]
     },
     "apc-smart-ups-rack": {
       visualType: "hardware",
       modelCode: "APC Smart-UPS SRT / SMT 2U Rackmount",
       slides: [
-        { src: "./assets/oem/apc-ups-1-hero.webp", tag: { zh: "SRT 在线双变换 2U 45° 主视图", "zh-tw": "SRT 在線雙變換 2U 45° 主視圖", en: "SRT 3000VA 2U On-Line 3/4 View", ja: "SRT 3000VA 常時インバータ 2U 外観" }, caption: { zh: "APC Smart-UPS SRT 2200VA/3000VA 2U 机架式在线式纯正弦波 UPS，零毫秒市电断电切换", en: "APC Smart-UPS SRT 2U double-conversion on-line UPS with 0ms transfer time & rail kit" } },
-        { src: "./assets/oem/apc-ups-2-lcd.webp", tag: { zh: "前面板图形化液晶监控台直视图", "zh-tw": "前面板圖形化液晶監控台直視圖", en: "Front Graphic LCD Control Bezel", ja: "前面マルチファンクションLCDコンソール" }, caption: { zh: "多语种 LCD 状态屏实时显示负载百分比、电池预计续航分钟数、输入输出电压与告警代码", en: "Front LCD console displaying live load %, runtime remaining, input/output V & battery health" } },
-        { src: "./assets/oem/apc-ups-3-runtime.webp", tag: { zh: "机柜实装通电与续航压测实拍", "zh-tw": "機櫃實裝通電與續航壓測實拍", en: "Live Rack Load & Runtime Verification", ja: "実機ラック組込・バッテリー稼働試験" }, caption: { zh: "博迅机房交付标准：UPS 上架后执行模拟断电切换与 PowerChute 自动安全关机联调测试", en: "Verified Brocent server room commissioning showing live APC runtime & load verification" } },
-        { src: "./assets/oem/apc-ups-4-rack.webp", tag: { zh: "机房底部重型承重导轨安装实景", "zh-tw": "機房底部重型承重導軌安裝實景", en: "Bottom-of-Rack Heavy-Duty Rail Mount", ja: "サーバーラック下部レール設置現場" }, caption: { zh: "遵循数据中心重心规范安装于 42U 机柜底部，标配 8× IEC C13 + 2× C19 输出口及 NMC3 网络管理卡槽", en: "Bottom-U rack mounting with 8x IEC C13 + 2x IEC C19 outlets & SmartSlot NMC3 SNMP card" } }
+        { src: "./assets/oem/apc-ups-1-hero.webp", zoomable: true, tag: { zh: "SRT 在线双变换 2U 右侧 45° 视图", "zh-tw": "SRT 在線雙變換 2U 右側 45° 視圖", en: "SRT 3000VA 2U Right 3/4 View", ja: "SRT 3000VA 常時インバータ 2U 右斜視図" }, caption: { zh: "APC Smart-UPS SRT 2200VA/3000VA 2U 机架式在线双变换纯正弦波 UPS，零毫秒断电切换", en: "APC Smart-UPS SRT 2U double-conversion on-line UPS with 0ms transfer time & rail kit" } },
+        { src: "./assets/oem/apc-ups-2-lcd.webp", zoomable: true, tag: { zh: "正前面板图形化 LCD 监控控制台", "zh-tw": "正前面板圖形化 LCD 監控控制台", en: "1:1 Front Graphic LCD Bezel", ja: "前面マルチファンクションLCD正面図" }, caption: { zh: "前面板多语种 LCD 状态屏实时显示负载率、电池预计续航分钟数、输入输出电压与健康告警", en: "1:1 Front LCD console displaying live load %, runtime remaining, input/output V & battery health" } },
+        { src: "./assets/oem/apc-ups-3-runtime.webp", zoomable: true, tag: { zh: "SMT 2U 机架式左侧 45° 导轨视图", "zh-tw": "SMT 2U 機架式左側 45° 導軌視圖", en: "SMT 2200VA 2U Left 3/4 View", ja: "SMT 2200VA 2U 左斜視・ラックマウント外観" }, caption: { zh: "标配 19 英寸四柱服务器机柜重型承重导轨，支持前面板不停机热插拔更换原厂电池包（RBC）", en: "Includes 4-post heavy-duty rackmount rails and front hot-swappable battery module access" } },
+        { src: "./assets/oem/apc-ups-4-rack.webp", zoomable: true, tag: { zh: "正后面板 8× C13 + C19 与 NMC 卡槽", "zh-tw": "正後面板 8× C13 + C19 與 NMC 卡槽", en: "1:1 Rear IEC Outlets & SmartSlot", ja: "背面 IEC C13/C19出力・SmartSlot正面図" }, caption: { zh: "背板直视：分组可控 8× IEC C13 + 1/2× IEC C19 输出插座、SmartConnect 云监控网口、EPO 急停口及 NMC3 网络卡槽", en: "Rear I/O: switched IEC C13 & high-amp C19 outlets, SmartConnect Ethernet, USB/Serial, EPO & SmartSlot" } }
       ]
     },
     "yealink-logitech-rooms": {
       visualType: "hardware",
       modelCode: "Yealink MeetingBar A30 / A40 · Rally Bar",
       slides: [
-        { src: "./assets/oem/yealink-1-hero.webp", tag: { zh: "双摄音视频一体机 + 桌面触控屏套装", "zh-tw": "雙攝音視訊一體機 + 觸控屏套裝", en: "Video Bar + Touch Console Kit View", ja: "ビデオバー本体＋タッチコントローラー構成" }, caption: { zh: "原生通过 Microsoft Teams Rooms 与 Zoom Rooms 双认证，含主机与桌面 PoE 触控预约/会控屏", en: "Certified for Microsoft Teams Rooms & Zoom Rooms, complete with tabletop touch console" } },
-        { src: "./assets/oem/yealink-2-front.webp", tag: { zh: "前面板双 48MP AI 镜头与扬声器", "zh-tw": "前面板雙 48MP AI 鏡頭與揚聲器", en: "Front Dual-48MP AI Lens & Speakers", ja: "前面 デュアルAIカメラ＆ステレオスピーカー" }, caption: { zh: "双镜头超清拼接 120° 广角视野，内置 8 麦克风波束成形拾音阵列、智能发言人追踪与物理电动隐私盖", en: "Dual-eye camera system with IntelliFocus speaker framing, 8-MEMS mic array & privacy shutter" } },
-        { src: "./assets/oem/yealink-3-rear.webp", tag: { zh: "背板双 HDMI 电视输出与 PoE 接口仓", "zh-tw": "背板雙 HDMI 電視輸出與 PoE 介面倉", en: "Rear Dual-HDMI, PoE & VCH Port Bay", ja: "背面 デュアルHDMI出力・LAN・USB-C端子部" }, caption: { zh: "背板隐藏式理线槽配备 2× HDMI 双屏显示输出、千兆网口、VCH 触控屏单网线直连口及 USB-C BYOD 口", en: "Recessed rear cable bay: 2x HDMI display out, GbE LAN, VCH PoE controller port & USB-C BYOD" } },
-        { src: "./assets/oem/yealink-4-a30.webp", tag: { zh: "A30 中大型会议室光学变焦型号", "zh-tw": "A30 中大型會議室光學變焦型號", en: "MeetingBar A30 Dual-Camera Edition", ja: "MeetingBar A30 中会議室向け10倍ズーム機" }, caption: { zh: "10 倍混合变焦主摄 + 广角全景副摄独立双目设计，覆盖 8–15 人中大型董事会长桌", en: "MeetingBar A30 featuring dedicated 10x hybrid zoom camera + 120° panoramic lens for medium rooms" } }
+        { src: "./assets/oem/yealink-1-hero.webp", zoomable: true, tag: { zh: "双摄音视频一体机 + 触控屏套装", "zh-tw": "雙攝音視訊一體機 + 觸控屏套裝", en: "Video Bar + Touch Console Kit", ja: "ビデオバー本体＋タッチコントローラー構成" }, caption: { zh: "原生通过 Microsoft Teams Rooms 与 Zoom Rooms 双认证，含一体机与桌面 PoE 触控会控屏", en: "Certified for Microsoft Teams Rooms & Zoom Rooms, complete with tabletop touch console" } },
+        { src: "./assets/oem/yealink-2-front.webp", zoomable: true, tag: { zh: "正前面板双 48MP AI 镜头与扬声器", "zh-tw": "正前面板雙 48MP AI 鏡頭與揚聲器", en: "1:1 Front Dual-48MP AI Cameras", ja: "前面 デュアルAIカメラ＆スピーカー正面図" }, caption: { zh: "双镜头超清拼接 120° 广角视野，内置 8 麦克风波束成形阵列、发言人追踪与物理电动隐私盖", en: "Dual-eye camera system with IntelliFocus speaker framing, 8-MEMS mic array & privacy shutter" } },
+        { src: "./assets/oem/yealink-3-rear.webp", zoomable: true, tag: { zh: "正后面板双 HDMI 输出与 PoE 接口仓", "zh-tw": "正後面板雙 HDMI 輸出與 PoE 介面倉", en: "1:1 Rear Dual-HDMI, PoE & USB-C", ja: "背面 デュアルHDMI出力・LAN・USB-C端子正面図" }, caption: { zh: "背板隐藏式理线槽配备 2× HDMI 双电视显示输出、千兆网口、VCH 触控屏网口及一线通 USB-C BYOD 口", en: "Recessed rear cable bay: 2x HDMI display out, GbE LAN, VCH PoE controller port & USB-C BYOD" } },
+        { src: "./assets/oem/yealink-4-a30.webp", zoomable: true, tag: { zh: "MeetingBar A30 光学变焦双目型号", "zh-tw": "MeetingBar A30 光學變焦雙目型號", en: "MeetingBar A30 Dual-Eye Model", ja: "MeetingBar A30 10倍ハイブリッドズーム機正面" }, caption: { zh: "10 倍混合变焦特写主摄 + 120° 广角全景副摄双目设计，适配 8–15 人中大型董事会议室", en: "MeetingBar A30 featuring dedicated 10x hybrid zoom camera + 120° panoramic lens for medium rooms" } }
       ]
     },
     "docks-cabling-accessories": {
       visualType: "hardware",
       modelCode: "Dell WD22TB4 / ThinkPad TB4 Dock · Cat6A",
       slides: [
-        { src: "./assets/oem/dock-1-hero.webp", tag: { zh: "雷电 4 模块化扩展坞 45° 主视图", "zh-tw": "Thunderbolt 4 擴充塢 45° 主視圖", en: "Thunderbolt 4 Dock 3/4 Studio View", ja: "Thunderbolt 4 ドック 3/4 外観" }, caption: { zh: "商用级模块化 Thunderbolt 4 扩展坞，一线直连提供最高 130W/100W PD 快充、双 4K60 投屏与千兆有线网", en: "Modular Thunderbolt 4 commercial dock delivering up to 130W PD, dual/triple 4K60 & PXE GbE" } },
-        { src: "./assets/oem/dock-2-front.webp", tag: { zh: "前面板快充 USB-C 与 PowerShare 口", "zh-tw": "前面板快充 USB-C 與 PowerShare 口", en: "Front USB-C & USB-A PowerShare Bezel", ja: "前面 USB-C マルチファンクション＆USB-A端子" }, caption: { zh: "前置便捷 USB-C 多功能接口与带电睡眠快充 USB-A 3.2 口，方便外接手机、加密狗与移动硬盘", en: "Front-access USB-C multifunction port and USB-A 3.2 Gen 1 with PowerShare fast charging" } },
-        { src: "./assets/oem/dock-3-rear.webp", tag: { zh: "背板双 DP + HDMI + 千兆网 + 双雷电4", "zh-tw": "背板雙 DP + HDMI + 千兆網 + 雙雷電4", en: "Rear 2× DP 1.4, HDMI, RJ45 & 2× TB4", ja: "背面 2x DP 1.4・HDMI 2.0・GbE・2x TB4ポート" }, caption: { zh: "背板全满配：2× DisplayPort 1.4 + 1× HDMI 2.0 + USB-C DP + 2× USB-A + 千兆 RJ45（支持 MAC 透传）+ 2× 雷电4", en: "Full rear I/O: 2x DP 1.4, HDMI 2.0, USB-C Multifunction, 2x USB-A, GbE (MAC pass-through) & 2x TB4" } },
-        { src: "./assets/oem/dock-4-patch.webp", tag: { zh: "康普/泛达 Cat6A 机柜配线架与成品跳线", "zh-tw": "CommScope Cat6A 配線架與跳線", en: "CommScope Cat6A Patch Panel & Cords", ja: "CommScope Cat6A パッチパネル＆純正ケーブル" }, caption: { zh: "同步直供 CommScope / Panduit 六类及超六类低烟无卤 LSZH 跳线、24口配线架与光模块配件", en: "Authorized CommScope / Panduit Cat6A LSZH patch cords, 24-port panels & 10G SFP+ transceivers" } }
+        { src: "./assets/oem/dock-1-hero.webp", zoomable: true, tag: { zh: "雷电 4 模块化扩展坞 45° 主视图", "zh-tw": "Thunderbolt 4 擴充塢 45° 主視圖", en: "Thunderbolt 4 Dock 3/4 View", ja: "Thunderbolt 4 ドック 3/4 外観" }, caption: { zh: "商用级模块化 Thunderbolt 4 扩展坞，一线直连提供最高 130W PD 快充、多屏 4K60 输出与千兆有线网", en: "Modular Thunderbolt 4 commercial dock delivering up to 130W PD, multi-4K60 & PXE GbE" } },
+        { src: "./assets/oem/dock-2-front.webp", zoomable: true, tag: { zh: "正前面板 USB-C 与 PowerShare 口", "zh-tw": "正前面板 USB-C 與 PowerShare 口", en: "1:1 Front USB-C & PowerShare", ja: "前面 USB-C＆PowerShare USB-A正面図" }, caption: { zh: "前置便捷 USB-C 3.2 Gen 2 多功能接口与带电快充 USB-A 3.2 口，方便外接加密狗与移动存储", en: "Front-access USB-C 3.2 Gen 2 multifunction port and USB-A 3.2 Gen 1 with PowerShare" } },
+        { src: "./assets/oem/dock-3-rear.webp", zoomable: true, tag: { zh: "正后面板双 DP + HDMI + 网口 + 双雷电4", "zh-tw": "正後面板雙 DP + HDMI + 網口 + 雙雷電4", en: "1:1 Rear 2× DP, HDMI, GbE & 2× TB4", ja: "背面 2x DP 1.4・HDMI 2.0・GbE・2x TB4正面図" }, caption: { zh: "背板满配接口：2× DisplayPort 1.4 + HDMI 2.0 + USB-C MFDP + 2× USB-A + 千兆 RJ45（支持 MAC 透传）+ 2× 雷电4", en: "Full rear I/O: 2x DP 1.4, HDMI 2.0, USB-C MFDP, 2x USB-A, GbE (MAC pass-through) & 2x TB4" } },
+        { src: "./assets/oem/dock-4-patch.webp", zoomable: true, tag: { zh: "前后全端口带宽与多屏规格矩阵图", "zh-tw": "前後全端口帶寬與多屏規格矩陣圖", en: "Ports & Display Bandwidth Spec", ja: "全ポート帯域・マルチ4K出力仕様マトリクス" }, caption: { zh: "工程级端口规格表：清晰列明前置/后置全部视频、雷电 4 菊花链与供电功率分配参数", en: "Engineering I/O specification matrix detailing front/rear ports, 4K60 display combinations & PD wattage" } }
       ]
     },
     "server-ram-ssd-parts": {
       visualType: "hardware",
-      modelCode: "Kingston Server Premier DDR5 ECC · DC600M/DC3000ME",
+      modelCode: "Kingston Server Premier DDR5 ECC · DC3000ME NVMe",
       slides: [
-        { src: "./assets/oem/parts-1-ddr5.webp", tag: { zh: "DDR5 ECC RDIMM 服务器注册内存条", "zh-tw": "DDR5 ECC RDIMM 伺服器記憶體", en: "DDR5 ECC Registered DIMM Module", ja: "DDR5 ECC Registered サーバーメモリ単体" }, caption: { zh: "Kingston Server Premier 锁定 BOM 颗粒企业级 DDR5/DDR4 ECC RDIMM，通过 Intel Xeon / AMD EPYC 双认证", en: "Kingston Server Premier locked-BOM DDR5 ECC RDIMM validated on Intel Xeon & AMD EPYC" } },
-        { src: "./assets/oem/parts-2-nvme.webp", tag: { zh: "数据中心级掉电保护 PLP 企业固态盘", "zh-tw": "數據中心級 PLP 掉電保護企業 SSD", en: "Enterprise U.2 NVMe / SATA PLP SSD", ja: "データセンター向けPLP搭載 U.2 NVMe / SATA SSD" }, caption: { zh: "内置硬件级板载钽电容掉电保护（PLP）与端到端数据路径保护，满足高并发数据库与 vSAN 混合读写", en: "Hardware Power Loss Protection (PLP) & predictable QoS latency for RAID, SQL & VMware vSAN" } },
-        { src: "./assets/oem/parts-3-family.webp", tag: { zh: "机房多通道对称扩容套装", "zh-tw": "機房多通道對稱擴容套裝", en: "Matched Multi-Channel Server Upgrade", ja: "マルチチャネル対称増設メモリ構成" }, caption: { zh: "下单备注服务器 Service Tag / 序列号，博迅售前架构师免费核验通道插法、Rank 兼容性与热插拔托架型号", en: "Provide your server Service Tag / S/N at checkout for free DIMM population & caddy compatibility check" } },
-        { src: "./assets/oem/parts-4-wms.webp", tag: { zh: "防静电仓配与 S/N 序列号扫码溯源", "zh-tw": "防靜電倉配與 S/N 序列號掃碼溯源", en: "ESD Warehouse & S/N Provenance Scan", ja: "ESD帯電防止梱包＆シリアル番号トレース検品" }, caption: { zh: "每一条原厂内存与每一块企业级硬盘出库均经博迅 WMS 扫描记录原厂序列号，杜绝拆机散片", en: "Every DIMM and enterprise drive is WMS barcode-scanned for factory S/N provenance before dispatch" } }
+        { src: "./assets/oem/parts-1-ddr5.webp", zoomable: true, tag: { zh: "DDR5 ECC RDIMM 服务器注册内存条", "zh-tw": "DDR5 ECC RDIMM 伺服器記憶體", en: "DDR5 ECC Registered DIMM", ja: "DDR5 ECC Registered サーバーメモリ正面" }, caption: { zh: "Kingston Server Premier 锁定 BOM 颗粒企业级 DDR5/DDR4 ECC RDIMM，通过 Intel Xeon / AMD EPYC 双认证", en: "Kingston Server Premier locked-BOM DDR5 ECC RDIMM validated on Intel Xeon & AMD EPYC" } },
+        { src: "./assets/oem/parts-2-nvme.webp", zoomable: true, tag: { zh: "数据中心级 PLP 掉电保护 U.2 NVMe", "zh-tw": "數據中心級 PLP 掉電保護 U.2 NVMe", en: "Enterprise U.2 NVMe PLP SSD", ja: "PLP電源喪失保護搭載 U.2 NVMe SSD外観" }, caption: { zh: "内置硬件级板载钽电容掉电保护（PLP）与端到端数据路径保护，满足高并发数据库与 vSAN 混合读写", en: "Hardware Power Loss Protection (PLP) & predictable QoS latency for RAID, SQL & VMware vSAN" } },
+        { src: "./assets/oem/parts-3-family.webp", zoomable: true, tag: { zh: "服务器对称内存 + 企业固态扩容组合", "zh-tw": "伺服器對稱記憶體 + 企業固態擴容組合", en: "Matched Memory & NVMe Upgrade Kit", ja: "サーバー増設用 ECC RDIMM＋U.2 NVMe 構成" }, caption: { zh: "下单提供服务器 Service Tag / 序列号，博迅架构师免费核验通道插法、Rank 规则与原厂热插拔托架兼容性", en: "Provide your server Service Tag / S/N at checkout for free DIMM channel & drive caddy verification" } },
+        { src: "./assets/oem/parts-4-wms.webp", zoomable: true, tag: { zh: "通道对称扩容与原厂序列号溯源规格", "zh-tw": "通道對稱擴容與原廠序列號溯源規格", en: "Channel & S/N Provenance Spec", ja: "メモリチャネル構成＆正規S/N検品仕様" }, caption: { zh: "100% 英迈总代原封防静电托盘直供，出库逐件登记原厂 S/N 序列号写入 FINOS 资产台账", en: "100% tier-1 distributor factory-sealed stock with individual S/N recorded in your FINOS asset ledger" } }
       ]
     },
-
-    /* -------- BENCHMARK DELISTED / EOS HARDWARE DEMO SKU (SEO ARCHIVED) -------- */
     "fortinet-fortigate-60e-eos": {
       visualType: "hardware",
       modelCode: "FG-60E-BDL (End-of-Sale Archived)",
       slides: [
-        { src: "./assets/oem/fortigate-1-hero.webp", tag: { zh: "历史停售型号归档参考图", "zh-tw": "歷史停售型號歸檔參考圖", en: "Archived Legacy Generation Reference", ja: "販売終了モデル参考外観" }, caption: { zh: "FortiGate 60E 上一代硬件已由原厂停止新机销售（End-of-Sale），全面由 FortiSOC4 架构 FortiGate 60F 替代", en: "FortiGate 60E hardware has reached OEM End-of-Sale (EOS); superseded by FortiGate 60F" } },
-        { src: "./assets/oem/fortigate-2-ports.webp", tag: { zh: "替代新品 FG-60F 接口对照图", "zh-tw": "替代新品 FG-60F 介面參照圖", en: "Replacement FG-60F Port Compatibility", ja: "後継機 FG-60F ポート互換図" }, caption: { zh: "升级替代款 FortiGate 60F 保持相同的 10× GE RJ45 桌面尺寸，防火墙吞吐性能由 3 Gbps 跃升至 10 Gbps", en: "Successor FortiGate 60F maintains a drop-in 10x GE RJ45 footprint while boosting firewall throughput to 10 Gbps" } }
+        { src: "./assets/oem/fortigate-1-hero.webp", zoomable: true, tag: { zh: "历史停售型号归档参考图", "zh-tw": "歷史停售型號歸檔參考圖", en: "Archived EOS Reference View", ja: "販売終了モデル参考外観" }, caption: { zh: "FortiGate 60E 上一代硬件已由原厂停止新机销售（End-of-Sale），全面由 FortiSOC4 架构 FortiGate 60F 替代", en: "FortiGate 60E hardware has reached OEM End-of-Sale (EOS); superseded by FortiGate 60F" } },
+        { src: "./assets/oem/fortigate-4-sdwan.webp", zoomable: true, tag: { zh: "升级替代款 FG-60F 10端口兼容对照", "zh-tw": "升級替代款 FG-60F 10端口兼容對照", en: "Successor FG-60F Port Map", ja: "後継機 FG-60F ポート互換仕様図" }, caption: { zh: "升级替代款 FortiGate 60F 保持完全一致的 10× GE RJ45 桌面尺寸，防火墙吞吐性能由 3 Gbps 跃升至 10 Gbps", en: "Successor FortiGate 60F maintains a drop-in 10x GE RJ45 footprint while boosting firewall throughput to 10 Gbps" } }
       ]
     },
 
-    /* ---------------- TYPE S: COMMERCIAL SOFTWARE & CLOUD SAAS ---------------- */
+    /* ---------------- CATEGORY 2: THIRD-PARTY COMMERCIAL SOFTWARE & CLOUD SAAS ----------------
+       Standardized Official Digital Software License Plate (CDW / Dell / Azure Marketplace standard).
+       Zero cross-brand borrowed screenshots; Slide 2 ONLY present when 100% authentic full-width native UI exists! */
     "microsoft-365-csp": {
       visualType: "software",
-      consoleShots: ["./assets/oem/sw-m365-arch.webp", "./assets/oem/sw-intune-mdm.webp", "./assets/oem/sw-teams-collab.webp"]
+      slides: [
+        { src: "./assets/oem/sw-card-m365.webp", zoomable: false, tag: { zh: "微软 CSP 官方数字订阅授权立牌", "zh-tw": "微軟 CSP 官方數字訂閱授權立牌", en: "Official Microsoft CSP License", ja: "Microsoft CSP 公式デジタルライセンス" }, caption: { zh: "微软官方 CSP Direct 直发贵司独立租户（1–4 工作小时生效），客户保留 100% Global Admin 最高权限，支持期中按天折算增席", en: "Direct Microsoft CSP NCE provisioning to your tenant (1–4h) with 100% client Global Admin ownership" } }
+      ]
     },
     "microsoft-office365-e3-legacy": {
       visualType: "software",
-      consoleShots: ["./assets/oem/sw-m365-arch.webp", "./assets/oem/sw-entra-sso.webp"]
+      slides: [
+        { src: "./assets/oem/sw-card-o365-legacy.webp", zoomable: false, tag: { zh: "存量续期专用数字授权归档立牌", "zh-tw": "存量續期專用數字授權歸檔立牌", en: "Legacy Renewal Entitlement Card", ja: "旧契約更新専用デジタルライセンス" }, caption: { zh: "仅限已在 FINOS 登记的存量老租户续期使用；新采购企业请点击右侧一键切换至现行 Microsoft 365 CSP NCE", en: "Restricted to grandfathered tenant renewals; net-new deployments should select active Microsoft 365 CSP NCE" } }
+      ]
     },
     "bitdefender-gravityzone": {
       visualType: "software",
-      consoleShots: ["./assets/oem/sw-bitdefender-1.webp", "./assets/oem/sw-crowdstrike-1.webp"]
+      slides: [
+        { src: "./assets/oem/sw-card-bitdefender.webp", zoomable: false, tag: { zh: "Bitdefender 官方商业授权立牌", "zh-tw": "Bitdefender 官方商業授權立牌", en: "Official Bitdefender License", ja: "Bitdefender 公式法人ライセンス" }, caption: { zh: "Bitdefender 亚太 Tier-3 授权直供，支持 5–500+ 终端阶梯自动折算，1–4h 开通官方 GravityZone 云端独立租户", en: "Authorized Bitdefender APAC Tier-3 channel license with automated 5–500+ endpoint volume tiers" } },
+        { src: "./assets/oem/sw-ui-bitdefender-1.webp", zoomable: true, tag: { zh: "GravityZone 原厂云控制台真实界面", "zh-tw": "GravityZone 原廠雲控制台真實介面", en: "Native GravityZone Console UI", ja: "GravityZone 管理コンソール実画面" }, caption: { zh: "Bitdefender GravityZone Control Center 原生管理台：集中查看全网 Windows/macOS/Linux 终端风险评分与防勒索拦截态势", en: "Authentic Bitdefender GravityZone Control Center dashboard showing live endpoint security & XDR telemetry" } }
+      ]
     },
     "cisco-cloud-security": {
       visualType: "software",
-      consoleShots: ["./assets/oem/sw-entra-sso.webp", "./assets/oem/sw-vpn-ztna.webp"]
+      slides: [
+        { src: "./assets/oem/sw-card-cisco-sec.webp", zoomable: false, tag: { zh: "思科安全云官方商业订阅立牌", "zh-tw": "思科安全雲官方商業訂閱立牌", en: "Official Cisco Security License", ja: "Cisco Security 公式サブスクリプション" }, caption: { zh: "Cisco Authorized Partner 正版直供：涵盖 Duo 零信任多因素认证与 Umbrella DNS 边界威胁拦截订阅", en: "Authorized Cisco Duo MFA & Umbrella DNS cloud security subscription delivered directly to your org" } },
+        { src: "./assets/oem/sw-ui-cisco.webp", zoomable: true, tag: { zh: "思科云端安全与网络可视化原生后台", "zh-tw": "思科雲端安全與網絡可視化原生後台", en: "Native Cisco Cloud Dashboard", ja: "Cisco クラウド管理ダッシュボード実画面" }, caption: { zh: "思科原生 Web 与移动端管理视图：统一监控多分支网络健康度、终端接入合规与异常 DNS 请求拦截", en: "Authentic Cisco cloud & mobile administration dashboard for branch health and policy enforcement" } }
+      ]
     },
     "avepoint-m365-backup": {
       visualType: "software",
-      consoleShots: ["./assets/oem/sw-sharepoint-backup.webp", "./assets/oem/sw-m365-arch.webp"]
+      slides: [
+        { src: "./assets/oem/sw-card-avepoint.webp", zoomable: false, tag: { zh: "AvePoint M365 云备份官方授权立牌", "zh-tw": "AvePoint M365 雲備份官方授權立牌", en: "Official AvePoint SaaS License", ja: "AvePoint Cloud Backup 公式ライセンス" }, caption: { zh: "AvePoint 官方授权直发：每日 4 次全自动不可变备份 Exchange、OneDrive、SharePoint、Teams 与 Entra ID", en: "Authorized AvePoint Cloud Backup subscription with 4x daily immutable M365 protection & granular restore" } }
+      ]
     },
     "dynamics-gemini-ai": {
       visualType: "software",
-      consoleShots: ["./assets/oem/sw-teams-collab.webp", "./assets/oem/sw-m365-arch.webp"]
+      slides: [
+        { src: "./assets/oem/sw-card-google-ai.webp", zoomable: false, tag: { zh: "Google Workspace 与企业 AI 授权立牌", "zh-tw": "Google Workspace 與企業 AI 授權立牌", en: "Official Workspace & AI License", ja: "Google Workspace & 法人AIライセンス" }, caption: { zh: "官方商业版 Google Workspace / Gemini / M365 Copilot 席位直发，严格执行商业数据不用于公网模型训练隔离协议", en: "Official commercial Google Workspace, Gemini & Copilot seats with zero-training enterprise data privacy" } }
+      ]
     },
     "dropbox-business-sign": {
       visualType: "software",
-      consoleShots: ["./assets/oem/sw-sharepoint-backup.webp", "./assets/oem/sw-dlp-sensitivity.webp"]
+      slides: [
+        { src: "./assets/oem/sw-card-dropbox.webp", zoomable: false, tag: { zh: "Dropbox Business 官方商业授权立牌", "zh-tw": "Dropbox Business 官方商業授權立牌", en: "Official Dropbox Business License", ja: "Dropbox Business 公式法人ライセンス" }, caption: { zh: "Dropbox 商业渠道正版授权：包含跨国大文件增量秒传、180 天防勒索版本回滚与 Dropbox Sign 电子签章", en: "Authorized Dropbox Business & Dropbox Sign commercial team subscription with 180-day ransomware rewind" } }
+      ]
     },
     "crowdstrike-falcon": {
       visualType: "software",
-      consoleShots: ["./assets/oem/sw-crowdstrike-1.webp", "./assets/oem/sw-bitdefender-1.webp"]
+      slides: [
+        { src: "./assets/oem/sw-card-crowdstrike.webp", zoomable: false, tag: { zh: "CrowdStrike Falcon 官方授权立牌", "zh-tw": "CrowdStrike Falcon 官方授權立牌", en: "Official CrowdStrike Falcon License", ja: "CrowdStrike Falcon 公式法人ライセンス" }, caption: { zh: "CrowdStrike 授权渠道直开客户独立 Falcon CID 云租户，单一极轻量探针实现 AI 原生 EDR/XDR 与威胁狩猎", en: "Authorized CrowdStrike Falcon Pro / Enterprise / OverWatch MDR provisioned to your dedicated Falcon CID" } }
+      ]
     },
     "veeam-acronis-dr": {
       visualType: "software",
-      consoleShots: ["./assets/oem/svc-cloud-vault.webp", "./assets/oem/sw-sharepoint-backup.webp"]
+      slides: [
+        { src: "./assets/oem/sw-card-veeam-acronis.webp", zoomable: false, tag: { zh: "Veeam 与 Acronis 容灾软件授权立牌", "zh-tw": "Veeam 與 Acronis 容災軟件授權立牌", en: "Official Veeam & Acronis License", ja: "Veeam / Acronis 公式バックアップライセンス" }, caption: { zh: "Veeam VCSP / ProPartner 与 Acronis Cyber Cloud 官方通用工作负载许可（VUL），支持虚拟机、物理机与云主机自由迁移", en: "Authorized Veeam Universal License (VUL) & Acronis Cyber Protect with immutable WORM ransomware defense" } }
+      ]
     },
     "adobe-acrobat-creative": {
       visualType: "software",
-      consoleShots: ["./assets/oem/sw-dlp-sensitivity.webp", "./assets/oem/sw-teams-collab.webp"]
+      slides: [
+        { src: "./assets/oem/sw-card-adobe.webp", zoomable: false, tag: { zh: "Adobe VIP 商业团队版官方授权立牌", "zh-tw": "Adobe VIP 商業團隊版官方授權立牌", en: "Official Adobe VIP Commercial License", ja: "Adobe VIP 法人チーム版公式ライセンス" }, caption: { zh: "Adobe VIP Marketplace 商业授权直发贵司 Admin Console，员工离职可随时一键回收并重新分配许可证", en: "Official Adobe VIP Marketplace commercial subscription with instant seat reassignment in Admin Console" } }
+      ]
     },
     "okta-1password-iam": {
       visualType: "software",
-      consoleShots: ["./assets/oem/sw-entra-sso.webp", "./assets/oem/sw-vpn-ztna.webp"]
+      slides: [
+        { src: "./assets/oem/sw-card-okta-1password.webp", zoomable: false, tag: { zh: "Okta SSO 与 1Password 官方授权立牌", "zh-tw": "Okta SSO 與 1Password 官方授權立牌", en: "Official Okta & 1Password License", ja: "Okta & 1Password 公式法人ライセンス" }, caption: { zh: "企业身份治理与特权密钥保险库商业订阅：预置 7,000+ SAML/OIDC/SCIM 应用连接器，离职一键全局断权", en: "Authorized Okta Workforce Identity & 1Password Business zero-knowledge enterprise vault subscriptions" } }
+      ]
     },
     "digicert-knowbe4-sec": {
       visualType: "software",
-      consoleShots: ["./assets/oem/sw-phish-training.webp", "./assets/oem/sw-vpn-ztna.webp"]
+      slides: [
+        { src: "./assets/oem/sw-card-digicert-knowbe4.webp", zoomable: false, tag: { zh: "DigiCert 证书与 KnowBe4 授权立牌", "zh-tw": "DigiCert 證書與 KnowBe4 授權立牌", en: "Official DigiCert & KnowBe4 License", ja: "DigiCert SSL & KnowBe4 公式ライセンス" }, caption: { zh: "DigiCert CertCentral 企业级 OV/EV 通配符 SSL 证书与 KnowBe4 KMSAT 多语种反钓鱼演练平台正版订阅", en: "Official DigiCert OV/EV TLS certificates & KnowBe4 KMSAT security awareness training subscriptions" } }
+      ]
     },
     "jamf-splashtop-bittitan": {
       visualType: "software",
-      consoleShots: ["./assets/oem/sw-intune-mdm.webp", "./assets/oem/macbook-1-hero.webp"]
+      slides: [
+        { src: "./assets/oem/sw-card-jamf-splashtop.webp", zoomable: false, tag: { zh: "Jamf Apple MDM 与 Splashtop 授权立牌", "zh-tw": "Jamf Apple MDM 與 Splashtop 授權立牌", en: "Official Jamf & Splashtop License", ja: "Jamf Pro & Splashtop 公式法人ライセンス" }, caption: { zh: "Jamf Pro 苹果生态零接触 MDM 管理订阅与 Splashtop Enterprise 企业远程支持中心正版授权", en: "Authorized Jamf Pro Apple MDM, Splashtop Enterprise remote support & BitTitan UserWiz migration licenses" } }
+      ]
     },
     "windows-server-sql-rhel": {
       visualType: "software",
-      consoleShots: ["./assets/oem/poweredge-1-hero.webp", "./assets/oem/svc-cloud-vault.webp"]
+      slides: [
+        { src: "./assets/oem/sw-card-winserver-rhel.webp", zoomable: false, tag: { zh: "数据中心操作系统与数据库数字许可证", "zh-tw": "數據中心作業系統與資料庫數字許可證", en: "Datacenter OS & SQL Digital License", ja: "Windows Server / SQL / RHEL 公式ライセンス" }, caption: { zh: "明确标注为纯商业软件数字许可（不含物理服务器硬件）：涵盖 Windows Server 核心包、SQL Server 与 Red Hat Enterprise Linux", en: "Pure digital software licensing (hardware sold separately): Windows Server Core packs, SQL Server & RHEL" } }
+      ]
     },
 
-    /* ---------------- TYPE B: BROCENT MANAGED IT, AUDITS & TURNKEY PROJECTS ---------------- */
+    /* ---------------- CATEGORY 3: THIRD-PARTY OEM CARE & SUPPORT CONTRACTS ---------------- */
+    "oem-prosupport-forticare": {
+      visualType: "oem_service",
+      slides: [
+        { src: "./assets/oem/oem-care-support.webp", zoomable: false, tag: { zh: "第三方原厂维保与续保电子合约立牌", "zh-tw": "第三方原廠維保與續保電子合約立牌", en: "Official OEM Care & Support Pack", ja: "メーカー公式保守（Care Pack）電子契約" }, caption: { zh: "涵盖 Dell ProSupport 4h、Fortinet FortiCare/FortiGuard UTP、Cisco Smart Net 及过保服务器第三方维保（按设备 S/N 绑定生效）", en: "Official OEM warranty extensions, FortiGuard UTP / Smart Net renewals & 24x7x4hr mission-critical support" } }
+      ]
+    },
+
+    /* ---------------- CATEGORY 4: BROCENT FIRST-PARTY MANAGED IT, AUDITS & ENGINEERING ----------------
+       Slide 1 is ALWAYS the uniform Swiss-editorial Brocent Official SLA Service Blueprint Plate (zero random office photos).
+       Slide 2+ ONLY includes verified clean Boardroom Deliverable Report Samples or cropped patch-panel proof! */
     "managed-it-plan": {
       visualType: "service",
       slides: [
-        { src: "./assets/oem/svc-helpdesk-hero.webp", tag: { zh: "7×24 多语种远程与驻场服务台", "zh-tw": "7×24 多語種遠程與駐場服務台", en: "Multilingual Helpdesk & NOC Desk", ja: "マルチリンガル・ヘルプデスク運用現場" }, caption: { zh: "博迅自营中/英/粤/日多语种工程师团队，P1 故障 15 分钟首次接单响应", en: "Brocent in-house EN/ZH/Cantonese/JA service desk with 15-minute P1 initial response SLA" } },
-        { src: "./assets/oem/svc-helpdesk-apac.webp", tag: { zh: "亚太及全球 14 国跨区协同运营中心", "zh-tw": "亞太及全球 14 國跨區協同營運中心", en: "APAC Regional IT Operations Center", ja: "APAC 14市場統合オペレーションセンター" }, caption: { zh: "统一 ITSM 工单台账、RMM 补丁自动化监控与每月 vCIO 运维健康度复盘报告", en: "Unified ITSM ticketing, automated RMM endpoint patching & monthly vCIO health reviews" } },
-        { src: "./assets/oem/thinkcentre-4-desk.webp", tag: { zh: "新员工 Day-1 标准化桌面交付", "zh-tw": "新員工 Day-1 標準化桌面交付", en: "Day-1 Employee Workspace Provisioning", ja: "新入社員 Day-1 PCキッティング・設置" }, caption: { zh: "涵盖员工入职电脑装机加域、权限开通、离职秒级锁号回收与资产盘点", en: "End-to-end employee onboarding/offboarding device setup, MDM enrollment & asset ledger" } },
-        { src: "./assets/oem/svc-netops-rack.webp", tag: { zh: "每月例行驻场巡检与机房护理", "zh-tw": "每月例行駐場巡檢與機房護理", en: "Scheduled Monthly Onsite Rack Check", ja: "月次オンサイト点検・ラック保守" }, caption: { zh: "Business 及 Premium 方案标配定期工程师上门巡检、无线调优与管理层面对面对接", en: "Business & Premium plans include scheduled monthly onsite preventive maintenance visits" } }
+        { src: "./assets/oem/svc-plate-managed-it.webp", zoomable: false, tag: { zh: "博迅自营包月 IT 托管 SLA 标准规格牌", "zh-tw": "博迅自營包月 IT 託管 SLA 標準規格牌", en: "Brocent Managed IT SLA Blueprint", ja: "博迅マネージドIT運用 SLA標準仕様プレート" }, caption: { zh: "博迅自营多语种（中/英/粤/日）服务台 + 亚太及全球现场巡检 SLA 标准合约，P1 故障 15 分钟首次响应", en: "Standardized per-seat Managed IT SLA contract with 15-minute P1 response, RMM patching & vCIO governance" } }
       ]
     },
     "prepaid-token-card": {
       visualType: "service",
       slides: [
-        { src: "./assets/oem/svc-global-field.webp", tag: { zh: "全球 142 国现场工程师按需调度", "zh-tw": "全球 142 國現場工程師按需調度", en: "142-Country Field Engineer Dispatch", ja: "世界142カ国オンサイトエンジニア派遣" }, caption: { zh: "一份预付工时令牌池可跨亚太、欧洲、北美、中东 142 个国家分支办公室共享核销", en: "Single prepaid token pool shared seamlessly across offices in 142 countries" } },
-        { src: "./assets/oem/svc-token-office.webp", tag: { zh: "分支办公室桌面与会议室现场排障", "zh-tw": "分支辦公室桌面與會議室現場排障", en: "Branch Office & Boardroom Smart Hands", ja: "海外支社オフィス・会議室現地サポート" }, caption: { zh: "无需在当地雇佣全职 IT，按 0.5h（远程）/ 2h 起（上门）精准签单核销工时", en: "0.5h remote & 2h minimum onsite granularity — zero idle headcount overhead in satellite offices" } },
-        { src: "./assets/oem/poweredge-4-rack.webp", tag: { zh: "数据中心 Smart Hands 上架换盘", "zh-tw": "數據中心 Smart Hands 上架換盤", en: "Data Center Smart Hands & RMA Swap", ja: "データセンター機器交換・Smart Hands" }, caption: { zh: "支持按标准系数调派桌面 (1.0×)、网络无线 (1.2×)、服务器虚拟化 (1.35×) 与安全专家 (1.5×)", en: "Flexibly dispatch EUC (1.0x), Network (1.2x), Server (1.35x) or Security (1.5x) engineers" } },
-        { src: "./assets/oem/svc-delivery-manifest.webp", tag: { zh: "每次服务工时核销单与月度对账单", "zh-tw": "每次服務工時核銷單與月度對賬單", en: "Signed Work Order & Token Ledger", ja: "作業完了サイン票＆月次トークン残高明細" }, caption: { zh: "每次上门或远程服务均经客户现场确认后扣减，FINOS 门户实时可查剩余工时余额与有效期", en: "Every deduction requires client sign-off with real-time token balance tracking in FINOS" } }
+        { src: "./assets/oem/svc-plate-token-card.webp", zoomable: false, tag: { zh: "全球 142 国预付技术工时令牌规格牌", "zh-tw": "全球 142 國預付技術工時令牌規格牌", en: "142-Country Engineering Token Card", ja: "世界142カ国共通 技術トークン仕様プレート" }, caption: { zh: "一份预付工时池跨全球 142 国分支办公室通用核销，按 0.5h 远程 / 2h 上门及标准技术等级系数透明扣减", en: "Single prepaid engineering token pool valid across 142 countries with transparent skill multipliers" } },
+        { src: "./assets/oem/svc-delivery-manifest.webp", zoomable: true, tag: { zh: "真实交付样本：工时签收与验收清单", "zh-tw": "真實交付樣本：工時簽收與驗收清單", en: "Deliverable Sample — Signed Manifest", ja: "納品サンプル：作業完了サイン＆検収明細票" }, caption: { zh: "每次现场或远程支持均出具标准化服务签收单，经客户确认后在 FINOS 门户实时扣减并留存审计凭证", en: "Every service dispatch generates a signed acceptance manifest logged in your FINOS token ledger" } }
       ]
     },
     "m365-cis-audit": {
       visualType: "service",
       slides: [
-        { src: "./assets/oem/svc-cis-audit-report.webp", tag: { zh: "董事会级 CIS 安全基准审计报告样张", "zh-tw": "董事會級 CIS 保安基準審計報告樣張", en: "Executive CIS Benchmark Audit Report", ja: "経営層向け CISセキュリティ監査報告書サンプル" }, caption: { zh: "对标国际 CIS Microsoft 365 Benchmark v3.1 逐项输出红黄绿合规评分与风险证据截图", en: "85+ CIS Microsoft 365 Benchmark v3.1 controls scored with anonymized tenant evidence" } },
-        { src: "./assets/oem/sw-entra-sso.webp", tag: { zh: "Entra ID 条件访问与 MFA 盲区核查", "zh-tw": "Entra ID 條件存取與 MFA 盲區核查", en: "Entra ID MFA & Conditional Access Audit", ja: "Entra ID 多要素認証・条件付きアクセス点検" }, caption: { zh: "全面揪出未强制 MFA 高危账号、过度管理员特权、旧版认证协议与异常海外登录痕迹", en: "Uncovers legacy authentication bypasses, MFA gaps, over-privileged admins & risky sign-ins" } },
-        { src: "./assets/oem/sw-m365-arch.webp", tag: { zh: "Exchange 隐藏转发规则与防钓鱼基线", "zh-tw": "Exchange 隱藏轉寄規則與防釣魚基線", en: "Exchange Inbox Rules & DMARC Check", ja: "不正メール自動転送ルール・SPF/DKIM/DMARC診断" }, caption: { zh: "深度扫描 BEC 商业邮件诈骗最常利用的隐藏收件箱转发规则及 SPF / DKIM / DMARC 缺陷", en: "Detects BEC attacker-planted hidden inbox forwarding rules and SPF/DKIM/DMARC misconfigurations" } },
-        { src: "./assets/oem/sw-sharepoint-backup.webp", tag: { zh: "SharePoint / OneDrive 匿名外链越权排查", "zh-tw": "SharePoint / OneDrive 匿名外鏈排查", en: "SharePoint External Sharing & AI Audit", ja: "SharePoint外部共有リンク・Copilot権限監査" }, caption: { zh: "盘点全租户匿名任何人可访问外链与敏感财务人事文档越权暴露，防止内部 AI 误检索泄密", en: "Audits anonymous 'Anyone' sharing links and overshared SharePoint sites prior to Copilot rollout" } }
+        { src: "./assets/oem/svc-plate-cis-audit.webp", zoomable: false, tag: { zh: "M365 CIS 安全基准审计服务规格牌", "zh-tw": "M365 CIS 保安基準審計服務規格牌", en: "CIS M365 Audit Service Blueprint", ja: "M365 CISセキュリティ監査 仕様プレート" }, caption: { zh: "全程只读权限非侵入式核查 85+ 项 CIS Microsoft 365 v3.1 安全基线，5–7 工作日输出董事会级双语加固路线图", en: "Non-intrusive read-only assessment of 85+ CIS v3.1 controls delivered within 5–7 business days" } },
+        { src: "./assets/oem/svc-cis-audit-report.webp", zoomable: true, tag: { zh: "真实交付样本：CIS 安全审计报告样张", "zh-tw": "真實交付樣本：CIS 保安審計報告樣張", en: "Deliverable Sample — CIS Audit Report", ja: "納品サンプル：CISセキュリティ監査報告書" }, caption: { zh: "可点击右上角高清放大检视：真实脱敏《Microsoft 365 CIS 安全审计报告》封面与合规评分体系样张", en: "Click Zoom to inspect the authentic redacted Brocent CIS Microsoft 365 Security Audit Report cover" } }
       ]
     },
     "penetration-testing": {
       visualType: "service",
       slides: [
-        { src: "./assets/oem/svc-ir-secops.webp", tag: { zh: "OSCP/CREST 方法论人工深度渗透", "zh-tw": "OSCP/CREST 方法論人工深度滲透", en: "Manual OSCP/CREST Penetration Testing", ja: "OSCP/CREST準拠 手動ペネトレーションテスト" }, caption: { zh: "资深红队顾问人工构造业务逻辑绕过与权限提升链条验证（绝非廉价自动化漏扫器拼凑报告）", en: "Senior consultants manually validate business-logic flaws, IDOR & privilege escalation chains" } },
-        { src: "./assets/oem/svc-cis-audit-report.webp", tag: { zh: "高管摘要 + CVSS 漏洞复现与修复代码建议", "zh-tw": "高管摘要 + CVSS 漏洞復現與修復建議", en: "CVSS Technical Report & Re-Test Letter", ja: "CVSS技術報告書＆修正後再診断証明書" }, caption: { zh: "交付双语《高管风险摘要》+《研发级复现步骤与修复指南》，包含 1 次免费复测并签发结项证明", en: "Includes bilingual executive attestation letter, developer PoC remediation guide & 1 free re-test" } },
-        { src: "./assets/oem/sw-vpn-ztna.webp", tag: { zh: "外网 Web / API / 云边界全面攻击面收敛", "zh-tw": "外網 Web / API / 雲邊界攻擊面收斂", en: "Web App, REST/GraphQL API & Perimeter", ja: "Webアプリ・API・外部公開ゲートウェイ診断" }, caption: { zh: "覆盖 OWASP Top 10、API 越权访问、云对象存储桶暴露及 VPN/防火墙边界高危端口", en: "Covers OWASP Top 10, API broken object-level authorization, cloud buckets & VPN gateways" } },
-        { src: "./assets/oem/sw-phish-training.webp", tag: { zh: "严格双向 NDA 与生产业务零停机窗口控制", "zh-tw": "嚴格雙向 NDA 與生產業務零停機控制", en: "Mutual NDA & Safe Rules of Engagement", ja: "双方向NDA締結・本番無停止テスト統制" }, caption: { zh: "测试前签署《双向保密与只读/测试授权协议 ROE》，避开拒绝服务载荷，确保线上业务平稳运行", en: "Governed by strict Rules of Engagement (ROE) & mutual NDA with non-destructive validation" } }
+        { src: "./assets/oem/svc-plate-pentest.webp", zoomable: false, tag: { zh: "OSCP/CREST 人工渗透测试服务规格牌", "zh-tw": "OSCP/CREST 人工滲透測試服務規格牌", en: "Manual Penetration Test Blueprint", ja: "OSCP/CREST準拠 手動ペネトレーション仕様" }, caption: { zh: "资深安全顾问 100% 人工深度构造业务逻辑与越权漏洞验证，签署双向 NDA 与零停机 ROE，包含 1 次免费复测", en: "100% manual OSCP/CREST exploitation governed by mutual NDA & non-disruptive ROE, including 1 free re-test" } },
+        { src: "./assets/oem/svc-cis-audit-report.webp", zoomable: true, tag: { zh: "真实交付样本：安全评估报告装帧样张", "zh-tw": "真實交付樣本：安全評估報告裝幀樣張", en: "Deliverable Sample — Executive Report", ja: "納品サンプル：経営層・開発者向け診断報告書" }, caption: { zh: "交付物包含面向管理层与外部审计的《安全评估结项证明》及面向研发团队的《CVSS 复现步骤与修复代码指南》", en: "Includes bilingual executive attestation letter and developer-level CVSS PoC remediation guide" } }
       ]
     },
     "network-server-ops": {
       visualType: "service",
       slides: [
-        { src: "./assets/oem/svc-netops-rack.webp", tag: { zh: "企业核心交换机、防火墙与服务器纳管", "zh-tw": "企業核心交換機、防火牆與伺服器納管", en: "24×7 Firewall, Switch & Server NOC", ja: "24時間NW機器・サーバー統合監視" }, caption: { zh: "按实际设备台数透明包月纳管：7×24 SNMP/Syslog 实时监控、链路中断秒级告警与远程排障", en: "Transparent per-device monthly operations: 24x7 SNMP/syslog alerting, VPN & VLAN changes" } },
-        { src: "./assets/oem/svc-netops-cabling.webp", tag: { zh: "配置每日自动备份与高危固件安全升级", "zh-tw": "設定每日自動備份與高危韌體安全升級", en: "Automated Config Backup & CVE Patching", ja: "設定自動バックアップ＆脆弱性ファーム更新" }, caption: { zh: "建立网络设备黄金配置版本库，遇到 FortiOS / Cisco / VMware 高危 CVE 漏洞按变更窗口稳妥升级", en: "Automated nightly configuration backups and scheduled maintenance-window firmware patching" } },
-        { src: "./assets/oem/apc-ups-3-runtime.webp", tag: { zh: "机房动环、UPS 电池寿命与存储阵列巡检", "zh-tw": "機房動環、UPS 電池壽命與儲存巡檢", en: "UPS Health, RAID & Backup Verification", ja: "UPSバッテリー・RAID・バックアップ死活監視" }, caption: { zh: "主动监控硬盘 SMART 坏道预警与 UPS 电池老化，在硬件宕机前协同原厂 RMA 备件先行更换", en: "Proactive RAID SMART & UPS battery degradation alerts with hands-free OEM RMA coordination" } },
-        { src: "./assets/oem/svc-wifi-heatmap.webp", tag: { zh: "企业无线 Wi-Fi 漫游与射频干扰持续调优", "zh-tw": "企業無線 Wi-Fi 漫遊與射頻干擾調優", en: "Enterprise Wi-Fi RF & Roaming Tuning", ja: "法人Wi-Fi電波干渉・ローミング継続最適化" }, caption: { zh: "针对高密会议室掉线与卡顿，提供信道功率调优及 Ekahau 热力图级诊断支撑", en: "Continuous 5GHz/6GHz channel width, transmit power & roaming optimization for dense offices" } }
+        { src: "./assets/oem/svc-plate-netops.webp", zoomable: false, tag: { zh: "7×24 网络与服务器 NOC 纳管规格牌", "zh-tw": "7×24 網絡與伺服器 NOC 納管規格牌", en: "24×7 Network & Server NOC Blueprint", ja: "24時間NW・サーバー監視運用 仕様プレート" }, caption: { zh: "按实际设备台数透明包月纳管：涵盖 7×24 SNMP/Syslog 告警响应、配置每日自动备份与高危 CVE 固件窗口升级", en: "Predictable per-device monthly NOC operations: 24x7 alerting, nightly config backups & CVE firmware patching" } },
+        { src: "./assets/oem/svc-netops-cabling.webp", zoomable: true, tag: { zh: "工程交付标准：双标签规范核心交换机柜", "zh-tw": "工程交付標準：雙標籤規範核心交換機櫃", en: "Engineering Standard — Core Switch Rack", ja: "施工品質基準：コアスイッチ標準整線ラック" }, caption: { zh: "博迅网络工程团队标准化机柜理线与端口双标签台账规范，确保后期远程与现场排障零误拔", en: "Brocent standardized core switch cable dressing and dual-end port labeling for error-free maintenance" } }
       ]
     },
     "office-turnkey-setup": {
       visualType: "service",
       slides: [
-        { src: "./assets/oem/svc-turnkey-rack.webp", tag: { zh: "标准机房机柜理线与配线架打标实拍", "zh-tw": "標準機房機櫃理線與配線架打標實拍", en: "Turnkey Server Rack & Structured Cabling", ja: "新オフィス弱電配線・サーバラック構築実績" }, caption: { zh: "从毛坯房与装修总包弱电图纸交底，到六类/光纤综合布线、机柜组装与 Fluke 逐点导通认证", en: "End-to-end IT fit-out from MEP contractor blueprint review to Cat6A cabling & Fluke testing" } },
-        { src: "./assets/oem/svc-turnkey-blueprint.webp", tag: { zh: "装修施工期弱电深化图纸与隐蔽工程督导", "zh-tw": "裝修施工期弱電深化圖紙與工程督導", en: "MEP IT Blueprint & Greenfield Site QA", ja: "内装設計段階からの弱電図面・現地施工監理" }, caption: { zh: "输出工位地插/墙插点位图、机房冷量/独立配电要求与门禁监控点位图，避免装修返工", en: "Delivers floorbox port schedules, server room BTU/power specs & access-control layouts" } },
-        { src: "./assets/oem/svc-wifi-heatmap.webp", tag: { zh: "Ekahau 无线 Wi-Fi 预测热力图与吸顶部署", "zh-tw": "Ekahau 無線 Wi-Fi 預測熱力圖與部署", en: "Ekahau Predictive RF Wi-Fi Design", ja: "Ekahau Wi-Fi電波ヒートマップ設計＆AP設置" }, caption: { zh: "基于 CAD 平面图与隔墙材质建模生成 5GHz/6GHz 信号覆盖热力图，消除董事会与玻璃房盲区", en: "CAD wall-attenuation modeling ensures seamless -65 dBm roaming across boardrooms & open desks" } },
-        { src: "./assets/oem/svc-delivery-manifest.webp", tag: { zh: "竣工文档包与 S/N 设备资产移交报告", "zh-tw": "竣工文檔包與 S/N 設備資產移交報告", en: "As-Built Topology & S/N Handover Pack", ja: "竣工図書・ポート対応表・S/N資産引渡レポート" }, caption: { zh: "移交全套竣工文档（网络拓扑图、IP/VLAN 规划表、配线架端口对照表、Fluke 报告及 Day-1 护航）", en: "Complete as-built documentation binder: VLAN/IP table, patch-panel matrix & Day-1 onsite support" } }
+        { src: "./assets/oem/svc-plate-turnkey.webp", zoomable: false, tag: { zh: "新办公室弱电总包与无线勘测规格牌", "zh-tw": "新辦公室弱電總包與無線勘測規格牌", en: "Turnkey Office IT & Cabling Blueprint", ja: "新オフィス弱電構築・Wi-Fi設計 仕様プレート" }, caption: { zh: "从装修图纸弱电交底、六类/超六类综合布线、42U 机房机柜建设到 Ekahau 无线热力图调优的一站式交钥匙工程", en: "End-to-end office IT fit-out: MEP blueprint review, Cat6A cabling, MDF rack build & Ekahau Wi-Fi survey" } },
+        { src: "./assets/oem/svc-wifi-heatmap.webp", zoomable: true, tag: { zh: "真实交付样本：Ekahau 无线覆盖热力图", "zh-tw": "真實交付樣本：Ekahau 無線覆蓋熱力圖", en: "Deliverable Sample — Ekahau RF Heatmap", ja: "納品サンプル：Ekahau 5GHz/6GHz 電波ヒートマップ" }, caption: { zh: "可点击高清放大检视：基于办公室 CAD 墙体衰减建模输出的 5GHz/6GHz 信号强度与漫游覆盖热力图报告样页", en: "Click Zoom to inspect the authentic Ekahau 5GHz/6GHz predictive RF coverage heatmap deliverable sample" } },
+        { src: "./assets/oem/svc-turnkey-rack.webp", zoomable: true, tag: { zh: "工程交付标准：配线架端接与理线工艺", "zh-tw": "工程交付標準：配線架端接與理線工藝", en: "Deliverable Standard — Patch Panel Build", ja: "施工品質基準：パッチパネル成端・Fluke認証" }, caption: { zh: "所有信息点均执行配线架规范端接与 Fluke Networks 逐点导通测试，随竣工包移交完整点位对照表", en: "Every Cat6A drop is terminated to structured patch panels and certified with Fluke test reports" } }
       ]
     },
     "office-relocation-itad": {
       visualType: "service",
       slides: [
-        { src: "./assets/oem/svc-itad-cert.webp", tag: { zh: "NIST 800-88 数据销毁证书真实脱敏样张", "zh-tw": "NIST 800-88 數據銷毀證書脫敏樣張", en: "NIST 800-88 Data Destruction Certificate", ja: "NIST 800-88準拠 データ消去・物理破壊証明書" }, caption: { zh: "每一块退役硬盘均记录唯一 S/N 序列号并出具可应付 ISO 27001 / SOX 审计的官方数据销毁证明", en: "Serialized per-drive NIST 800-88 sanitization / physical shredding certificate for audit compliance" } },
-        { src: "./assets/oem/svc-warehouse-shelves.webp", tag: { zh: "防震防静电专业打包与跨城机房搬迁", "zh-tw": "防震防靜電專業打包與跨城機房搬遷", en: "Weekend Zero-Downtime IT Relocation", ja: "週末ゼロダウンタイムIT機器梱包・移設" }, caption: { zh: "利用周末非工作时间窗口完成停机拆线打标、服务器防震木箱运输、新址重新上架与周一早护航", en: "Executed over weekend cutover windows: port-mapped disconnection, anti-static crating & Monday standby" } },
-        { src: "./assets/oem/parts-4-wms.webp", tag: { zh: "退役 IT 资产扫码清点与残值评估回购", "zh-tw": "退役 IT 資產掃碼清點與殘值評估回購", en: "Serialized Asset Audit & Value Recovery", ja: "退役IT資産シリアル棚卸し・残価買取相殺" }, caption: { zh: "现场逐台扫描笔记本、服务器与显示器资产编码，支持环保合规回收及高残值设备折价抵扣新购款", en: "Onsite barcode inventory audit with certified e-waste recycling and residual value credit offset" } },
-        { src: "./assets/oem/thinkcentre-4-desk.webp", tag: { zh: "新办公室工位复原与全员开机联调验证", "zh-tw": "新辦公室工位復原與全員開機聯調驗證", en: "New Office Desk Re-Commissioning", ja: "移転先デスク復元・全端末ネットワーク疎通確認" }, caption: { zh: "按工位号精准还原员工电脑、双屏支架与扩展坞，逐席验证内网、打印机与 Wi-Fi 连通性", en: "Seat-numbered desk reassembly and 100% power-on LAN/Wi-Fi/printer verification before Monday 9 AM" } }
+        { src: "./assets/oem/svc-plate-itad.webp", zoomable: false, tag: { zh: "全球统采暂存、机房搬迁与 ITAD 规格牌", "zh-tw": "全球統採暫存、機房搬遷與 ITAD 規格牌", en: "Global Staging, Relocation & ITAD Plate", ja: "グローバル保管・移設・ITADデータ消去 仕様" }, caption: { zh: "涵盖跨国员工电脑预装暂存直发、周末零停机机房搬迁，以及符合 NIST 800-88 标准的退役硬盘物理销毁", en: "Regional hub buffer staging, weekend zero-downtime server relocation & certified NIST 800-88 ITAD" } },
+        { src: "./assets/oem/svc-itad-cert.webp", zoomable: true, tag: { zh: "真实交付样本：NIST 数据销毁官方证书", "zh-tw": "真實交付樣本：NIST 數據銷毀官方證書", en: "Deliverable Sample — Destruction Cert", ja: "納品サンプル：データ消去・物理破壊証明書" }, caption: { zh: "可点击高清放大检视：每一块退役硬盘均登记唯一 S/N 序列号并签发满足 ISO 27001 / SOX 审计的数据销毁证明", en: "Click Zoom to inspect the authentic redacted Certificate of Data Destruction with per-drive S/N logging" } },
+        { src: "./assets/oem/svc-delivery-manifest.webp", zoomable: true, tag: { zh: "真实交付样本：S/N 设备出库与验收单", "zh-tw": "真實交付樣本：S/N 設備出庫與驗收單", en: "Deliverable Sample — S/N Asset Manifest", ja: "納品サンプル：S/Nシリアル資産引渡・検収票" }, caption: { zh: "可点击高清放大检视：统采出库与搬迁复原逐台核验原厂 S/N 序列号与实物照片，交付标准化签收报告", en: "Click Zoom to inspect the serialized hardware delivery & photographic acceptance report sample" } }
       ]
     }
   };
 
   /* =========================================================================
-     3. BENCHMARK DELISTED (EOS) & RENEWAL-ONLY CATALOG ITEMS
-     Injected into BROCENT_MALL_V3.products so buyers can filter, inspect, and
-     experience real Merchant On-Shelf / Off-Shelf / Renewal-Only governance!
+     3. BENCHMARK DELISTED (EOS), RENEWAL-ONLY & 3RD-PARTY OEM CARE CATALOG ITEMS
      ========================================================================= */
   var LIFECYCLE_BENCHMARK_PRODUCTS = [
+    {
+      id: "oem-prosupport-forticare",
+      cat: "server-power",
+      brand: "Dell",
+      delivery: "cloud",
+      route: "/pricing/hardware",
+      visual: "oem-care",
+      listingStatus: "on_sale",
+      billingKind: "license_annual",
+      validUntil: "2027-03-31",
+      effectiveFrom: "2026-10-01",
+      pricebookRef: "FINOS #OEM-CARE-2026",
+      title: {
+        zh: "第三方原厂维保与续保服务包 (Dell ProSupport 4h · FortiCare UTP · Cisco Smart Net)",
+        "zh-tw": "第三方原廠維保與續保服務包 (Dell ProSupport 4h · FortiCare UTP · Cisco Smart Net)",
+        en: "Authorized OEM Support & Care Packs (Dell ProSupport 4h · FortiCare · Smart Net)",
+        ja: "メーカー公式保守・延長保証パック (Dell ProSupport 4h · FortiCare · Smart Net)"
+      },
+      oneLiner: {
+        zh: "按存量服务器/防火墙 S/N 序列号一键续订原厂 7×24×4h 关键业务备件上门维保或跨品牌第三方维保（TPM）",
+        "zh-tw": "按存量伺服器/防火牆 S/N 序列號續訂原廠 7×24×4h 備件上門保養或跨品牌第三方維保（TPM）",
+        en: "Bind official OEM 24x7x4hr onsite mission-critical warranty or multi-vendor TPM directly to existing hardware S/Ns",
+        ja: "既存サーバー・NW機器のS/Nに紐づくメーカー公式24時間4時間オンサイト保守・延長保証契約"
+      },
+      tags: { zh: ["第三方原厂服务", "7×24×4h备件"], "zh-tw": ["第三方原廠服務", "7×24×4h備件"], en: ["3rd-Party OEM Care", "24×7×4h SLA"], ja: ["メーカー公式保守", "24×7×4h SLA"] },
+      unitLabel: { zh: "台/年", "zh-tw": "台/年", en: "device/yr", ja: "台/年" },
+      defaultQty: 2,
+      variants: [
+        { id: "forticare-utp-1y", label: { zh: "Fortinet FortiCare + FortiGuard UTP 年度续保 (60F/80F)", "zh-tw": "FortiCare + FortiGuard UTP 年度續保", en: "FortiCare 24×7 + UTP Renewal (1Yr)", ja: "FortiCare 24×7 + UTP 更新 (1年)" }, sku: "FC-10-0060F-950-02-12", usd: 395, default: true },
+        { id: "dell-prosupport-4h", label: { zh: "Dell ProSupport Mission Critical 7×24×4h 服务器年度延保", "zh-tw": "Dell ProSupport 7×24×4h 伺服器延保", en: "Dell ProSupport 24×7×4hr Server Care (1Yr)", ja: "Dell ProSupport 24×7×4h サーバー保守 (1年)" }, sku: "DL-PS4H-1U-1YR", usd: 680 },
+        { id: "cisco-smartnet-8x5", label: { zh: "Cisco Smart Net Total Care 8×5×NBD 交换机原厂维保", "zh-tw": "Cisco Smart Net 8×5×NBD 原廠維保", en: "Cisco Smart Net Total Care 8×5×NBD (1Yr)", ja: "Cisco Smart Net 8×5×NBD 公式保守 (1年)" }, sku: "CON-SNT-C1300-24P", usd: 210 }
+      ],
+      highlights: {
+        zh: ["原厂官方电子维保合约号（Service Contract ID）直绑贵司设备 S/N / Service Tag，原厂官网实时可查到期日", "支持将多批不同月份采购的防火墙/服务器按统一截止日对齐续保（Co-Terming），告别碎片化漏续断保风险", "对于已过原厂 EOSL 停保年限的核心旧服务器，可无缝切换博迅多品牌第三方备件库 4h 上门维保（TPM）"],
+        "zh-tw": ["原廠官方電子合約號直綁設備 S/N，原廠官網實時可查", "支援多台不同到期日設備按統一財年截止日對齊續保（Co-Terming）"],
+        en: ["Official OEM electronic contract ID registered directly against your hardware S/N or Service Tag", "Supports fleet-wide co-terming to align scattered hardware warranty expirations to a single annual date"],
+        ja: ["メーカー公式サポート契約IDを機器シリアル番号へ直接登録（メーカーポータルで確認可能）", "複数機器の保守満了日を単一日に揃えるコターム（期間調整）更新に対応"]
+      },
+      faq: {
+        q: { zh: "购买第三方原厂维保需要寄送设备吗？", "zh-tw": "購買第三方原廠維保需要寄送設備嗎？", en: "How is an OEM Care Pack delivered and activated?", ja: "メーカー保守パックの納品・有効化方法は？" },
+        a: { zh: "无需寄送任何硬件。下单或结算时备注设备原厂序列号（S/N 或 Dell Service Tag），1–3 工作日内由原厂签发电子维保授权书并自动顺延官网保修期。", "zh-tw": "無需寄送硬件，備註設備 S/N 後 1–3 工作日內直綁原廠系統生效。", en: "100% electronic activation — provide your hardware S/N or Service Tag at checkout and official OEM entitlement activates within 1–3 business days.", ja: "機器の送付は不要です。シリアル番号をご指定いただくだけで1〜3営業日以内にメーカー保守契約が電子登録されます。" }
+      }
+    },
     {
       id: "fortinet-fortigate-60e-eos",
       cat: "network-nas",
@@ -814,23 +885,25 @@
   }
 
   /* =========================================================================
-     7. UNIFIED VISUAL RENDERERS FOR CARDS & MULTI-ANGLE PDP GALLERIES
-     Guarantees 100% consistent visual framing across Hardware, Software & Services!
+     7. V9 UNIFIED 4-CATEGORY VISUAL RENDERERS (100% WYSIWYG IMAGE PARITY)
+     Card == PDP Stage == Thumbnail == Lightbox (Zero HTML-inside-Lightbox bugs!)
      ========================================================================= */
   function getGalleryDefinition(product, lang) {
     var l = lang || "zh";
     var reg = PRODUCT_GALLERIES[product.id];
     var bmeta = BRAND_META[product.brand] || BRAND_META.Brocent;
+    var primarySku = (product.variants && product.variants[0]) ? product.variants[0].sku : product.id.toUpperCase();
 
-    if (reg && (reg.visualType === "hardware" || reg.visualType === "service") && reg.slides) {
+    if (reg && reg.slides && reg.slides.length) {
       return {
         visualType: reg.visualType,
-        modelCode: reg.modelCode || (product.variants && product.variants[0] ? product.variants[0].sku : product.id.toUpperCase()),
+        modelCode: reg.modelCode || primarySku,
         brandMeta: bmeta,
         slides: reg.slides.map(function (s, idx) {
           return {
             idx: idx,
             kind: "image",
+            zoomable: s.zoomable !== false,
             src: s.src,
             tag: typeof s.tag === "string" ? s.tag : (s.tag[l] || s.tag.zh || s.tag.en),
             caption: typeof s.caption === "string" ? s.caption : (s.caption[l] || s.caption.zh || s.caption.en)
@@ -839,9 +912,7 @@
       };
     }
 
-    /* Type S — Standardized Commercial Software & Cloud SaaS 4-Slide Visual System */
-    var shots = (reg && reg.consoleShots) ? reg.consoleShots : ["./assets/oem/sw-m365-arch.webp", "./assets/oem/sw-entra-sso.webp"];
-    var primarySku = (product.variants && product.variants[0]) ? product.variants[0].sku : product.id.toUpperCase();
+    /* Fallback for any future dynamically-added software SKU */
     return {
       visualType: "software",
       modelCode: primarySku,
@@ -849,40 +920,20 @@
       slides: [
         {
           idx: 0,
-          kind: "software_hero",
-          src: shots[0],
-          tag: { zh: "官方正版授权与控制台主视图", "zh-tw": "官方正版授權與控制台主視圖", en: "Official License & Console View", ja: "公式ライセンス＆管理画面外観" }[l],
+          kind: "image",
+          zoomable: false,
+          src: "./assets/oem/sw-card-collab-remote.webp",
+          tag: { zh: "官方商业数字授权立牌", "zh-tw": "官方商業數字授權立牌", en: "Official Digital License", ja: "公式デジタルライセンス" }[l] || "Official Digital License",
           caption: { zh: product.brand + " 官方商业授权 (" + bmeta.partnerTier + ") · 1–4h 直发贵司独立租户", en: product.brand + " commercial license (" + bmeta.partnerTier + ") · 1–4h direct tenant provisioning" }[l] || product.brand
-        },
-        {
-          idx: 1,
-          kind: "image",
-          src: shots[0],
-          tag: { zh: "原厂管理后台策略界面", "zh-tw": "原廠管理後台策略介面", en: "Admin Console & Policy UI", ja: "管理コンソール・ポリシー画面" }[l],
-          caption: { zh: "企业管理员在原厂官方云控制台拥有 100% Global Admin 权限与完整审计日志", en: "100% client Global Admin ownership in the official OEM cloud management console" }[l] || ""
-        },
-        {
-          idx: 2,
-          kind: "image",
-          src: shots[1] || shots[0],
-          tag: { zh: "安全合规与跨终端治理视图", "zh-tw": "安全合規與跨終端治理視圖", en: "Security & Multi-Device Governance", ja: "セキュリティ統制・マルチ端末管理" }[l],
-          caption: { zh: "支持平台：" + bmeta.platforms + " · 支持中途按日折算增席 (Co-Terming)", en: "Supported platforms: " + bmeta.platforms + " · Mid-term pro-rata seat expansion" }[l] || ""
-        },
-        {
-          idx: 3,
-          kind: "tenant_topology",
-          src: shots[0],
-          tag: { zh: "原厂直发与 11 国合规开票拓扑", "zh-tw": "原廠直發與 11 國合規開票拓撲", en: "Direct Provisioning & Tax Topology", ja: "テナント直接発行＆11法人請求フロー" }[l],
-          caption: { zh: "原厂 CSP/云接口直发客户自有租户 + 博迅全球 11 家法人出具本币可抵扣法定税票", en: "Direct OEM cloud provisioning paired with local statutory tax invoicing across 11 Brocent entities" }[l] || ""
         }
       ]
     };
   }
 
   /**
-   * Renders the standardized 4:3 Studio Card Header on the Storefront Hub
-   * (Hardware = pure normalized OEM studio photo; Service = verified Brocent field/report photo;
-   * Software = Standardized OEM Brand Header + Authentic Admin Console Window preview!)
+   * Renders the standardized 1200x900 (4:3) Studio Card Header on the Storefront Hub.
+   * Every category (Hardware / 3rd-Party Software / 3rd-Party OEM Care / Brocent SLA Service)
+   * renders a pure #F5F5F7 studio-proportioned 1200x900 WebP asset with object-contain!
    */
   function renderUnifiedCardVisualHtml(product, lang) {
     var l = lang || "zh";
@@ -900,109 +951,48 @@
         '</span>' +
       '</div>';
 
-    var angleCountBadge = g.visualType === "hardware"
-      ? '<span class="absolute bottom-2.5 left-2.5 z-10 px-2 py-0.5 rounded-full bg-black/65 text-white font-mono text-[10px] font-medium backdrop-blur-sm">' + g.slides.length + (l === "en" ? " Angles" : " 角度真机图") + '</span>'
-      : "";
-
-    var varCountBadge = (product.variants && product.variants.length > 1)
-      ? '<span class="absolute bottom-2.5 right-2.5 z-10 px-2 py-0.5 rounded-full bg-white/90 dark:bg-black/70 border border-black/[0.07] dark:border-white/[0.12] text-[10px] font-medium text-[#6e6e73] dark:text-[#d2d2d7]">' + product.variants.length + (l === "en" ? " SKUs" : " 款规格") + '</span>'
-      : "";
-
-    if (g.visualType === "software") {
-      var bm = g.brandMeta;
-      var logoHtml = bm.logo
-        ? '<img src="' + bm.logo + '" alt="' + product.brand + '" class="h-5 w-auto max-w-[92px] object-contain" loading="lazy" />'
-        : '<span class="px-2 py-0.5 rounded bg-[#1d1d1f] text-white font-mono text-[11px] font-bold">' + (bm.monogram || product.brand.slice(0, 3).toUpperCase()) + '</span>';
-
-      return (
-        '<div class="relative aspect-[4/3] w-full overflow-hidden rounded-t-[19px] bg-[#f5f5f7] dark:bg-[#1c1c1e] border-b border-black/[0.05] dark:border-white/[0.07] ' + (isOff ? 'grayscale opacity-75' : '') + '">' +
-          topBadges + varCountBadge +
-          '<div class="w-full h-full pt-10 px-3.5 pb-3 flex flex-col justify-between">' +
-            '<div class="bg-white dark:bg-[#242426] rounded-xl border border-black/[0.07] dark:border-white/[0.1] px-3 py-2 flex items-center justify-between gap-2 shadow-[0_2px_8px_rgba(0,0,0,0.03)]">' +
-              '<div class="flex items-center gap-2 min-w-0">' + logoHtml + '</div>' +
-              '<span class="font-mono text-[9px] font-semibold uppercase tracking-wider text-[#0071e3] dark:text-[#2997ff] truncate">' + bm.partnerTier.split(" ").slice(0, 3).join(" ") + '</span>' +
-            '</div>' +
-            '<div class="mt-2 flex-1 rounded-xl overflow-hidden border border-black/[0.08] dark:border-white/[0.1] bg-white dark:bg-black shadow-[0_4px_14px_rgba(0,0,0,0.05)]">' +
-              '<img src="' + g.slides[0].src + '" alt="' + product.brand + ' Console" class="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500" loading="lazy" />' +
-            '</div>' +
-          '</div>' +
-        '</div>'
-      );
+    var typePillText = "";
+    if (g.visualType === "hardware") {
+      typePillText = g.slides.length + (l === "en" ? " Studio Angles" : " 角度真机图");
+    } else if (g.visualType === "software") {
+      typePillText = l === "en" ? "Digital License" : (l === "ja" ? "デジタルライセンス" : "官方数字授权");
+    } else if (g.visualType === "oem_service") {
+      typePillText = l === "en" ? "OEM Care Pack" : (l === "ja" ? "メーカー公式保守" : "第三方原厂维保");
+    } else {
+      typePillText = g.slides.length > 1
+        ? (l === "en" ? "Brocent SLA + Sample" : "博迅 SLA · 含交付样张")
+        : (l === "en" ? "Brocent Direct SLA" : "博迅自营 SLA");
     }
 
-    /* Hardware (Type H) & Brocent Field/Deliverable Service (Type B) */
-    var fitCls = g.visualType === "hardware" ? "object-contain" : "object-cover";
+    var bottomLeftBadge =
+      '<span class="absolute bottom-2.5 left-2.5 z-10 px-2 py-0.5 rounded-full bg-black/65 text-white font-mono text-[10px] font-medium backdrop-blur-sm pointer-events-none">' +
+        typePillText +
+      '</span>';
+
+    var varCountBadge = (product.variants && product.variants.length > 1)
+      ? '<span class="absolute bottom-2.5 right-2.5 z-10 px-2 py-0.5 rounded-full bg-white/90 dark:bg-black/70 border border-black/[0.07] dark:border-white/[0.12] text-[10px] font-medium text-[#6e6e73] dark:text-[#d2d2d7] pointer-events-none">' + product.variants.length + (l === "en" ? " SKUs" : " 款规格") + '</span>'
+      : "";
+
     return (
       '<div class="relative aspect-[4/3] w-full overflow-hidden rounded-t-[19px] bg-[#f5f5f7] dark:bg-[#1c1c1e] border-b border-black/[0.05] dark:border-white/[0.07] ' + (isOff ? 'grayscale opacity-70' : '') + '">' +
-        topBadges + angleCountBadge + varCountBadge +
-        '<img src="' + g.slides[0].src + '" alt="' + (product.title[l] || product.title.en) + '" class="w-full h-full ' + fitCls + ' group-hover:scale-[1.03] transition-transform duration-500" loading="lazy" />' +
+        topBadges + bottomLeftBadge + varCountBadge +
+        '<img src="' + g.slides[0].src + '" alt="' + (product.title[l] || product.title.en) + '" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" loading="lazy" />' +
       '</div>'
     );
   }
 
   /**
-   * Renders the active PDP Gallery Stage slide (Hardware Multi-Angle / Software Official Lockup + Console / Service Field Evidence)
+   * Renders the active PDP Gallery Stage slide (100% pure 1200x900 studio WebP image)
    */
   function renderPdpGallerySlideHtml(product, slideIdx, countryObj, lang) {
     var l = lang || "zh";
     var g = getGalleryDefinition(product, l);
     var slide = g.slides[slideIdx] || g.slides[0];
-    var bm = g.brandMeta;
     var st = getListingStatus(product, product.variants ? product.variants[0] : null);
 
-    if (slide.kind === "software_hero") {
-      var logoNode = bm.logo
-        ? '<img src="' + bm.logo + '" alt="' + product.brand + '" class="h-7 w-auto max-w-[140px] object-contain" />'
-        : '<span class="px-2.5 py-1 rounded-lg bg-[#1d1d1f] text-white font-mono text-xs font-bold">' + (bm.monogram || product.brand) + '</span>';
-
-      return (
-        '<div class="w-full h-full bg-[#f5f5f7] dark:bg-[#1c1c1e] p-5 sm:p-6 flex flex-col justify-between gap-3">' +
-          '<div class="bg-white dark:bg-[#242426] rounded-2xl border border-black/[0.07] dark:border-white/[0.1] px-4 py-3 flex items-center justify-between gap-3 shadow-xs">' +
-            '<div class="flex items-center gap-3 min-w-0">' + logoNode + '</div>' +
-            '<div class="text-right">' +
-              '<div class="font-mono text-[10px] font-semibold text-[#0071e3] dark:text-[#2997ff]">' + bm.partnerTier + '</div>' +
-              '<div class="text-[10px] text-[#6e6e73] dark:text-[#a1a1a6]">' + bm.platforms + '</div>' +
-            '</div>' +
-          '</div>' +
-          '<div class="flex-1 rounded-2xl overflow-hidden border border-black/[0.08] dark:border-white/[0.12] bg-white dark:bg-black shadow-md relative">' +
-            '<img src="' + slide.src + '" alt="' + slide.tag + '" class="w-full h-full object-cover object-top" />' +
-          '</div>' +
-        '</div>'
-      );
-    }
-
-    if (slide.kind === "tenant_topology") {
-      var cname = countryObj && countryObj.name ? (countryObj.name[l] || countryObj.name.zh) : "HK";
-      var cur = (countryObj && countryObj.currency) || "HKD";
-      return (
-        '<div class="w-full h-full bg-[#f5f5f7] dark:bg-[#1c1c1e] p-5 sm:p-7 flex flex-col justify-between text-xs">' +
-          '<div class="flex items-center justify-between border-b border-black/[0.08] dark:border-white/[0.1] pb-3">' +
-            '<span class="font-semibold text-[#1d1d1f] dark:text-white">' + product.brand + ' — 原厂云端直发与 11 法人税务结算链路</span>' +
-            '<span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-[#0071e3]/10 text-[#0071e3] dark:text-[#2997ff]">1–4h SLA</span>' +
-          '</div>' +
-          '<div class="grid grid-cols-1 gap-2.5 my-auto py-2">' +
-            '<div class="p-3 rounded-xl bg-white dark:bg-[#242426] border border-black/[0.07] dark:border-white/[0.1] flex items-center justify-between">' +
-              '<div><div class="font-mono text-[10px] text-[#6e6e73]">STEP 01 · OEM CLOUD</div><div class="font-semibold text-[#1d1d1f] dark:text-white">' + product.brand + ' 官方 CSP / 商业授权总库</div></div>' +
-              '<span class="font-mono text-[10px] text-emerald-600 font-semibold">100% 原厂正版溯源</span>' +
-            '</div>' +
-            '<div class="p-3 rounded-xl bg-white dark:bg-[#242426] border border-[#0071e3]/40 flex items-center justify-between">' +
-              '<div><div class="font-mono text-[10px] text-[#0071e3]">STEP 02 · CLIENT TENANT</div><div class="font-semibold text-[#1d1d1f] dark:text-white">直发贵司独立官方租户 (保留 100% Global Admin)</div></div>' +
-              '<span class="font-mono text-[10px] text-[#0071e3] font-semibold">Co-Terming 按日增席</span>' +
-            '</div>' +
-            '<div class="p-3 rounded-xl bg-white dark:bg-[#242426] border border-black/[0.07] dark:border-white/[0.1] flex items-center justify-between">' +
-              '<div><div class="font-mono text-[10px] text-[#6e6e73]">STEP 03 · 11 BROCENT ENTITIES</div><div class="font-semibold text-[#1d1d1f] dark:text-white">' + cname + ' (' + cur + ') 本地法定税票或跨境 0% 税签约</div></div>' +
-              '<span class="font-mono text-[10px] text-[#1d1d1f] dark:text-white font-semibold">付款后门户自助开票</span>' +
-            '</div>' +
-          '</div>' +
-          '<div class="text-[11px] text-[#6e6e73] font-mono">FINOS Automated License &amp; E-Invoice Provisioning Architecture</div>' +
-        '</div>'
-      );
-    }
-
-    var fit = g.visualType === "hardware" ? "object-contain" : "object-cover";
     return (
       '<div class="w-full h-full bg-[#f5f5f7] dark:bg-[#1c1c1e] relative flex items-center justify-center ' + (st.code === "off_shelf" ? "grayscale opacity-80" : "") + '">' +
-        '<img src="' + slide.src + '" alt="' + slide.tag + '" class="w-full h-full ' + fit + '" />' +
+        '<img src="' + slide.src + '" alt="' + slide.tag + '" class="w-full h-full object-contain" />' +
       '</div>'
     );
   }
