@@ -210,6 +210,11 @@
   <div id="cart-overlay" onclick="openCartDrawer(false)" class="hidden fixed inset-0 bg-black/40 backdrop-blur-[2px] z-50 no-print"></div>
   <aside id="cart-panel" aria-label="Shopping Bag" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white dark:bg-[#161617] border-l border-black/[0.08] dark:border-white/[0.12] z-50 transform translate-x-full transition-transform duration-200 flex flex-col shadow-2xl no-print"></aside>
 
+  <!-- 6B. HIGH-RES 1200x900 MULTI-ANGLE HARDWARE / CONSOLE LIGHTBOX MODAL -->
+  <div id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="High-Resolution Product Gallery" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md p-3 sm:p-6 flex items-center justify-center no-print">
+    <div id="gallery-lightbox-inner" class="w-full max-w-5xl bg-white dark:bg-[#161617] rounded-[24px] border border-black/[0.08] dark:border-white/[0.15] shadow-2xl overflow-hidden"></div>
+  </div>
+
   <!-- 7. MOBILE STICKY BUY BAR -->
   <div id="mobile-bottom-bar" class="sm:hidden fixed bottom-0 left-0 right-0 z-30 ads-glass-nav border-t border-black/[0.08] px-3 py-2 shadow-lg no-print"></div>
 
@@ -226,13 +231,18 @@
   <script src="./assets/pricing-mall-v4-scale.js"></script>
   <script src="./assets/pricing-pdp-standard.js"></script>
   <script src="./assets/pricing-apple-dell-v7.js"></script>
+  <script src="./assets/pricing-oem-merchandising-v8.js"></script>
   <script>
     (function () {
       const BASE = window.BROCENT_STORE_DATA;
       const MALL = window.BROCENT_MALL_V3;
       const STD = window.BROCENT_PDP_STANDARD;
+      const V8 = window.BROCENT_V8_MERCH;
 
-      const saved = STD.loadSharedState() || {};
+      const hydratedUrl = (window.BROCENT_V7 && window.BROCENT_V7.hydrateSharedStateFromUrl)
+        ? window.BROCENT_V7.hydrateSharedStateFromUrl()
+        : null;
+      const saved = hydratedUrl || STD.loadSharedState() || {};
       const defaultCart = [
         {
           uid: "seed-mit-hk-biz",
@@ -256,9 +266,12 @@
         countryModalOpen: false,
         countrySearch: "",
         countryCont: "all",
-        productId: "microsoft-365-csp",
+        productId: "fortinet-fortigate",
         variantId: null,
         secSpecId: null,
+        paymentPlanId: "",
+        pricingNoteOpen: true,
+        lightboxOpen: false,
         region: saved.countryId && ["HK", "SG", "CN"].includes(saved.countryId) ? saved.countryId : "HK",
         term: "annual",
         subSpec: "EUC",
@@ -272,6 +285,7 @@
         quoteId: null,
         cart: Array.isArray(saved.cart) ? saved.cart : defaultCart
       };
+      window.state = state;
 
       function persistShared() {
         STD.saveSharedState({
@@ -464,8 +478,18 @@
         return prod.variants.find(v => v.id === state.variantId) || prod.variants.find(v => v.default) || prod.variants[0];
       }
 
+      function getActivePaymentPlan(prod) {
+        const plans = V8 ? V8.getPaymentPlans(prod) : [];
+        if (!plans.length) return { id: "default", mult: 1, title: { zh: "标准付款", en: "Standard" }, schedule: { zh: "", en: "" } };
+        return plans.find(pl => pl.id === state.paymentPlanId) || plans.find(pl => pl.default) || plans[0];
+      }
+
       function syncUrlAndSeoMeta(prod, variant, dossier, ev) {
         const cty = getCountry();
+        const st = V8 ? V8.getListingStatus(prod, variant) : { schemaOrg: "https://schema.org/InStock" };
+        const valMeta = V8 ? V8.getPriceValidityMeta(prod, variant, state.lang) : { validUntil: "2026-12-31" };
+        const gal = V8 ? V8.getGalleryDefinition(prod, state.lang) : { slides: [] };
+
         const url = new URL(window.location.href);
         url.searchParams.set("id", prod.id);
         url.searchParams.set("sku", variant.sku);
@@ -474,9 +498,9 @@
         else url.searchParams.delete("lang");
         try { window.history.replaceState({}, "", url.toString()); } catch (e) {}
 
-        document.title = `${loc(prod.title)} (${variant.sku}) — 价格、技术规格与订阅规则 | 博迅全球商城`;
+        document.title = `${loc(prod.title)} (${variant.sku}) — 价格、多角度图集、技术规格与付款计划 | 博迅全球商城`;
         const metaDesc = document.getElementById("meta-desc");
-        if (metaDesc) metaDesc.setAttribute("content", `${loc(prod.title)}（料号 ${variant.sku}）：${loc(prod.oneLiner)}。包含详细产品描述、技术规格参数表、订阅与保修规则及全球142国交付报价。`);
+        if (metaDesc) metaDesc.setAttribute("content", `${loc(prod.title)}（料号 ${variant.sku}）：${loc(prod.oneLiner)}。包含原厂多角度图集、技术规格参数表、上下架状态、价格有效期与付款计划。`);
         const canLink = document.getElementById("canonical-link");
         if (canLink) canLink.setAttribute("href", dossier.canonicalSkuUrl);
 
@@ -488,6 +512,7 @@
           "sku": variant.sku,
           "mpn": variant.sku,
           "productID": prod.id,
+          "image": gal.slides.map(s => new URL(s.src, window.location.href).href),
           "brand": { "@type": "Brand", "name": prod.brand },
           "description": dossier.overview.join(" "),
           "url": dossier.canonicalSkuUrl,
@@ -500,7 +525,7 @@
             "@type": "Offer",
             "url": dossier.canonicalSkuUrl,
             "priceCurrency": state.currency,
-            "availability": "https://schema.org/InStock",
+            "availability": st.schemaOrg,
             "areaServed": cty.iso3,
             "seller": { "@type": "Organization", "name": "Brocent (博迅)" }
           } : {
@@ -508,8 +533,8 @@
             "url": dossier.canonicalSkuUrl,
             "priceCurrency": ev.nativeCur,
             "price": Number((ev.nativeUnit || ev.unitUsd).toFixed(2)),
-            "priceValidUntil": prod.validUntil.includes("202") ? prod.validUntil : "2026-12-31",
-            "availability": "https://schema.org/InStock",
+            "priceValidUntil": /^\d{4}-\d{2}-\d{2}$/.test(valMeta.validUntil) ? valMeta.validUntil : "2026-12-31",
+            "availability": st.schemaOrg,
             "areaServed": cty.iso3,
             "seller": { "@type": "Organization", "name": "Brocent (博迅)" }
           }
@@ -519,60 +544,6 @@
         return jsonLd;
       }
 
-      function renderGalleryStage(p, cty, dossier) {
-        if (state.galleryIdx === 1) {
-          if (p.id === "office-turnkey-setup" || p.id === "office-relocation-itad") {
-            const verifiedImg = p.id === "office-relocation-itad"
-              ? "./assets/brocent-itad-certificate-destruction-vietnam-redacted.webp"
-              : "./assets/turnkey-build/brocent-office-day1-dual-monitors.webp";
-            return `<img src="${verifiedImg}" alt="${loc(p.title)}" class="w-full h-full object-cover" />`;
-          }
-          return `
-            <div class="w-full h-full p-5 bg-white dark:bg-slate-900 flex flex-col justify-between text-xs">
-              <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
-                <span class="font-bold text-slate-900 dark:text-white">标准交付物与履约时效预览</span>
-                <span class="px-2 py-0.5 rounded bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300 font-mono text-[10px]">${cty.hub}</span>
-              </div>
-              <div class="space-y-2 my-2 overflow-y-auto">
-                ${dossier.deliverables.slice(0, 3).map((d, idx) => `
-                  <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-start gap-2">
-                    <span class="font-mono font-bold text-teal-700 dark:text-teal-400">0${idx + 1}</span>
-                    <span class="text-slate-700 dark:text-slate-200 leading-snug">${d}</span>
-                  </div>
-                `).join("")}
-              </div>
-              <div class="text-[11px] text-teal-700 dark:text-teal-300 font-semibold">✓ 详见下方「04 交付清单与履约流程」完整模块</div>
-            </div>
-          `;
-        }
-        if (state.galleryIdx === 2) {
-          return `
-            <div class="w-full h-full p-5 bg-white dark:bg-slate-900 flex flex-col justify-between text-xs">
-              <div class="font-bold text-teal-700 dark:text-teal-300 border-b border-slate-200 dark:border-slate-800 pb-2">
-                ✓ 全球 142 国合规签约与 19 币种开票（当前：${loc(cty.name)}）
-              </div>
-              <div class="space-y-2 my-2">
-                <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                  <div class="font-bold">当前国家对公结算币种：${cty.currency}</div>
-                  <div class="text-[11px] text-slate-500 mt-0.5">${cty.localBilling ? `支持直接以当地法定货币 (${cty.currency}) 开具企业商业账单/专票` : `支持通过博迅香港/新加坡/欧美结算中心以 USD / EUR 统一跨境结算`}</div>
-                </div>
-                <div class="p-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                  <div class="font-bold">当地工程师现场兜底基线：US$${cty.usdHr}/h</div>
-                  <div class="text-[11px] text-slate-500 mt-0.5">支持 NBD 次营业日现场派遣${cty.s6 !== null ? " 及核心城市 6h 紧急上门" : ""}</div>
-                </div>
-              </div>
-              <div class="text-[11px] text-slate-400 font-mono">ISO3: ${cty.iso3} · Regional Hub: ${cty.hub}</div>
-            </div>
-          `;
-        }
-        if (p.photoUrl) return `<img src="${p.photoUrl}" alt="${loc(p.title)}" class="w-full h-full object-cover" />`;
-        return `
-          <div class="w-full h-full studio-stage p-6 sm:p-10 flex items-center justify-center">
-            <div class="w-full max-w-[320px]">${MALL.getStudioSvg(p.visual)}</div>
-          </div>
-        `;
-      }
-
       function renderRelatedCard(p) {
         let bestVar = p.variants[0];
         let bestEv = evaluateProductVariant(p, bestVar, bestVar.tiers ? bestVar.tiers[bestVar.tiers.length - 1].min : 1);
@@ -580,37 +551,38 @@
           const ev = evaluateProductVariant(p, vr, vr.tiers ? vr.tiers[vr.tiers.length - 1].min : 1);
           if (!ev.isRfq && (bestEv.isRfq || ev.unitUsd < bestEv.unitUsd)) { bestVar = vr; bestEv = ev; }
         }
+        const valMeta = V8 ? V8.getPriceValidityMeta(p, bestVar, state.lang) : { shortBadge: "" };
         return `
           <a href="./pricing-product-detail.html?id=${encodeURIComponent(p.id)}&country=${encodeURIComponent(state.countryId)}" onclick="switchProductInPlace(event, '${p.id}')" class="mall-card group block overflow-hidden flex flex-col justify-between">
             <div>
-              <div class="aspect-[4/3] w-full studio-stage p-4 flex items-center justify-center overflow-hidden">
-                ${p.photoUrl ? `<img src="${p.photoUrl}" alt="${loc(p.title)}" class="w-full h-full object-cover" />` : `<div class="w-full h-full flex items-center justify-center group-hover:scale-105 transition-transform">${MALL.getStudioSvg(p.visual)}</div>`}
-              </div>
+              ${V8 ? V8.renderUnifiedCardVisualHtml(p, state.lang) : ""}
               <div class="p-3.5 space-y-1">
-                <div class="text-[11px] font-bold text-slate-400">${p.brand}</div>
-                <h3 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white line-clamp-2 group-hover:text-teal-700 dark:group-hover:text-teal-300">${loc(p.title)}</h3>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#6e6e73]">${p.brand}</div>
+                <h3 class="text-xs sm:text-sm font-semibold text-[#1d1d1f] dark:text-white line-clamp-2 group-hover:text-[#0071e3] dark:group-hover:text-[#2997ff]">${loc(p.title)}</h3>
+                <div class="text-[10px] font-mono text-[#0066cc] dark:text-[#2997ff] truncate">${valMeta.shortBadge}</div>
               </div>
             </div>
             <div class="px-3 sm:px-3.5 pb-3 sm:pb-3.5 flex items-center justify-between gap-1.5">
-              <span class="font-mono text-xs sm:text-sm font-extrabold ${bestEv.isRfq ? 'text-amber-700 dark:text-amber-400' : 'text-[#1d1d1f] dark:text-white'} whitespace-nowrap">${bestEv.displayPrice}${bestEv.isRfq ? '' : ' 起'}</span>
-              <span class="text-[11px] font-bold text-teal-700 dark:text-teal-400 whitespace-nowrap"><span class="hidden sm:inline">独立</span>详情 →</span>
+              <span class="font-mono text-xs sm:text-sm font-semibold text-[#1d1d1f] dark:text-white whitespace-nowrap">${bestEv.displayPrice}${bestEv.isRfq ? '' : ' 起'}</span>
+              <span class="text-[11px] font-semibold text-[#0071e3] dark:text-[#2997ff] whitespace-nowrap">查看详情 ›</span>
             </div>
           </a>
         `;
       }
 
-      /* Representative Quick-Switch Showcase across all 4 Standardized Archetypes */
+      /* Representative Quick-Switch Showcase across Hardware Multi-Angle, Software Consoles, Services & Off-Shelf Lifecycle */
       const SHOWCASE_PRODUCTS = [
-        { id: "microsoft-365-csp", tag: "云订阅 · M365" },
+        { id: "fortinet-fortigate", tag: "4角度硬件 · FortiGate 60F" },
+        { id: "ubiquiti-unifi-network", tag: "机架网络 · UniFi Pro Max" },
+        { id: "synology-enterprise-nas", tag: "8盘存储 · 群晖 RS1221+" },
+        { id: "lenovo-thinkpad-enterprise", tag: "商用笔电 · ThinkPad X1" },
+        { id: "dell-hpe-rack-servers", tag: "双路服务器 · PowerEdge" },
+        { id: "microsoft-365-csp", tag: "云端订阅 · Microsoft 365" },
         { id: "bitdefender-gravityzone", tag: "阶梯安全 · Bitdefender" },
-        { id: "lenovo-thinkpad-enterprise", tag: "商用笔记本 · ThinkPad" },
-        { id: "apple-macbook-commercial", tag: "ABM苹果 · MacBook" },
-        { id: "dell-hpe-rack-servers", tag: "服务器 · PowerEdge" },
-        { id: "cisco-catalyst-meraki-switches", tag: "网络交换 · Catalyst" },
-        { id: "managed-it-plan", tag: "自营包月 · IT托管" },
-        { id: "prepaid-token-card", tag: "全球派遣 · 142国工时卡" },
-        { id: "m365-cis-audit", tag: "安全工程 · CIS审计" },
-        { id: "office-turnkey-setup", tag: "弱电开荒 · 新办IT建设" }
+        { id: "managed-it-plan", tag: "自营服务 · 包月IT托管" },
+        { id: "m365-cis-audit", tag: "报告样张 · CIS安全审计" },
+        { id: "microsoft-office365-e3-legacy", tag: "仅存量续费 · O365 Legacy" },
+        { id: "fortinet-fortigate-60e-eos", tag: "已下架EOS · FG-60E归档" }
       ];
 
       function renderHeaderControls() {
@@ -638,6 +610,18 @@
         const dossier = STD.getStandardDossier(p, v, cty);
         const jsonLdObj = syncUrlAndSeoMeta(p, v, dossier, ev);
 
+        const st = V8.getListingStatus(p, v);
+        const isOffShelf = st.code === "off_shelf";
+        const isRenewalOnly = st.code === "renewal_only";
+        const valMeta = V8.getPriceValidityMeta(p, v, state.lang);
+        const gal = V8.getGalleryDefinition(p, state.lang);
+        const safeGalIdx = Math.min(state.galleryIdx, gal.slides.length - 1);
+        const curSlide = gal.slides[safeGalIdx] || gal.slides[0];
+        const plans = V8.getPaymentPlans(p);
+        const activePlan = getActivePaymentPlan(p);
+        const planMult = activePlan.mult || 1;
+        const pricingNotes = V8.getPricingNotes(p, cty, state.lang);
+
         const catObj = MALL.categories.find(c => c.id === p.cat) || MALL.categories[0];
         const secSpecs = p.secondarySpecs || null;
         const activeSec = secSpecs ? (secSpecs.find(s => s.id === state.secSpecId) || secSpecs[0]) : null;
@@ -645,13 +629,27 @@
           ? `${v.sku}-${activeSec.id.toUpperCase()}`
           : v.sku;
 
-        const mainLineDisp = getCartLineSubtotal({ isRfq: ev.isRfq, qty, unitUsd: ev.unitUsd, nativeCur: ev.nativeCur, nativeUnit: ev.nativeUnit });
+        /* Apply selected Payment Plan multiplier to displayed unit price & line subtotal */
+        const planAdjustedUnitStr = ev.isRfq
+          ? ev.displayPrice
+          : fmtSmartDisplay(ev.nativeCur, ev.nativeUnit * planMult, ev.unitUsd * planMult);
+        const effectiveUnitLabel = activePlan.isMonthlyInstallment
+          ? (state.lang === "en" ? `${loc(p.unitLabel)} / mo (36m)` : `${loc(p.unitLabel)}/月 (共36期)`)
+          : loc(p.unitLabel);
+
+        const mainLineDisp = getCartLineSubtotal({
+          isRfq: ev.isRfq,
+          qty,
+          unitUsd: ev.unitUsd * planMult,
+          nativeCur: ev.nativeCur,
+          nativeUnit: ev.nativeUnit * planMult
+        });
         const addonQty = (p.addon && p.addon.perUnit) ? qty : 1;
-        const addonDisp = (p.addon && state.addon)
+        const addonDisp = (p.addon && state.addon && !isOffShelf)
           ? getCartLineSubtotal({ isRfq: false, qty: addonQty, unitUsd: p.addon.usd, nativeCur: "USD", nativeUnit: p.addon.usd })
           : 0;
         const stepSize = (v.tiers && v.tiers[0].min >= 50) ? 10 : 1;
-        const related = MALL.products.filter(x => x.id !== p.id && (x.cat === p.cat || x.bestseller)).slice(0, 4);
+        const related = MALL.products.filter(x => x.id !== p.id && x.listingStatus !== "off_shelf" && (x.cat === p.cat || x.bestseller)).slice(0, 4);
 
         if (window.BROCENT_V7) {
           window.BROCENT_V7.recordProductView({
@@ -660,7 +658,7 @@
             brand: p.brand,
             title: p.title,
             unitLabel: p.unitLabel,
-            priceDisplay: ev.displayPrice
+            priceDisplay: planAdjustedUnitStr
           });
         }
 
@@ -681,79 +679,154 @@
                 </nav>
 
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#0071e3]/[0.08] text-[11px] font-mono font-medium text-[#0066cc] dark:text-[#2997ff]">${loc(dossier.archetype.badge)}</span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${st.pillCls}">
+                    <span class="w-1.5 h-1.5 rounded-full ${st.dotCls}"></span>
+                    <span>${loc(st.label)}</span>
+                  </span>
                   <button type="button" onclick="copyIndependentUrl()" class="px-3 py-1 rounded-full bg-[#f5f5f7] hover:bg-[#0071e3] hover:text-white dark:bg-white/[0.08] text-[11px] font-mono font-medium text-[#1d1d1f] dark:text-white transition">
-                    ${dossier.canonicalSlug} · 复制产品链接
+                    ${dossier.canonicalSlug} · 复制链接
                   </button>
                 </div>
               </div>
 
               <div class="pt-2 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px]">
-                <span class="font-medium text-[#86868b] shrink-0 mr-1">Switch Product:</span>
+                <span class="font-medium text-[#86868b] shrink-0 mr-1">快捷检阅样板:</span>
                 ${SHOWCASE_PRODUCTS.map(sp => `
                   <a href="./pricing-product-detail.html?id=${sp.id}&country=${state.countryId}" onclick="switchProductInPlace(event, '${sp.id}')" class="px-3 py-1 rounded-full border whitespace-nowrap font-medium transition ${sp.id === p.id ? 'bg-[#1d1d1f] text-white border-[#1d1d1f] dark:bg-white dark:text-[#1d1d1f]' : 'border-black/[0.1] dark:border-white/[0.12] text-[#6e6e73] dark:text-[#d2d2d7] hover:border-[#0071e3]'}">${sp.tag}</a>
                 `).join("")}
-                <select onchange="if(this.value) switchProductById(this.value)" aria-label="Switch any of 33 independent product pages" class="h-7 px-2.5 rounded-full border border-black/[0.1] dark:border-white/[0.14] bg-[#f5f5f7] dark:bg-white/[0.06] text-[11px] font-medium shrink-0 ml-auto">
-                  ${MALL.products.map((prodItem, idx) => `<option value="${prodItem.id}" ${prodItem.id === p.id ? "selected" : ""}>[${idx + 1}/33] ${prodItem.brand} · ${prodItem.title.zh.slice(0, 18)}...</option>`).join("")}
+                <select onchange="if(this.value) switchProductById(this.value)" aria-label="Switch any catalog product page" class="h-7 px-2.5 rounded-full border border-black/[0.1] dark:border-white/[0.14] bg-[#f5f5f7] dark:bg-white/[0.06] text-[11px] font-medium shrink-0 ml-auto">
+                  ${MALL.products.map((prodItem, idx) => `<option value="${prodItem.id}" ${prodItem.id === p.id ? "selected" : ""}>[${idx + 1}/${MALL.products.length}] ${prodItem.brand} · ${prodItem.title.zh.slice(0, 18)}...</option>`).join("")}
                 </select>
               </div>
             </div>
 
-            <!-- B. APPLE SPLIT STICKY CONFIGURATOR STAGE -->
-            <section class="ads-card p-5 sm:p-9">
+            <!-- B. INDUSTRY BENCHMARK SPLIT CONFIGURATOR STAGE (CDW × DELL PREMIER × UBIQUITI UI STORE) -->
+            <section class="ads-card p-5 sm:p-8 lg:p-9">
               <div class="grid lg:grid-cols-12 gap-8 sm:gap-10 items-start">
 
-                <!-- LEFT 5 COLS: STICKY STUDIO GALLERY + DELL PROVENANCE -->
-                <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
-                  <div class="aspect-[4/3] w-full rounded-[20px] studio-stage border border-black/[0.06] dark:border-white/[0.08] overflow-hidden relative">
-                    ${renderGalleryStage(p, cty, dossier)}
+                <!-- LEFT 5 COLS: STICKY MULTI-ANGLE OEM GALLERY + HIGH-RES LIGHTBOX + PROVENANCE -->
+                <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-3.5">
+                  <!-- Main 4:3 (1200x900) Normalized Gallery Stage -->
+                  <div class="aspect-[4/3] w-full rounded-[20px] bg-[#f5f5f7] dark:bg-[#1c1c1e] border border-black/[0.08] dark:border-white/[0.1] overflow-hidden relative group">
+                    <div onclick="openLightbox(true)" class="w-full h-full cursor-zoom-in">
+                      ${V8.renderPdpGallerySlideHtml(p, safeGalIdx, cty, state.lang)}
+                    </div>
+
+                    <!-- Top-left Angle Indicator Pill -->
+                    <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-black/70 text-white backdrop-blur-md font-mono text-[10px] font-medium pointer-events-none">
+                      ${safeGalIdx + 1} / ${gal.slides.length} · ${curSlide.tag}
+                    </div>
+
+                    <!-- Top-right Click-to-Zoom High-Res Lightbox Trigger -->
+                    <button type="button" onclick="openLightbox(true)" class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-white/90 hover:bg-[#0071e3] text-[#1d1d1f] hover:text-white dark:bg-black/75 dark:text-white border border-black/[0.08] dark:border-white/[0.15] text-[10px] font-semibold inline-flex items-center gap-1 shadow-xs transition">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14zM11 8v6M8 11h6"/></svg>
+                      <span>${state.lang === "en" ? "Zoom 1200×900" : "高清放大检视"}</span>
+                    </button>
+
+                    <!-- Prev / Next Angle Controls -->
+                    ${gal.slides.length > 1 ? `
+                      <button type="button" onclick="stepGalleryIdx(-1)" aria-label="Previous angle" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/85 hover:bg-white dark:bg-black/70 text-[#1d1d1f] dark:text-white border border-black/[0.08] inline-flex items-center justify-center shadow-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition">‹</button>
+                      <button type="button" onclick="stepGalleryIdx(1)" aria-label="Next angle" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/85 hover:bg-white dark:bg-black/70 text-[#1d1d1f] dark:text-white border border-black/[0.08] inline-flex items-center justify-center shadow-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition">›</button>
+                    ` : ""}
                   </div>
-                  <div class="grid grid-cols-3 gap-2">
-                    ${["产品主视图", "交付物清单", "142国结算保障"].map((lbl, idx) => `
-                      <button type="button" onclick="setGalleryIdx(${idx})" class="py-2 px-2 rounded-full border text-[11px] font-semibold text-center transition ${state.galleryIdx === idx ? 'sku-pill-active text-[#0071e3] dark:text-[#2997ff]' : 'border-black/[0.08] dark:border-white/[0.1] text-[#6e6e73] hover:border-black/20'}">${lbl}</button>
+
+                  <!-- Active Angle Technical Callout Caption -->
+                  <div class="px-3.5 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.08] text-[11px] text-[#1d1d1f] dark:text-[#d2d2d7] leading-relaxed">
+                    <span class="font-mono font-semibold text-[#0071e3] dark:text-[#2997ff] mr-1.5">[${curSlide.tag}]</span>${curSlide.caption}
+                  </div>
+
+                  <!-- 4-Angle Visual Thumbnail Strip (Front / Ports / Rear PSU / Rack or Console) -->
+                  <div class="grid grid-cols-4 gap-2">
+                    ${gal.slides.map((sl, idx) => `
+                      <button type="button" onclick="setGalleryIdx(${idx})" class="rounded-xl border overflow-hidden text-left bg-[#f5f5f7] dark:bg-[#1c1c1e] transition ${safeGalIdx === idx ? 'sku-pill-active' : 'border-black/[0.08] dark:border-white/[0.1] opacity-80 hover:opacity-100 hover:border-black/25'}">
+                        <div class="aspect-[4/3] w-full overflow-hidden bg-[#f5f5f7] dark:bg-[#1c1c1e]">
+                          <img src="${sl.src}" alt="${sl.tag}" class="w-full h-full ${gal.visualType === 'hardware' ? 'object-contain' : 'object-cover object-top'}" loading="lazy" />
+                        </div>
+                        <div class="px-1.5 py-1 bg-white dark:bg-[#161617] border-t border-black/[0.05] dark:border-white/[0.07] text-[10px] font-semibold truncate ${safeGalIdx === idx ? 'text-[#0071e3] dark:text-[#2997ff]' : 'text-[#6e6e73] dark:text-[#a1a1a6]'}">${sl.tag}</div>
+                      </button>
                     `).join("")}
                   </div>
 
-                  <div class="p-4 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] space-y-2.5 text-xs">
-                    <div class="flex items-center justify-between text-[11px] text-[#6e6e73] border-b border-black/[0.06] dark:border-white/[0.08] pb-2">
+                  <!-- Authorized OEM Provenance & Pricebook Card -->
+                  <div class="p-4 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.08] space-y-2.5 text-xs">
+                    <div class="flex items-center justify-between gap-2 border-b border-black/[0.06] dark:border-white/[0.08] pb-2.5">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        ${gal.brandMeta.logo
+                          ? `<img src="${gal.brandMeta.logo}" alt="${p.brand}" class="h-5 w-auto max-w-[90px] object-contain" />`
+                          : `<span class="px-2 py-0.5 rounded bg-[#1d1d1f] text-white font-mono text-[10px] font-bold">${gal.brandMeta.monogram || p.brand}</span>`}
+                        <span class="text-[11px] font-semibold text-[#1d1d1f] dark:text-white truncate">${gal.brandMeta.partnerTier}</span>
+                      </div>
+                      <span class="font-mono text-[10px] text-[#0071e3] dark:text-[#2997ff] shrink-0">${gal.visualType === "hardware" ? "OEM Studio 4:3" : gal.visualType === "software" ? "Official CSP" : "Brocent Direct"}</span>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6e6e73]">
                       <span>SPU: <strong class="font-mono text-[#1d1d1f] dark:text-white">${p.id.toUpperCase()}</strong></span>
                       <span>MPN: <strong class="font-mono text-[#0071e3] dark:text-[#2997ff]">${fullMpnCode}</strong></span>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-[#1d1d1f] dark:text-[#d2d2d7] font-medium">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-[#1d1d1f] dark:text-[#d2d2d7] font-medium pt-0.5">
                       ${loc(dossier.archetype.quickPills).map(pill => `<div class="truncate">${pill}</div>`).join("")}
                     </div>
                   </div>
                 </div>
 
-                <!-- RIGHT 7 COLS: APPLE STEP-BY-STEP INTERACTIVE CONFIGURATOR -->
+                <!-- RIGHT 7 COLS: INDUSTRY-BENCHMARK COMMERCIAL BUY-BOX & 4 GOVERNANCE MODULES -->
                 <div class="lg:col-span-7 space-y-5">
                   <div class="space-y-2">
                     <div class="flex flex-wrap items-center gap-2">
                       <span class="text-xs font-semibold uppercase tracking-wider text-[#0066cc] dark:text-[#2997ff]">${p.brand}</span>
                       <span class="text-black/20 dark:text-white/20">·</span>
-                      <span class="text-xs font-medium text-[#6e6e73]">${p.selfOperated ? "Brocent Managed Delivery" : "FINOS & Ingram Micro Authorized"}</span>
-                      <a href="#sec-rules" class="text-[11px] font-medium text-[#0071e3] dark:text-[#2997ff] hover:underline ml-auto">Subscription &amp; Warranty Rules ↓</a>
+                      <span class="font-mono text-xs text-[#6e6e73]">MPN: ${fullMpnCode}</span>
+                      <a href="#sec-specs" class="text-[11px] font-medium text-[#0071e3] dark:text-[#2997ff] hover:underline ml-auto">${state.lang === "en" ? "Full Tech Specs ↓" : "查看完整规格表 ↓"}</a>
                     </div>
-                    <h1 class="text-2xl sm:text-[32px] font-semibold text-[#1d1d1f] dark:text-white leading-tight tracking-[-0.024em]">${loc(p.title)}</h1>
+                    <h1 class="text-2xl sm:text-[30px] font-semibold text-[#1d1d1f] dark:text-white leading-tight tracking-[-0.022em]">${loc(p.title)}</h1>
                     <p class="text-xs sm:text-sm text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">${loc(p.oneLiner)}</p>
                   </div>
 
-                  <!-- Clean Architectural Price & Volume Tier Panel -->
+                  <!-- GOVERNANCE MODULE 1: MERCHANT LISTING & LIFECYCLE STATUS BAR + EOS REPLACEMENT ROUTING -->
+                  <div class="p-3.5 sm:p-4 rounded-2xl border ${isOffShelf ? 'bg-black/[0.04] dark:bg-white/[0.06] border-black/[0.15] dark:border-white/[0.2]' : isRenewalOnly ? 'bg-amber-500/[0.06] border-amber-500/30' : 'bg-white dark:bg-[#161617] border-black/[0.08] dark:border-white/[0.1]'} space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <div class="flex items-center gap-2">
+                        <span class="text-[11px] font-semibold text-[#6e6e73] dark:text-[#a1a1a6]">${state.lang === "en" ? "Listing Status:" : "商家上架状态："}</span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] font-semibold ${st.pillCls}">
+                          <span class="w-1.5 h-1.5 rounded-full ${st.dotCls}"></span>
+                          <span>${loc(st.label)}</span>
+                        </span>
+                      </div>
+                      <span class="font-mono text-[10px] text-[#86868b]">Schema: ${st.schemaOrg.replace("https://schema.org/", "")}</span>
+                    </div>
+                    <p class="text-[11px] text-[#6e6e73] dark:text-[#d2d2d7] leading-relaxed">${p.offShelfReason ? loc(p.offShelfReason) : loc(st.detail)}</p>
+
+                    ${(isOffShelf || isRenewalOnly) && p.replacementProductId ? `
+                      <div class="p-3 rounded-xl bg-white dark:bg-[#242426] border border-[#0071e3]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                        <div class="min-w-0">
+                          <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#0071e3] dark:text-[#2997ff]">
+                            ${isOffShelf ? "OFFICIAL ACTIVE REPLACEMENT SKU · 官方在售升级替代型号" : "RECOMMENDED NET-NEW SKU · 新客推荐现行正式型号"}
+                          </div>
+                          <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white mt-0.5 truncate">${loc(p.replacementLabel)}</div>
+                        </div>
+                        <button type="button" onclick="switchProductById('${p.replacementProductId}')" class="h-8 px-3.5 rounded-full ads-btn-primary text-xs font-semibold shrink-0 whitespace-nowrap">
+                          ${state.lang === "en" ? "Switch to Active Model ›" : "一键切换至在售新款 ›"}
+                        </button>
+                      </div>
+                    ` : ""}
+                  </div>
+
+                  <!-- GOVERNANCE MODULE 2: PRICE, VOLUME TIERS, PRICE VALIDITY WINDOW & 4-POINT PRICING EXPLANATION -->
                   <div class="p-5 rounded-[18px] bg-[#f5f5f7] dark:bg-white/[0.04] border border-black/[0.06] dark:border-white/[0.08] space-y-3.5">
                     <div class="flex flex-wrap items-baseline justify-between gap-2">
                       <div class="flex items-baseline gap-2.5 flex-wrap">
-                        <span class="text-3xl sm:text-[34px] font-semibold text-[#1d1d1f] dark:text-white tabular-nums tracking-tight">${ev.displayPrice}</span>
-                        <span class="text-xs text-[#6e6e73] dark:text-[#a1a1a6]">/ ${loc(p.unitLabel)}</span>
-                        ${ev.oldDisplayPrice ? `<span class="text-xs text-[#86868b] line-through tabular-nums">${ev.oldDisplayPrice}</span>` : ""}
+                        <span class="text-3xl sm:text-[34px] font-semibold ${isOffShelf ? 'text-[#86868b] line-through' : 'text-[#1d1d1f] dark:text-white'} tabular-nums tracking-tight">${planAdjustedUnitStr}</span>
+                        <span class="text-xs text-[#6e6e73] dark:text-[#a1a1a6]">/ ${effectiveUnitLabel}</span>
+                        ${ev.oldDisplayPrice && planMult === 1 ? `<span class="text-xs text-[#86868b] line-through tabular-nums">${ev.oldDisplayPrice}</span>` : ""}
+                        ${planMult !== 1 && !ev.isRfq ? `<span class="px-2 py-0.5 rounded-full bg-[#0071e3]/10 text-[#0071e3] dark:text-[#2997ff] font-mono text-[10px] font-semibold">${loc(activePlan.badge)}</span>` : ""}
                       </div>
                       <button type="button" onclick="openCountryModal(true)" class="text-xs font-medium text-[#0071e3] dark:text-[#2997ff] hover:underline">
-                        ${loc(cty.name)} (${cty.id}) · 切换国家 ›
+                        ${loc(cty.name)} (${cty.id} · ${state.currency}) · 切换国家 ›
                       </button>
                     </div>
 
-                    ${ev.tierList ? `
+                    ${ev.tierList && !isOffShelf ? `
                       <div class="pt-3 border-t border-black/[0.06] dark:border-white/[0.08] space-y-2">
-                        <div class="text-[11px] font-semibold text-[#6e6e73] dark:text-[#a1a1a6]">Volume Tier Pricing (Click tier or adjust quantity)</div>
+                        <div class="text-[11px] font-semibold text-[#6e6e73] dark:text-[#a1a1a6]">${state.lang === "en" ? "Volume Tier Schedule (Click tier or adjust quantity)" : "企业阶梯目录单价（点击档位或调整采购数量自动降价）"}</div>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                           ${ev.tierList.map(tr => `
                             <button type="button" onclick="setQty(${tr.min})" class="p-2.5 rounded-xl border text-left transition ${tr.active ? 'sku-pill-active' : 'bg-white dark:bg-[#161617] border-black/[0.08] dark:border-white/[0.1] hover:border-black/25'}">
@@ -767,14 +840,39 @@
                       </div>
                     ` : ""}
 
-                    <div class="text-[11px] text-[#6e6e73] dark:text-[#a1a1a6]">
-                      ${ev.isRfq ? "2-hour live distributor inventory & price lock upon checkout submission (valid 7–14 days)." : `Excl. tax (Local subsidiary statutory e-invoice or 0% HK/SG/PL offshore hub selectable at checkout) · Valid through ${p.validUntil}`}
+                    <!-- Price Validity Window Bar (价格有效期) -->
+                    <div class="p-3 rounded-xl bg-white dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.1] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px]">
+                      <div class="flex items-start sm:items-center gap-2 min-w-0">
+                        <span class="px-2 py-0.5 rounded bg-[#0071e3]/10 text-[#0066cc] dark:text-[#2997ff] font-mono text-[10px] font-semibold shrink-0">${state.lang === "en" ? "PRICE VALIDITY" : "价格有效期"}</span>
+                        <span class="text-[#1d1d1f] dark:text-[#d2d2d7] leading-snug">${valMeta.fullText}</span>
+                      </div>
+                      <button type="button" onclick="togglePricingNotes()" class="text-[#0071e3] dark:text-[#2997ff] font-semibold shrink-0 hover:underline text-left sm:text-right">
+                        ${state.pricingNoteOpen ? (state.lang === "en" ? "Hide Pricing Notes ▲" : "收起价格说明 ▲") : (state.lang === "en" ? "Pricing & Tax Basis ▼" : "展开价格与税费说明 ▼")}
+                      </button>
                     </div>
+
+                    <!-- Standardized 4-Point Pricing & Tax Explanation Panel (价格说明) -->
+                    ${state.pricingNoteOpen ? `
+                      <div class="p-3.5 rounded-xl bg-white/80 dark:bg-[#161617] border border-black/[0.06] dark:border-white/[0.09] space-y-2 text-[11px]">
+                        <div class="font-semibold text-[#1d1d1f] dark:text-white flex items-center justify-between">
+                          <span>${state.lang === "en" ? "Pricing, Tax & E-Invoicing Basis" : "标准价格、税费口径与开票规则说明"}</span>
+                          <span class="font-mono text-[10px] text-[#86868b]">11 Brocent Legal Entities · T1–T6</span>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-2.5">
+                          ${pricingNotes.map(n => `
+                            <div class="p-2.5 rounded-lg bg-[#f5f5f7] dark:bg-white/[0.04] space-y-0.5">
+                              <div class="font-semibold text-[#1d1d1f] dark:text-white">${n.k}</div>
+                              <div class="text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">${n.v}</div>
+                            </div>
+                          `).join("")}
+                        </div>
+                      </div>
+                    ` : ""}
                   </div>
 
                   <!-- STEP 1: EDITION / MODEL -->
                   <div class="space-y-2.5">
-                    <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">1. Choose your edition or model <span class="text-[#6e6e73] font-normal">(SKU / MPN)</span></div>
+                    <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">1. ${state.lang === "en" ? "Select Edition or Hardware Configuration" : "选择具体型号或授权版本"} <span class="text-[#6e6e73] font-normal">(SKU / MPN)</span></div>
                     <div class="grid sm:grid-cols-2 gap-2.5">
                       ${p.variants.map(varItem => {
                         const isSel = varItem.id === v.id;
@@ -795,7 +893,7 @@
                   <!-- STEP 2: TERM / CARE PACK -->
                   ${secSpecs ? `
                     <div class="space-y-2.5">
-                      <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">2. Choose billing commitment or OEM warranty SLA</div>
+                      <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">2. ${state.lang === "en" ? "Select Subscription Duration or OEM Warranty SLA" : "选择原厂维保年限或订阅规格"}</div>
                       <div class="flex flex-wrap gap-2">
                         ${secSpecs.map(ss => `
                           <button type="button" onclick="selectSecSpec('${ss.id}')" class="px-4 py-2.5 rounded-full border border-black/[0.1] dark:border-white/[0.12] text-xs font-semibold transition ${activeSec.id === ss.id ? 'sku-pill-active text-[#0071e3] dark:text-[#2997ff]' : 'bg-white dark:bg-[#161617] text-[#1d1d1f] dark:text-[#d2d2d7]'}">${loc(ss.label)}</button>
@@ -804,12 +902,43 @@
                     </div>
                   ` : ""}
 
-                  <!-- STEP 3: REGION / MARKET / ENGINEER TIER -->
+                  <!-- GOVERNANCE MODULE 3: STRUCTURED PAYMENT PLANS & BILLING SCHEDULES (付款计划) -->
+                  ${!isOffShelf ? `
+                    <div class="space-y-2.5">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-semibold text-[#1d1d1f] dark:text-white">${secSpecs ? "3." : "2."} ${state.lang === "en" ? "Select Payment Plan & Settlement Schedule" : "选择付款计划与企业账期方案（同步带入结算单）"}</span>
+                        <span class="font-mono text-[10px] text-[#0071e3] dark:text-[#2997ff]">${loc(activePlan.badge)}</span>
+                      </div>
+                      <div class="grid sm:grid-cols-2 gap-2.5">
+                        ${plans.map(pl => {
+                          const isPlanSel = pl.id === activePlan.id;
+                          const plRate = ev.isRfq
+                            ? rfqTextMap[state.lang]
+                            : fmtSmartDisplay(ev.nativeCur, ev.nativeUnit * (pl.mult || 1), ev.unitUsd * (pl.mult || 1));
+                          return `
+                            <button type="button" onclick="selectPaymentPlan('${pl.id}')" class="p-3.5 rounded-2xl border border-black/[0.1] dark:border-white/[0.12] text-left flex flex-col justify-between gap-1.5 transition hover:border-[#0071e3] ${isPlanSel ? 'sku-pill-active' : 'bg-white dark:bg-[#161617]'}">
+                              <div class="w-full flex items-start justify-between gap-2">
+                                <span class="text-xs font-semibold text-[#1d1d1f] dark:text-white leading-snug">${loc(pl.title)}</span>
+                                <span class="px-2 py-0.5 rounded-full bg-black/[0.05] dark:bg-white/[0.08] font-mono text-[10px] font-semibold ${isPlanSel ? 'text-[#0071e3] dark:text-[#2997ff]' : 'text-[#6e6e73]'} shrink-0">${loc(pl.badge)}</span>
+                              </div>
+                              <p class="text-[11px] text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">${loc(pl.schedule)}</p>
+                              <div class="pt-1 border-t border-black/[0.05] dark:border-white/[0.06] w-full flex items-center justify-between text-[10px] font-mono">
+                                <span class="text-[#86868b]">${pl.isMonthlyInstallment ? "预计月供单价" : "该计划单价"}</span>
+                                <strong class="${isPlanSel ? 'text-[#0071e3] dark:text-[#2997ff]' : 'text-[#1d1d1f] dark:text-white'}">${plRate}${pl.isMonthlyInstallment ? "/月" : ""}</strong>
+                              </div>
+                            </button>
+                          `;
+                        }).join("")}
+                      </div>
+                    </div>
+                  ` : ""}
+
+                  <!-- STEP 4: REGION / MARKET / ENGINEER TIER -->
                   ${p.pricingEngine === "regional_hk_sg_cn" ? `
                     <div class="space-y-2.5">
-                      <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">3. Choose tenant jurisdiction &amp; billing currency</div>
+                      <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">${state.lang === "en" ? "Tenant Jurisdiction & Billing Currency" : "选择租户地区与结算币种"}</div>
                       <div class="flex flex-wrap gap-2">
-                        ${[["HK", "Hong Kong SAR (HKD Excl. Tax)"], ["SG", "Singapore (SGD Excl. Tax)"], ["CN", "Mainland China (CNY 6% VAT Fapiao)"]].map(rg => `
+                        ${[["HK", "中国香港 (HKD 未税)"], ["SG", "新加坡 (SGD 未税)"], ["CN", "中国大陆 (CNY 含6%专票)"]].map(rg => `
                           <button type="button" onclick="setRegion('${rg[0]}')" class="px-4 py-2.5 rounded-full border border-black/[0.1] dark:border-white/[0.12] text-xs font-semibold transition ${state.region === rg[0] ? 'sku-pill-active text-[#0071e3] dark:text-[#2997ff]' : 'bg-white dark:bg-[#161617] text-[#1d1d1f] dark:text-[#d2d2d7]'}">${rg[1]}</button>
                         `).join("")}
                       </div>
@@ -819,16 +948,15 @@
                   ${p.pricingEngine === "market_seat" ? `
                     <div class="grid sm:grid-cols-2 gap-3">
                       <div class="space-y-1.5">
-                        <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">3. Service Delivery Country (142)</div>
+                        <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">${state.lang === "en" ? "Service Delivery Country (142)" : "服务执行国家 (全球 142 国实时费率)"}</div>
                         <button type="button" onclick="openCountryModal(true)" class="w-full h-10 px-3.5 rounded-xl border border-black/[0.12] dark:border-white/[0.14] bg-white dark:bg-[#161617] text-xs font-semibold flex items-center justify-between">
-                          <span>${loc(cty.name)} (${cty.currency})</span><span class="text-[#0071e3]">Change ›</span>
+                          <span>${loc(cty.name)} (${cty.currency})</span><span class="text-[#0071e3]">切换 ›</span>
                         </button>
                       </div>
                       <div class="space-y-1.5">
-                        <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">Commitment</div>
-                        <div class="grid grid-cols-2 gap-1.5">
-                          <button type="button" onclick="setTerm('annual')" class="h-10 px-2 rounded-xl border border-black/[0.1] dark:border-white/[0.12] text-[11px] font-semibold ${state.term === 'annual' ? 'sku-pill-active' : ''}">Annual Plan</button>
-                          <button type="button" onclick="setTerm('monthly')" class="h-10 px-2 rounded-xl border border-black/[0.1] dark:border-white/[0.12] text-[11px] font-semibold ${state.term === 'monthly' ? 'sku-pill-active' : ''}">Monthly (×1.2)</button>
+                        <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">${state.lang === "en" ? "SLA Coverage" : "支持时段与响应标准"}</div>
+                        <div class="h-10 px-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.12] bg-[#f5f5f7] dark:bg-white/[0.04] text-xs font-medium flex items-center text-[#6e6e73]">
+                          P1 15min 响应 · ${loc(cty.name)} 远程 + 现场协同
                         </div>
                       </div>
                     </div>
@@ -837,13 +965,13 @@
                   ${p.pricingEngine === "dispatch_token" ? `
                     <div class="space-y-3">
                       <div class="space-y-1.5">
-                        <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">3. Field Service Country (142-Country Official Rate Board)</div>
+                        <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">${state.lang === "en" ? "Field Service Country (142-Country Official Rate Board)" : "工程师派遣国家（142国官方工时费率牌）"}</div>
                         <button type="button" onclick="openCountryModal(true)" class="w-full sm:w-80 h-10 px-3.5 rounded-xl border border-black/[0.12] dark:border-white/[0.14] bg-white dark:bg-[#161617] text-xs font-semibold flex items-center justify-between">
-                          <span>${loc(cty.name)} (${cty.iso3} · Base US$${cty.usdHr}/h)</span><span class="text-[#0071e3]">Change ›</span>
+                          <span>${loc(cty.name)} (${cty.iso3} · Base US$${cty.usdHr}/h)</span><span class="text-[#0071e3]">切换 ›</span>
                         </button>
                       </div>
                       <div class="space-y-1.5">
-                        <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">Engineering Tier</div>
+                        <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">${state.lang === "en" ? "Engineering Tier" : "工程师技术等级系数"}</div>
                         <div class="flex flex-wrap gap-2">
                           ${p.subSpecs.map(sp => `
                             <button type="button" onclick="setSubSpec('${sp.id}')" class="px-3.5 py-2 rounded-full border border-black/[0.1] dark:border-white/[0.12] text-xs font-semibold ${state.subSpec === sp.id ? 'sku-pill-active' : ''}">${loc(sp.label)}</button>
@@ -854,9 +982,9 @@
                   ` : ""}
 
                   <!-- ADD-ON SERVICE -->
-                  ${p.addon ? `
+                  ${p.addon && !isOffShelf ? `
                     <div class="space-y-1.5">
-                      <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">Turnkey Brocent Deployment &amp; Managed Onboarding</div>
+                      <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">${state.lang === "en" ? "Turnkey Brocent Deployment & Managed Onboarding" : "连带选购博迅当地安装上架与代办实施包"}</div>
                       <label class="p-3.5 rounded-2xl border ${state.addon ? 'sku-pill-active' : 'border-black/[0.1] dark:border-white/[0.12]'} flex items-start gap-2.5 cursor-pointer transition">
                         <input type="checkbox" ${state.addon ? "checked" : ""} onchange="toggleAddon(this.checked)" class="mt-0.5 rounded accent-[#0071e3]" />
                         <div class="flex-1 text-xs">
@@ -867,36 +995,51 @@
                     </div>
                   ` : ""}
 
-                  <!-- QUANTITY + APPLE/DELL DUAL CTA -->
+                  <!-- QUANTITY + GOVERNANCE-AWARE DUAL CTA (Locks automatically when Off-Shelf / EOS) -->
                   <div class="pt-4 border-t border-black/[0.08] dark:border-white/[0.1] space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-4">
-                      ${!p.fixedQty ? `
-                        <div class="flex items-center gap-3">
-                          <span class="text-xs font-semibold text-[#1d1d1f] dark:text-white">Quantity</span>
-                          <div class="inline-flex items-center rounded-full border border-black/[0.14] dark:border-white/[0.16] bg-white dark:bg-black overflow-hidden">
-                            <button type="button" onclick="stepQty(-${stepSize})" class="w-9 h-9 font-mono text-sm font-semibold hover:bg-black/[0.05]">−</button>
-                            <input type="number" min="1" max="9999" value="${qty}" onchange="setQty(this.value)" aria-label="Purchase quantity" class="w-14 h-9 text-center font-mono text-xs font-semibold bg-transparent border-x border-black/[0.08] dark:border-white/[0.1] focus:outline-none" />
-                            <button type="button" onclick="stepQty(${stepSize})" class="w-9 h-9 font-mono text-sm font-semibold hover:bg-black/[0.05]">+</button>
-                          </div>
-                          <span class="text-xs text-[#6e6e73]">${loc(p.unitLabel).split('/')[0]}</span>
+                    ${isOffShelf ? `
+                      <div class="p-4 rounded-2xl bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.12] dark:border-white/[0.16] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-0.5">
+                          <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">${state.lang === "en" ? "This SKU is Delisted / End-of-Sale (EOS)" : "该历史型号已下架停售 (End-of-Sale)，新购加购已锁定"}</div>
+                          <div class="text-[11px] text-[#6e6e73]">${state.lang === "en" ? "Checkout disabled to prevent mis-ordering. Jump 1-click to the active successor model." : "为防止企业采购按老 BOM 误拍停产型号，请一键切换至原厂现行替代款选购。"}</div>
                         </div>
-                      ` : `<div></div>`}
-                      <div class="text-right">
-                        <div class="text-[11px] text-[#6e6e73]">Configured Subtotal</div>
-                        <div class="text-2xl font-semibold text-[#1d1d1f] dark:text-white tabular-nums tracking-tight">
-                          ${ev.isRfq ? (addonDisp > 0 ? `${fmtAmount(addonDisp)} + 2h Lock` : rfqTextMap[state.lang]) : fmtAmount(mainLineDisp + addonDisp)}
+                        <div class="flex items-center gap-2 shrink-0">
+                          <button type="button" disabled class="h-11 px-4 rounded-full bg-black/[0.08] dark:bg-white/[0.08] text-[#86868b] text-xs font-semibold cursor-not-allowed">已停售下架</button>
+                          ${p.replacementProductId ? `
+                            <button type="button" onclick="switchProductById('${p.replacementProductId}')" class="h-11 px-5 rounded-full ads-btn-primary text-xs font-semibold whitespace-nowrap">前往在售替代款 ›</button>
+                          ` : ""}
                         </div>
                       </div>
-                    </div>
+                    ` : `
+                      <div class="flex flex-wrap items-center justify-between gap-4">
+                        ${!p.fixedQty ? `
+                          <div class="flex items-center gap-3">
+                            <span class="text-xs font-semibold text-[#1d1d1f] dark:text-white">${state.lang === "en" ? "Quantity" : "采购数量"}</span>
+                            <div class="inline-flex items-center rounded-full border border-black/[0.14] dark:border-white/[0.16] bg-white dark:bg-black overflow-hidden">
+                              <button type="button" onclick="stepQty(-${stepSize})" class="w-9 h-9 font-mono text-sm font-semibold hover:bg-black/[0.05]">−</button>
+                              <input type="number" min="1" max="9999" value="${qty}" onchange="setQty(this.value)" aria-label="Purchase quantity" class="w-14 h-9 text-center font-mono text-xs font-semibold bg-transparent border-x border-black/[0.08] dark:border-white/[0.1] focus:outline-none" />
+                              <button type="button" onclick="stepQty(${stepSize})" class="w-9 h-9 font-mono text-sm font-semibold hover:bg-black/[0.05]">+</button>
+                            </div>
+                            <span class="text-xs text-[#6e6e73]">${loc(p.unitLabel).split('/')[0]}</span>
+                          </div>
+                        ` : `<div></div>`}
+                        <div class="text-right">
+                          <div class="text-[11px] text-[#6e6e73]">${loc(activePlan.title)} · ${state.lang === "en" ? "Configured Subtotal" : "当前配置小计"}</div>
+                          <div class="text-2xl font-semibold text-[#1d1d1f] dark:text-white tabular-nums tracking-tight">
+                            ${ev.isRfq ? (addonDisp > 0 ? `${fmtAmount(addonDisp)} + 2h Lock` : rfqTextMap[state.lang]) : `${fmtAmount(mainLineDisp + addonDisp)}${activePlan.isMonthlyInstallment ? " /月" : ""}`}
+                          </div>
+                        </div>
+                      </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                      <button type="button" onclick="commitToCart(false)" class="h-12 rounded-full ads-btn-primary text-sm inline-flex items-center justify-center gap-2">
-                        <span>Add to Bag · 加入采购袋</span>
-                      </button>
-                      <button type="button" onclick="commitToCart(true)" class="h-12 rounded-full ads-btn-obsidian text-sm inline-flex items-center justify-center gap-2">
-                        <span>Lock Official Quote / Checkout ›</span>
-                      </button>
-                    </div>
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" onclick="commitToCart(false)" class="h-12 rounded-full ads-btn-primary text-sm inline-flex items-center justify-center gap-2">
+                          <span>${isRenewalOnly ? "Add Renewal SKU to Bag · 加入续期采购袋" : "Add to Bag · 加入采购袋"}</span>
+                        </button>
+                        <button type="button" onclick="commitToCart(true)" class="h-12 rounded-full ads-btn-obsidian text-sm inline-flex items-center justify-center gap-2">
+                          <span>Lock Official Quote / Checkout ›</span>
+                        </button>
+                      </div>
+                    `}
                   </div>
                 </div>
               </div>
@@ -914,9 +1057,15 @@
                 <a href="#sec-global" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-800 dark:text-slate-100 hover:bg-teal-50 dark:hover:bg-slate-800 hover:text-teal-700 whitespace-nowrap">05 142国开票与本地保障</a>
                 <a href="#sec-faq" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-800 dark:text-slate-100 hover:bg-teal-50 dark:hover:bg-slate-800 hover:text-teal-700 whitespace-nowrap">06 常见采购问答 (${dossier.faqs.length})</a>
               </div>
-              <button type="button" onclick="commitToCart(false)" class="hidden xl:inline-flex px-3.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shrink-0 transition">
-                + 加入购物车 (${ev.displayPrice})
-              </button>
+              ${isOffShelf ? `
+                <button type="button" onclick="switchProductById('${p.replacementProductId || 'fortinet-fortigate'}')" class="hidden xl:inline-flex px-3.5 py-1.5 rounded-full ads-btn-primary text-xs font-semibold shrink-0 transition">
+                  查看在售升级替代款 ›
+                </button>
+              ` : `
+                <button type="button" onclick="commitToCart(false)" class="hidden xl:inline-flex px-3.5 py-1.5 rounded-full ads-btn-primary text-xs font-semibold shrink-0 transition">
+                  + 加入采购袋 (${planAdjustedUnitStr})
+                </button>
+              `}
             </nav>
 
             <!-- =============================================================== -->
@@ -1247,6 +1396,10 @@
 
       function renderCartAndMobileBar() {
         const cty = getCountry();
+        const activeP = getActiveProduct();
+        const activeV = getActiveVariant(activeP);
+        const activeSt = V8 ? V8.getListingStatus(activeP, activeV) : { code: "on_sale" };
+        const isOffShelf = activeSt.code === "off_shelf";
         const { recTotal, oneTotal, rfqCount, itemCount } = calcCartSummary();
         const recItems = state.cart.filter(i => i.recurring);
         const oneItems = state.cart.filter(i => !i.recurring);
@@ -1259,6 +1412,7 @@
                 <div class="min-w-0">
                   <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white leading-snug">${loc(it.title)}</div>
                   <div class="font-mono text-[10px] text-[#86868b] mt-0.5">${it.sku}</div>
+                  ${it.paymentPlanLabel ? `<div class="mt-1 inline-block px-2 py-0.5 rounded bg-[#0071e3]/[0.08] text-[#0066cc] dark:text-[#2997ff] text-[10px] font-medium">${loc(it.paymentPlanLabel)}</div>` : ""}
                 </div>
                 <button type="button" onclick="removeCartUid('${it.uid}')" class="text-xs text-[#86868b] hover:text-[#1d1d1f]">✕</button>
               </div>
@@ -1312,8 +1466,55 @@
           <div class="flex items-center gap-2">
             <a href="./pricing-marketplace-redesign.html" class="px-2.5 py-1 text-xs font-medium text-[#1d1d1f] dark:text-white shrink-0">商城</a>
             <button type="button" onclick="openCartDrawer(true)" class="px-2.5 py-1 text-xs font-medium text-[#0071e3] shrink-0">采购袋(${itemCount})</button>
-            <button type="button" onclick="commitToCart(false)" class="flex-1 h-10 rounded-full ads-btn-obsidian text-xs whitespace-nowrap">加入采购袋</button>
-            <button type="button" onclick="commitToCart(true)" class="flex-1 h-10 rounded-full ads-btn-primary text-xs whitespace-nowrap">立即结算</button>
+            ${isOffShelf ? `
+              <button type="button" onclick="switchProductById('${activeP.replacementProductId || 'fortinet-fortigate'}')" class="flex-1 h-10 rounded-full ads-btn-primary text-xs whitespace-nowrap">已下架 · 前往在售替代款 ›</button>
+            ` : `
+              <button type="button" onclick="commitToCart(false)" class="flex-1 h-10 rounded-full ads-btn-obsidian text-xs whitespace-nowrap">加入采购袋</button>
+              <button type="button" onclick="commitToCart(true)" class="flex-1 h-10 rounded-full ads-btn-primary text-xs whitespace-nowrap">立即结算</button>
+            `}
+          </div>
+        `;
+      }
+
+      function renderLightboxModal() {
+        const box = document.getElementById("gallery-lightbox");
+        if (!box) return;
+        if (!state.lightboxOpen) {
+          box.classList.add("hidden");
+          return;
+        }
+        box.classList.remove("hidden");
+        const p = getActiveProduct();
+        const v = getActiveVariant(p);
+        const cty = getCountry();
+        const gal = V8.getGalleryDefinition(p, state.lang);
+        const safeIdx = Math.min(state.galleryIdx, gal.slides.length - 1);
+        const curSlide = gal.slides[safeIdx] || gal.slides[0];
+
+        document.getElementById("gallery-lightbox-inner").innerHTML = `
+          <div class="px-5 py-3.5 border-b border-black/[0.08] dark:border-white/[0.12] flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="font-mono text-[10px] text-[#0071e3] dark:text-[#2997ff] uppercase">${p.brand} · MPN ${v.sku} · 1200×900 OEM STUDIO INSPECTION</div>
+              <div class="text-xs sm:text-sm font-semibold text-[#1d1d1f] dark:text-white truncate">${loc(p.title)} — [${safeIdx + 1}/${gal.slides.length}] ${curSlide.tag}</div>
+            </div>
+            <button type="button" onclick="openLightbox(false)" aria-label="Close High-Res Lightbox" class="w-8 h-8 rounded-full bg-[#f5f5f7] dark:bg-white/[0.1] text-sm font-semibold shrink-0">✕</button>
+          </div>
+          <div class="relative aspect-[4/3] max-h-[66vh] w-full bg-[#f5f5f7] dark:bg-[#1c1c1e] flex items-center justify-center overflow-hidden mx-auto">
+            ${V8.renderPdpGallerySlideHtml(p, safeIdx, cty, state.lang)}
+            ${gal.slides.length > 1 ? `
+              <button type="button" onclick="stepGalleryIdx(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 dark:bg-black/75 border border-black/[0.1] text-lg font-semibold shadow-md">‹</button>
+              <button type="button" onclick="stepGalleryIdx(1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 dark:bg-black/75 border border-black/[0.1] text-lg font-semibold shadow-md">›</button>
+            ` : ""}
+          </div>
+          <div class="p-4 border-t border-black/[0.08] dark:border-white/[0.12] bg-[#fbfbfd] dark:bg-[#161617] space-y-3">
+            <div class="text-xs text-[#1d1d1f] dark:text-[#d2d2d7]">
+              <strong class="font-mono text-[#0071e3] dark:text-[#2997ff] mr-2">[${curSlide.tag}]</strong>${curSlide.caption}
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+              ${gal.slides.map((sl, idx) => `
+                <button type="button" onclick="setGalleryIdx(${idx})" class="px-3 py-1.5 rounded-full border text-[11px] font-semibold whitespace-nowrap transition ${safeIdx === idx ? 'bg-[#1d1d1f] text-white border-[#1d1d1f] dark:bg-white dark:text-[#1d1d1f]' : 'border-black/[0.1] dark:border-white/[0.14] text-[#6e6e73] dark:text-[#d2d2d7]'}">${idx + 1}. ${sl.tag}</button>
+              `).join("")}
+            </div>
           </div>
         `;
       }
@@ -1382,7 +1583,9 @@
         renderMainPdp();
         renderCartAndMobileBar();
         renderCountryModal();
+        renderLightboxModal();
       }
+      window.renderPage = renderPage;
 
       /* --- ACTIONS --- */
       function initProductState(prodId, skuOrVarId) {
@@ -1395,6 +1598,9 @@
         if (!vr) vr = p.variants.find(v => v.default) || p.variants[0];
         state.variantId = vr.id;
         state.secSpecId = p.secondarySpecs ? p.secondarySpecs[0].id : null;
+        const plans = V8 ? V8.getPaymentPlans(p) : [];
+        const defPlan = plans.find(pl => pl.default) || plans[0];
+        state.paymentPlanId = defPlan ? defPlan.id : "";
         const minTier = vr.tiers ? vr.tiers[0].min : 1;
         state.qty = p.fixedQty ? 1 : Math.max(minTier, p.defaultQty || 1);
         state.addon = !!p.addon;
@@ -1407,7 +1613,7 @@
         renderPage();
       };
       window.switchProductInPlace = function (e, prodId) {
-        if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return; // allow native open in new tab!
+        if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return;
         if (e) e.preventDefault();
         window.switchProductById(prodId);
       };
@@ -1420,11 +1626,30 @@
         renderPage();
       };
       window.selectSecSpec = function (ssId) { state.secSpecId = ssId; renderPage(); };
+      window.selectPaymentPlan = function (planId) { state.paymentPlanId = planId; renderPage(); };
+      window.togglePricingNotes = function () { state.pricingNoteOpen = !state.pricingNoteOpen; renderPage(); };
       window.setRegion = function (r) { state.region = r; renderPage(); };
       window.setTerm = function (tm) { state.term = tm; renderPage(); };
       window.setSubSpec = function (sp) { state.subSpec = sp; renderPage(); };
       window.toggleAddon = function (chk) { state.addon = chk; renderPage(); };
       window.setGalleryIdx = function (idx) { state.galleryIdx = idx; renderPage(); };
+      window.stepGalleryIdx = function (delta) {
+        const p = getActiveProduct();
+        const gal = V8.getGalleryDefinition(p, state.lang);
+        const len = gal.slides.length || 1;
+        state.galleryIdx = (state.galleryIdx + delta + len) % len;
+        renderPage();
+      };
+      window.openLightbox = function (open) {
+        state.lightboxOpen = Boolean(open);
+        renderLightboxModal();
+      };
+      document.addEventListener("keydown", function (e) {
+        if (!state.lightboxOpen) return;
+        if (e.key === "Escape") window.openLightbox(false);
+        else if (e.key === "ArrowLeft") window.stepGalleryIdx(-1);
+        else if (e.key === "ArrowRight") window.stepGalleryIdx(1);
+      });
       window.toggleSchemaView = function () { state.showSchemaJson = !state.showSchemaJson; renderPage(); };
       window.stepQty = function (d) {
         const p = getActiveProduct(), v = getActiveVariant(p);
@@ -1441,29 +1666,42 @@
 
       window.commitToCart = function (openNow) {
         const p = getActiveProduct(), v = getActiveVariant(p), cty = getCountry();
+        const st = V8 ? V8.getListingStatus(p, v) : { code: "on_sale" };
+        if (st.code === "off_shelf") {
+          toast("该型号已停售下架 (EOS)，请切换至上方官方推荐替代型号");
+          return;
+        }
         const qty = p.fixedQty ? 1 : state.qty;
         const ev = evaluateProductVariant(p, v, qty);
+        const activePlan = getActivePaymentPlan(p);
+        const planMult = activePlan.mult || 1;
+        const isRecurringItem = Boolean(ev.recurring || activePlan.isMonthlyInstallment);
         const sec = p.secondarySpecs ? (p.secondarySpecs.find(s => s.id === state.secSpecId) || p.secondarySpecs[0]) : null;
         const secTag = sec ? ` · ${loc(sec.label)}` : "";
         const ctxTag = ` (${loc(cty.name)})`;
 
         upsertCart({
-          uid: `pdp-${p.id}-${v.id}-${sec ? sec.id : ''}-${cty.id}-${ev.activeTierMin || ''}`,
+          uid: `pdp-${p.id}-${v.id}-${sec ? sec.id : ''}-${activePlan.id}-${cty.id}-${ev.activeTierMin || ''}`,
           sku: v.sku,
           productId: p.id,
-          recurring: ev.recurring,
+          isHardware: p.delivery === "channel" || p.billingKind === "hardware" || p.billingKind === "hardware_rfq",
+          recurring: isRecurringItem,
           isRfq: ev.isRfq,
           qty,
-          unitUsd: ev.recurring ? (ev.unitUsd * ev.monthlyFactor) : ev.unitUsd,
+          paymentPlanId: activePlan.id,
+          paymentPlanLabel: activePlan.title,
+          unitUsd: ev.recurring ? (ev.unitUsd * planMult * ev.monthlyFactor) : (ev.unitUsd * planMult),
           nativeCur: ev.nativeCur,
-          nativeUnit: ev.recurring ? (ev.nativeUnit * ev.monthlyFactor) : ev.nativeUnit,
+          nativeUnit: ev.recurring ? (ev.nativeUnit * planMult * ev.monthlyFactor) : (ev.nativeUnit * planMult),
           title: {
             zh: `${p.title.zh} — ${v.label.zh}${secTag}${ctxTag}`,
             "zh-tw": `${p.title["zh-tw"]} — ${v.label["zh-tw"]}${secTag}${ctxTag}`,
             en: `${p.title.en} — ${v.label.en}${secTag}${ctxTag}`,
             ja: `${p.title.ja} — ${v.label.ja}${secTag}${ctxTag}`
           },
-          unitText: ev.monthlyFactor < 1
+          unitText: activePlan.isMonthlyInstallment
+            ? { zh: "台/月(36期租赁)", "zh-tw": "台/月(36期租賃)", en: "unit/mo (36m)", ja: "台/月(36ヶ月)" }
+            : ev.monthlyFactor < 1
             ? { zh: "席/月(年付折算)", "zh-tw": "席/月(年付折算)", en: "user/mo (eq.)", ja: "席/月(換算)" }
             : p.unitLabel
         });
@@ -1490,7 +1728,7 @@
         if (openNow) {
           window.location.href = `./pricing-checkout.html?country=${encodeURIComponent(state.countryId)}`;
         } else {
-          toast(`已加入购物车：${v.sku} × ${qty}`);
+          toast(`已加入采购袋：${v.sku} × ${qty}（${loc(activePlan.title)}）`);
         }
       };
 

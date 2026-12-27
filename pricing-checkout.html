@@ -187,12 +187,14 @@
   <script src="./assets/pricing-pdp-standard.js"></script>
   <script src="./assets/pricing-entity-tax-engine.js"></script>
   <script src="./assets/pricing-apple-dell-v7.js"></script>
+  <script src="./assets/pricing-oem-merchandising-v8.js"></script>
   <script>
     (function () {
       const BASE = window.BROCENT_STORE_DATA;
       const MALL = window.BROCENT_MALL_V3;
       const STD = window.BROCENT_PDP_STANDARD;
       const TAXENG = window.BROCENT_ENTITY_TAX_ENGINE;
+      const V8 = window.BROCENT_V8_MERCH;
 
       const hydratedFromUrl = (window.BROCENT_V7 && window.BROCENT_V7.hydrateSharedStateFromUrl)
         ? window.BROCENT_V7.hydrateSharedStateFromUrl()
@@ -947,16 +949,20 @@
                   <div class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
                     ${state.cart.map(it => {
                       const sub = getCartLineSubtotal(it);
+                      const prodRef = MALL.products.find(p => p.id === it.productId);
+                      const valMeta = (V8 && prodRef) ? V8.getPriceValidityMeta(prodRef, prodRef.variants[0], state.lang) : null;
                       return `
                         <div class="p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] space-y-2">
                           <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
                               <a href="./pricing-product-detail.html?id=${encodeURIComponent(it.productId)}&country=${state.countryId}" class="font-semibold text-[#1d1d1f] dark:text-white hover:text-[#0071e3] leading-snug block">${loc(it.title)}</a>
-                              <div class="flex items-center gap-2 mt-0.5 font-mono text-[10px] text-[#86868b]">
+                              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 font-mono text-[10px] text-[#86868b]">
                                 <span>MPN: ${it.sku}</span>
                                 <span>·</span>
                                 <span>${it.isHardware ? "Physical Hardware" : it.recurring ? "Subscription (OpEx)" : "Engineering / Audit"}</span>
+                                ${valMeta ? `<span>·</span><span class="text-[#0071e3] dark:text-[#2997ff]">${valMeta.shortBadge}</span>` : ""}
                               </div>
+                              ${it.paymentPlanLabel ? `<div class="mt-1 inline-flex items-center px-2 py-0.5 rounded-md bg-[#0071e3]/[0.08] text-[#0066cc] dark:text-[#2997ff] text-[10px] font-medium">${loc(it.paymentPlanLabel)}</div>` : ""}
                             </div>
                             <button type="button" onclick="removeItem('${it.uid}')" aria-label="Remove item" class="text-[#86868b] hover:text-[#1d1d1f]">✕</button>
                           </div>
