@@ -1135,21 +1135,28 @@
                   </div>
 
                   <div class="grid md:grid-cols-3 gap-4">
-                    <!-- Card 1: Order / Quote Status -->
+                    <!-- Card 1: Order / Quote Status & Regional Payment / Remittance Proof -->
                     <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
                       <div class="flex items-center justify-between">
                         <span class="font-mono text-[11px] font-bold text-teal-700 dark:text-teal-300">${ord.finosRef}</span>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isPaid ? 'bg-teal-100 text-teal-800' : 'bg-amber-100 text-amber-800'}">${isPaid ? '已生效履约中' : '锁价有效 (14天)'}</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isPaid || state.remittanceReceiptRef ? 'bg-teal-100 text-teal-800' : 'bg-amber-100 text-amber-800'}">${isPaid || state.remittanceReceiptRef ? '已收款核销 / 履约中' : '锁价有效 (14天)'}</span>
                       </div>
-                      <div class="font-extrabold text-sm text-slate-900 dark:text-white">刚从官网商城推入的采购单（共 ${ord.items.length} 项）</div>
+                      <div class="font-extrabold text-sm text-slate-900 dark:text-white">FINOS 商机与锁价单已落库（共 ${ord.items.length} 项）</div>
                       <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                        ${isPaid
-                          ? "款项/授信已确认，云授权正在通过 CSP 接口下发（1–4h），硬件出库 S/N 将自动归档。"
-                          : "采购走完内部审批后，在此一键上传盖章 PO 或银行水单，或随时点击切换信用卡在线秒付。"}
+                        收款渠道：<code>${ord.bank}</code>。<br>
+                        ${isPaid || state.remittanceReceiptRef
+                          ? `款项/授信已核销（${state.remittanceReceiptRef || "ONLINE-PAID"}），云授权 1–4h 自动下发，硬件 S/N 出库归档。`
+                          : "支持唤起分区域在线收银台（Stripe / 支付宝 / 微信 / PayNow / 转数快 FPS）或登记银行电汇流水号核销。"}
                       </p>
-                      <div class="pt-1 flex gap-2">
+                      ${!isPaid && !state.remittanceReceiptRef ? `
+                        <div class="pt-1 flex gap-1.5">
+                          <input type="text" value="${state.remittanceRefInput || ''}" oninput="state.remittanceRefInput=this.value" placeholder="输入水单号 / PayNow / FPS 流水号" class="flex-1 min-w-0 h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono text-[11px]" />
+                          <button type="button" onclick="submitDemoRemittanceProof()" class="px-3 h-8 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-[11px] shrink-0">登记核销</button>
+                        </div>
+                      ` : ""}
+                      <div class="pt-1 flex gap-2 flex-wrap">
                         <button type="button" onclick="printQuoteSheet()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 font-bold text-[11px]">下载 PDF 报价/账单</button>
-                        ${!isPaid ? `<button type="button" onclick="toast('演示：已上传企业盖章 PO，FINOS 自动转为正式履约订单！')" class="px-3 py-1.5 rounded-lg bg-teal-700 text-white font-bold text-[11px]">上传盖章 PO / 水单</button>` : ""}
+                        ${!isPaid && !state.remittanceReceiptRef ? `<button type="button" onclick="launchDemoStripeSession()" class="px-3 py-1.5 rounded-lg bg-[#0071e3] text-white font-bold text-[11px]">唤起区域在线支付 →</button>` : ""}
                       </div>
                     </div>
 
@@ -1162,17 +1169,17 @@
                       <div class="font-extrabold text-sm text-slate-900 dark:text-white">付款后自助申请法定电子税票（不默认乱开）</div>
                       <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
                         开票法人：<strong>${ord.entity}</strong>（<code>${ord.entityRegLabel}</code>）。<br>
-                        ${ord.hwCrossBorderUpliftPct > 0
-                          ? "本单采用离岸完税包干模式（T4/T5），仅开具签约主体 Commercial Invoice，系统已自动锁死禁止重复申领交付地本地红票/专票。"
-                          : `默认已生成电子收据；需报销抵扣时点下方按钮自助提交税号申领【${ord.eInvoiceName}】。`}
+                        ${(ord.hwCrossBorderUpliftPct > 0 || ord.modeCode === "T2" || ord.modeCode === "T3" || ord.modeCode === "T4")
+                          ? "本单采用 0% 跨境枢纽签约（T2/T3/T4），依法仅签发离岸签约主体 0% Commercial Invoice，系统已硬锁禁止申领交付地本地抵扣专票/红票。"
+                          : `遵循各国税控法规付款瞬间不盲开；核对抬头税号后点击下方自助申领【${ord.eInvoiceName}】。`}
                       </p>
                       ${state.einvoiceIssued ? `
                         <div class="p-2.5 rounded-lg bg-teal-50 dark:bg-teal-950/50 border border-teal-300 dark:border-teal-700 text-[11px] text-teal-900 dark:text-teal-200 font-bold">
-                          ✓ 已提交政府税控接口签发【${ord.eInvoiceName}】（买方税号：${state.einvoiceTaxIdInput || "已校验"}），PDF/XML 已归档至贵司门户。
+                          ✓ 已提交 FINOS 税控队列（单号：<code>${state.einvoiceTicketRef || 'EINV-2026-881204'}</code> · 票种：${state.einvoiceIssuedLabel || ord.eInvoiceName} · 税号：${state.einvoiceTaxIdInput || "0% 跨境免税号"}）。
                         </div>
                       ` : `
                         <button type="button" onclick="toggleEinvoiceForm()" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-bold text-[11px]">
-                          ${state.einvoiceFormOpen ? "收起自助开票表单" : "自助申请法定税票 / Commercial Invoice"}
+                          ${state.einvoiceFormOpen ? "收起自助开票工作台" : "自助申请法定税票 / Commercial Invoice"}
                         </button>
                       `}
                     </div>
@@ -1195,26 +1202,37 @@
                   ${state.einvoiceFormOpen && !state.einvoiceIssued ? `
                     <div class="p-4 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-300 dark:border-teal-700 space-y-3 fade-in">
                       <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="font-extrabold text-sm text-slate-950 dark:text-white">自助申请【${ord.eInvoiceName}】（出票法人：${ord.entity}）</div>
-                        <span class="font-mono text-[10px] text-teal-800 dark:text-teal-300">防范 MyInvois 72h / 印度 IRP 24h / 跨月红冲锁死风险</span>
+                        <div class="font-extrabold text-sm text-slate-950 dark:text-white">POST /api/public-store/invoice-request — 自助申领【${ord.eInvoiceName}】</div>
+                        <span class="font-mono text-[10px] text-teal-800 dark:text-teal-300">11国法定税号格式强校验 · T2/T3/T4 跨境税锁联动</span>
                       </div>
-                      <div class="grid sm:grid-cols-3 gap-3">
+                      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         <div class="space-y-1">
-                          <label class="font-bold text-slate-700 dark:text-slate-200">${ord.eInvoiceFields[0] || "买方法定公司全称"} *</label>
-                          <input type="text" value="${ord.companyName}" readonly class="w-full h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold" />
+                          <label class="font-bold text-slate-700 dark:text-slate-200">申请法定票种 *</label>
+                          <select onchange="state.einvoiceKind=this.value;renderPage()" class="w-full h-9 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold">
+                            ${(ord.hwCrossBorderUpliftPct > 0 || ord.modeCode === "T2" || ord.modeCode === "T3" || ord.modeCode === "T4" || ord.entityCode === "HK")
+                              ? `<option value="crossborder_commercial_invoice">0% 跨境商业发票 (Offshore Commercial Invoice)</option>`
+                              : ord.entityCode === "CN"
+                                ? `<option value="cn_special_fapiao" ${state.einvoiceKind !== 'cn_general_fapiao' ? 'selected' : ''}>金税四期 · 数电增值税专用发票 (6%/13%)</option><option value="cn_general_fapiao" ${state.einvoiceKind === 'cn_general_fapiao' ? 'selected' : ''}>金税四期 · 数电增值税普通发票</option>`
+                                : `<option value="local_statutory_tax_invoice">${ord.eInvoiceName}</option><option value="crossborder_commercial_invoice">标准商业发票 (Commercial Invoice)</option>`}
+                          </select>
                         </div>
                         <div class="space-y-1">
-                          <label class="font-bold text-slate-700 dark:text-slate-200">${ord.eInvoiceFields[1] || "法定纳税识别号 / UEN / 统编 / 信用代码"} *</label>
-                          <input type="text" value="${state.einvoiceTaxIdInput}" oninput="state.einvoiceTaxIdInput=this.value" placeholder="填写准确法定税号（实时格式校验）" class="w-full h-9 px-3 rounded-lg border border-teal-500 bg-white dark:bg-slate-900 font-mono text-xs" />
+                          <label class="font-bold text-slate-700 dark:text-slate-200">${ord.eInvoiceFields[0] || "买方法定企业抬头"} *</label>
+                          <input type="text" value="${state.einvoiceTitleInput || ord.companyName}" oninput="state.einvoiceTitleInput=this.value" class="w-full h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold" />
                         </div>
                         <div class="space-y-1">
-                          <label class="font-bold text-slate-700 dark:text-slate-200">${ord.eInvoiceFields[2] || "注册地址 / 分公司代码"}</label>
-                          <input type="text" value="${state.einvoiceBranchInput}" oninput="state.einvoiceBranchInput=this.value" class="w-full h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
+                          <label class="font-bold text-slate-700 dark:text-slate-200">${ord.eInvoiceFields[1] || "法定纳税识别号 / UEN / 统编 / VAT"} *</label>
+                          <input type="text" value="${state.einvoiceTaxIdInput || ''}" oninput="state.einvoiceTaxIdInput=this.value" placeholder="${ord.entityCode === 'CN' ? '18位统一社会信用代码' : ord.entityCode === 'TW' ? '8位统一编号 (GUI)' : ord.entityCode === 'SG' ? '9-10位 ACRA UEN' : ord.entityCode === 'VN' ? '10/13位越南税号 MST' : '输入法定税号'}" class="w-full h-9 px-3 rounded-lg border border-teal-500 bg-white dark:bg-slate-900 font-mono text-xs" />
+                        </div>
+                        <div class="space-y-1">
+                          <label class="font-bold text-slate-700 dark:text-slate-200">${ord.entityCode === 'CN' && state.einvoiceKind !== 'cn_general_fapiao' ? '基本户开户行及账号 (数电专票必填) *' : (ord.eInvoiceFields[2] || '收票邮箱 / Peppol ID')}</label>
+                          <input type="text" value="${state.einvoiceBranchInput || ''}" oninput="state.einvoiceBranchInput=this.value" placeholder="${ord.entityCode === 'CN' ? '如：招商银行北京朝阳支行 1109****' : ord.workEmail}" class="w-full h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
                         </div>
                       </div>
+                      ${state.einvoiceError ? `<div class="p-2.5 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800 text-red-700 dark:text-red-300 text-[11px] font-bold">${state.einvoiceError}</div>` : ""}
                       <div class="flex items-center justify-end gap-2">
                         <button type="button" onclick="toggleEinvoiceForm()" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold">取消</button>
-                        <button type="button" onclick="issueStatutoryEinvoice()" class="px-4 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold">核对无误 · 立即调用 FINOS 税控接口开具 →</button>
+                        <button type="button" onclick="issueStatutoryEinvoice()" class="px-4 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold">校验法定税号并提交 FINOS 开票队列 →</button>
                       </div>
                     </div>
                   ` : ""}
@@ -1366,57 +1384,83 @@
         document.getElementById("api-spec-modal-inner").innerHTML = `
           <div class="px-5 sm:px-6 py-4 bg-slate-950 text-white flex items-center justify-between gap-3">
             <div>
-              <div class="text-[11px] font-mono text-teal-300">PRODUCTION INTEGRATION CONTRACT · BROCENT-WEBSITE ↔ FINOS (fin.centoffer.com)</div>
-              <h3 class="text-sm sm:text-base font-extrabold">官网前店与 FINOS 后厂对接：HMAC 签名 API 契约与 11 法人税务矩阵同步</h3>
+              <div class="text-[11px] font-mono text-teal-300">LIVE PRODUCTION API SUITE · BROCENT-WEBSITE ↔ FINOS (fin.centoffer.com/sales-mcp)</div>
+              <h3 class="text-sm sm:text-base font-extrabold">官网商城与 FINOS 后厂直连：五大无状态 HMAC 生产接口与 11 法人税控契约</h3>
             </div>
             <button type="button" onclick="openApiSpecModal(false)" class="w-8 h-8 rounded-lg bg-slate-800 text-white">✕</button>
           </div>
 
-          <div class="p-5 sm:p-6 space-y-5 text-xs max-h-[80vh] overflow-y-auto">
+          <div class="p-5 sm:p-6 space-y-5 text-xs max-h-[82vh] overflow-y-auto">
             <div class="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800 text-slate-700 dark:text-slate-200 leading-relaxed">
-              <strong>复用现网成熟底座：</strong> 官网 <code>BROCENT-WEBSITE</code> 现网已具备完整的服务端 HMAC-SHA256 签名工具（<code>apps/web/src/lib/finLeadClient.ts</code>）。在此同一通道下同步公开商品池与 <strong>11 法人税务矩阵 (<code>GET /api/public-store/entity-tax-matrix</code>)</strong>，即可实现改配置不改代码的可持续维护：
+              <strong>生产级安全与解耦底座：</strong> 官网 <code>BROCENT-WEBSITE</code> 服务端以无状态 <code>HMAC-SHA256</code> 签发令牌（<code>storeSessionTokens.ts</code>）串联全链路，价格与付款计划系数 <strong>100% 服务端权威重算</strong>，并通过 Streamable HTTP MCP 桥接器（<code>finosMcpBridge.ts</code>）实时落库 FINOS 客户、商机与 14 天锁价单：
             </div>
 
-            <div class="grid md:grid-cols-3 gap-4">
-              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
-                <span class="px-2 py-0.5 rounded bg-slate-900 dark:bg-teal-700 text-white font-mono text-[10px] font-bold">API 01 · 目录与11法人矩阵同步</span>
-                <div class="font-mono font-bold text-slate-900 dark:text-white break-all">GET /api/public-store/catalog-feed</div>
-                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                  服务端物理剥离底价与毛利，同步商品目录及 FINOS <code>issuing_entities</code>（11法人证照号、地址、税率、完税溢价参数）。
-                </p>
-              </div>
-
-              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
-                <span class="px-2 py-0.5 rounded bg-slate-900 dark:bg-teal-700 text-white font-mono text-[10px] font-bold">API 02 · 老客轻认证与授信查询</span>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-900 dark:bg-teal-700 text-white font-mono text-[10px] font-bold">API 01 · 老客轻认证 &amp; Net 30 授信</span>
                 <div class="font-mono font-bold text-slate-900 dark:text-white break-all">POST /api/public-store/customer-otp</div>
                 <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                  老客户输入邮箱校验 6 位一次性验证码，返回脱敏抬头、历史绑定签约主体与 Net 30 可用授信额度。
+                  实时查询 FINOS 企业档案，通过 Microsoft Graph 发送 6 位验证码，常量时间比对后签发 30m <code>checkoutSessionToken</code> 解锁月结授信。
                 </p>
               </div>
 
-              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-2">
-                <span class="px-2 py-0.5 rounded bg-slate-900 dark:bg-teal-700 text-white font-mono text-[10px] font-bold">API 03 · 按法人落库 &amp; 门户自助开票</span>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-900 dark:bg-teal-700 text-white font-mono text-[10px] font-bold">API 02 · 权威计价 &amp; 锁价单落库</span>
                 <div class="font-mono font-bold text-slate-900 dark:text-white break-all">POST /api/public-store/checkout</div>
                 <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                  携带匹配后的 <code>finos_org_id: ${tx.entity.orgId}</code> 与交易定式 <code>${tx.modeCode}</code> 落库 FINOS，生成对应法人前缀报价单/订单，付款后在门户开放法定电子税票申领。
+                  拦截下架 EOS SKU 与篡改价格，自动去重/静默建档 FINOS <code>Customer + OPTY + 14d Estimate Draft</code>，签发 14 天 <code>orderAccessToken</code>。
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-900 dark:bg-teal-700 text-white font-mono text-[10px] font-bold">API 03 · 分区域收银 &amp; 水单核销</span>
+                <div class="font-mono font-bold text-slate-900 dark:text-white break-all">POST /api/public-store/payment-session</div>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                  按签约主体与币种动态路由支付宝/微信/PayNow/FPS/SEPA/FPX/Card，或登记电汇水单号生成 <code>PAY-2026-*</code> 写入 FINOS 商机流水。
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-900 dark:bg-teal-700 text-white font-mono text-[10px] font-bold">API 04 · 支付网关签名回调</span>
+                <div class="font-mono font-bold text-slate-900 dark:text-white break-all">POST /api/public-store/payment-webhook</div>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                  校验 <code>Stripe-Signature</code> (HMAC-SHA256 + 300s 防重放)，回写 FINOS 到账状态并<strong>严格遵循付款瞬间不盲开发票</strong>。
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-900 dark:bg-teal-700 text-white font-mono text-[10px] font-bold">API 05 · 付款后自助法定电子税票</span>
+                <div class="font-mono font-bold text-slate-900 dark:text-white break-all">POST /api/public-store/invoice-request</div>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                  强校验 11 国税号（18位信用代码+专票开户行、8位统编、ACRA UEN、越南 MST 等）与 T2/T3/T4 离岸税锁，写入 FINOS <code>EINV-2026-*</code> 队列。
+                </p>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
+                <span class="px-2 py-0.5 rounded bg-slate-700 text-white font-mono text-[10px] font-bold">SECURITY · 底价与毛利物理隔离</span>
+                <div class="font-mono font-bold text-slate-900 dark:text-white break-all">finosMcpBridge.ts · Zero-Leak</div>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                  仅使用服务端环境变量 <code>FINOS_MCP_TOKEN</code> 通信；总代 <code>reseller_price</code> 与毛利字段永不下发浏览器端。
                 </p>
               </div>
             </div>
 
             <div class="space-y-1.5">
-              <div class="font-mono text-[11px] font-bold text-slate-700 dark:text-slate-300">当前收银台状态实时生成的签名载荷预览：</div>
+              <div class="font-mono text-[11px] font-bold text-slate-700 dark:text-slate-300">当前收银台状态实时生成的服务端落库与区域收单载荷预览：</div>
               <pre class="p-3.5 rounded-xl bg-slate-950 text-teal-300 font-mono text-[11px] overflow-x-auto leading-relaxed">{
-  "idempotency_key": "chk_20261226_${tx.entity.code.toLowerCase()}_9f82c1",
+  "idempotency_key": "chk_20261229_${tx.entity.code.toLowerCase()}_9f82c1",
   "transaction_archetype": "${tx.modeCode}",
   "finos_issuing_org_id": ${tx.entity.orgId},
   "finos_issuing_legal_name": "${tx.entity.legalName}",
   "buyer_country_iso2": "${tx.buyerIso}",
   "delivery_country_iso2": "${state.countryId}",
   "settlement_currency": "${state.currency}",
-  "tax_summary": {
+  "order_access_token": "eyJ0eXAiOiJvcmRlcl9hY2Nlc3MiLCJleHAiOjE3NjgyN...",
+  "tax_and_einvoice_policy": {
     "output_service_tax_pct": ${tx.outputServiceTaxPct},
     "output_goods_tax_pct": ${tx.outputGoodsTaxPct},
     "crossborder_trapped_hw_uplift_pct": ${tx.hwCrossBorderUpliftPct},
+    "lock_no_local_delivery_tax_invoice": ${Boolean(tx.hwCrossBorderUpliftPct > 0 || tx.modeCode === "T2" || tx.modeCode === "T3" || tx.modeCode === "T4")},
     "post_payment_einvoice_system": "${tx.entity.eInvoiceName}"
   }
 }</pre>
@@ -1587,20 +1631,98 @@
 
       window.toggleEinvoiceForm = function () {
         state.einvoiceFormOpen = !state.einvoiceFormOpen;
+        state.einvoiceError = "";
+        renderPage();
+      };
+
+      window.submitDemoRemittanceProof = function () {
+        const raw = (state.remittanceRefInput || "").trim();
+        if (raw.length < 4) {
+          toast("请输入至少 4 位银行水单号 / PayNow / 转数快 FPS / 支付宝流水号");
+          return;
+        }
+        const receipt = `PAY-2026-${Math.floor(100000 + Math.random() * 899999)}`;
+        state.remittanceReceiptRef = `${receipt} (${raw})`;
+        toast(`已写入 FINOS 财务核销队列：${receipt}`);
+        renderPage();
+      };
+
+      window.launchDemoStripeSession = function () {
+        const ord = state.submittedOrder;
+        if (!ord) return;
+        const railMap = {
+          CNY: "支付宝 / 微信支付 / 银联企业收银台",
+          SGD: "Stripe SG (PayNow QR / 企业信用卡 / Alipay)",
+          HKD: "Stripe HK (转数快 FPS / 企业卡 / AlipayHK / WeChat Pay HK)",
+          EUR: "Stripe EU (SEPA Direct Debit / 企业卡)",
+          PLN: "Stripe PL (Przelewy24 / SEPA / 企业卡)",
+          MYR: "Stripe MY (FPX 企业网银 / 企业卡)",
+          THB: "Stripe TH (PromptPay QR / 企业卡)",
+          USD: "Stripe Global (Corporate Card / US ACH)"
+        };
+        const rail = railMap[ord.currency] || `Stripe Regional Checkout (${ord.currency})`;
+        const receipt = `PAY-2026-${Math.floor(100000 + Math.random() * 899999)}`;
+        state.remittanceReceiptRef = `${receipt} [ONLINE · ${rail}]`;
+        toast(`已通过 ${rail} 完成在线收单并触发 Webhook 到账回写（付款瞬间不盲开发票，请按需在右侧自助申领税票）`);
         renderPage();
       };
 
       window.issueStatutoryEinvoice = function () {
-        if (!state.einvoiceTaxIdInput.trim()) {
-          state.einvoiceTaxIdInput = state.submittedOrder && state.submittedOrder.entityCode === "CN"
-            ? "91310000MA1FL8829X"
-            : state.submittedOrder && state.submittedOrder.entityCode === "VN"
-            ? "0316882910"
-            : "TAX-VERIFIED-2026";
+        const ord = state.submittedOrder;
+        if (!ord) return;
+        state.einvoiceError = "";
+        const isLockedOffshore = Boolean(ord.hwCrossBorderUpliftPct > 0 || ord.modeCode === "T2" || ord.modeCode === "T3" || ord.modeCode === "T4" || ord.entityCode === "HK");
+        const kind = isLockedOffshore
+          ? "crossborder_commercial_invoice"
+          : (state.einvoiceKind || (ord.entityCode === "CN" ? "cn_special_fapiao" : "local_statutory_tax_invoice"));
+        const title = (state.einvoiceTitleInput || ord.companyName || "").trim();
+        const taxId = (state.einvoiceTaxIdInput || "").trim().toUpperCase();
+        const branchOrEmail = (state.einvoiceBranchInput || "").trim();
+
+        if (title.length < 2) {
+          state.einvoiceError = "请填写完整的买方法定企业抬头（至少 2 个字符）。";
+          renderPage();
+          return;
         }
+
+        if (kind !== "crossborder_commercial_invoice") {
+          const rules = {
+            CN: { re: /^[0-9A-HJ-NPQRTUWXY]{2}\d{6}[0-9A-HJ-NPQRTUWXY]{10}$/, msg: "中国大陆金税四期开票须输入有效的 18 位统一社会信用代码（如 91310000MA1FL8829X）。" },
+            TW: { re: /^\d{8}$/, msg: "台湾三联式电子统一发票须输入 8 位营利事业统一编号（GUI）。" },
+            SG: { re: /^[0-9A-Z]{8,10}$/, msg: "新加坡 InvoiceNow / GST 税票须输入 8–10 位 ACRA UEN 编号。" },
+            VN: { re: /^\d{10}(-\d{3})?$/, msg: "越南增值税红票（Hóa đơn GTGT）须输入 10 位或 13 位越南税号 MST（如 0316882910）。" },
+            IN: { re: /^\d{2}[A-Z0-9]{13}$/, msg: "印度 GST E-Invoice (IRP) 须输入标准 15 位 GSTIN 税号。" },
+            MY: { re: /^[A-Z0-9-]{8,16}$/, msg: "马来西亚 LHDN MyInvois 电子税票须输入 8–16 位 TIN / SSM 编号。" },
+            TH: { re: /^\d{13}$/, msg: "泰国 e-Tax Invoice 须输入 13 位法定纳税识别号。" },
+            JP: { re: /^T?\d{13}$/, msg: "日本适格请求书（Qualified Invoice）须输入 13 位法人番号。" },
+            PL: { re: /^(PL)?[A-Z0-9]{8,14}$/, msg: "波兰 KSeF / 欧盟 VAT 税票须输入有效 NIP 或欧盟 VIES VAT 税号。" },
+            US: { re: /^\d{2}-?\d{7}$/, msg: "美国商业税务凭证请输入 9 位联邦 EIN（如 12-3456789）。" }
+          };
+          const rule = rules[ord.entityCode];
+          if (rule && !rule.re.test(taxId)) {
+            state.einvoiceError = rule.msg;
+            renderPage();
+            return;
+          }
+          if (ord.entityCode === "CN" && kind === "cn_special_fapiao" && branchOrEmail.length < 6) {
+            state.einvoiceError = "申请中国大陆【数电增值税专用发票】时，必须填写买方基本户开户银行及银行账号。";
+            renderPage();
+            return;
+          }
+        }
+
+        state.einvoiceTaxIdInput = taxId || "OFFSHORE-0PCT-EXEMPT";
+        state.einvoiceTicketRef = `EINV-2026-${Math.floor(100000 + Math.random() * 899999)}`;
+        state.einvoiceIssuedLabel = kind === "crossborder_commercial_invoice"
+          ? "0% 跨境商业发票 (Commercial Invoice)"
+          : kind === "cn_special_fapiao"
+            ? "金税四期 · 数电增值税专用发票"
+            : kind === "cn_general_fapiao"
+              ? "金税四期 · 数电增值税普通发票"
+              : ord.eInvoiceName;
         state.einvoiceIssued = true;
         state.einvoiceFormOpen = false;
-        toast("法定电子税票申请已通过 FINOS 税控校验并签发归档！");
+        toast(`法定税票申请已通过校验并写入 FINOS 队列：${state.einvoiceTicketRef}`);
         renderPage();
       };
 
@@ -1715,12 +1837,23 @@
         state.contactName = contact;
         state.einvoiceFormOpen = false;
         state.einvoiceIssued = false;
+        state.einvoiceError = "";
+        state.einvoiceTicketRef = "";
+        state.einvoiceIssuedLabel = "";
+        state.einvoiceTitleInput = company;
+        state.einvoiceTaxIdInput = "";
+        state.einvoiceBranchInput = "";
+        state.remittanceReceiptRef = "";
+        state.remittanceRefInput = "";
         persistShared();
 
         const cty = getCountry();
         const comp = analyzeCartComposition();
         const tx = comp.taxEval;
         const ent = tx.entity;
+        state.einvoiceKind = (tx.hwCrossBorderUpliftPct > 0 || tx.modeCode === "T2" || tx.modeCode === "T3" || tx.modeCode === "T4" || ent.code === "HK")
+          ? "crossborder_commercial_invoice"
+          : (ent.code === "CN" ? "cn_special_fapiao" : "local_statutory_tax_invoice");
         const docKind = state.payTrack === "formal_quote_wire" ? "QT" : "SO";
         const refNum = `${ent.prefix}-${docKind}-2026-${Math.floor(10000 + Math.random() * 89999)}`;
 
