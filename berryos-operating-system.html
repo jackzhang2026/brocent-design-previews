@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BerryOS — 新一代远程监控与零信任支援作业系统 | 博迅 Brocent 自研底座专题页</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'PingFang SC', 'Microsoft JhengHei', 'Noto Sans SC', 'Noto Sans TC', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .os-grid-bg {
+      background-image: radial-gradient(rgba(20, 184, 166, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    html:not(.dark) .os-grid-bg {
+      background-image: radial-gradient(rgba(15, 118, 110, 0.10) 1px, transparent 1px);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased selection:bg-teal-500/30">
+
+  <!-- TOP ARCHITECTURAL BLUEPRINT BAR (FOR JACK & WEB TEAM REVIEW) -->
+  <div id="arch-bar" class="bg-teal-950/95 text-teal-100 border-b border-teal-700/60 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="font-mono font-bold px-2 py-0.5 bg-teal-500/20 border border-teal-400/40 text-teal-300 rounded">MSP-WEB-20261230 · 专题页交互原型</span>
+        <span id="arch-bar-desc">已直连 Google Sheet 脱敏动态源表（2026-W53 · 20 模块 · 130+ 兼容品牌）及官网三大商业服务绑定方案</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="toggleBlueprintModal()" class="font-semibold px-3 py-1 bg-teal-400 text-slate-950 hover:bg-teal-300 rounded transition">
+          查看官网入口位置 & 服务绑定架构图 →
+        </button>
+        <a href="./index.html" class="px-2.5 py-1 border border-teal-600/70 hover:bg-teal-900/60 rounded text-teal-200">返回预览中心</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY OS TOPIC NAVIGATION + MONOLINGUAL SWITCHER + THEME TOGGLE -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-slate-950/90 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded bg-teal-600 text-white font-mono font-black flex items-center justify-center text-sm shadow-sm">B</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold tracking-tight text-slate-900 dark:text-white text-base">BerryOS</span>
+            <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">by Brocent</span>
+          </div>
+          <p id="nav-sub" class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">自研远程监控与零信任支援作业系统</p>
+        </div>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-medium text-slate-600 dark:text-slate-300" id="desktop-nav"></nav>
+
+      <div class="flex items-center gap-2">
+        <!-- Strict Monolingual Switcher -->
+        <div class="inline-flex rounded border border-slate-300 dark:border-slate-700 overflow-hidden text-xs font-mono" role="group" aria-label="Language">
+          <button onclick="setLang('zh')" data-lang-btn="zh" class="px-2.5 py-1 font-semibold bg-teal-600 text-white">简中</button>
+          <button onclick="setLang('zh-tw')" data-lang-btn="zh-tw" class="px-2.5 py-1 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">繁中</button>
+          <button onclick="setLang('en')" data-lang-btn="en" class="px-2.5 py-1 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">EN</button>
+        </div>
+        <!-- Dark Command-Center / Light Enterprise Toggle -->
+        <button onclick="toggleTheme()" id="theme-btn" class="px-2.5 py-1 rounded border border-slate-300 dark:border-slate-700 text-xs font-mono text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" title="Toggle Command-Center Dark / Enterprise Light">
+          ☀/☾
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Horizontal Section Bar -->
+    <div id="mobile-nav" class="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar px-4 py-2 border-t border-slate-200 dark:border-slate-800/80 text-xs bg-slate-50/90 dark:bg-slate-900/80"></div>
+  </header>
+
+  <main id="app-root" class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100"></main>
+
+  <!-- WEBSITE ENTRY-POINT & COMMERCIAL SERVICE BINDING ARCHITECTURE MODAL -->
+  <div id="blueprint-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg max-w-5xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 text-slate-900 dark:text-slate-100 shadow-2xl space-y-6">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <div class="font-mono text-xs uppercase tracking-wider text-teal-600 dark:text-teal-400 font-bold">brocent.com Site Architecture & Revenue Integration Blueprint</div>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-1">BerryOS 官网路由、六大流量入口、三大商业服务绑定与每周自动同步架构</h2>
+        </div>
+        <button onclick="toggleBlueprintModal()" class="px-3 py-1.5 rounded border border-slate-300 dark:border-slate-700 text-sm font-mono hover:bg-slate-100 dark:hover:bg-slate-800">✕ 关闭</button>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4 text-xs leading-relaxed">
+        <div class="p-4 rounded border border-teal-500/40 bg-teal-50/50 dark:bg-teal-950/30 space-y-2">
+          <div class="font-mono font-bold text-teal-700 dark:text-teal-300">1. 专题页标准 URL 路由（四语纯单语渲染）</div>
+          <ul class="space-y-1 text-slate-700 dark:text-slate-300">
+            <li>• 英文主站：<code class="font-mono bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded">/platform/berryos</code>（短链 <code class="font-mono">/berryos</code> 301 直达）</li>
+            <li>• 简体中文：<code class="font-mono bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded">/zh/platform/berryos</code></li>
+            <li>• 繁体中文：<code class="font-mono bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded">/zh-tw/platform/berryos</code></li>
+            <li>• 日文站点：<code class="font-mono bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded">/ja/platform/berryos</code></li>
+            <li>• 页面深链锚点：<code class="font-mono">#stack</code> · <code class="font-mono">#console</code> · <code class="font-mono">#compatibility</code> · <code class="font-mono">#roadmap</code> · <code class="font-mono">#changelog</code> · <code class="font-mono">#tiers</code>（权重100%集中，不分散SEO权重）</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded border border-amber-500/40 bg-amber-50/50 dark:bg-amber-950/20 space-y-2">
+          <div class="font-mono font-bold text-amber-700 dark:text-amber-300">2. 全站六大黄金入口（不破坏 1180px 顶栏单行规则）</div>
+          <ul class="space-y-1 text-slate-700 dark:text-slate-300">
+            <li>• <b>顶栏入口 A（管理型 IT 下拉菜单）</b>：置顶高亮 <span class="px-1.5 py-0.5 rounded bg-teal-600 text-white font-mono text-[10px]">自研底座</span> <b>BerryOS 远程运维作业系统</b></li>
+            <li>• <b>顶栏入口 B（服务 Services 下拉菜单）</b>：在「云与网络」及底部平台工具栏直达 BerryOS 专题页与 130+ 兼容查询墙</li>
+            <li>• <b>首页首屏下方（<code>/</code> Ledger 首页重点服务带）</b>：展示「Powered by BerryOS（0 防火墙开孔 · Rust 微内核）」底座背书条</li>
+            <li>• <b>三大关联商业页内嵌「技术底座卡」</b>：网络与服务器维护价格页、漏洞补丁管理页、托管 IT 服务页双向互跳</li>
+            <li>• <b>全站页脚（<code>Footer.astro</code>）</b>：常驻「BerryOS 作业系统」与「公开路线图 & 每周发版周报」</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="p-4 rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 space-y-3 text-xs">
+        <div class="font-mono font-bold text-slate-900 dark:text-white">3. 与三大核心创收业务线的双向商业绑定（把自研 IP 直接转化为订单溢价与信任背书）</div>
+        <div class="grid md:grid-cols-3 gap-3">
+          <div class="p-3 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div class="font-bold text-teal-600 dark:text-teal-400">① 强绑定：网络与服务器维护价格页</div>
+            <div class="font-mono text-[11px] text-slate-500">/zh/pricing/network-server-maintenance</div>
+            <p class="text-slate-600 dark:text-slate-300">无状态探针 <code>vBerry / Physical Berry</code> 直接解释为何博迅能做到 0 入站端口纳管 130+ 品牌、每日 Git Diff 备份与带外 iDRAC/iLO 监控；专题页直接读取官网唯一价格源 <code>infraOpsPricing.ts</code>（防火墙 US$42.72–47.47、交换机 US$20.88–23.20、AP US$4.05–4.50、服务器 US$135.04–270.08/台/月，US$99/月起）。</p>
+          </div>
+          <div class="p-3 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div class="font-bold text-teal-600 dark:text-teal-400">② 强绑定：漏洞管理与信息安全服务</div>
+            <div class="font-mono text-[11px] text-slate-500">/services/bcs-vulnerability-patch-management</div>
+            <p class="text-slate-600 dark:text-slate-300"><code>BerryMatcher</code> 四轨补丁/固件收敛（叠加 CISA KEV + MDVM/Action1/Intune 跨源去重）+ <code>EASM-lite</code> 影子子域名巡检 + L2 SOAR 剧本，直接作为博迅漏洞管理、安全服务与固定价 M365 安全审计（US$450 起）的自研技术引擎。</p>
+          </div>
+          <div class="p-3 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div class="font-bold text-teal-600 dark:text-teal-400">③ 强绑定：管理型 IT 三级套餐</div>
+            <div class="font-mono text-[11px] text-slate-500">/ &amp; /services/managed-services</div>
+            <p class="text-slate-600 dark:text-slate-300">将规格书第五章 <code>L1 / L2 / L3</code> 与官网现行三档人头套餐精准对齐：<b>Essentials</b>（HK$195 / S$100 / ¥165）含 L1 全域可视底座；<b>Business</b> 含 L2 四轨补丁 + 免外挂 WebCodecs 远控 + AI 微自愈；<b>Premium</b> 含 L3 双探针 HA + 客户硬件双签 Co-Sign + WFH 黑屏防窥与 HPKE 合规录影。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 rounded border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 space-y-1.5 text-xs">
+        <div class="font-mono font-bold text-slate-900 dark:text-white">4. Google Sheets 每周动态自动同步机制（适配 Astro + Vercel 每周 4 次构建配额）</div>
+        <p class="text-slate-600 dark:text-slate-300">• <b>双层零暴露架构</b>：① 仓库内置同步脚本 <code>scripts/sync-berryos-roadmap.mjs</code> 只读拉取脱敏表 <code>MSP-ROADMAP-LIVE</code> 中 <code>visibility_flag === 'PUBLIC'</code> 的行生成静态快照（随每周五例行发布打包，<b>0 额外构建消耗、100% SSR 秒开与 Google/AI 收录</b>）；② 服务端只读缓存接口 <code>/api/berryos/roadmap.json</code>（Vercel CDN Edge <code>s-maxage=3600</code> 静默刷新），即使周中更新表格也无需重跑全站构建即可 1 小时内生效，浏览器永不直连 Google 接口。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EARLY ACCESS / DEMO / BERRYQUICK MODAL -->
+  <div id="cta-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg max-w-lg w-full p-6 text-slate-900 dark:text-slate-100 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between">
+        <div>
+          <span id="modal-tag" class="font-mono text-xs text-teal-600 dark:text-teal-400 font-bold uppercase">BerryOS Live Action</span>
+          <h3 id="modal-title" class="text-lg font-extrabold mt-1">预约 BerryOS 架构师实机演示</h3>
+        </div>
+        <button onclick="closeCtaModal()" class="text-slate-400 hover:text-slate-200 font-mono">✕</button>
+      </div>
+      <p id="modal-desc" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <form onsubmit="event.preventDefault(); document.getElementById('modal-ok').classList.remove('hidden');" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold mb-1" id="lbl-name">姓名 / Name</label>
+          <input type="text" required class="w-full px-3 py-2 rounded bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700" placeholder="Alex Wong" />
+        </div>
+        <div>
+          <label class="block font-semibold mb-1" id="lbl-email">企业邮箱 / Work Email</label>
+          <input type="email" required class="w-full px-3 py-2 rounded bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700" placeholder="alex@company.com" />
+        </div>
+        <div>
+          <label class="block font-semibold mb-1" id="lbl-scope">关注场景 / Target Scope</label>
+          <input id="modal-prefill" type="text" class="w-full px-3 py-2 rounded bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono text-xs" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded bg-teal-600 hover:bg-teal-500 text-white font-bold transition" id="modal-submit">提交预约（接入官网 /api/web-leads/public-submit）</button>
+        <div id="modal-ok" class="hidden p-3 rounded bg-teal-500/15 border border-teal-500/40 text-teal-700 dark:text-teal-300 font-medium">
+          ✓ 演示沙盒校验通过：上线后本表单直连 FINOS WebLead 接口并自动携带所选 BerryOS 版本/模块标签。
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const LIVE_SHEET = {"kpi": {"avgCompletion": "92.4%", "totalReleases": 5, "publicModules": 20, "publishedWeeks": 4}, "sheetId": "1KkakbHvGYpxasmkdpKyPKNeFNFNe80TZagzEQdZwXfk", "milestones": [{"id": "R1.0", "title": {"zh": "Release 1.0 全域云网可视与单屏底座版", "zh-tw": "Release 1.0 全域云网可视與單屏底座版", "en": "Release 1.0 Cloud & Network Visibility Foundation"}, "code": "GA_LIVE", "badge": {"zh": "已正式投产", "zh-tw": "已正式投產", "en": "Live in Production (GA)"}, "rate": "100%", "window": {"zh": "2026 Q4 (已上线)", "zh-tw": "2026 Q4 (已上線)", "en": "2026 Q4 (Live)"}, "summary": {"zh": "零防火墙入站端口边缘监控、多租户隔离时序与日志底座、Microsoft 365 深度健康监控、NOC 可视化专屏与单屏风险治理台", "zh-tw": "零防火牆入站連接埠邊緣監控、多租戶隔離時序與日誌底座、Microsoft 365 深度健康監控、NOC 可視化專屏與單屏風險治理台", "en": "Zero-inbound-port edge monitoring, multi-tenant telemetry & logs, deep M365 health monitoring, and Single-Pane-of-Glass risk console"}, "updated": "2026-12-30"}, {"id": "R1.5", "title": {"zh": "Release 1.5 自研统一终端、四轨补丁与高敏双签版", "zh-tw": "Release 1.5 自研統一終端、四軌補丁與高敏雙簽版", "en": "Release 1.5 Unified Rust Endpoint, 4-Track Patch & Co-Sign"}, "code": "CORE_READY", "badge": {"zh": "核心首发就绪", "zh-tw": "核心首發就緒", "en": "Core Release Ready"}, "rate": "95%", "window": {"zh": "2027 Q1", "zh-tw": "2027 Q1", "en": "2027 Q1"}, "summary": {"zh": "纯 Rust BerryAgent 三端五维只读盘点、BerryQuick 10 秒免安装体检、BerryMatcher 四轨补丁/固件归并（含 CISA KEV）、硬件 Passkey 飞地与客户本地双签（Co-Sign）、克隆机防计费污染", "zh-tw": "純 Rust BerryAgent 三端五維唯讀盤點、BerryQuick 10 秒免安裝體檢、BerryMatcher 四軌補丁/韌體歸並（含 CISA KEV）、硬體 Passkey 飛地與客戶本地雙簽（Co-Sign）、複製機防計费污染", "en": "Pure-Rust BerryAgent 5D inventory, 10s BerryQuick assessment, 4-track patch & firmware governance, Passkey Auth Enclave with customer Co-Sign, and clone billing protection"}, "updated": "2026-12-30"}, {"id": "R2.0", "title": {"zh": "Release 2.0 免外挂 WebCodecs 极速远程支援版", "zh-tw": "Release 2.0 免外掛 WebCodecs 極速遠端支援版", "en": "Release 2.0 Zero-Plugin WebCodecs Remote Support"}, "code": "STAGING_VERIFIED", "badge": {"zh": "预发全栈验通 / 分批开放", "zh-tw": "預發全棧驗通 / 分批開放", "en": "Staging Verified / Phased Rollout"}, "rate": "92%", "window": {"zh": "2027 Q1", "zh-tw": "2027 Q1", "en": "2027 Q1"}, "summary": {"zh": "工单内嵌免安装浏览器 WebCodecs H.264 远程桌面、多区域 QUIC+WSS 双栈抗丢包中继、单会话三通道多路复用（多屏切换+受控键鼠+独立租约诊断终端）、60 秒自动复扫核销", "zh-tw": "工單內嵌免安裝瀏覽器 WebCodecs H.264 遠端桌面、多區域 QUIC+WSS 雙棧抗丟包中繼、單會話三通道多路復用（多屏切換+受控鍵鼠+獨立租約診斷終端）、60 秒自動復掃核銷", "en": "In-ticket zero-plugin WebCodecs H.264 remote desktop, dual-stack QUIC+WSS global relay, 3-channel session multiplexing, and automatic 60s post-session verification"}, "updated": "2026-12-30"}, {"id": "R2.5", "title": {"zh": "Release 2.5 零信任混合办公（WFH）与自动微自愈版", "zh-tw": "Release 2.5 零信任混合辦公（WFH）與自動微自癒版", "en": "Release 2.5 Zero-Trust WFH, WORM Audit & Tier-1 Self-Heal"}, "code": "STAGING_VERIFIED", "badge": {"zh": "预发全栈验通 / 分批開放", "zh-tw": "預發全棧驗通 / 分批開放", "en": "Staging Verified / Phased Rollout"}, "rate": "90%", "window": {"zh": "2027 Q1–Q2", "zh-tw": "2027 Q1–Q2", "en": "2027 Q1–Q2"}, "summary": {"zh": "员工 Web/PWA 远程办公门户与主管审批、办公室强制黑屏防窥遮罩、现场物理触碰即刻断流撤票、客户独掌私钥 HPKE 不可变加密录影、12 类白名单微自愈（60 秒效果复验）与 L1 自助服务台", "zh-tw": "員工 Web/PWA 遠端办公門戶與主管審批、辦公室強制黑屏防窺遮罩、現場物理觸碰即刻斷流撤票、客戶獨掌私鑰 HPKE 不可變加密錄影、12 類白名單微自癒（60 秒效果復驗）與 L1 自助服務台", "en": "Employee Web/PWA WFH portal, mandatory office blackout curtain, physical-touch instant disconnect, customer-keyed HPKE WORM session recording, and verified Tier-1 self-healing"}, "updated": "2026-12-30"}, {"id": "R3.0", "title": {"zh": "Release 3.0 全平台渠道白标、外网暴露面与开放生态版", "zh-tw": "Release 3.0 全平台渠道白標、外網暴露面與開放生態版", "en": "Release 3.0 White-Label Partner Ecosystem, EASM-lite & A2A"}, "code": "ECOSYSTEM_READY", "badge": {"zh": "核心验通 / 生态扩展期", "zh-tw": "核心驗通 / 生態擴展期", "en": "Core Verified / Partner Onboarding"}, "rate": "85%", "window": {"zh": "2027 Q2", "zh-tw": "2027 Q2", "en": "2027 Q2"}, "summary": {"zh": "Windows/macOS（含 MDM 预授权与 Apple Silicon 原生支持）/Linux（含 Wayland 会话守卫）三端白标部署向导、渠道伙伴专属品牌定制、无害外网暴露面巡检（EASM-lite）、网络配置 15 项静态审计与 MCP/A2A 企业生态接口", "zh-tw": "Windows/macOS（含 MDM 預授權與 Apple Silicon 原生支援）/Linux（含 Wayland 會話守衛）三端白標部署精靈、渠道夥伴專屬品牌定制、無害外網暴露面巡檢（EASM-lite）、網路配置 15 項靜態審計與 MCP/A2A 企業生態介面", "en": "Tri-OS white-label fleet deployment wizard, MSP partner custom branding, passive EASM-lite exposure governance, 15-rule network config audit, and enterprise MCP/A2A connectors"}, "updated": "2026-12-30"}], "features": [{"id": "F-OS-01", "layerKey": "Layer 1", "layer": {"zh": "Layer 1 微内核与边缘", "zh-tw": "Layer 1 微內核與邊緣", "en": "Layer 1 · Micro-Kernel & Edge"}, "name": {"zh": "BerryAgent 纯 Rust 无感守护进程（~12–20 MiB）", "zh-tw": "BerryAgent 純 Rust 無感守護進程（~12–20 MiB）", "en": "BerryAgent Pure-Rust Micro-Daemon"}, "release": "R1.5", "badge": {"zh": "核心就绪", "zh-tw": "核心就緒", "en": "Core Ready"}, "scope": {"zh": "Windows / macOS / Linux", "zh-tw": "Windows / macOS / Linux", "en": "Windows / macOS / Linux"}, "value": {"zh": "无图形库依赖极低内存常驻，支持 Linux 无 root 普通用户态运行", "zh-tw": "无圖形庫依賴極低記憶體常駐，支援 Linux 无 root 一般用戶態運行", "en": "Zero GUI dependency (~12–20 MiB resident RAM); supports rootless Linux user-space execution."}}, {"id": "F-OS-02", "layerKey": "Layer 1", "layer": {"zh": "Layer 1 微内核与边缘", "zh-tw": "Layer 1 微內核與邊緣", "en": "Layer 1 · Micro-Kernel & Edge"}, "name": {"zh": "BerryQuick 10 秒免安装离线安全健检包", "zh-tw": "BerryQuick 10 秒免安裝離線資安健檢包", "en": "BerryQuick 10s Zero-Install Assessment"}, "release": "R1.5", "badge": {"zh": "核心就绪", "zh-tw": "核心就緒", "en": "Core Ready"}, "scope": {"zh": "Windows / macOS / Linux", "zh-tw": "Windows / macOS / Linux", "en": "Windows / macOS / Linux"}, "value": {"zh": "即点即跑导出带数字签名的中/英单语体检报告，退出后零文件残留", "zh-tw": "即点即跑匯出附數位簽章的中/英單語體檢報告，退出后零檔案殘留", "en": "Click-and-run portable binary exporting digitally signed monolingual health reports with zero file residue."}}, {"id": "F-OS-03", "layerKey": "Layer 1", "layer": {"zh": "Layer 1 微内核与边缘", "zh-tw": "Layer 1 微內核與邊緣", "en": "Layer 1 · Micro-Kernel & Edge"}, "name": {"zh": "vBerry 零硬件寄生虚拟探针与局域网缓存镜像", "zh-tw": "vBerry 零硬體寄生虛擬探針與區域網快取鏡像", "en": "vBerry Zero-Hardware Virtual Probe"}, "release": "R1.0", "badge": {"zh": "已投产 GA", "zh-tw": "已投產 GA", "en": "Live (GA)"}, "scope": {"zh": "Docker / OVA (ESXi, PVE, Hyper-V, Synology)", "zh-tw": "Docker / OVA (ESXi, PVE, Hyper-V, Synology)", "en": "Docker / OVA (ESXi, PVE, Hyper-V, Synology)"}, "value": {"zh": "零硬件与清关成本，1 核 512MB 即可运行并支持签名远程唤醒（WoL）", "zh-tw": "零硬體與清關成本，1 核 512MB 即可運行并支援签名遠端喚醒（WoL）", "en": "Zero hardware or customs delay; runs on 1 vCPU + 512 MB RAM with LAN cache mirror & signed Wake-on-LAN."}}, {"id": "F-OS-04", "layerKey": "Layer 1", "layer": {"zh": "Layer 1 微内核与边缘", "zh-tw": "Layer 1 微內核與邊緣", "en": "Layer 1 · Micro-Kernel & Edge"}, "name": {"zh": "Physical Berry 只读防砖与异网拔插防盗熔断", "zh-tw": "Physical Berry 唯讀防磚與異網拔插防盜熔斷", "en": "Physical Berry Read-Only & Anti-Theft Appliance"}, "release": "R1.5", "badge": {"zh": "预发已验", "zh-tw": "預發已驗", "en": "Staging Verified"}, "scope": {"zh": "认证无风扇板载 eMMC / N100 工控硬件", "zh-tw": "認證無風扇板載 eMMC / N100 工控硬體", "en": "Certified Fanless Onboard-eMMC / N100 Industrial Hardware"}, "value": {"zh": "只读根分区防断电损坏，监测到陌生 ASN 异地上线自动告警并单点吊销隔离", "zh-tw": "唯讀根分區防斷電損壞，監測到陌生 ASN 異地上線自動告警并單點吊銷隔離", "en": "Read-only OverlayFS root prevents power-loss corruption; foreign-ASN plug-in triggers instant single-probe quarantine."}}, {"id": "F-OS-05", "layerKey": "Layer 2", "layer": {"zh": "Layer 2 零信任总线", "zh-tw": "Layer 2 零信任匯流排", "en": "Layer 2 · Zero-Trust Outbound Bus"}, "name": {"zh": "BerryBroker 多区域 QUIC + WSS 盲中继网关", "zh-tw": "BerryBroker 多區域 QUIC + WSS 盲中繼閘道", "en": "BerryBroker Multi-Region QUIC + WSS Blind Relay"}, "release": "R2.0", "badge": {"zh": "预发已验", "zh-tw": "預發已驗", "en": "Staging Verified"}, "scope": {"zh": "全球出向 UDP 443 / TCP 443", "zh-tw": "全球出向 UDP 443 / TCP 443", "en": "Global Outbound UDP 443 / TCP 443"}, "value": {"zh": "客户防火墙零入站开孔，弱网 8% 丢包流畅抗抖动，主备区域毫秒级无感切换", "zh-tw": "客戶防火牆零入站開孔，弱網 8% 丟包流暢抗抖動，主備區域毫秒級無感切換", "en": "Zero inbound firewall ports; smooth media & control over 8% packet-loss cross-border links with <250ms failover."}}, {"id": "F-OS-06", "layerKey": "Layer 2", "layer": {"zh": "Layer 2 零信任总线", "zh-tw": "Layer 2 零信任匯流排", "en": "Layer 2 · Zero-Trust Outbound Bus"}, "name": {"zh": "端侧隐式代理劫持免疫与双向握手防钓鱼绑定", "zh-tw": "端側隱式代理劫持免疫與雙向握手防釣魚綁定", "en": "Implicit Proxy Immunity & Mutual Handshake Binding"}, "release": "R1.5", "badge": {"zh": "核心就绪", "zh-tw": "核心就緒", "en": "Core Ready"}, "scope": {"zh": "全平台终端与浏览器控制台", "zh-tw": "全平台終端與瀏覽器主控台", "en": "All Endpoints & Browser Console"}, "value": {"zh": "免疫宿主机恶意代理环境变量劫持，验证对端硬件身份签名后方才解锁交互", "zh-tw": "免疫宿主机惡意代理環境變數劫持，驗證對端硬體身份簽章后方才解鎖交互", "en": "Immune to host malicious proxy env hijacking; unlocks session only after mutual hardware signature verification."}}, {"id": "F-OS-07", "layerKey": "Layer 3", "layer": {"zh": "Layer 3 资产与合规", "zh-tw": "Layer 3 資產與合規", "en": "Layer 3 · CMDB & 5-Source Posture FS"}, "name": {"zh": "软硬件、整盘加密、浏览器扩展与基线五维台账", "zh-tw": "软硬體、整盤加密、瀏覽器擴充與基線五維台賬", "en": "5-Dimension Live CMDB & Posture Inventory"}, "release": "R1.5", "badge": {"zh": "核心就绪", "zh-tw": "核心就緒", "en": "Core Ready"}, "scope": {"zh": "Win (BitLocker) / Mac (FileVault) / Linux", "zh-tw": "Win (BitLocker) / Mac (FileVault) / Linux", "en": "Win (BitLocker) / Mac (FileVault) / Linux"}, "value": {"zh": "一屏掌握全网操作系统构建号、待重启天数、软件清单、扩展风险与 15 项安全基线", "zh-tw": "一屏掌握全网作業系統構建號、待重啟天數、軟體清單、擴充風險與 15 項資安基線", "en": "Single-pane OS build/UBR, pending-reboot days, BitLocker/FileVault status, browser extensions & 15 baselines."}}, {"id": "F-OS-08", "layerKey": "Layer 3", "layer": {"zh": "Layer 3 资产与合规", "zh-tw": "Layer 3 資產與合規", "en": "Layer 3 · CMDB & 5-Source Posture FS"}, "name": {"zh": "39 路跨平台敏感目录实时文件完整性监控（FIM）", "zh-tw": "39 路跨平台敏感目錄即時檔案完整性監控（FIM）", "en": "39-Path Cross-OS File Integrity Monitoring"}, "release": "R1.5", "badge": {"zh": "核心就绪", "zh-tw": "核心就緒", "en": "Core Ready"}, "scope": {"zh": "Windows (12) / macOS (12) / Linux (15)", "zh-tw": "Windows (12) / macOS (12) / Linux (15)", "en": "Windows (12) / macOS (12) / Linux (15)"}, "value": {"zh": "实时捕获系统启动项与关键配置篡改并附带前后内容哈希存证", "zh-tw": "即時捕获系统启动項與關鍵配置篡改并附帶前后内容雜湊存證", "en": "Real-time tamper detection across critical boot/config paths with debounced before/after SHA-256 hash proofs."}}, {"id": "F-OS-09", "layerKey": "Layer 3", "layer": {"zh": "Layer 3 资产与合规", "zh-tw": "Layer 3 資產與合規", "en": "Layer 3 · CMDB & 5-Source Posture FS"}, "name": {"zh": "BerryMatcher 四轨漏洞与固件离线目录收敛引擎", "zh-tw": "BerryMatcher 四軌漏洞與韌體離線目錄收斂引擎", "en": "BerryMatcher 4-Track Patch & Firmware Engine"}, "release": "R1.5", "badge": {"zh": "核心就绪", "zh-tw": "核心就緒", "en": "Core Ready"}, "scope": {"zh": "Debian/Ubuntu Pro ESM / RHEL / MSRC / 5 类固件", "zh-tw": "Debian/Ubuntu Pro ESM / RHEL / MSRC / 5 類韌體", "en": "Debian / Ubuntu Pro ESM / RHEL / MSRC / 5 Firmware Tracks"}, "value": {"zh": "自动归并多二进制子包根因、叠加 CISA KEV 标记，并与 MDVM/Action1/Intune 跨源去重", "zh-tw": "自動歸並多二進位子包根因、疊加 CISA KEV 標記，并與 MDVM/Action1/Intune 跨源去重", "en": "Collapses multi-binary sub-packages to root cause, overlays CISA KEV flags, and deduplicates across MDVM/Action1/Intune."}}, {"id": "F-OS-10", "layerKey": "Layer 3", "layer": {"zh": "Layer 3 资产与合规", "zh-tw": "Layer 3 資產與合規", "en": "Layer 3 · CMDB & 5-Source Posture FS"}, "name": {"zh": "EASM-lite 无害公网域名、CT 影子子域与悬空接管巡检", "zh-tw": "EASM-lite 無害公網域名、CT 影子子網域與懸空接管巡檢", "en": "EASM-lite Passive External Attack Surface Audit"}, "release": "R3.0", "badge": {"zh": "预发已验", "zh-tw": "預發已驗", "en": "Staging Verified"}, "scope": {"zh": "书面授权根域名、DNS 与非 CDN 静态公网 IP", "zh-tw": "書面授權根網域、DNS 與非 CDN 靜態公網 IP", "en": "Authorized Root Domains, DNS & Non-CDN Static Public IPs"}, "value": {"zh": "零攻击发包识别临期证书、未纳管影子子域名、悬空 CNAME、SPF 超限与高危暴露端口", "zh-tw": "零攻击發包識別臨期憑證、未納管影子子網域名、懸空 CNAME、SPF 超限與高危暴露連接埠", "en": "Zero-attack passive checks for expiring TLS certs, CT shadow subdomains, dangling CNAMEs, SPF/DMARC & exposed ports."}}, {"id": "F-OS-11", "layerKey": "Layer 3", "layer": {"zh": "Layer 3 资产与合规", "zh-tw": "Layer 3 資產與合規", "en": "Layer 3 · CMDB & 5-Source Posture FS"}, "name": {"zh": "130+ 品牌配置自动备份与四大主力厂商 15 项静态基线", "zh-tw": "130+ 品牌配置自動備份與四大主力廠商 15 項靜態基線", "en": "130+ Brand Config Backup & 15-Rule Static Audit"}, "release": "R1.0 / R3.0", "badge": {"zh": "备份已投产 / 审计已验", "zh-tw": "備份已投產 / 審計已验", "en": "Backup GA / Audit Verified"}, "scope": {"zh": "FortiOS / Cisco IOS-XE / Huawei VRP / RouterOS 等", "zh-tw": "FortiOS / Cisco IOS-XE / Huawei VRP / RouterOS 等", "en": "FortiOS / Cisco IOS-XE / Huawei VRP / RouterOS & 130+ Brands"}, "value": {"zh": "每日集中拉取 Git Diff，自动定位弱口令、管理口裸露等违规配置行号并脱敏展示", "zh-tw": "每日集中拉取 Git Diff，自動定位弱密碼、管理口裸露等違規配置行號并脫敏展示", "en": "Daily Git Diff backups across 130+ brands plus 15 line-accurate redacted static security audits on top 4 firewall OSes."}}, {"id": "F-OS-12", "layerKey": "Layer 3", "layer": {"zh": "Layer 3 资产与合规", "zh-tw": "Layer 3 資產與合規", "en": "Layer 3 · CMDB & 5-Source Posture FS"}, "name": {"zh": "风险四维证据溯源卡（运行 -> 快照 -> 脱敏原证 -> 核销）", "zh-tw": "風險四维證據溯源卡（運行 -> 快照 -> 脫敏原證 -> 核銷）", "en": "4D Cryptographic Provenance Card"}, "release": "R2.0", "badge": {"zh": "预发已验", "zh-tw": "預發已驗", "en": "Staging Verified"}, "scope": {"zh": "全平台五类风险源统一适用", "zh-tw": "全平台五類風險源統一适用", "en": "Unified Across All 5 Posture Risk Sources"}, "value": {"zh": "每笔风险从发现到修复均可密码学溯源，满足跨国金融与 ISO/SOC2 审计抽检", "zh-tw": "每筆風險从發現到修复均可密碼學溯源，滿足跨國金融與 ISO/SOC2 審計抽檢", "en": "Cryptographic chain from scan batch -> rule snapshot -> redacted raw proof -> verified remediation for ISO/SOC2/SFC audits."}}, {"id": "F-OS-13", "layerKey": "Layer 4", "layer": {"zh": "Layer 4 AI 与安全飞地", "zh-tw": "Layer 4 AI 與資安飛地", "en": "Layer 4 · AIOps Co-Pilot & Policy Enclave"}, "name": {"zh": "双层隔离知识飞轮与跨域复合故障因果时间线", "zh-tw": "雙層隔離知識飛輪與跨域複合故障因果時間線", "en": "Dual-Tier RAG Flywheel & Compound Causal DAG"}, "release": "R1.0 / R2.0", "badge": {"zh": "已投产持续增强", "zh-tw": "已投產持續增強", "en": "Live & Enhanced"}, "scope": {"zh": "网络变更 + 边缘 WAN + M365 + 终端指标", "zh-tw": "網路變更 + 邊緣 WAN + M365 + 終端指標", "en": "Network Diff + Edge WAN + M365 + Endpoint Telemetry"}, "value": {"zh": "15 秒关联多域告警风暴生成脱敏根因卡片，一键写入工单排障备注，严防跨租户串味", "zh-tw": "15 秒關聯多域告警風暴生成脫敏根因卡片，一鍵写入工單排障備註，嚴防跨租户串味", "en": "Correlates multi-domain alert storms into one redacted root-cause timeline in 15s with strict tenant RAG isolation."}}, {"id": "F-OS-14", "layerKey": "Layer 4", "layer": {"zh": "Layer 4 AI 与安全飞地", "zh-tw": "Layer 4 AI 與資安飛地", "en": "Layer 4 · AIOps Co-Pilot & Policy Enclave"}, "name": {"zh": "硬阈值飞地锁定的 12 类白名单 Tier-1 微自愈与 60s 复验", "zh-tw": "硬閾值飛地鎖定的 12 類白名單 Tier-1 微自癒與 60s 復驗", "en": "Enclave-Gated Tier-1 Self-Healing with 60s Verify"}, "release": "R2.5", "badge": {"zh": "预发已验", "zh-tw": "預發已驗", "en": "Staging Verified"}, "scope": {"zh": "Windows / macOS / Linux 受管终端", "zh-tw": "Windows / macOS / Linux 受管終端", "en": "Managed Windows / macOS / Linux Endpoints"}, "value": {"zh": "仅在指标真实异常时触发幂等修复，60 秒后自动复扫确认恢复才计入成效，未改善自动转单", "zh-tw": "僅在指標真实異常时觸發冪等修复，60 秒后自動復掃確認恢復才計入成效，未改善自動轉單", "en": "Executes 12 whitelisted idempotent fixes only on hard threshold breach, re-scanning after 60s before counting success."}}, {"id": "F-OS-15", "layerKey": "Layer 4", "layer": {"zh": "Layer 4 AI 与安全飞地", "zh-tw": "Layer 4 AI 與資安飛地", "en": "Layer 4 · AIOps Co-Pilot & Policy Enclave"}, "name": {"zh": "多租户 SOC 规则检测、跨租户共享免疫与 L2 SOAR 剧本", "zh-tw": "多租戶 SOC 規則檢測、跨租户共享免疫與 L2 SOAR 劇本", "en": "Multi-Tenant SOC, Shared Immunity & L2 SOAR"}, "release": "R2.5 / R3.0", "badge": {"zh": "预发已验", "zh-tw": "預發已驗", "en": "Staging Verified"}, "scope": {"zh": "终端隔离 / M365 撤会话 / 探针吊销 / 边界封禁", "zh-tw": "終端隔離 / M365 撤會話 / 探針吊銷 / 邊界封禁", "en": "Host Isolate / M365 Session Revoke / Probe Revoke / Edge IP Block"}, "value": {"zh": "人工硬件密钥签批执行，内置核心中继永久白名单保护与 5–60 分钟到期自动回滚", "zh-tw": "人工硬體密鑰簽批執行，內置核心中繼永久白名單保護與 5–60 分鐘到期自動回滾", "en": "Passkey-gated containment (host isolate, M365 revoke, probe revoke, IP block) with core whitelist & 5–60m auto-rollback."}}, {"id": "F-OS-16", "layerKey": "Layer 4", "layer": {"zh": "Layer 4 AI 与安全飞地", "zh-tw": "Layer 4 AI 與資安飛地", "en": "Layer 4 · AIOps Co-Pilot & Policy Enclave"}, "name": {"zh": "TUF 分层自动续期、客户本地双签（Co-Sign）与跨客熔断", "zh-tw": "TUF 分層自動續期、客戶本地雙簽（Co-Sign）與跨客熔斷", "en": "TUF Auto-Renewal, Customer Co-Sign & Circuit Breaker"}, "release": "R1.5", "badge": {"zh": "核心就绪", "zh-tw": "核心就緒", "en": "Core Ready"}, "scope": {"zh": "YubiKey / Windows Hello / Apple Touch ID", "zh-tw": "YubiKey / Windows Hello / Apple Touch ID", "en": "YubiKey / Windows Hello / Apple Touch ID"}, "value": {"zh": "高敏操作须客户主管浏览器本地完成第二硬件签名；单账号跨租户异常请求即时自动冻结", "zh-tw": "高敏操作须客戶主管瀏覽器本地完成第二硬體签名；單帳號跨租户異常請求即時自動凍結", "en": "High-sensitivity actions require local customer supervisor Passkey Co-Sign; anomalous cross-tenant operator calls auto-freeze."}}, {"id": "F-OS-17", "layerKey": "Layer 5", "layer": {"zh": "Layer 5 单屏互动外壳", "zh-tw": "Layer 5 單屏互動外殼", "en": "Layer 5 · Single-Pane Operations & Self-Service Shell"}, "name": {"zh": "工单内嵌 WebCodecs 多屏远控与受控维护终端三路复用", "zh-tw": "工單內嵌 WebCodecs 多屏遠控與受控維護終端三路復用", "en": "In-Ticket WebCodecs Multi-Monitor & PTY Console"}, "release": "R2.0", "badge": {"zh": "预发已验", "zh-tw": "預發已驗", "en": "Staging Verified"}, "scope": {"zh": "Chrome / Edge / Safari 免插件打开即用", "zh-tw": "Chrome / Edge / Safari 免外掛打開即用", "en": "Chrome / Edge / Safari Zero-Plugin Console"}, "value": {"zh": "支持负坐标高 DPI 多屏切换、Windows 锁屏/UAC 穿透、置顶知情横幅与秒级撤销清屏", "zh-tw": "支援負坐標高 DPI 多屏切換、Windows 鎖屏/UAC 穿透、置頂知情橫幅與秒級撤銷清屏", "en": "Zero-plugin Chrome/Edge/Safari multi-monitor H.264 console with negative-coordinate DPI, UAC/lockscreen traversal & instant wipe."}}, {"id": "F-OS-18", "layerKey": "Layer 5", "layer": {"zh": "Layer 5 单屏互动外壳", "zh-tw": "Layer 5 單屏互動外殼", "en": "Layer 5 · Single-Pane Operations & Self-Service Shell"}, "name": {"zh": "WFH 强制黑屏遮罩、物理触碰断流与 HPKE 不可变录影", "zh-tw": "WFH 強制黑屏遮罩、物理觸碰斷流與 HPKE 不可變錄影", "en": "Zero-Trust WFH Curtain & HPKE WORM Recording"}, "release": "R2.5", "badge": {"zh": "预发已验", "zh-tw": "預發已驗", "en": "Staging Verified"}, "scope": {"zh": "Web 桌面门户与手机 PWA 审批", "zh-tw": "Web 桌面門戶與手機 PWA 審批", "en": "Web Desktop Portal & Mobile PWA Supervisor Approval"}, "value": {"zh": "办公室屏幕全黑防偷窥、现场有人碰键鼠立即断流锁屏；录影仅客户合规官持私钥可解密", "zh-tw": "辦公室螢幕全黑防偷窺、現場有人碰鍵鼠立即斷流鎖屏；錄影僅客戶合規官持私鑰可解密", "en": "Blacks out office monitor during WFH, kills stream on physical touch or 3s drop, and encrypts WORM video to customer HPKE key."}}, {"id": "F-OS-19", "layerKey": "Layer 5", "layer": {"zh": "Layer 5 单屏互动外壳", "zh-tw": "Layer 5 單屏互動外殼", "en": "Layer 5 · Single-Pane Operations & Self-Service Shell"}, "name": {"zh": "L1「先体检后对话」自助台与维护窗告警分级静默矩阵", "zh-tw": "L1「先體檢后对话」自助台與維護窗告警分級靜默矩陣", "en": "Checkup-First L1 Desk & Maintenance Silence Matrix"}, "release": "R2.5", "badge": {"zh": "预发已验", "zh-tw": "預發已驗", "en": "Staging Verified"}, "scope": {"zh": "客户自助门户 / Microsoft Teams / 企业微信", "zh-tw": "客戶自助門戶 / Microsoft Teams / 企業微信", "en": "Self-Service Portal / Microsoft Teams / WeCom"}, "value": {"zh": "报修 2 秒自动附带设备体检快照；计划维护期自动抑制普通警告，P0/P1 高危安全告警强制穿透", "zh-tw": "報修 2 秒自動附帶設備體檢快照；計劃維護期自動抑制普通警告，P0/P1 高危資安告警強制穿透", "en": "Attaches 2s live device snapshot to new tickets; silences routine alerts in maintenance windows while P0/P1 alerts break through."}}, {"id": "F-OS-20", "layerKey": "Layer 5", "layer": {"zh": "Layer 5 单屏互动外壳", "zh-tw": "Layer 5 單屏互動外殼", "en": "Layer 5 · Single-Pane Operations & Self-Service Shell"}, "name": {"zh": "纯单语高管 QBR 季报、商务座席对账台与三端白标向导", "zh-tw": "純單語高管 QBR 季報、商務座席對賬台與三端白標精靈", "en": "Executive QBR, Seat Reconciliation & White-Label Kit"}, "release": "R1.5 / R3.0", "badge": {"zh": "预发已验", "zh-tw": "預發已驗", "en": "Staging Verified"}, "scope": {"zh": "直客 CIO/CFO 及区域 MSP 渠道合作伙伴", "zh-tw": "直客 CIO/CFO 及區域 MSP 渠道合作夥伴", "en": "Enterprise CIO/CFOs & Regional White-Label MSP Partners"}, "value": {"zh": "自动排除隔离克隆机防止误计费，一键导出签名中/英单语 ROI 季报与自有品牌三端部署包", "zh-tw": "自動排除隔離複製機防止误計费，一鍵匯出签名中/英單語 ROI 季報與自有品牌三端部署包", "en": "Quarantines cloned VMs to prevent double-billing and exports signed monolingual QBR decks plus white-label Tri-OS installers."}}], "changelogs": [{"week": "2026-W53", "date": "2026-12-30", "tag": "Release 3.0 & T-0 Ready", "cat": {"zh": "全平台白标与商业治理", "zh-tw": "全平台白標與商業治理", "en": "White-Label & Governance"}, "title": {"zh": "三端白标一键部署向导、12 项跨层签名协议闭环与上线准入总控台就绪", "zh-tw": "三端白標一鍵部署精靈、12 項跨層簽章協議閉環與上線准入總控台就緒", "en": "Tri-OS White-Label Deployment Wizard, 12 Wire Protocols & T-0 Readiness Cockpit"}, "summary": {"zh": "完成 Windows、Apple Silicon macOS（含 MDM .mobileconfig 权限预授权描述文件）与 Linux（含 Wayland 单次令牌会话守卫）三端白标部署向导；打通外部三大补丁源与内置 BerryMatcher 的同 CVE 自动去重融合；上线 WFH 现场物理触碰即时撤票审计、维护期智能告警静默规划与高管 QBR 价值复盘包。", "zh-tw": "完成 Windows、Apple Silicon macOS（含 MDM .mobileconfig 權限預授權描述檔案）與 Linux（含 Wayland 單次權杖會話守衛）三端白標部署精靈；打通外部三大補丁源與內置 BerryMatcher 的同 CVE 自動去重融合；上線 WFH 現場物理觸碰即時撤票審計、維護期智能告警靜默規劃與高管 QBR 价值復盤包。", "en": "Delivered the Tri-OS white-label deployment wizard (including macOS MDM .mobileconfig profiles and Linux Wayland session guards), cross-source CVE deduplication across MDVM/Action1/Intune and BerryMatcher, WFH physical-touch session revocation, and Executive QBR value decks."}, "highlight": {"zh": "全栈累计超 2,700 项跨平台自动化回归校验与 13 套真实无头浏览器端到端场景验证通过，12 项跨层密码学签名协议全部就绪", "zh-tw": "全栈累計超 2,700 項跨平台自動化回歸校驗與 13 套真实無頭瀏覽器端到端場景驗證通過，12 項跨層密碼學簽章協議全部就緒", "en": "2,700+ automated cross-platform regression checks & 13 headless browser E2E scenarios passed; all 12 cross-layer cryptographic wire protocols verified."}}, {"week": "2026-W52", "date": "2026-12-27", "tag": "Release 2.0 & 2.5 Verified", "cat": {"zh": "极速远控与暴露面安全", "zh-tw": "極速遠控與暴露面資安", "en": "WebCodecs Remote & EASM"}, "title": {"zh": "免外挂 WebCodecs 三通道多路复用远控、跨境弱网抗丢包与 EASM-lite 离线对账验通", "zh-tw": "免外掛 WebCodecs 三通道多路復用遠控、跨境弱網抗丟包與 EASM-lite 離線對賬驗通", "en": "WebCodecs 3-Channel Multiplexed Console, Weak-Net Resilience & Passive EASM-lite"}, "summary": {"zh": "在单一零信任加密通道内跑通 H.264 高清多屏视频流、受控交互指令与独立租约维护终端三路复用，通过 8% 随机丢包与高延迟跨境弱网模拟压测（UDP 受阻自动毫秒级回退 WSS）；完成在线设备双签录影尾锚（HPKE WORM）入账及基于 CMDB 资产差值的影子子域名与悬空 CNAME 无害识别。", "zh-tw": "在单一零信任加密通道内跑通 H.264 高清多屏視訊流、受控交互指令與獨立租約維護終端三路復用，通過 8% 隨機丟包與高延遲跨境弱網模擬壓測（UDP 受阻自動毫秒級回退 WSS）；完成在線設備雙簽錄影尾錨（HPKE WORM）入賬及基于 CMDB 資產差值的影子子網域名與懸空 CNAME 無害識別。", "en": "Verified 3-channel session multiplexing (H.264 WebCodecs video, gated input, and leased maintenance terminal) under simulated 8% packet-loss cross-border links with seamless QUIC-to-WSS fallback, online HPKE WORM dual-signed recording anchors, and CMDB-diff shadow subdomain detection."}, "highlight": {"zh": "跨境弱网压测媒体与控制流零队头阻塞，会话撤销实现毫秒级浏览器画布像素与缓冲区清零", "zh-tw": "跨境弱網壓測媒體與控制流零隊頭阻塞，會話撤銷实现毫秒級瀏覽器畫布像素與緩衝區清零", "en": "Zero head-of-line blocking under 8% packet-loss weak-net stress test; millisecond browser canvas pixel & buffer zeroization on session revoke."}}, {"week": "2026-W51", "date": "2026-12-23", "tag": "Release 1.5 Core", "cat": {"zh": "统一终端与零信任飞地", "zh-tw": "統一終端與零信任飛地", "en": "Rust Micro-Kernel & Enclave"}, "title": {"zh": "纯 Rust BerryAgent 微内核、BerryQuick 秒级体检、克隆机防顶号与硬件双签飞地成型", "zh-tw": "純 Rust BerryAgent 微內核、BerryQuick 秒級體檢、複製機防頂號與硬體雙簽飛地成型", "en": "Pure-Rust BerryAgent Micro-Kernel, 10s BerryQuick & Hardware Passkey Enclave"}, "summary": {"zh": "完成跨平台纯安全 Rust 终端采集内核（覆盖五维软硬件盘点、15 项安全基线与 39 路核心文件完整性监控）及 10 秒免安装离线评估工具 BerryQuick；落地独立安全飞地硬件 Passkey 票据签发、金融级客户本地第二签名（Co-Sign）、单操作员跨租户异常自动熔断与虚拟机克隆冲突隔离池。", "zh-tw": "完成跨平台純資安 Rust 終端採集內核（覆盖五維软硬體盤點、15 項資安基線與 39 路核心檔案完整性監控）及 10 秒免安裝離線評估工具 BerryQuick；落地獨立資安飛地硬體 Passkey 票據簽發、金融級客戶本地第二簽章（Co-Sign）、单操作員跨租户異常自動熔斷與虛擬机克隆衝突隔離池。", "en": "Completed the pure-Rust endpoint micro-kernel (5D inventory, 15 security baselines, 39-path FIM), 10-second zero-install BerryQuick scanner, Passkey-gated Auth Enclave with customer local Co-Sign, cross-tenant operator circuit breaker, and cloned-VM quarantine pool."}, "highlight": {"zh": "端侧主进程无图形库耦合，双区盲中继主备故障切换实测控制在 250 毫秒以内", "zh-tw": "端側主進程无圖形庫耦合，雙區盲中繼主備故障切換實測控制在 250 毫秒以內", "en": "Zero GUI-library coupling in resident daemon; dual-region blind relay failover measured under 250 ms."}}, {"week": "2026-W50", "date": "2026-12-16", "tag": "Release 1.0 GA", "cat": {"zh": "云网底座正式投产", "zh-tw": "雲網底座正式投产", "en": "Cloud & Network GA"}, "title": {"zh": "全出向零信任边缘监控底座、M365 多租户深度看护与单屏作战室正式上线", "zh-tw": "全出向零信任邊緣監控底座、M365 多租戶深度看護與單屏作戰室正式上線", "en": "Zero-Inbound Edge Monitoring, Multi-Tenant M365 Watch & Single-Pane Console GA"}, "summary": {"zh": "正式投产零防火墙入站开孔边缘探针体系（vBerry）、多租户强制标签覆写时序与日志存储、Microsoft 365 国际版多租户健康与防毒联动监控、全球 NOC 多主题大屏，以及内嵌 AI 只读诊断辅助的单屏风险治理工作台与中英双语健康报告。", "zh-tw": "正式投产零防火牆入站開孔邊緣探針體系（vBerry）、多租戶強制标签覆寫時序與日誌儲存、Microsoft 365 國際版多租戶健康與防毒連動監控、全球 NOC 多主题大屏，以及內嵌 AI 唯讀診斷辅助的單屏風險治理工作台與中英雙語健康報告。", "en": "Launched production zero-inbound edge monitoring (vBerry), multi-tenant isolated metrics & log storage, multi-tenant M365 & EDR health integration, Global NOC dashboards, and the Single-Pane-of-Glass risk console with bilingual health reports."}, "highlight": {"zh": "生产中心核心容器集群极致轻量常驻，多租户客户商业环境稳定运行", "zh-tw": "生產中心核心容器叢集極致輕量常駐，多租戶客戶商业環境穩定運行", "en": "Ultra-lightweight production core cluster running stably across multi-tenant enterprise environments."}}]};
+    let currentLang = 'zh';
+    let activeLayer = 4; // index 0..4 (Layer 5 down to Layer 1)
+    let activeRole = 'eng';
+    let compatCat = 'all';
+    let compatQuery = '';
+    let matrixLayer = 'all';
+
+    const COPY = {
+      zh: {
+        navSub: "自研远程监控与零信任支援作业系统",
+        archBarDesc: "已直连 Google Sheet 脱敏动态源表（2026-W53 · 20 模块 · 130+ 兼容品牌）及官网三大商业服务绑定方案",
+        nav: [
+          ["#pain", "7合1收敛"],
+          ["#stack", "五层OS架构"],
+          ["#console", "四角色作战台"],
+          ["#compatibility", "130+兼容生态"],
+          ["#roadmap", "实时路线图"],
+          ["#changelog", "每周发版"],
+          ["#tiers", "绑定套餐与白标"],
+        ],
+        pulseNew: "最新发版脉冲",
+        pulseJump: "查看发版周报 →",
+        eyebrow: "BROCENT PROPRIETARY OS · 零信任远程运维与安全底座",
+        h1: "新一代远程监控与零信任支援作业系统：一个内核，统管全球混合 IT。",
+        sub: "无需在防火墙开放任何入站连接埠。以超轻量 Rust 统一终端引擎与无状态边缘探针为底座，在单一浏览器视窗内融合 7×24 全域监控、免外挂 WebCodecs 极速远程桌面、四轨补丁固件治理、AI 根因诊断与金融级硬件双签合规审计。",
+        ctaPrimary: "预约架构师线上实机演示",
+        ctaSecondary: "下载 BerryQuick 10 秒免安装体检",
+        badges: [
+          ["0 入站端口", "100% 全出向 QUIC/WSS 穿透"],
+          ["~12–20 MiB", "纯 Rust 无图形库微内核"],
+          ["WebCodecs 免外挂", "工单内嵌 H.264 极速远控"],
+          ["Passkey 双签 & HPKE", "客户独掌私钥不可变录影"],
+        ],
+        termTitle: "BerryOS 单屏作战室 · 脱敏示范租户：Acme Global Financial（HK · SG · SH）",
+        painEyebrow: "SECTION 02 · 告别碎片化运维拼盘",
+        painTitle: "为什么企业需要一套「运维作业系统」，而不是再买第 7 款孤立工具？",
+        painBeforeTitle: "传统碎片化拼盘（5–7 套割裂工具）",
+        painBefore: [
+          "Zabbix / PRTG 监控：需在分支防火墙开入站端口或维护脆弱站点 VPN",
+          "第三方商业远控软件：临时催员工装插件、碰 UAC 管理员弹窗即黑屏失联",
+          "独立补丁脚本 + Excel 资产表：OS 漏洞与路由器/NAS 固件割裂，克隆虚拟机重复计费",
+          "手工 SSH 备份网络配置：130+ 异构交换机/防火墙无变更行号审计",
+          "员工在家无管控远控办公机：办公室屏幕亮屏被偷窥、私传文件无加密审计录影",
+        ],
+        painAfterTitle: "收敛进单一 BerryOS 作业系统（Sense → Think → Act → Verify）",
+        painAfter: [
+          "全出向零信任双栈总线（UDP/TCP 443）：防火墙 0 入站开孔，弱网 8% 丢包丝滑抗抖动",
+          "单一纯 Rust 微内核（~12–20 MiB）：按需拉起 WebCodecs 远控，穿透锁屏与 UAC，结束即释放",
+          "五维实时 CMDB + 四轨补丁固件归并（BerryMatcher）：叠加 CISA KEV 并自动隔离克隆虚拟机",
+          "无状态防盗探针（vBerry / Physical Berry）：130+ 品牌自动 Git Diff 备份与 15 项静态合规基线",
+          "金融级硬件双签（Co-Sign）+ WFH 强制黑屏防窥 + 客户独掌私钥 HPKE 不可变录影",
+        ],
+        stackEyebrow: "SECTION 03 · INTERACTIVE 5-LAYER OS ARCHITECTURE",
+        stackTitle: "五层立体作业系统架构：点击任意层级展开核心子系统与数据流",
+        stackFlowNote: "↑ 由下往上全域实时感知（Sense） ｜ ↓ 由上往下硬件密钥签批受控执行（Act）",
+        layers: [
+          {
+            lvl: "Layer 5",
+            name: "单屏互动外壳层（Operations & Self-Service Shell）",
+            sub: "工程师单屏作战室 · 员工自助门户（Web / 手机 PWA）· 高管 QBR 价值看板 · 伙伴白标界面",
+            val: "彻底消除跨 6 套工具复制粘贴的切屏损耗；工单内一键发起免安装浏览器远程支援，员工端提供「先体检、后对话」2 秒自助排障与混合办公（WFH）黑屏安全远控。",
+            metrics: ["0 插件浏览器原生解码", "2 秒报修自动挂载快照", "纯单语签名高管 QBR"],
+            layerMatch: "Layer 5"
+          },
+          {
+            lvl: "Layer 4",
+            name: "AI 副驾驶与安全飞地调度层（AIOps Co-Pilot & Policy Enclave）",
+            sub: "双层物理隔离知识库（RAG）· 跨域复合故障因果图（DAG）· 独立授权飞地（Auth Enclave）",
+            val: "15 秒自动关联网络变更、边缘 WAN 抖动、M365 与端点异常产出根因报告；所有高敏操作均须通过 WebAuthn / Passkey 硬件密钥与客户主管本地双签（Co-Sign）放行，杜绝 AI 越权误操作。",
+            metrics: ["双层物理隔离防串味 RAG", "12 类白名单微自愈 + 60s 复扫", "客户本地 Passkey 双签"],
+            layerMatch: "Layer 4"
+          },
+          {
+            lvl: "Layer 3",
+            name: "全域资产与五源合规文件系统（CMDB & 5-Source Posture FS）",
+            sub: "五维实时 CMDB · 四轨补丁引擎（BerryMatcher）· 外网暴露面（EASM-lite）· 四维密码学证据链",
+            val: "统一纳管软硬件资产、补丁漏洞、39 路文件完整性（FIM）、网络配置基线与公网域名证书；每条风险均具备「运行批次 → 规则快照 → 脱敏原证 → 核销记录」四维可验证溯源卡。",
+            metrics: ["4 轨 OS + 固件漏洞归并", "39 路跨平台实时 FIM", "SHA-256 四维证据溯源"],
+            layerMatch: "Layer 3"
+          },
+          {
+            lvl: "Layer 2",
+            name: "全出向零信任双栈总线（Zero-Trust Outbound Mesh & Relay）",
+            sub: "全球多区域双栈盲中继（BerryBroker：QUIC UDP 443 + WSS TCP 443）· 强制租户标签覆写网关",
+            val: "客户防火墙零入站开孔（0 Inbound Ports）；跨境弱网自动优先走 QUIC 抗丢包流，UDP 受阻毫秒级无感退回 HTTPS/WSS 443，免疫宿主机恶意代理劫持并强制双向签名防钓鱼。",
+            metrics: ["0 防火墙入站开孔", "< 250 ms 双区盲中继切换", "8% 跨境丢包零队头阻塞"],
+            layerMatch: "Layer 2"
+          },
+          {
+            lvl: "Layer 1",
+            name: "微内核终端与无状态边缘硬件层（Rust Micro-Kernel & Edge）",
+            sub: "跨平台 BerryAgent · BerryQuick 10秒免安装探勘器 · vBerry 虚拟探针 · Physical Berry 工业探针",
+            val: "纯安全 Rust 编写，终端主服务常驻内存通常仅约 12–20 MiB（支持 Linux 无 root 用户态运行）；边缘探针采用只读分区且本地零明文密码留存，异地陌生 ASN 拔插自动防盗熔断。",
+            metrics: ["~12–20 MiB 常驻内存", "10 秒免安装零残留健检", "OverlayFS 只读 + 异网防盗熔断"],
+            layerMatch: "Layer 1"
+          }
+        ],
+        benchNote: "注：代表性工程设计实测指标，实际表现视客户网络拓扑与终端环境而定。",
+        benchmarks: [
+          ["0", "防火墙入站端口", "100% 纯出向加密连接穿透 NAT"],
+          ["~12–20 MiB", "终端常驻内存", "纯 Rust 无图形库依赖微内核"],
+          ["< 250 ms", "双区中继故障切换", "QUIC / WSS 双栈跨境抗丢包"],
+          ["1.5s / 3s", "WFH 断网防窥保护", "1.5 秒黑屏遮罩 · 3 秒自动锁屏"],
+          ["60 秒", "动作后自动复扫", "微自愈与远控结束后自动核验恢复"],
+          ["2,700+", "自动化跨平台回归校验", "12 项跨层密码学签名协议闭环"],
+        ],
+        tourEyebrow: "SECTION 05 · 六大核心模块与四角色交互预演台",
+        tourTitle: "从工程师、员工、CISO 合规官到 CIO/CFO：四个视角体验 BerryOS 闭环",
+        roles: [
+          {
+            id: "eng",
+            tab: "01 · 工程师单屏作战室",
+            badge: "模块 2 + 模块 5｜免外挂 WebCodecs 远控 & AI 因果归并",
+            title: "工单抽屉内一键开启 H.264 硬件解码远控，15 秒折叠跨域告警风暴",
+            bullets: [
+              "打开 Chrome/Edge/Safari 即控：单加密会话三路复用（多屏高 DPI 负坐标画面 + 权限掩码键鼠 + 独立子租约维护终端），无缝穿透 Windows 锁屏与 UAC 提权弹窗。",
+              "AI 复合故障因果 DAG：自动把同一时间窗内的「FortiGate 变更 + 观塘 WAN 抖动 + M365 退化」折叠为单一根因时间线写入排障备注。",
+              "排障结束 60 秒后自动触发基线复扫，确认健康后自动核销风险并计算精确 MTTR。"
+            ],
+            mockHeader: "TICKET #BR-8842 · Acme Global Financial (HK-KwunTong) · WebCodecs QUIC 443 Connected (18ms)",
+            mockLines: [
+              "[AI Co-Pilot 根因归并] 已折叠 14 条衍生告警 → 根因：SW-CORE-02 VLAN 30 MTU 变更导致 Teams 媒体抖动（置信度 96%）",
+              "[WebCodecs 三通道] 通道1: 双屏 2560×1440@60fps H.264 | 通道2: 键鼠协同（剪贴板已按策略只读） | 通道3: 受控诊断 Shell (租约剩余 14m22s)",
+              "[员工置顶知情横幅] 现场屏幕显示『远端协助进行中 — 移动实体鼠标或点此立即夺回控制权』",
+              "[60s 自动复扫队列] 会话结束后将自动重跑 MSRC Build.UBR 与网络丢包核销校验"
+            ]
+          },
+          {
+            id: "wfh",
+            tab: "02 · 员工自助与零信任 WFH",
+            badge: "模块 2 + 模块 5｜「先体检后对话」& 强制黑屏防窥混合办公",
+            title: "办公室屏幕全黑防偷窥、现场有人触碰键鼠毫秒级断流撤票",
+            bullets: [
+              "L1「先体检、后对话」自助台：报修 2 秒内自动拉取本机健康快照；常见打印池卡死、DNS 缓存异常由飞地签发单次票据执行 Tier-1 微自愈，60 秒复验未恢复自动带证据转人工。",
+              "主管 Teams / 企业微信卡片一键批核 WFH 申请，局域网 vBerry 发送签名魔术包安全唤醒（WoL）办公室主机。",
+              "远控期间办公室物理显示器强制开启全黑防窥遮罩、默认禁传文件与剪贴板并叠加动态水印；现场一旦有人碰实体键鼠或断网达 3 秒，立即切断连接并锁屏。"
+            ],
+            mockHeader: "WFH ZERO-TRUST PORTAL · 员工：E. Lam (投研部) → 目标机：HK-WS-049 · 主管审批：已通过 (Teams Card)",
+            mockLines: [
+              "[物理防窥状态] 办公室显示器：BLACKOUT CURTAIN ACTIVE（全黑遮罩生效中） | 文件/剪贴板传输：BLOCKED BY DLP",
+              "[硬件断流哨兵] 物理键鼠中断监听：ARMED（现场触碰 <50ms 撤票锁屏） | 链路心跳：1.5s 遮罩 / 3.0s 强制锁屏",
+              "[Tier-1 微自愈记录] 09:14 自动修复 PrintSpooler 句柄阻塞 → 09:15 (T+60s) 复扫确认队列 = 0（已免工单闭环）",
+              "[审计录影引擎] 端侧已启用客户公钥 RFC 9180 HPKE 分块加密直传 WORM 存储桶"
+            ]
+          },
+          {
+            id: "ciso",
+            tab: "03 · CISO 四维证据与硬件双签",
+            badge: "模块 4 + 模块 6｜客户本地 Co-Sign、HPKE 不可变录影 & 四轨补丁/EASM",
+            title: "运维工程师也无法解密您的录影；高敏操作须客户主管本地硬件密钥双签",
+            bullets: [
+              "高敏本地双签（Co-Sign）：针对持牌金融与医疗客户，工程师发起高敏远控或 SOAR 隔离前，须客户授权主管在浏览器使用 YubiKey / Touch ID / Windows Hello 完成第二签名，私钥全程不出本地。",
+              "客户独掌私钥的 HPKE WORM 录影：端侧直用客户公钥加密并串接 SHA-256 哈希链写入对象锁定桶；若上传受阻满 30 秒强制触发 Fail-Closed 冻结远控。",
+              "四维证据溯源卡：覆盖四轨补丁（含 Ubuntu Pro ESM / MSRC / 固件 + CISA KEV）与无害 EASM-lite（CT 影子子域名、悬空 CNAME、SPF/DMARC），满足 SFC 26EC86 / ISO 27001 / SOC 2 抽检。"
+            ],
+            mockHeader: "4D CRYPTOGRAPHIC PROVENANCE & ENCLAVE CO-SIGN · 满足 SFC 26EC86 / MAS TRM / ISO 27001 审计",
+            mockLines: [
+              "[双签状态 Co-Sign] 工程师签名：FIDO2 ES256 ✓ (key_7f3a) + 客户主管本地签名：YubiKey 5 NFC ✓ (key_c91e) → 短期票据签发 (TTL 30m)",
+              "[四维证据卡 #EV-20261230-19] 批次: run_9481 → 规则快照: FortiOS-CIS-v4.2#L08 → 脱敏原证: interface wan1 allowaccess http (Line 142) → 核销: 2026-12-30T10:22Z SHA256:9e4b...c81a",
+              "[HPKE WORM 录影链] 分块 #001..#184 已锁定 (Object Lock Legal-Hold) · 博迅工程师解密权限：NONE（仅客户合规官私钥可解）",
+              "[EASM-lite 外网巡检] 零攻击发包发现 1 个未纳管 CT 影子子域名 staging-api.acme-hk.example（悬空 CNAME 风险）"
+            ]
+          },
+          {
+            id: "cio",
+            tab: "04 · CIO / CFO 高管 QBR 看板",
+            badge: "模块 1 + 模块 6｜纯单语签名季报 & 克隆机防计费污染",
+            title: "每一分运维预算都有数字签名的风险降幅、自愈工时与干净台账支撑",
+            bullets: [
+              "纯单语高管 QBR 报告：一键导出带平台数字签名的纯中文或纯英文季度价值复盘包（严格零中英混排），直观呈现首测 vs 复测五源风险降幅与四轨 MTTR。",
+              "克隆虚拟机防顶号与防重复计费：黄金镜像批量克隆导致识别码冲突时自动移入待审隔离池，既不误踢在线生产机，也绝不产生重复虚高账单。",
+              "BerryQuick 10 秒免安装售前/季度对比：单文件即点即跑零残留，秒出改善前后量化对比。"
+            ],
+            mockHeader: "EXECUTIVE QBR VALUE DECK (SIGNED MONOLINGUAL) · Q4 2026 · Acme Global Financial",
+            mockLines: [
+              "[五源高危风险收敛] 首测高危项: 148 项 → 本季末剩余: 6 项（风险收敛率 -95.9% · CISA KEV 在野高危清零 100%）",
+              "[四轨平均修复 MTTR] OS 累积更新: 18.4 小时 | 网络与 NAS 固件基线: 31.0 小时 | BitLocker/FileVault 整盘加密达标率: 99.4%",
+              "[经 60s 复扫证实的微自愈] 本季自动闭环 312 次端点异常（相当于为业务团队挽回约 156 小时等待损耗）",
+              "[干净座席计费对账] 在管有效终端: 186 台 | 隔离池拦截克隆冲突虚机: 9 台（已自动免除重复计费）"
+            ]
+          }
+        ],
+        compatEyebrow: "SECTION 06 · ECOSYSTEM COMPATIBILITY EXPLORER",
+        compatTitle: "全生态兼容品牌、130+ 网络设备与官方认证工业探针检索墙",
+        compatSearchPh: "输入品牌、系统或型号即时检索（如 Fortinet、UniFi、群晖、Ubuntu Pro、Apple M4、iDRAC、Brume 2、ServiceNow）...",
+        compatCats: [
+          ["all", "全部生态"],
+          ["os", "终端与服务器 OS"],
+          ["net", "网络·防火墙·语音 (130+)"],
+          ["infra", "存储·虚拟化·服务器带外"],
+          ["cloud", "云端·安全·MCP/A2A·密钥"],
+          ["probe", "认证边缘探针硬件 (Tier 0–3)"]
+        ],
+        roadmapEyebrow: "SECTION 07 · LIVE PUBLIC ROADMAP & FEATURE MATRIX (BUILDING IN PUBLIC)",
+        roadmapTitle: "五阶段演进路线图与 20 项核心子系统交付状态（直连公开脱敏源表）",
+        roadmapSyncBadge: "数据源：Google Sheets MSP-ROADMAP-LIVE · 过滤规则：visibility_flag = PUBLIC · 每周五同步",
+        earlyAccessBtn: "申请抢先体验 →",
+        matrixTitle: "BerryOS 五层架构 × 20 项核心功能模块释放状态表（F-OS-01 至 F-OS-20）",
+        matrixFilterAll: "全部五层 (20)",
+        changelogEyebrow: "WEEKLY ENGINEERING VELOCITY & CHANGELOG",
+        changelogTitle: "每周产品演进与工程验证周报（2026-W50 → 2026-W53）",
+        tiersEyebrow: "SECTION 08 · 三级能力方案、官网三大业务绑定与 MSP 渠道白标",
+        tiersTitle: "BerryOS 不是孤立卖软件——它是博迅三大核心运维与安全服务的统一技术底座",
+        bindings: [
+          {
+            tag: "核心硬件与网络底座绑定",
+            title: "网络与服务器维护（按设备公开计价）",
+            route: "https://www.brocent.com/zh/pricing/network-server-maintenance",
+            price: "防火墙 US$42.72–47.47 · 交换机 US$20.88–23.20 · AP US$4.05–4.50 · 虚拟服务器 US$135.04–150.04 · 物理服务器 US$243.07–270.08 / 台 / 月（最低月费 US$99，不含税）",
+            desc: "由 BerryOS 无状态探针（vBerry / Physical Berry）直接驱动：零防火墙入站端口实现 130+ 品牌 7×24 拓扑与光衰监控、每日配置 Git Diff 备份、Fortinet/Cisco/Huawei/MikroTik 15 项静态合规审计及 Dell iDRAC / HPE iLO 带外硬件预警。",
+            cta: "查看网络与服务器维护公开价格表 →"
+          },
+          {
+            tag: "信息安全与漏洞治理引擎绑定",
+            title: "四轨漏洞补丁管理、EASM 暴露面与安全审计",
+            route: "https://www.brocent.com/zh/services/bcs-vulnerability-patch-management",
+            price: "随管理型 IT 交付 / M365 CIS 安全基线审计公开固定价 US$450–2,900（不含税）",
+            desc: "由 BerryMatcher 四轨收敛引擎与 EASM-lite 驱动：统一归并标准源、Ubuntu Pro ESM、微软 MSRC Build.UBR 与网络/NAS 固件漏洞，跨 MDVM/Action1/Intune 自动去重并叠加 CISA KEV 标记，配合 60 秒复扫核销闭环。",
+            cta: "查看漏洞补丁与安全评估服务 →"
+          },
+          {
+            tag: "按人头全托管套餐能力映射",
+            title: "管理型 IT 外包服务（Essentials / Business / Premium）",
+            route: "https://www.brocent.com/zh",
+            price: "香港 HK$195/295/430 · 新加坡 S$100/150/220 · 中国大陆 RMB¥165/250/365 / 用户 / 月（年付不含税）",
+            desc: "BerryOS L1 / L2 / L3 三级能力直接对应博迅管理型 IT 三档方案：Essentials 享 L1 全域可视底座；Business 享 L2 四轨补丁 + 工单内嵌 WebCodecs 远控 + AI 微自愈；Premium 享 L3 双探针 HA + 客户硬件双签 Co-Sign + WFH 黑屏防窥与 HPKE 录影。",
+            cta: "前往首页按人数即时测算套餐 →"
+          }
+        ],
+        tierHeaders: ["核心能力维度", "Essential（L1 基础全域可视）\n对应：网络维护 / 托管 Essentials", "Proactive AI（L2 主动托管与极速远控）\n对应：托管 Business / 协同共管 IT", "Regulated Enterprise（L3 跨国合规与双签）\n对应：托管 Premium / 持牌金融专案"],
+        tierRows: [
+          ["7×24 全出向零信任云网与服务器监控", "✓ 支持", "✓ 支持", "✓ 支持（含异构双探针自动高可用 HA）"],
+          ["130+ 品牌网络配置每日自动备份与 Diff", "✓ 支持", "✓ 支持（含 15 项静态配置合规审计）", "✓ 支持（含变更行号溯源与即时基线告警）"],
+          ["BerryAgent 三端五维 CMDB 与四轨补丁盘点", "基础资产盘点", "完整四轨补丁/固件归并 + CISA KEV 追踪", "完整四轨治理 + 外部补丁源跨源融合对账"],
+          ["免外挂浏览器 WebCodecs 极速远程桌面支援", "按次授权或选配", "工单内嵌全功能包含（含 60s 自动复扫）", "全功能包含 + 客户主管本地硬件双签（Co-Sign）"],
+          ["AI 副驾驶根因诊断与「先体检后对话」服务台", "基础告警降噪与风暴抑制", "AI 根因报告 + L1 自助台 + Tier-1 自动微自愈", "全功能包含 + 跨域复合故障因果图 + A2A/MCP 接口"],
+          ["零信任混合办公（WFH）黑屏防窥远程桌面", "—", "选配", "完整包含（主管审批 + WoL 唤醒 + 物理触碰断流）"],
+          ["无害外网暴露面（EASM-lite）与标准 SOC/SOAR", "SSL 证书到期提醒", "授权域名/证书巡检 + 核心威胁告警", "CT 影子子域名/悬空 CNAME + L2 SOAR + 共享免疫"],
+          ["不可变加密录影（HPKE WORM）与高管报告", "月度标准健康报告", "纯单语签名月报 + 四维证据溯源卡", "客户独掌私钥 HPKE 合规录影（含诉讼保全）+ 季度 QBR"]
+        ],
+        wlBadge: "PARTNER & CHANNEL READY · Release 3.0",
+        wlTitle: "面向区域 MSP 与系统集成商的一键白标能力（Own Your Brand with BerryOS）",
+        wlDesc: "通过 brand.toml 双语品牌打包引擎与三端一键部署中心，合作伙伴可自定义专属品牌名称、Logo、主题配色与数字签名安装包（含 Windows、Apple Silicon macOS .pkg + MDM .mobileconfig 预授权描述文件、Linux systemd/无 root/Wayland 守护包），快速以自有品牌向终端客户交付零信任远程运维。",
+        wlCta: "洽谈区域 MSP 白标合作 →",
+        faqTitle: "CISO 与 IT 负责人最关心的 4 个安全合规问答",
+        faqs: [
+          ["为什么客户防火墙不需要开放任何入站端口（0 Inbound Ports）？", "BerryAgent 与边缘探针（vBerry / Physical Berry）仅通过标准出向 UDP 443（QUIC）或 TCP 443（HTTPS/WSS）主动连接全球多区域盲中继网关 BerryBroker，且经过双向硬件身份签名校验后才解锁会话，外部扫描器在公网侧完全看不见任何监听端口。"],
+          ["博迅日常运维工程师能否查看或解密客户的远程桌面合规录影？", "不能。在启用 HPKE WORM 合规录影（L3）后，远程画面在终端本地直接用客户企业合规官独掌的公钥进行 RFC 9180 HPKE 非对称分块加密并串接 SHA-256 哈希链写入对象锁定存储桶；工程师无私钥解密，且若录影流中断超 30 秒系统将自动 Fail-Closed 挂起远控。"],
+          ["部署在分支门店的实体探针（Physical Berry）如果不慎遗失或被人拔走怎么办？", "探针采用 OverlayFS 只读系统且本地零明文交换机 SSH 密码或配置凭证留存；云端持续校验公网出口 ASN 与地理特征，一旦检测到在陌生网络异地上线，立即触发防盗高危告警并单点吊销该探针凭证，绝不牵连同企业其他分支办公室。"],
+          ["企业用黄金镜像批量克隆虚拟机，会导致顶号离线或被重复多算座席费吗？", "不会。BerryOS 内置克隆虚拟机指纹冲突检测引擎，发现克隆冲突时自动将克隆实例移入待审隔离池：既不会误踢原有在线生产主机，在商务座席对账中心也会自动剔除隔离克隆机，确保账单 100% 干净透明。"]
+        ],
+        trademark: "商标合规声明：本页面提及之 Microsoft、Windows、Microsoft 365、Entra、Intune、Apple、macOS、Linux、Ubuntu、Cisco、Fortinet、Huawei、MikroTik、H3C、Juniper、Aruba、HPE、Palo Alto Networks、Ubiquiti UniFi、Synology、QNAP、VMware、Dell、Lenovo、Bitdefender、Action1、ServiceNow、Jira、YubiKey 等名称与标志均为其各自所有者之注册商标，仅用于客观说明 BerryOS 的互通与兼容支持范围。"
+      },
+      "zh-tw": {
+        navSub: "自研遠端監控與零信任支援作業系統",
+        archBarDesc: "已直連 Google Sheet 脫敏動態源表（2026-W53 · 20 模組 · 130+ 相容品牌）及官網三大商業服務綁定方案",
+        nav: [
+          ["#pain", "7合1收斂"],
+          ["#stack", "五層OS架構"],
+          ["#console", "四角色作戰台"],
+          ["#compatibility", "130+相容生態"],
+          ["#roadmap", "即時路線圖"],
+          ["#changelog", "每週發版"],
+          ["#tiers", "綁定方案與白標"],
+        ],
+        pulseNew: "最新發版脈衝",
+        pulseJump: "查看發版周報 →",
+        eyebrow: "BROCENT PROPRIETARY OS · 零信任遠端維運與資安底座",
+        h1: "新一代遠端監控與零信任支援作業系統：一個內核，統管全球混合 IT。",
+        sub: "無需在防火牆開放任何入站連接埠。以超輕量 Rust 統一終端引擎與無狀態邊緣探針為底座，在單一瀏覽器視窗內融合 7×24 全域監控、免外掛 WebCodecs 極速遠端桌面、四軌補丁韌體治理、AI 根因診斷與金融級硬體雙簽合規審計。",
+        ctaPrimary: "預約架構師線上實機演示",
+        ctaSecondary: "下載 BerryQuick 10 秒免安裝健檢",
+        badges: [
+          ["0 入站連接埠", "100% 全出向 QUIC/WSS 穿透"],
+          ["~12–20 MiB", "純 Rust 無圖形庫微內核"],
+          ["WebCodecs 免外掛", "工單內嵌 H.264 極速遠控"],
+          ["Passkey 雙簽 & HPKE", "客戶獨掌私鑰不可變錄影"],
+        ],
+        termTitle: "BerryOS 單屏作戰室 · 脫敏示範租戶：Acme Global Financial（HK · SG · SH）",
+        painEyebrow: "SECTION 02 · 告別碎片化維運拼盤",
+        painTitle: "為什麼企業需要一套「維運作業系統」，而不是再買第 7 款孤立工具？",
+        painBeforeTitle: "傳統碎片化拼盤（5–7 套割裂工具）",
+        painBefore: [
+          "Zabbix / PRTG 監控：需在分支防火牆開入站連接埠或維護脆弱站點 VPN",
+          "第三方商業遠控軟體：臨時催員工裝外掛、碰 UAC 管理員彈窗即黑屏失聯",
+          "獨立補丁腳本 + Excel 資產表：OS 漏洞與路由器/NAS 韌體割裂，複製虛擬機重複計費",
+          "手工 SSH 備份網路配置：130+ 異構交換機/防火牆無變更行號審計",
+          "員工在家無管控遠控辦公機：辦公室螢幕亮屏被偷窺、私傳檔案無加密審計錄影",
+        ],
+        painAfterTitle: "收斂進單一 BerryOS 作業系統（Sense → Think → Act → Verify）",
+        painAfter: [
+          "全出向零信任雙棧匯流排（UDP/TCP 443）：防火牆 0 入站開孔，弱網 8% 丟包流暢抗抖動",
+          "單一純 Rust 微內核（~12–20 MiB）：按需拉起 WebCodecs 遠控，穿透鎖屏與 UAC，結束即釋放",
+          "五維即時 CMDB + 四軌補丁韌體歸並（BerryMatcher）：疊加 CISA KEV 並自動隔離複製虛擬機",
+          "無狀態防盜探針（vBerry / Physical Berry）：130+ 品牌自動 Git Diff 備份與 15 項靜態合規基線",
+          "金融級硬體雙簽（Co-Sign）+ WFH 強制黑屏防窺 + 客戶獨掌私鑰 HPKE 不可變錄影",
+        ],
+        stackEyebrow: "SECTION 03 · INTERACTIVE 5-LAYER OS ARCHITECTURE",
+        stackTitle: "五層立體作業系統架構：點擊任意層級展開核心子系統與資料流",
+        stackFlowNote: "↑ 由下往上全域即時感知（Sense） ｜ ↓ 由上往下硬體密鑰簽批受控執行（Act）",
+        layers: [
+          {
+            lvl: "Layer 5",
+            name: "單屏互動外殼層（Operations & Self-Service Shell）",
+            sub: "工程師單屏作戰室 · 客戶自助門戶（Web / 行動 PWA）· 高管 QBR 價值看板 · 夥伴白標介面",
+            val: "徹底消除跨 6 套工具複製貼上的切屏損耗；工單內一鍵發起免安裝瀏覽器遠端支援，員工端提供「先體檢、後對話」2 秒自助排障與混合辦公（WFH）黑屏安全遠控。",
+            metrics: ["0 外掛瀏覽器原生解碼", "2 秒報修自動掛載快照", "純單語簽章高管 QBR"],
+            layerMatch: "Layer 5"
+          },
+          {
+            lvl: "Layer 4",
+            name: "AI 副駕駛與安全飛地調度層（AIOps Co-Pilot & Policy Enclave）",
+            sub: "雙層物理隔離知識庫（RAG）· 跨域複合故障因果圖（DAG）· 獨立授權飛地（Auth Enclave）",
+            val: "15 秒自動關聯網路變更、邊緣 WAN 抖動、M365 與端點異常產出根因報告；所有高敏操作均須通過 WebAuthn / Passkey 硬體密鑰與客戶主管本地雙簽（Co-Sign）放行，杜絕 AI 越權誤操作。",
+            metrics: ["雙層物理隔離防串味 RAG", "12 類白名單微自癒 + 60s 復掃", "客戶本地 Passkey 雙簽"],
+            layerMatch: "Layer 4"
+          },
+          {
+            lvl: "Layer 3",
+            name: "全域資產與五源合規檔案系統（CMDB & 5-Source Posture FS）",
+            sub: "五維即時 CMDB · 四軌補丁引擎（BerryMatcher）· 外網暴露面（EASM-lite）· 四維密碼學證據鏈",
+            val: "統一納管軟硬體資產、補丁漏洞、39 路檔案完整性（FIM）、網路配置基線與公網網域憑證；每條風險均具備「運行批次 → 規則快照 → 脫敏原證 → 核銷紀錄」四維可驗證溯源卡。",
+            metrics: ["4 軌 OS + 韌體漏洞歸並", "39 路跨平台即時 FIM", "SHA-256 四維證據溯源"],
+            layerMatch: "Layer 3"
+          },
+          {
+            lvl: "Layer 2",
+            name: "全出向零信任雙棧匯流排（Zero-Trust Outbound Mesh & Relay）",
+            sub: "全球多區域雙棧盲中繼（BerryBroker：QUIC UDP 443 + WSS TCP 443）· 強制租戶標籤覆寫閘道",
+            val: "客戶防火牆零入站開孔（0 Inbound Ports）；跨境弱網自動優先走 QUIC 抗丟包流，UDP 受阻毫秒級無感退回 HTTPS/WSS 443，免疫宿主機惡意代理劫持並強制雙向簽章防釣魚。",
+            metrics: ["0 防火牆入站開孔", "< 250 ms 雙區盲中繼切換", "8% 跨境丟包零隊頭阻塞"],
+            layerMatch: "Layer 2"
+          },
+          {
+            lvl: "Layer 1",
+            name: "微內核終端與無狀態邊緣硬體層（Rust Micro-Kernel & Edge）",
+            sub: "跨平台 BerryAgent · BerryQuick 10秒免安裝探勘器 · vBerry 虛擬探針 · Physical Berry 工業探針",
+            val: "純安全 Rust 編寫，終端主服務常駐記憶體通常僅約 12–20 MiB（支援 Linux 無 root 一般用戶態運行）；邊緣探針採用唯讀分區且本地零明文密碼留存，異地陌生 ASN 拔插自動防盜熔斷。",
+            metrics: ["~12–20 MiB 常駐記憶體", "10 秒免安裝零殘留健檢", "OverlayFS 唯讀 + 異網防盜熔斷"],
+            layerMatch: "Layer 1"
+          }
+        ],
+        benchNote: "註：代表性工程設計實測指標，實際表現視客戶網路拓撲與終端環境而定。",
+        benchmarks: [
+          ["0", "防火牆入站連接埠", "100% 純出向加密連線穿透 NAT"],
+          ["~12–20 MiB", "終端常駐記憶體", "純 Rust 無圖形庫依賴微內核"],
+          ["< 250 ms", "雙區中繼故障切換", "QUIC / WSS 雙棧跨境抗丟包"],
+          ["1.5s / 3s", "WFH 斷網防窺保護", "1.5 秒黑屏遮罩 · 3 秒自動鎖屏"],
+          ["60 秒", "動作後自動復掃", "微自癒與遠控結束後自動核驗恢復"],
+          ["2,700+", "自動化跨平台回歸校驗", "12 項跨層密碼學簽章協議閉環"],
+        ],
+        tourEyebrow: "SECTION 05 · 六大核心模組與四角色互動預演台",
+        tourTitle: "從工程師、員工、CISO 合規官到 CIO/CFO：四個視角體驗 BerryOS 閉環",
+        roles: [
+          {
+            id: "eng",
+            tab: "01 · 工程師單屏作戰室",
+            badge: "模組 2 + 模組 5｜免外掛 WebCodecs 遠控 & AI 因果歸並",
+            title: "工單抽屜內一鍵開啟 H.264 硬體解碼遠控，15 秒折疊跨域告警風暴",
+            bullets: [
+              "打開 Chrome/Edge/Safari 即控：單加密會話三路復用（多屏高 DPI 負坐標畫面 + 權限掩碼鍵鼠 + 獨立子租約維護終端），無縫穿透 Windows 鎖屏與 UAC 提權彈窗。",
+              "AI 複合故障因果 DAG：自動把同一時間窗內的「FortiGate 變更 + 觀塘 WAN 抖動 + M365 退化」折疊為單一根因時間線寫入排障備註。",
+              "排障結束 60 秒後自動觸發基線復掃，確認健康後自動核銷風險並計算精確 MTTR。"
+            ],
+            mockHeader: "TICKET #BR-8842 · Acme Global Financial (HK-KwunTong) · WebCodecs QUIC 443 Connected (18ms)",
+            mockLines: [
+              "[AI Co-Pilot 根因歸並] 已折疊 14 條衍生告警 → 根因：SW-CORE-02 VLAN 30 MTU 變更導致 Teams 媒體抖動（信心度 96%）",
+              "[WebCodecs 三通道] 通道1: 雙屏 2560×1440@60fps H.264 | 通道2: 鍵鼠協同（剪貼簿已按策略唯讀） | 通道3: 受控診斷 Shell (租約剩餘 14m22s)",
+              "[員工置頂知情橫幅] 現場螢幕顯示『遠端協助進行中 — 移動實體滑鼠或點此立即奪回控制權』",
+              "[60s 自動復掃佇列] 會話結束後將自動重跑 MSRC Build.UBR 與網路丟包核銷校驗"
+            ]
+          },
+          {
+            id: "wfh",
+            tab: "02 · 員工自助與零信任 WFH",
+            badge: "模組 2 + 模組 5｜「先體檢後對話」& 強制黑屏防窺混合辦公",
+            title: "辦公室螢幕全黑防偷窺、現場有人觸碰鍵鼠毫秒級斷流撤票",
+            bullets: [
+              "L1「先體檢、後對話」自助台：報修 2 秒內自動拉取本機健康快照；常見列印池卡死、DNS 快取異常由飛地簽發單次票據執行 Tier-1 微自癒，60 秒復驗未恢復自動帶證據轉人工。",
+              "主管 Teams / 企業微信卡片一鍵批核 WFH 申請，區域網 vBerry 發送簽章魔術封包安全喚醒（WoL）辦公室主機。",
+              "遠控期間辦公室實體顯示器強制開啟全黑防窺遮罩、預設禁傳檔案與剪貼簿並疊加動態浮水印；現場一旦有人碰實體鍵鼠或斷網達 3 秒，立即切斷連線並鎖屏。"
+            ],
+            mockHeader: "WFH ZERO-TRUST PORTAL · 員工：E. Lam (投研部) → 目標機：HK-WS-049 · 主管審批：已通過 (Teams Card)",
+            mockLines: [
+              "[物理防窺狀態] 辦公室顯示器：BLACKOUT CURTAIN ACTIVE（全黑遮罩生效中） | 檔案/剪貼簿傳輸：BLOCKED BY DLP",
+              "[硬體斷流哨兵] 實體鍵鼠中斷監聽：ARMED（現場觸碰 <50ms 撤票鎖屏） | 鏈路心跳：1.5s 遮罩 / 3.0s 強制鎖屏",
+              "[Tier-1 微自癒紀錄] 09:14 自動修復 PrintSpooler 控制代碼阻塞 → 09:15 (T+60s) 復掃確認佇列 = 0（已免工單閉環）",
+              "[審計錄影引擎] 端側已啟用客戶公鑰 RFC 9180 HPKE 分塊加密直傳 WORM 儲存桶"
+            ]
+          },
+          {
+            id: "ciso",
+            tab: "03 · CISO 四維證據與硬體雙簽",
+            badge: "模組 4 + 模組 6｜客戶本地 Co-Sign、HPKE 不可變錄影 & 四軌補丁/EASM",
+            title: "維運工程師也無法解密您的錄影；高敏操作須客戶主管本地硬體密鑰雙簽",
+            bullets: [
+              "高敏本地雙簽（Co-Sign）：針對持牌金融與醫療客戶，工程師發起高敏遠控或 SOAR 隔離前，須客戶授權主管在瀏覽器使用 YubiKey / Touch ID / Windows Hello 完成第二簽章，私鑰全程不出本地。",
+              "客戶獨掌私鑰的 HPKE WORM 錄影：端側直用客戶公鑰加密並串接 SHA-256 雜湊鏈寫入物件鎖定桶；若上傳受阻滿 30 秒強制觸發 Fail-Closed 凍結遠控。",
+              "四維證據溯源卡：覆蓋四軌補丁（含 Ubuntu Pro ESM / MSRC / 韌體 + CISA KEV）與無害 EASM-lite（CT 影子子網域、懸空 CNAME、SPF/DMARC），滿足 SFC 26EC86 / ISO 27001 / SOC 2 抽檢。"
+            ],
+            mockHeader: "4D CRYPTOGRAPHIC PROVENANCE & ENCLAVE CO-SIGN · 滿足 SFC 26EC86 / MAS TRM / ISO 27001 審計",
+            mockLines: [
+              "[雙簽狀態 Co-Sign] 工程師簽章：FIDO2 ES256 ✓ (key_7f3a) + 客戶主管本地簽章：YubiKey 5 NFC ✓ (key_c91e) → 短期票據簽發 (TTL 30m)",
+              "[四維證據卡 #EV-20261230-19] 批次: run_9481 → 規則快照: FortiOS-CIS-v4.2#L08 → 脫敏原證: interface wan1 allowaccess http (Line 142) → 核銷: 2026-12-30T10:22Z SHA256:9e4b...c81a",
+              "[HPKE WORM 錄影鏈] 分塊 #001..#184 已鎖定 (Object Lock Legal-Hold) · 博迅工程師解密權限：NONE（僅客戶合規官私鑰可解）",
+              "[EASM-lite 外網巡檢] 零攻擊發包發現 1 個未納管 CT 影子子網域 staging-api.acme-hk.example（懸空 CNAME 風險）"
+            ]
+          },
+          {
+            id: "cio",
+            tab: "04 · CIO / CFO 高管 QBR 看板",
+            badge: "模組 1 + 模組 6｜純單語簽章季報 & 複製機防計費污染",
+            title: "每一分維運預算都有數位簽章的風險降幅、自癒工時與乾淨台賬支撐",
+            bullets: [
+              "純單語高管 QBR 報告：一鍵匯出附平台數位簽章的純中文或純英文季度價值復盤包（嚴格零中英混排），直觀呈現首測 vs 複測五源風險降幅與四軌 MTTR。",
+              "複製虛擬機防頂號與防重複計費：黃金鏡像批量複製導致識別碼衝突時自動移入待審隔離池，既不誤踢在線生產機，也絕不產生重複虛高帳單。",
+              "BerryQuick 10 秒免安裝售前/季度對比：單檔案即點即跑零殘留，秒出改善前後量化對比。"
+            ],
+            mockHeader: "EXECUTIVE QBR VALUE DECK (SIGNED MONOLINGUAL) · Q4 2026 · Acme Global Financial",
+            mockLines: [
+              "[五源高危風險收斂] 首測高危項: 148 項 → 本季末剩餘: 6 項（風險收斂率 -95.9% · CISA KEV 在野高危清零 100%）",
+              "[四軌平均修復 MTTR] OS 累積更新: 18.4 小時 | 網路與 NAS 韌體基線: 31.0 小時 | BitLocker/FileVault 整盤加密達標率: 99.4%",
+              "[經 60s 復掃證實的微自癒] 本季自動閉環 312 次端點異常（相當於為業務團隊挽回約 156 小時等待損耗）",
+              "[乾淨座席計費對賬] 在管有效終端: 186 台 | 隔離池攔截複製衝突虛機: 9 台（已自動免除重複計費）"
+            ]
+          }
+        ],
+        compatEyebrow: "SECTION 06 · ECOSYSTEM COMPATIBILITY EXPLORER",
+        compatTitle: "全生態相容品牌、130+ 網路設備與官方認證工業探針檢索牆",
+        compatSearchPh: "輸入品牌、系統或型號即時檢索（如 Fortinet、UniFi、群暉、Ubuntu Pro、Apple M4、iDRAC、Brume 2、ServiceNow）...",
+        compatCats: [
+          ["all", "全部生態"],
+          ["os", "終端與伺服器 OS"],
+          ["net", "網路·防火牆·語音 (130+)"],
+          ["infra", "儲存·虛擬化·伺服器帶外"],
+          ["cloud", "雲端·資安·MCP/A2A·密鑰"],
+          ["probe", "認證邊緣探針硬體 (Tier 0–3)"]
+        ],
+        roadmapEyebrow: "SECTION 07 · LIVE PUBLIC ROADMAP & FEATURE MATRIX (BUILDING IN PUBLIC)",
+        roadmapTitle: "五階段演進路線圖與 20 項核心子系統交付狀態（直連公開脫敏源表）",
+        roadmapSyncBadge: "資料源：Google Sheets MSP-ROADMAP-LIVE · 過濾規則：visibility_flag = PUBLIC · 每週五同步",
+        earlyAccessBtn: "申請搶先體驗 →",
+        matrixTitle: "BerryOS 五層架構 × 20 項核心功能模組釋出狀態表（F-OS-01 至 F-OS-20）",
+        matrixFilterAll: "全部五層 (20)",
+        changelogEyebrow: "WEEKLY ENGINEERING VELOCITY & CHANGELOG",
+        changelogTitle: "每週產品演進與工程驗證周報（2026-W50 → 2026-W53）",
+        tiersEyebrow: "SECTION 08 · 三級能力方案、官網三大業務綁定與 MSP 渠道白標",
+        tiersTitle: "BerryOS 不是孤立賣軟體——它是博迅三大核心維運與資安服務的統一技術底座",
+        bindings: [
+          {
+            tag: "核心硬體與網路底座綁定",
+            title: "網路及伺服器維護（按設備公開計價）",
+            route: "https://www.brocent.com/zh-tw/pricing/network-server-maintenance",
+            price: "防火牆 US$42.72–47.47 · 交換機 US$20.88–23.20 · AP US$4.05–4.50 · 虛擬伺服器 US$135.04–150.04 · 實體伺服器 US$243.07–270.08 / 台 / 月（最低月費 US$99，不含稅）",
+            desc: "由 BerryOS 無狀態探針（vBerry / Physical Berry）直接驅動：零防火牆入站連接埠實現 130+ 品牌 7×24 拓撲與光衰監控、每日配置 Git Diff 備份、Fortinet/Cisco/Huawei/MikroTik 15 項靜態合規審計及 Dell iDRAC / HPE iLO 帶外硬體預警。",
+            cta: "查看網路及伺服器維護公開價格表 →"
+          },
+          {
+            tag: "資安與漏洞治理引擎綁定",
+            title: "四軌漏洞補丁管理、EASM 暴露面與資安審計",
+            route: "https://www.brocent.com/zh-tw/services/bcs-vulnerability-patch-management",
+            price: "隨管理型 IT 交付 / M365 CIS 資安基線審計公開固定價 US$450–2,900（不含稅）",
+            desc: "由 BerryMatcher 四軌收斂引擎與 EASM-lite 驅動：統一歸並標準源、Ubuntu Pro ESM、微軟 MSRC Build.UBR 與網路/NAS 韌體漏洞，跨 MDVM/Action1/Intune 自動去重並疊加 CISA KEV 標記，配合 60 秒復掃核銷閉環。",
+            cta: "查看漏洞補丁與資安評估服務 →"
+          },
+          {
+            tag: "按人頭全託管方案能力映射",
+            title: "IT 外判服務（Essentials / Business / Premium）",
+            route: "https://www.brocent.com/zh-tw",
+            price: "香港 HK$195/295/430 · 新加坡 S$100/150/220 · 中國大陸 RMB¥165/250/365 / 用戶 / 月（年付不含稅）",
+            desc: "BerryOS L1 / L2 / L3 三級能力直接對應博迅管理型 IT 三檔方案：Essentials 享 L1 全域可視底座；Business 享 L2 四軌補丁 + 工單內嵌 WebCodecs 遠控 + AI 微自癒；Premium 享 L3 雙探針 HA + 客戶硬體雙簽 Co-Sign + WFH 黑屏防窺與 HPKE 錄影。",
+            cta: "前往首頁按人數即時測算方案 →"
+          }
+        ],
+        tierHeaders: ["核心能力維度", "Essential（L1 基礎全域可視）\n對應：網路維護 / 託管 Essentials", "Proactive AI（L2 主動託管與極速遠控）\n對應：託管 Business / 協同共管 IT", "Regulated Enterprise（L3 跨國合規與雙簽）\n對應：託管 Premium / 持牌金融專案"],
+        tierRows: [
+          ["7×24 全出向零信任雲網與伺服器監控", "✓ 支援", "✓ 支援", "✓ 支援（含異構雙探針自動高可用 HA）"],
+          ["130+ 品牌網路配置每日自動備份與 Diff", "✓ 支援", "✓ 支援（含 15 項靜態配置合規審計）", "✓ 支援（含變更行號溯源與即時基線告警）"],
+          ["BerryAgent 三端五維 CMDB 與四軌補丁盤點", "基礎資產盤點", "完整四軌補丁/韌體歸並 + CISA KEV 追蹤", "完整四軌治理 + 外部補丁源跨源融合對賬"],
+          ["免外掛瀏覽器 WebCodecs 極速遠端桌面支援", "按次授權或選配", "工單內嵌全功能包含（含 60s 自動復掃）", "全功能包含 + 客戶主管本地硬體雙簽（Co-Sign）"],
+          ["AI 副駕駛根因診斷與「先體檢後對話」服務台", "基礎告警降噪與風暴抑制", "AI 根因報告 + L1 自助台 + Tier-1 自動微自癒", "全功能包含 + 跨域複合故障因果圖 + A2A/MCP 介面"],
+          ["零信任混合辦公（WFH）黑屏防窺遠端桌面", "—", "選配", "完整包含（主管審批 + WoL 喚醒 + 物理觸碰斷流）"],
+          ["無害外網暴露面（EASM-lite）與標準 SOC/SOAR", "SSL 憑證到期提醒", "授權網域/憑證巡檢 + 核心威脅告警", "CT 影子子網域/懸空 CNAME + L2 SOAR + 共享免疫"],
+          ["不可變加密錄影（HPKE WORM）與高管報告", "月度標準健康報告", "純單語簽章月報 + 四維證據溯源卡", "客戶獨掌私鑰 HPKE 合規錄影（含訴訟保全）+ 季度 QBR"]
+        ],
+        wlBadge: "PARTNER & CHANNEL READY · Release 3.0",
+        wlTitle: "面向區域 MSP 與系統整合商的一鍵白標能力（Own Your Brand with BerryOS）",
+        wlDesc: "透過 brand.toml 雙語品牌打包引擎與三端一鍵部署中心，合作夥伴可自定義專屬品牌名稱、Logo、主題配色與數位簽章安裝包（含 Windows、Apple Silicon macOS .pkg + MDM .mobileconfig 預授權描述檔、Linux systemd/無 root/Wayland 守護包），快速以自有品牌向終端客戶交付零信任遠端維運。",
+        wlCta: "洽談區域 MSP 白標合作 →",
+        faqTitle: "CISO 與 IT 負責人最關心的 4 個資安合規問答",
+        faqs: [
+          ["為什麼客戶防火牆不需要開放任何入站連接埠（0 Inbound Ports）？", "BerryAgent 與邊緣探針（vBerry / Physical Berry）僅透過標準出向 UDP 443（QUIC）或 TCP 443（HTTPS/WSS）主動連接全球多區域盲中繼閘道 BerryBroker，且經過雙向硬體身份簽章校驗後才解鎖會話，外部掃描器在公網側完全看不見任何監聽連接埠。"],
+          ["博迅日常維運工程師能否查看或解密客戶的遠端桌面合規錄影？", "不能。在啟用 HPKE WORM 合規錄影（L3）後，遠端畫面在終端本地直接用客戶企業合規官獨掌的公鑰進行 RFC 9180 HPKE 非對稱分塊加密並串接 SHA-256 雜湊鏈寫入物件鎖定儲存桶；工程師無私鑰解密，且若錄影流中斷超 30 秒系統將自動 Fail-Closed 掛起遠控。"],
+          ["部署在分支門店的實體探針（Physical Berry）如果不慎遺失或被人拔走怎麼辦？", "探針採用 OverlayFS 唯讀系統且本地零明文交換機 SSH 密碼或配置憑證留存；雲端持續校驗公網出口 ASN 與地理特徵，一旦檢測到在陌生網路異地上線，立即觸發防盜高危告警並單點吊銷該探針憑證，絕不牽連同企業其他分支辦公室。"],
+          ["企業用黃金鏡像批量複製虛擬機，會導致頂號離線或被重複多算座席費嗎？", "不會。BerryOS 內置複製虛擬機指紋衝突檢測引擎，發現複製衝突時自動將複製實例移入待審隔離池：既不會誤踢原有在線生產主機，在商務座席對賬中心也會自動剔除隔離複製機，確保帳單 100% 乾淨透明。"]
+        ],
+        trademark: "商標合規聲明：本頁面提及之 Microsoft、Windows、Microsoft 365、Entra、Intune、Apple、macOS、Linux、Ubuntu、Cisco、Fortinet、Huawei、MikroTik、H3C、Juniper、Aruba、HPE、Palo Alto Networks、Ubiquiti UniFi、Synology、QNAP、VMware、Dell、Lenovo、Bitdefender、Action1、ServiceNow、Jira、YubiKey 等名稱與標誌均為其各自所有者之註冊商標，僅用於客觀說明 BerryOS 的互通與相容支援範圍。"
+      },
+      en: {
+        navSub: "Autonomous Remote Monitoring & Zero-Trust Support OS",
+        archBarDesc: "Connected to sanitized live Google Sheet (2026-W53 · 20 modules · 130+ brands) & bound to 3 core brocent.com service lines",
+        nav: [
+          ["#pain", "7-in-1 OS"],
+          ["#stack", "5-Layer Stack"],
+          ["#console", "4-Role Tour"],
+          ["#compatibility", "130+ Ecosystem"],
+          ["#roadmap", "Live Roadmap"],
+          ["#changelog", "Weekly Releases"],
+          ["#tiers", "Plans & White-Label"],
+        ],
+        pulseNew: "LIVE RELEASE PULSE",
+        pulseJump: "View Changelog →",
+        eyebrow: "BROCENT PROPRIETARY OS · ZERO-TRUST REMOTE OPERATIONS FOUNDATION",
+        h1: "The Operating System for Autonomous Remote Monitoring & Zero-Trust Support.",
+        sub: "Zero inbound firewall ports required. Powered by an ultra-lightweight pure-Rust endpoint micro-kernel and stateless edge probes, BerryOS unifies 24/7 hybrid visibility, zero-plugin WebCodecs remote desktop, 4-track patch & firmware governance, AIOps root-cause diagnosis, and Passkey Co-Signed audit trails in one browser pane.",
+        ctaPrimary: "Book a Live OS Demo",
+        ctaSecondary: "Try BerryQuick 10s Read-Only Assessment",
+        badges: [
+          ["0 Inbound Ports", "100% Outbound QUIC/WSS Mesh"],
+          ["~12–20 MiB RAM", "Pure-Rust GUI-Free Micro-Kernel"],
+          ["Zero-Plugin WebCodecs", "In-Ticket H.264 Remote Console"],
+          ["Passkey Co-Sign & HPKE", "Customer-Keyed WORM Recording"],
+        ],
+        termTitle: "BerryOS Single-Pane Cockpit · Demo Tenant: Acme Global Financial (HK · SG · SH)",
+        painEyebrow: "SECTION 02 · BEFORE VS. AFTER BERRYOS",
+        painTitle: "Why Multinational IT Needs an Operating System — Not a 7th Disconnected Tool",
+        painBeforeTitle: "Legacy Fragmented Tool Sprawl (5–7 Siloed Agents)",
+        painBefore: [
+          "Legacy SNMP monitors (Zabbix/PRTG): require inbound firewall pinholes or brittle site-to-site VPNs",
+          "Third-party remote desktop apps: slow client installs, black-screen drops on Windows UAC prompts",
+          "Siloed patch scripts & Excel CMDBs: OS CVEs separated from router/NAS firmware; cloned VMs double-billed",
+          "Manual SSH config backups: zero daily Git Diff or line-level static audit across 130+ network brands",
+          "Unmanaged WFH remote access: lit office monitors exposed to shoulder-surfing with no WORM audit video",
+        ],
+        painAfterTitle: "Converged into BerryOS (Sense → Think → Act → Verify)",
+        painAfter: [
+          "100% outbound QUIC + WSS dual-stack bus (UDP/TCP 443): 0 inbound ports, resilient under 8% packet loss",
+          "Single pure-Rust micro-kernel (~12–20 MiB): spawns WebCodecs worker on signed ticket only, traverses UAC",
+          "5D live CMDB + 4-track BerryMatcher engine: CISA KEV prioritization & automatic cloned-VM billing quarantine",
+          "Stateless anti-theft probes (vBerry / Physical Berry): 130+ brand Git Diff backup & 15-rule static compliance",
+          "Hardware Passkey Co-Sign + WFH blackout curtain + customer-keyed RFC 9180 HPKE immutable session video",
+        ],
+        stackEyebrow: "SECTION 03 · INTERACTIVE 5-LAYER OS ARCHITECTURE",
+        stackTitle: "Five-Layer Operating System Stack: Click Any Layer to Inspect Subsystems",
+        stackFlowNote: "↑ Bottom-Up Real-Time Telemetry (Sense) ｜ ↓ Top-Down Passkey-Signed Execution (Act)",
+        layers: [
+          {
+            lvl: "Layer 5",
+            name: "Operations & Self-Service Shell",
+            sub: "Single-Pane Engineer Cockpit · Employee Portal (Web / Mobile PWA) · Executive QBR Deck · Partner White-Label UI",
+            val: "Eliminates context-switching across 6 tools; launches zero-plugin WebCodecs remote support straight from a ticket while giving staff 2-second Checkup-First triage and blackout-curtain WFH access.",
+            metrics: ["0-Plugin Browser WebCodecs", "2s Checkup-First Ticket Snapshot", "Signed Monolingual QBRs"],
+            layerMatch: "Layer 5"
+          },
+          {
+            lvl: "Layer 4",
+            name: "AIOps Co-Pilot & Policy Enclave",
+            sub: "Dual-Tier Isolated RAG · Cross-Domain Compound Causal DAG · Hardware Passkey Auth Enclave",
+            val: "Correlates firewall config diffs, WAN jitter, M365 degradation, and endpoint alerts into one root-cause timeline in 15s; every privileged action requires FIDO2/Passkey and optional customer local Co-Sign.",
+            metrics: ["Tenant-Isolated Dual RAG", "12-Action Self-Heal + 60s Verify", "Local Hardware Passkey Co-Sign"],
+            layerMatch: "Layer 4"
+          },
+          {
+            lvl: "Layer 3",
+            name: "CMDB & 5-Source Posture File System",
+            sub: "5D Live CMDB · 4-Track BerryMatcher Patch Engine · Passive EASM-lite · 4D Cryptographic Provenance",
+            val: "Unifies hardware/software inventory, OS & firmware CVEs, 39-path FIM, network config baselines, and public TLS/DNS exposure—backed by a 4D proof card (Batch → Rule Snapshot → Redacted Raw Proof → Closure).",
+            metrics: ["4-Track OS + Firmware CVEs", "39-Path Cross-OS Live FIM", "SHA-256 4D Audit Provenance"],
+            layerMatch: "Layer 3"
+          },
+          {
+            lvl: "Layer 2",
+            name: "Zero-Trust Outbound Mesh & Relay",
+            sub: "Global Multi-Region Blind Relay (BerryBroker: QUIC UDP 443 + WSS TCP 443) · Tenant-Tag Enforcement Gateway",
+            val: "Zero inbound firewall ports; prioritizes QUIC streams over lossy cross-border links with sub-250ms automatic fallback to WSS 443, immune to host proxy hijacking and bound via mutual cryptographic handshakes.",
+            metrics: ["0 Inbound Firewall Ports", "< 250 ms Dual-Region Failover", "Zero HOL Blocking @ 8% Loss"],
+            layerMatch: "Layer 2"
+          },
+          {
+            lvl: "Layer 1",
+            name: "Rust Micro-Kernel & Stateless Edge",
+            sub: "Cross-OS BerryAgent · 10s Zero-Install BerryQuick · vBerry Virtual Probe · Physical Berry Industrial Appliance",
+            val: "Memory-safe pure Rust keeping resident RAM around ~12–20 MiB (including rootless Linux mode); read-only OverlayFS edge probes store zero plaintext SSH credentials and auto-quarantine on foreign-ASN plug-in.",
+            metrics: ["~12–20 MiB Resident RAM", "10s Zero-Residue BerryQuick", "Read-Only + Foreign-ASN Kill-Switch"],
+            layerMatch: "Layer 1"
+          }
+        ],
+        benchNote: "Representative engineering design benchmarks; actual figures vary by client network topology and endpoint workload.",
+        benchmarks: [
+          ["0", "Inbound Firewall Ports", "100% outbound NAT-traversing mesh"],
+          ["~12–20 MiB", "Endpoint Resident RAM", "Pure-Rust GUI-free micro-kernel"],
+          ["< 250 ms", "Dual-Region Relay Failover", "QUIC / WSS cross-border resilience"],
+          ["1.5s / 3s", "WFH Privacy Fail-Safe", "1.5s blackout mask · 3s auto-lock"],
+          ["60 sec", "Post-Action Auto Re-Scan", "Verifies self-heal & remote fixes"],
+          ["2,700+", "Automated Regression Checks", "12 cryptographic wire protocols"],
+        ],
+        tourEyebrow: "SECTION 05 · INTERACTIVE 4-ROLE PRODUCT TOUR",
+        tourTitle: "Experience BerryOS Across Four Roles: Engineer, Employee, CISO & CIO/CFO",
+        roles: [
+          {
+            id: "eng",
+            tab: "01 · Engineer Single-Pane Cockpit",
+            badge: "Modules 2 & 5 | Zero-Plugin WebCodecs & Compound Causal DAG",
+            title: "Launch Hardware-Decoded H.264 Remote Support Inside the Ticket & Collapse Alert Storms in 15s",
+            bullets: [
+              "Instant Chrome/Edge/Safari console multiplexing high-DPI multi-monitor H.264 video, permission-masked keyboard/mouse, and an independently leased diagnostic PTY shell—traversing Windows lock screens and UAC prompts.",
+              "AIOps Compound Causal DAG folds concurrent firewall diffs, WAN jitter, and M365 degradation into one root-cause timeline.",
+              "Triggers an automatic 60-second posture re-scan after disconnect to verify closure and log exact MTTR."
+            ],
+            mockHeader: "TICKET #BR-8842 · Acme Global Financial (HK-KwunTong) · WebCodecs QUIC 443 Connected (18ms)",
+            mockLines: [
+              "[AIOps Causal DAG] Folded 14 child alerts -> Root Cause: SW-CORE-02 VLAN 30 MTU change degrading Teams media (96% confidence)",
+              "[WebCodecs 3-Channel Mux] Ch1: Dual-Monitor 2560x1440@60fps H.264 | Ch2: Gated Input (Clipboard Read-Only) | Ch3: Leased Shell (TTL 14m22s)",
+              "[User Transparency Banner] Remote screen displays non-stealing banner: 'Remote Assistance Active — Move mouse or click to disconnect'",
+              "[60s Verification Queue] MSRC Build.UBR & packet-loss re-scan scheduled automatically upon session exit"
+            ]
+          },
+          {
+            id: "wfh",
+            tab: "02 · Employee Self-Service & WFH",
+            badge: "Modules 2 & 5 | Checkup-First L1 Desk & Blackout-Curtain WFH",
+            title: "Mandatory Office Screen Blackout & Millisecond Physical-Touch Disconnect",
+            bullets: [
+              "Checkup-First L1 Desk captures a 2-second device health snapshot on ticket open; whitelisted Tier-1 issues (stuck print spooler, DNS cache) run enclave-signed self-healing with a 60s verification re-scan.",
+              "Supervisors approve WFH sessions via Teams / WeCom cards while LAN vBerry wakes office desktops via signed Wake-on-LAN.",
+              "Blacks out the physical office monitor, blocks file/clipboard transfer by default, overlays dynamic watermarks, and kills/locks the session immediately upon physical keyboard/mouse touch or a 3-second drop."
+            ],
+            mockHeader: "WFH ZERO-TRUST PORTAL · User: E. Lam (Research) -> Host: HK-WS-049 · Supervisor Approval: GRANTED (Teams)",
+            mockLines: [
+              "[Physical Privacy Guard] Office Monitor: BLACKOUT CURTAIN ACTIVE | File & Clipboard Transfer: BLOCKED BY DLP",
+              "[Hardware Kill-Switch] Physical Input Interrupt: ARMED (<50ms revoke & lock on touch) | Heartbeat: 1.5s mask / 3.0s lock",
+              "[Tier-1 Self-Heal Log] 09:14 Cleared stalled PrintSpooler handle -> 09:15 (T+60s) Re-scan verified queue = 0 (Zero-ticket closure)",
+              "[Audit Recording] Client-side RFC 9180 HPKE chunk encryption streaming to WORM Object-Lock bucket"
+            ]
+          },
+          {
+            id: "ciso",
+            tab: "03 · CISO 4D Proof & Co-Sign",
+            badge: "Modules 4 & 6 | Local Passkey Co-Sign, HPKE WORM Video & 4-Track Patch",
+            title: "Not Even Support Engineers Can Decrypt Your Recordings; High-Risk Actions Require Client Co-Sign",
+            bullets: [
+              "Hardware Passkey Co-Sign: regulated financial/healthcare tenants require a local FIDO2/Passkey counter-signature from an authorized client manager before privileged remote sessions or SOAR containment.",
+              "Customer-Keyed HPKE WORM Video: encrypted at the endpoint using the client compliance officer's public key with SHA-256 hash chaining; 30s upload stall triggers automatic Fail-Closed session freeze.",
+              "4D Cryptographic Provenance across 4-track OS/firmware CVEs (incl. Ubuntu Pro ESM & CISA KEV) and passive EASM-lite shadow subdomain detection."
+            ],
+            mockHeader: "4D CRYPTOGRAPHIC PROVENANCE & ENCLAVE CO-SIGN · SFC 26EC86 / MAS TRM / ISO 27001 Ready",
+            mockLines: [
+              "[Dual Co-Sign] Engineer FIDO2 ES256 OK (key_7f3a) + Client Manager Local YubiKey 5 NFC OK (key_c91e) -> Capability Lease Issued (30m)",
+              "[4D Proof Card #EV-20261230-19] Batch: run_9481 -> Rule: FortiOS-CIS-v4.2#L08 -> Redacted Proof: wan1 allowaccess http (Line 142) -> Closed: SHA256:9e4b...c81a",
+              "[HPKE WORM Chain] Chunks #001..#184 Object-Locked (Legal-Hold) · Engineer Decrypt Privilege: NONE (Client Private Key Only)",
+              "[Passive EASM-lite] Zero-packet CT diff flagged unmanaged shadow subdomain: staging-api.acme-hk.example (Dangling CNAME)"
+            ]
+          },
+          {
+            id: "cio",
+            tab: "04 · CIO / CFO Executive QBR",
+            badge: "Modules 1 & 6 | Monolingual Signed QBR & Cloned-VM Billing Guard",
+            title: "Digitally Signed Monolingual ROI Decks & Zero Double-Billing on Cloned VMs",
+            bullets: [
+              "Exports 100% pure-English or pure-Chinese digitally signed Executive QBR reports showing first-scan vs. latest-scan posture reduction, 4-track MTTR, and BitLocker/FileVault compliance.",
+              "Cloned-VM Quarantine Pool intercepts golden-image duplicate IDs so production hosts are never kicked offline and seat invoices are never inflated.",
+              "10-second portable BerryQuick assessment quantifies before/after security improvements with zero residual files."
+            ],
+            mockHeader: "EXECUTIVE QBR VALUE DECK (SIGNED MONOLINGUAL) · Q4 2026 · Acme Global Financial",
+            mockLines: [
+              "[5-Source High-Risk Reduction] Baseline Critical/High: 148 -> Quarter-End: 6 (-95.9% reduction · 100% CISA KEV remediated)",
+              "[4-Track Mean Time to Remediate] OS Cumulative Updates: 18.4h | Network & NAS Firmware: 31.0h | Full-Disk Encryption: 99.4%",
+              "[60s-Verified Self-Healing] 312 endpoint incidents auto-healed & verified (~156 staff productivity hours saved)",
+              "[Clean Seat Reconciliation] Active Billable Endpoints: 186 | Quarantined Cloned VMs Excluded from Billing: 9"
+            ]
+          }
+        ],
+        compatEyebrow: "SECTION 06 · ECOSYSTEM COMPATIBILITY EXPLORER",
+        compatTitle: "Searchable 130+ Network Brands, OS, Cloud & Certified Industrial Edge Probes",
+        compatSearchPh: "Search brand, OS, protocol, or probe hardware (e.g. Fortinet, UniFi, Synology, Ubuntu Pro, Apple M4, iDRAC, Brume 2, ServiceNow)...",
+        compatCats: [
+          ["all", "All Ecosystem"],
+          ["os", "Endpoints & Server OS"],
+          ["net", "Network, Firewall & Voice (130+)"],
+          ["infra", "NAS, Virtualization & Server BMC"],
+          ["cloud", "Cloud, Security, MCP/A2A & FIDO2"],
+          ["probe", "Certified Edge Probes (Tier 0–3)"]
+        ],
+        roadmapEyebrow: "SECTION 07 · LIVE PUBLIC ROADMAP & FEATURE MATRIX (BUILDING IN PUBLIC)",
+        roadmapTitle: "5-Stage Release Roadmap & 20-Module Delivery Matrix (Live from Public Google Sheet)",
+        roadmapSyncBadge: "Source: Google Sheets MSP-ROADMAP-LIVE · Filter: visibility_flag = PUBLIC · Synced Weekly",
+        earlyAccessBtn: "Request Early Access →",
+        matrixTitle: "BerryOS 5-Layer Stack × 20 Core Feature Modules (F-OS-01 to F-OS-20)",
+        matrixFilterAll: "All 5 Layers (20)",
+        changelogEyebrow: "WEEKLY ENGINEERING VELOCITY & CHANGELOG",
+        changelogTitle: "Weekly Product Evolution & Verification Stream (2026-W50 → 2026-W53)",
+        tiersEyebrow: "SECTION 08 · L1/L2/L3 CAPABILITY TIERS, SERVICE BINDINGS & WHITE-LABEL MSP",
+        tiersTitle: "BerryOS Powers Three Core Brocent Commercial Service Lines",
+        bindings: [
+          {
+            tag: "CORE NETWORK & SERVER BINDING",
+            title: "Network & Server Maintenance (Published Per-Device Pricing)",
+            route: "https://www.brocent.com/pricing/network-server-maintenance",
+            price: "Firewall US$42.72–47.47 · Switch US$20.88–23.20 · AP US$4.05–4.50 · Virtual Server US$135.04–150.04 · Physical Server US$243.07–270.08 / device / mo (US$99/mo minimum, excl. tax)",
+            desc: "Powered directly by stateless BerryOS probes (vBerry / Physical Berry): 0 inbound firewall ports, 130+ brand topology & optical monitoring, daily Git Diff config backup, 15-rule static compliance on Fortinet/Cisco/Huawei/MikroTik, and Dell iDRAC / HPE iLO BMC alerts.",
+            cta: "View Network & Server Maintenance Pricing →"
+          },
+          {
+            tag: "SECURITY & VULNERABILITY ENGINE BINDING",
+            title: "4-Track Vulnerability, Patch & Attack-Surface Governance",
+            route: "https://www.brocent.com/services/bcs-vulnerability-patch-management",
+            price: "Included with Managed IT / Fixed-Fee M365 CIS Security Audit US$450–2,900 (excl. tax)",
+            desc: "Driven by BerryMatcher & passive EASM-lite: unifies standard OS repos, Ubuntu Pro ESM, Microsoft MSRC Build.UBR, and network/NAS firmware baselines with cross-source MDVM/Action1/Intune CVE deduplication, CISA KEV flags, and 60s verification.",
+            cta: "Explore Vulnerability & Security Audit Services →"
+          },
+          {
+            tag: "MANAGED IT SUITE MAPPING",
+            title: "Managed IT Support Plans (Essentials / Business / Premium)",
+            route: "https://www.brocent.com/",
+            price: "HK$195/295/430 · S$100/150/220 · RMB¥165/250/365 / user / month (annual commitment, excl. tax)",
+            desc: "BerryOS L1 / L2 / L3 maps cleanly to Brocent Managed IT: Essentials includes L1 visibility; Business adds L2 4-track patching, in-ticket WebCodecs remote desktop & Tier-1 self-healing; Premium adds L3 dual-probe HA, client Passkey Co-Sign, WFH blackout curtain & HPKE WORM video.",
+            cta: "Calculate Your Managed IT Quote →"
+          }
+        ],
+        tierHeaders: ["Capability Dimension", "Essential (L1 Foundation)\nMapped to: Network Ops / Essentials", "Proactive AI (L2 Managed & Remote)\nMapped to: Business / Co-Managed IT", "Regulated Enterprise (L3 Enclave)\nMapped to: Premium / Regulated Finance"],
+        tierRows: [
+          ["24/7 Outbound Zero-Trust Cloud, Network & Server Monitoring", "✓ Included", "✓ Included", "✓ Included (with Dual-Probe Auto-HA)"],
+          ["130+ Brand Daily Network Config Backup & Git Diff", "✓ Included", "✓ Included (+ 15-Rule Static Compliance Audit)", "✓ Included (+ Line-Level Provenance & Live Drift Alert)"],
+          ["BerryAgent Tri-OS 5D CMDB & 4-Track Patch Governance", "Core Asset Inventory", "Full 4-Track OS/Firmware + CISA KEV Tracking", "Full 4-Track + ExternalMDVM/Intune/Action1 Deduplication"],
+          ["Zero-Plugin Browser WebCodecs H.264 Remote Desktop", "On-Demand / Optional", "Included In-Ticket (+ 60s Auto Re-Scan)", "Included + Client Supervisor Local Passkey Co-Sign"],
+          ["AIOps Co-Pilot Root-Cause & Checkup-First L1 Desk", "Alert Noise & Storm Suppression", "AI Root-Cause + L1 Self-Desk + Tier-1 Self-Heal", "Included + Compound Causal DAG + MCP/A2A Connectors"],
+          ["Zero-Trust WFH Blackout Curtain Remote Desktop", "—", "Optional Add-on", "Included (Supervisor Approval + WoL + Touch Kill-Switch)"],
+          ["Passive EASM-lite Exposure & Multi-Tenant SOC/SOAR", "SSL Expiry Alerts", "Authorized Domain/TLS Audit + Core Threat Alerts", "CT Shadow Subdomains/Dangling CNAME + L2 SOAR + Shared Immunity"],
+          ["Customer-Keyed HPKE WORM Recording & Executive QBR", "Monthly Health Summary", "Signed Monolingual Monthly Report + 4D Proof Card", "Client-Keyed HPKE Legal-Hold Video + Quarterly QBR"]
+        ],
+        wlBadge: "PARTNER & CHANNEL READY · Release 3.0",
+        wlTitle: "Own Your Brand with BerryOS — Turnkey White-Label Engine for Regional MSPs & Integrators",
+        wlDesc: "Package your own logo, color palette, bilingual terminology (brand.toml), and digitally signed Tri-OS installers (Windows, Apple Silicon macOS .pkg + MDM .mobileconfig profiles, and Linux systemd/rootless/Wayland packages) to deliver zero-trust remote operations under your own brand.",
+        wlCta: "Inquire About White-Label MSP Partnership →",
+        faqTitle: "Security & Architecture FAQ for CISOs and IT Leaders",
+        faqs: [
+          ["Why does BerryOS require zero inbound firewall ports (0 Inbound Ports)?", "BerryAgent and edge probes (vBerry / Physical Berry) initiate outbound-only encrypted QUIC (UDP 443) or HTTPS/WSS (TCP 443) tunnels to multi-region blind relays (BerryBroker) and unlock sessions only after mutual hardware signature verification—leaving zero listening ports exposed to internet scanners."],
+          ["Can Brocent support engineers view or decrypt our HPKE compliance session recordings?", "No. Under HPKE WORM recording (L3), video chunks are encrypted directly on the endpoint using the client compliance officer's public key (RFC 9180 HPKE) with SHA-256 hash chaining into Object-Locked storage. Engineers hold no decryption key, and a 30-second upload block triggers a Fail-Closed session freeze."],
+          ["What happens if a Physical Berry probe at a retail store or branch is lost or stolen?", "Physical probes run a read-only OverlayFS root partition and store zero plaintext switch SSH passwords or credentials locally. Cloud telemetry monitors egress ASN and geo-fingerprints; foreign-network plug-in triggers an instant high-severity alert and revokes that single probe without disrupting other branches."],
+          ["Will golden-image cloned virtual machines cause host disconnects or duplicate seat billing?", "No. BerryOS detects duplicate hardware/OS clone fingerprints and places unverified clones into a Quarantine Pool—protecting live production VMs from session collisions and automatically excluding quarantined clones from seat billing."
+          ]
+        ],
+        trademark: "Trademark Disclaimer: Microsoft, Windows, Microsoft 365, Entra, Intune, Apple, macOS, Linux, Ubuntu, Cisco, Fortinet, Huawei, MikroTik, H3C, Juniper, Aruba, HPE, Palo Alto Networks, Ubiquiti UniFi, Synology, QNAP, VMware, Dell, Lenovo, Bitdefender, Action1, ServiceNow, Jira, YubiKey, and other product names mentioned on this page are registered trademarks of their respective owners and are referenced solely to describe interoperability and supported compatibility scope."
+      }
+    };
+
+    const COMPAT_ITEMS = [
+      { cat: "os", brand: "Microsoft Windows 10 / 11 & Server 2019–2025", tier: "Tier-1 Deep Agent", tags: "x86_64 ARM64 BitLocker MSRC Build.UBR UAC MFT H.264", zh: "支持 x86_64 与 ARM64；五维只读盘点、BitLocker 状态、MSRC Build.UBR 累积更新对账、12 路实时 FIM、锁屏与 UAC 穿透 H.264 远控。", en: "x86_64 & ARM64; 5D read-only inventory, BitLocker posture, MSRC Build.UBR cumulative patch tracking, 12-path FIM, lockscreen & UAC WebCodecs traversal." },
+      { cat: "os", brand: "Apple macOS 13 Ventura · 14 Sonoma · 15 Sequoia", tier: "Native Apple Silicon", tags: "M1 M2 M3 M4 Intel FileVault MDM mobileconfig pkg Retina", zh: "原生支持 Apple Silicon M1–M4 与 Intel；FileVault/SIP/Gatekeeper 核查、浏览器扩展盘点、12 路 FIM、MDM .mobileconfig 权限预授权与 Retina 多屏远控。", en: "Native Apple Silicon M1–M4 & Intel; FileVault/SIP/Gatekeeper checks, browser extension audit, 12-path FIM, MDM .mobileconfig pre-auth & Retina multi-display support." },
+      { cat: "os", brand: "Ubuntu LTS (20.04–24.04) · Ubuntu Pro ESM · Debian 11/12 · RHEL / Rocky / AlmaLinux 8/9", tier: "Rootless & Wayland Ready", tags: "Linux aarch64 dpkg rpm EVR systemd non-root X11 Wayland XDG Portal", zh: "原生识别 Ubuntu Pro ESM 扩展源、dpkg/rpm EVR 精确比对、15 路 FIM；支持无 root 普通用户目录常驻及 X11/Wayland 单次令牌按需远控。", en: "Native Ubuntu Pro ESM track awareness, dpkg/rpm EVR comparison, 15-path FIM; supports rootless user-space daemon plus X11 & Wayland XDG Portal remote sessions." },
+      { cat: "net", brand: "Fortinet (FortiGate / FortiOS) · Cisco (IOS / IOS-XE / Catalyst / ASA)", tier: "15-Rule Static Audit + Firmware", tags: "SNMP v3 LLDP CDP Syslog Git Diff firewall switch", zh: "深度支持：7×24 SNMP v3/LLDP 拓扑、每日配置 Git Diff 备份、厂商固件安全水位核对及 15 项静态配置合规审计（精准定位违规行号并自动脱敏）。", en: "Deep tier: 24/7 SNMP v3/LLDP topology, daily Git Diff backup, vendor firmware vulnerability baseline & 15-rule line-accurate redacted static config audit." },
+      { cat: "net", brand: "Huawei (VRP / CloudEngine / USG) · MikroTik (RouterOS)", tier: "15-Rule Static Audit + Firmware", tags: "SNMP LLDP Git Diff firmware router switch firewall", zh: "深度支持：零入站开孔拓扑监控、每日配置变更差异留痕、官方固件漏洞基线对账与 15 项静态安全基线行号级审计。", en: "Deep tier: zero-inbound topology discovery, daily Git Diff config history, vendor firmware baseline matching & 15-rule static security audit." },
+      { cat: "net", brand: "H3C · Juniper (Junos) · Aruba / HPE · Palo Alto (PAN-OS) · Ubiquiti UniFi · Check Point", tier: "130+ Brand Topology & Git Diff", tags: "Ruijie TP-Link Omada Sophos SonicWall F5 BIG-IP Zyxel Mellanox NVIDIA", zh: "全面兼容 130+ 主流网络品牌（含 UniFi 全系控制器/网关/AP、Ruijie、Omada、Sophos、SonicWall、F5 等）：接口流量/光衰监控、上下游风暴抑制与配置自动备份。", en: "Covers 130+ network brands (incl. full UniFi stack, Ruijie, Omada, Sophos, SonicWall, F5): interface/optical telemetry, upstream storm suppression & automated config backup." },
+      { cat: "net", brand: "AudioCodes (Mediant VoIP SBC & SIP Gateways)", tier: "UC / Voice Border Watch", tags: "SIP SBC voice trunk TLS certificate", zh: "只读纳管企业语音边界控制器（SBC）：实时监控 SIP 中继存活、并发通道水位、TLS 语音证书到期与异常通话告警。", en: "Read-only UC/VoIP SBC monitoring: SIP trunk availability, channel utilization, TLS certificate expiry & anomalous call alerts." },
+      { cat: "infra", brand: "Synology (DSM API + Firmware) · QNAP · TrueNAS", tier: "Storage + vBerry Host", tags: "NAS RAID SMART Docker container firmware", zh: "监控存储池、RAID 降级、S.M.A.R.T. 硬盘寿命与 DSM 固件水位；同时支持直接在群晖/NAS 容器内零硬件成本寄生运行 vBerry 虚拟探针。", en: "Monitors storage pools, RAID degradation, S.M.A.R.T. health & firmware baselines; hosts vBerry virtual probe directly inside NAS Docker with zero hardware cost." },
+      { cat: "infra", brand: "VMware vSphere / ESXi · Proxmox VE · Hyper-V · Linux KVM · Docker / Podman", tier: "200MB OVA / Compose HA", tags: "virtualization hypervisor container vBerry", zh: "宿主机与虚机存活监控；提供约 200MB 标准 OVA 镜像或单文件 Docker Compose（1 vCPU + 512MB 内存即跑并复用集群 HA）。", en: "Hypervisor & guest monitoring; ships as a ~200MB OVA appliance or single-file Docker Compose (1 vCPU + 512MB RAM, leveraging cluster HA)." },
+      { cat: "infra", brand: "Dell PowerEdge (iDRAC) · HPE ProLiant (iLO) · Lenovo (XClarity) · Supermicro", tier: "Agentless IPMI 2.0 & Redfish", tags: "BMC out-of-band Huawei Inspur PSU fan RAID RAM", zh: "无需在服务器系统内装代理，通过带外 IPMI 2.0 / Redfish 接口实时监控双电源、风扇、温度、RAID 卡与 ECC 内存硬件故障预警。", en: "Agentless out-of-band BMC monitoring via IPMI 2.0 & Redfish for PSU, thermal, fan, RAID controller, and ECC memory pre-failure alerts." },
+      { cat: "cloud", brand: "Microsoft 365 · Entra ID (OIDC/SSO) · Keycloak · SAML 2.0", tier: "Identity & Multi-Tenant Cloud", tags: "Exchange Teams SharePoint OneDrive Secure Score 2FA", zh: "多租户 M365 服务健康度与安全评分实时看护、自助门户 SSO 单点登录、强制 2FA 及直属主管 WFH 审批层级自动同步。", en: "Multi-tenant M365 workload & Secure Score watch, portal OIDC/SAML SSO, mandatory 2FA, and automatic manager approval hierarchy sync." },
+      { cat: "cloud", brand: "Bitdefender GravityZone · Microsoft MDVM & Intune · Action1 · Wazuh · CISA KEV", tier: "Cross-Source CVE Deduplication", tags: "EDR vulnerability Sigma MITRE ATT&CK MSRC Ubuntu USN", zh: "汇聚 EDR 告警与三大外部补丁情报源，通过防双计融合引擎将同一设备同一 CVE 自动去重归一并叠加 CISA KEV 在野利用标记。", en: "Ingests EDR telemetry and external vulnerability feeds, automatically deduplicating identical device CVEs across MDVM, Intune, Action1, and BerryMatcher." },
+      { cat: "cloud", brand: "ServiceNow · Jira · Microsoft Copilot · Teams · WeCom · YubiKey / Touch ID / Windows Hello", tier: "MCP / A2A & FIDO2 Passkey", tags: "WeCom JumpServer Teleport WebAuthn ES256 Co-Sign", zh: "Teams/企微卡片一键批核高敏操作；标准 MCP 只读查询四维证据、A2A 提交变更草稿；YubiKey/Windows Hello/Touch ID 硬件级双签（Co-Sign）。", en: "One-tap Teams/WeCom approval cards; governed MCP read-only proof queries & A2A change drafts; FIDO2 ES256 YubiKey/Hello/Touch ID Co-Sign." },
+      { cat: "probe", brand: "Tier 0: vBerry Virtual Probe · Tier 1: GL.iNet Brume 2 / FriendlyELEC NanoPi R3S-LTS", tier: "<80 Nodes · Zero-RF eMMC", tags: "GL-MT2500A Docker OVA fanless 3W customs-free", zh: "Tier 0 零硬件即插即用；Tier 1 全铝合金无风扇板载工业 eMMC（淘汰易坏 TF 卡），功耗 <3W 且无无线射频模块免跨国清关扣件。", en: "Tier 0 zero-hardware OVA/Docker; Tier 1 pocket aluminum fanless onboard-eMMC (<3W, no Wi-Fi RF module for friction-free cross-border customs)." },
+      { cat: "probe", brand: "Tier 2: Raspberry Pi CM5 PoE / reComputer R1000 · Tier 3: ASUS PN42 / Shuttle DL30N / Qotom 4G/5G", tier: "80–200+ Nodes · PoE & 5G OOB", tags: "NanoPi R5S-LTS Seeed DIN-rail Intel N100 SIM failover", zh: "Tier 2 单网线 PoE 供电与导轨安装；Tier 3 商用 Intel N100 多 2.5G 网口无风扇主机，支持主宽带断网自动切 4G/5G 蜂窝带外应急排障。", en: "Tier 2 single-cable PoE & DIN-rail industrial mounts; Tier 3 commercial Intel N100 multi-2.5GbE fanless hosts with automatic 4G/5G cellular failover." }
+    ];
+
+    function tPick(obj) {
+      if (!obj) return '';
+      return obj[currentLang] || obj['zh'] || '';
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+    }
+    function toggleBlueprintModal() {
+      document.getElementById('blueprint-modal').classList.toggle('hidden');
+    }
+    function openCtaModal(title, desc, prefill) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = desc;
+      document.getElementById('modal-prefill').value = prefill;
+      document.getElementById('modal-ok').classList.add('hidden');
+      document.getElementById('cta-modal').classList.remove('hidden');
+    }
+    function closeCtaModal() {
+      document.getElementById('cta-modal').classList.add('hidden');
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === 'zh-tw' ? 'zh-Hant' : (lang === 'en' ? 'en' : 'zh-Hans');
+      document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+        const active = btn.getAttribute('data-lang-btn') === lang;
+        btn.className = active
+          ? 'px-2.5 py-1 font-semibold bg-teal-600 text-white'
+          : 'px-2.5 py-1 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800';
+      });
+      renderAll();
+    }
+
+    function renderAll() {
+      const c = COPY[currentLang];
+      document.getElementById('nav-sub').textContent = c.navSub;
+      document.getElementById('arch-bar-desc').textContent = c.archBarDesc;
+
+      const navHtml = c.nav.map(([href, label]) =>
+        `<a href="${href}" class="hover:text-teal-600 dark:hover:text-teal-400 whitespace-nowrap transition">${label}</a>`
+      ).join('');
+      document.getElementById('desktop-nav').innerHTML = navHtml;
+      document.getElementById('mobile-nav').innerHTML = c.nav.map(([href, label]) =>
+        `<a href="${href}" class="px-2.5 py-1 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 whitespace-nowrap font-medium">${label}</a>`
+      ).join('');
+
+      const latestWeek = LIVE_SHEET.changelogs[0];
+      const activeLayerObj = c.layers[activeLayer];
+      const activeRoleObj = c.roles.find(r => r.id === activeRole) || c.roles[0];
+
+      // Filter compatibility items
+      const q = compatQuery.trim().toLowerCase();
+      const filteredCompat = COMPAT_ITEMS.filter(it => {
+        if (compatCat !== 'all' && it.cat !== compatCat) return false;
+        if (!q) return true;
+        const hay = `${it.brand} ${it.tier} ${it.tags} ${it.zh} ${it.en}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      // Filter 20 feature modules
+      const filteredFeatures = LIVE_SHEET.features.filter(f =>
+        matrixLayer === 'all' ? true : f.layerKey === matrixLayer
+      );
+
+      document.getElementById('app-root').innerHTML = `
+        <!-- SECTION 1: HERO & LIVE RELEASE PULSE -->
+        <section class="relative overflow-hidden os-grid-bg border-b border-slate-200 dark:border-slate-800 py-12 sm:py-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+            <!-- Live Pulse Pill from Weekly_Changelog[0] -->
+            <a href="#changelog" class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/40 text-xs hover:bg-teal-500/20 transition">
+              <span class="inline-block w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+              <span class="font-mono font-bold text-teal-700 dark:text-teal-300">${c.pulseNew} · ${latestWeek.week} (${latestWeek.date})</span>
+              <span class="text-slate-700 dark:text-slate-200 font-medium">${tPick(latestWeek.title)}</span>
+              <span class="font-mono text-teal-600 dark:text-teal-400 font-semibold">${c.pulseJump}</span>
+            </a>
+
+            <div class="grid lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 space-y-5">
+                <div class="font-mono text-xs font-bold tracking-widest uppercase text-teal-600 dark:text-teal-400">${c.eyebrow}</div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15] text-slate-900 dark:text-white">${c.h1}</h1>
+                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">${c.sub}</p>
+
+                <div class="flex flex-wrap gap-3 pt-1">
+                  <button onclick="openCtaModal('${c.ctaPrimary}', '${c.sub}', 'BerryOS Live Architecture Demo (L2/L3)')" class="px-5 py-3 rounded bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm shadow-lg shadow-teal-600/20 transition">
+                    ${c.ctaPrimary} →
+                  </button>
+                  <button onclick="openCtaModal('${c.ctaSecondary}', 'Single portable executable · 10-second read-only posture check · digitally signed monolingual report · zero residual files.', 'BerryQuick 10s Read-Only Assessment Package')" class="px-5 py-3 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-teal-500 text-sm font-semibold transition">
+                    ⚡ ${c.ctaSecondary}
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+                  ${c.badges.map(([b1, b2]) => `
+                    <div class="p-2.5 rounded bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
+                      <div class="font-mono font-bold text-xs text-teal-700 dark:text-teal-300">${b1}</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${b2}</div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Sanitized OS Command-Center Live Telemetry Card -->
+              <div class="lg:col-span-5 rounded-lg bg-slate-900 text-slate-100 border border-slate-700 shadow-2xl overflow-hidden font-mono text-xs">
+                <div class="px-4 py-2.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <span class="text-[11px] text-slate-300 truncate">${c.termTitle}</span>
+                  </div>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 shrink-0 whitespace-nowrap">QUIC 443 · 0 INBOUND</span>
+                </div>
+                <div class="p-4 space-y-3">
+                  <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="p-2 rounded bg-slate-950/80 border border-slate-800">
+                      <div class="text-[10px] text-slate-400">BerryAgent RAM</div>
+                      <div class="text-sm font-bold text-teal-300">14.2 MiB</div>
+                    </div>
+                    <div class="p-2 rounded bg-slate-950/80 border border-slate-800">
+                      <div class="text-[10px] text-slate-400">Managed Nodes</div>
+                      <div class="text-sm font-bold text-white">186 + 42 Net</div>
+                    </div>
+                    <div class="p-2 rounded bg-slate-950/80 border border-slate-800">
+                      <div class="text-[10px] text-slate-400">CISA KEV Open</div>
+                      <div class="text-sm font-bold text-emerald-400">0 (100% Closed)</div>
+                    </div>
+                  </div>
+                  <div class="space-y-1.5 text-[11px] leading-relaxed bg-slate-950 p-3 rounded border border-slate-800">
+                    <div class="text-teal-300">● [SENSE] vBerry-HK01 &amp; SG01: 42 FortiGate/Cisco/UniFi Git-Diff OK · 0 drift</div>
+                    <div class="text-amber-300">● [THINK] AIOps DAG: Folded 14 WAN/Teams alerts → VLAN30 MTU root cause (15s)</div>
+                    <div class="text-sky-300">● [ACT] Enclave Co-Sign: FIDO2 ES256 + Client YubiKey ✓ → WebCodecs H.264 Ready</div>
+                    <div class="text-emerald-300">● [VERIFY] T+60s auto re-scan passed · HPKE WORM SHA256: 9e4b...c81a locked</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 2: BEFORE VS AFTER (7 TOOLS -> 1 OS) -->
+        <section id="pain" class="py-12 sm:py-16 border-b border-slate-200 dark:border-slate-800">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+            <div>
+              <div class="font-mono text-xs font-bold uppercase text-teal-600 dark:text-teal-400">${c.painEyebrow}</div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">${c.painTitle}</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="p-6 rounded-lg bg-white dark:bg-slate-900 border border-rose-500/30 space-y-3">
+                <div class="font-mono text-xs font-bold text-rose-600 dark:text-rose-400 uppercase">✕ ${c.painBeforeTitle}</div>
+                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                  ${c.painBefore.map(item => `<li class="flex items-start gap-2"><span class="text-rose-500 font-bold">✕</span><span>${item}</span></li>`).join('')}
+                </ul>
+              </div>
+              <div class="p-6 rounded-lg bg-white dark:bg-slate-900 border-2 border-teal-500/60 space-y-3 shadow-lg shadow-teal-500/5">
+                <div class="font-mono text-xs font-bold text-teal-600 dark:text-teal-400 uppercase">✓ ${c.painAfterTitle}</div>
+                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-200">
+                  ${c.painAfter.map(item => `<li class="flex items-start gap-2"><span class="text-teal-500 font-bold">✓</span><span>${item}</span></li>`).join('')}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 3: INTERACTIVE 5-LAYER OS STACK -->
+        <section id="stack" class="py-12 sm:py-16 bg-white dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <div class="font-mono text-xs font-bold uppercase text-teal-600 dark:text-teal-400">${c.stackEyebrow}</div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">${c.stackTitle}</h2>
+              </div>
+              <span class="font-mono text-xs px-3 py-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${c.stackFlowNote}</span>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+              <div class="lg:col-span-6 space-y-2.5">
+                ${c.layers.map((ly, idx) => {
+                  const sel = idx === activeLayer;
+                  return `
+                    <button onclick="activeLayer=${idx}; renderAll();" class="w-full text-left p-4 rounded-lg border transition flex items-start justify-between gap-3 ${sel ? 'border-2 border-teal-500 bg-teal-500/10 shadow-md' : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:border-teal-500/50'}">
+                      <div>
+                        <div class="flex items-center gap-2">
+                          <span class="font-mono text-xs font-bold px-2 py-0.5 rounded ${sel ? 'bg-teal-600 text-white' : 'bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300'}">${ly.lvl}</span>
+                          <span class="font-bold text-sm">${ly.name}</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">${ly.sub}</p>
+                      </div>
+                      <span class="font-mono text-xs text-teal-500">${sel ? '●' : '→'}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="lg:col-span-6 p-6 rounded-lg bg-slate-900 text-slate-100 border border-slate-700 flex flex-col justify-between space-y-5">
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-teal-500/20 text-teal-300 border border-teal-500/30">${activeLayerObj.lvl} SUBSYSTEM</span>
+                    <span class="font-mono text-[11px] text-slate-400">Sense ↑ · Enclave Policy ↓</span>
+                  </div>
+                  <h3 class="text-xl font-extrabold text-white">${activeLayerObj.name}</h3>
+                  <p class="text-xs font-mono text-teal-300">${activeLayerObj.sub}</p>
+                  <p class="text-sm text-slate-300 leading-relaxed pt-1">${activeLayerObj.val}</p>
+                  <div class="grid sm:grid-cols-3 gap-2 pt-2">
+                    ${activeLayerObj.metrics.map(m => `<div class="p-2.5 rounded bg-slate-950 border border-slate-800 font-mono text-xs text-emerald-300">✓ ${m}</div>`).join('')}
+                  </div>
+                </div>
+
+                <div class="border-t border-slate-800 pt-4 space-y-2">
+                  <div class="font-mono text-[11px] text-slate-400">LINKED LIVE MODULES IN THIS LAYER (MSP-ROADMAP-LIVE):</div>
+                  <div class="grid sm:grid-cols-2 gap-2">
+                    ${LIVE_SHEET.features.filter(f => f.layerKey === activeLayerObj.layerMatch).map(f => `
+                      <div class="p-2 rounded bg-slate-950/90 border border-slate-800 text-xs flex items-center justify-between gap-2">
+                        <span class="truncate"><b class="font-mono text-teal-400">${f.id}</b> ${tPick(f.name)}</span>
+                        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 whitespace-nowrap">${f.release}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 4: ENGINEERING BENCHMARKS -->
+        <section class="py-10 bg-slate-900 text-white border-b border-slate-800">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+              ${c.benchmarks.map(([num, lbl, sub]) => `
+                <div class="p-4 rounded bg-slate-950/80 border border-slate-800">
+                  <div class="font-mono text-2xl font-black text-teal-400">${num}</div>
+                  <div class="text-xs font-bold mt-1 text-white">${lbl}</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">${sub}</div>
+                </div>
+              `).join('')}
+            </div>
+            <p class="text-[11px] text-slate-400 font-mono">${c.benchNote}</p>
+          </div>
+        </section>
+
+        <!-- SECTION 5: 4-ROLE INTERACTIVE CONSOLE WORKBENCH -->
+        <section id="console" class="py-12 sm:py-16 border-b border-slate-200 dark:border-slate-800">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+            <div>
+              <div class="font-mono text-xs font-bold uppercase text-teal-600 dark:text-teal-400">${c.tourEyebrow}</div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">${c.tourTitle}</h2>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              ${c.roles.map(r => `
+                <button onclick="activeRole='${r.id}'; renderAll();" class="px-4 py-2 rounded font-semibold text-xs sm:text-sm border transition ${r.id === activeRole ? 'bg-teal-600 text-white border-teal-600 shadow' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 hover:border-teal-500'}">
+                  ${r.tab}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6 items-stretch bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg p-6">
+              <div class="lg:col-span-5 space-y-4">
+                <span class="inline-block font-mono text-xs px-2.5 py-1 rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30">${activeRoleObj.badge}</span>
+                <h3 class="text-xl font-extrabold">${activeRoleObj.title}</h3>
+                <ul class="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  ${activeRoleObj.bullets.map(b => `<li class="flex items-start gap-2"><span class="text-teal-500 font-bold">▸</span><span>${b}</span></li>`).join('')}
+                </ul>
+              </div>
+              <div class="lg:col-span-7 rounded-lg bg-slate-950 text-slate-100 border border-slate-800 p-4 sm:p-5 font-mono text-xs flex flex-col justify-between space-y-4">
+                <div class="pb-3 border-b border-slate-800 flex items-center justify-between gap-2 text-[11px] text-teal-300">
+                  <span>● ${activeRoleObj.mockHeader}</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">PURE MONOLINGUAL UI</span>
+                </div>
+                <div class="space-y-2.5">
+                  ${activeRoleObj.mockLines.map(ln => `<div class="p-2.5 rounded bg-slate-900/90 border border-slate-800 text-[11.5px] leading-relaxed text-slate-200">${ln}</div>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6: SEARCHABLE 130+ BRAND COMPATIBILITY EXPLORER -->
+        <section id="compatibility" class="py-12 sm:py-16 bg-white dark:bg-slate-900/40 border-b border-slate-200 dark:border-slate-800">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+            <div>
+              <div class="font-mono text-xs font-bold uppercase text-teal-600 dark:text-teal-400">${c.compatEyebrow}</div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">${c.compatTitle}</h2>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-3 justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                ${c.compatCats.map(([cid, clabel]) => `
+                  <button onclick="compatCat='${cid}'; renderAll();" class="px-3 py-1.5 rounded text-xs font-semibold border transition ${compatCat === cid ? 'bg-teal-600 text-white border-teal-600' : 'bg-slate-50 dark:bg-slate-900 border-slate-300 dark:border-slate-700 hover:border-teal-500'}">
+                    ${clabel}
+                  </button>
+                `).join('')}
+              </div>
+              <input
+                type="search"
+                value="${compatQuery.replace(/"/g, '&quot;')}"
+                oninput="compatQuery=this.value; renderCompatGridOnly();"
+                placeholder="${c.compatSearchPh}"
+                class="md:w-96 px-3.5 py-2 rounded text-xs bg-white dark:bg-slate-950 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-teal-500"
+              />
+            </div>
+
+            <div id="compat-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${renderCompatCards(filteredCompat)}
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 7: LIVE PUBLIC ROADMAP, 20-MODULE MATRIX & WEEKLY CHANGELOG -->
+        <section id="roadmap" class="py-12 sm:py-16 border-b border-slate-200 dark:border-slate-800">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <div class="font-mono text-xs font-bold uppercase text-teal-600 dark:text-teal-400">${c.roadmapEyebrow}</div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">${c.roadmapTitle}</h2>
+              </div>
+              <span class="font-mono text-[11px] px-3 py-1.5 rounded bg-teal-500/10 border border-teal-500/30 text-teal-700 dark:text-teal-300">
+                ● ${c.roadmapSyncBadge}
+              </span>
+            </div>
+
+            <!-- 5 Release Milestones Cards (Live from Roadmap_Milestones) -->
+            <div class="grid md:grid-cols-5 gap-4">
+              ${LIVE_SHEET.milestones.map(m => {
+                const isGa = m.code === 'GA_LIVE';
+                return `
+                  <div class="p-4 rounded-lg bg-white dark:bg-slate-900 border ${isGa ? 'border-emerald-500/60' : 'border-slate-200 dark:border-slate-800'} flex flex-col justify-between space-y-4">
+                    <div class="space-y-2.5">
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="font-mono font-black text-sm text-teal-600 dark:text-teal-400">${m.id}</span>
+                        <span class="font-mono text-[10px] px-2 py-0.5 rounded ${isGa ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30'}">${tPick(m.badge)}</span>
+                      </div>
+                      <h3 class="font-bold text-sm leading-snug">${tPick(m.title)}</h3>
+                      <div>
+                        <div class="flex justify-between font-mono text-[11px] mb-1">
+                          <span class="text-slate-500">${tPick(m.window)}</span>
+                          <span class="font-bold text-teal-600 dark:text-teal-400">${m.rate}</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                          <div class="h-full bg-teal-500" style="width:${m.rate}"></div>
+                        </div>
+                      </div>
+                      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${tPick(m.summary)}</p>
+                    </div>
+                    ${!isGa ? `
+                      <button onclick="openCtaModal('Early Access · ${m.id}', '${tPick(m.title)}', '${m.id} Early Access')" class="w-full py-1.5 rounded border border-teal-500/50 text-teal-700 dark:text-teal-300 hover:bg-teal-500/10 font-mono text-[11px] font-semibold transition">
+                        ${c.earlyAccessBtn}
+                      </button>
+                    ` : `<div class="font-mono text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">✓ Production Active</div>`}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- 20-Feature Release Matrix (Live from Feature_Release_Matrix) -->
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h3 class="text-lg font-extrabold">${c.matrixTitle}</h3>
+                <div class="flex flex-wrap gap-1.5 text-xs font-mono">
+                  ${[['all', c.matrixFilterAll], ['Layer 1', 'Layer 1'], ['Layer 2', 'Layer 2'], ['Layer 3', 'Layer 3'], ['Layer 4', 'Layer 4'], ['Layer 5', 'Layer 5']].map(([lk, lbl]) => `
+                    <button onclick="matrixLayer='${lk}'; renderAll();" class="px-2.5 py-1 rounded border ${matrixLayer === lk ? 'bg-teal-600 text-white border-teal-600' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700'}">${lbl}</button>
+                  `).join('')}
+                </div>
+              </div>
+              <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+                <table class="w-full text-left text-xs">
+                  <thead class="bg-slate-100 dark:bg-slate-950 font-mono text-[11px] text-slate-600 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                    <tr>
+                      <th class="py-2.5 px-3">ID</th>
+                      <th class="py-2.5 px-3">OS Layer</th>
+                      <th class="py-2.5 px-3">Module</th>
+                      <th class="py-2.5 px-3">Release / Stage</th>
+                      <th class="py-2.5 px-3">Supported Scope</th>
+                      <th class="py-2.5 px-3">Customer Value</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                    ${filteredFeatures.map(f => `
+                      <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                        <td class="py-2.5 px-3 font-mono font-bold text-teal-600 dark:text-teal-400 whitespace-nowrap">${f.id}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap text-slate-500 dark:text-slate-400">${tPick(f.layer)}</td>
+                        <td class="py-2.5 px-3 font-semibold">${tPick(f.name)}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap"><span class="font-mono px-1.5 py-0.5 rounded bg-teal-500/10 text-teal-700 dark:text-teal-300 border border-teal-500/30">${f.release} · ${tPick(f.badge)}</span></td>
+                        <td class="py-2.5 px-3 text-slate-500 dark:text-slate-400">${tPick(f.scope)}</td>
+                        <td class="py-2.5 px-3 text-slate-600 dark:text-slate-300">${tPick(f.value)}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Weekly Changelog Stream (Live from Weekly_Changelog) -->
+            <div id="changelog" class="pt-4 space-y-4">
+              <div>
+                <div class="font-mono text-xs font-bold uppercase text-teal-600 dark:text-teal-400">${c.changelogEyebrow}</div>
+                <h3 class="text-xl sm:text-2xl font-extrabold mt-1">${c.changelogTitle}</h3>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4">
+                ${LIVE_SHEET.changelogs.map(w => `
+                  <div class="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                      <span class="font-bold text-teal-600 dark:text-teal-400">${w.week} · ${w.date}</span>
+                      <span class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${w.tag} · ${tPick(w.cat)}</span>
+                    </div>
+                    <h4 class="font-bold text-sm sm:text-base">${tPick(w.title)}</h4>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${tPick(w.summary)}</p>
+                    <div class="p-2.5 rounded bg-teal-500/10 border border-teal-500/25 font-mono text-[11px] text-teal-800 dark:text-teal-300">
+                      ✓ ${tPick(w.highlight)}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 8: L1/L2/L3 TIERS, 3 COMMERCIAL SERVICE BINDINGS & WHITE-LABEL -->
+        <section id="tiers" class="py-12 sm:py-16 bg-white dark:bg-slate-900/40 border-b border-slate-200 dark:border-slate-800">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+            <div>
+              <div class="font-mono text-xs font-bold uppercase text-teal-600 dark:text-teal-400">${c.tiersEyebrow}</div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">${c.tiersTitle}</h2>
+            </div>
+
+            <!-- 3 Bound Brocent Revenue Lines -->
+            <div class="grid lg:grid-cols-3 gap-5">
+              ${c.bindings.map(b => `
+                <div class="p-5 rounded-lg bg-slate-50 dark:bg-slate-900 border-2 border-teal-600/50 flex flex-col justify-between space-y-4">
+                  <div class="space-y-2.5">
+                    <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-teal-600 text-white">${b.tag}</span>
+                    <h3 class="text-lg font-extrabold">${b.title}</h3>
+                    <div class="p-2.5 rounded bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs text-teal-700 dark:text-teal-300">${b.price}</div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${b.desc}</p>
+                  </div>
+                  <a href="${b.route}" target="_blank" rel="noopener" class="inline-flex items-center justify-between px-3.5 py-2 rounded bg-slate-900 dark:bg-teal-600 text-white text-xs font-bold hover:opacity-90 transition">
+                    <span>${b.cta}</span>
+                  </a>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- L1 / L2 / L3 Comparison Matrix -->
+            <div class="overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-900 text-white">
+                  <tr>
+                    ${c.tierHeaders.map((h, i) => `<th class="py-3.5 px-4 font-bold whitespace-pre-line ${i===2 ? 'bg-teal-900/80 border-x border-teal-500/40' : ''}">${h}</th>`).join('')}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
+                  ${c.tierRows.map(row => `
+                    <tr>
+                      <td class="py-3 px-4 font-semibold">${row[0]}</td>
+                      <td class="py-3 px-4 text-slate-600 dark:text-slate-300">${row[1]}</td>
+                      <td class="py-3 px-4 font-medium bg-teal-500/5 border-x border-teal-500/20">${row[2]}</td>
+                      <td class="py-3 px-4 font-semibold text-teal-700 dark:text-teal-300">${row[3]}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <!-- White-Label MSP Partner Card -->
+            <div class="p-6 sm:p-8 rounded-lg bg-gradient-to-r from-slate-900 via-slate-900 to-teal-950 text-white border border-teal-500/40 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+              <div class="space-y-2 max-w-3xl">
+                <span class="font-mono text-xs font-bold text-teal-300">${c.wlBadge}</span>
+                <h3 class="text-xl font-extrabold">${c.wlTitle}</h3>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${c.wlDesc}</p>
+              </div>
+              <button onclick="openCtaModal('${c.wlTitle}', '${c.wlDesc}', 'BerryOS White-Label MSP Partner Program')" class="px-5 py-3 rounded bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-xs sm:text-sm whitespace-nowrap transition">
+                ${c.wlCta}
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 9: FAQ, BOTTOM CTA & TRADEMARK DISCLAIMER -->
+        <section class="py-12 sm:py-16">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
+            <h2 class="text-2xl font-extrabold">${c.faqTitle}</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+              ${c.faqs.map(([q, a]) => `
+                <div class="p-5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2">
+                  <h3 class="font-bold text-sm text-teal-700 dark:text-teal-300">${q}</h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${a}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <footer class="pt-8 border-t border-slate-200 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed space-y-2">
+              <div>${currentLang === 'en' ? '© 2007–2027 Brocent · Singapore HQ (151 Chin Swee Road) · Hong Kong (Kwun Tong) · Mainland China' : '© 2007–2027 博迅（Brocent） · Singapore HQ (151 Chin Swee Road) · Hong Kong (Kwun Tong) · Mainland China'}</div>
+              <div>${c.trademark}</div>
+            </footer>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCompatCards(items) {
+      if (!items.length) {
+        return `<div class="col-span-full p-6 text-center text-xs text-slate-500 border border-dashed border-slate-700 rounded">未匹配到对应词条，请尝试其他品牌关键字 / No matching brand found.</div>`;
+      }
+      return items.map(it => {
+        const desc = currentLang === 'en' ? it.en : (currentLang === 'zh-tw' ? it.zh.replace(/支持/g,'支援').replace(/网络/g,'網路').replace(/固件/g,'韌體').replace(/备份/g,'備份').replace(/监控/g,'監控').replace(/硬件/g,'硬體').replace(/软件/g,'軟體').replace(/虚拟/g,'虛擬').replace(/服务器/g,'伺服器') : it.zh);
+        return `
+          <div class="p-4 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-bold text-sm leading-snug">${it.brand}</h3>
+                <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-teal-500/15 text-teal-700 dark:text-teal-300 border border-teal-500/30 whitespace-nowrap">${it.tier}</span>
+              </div>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${desc}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 font-mono text-[10px] text-slate-400 truncate">${it.tags}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCompatGridOnly() {
+      const q = compatQuery.trim().toLowerCase();
+      const filteredCompat = COMPAT_ITEMS.filter(it => {
+        if (compatCat !== 'all' && it.cat !== compatCat) return false;
+        if (!q) return true;
+        return `${it.brand} ${it.tier} ${it.tags} ${it.zh} ${it.en}`.toLowerCase().includes(q);
+      });
+      const el = document.getElementById('compat-grid');
+      if (el) el.innerHTML = renderCompatCards(filteredCompat);
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
