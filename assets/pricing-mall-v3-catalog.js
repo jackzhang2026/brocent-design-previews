@@ -1,15 +1,8 @@
-/* ==========================================================================
-   BROCENT OFFICIAL ENTERPRISE IT MALL — V3 UNIFIED SKU & STUDIO VISUAL ENGINE
-   Benchmarked against: Apple Store · Ubiquiti UI Store · JD 企业购 · Amazon Business
-   Pricing Sources:
-     1) brocent.com live TypeScript modules (PRICING_CARD, PRICE_BOARD, PER_DEVICE, M365_AUDIT_BANDS)
-     2) FINOS Live MCP (https://fin.centoffer.com/sales-mcp) CN / HK / SG Ingram Micro & Bitdefender
-   STRICT GUARDRAIL: Public customer-facing list prices ONLY. Zero distributor cost / margin.
-   ========================================================================== */
+
 (function () {
   const BASE = window.BROCENT_STORE_DATA || {};
 
-  /* 1. 8 Consumer-Intuitive Mall Categories (大众一眼秒懂的商城八大分类) */
+  
   const categories = [
     {
       id: "all",
@@ -84,7 +77,7 @@
     }
   ];
 
-  /* 2. Official Brand Pavilion (官方授权品牌墙) */
+  
   const brands = [
     { id: "all", name: { zh: "全部品牌", "zh-tw": "全部品牌", en: "All Brands", ja: "全ブランド" }, badge: "" },
     { id: "Brocent", name: "Brocent 博迅自营", color: "#0f766e", badge: "官方自营" },
@@ -104,9 +97,9 @@
     { id: "Veeam", name: "Veeam / Acronis", color: "#15803d", badge: "灾备恢复" }
   ];
 
-  /* 3. 32 Richly Merchandised Storefront Products (Each with real selectable SKU Variants for Universal PDP!) */
+  
   const mallProducts = [
-    /* ================= DEALS & MANAGED IT / TOKENS ================= */
+    
     {
       id: "m365-cis-audit",
       cat: "audit-project",
@@ -241,8 +234,8 @@
         ja: "Bitdefender GravityZone 法人エンドポイント防衛・EDR・24×7 MDR"
       },
       oneLiner: {
-        zh: "FINOS 亚太官方阶梯团购价：满 15 / 25 / 50 / 100 席单价自动递减",
-        "zh-tw": "FINOS 亞太官方階梯團購價：滿 15 / 25 / 50 / 100 席單價自動遞減",
+        zh: "企业阶梯优惠价：满 15 / 25 / 50 / 100 席单价自动递减",
+        "zh-tw": "企業階梯優惠價：滿 15 / 25 / 50 / 100 席單價自動遞減",
         en: "Official APAC volume-tiered licensing — unit price drops at 15, 25, 50 & 100+ seats",
         ja: "アジア公式段階価格：15 / 25 / 50 / 100席以上で単価が自動割引"
       },
@@ -366,7 +359,7 @@
       }
     },
 
-    /* ================= 1F: ENTERPRISE SOFTWARE & CLOUD LICENSING ================= */
+    
     {
       id: "microsoft-365-csp",
       cat: "cloud-suite",
@@ -419,10 +412,10 @@
         }
       },
       highlights: {
-        zh: ["告别海外信用卡绑卡烦恼：提供正规对公合同与港币/新币/人民币 6% 增值税专票", "现有微软直购或其他代理商老租户可平滑转入，邮件与 Teams 数据零丢失", "席位增减即买即通，由博迅微软认证工程师提供二线技术兜底", "FINOS 实时渠道目录价有效期至 2027-02-28"],
-        "zh-tw": ["告別海外信用卡扣款煩惱：正規對公合約與港幣/新幣/人民幣合規發票", "現有舊租戶可零停機平滑轉入，數據與權限完整保留", "席位隨時彈性增減，博迅微軟認證工程師技術支援", "FINOS 最新生效目錄價有效期至 2027-02-28"],
-        en: ["Replace corporate credit-card billing with clean local HKD, SGD or CNY VAT corporate invoices", "Seamless partner transfer for existing Microsoft tenants with zero data or downtime impact", "Instant license provisioning backed by Brocent Microsoft-certified engineers", "Live FINOS CSP catalog rates valid through 2027-02-28"],
-        ja: ["法人カード決済不要：香港・シンガポール・中国での現地通貨請求書払いに完全対応", "既存テナントのデータ・設定を維持したまま無停止でライセンス移管可能", "即日ライセンス追加・博迅のMicrosoft認定エンジニアによる技術サポート付", "FINOS公式カタログ価格（2027-02-28迄有効）"]
+        zh: ["告别海外信用卡绑卡烦恼：提供正规对公合同与港币/新币/人民币 6% 增值税专票", "现有微软直购或其他代理商老租户可平滑转入，邮件与 Teams 数据零丢失", "席位增减即买即通，由博迅微软认证工程师提供二线技术兜底", "Brocent 实时渠道目录价有效期至 2027-02-28"],
+        "zh-tw": ["告別海外信用卡扣款煩惱：正規對公合約與港幣/新幣/人民幣合規發票", "現有舊租戶可零停機平滑轉入，數據與權限完整保留", "席位隨時彈性增減，博迅微軟認證工程師技術支援", "當前目錄價有效期至 2027-02-28"],
+        en: ["Replace corporate credit-card billing with clean local HKD, SGD or CNY VAT corporate invoices", "Seamless partner transfer for existing Microsoft tenants with zero data or downtime impact", "Instant license provisioning backed by Brocent Microsoft-certified engineers", "Live Brocent CSP catalog rates valid through 2027-02-28"],
+        ja: ["法人カード決済不要：香港・シンガポール・中国での現地通貨請求書払いに完全対応", "既存テナントのデータ・設定を維持したまま無停止でライセンス移管可能", "即日ライセンス追加・博迅のMicrosoft認定エンジニアによる技術サポート付", "公式カタログ価格（2027-02-28迄有効）"]
       },
       faq: {
         q: { zh: "中国大陆分公司需要国际版（Global）还是世纪互联版（21Vianet）？", "zh-tw": "中國內地分公司需要國際版（Global）還是世紀互聯版（21Vianet）？", en: "Should our Mainland China team use Global M365 or 21Vianet China Cloud?", ja: "中国拠点ではグローバル版と世紀互聯（21Vianet）版のどちらを選ぶべきですか？" },
@@ -437,7 +430,7 @@
       bestseller: true,
       route: "/pricing/cisco-security",
       visual: "studio-cisco-duo",
-      ribbon: { zh: "新品上架", "zh-tw": "新品上架", en: "NEW · FINOS", ja: "新着・FINOS" },
+      ribbon: { zh: "新品上架", "zh-tw": "新品上架", en: "New Arrival", ja: "新着" },
       ribbonType: "new",
       billingKind: "license_annual",
       nativeCurrency: "HKD",
@@ -457,7 +450,7 @@
       tags: {
         zh: ["思科授权直供", "HK$288/年起"],
         "zh-tw": ["思科授權直供", "HK$288/年起"],
-        en: ["Ingram HK Official", "From HK$288/yr"],
+        en: ["Authorized Partner", "From HK$288/yr"],
         ja: ["Cisco正規代理", "年額HK$288〜"]
       },
       unitLabel: { zh: "用户/年", "zh-tw": "用戶/年", en: "user/yr", ja: "ユーザー/年" },
@@ -481,10 +474,10 @@
         }
       },
       highlights: {
-        zh: ["FINOS Ingram HK 2026-12-16 最新生效目录价，有效期至 2027-02-28", "Duo Essentials 折合每月仅 HK$24/人，即可为旧版 VPN、服务器远程桌面加上防钓鱼 MFA", "Umbrella DNS 在员工出差漫游时同样自动阻断恶意 C2 与钓鱼链接（100席以上降至 HK$367.68/年）", "Webex 3.0 可与博迅香港企业固网 SIP 号码无缝对接"],
-        "zh-tw": ["FINOS 香港最新生效目錄價（HKD 未含稅，有效至 2027-02-28）", "折合每月僅 HK$24/人即可保護防火牆 VPN、伺服器 RDP 與雲應用登入", "Umbrella 漫遊客戶端在員工外出時自動攔截惡意釣魚域名", "Webex 3.0 支援對接香港本地固網直線號碼"],
-        en: ["Live Ingram HK catalog pricing (HKD excl. tax, valid through 2027-02-28)", "Duo Essentials costs just HK$24/user/mo eq. to protect FortiGate/Cisco VPN, RDP & cloud SSO", "Umbrella DNS blocks phishing & C2 callbacks before connection — drops to HK$367.68/yr at 100+ seats", "Webex 3.0 pairs directly with Brocent Hong Kong SIP voice numbering"],
-        ja: ["FINOS香港最新カタログ定価（HKD税別・2027-02-28迄有効）", "月額換算わずかHK$24/名でVPN・リモートデスクトップ・SSOへMFAを導入可能", "Umbrellaは社外ローミング中もDNS層でマルウェア通信をブロック（100席〜割引）", "Webex 3.0は香港オフィス電話番号（SIP）連携に対応"]
+        zh: ["官方企业目录价（HKD 未含税，有效期至 2027-02-28）", "Duo Essentials 折合每月仅 HK$24/人，即可为旧版 VPN、服务器远程桌面加上防钓鱼 MFA", "Umbrella DNS 在员工出差漫游时同样自动阻断恶意 C2 与钓鱼链接（100席以上降至 HK$367.68/年）", "Webex 3.0 可与博迅香港企业固网 SIP 号码无缝对接"],
+        "zh-tw": ["香港企業目錄價（HKD 未含稅，有效至 2027-02-28）", "折合每月僅 HK$24/人即可保護防火牆 VPN、伺服器 RDP 與雲應用登入", "Umbrella 漫遊客戶端在員工外出時自動攔截惡意釣魚域名", "Webex 3.0 支援對接香港本地固網直線號碼"],
+        en: ["Authorized commercial pricing (HKD excl. tax, valid through 2027-02-28)", "Duo Essentials costs just HK$24/user/mo eq. to protect FortiGate/Cisco VPN, RDP & cloud SSO", "Umbrella DNS blocks phishing & C2 callbacks before connection — drops to HK$367.68/yr at 100+ seats", "Webex 3.0 pairs directly with Brocent Hong Kong SIP voice numbering"],
+        ja: ["香港法人カタログ価格（HKD税別・2027-02-28迄有効）", "月額換算わずかHK$24/名でVPN・リモートデスクトップ・SSOへMFAを導入可能", "Umbrellaは社外ローミング中もDNS層でマルウェア通信をブロック（100席〜割引）", "Webex 3.0は香港オフィス電話番号（SIP）連携に対応"]
       },
       faq: {
         q: { zh: "我们已经买了 M365 基础版，为什么很多企业还会额外买 Cisco Duo？", "zh-tw": "我們已經買了 M365 基礎版，為甚麼很多企業還會額外買 Cisco Duo？", en: "Why add Cisco Duo if we already use Microsoft 365?", ja: "Microsoft 365利用中の企業がCisco Duoを追加導入する理由は？" },
@@ -543,9 +536,9 @@
       },
       highlights: {
         zh: ["遵循微软责任共担模型：弥补原生回收站清空后无法找回离职删库与勒索损坏的盲区", "自带无限云端加密备份空间，无需企业自备存储服务器", "支持按单封邮件、单个 SharePoint 文件夹、单条 Teams 聊天或 Dynamics 记录精准回滚", "FLY 迁移工具支持并购分拆时的跨租户高速平滑搬迁"],
-        "zh-tw": ["彌補微軟原生回收站清空後無法恢復惡意刪庫與勒索加密的盲區", "自帶雲端加密存儲空間，無需自購備份伺服器", "支援單封電郵、單個文檔、Teams 頻道或 Dynamics 記錄精準恢復", "FINOS 香港授權目錄價有效至 2027-02-28"],
-        en: ["Closes Microsoft Shared-Responsibility data-loss gaps from insider deletion or ransomware", "Includes encrypted cloud backup storage — zero storage hardware to manage", "Item-level restore for individual emails, SharePoint permissions, Teams chats & Dynamics records", "Live FINOS HK pricing valid through 2027-02-28"],
-        ja: ["Microsoft責任共有モデルで顧客責任となる誤削除・退職者削除・ランサム被害から完全保護", "クラウドストレージ込みのため自社バックアップサーバー不要", "メール1通・ファイル1件・Teamsチャット単位での高速リストアに対応", "FINOS香港正規カタログ価格（2027-02-28迄有効）"]
+        "zh-tw": ["彌補微軟原生回收站清空後無法恢復惡意刪庫與勒索加密的盲區", "自帶雲端加密存儲空間，無需自購備份伺服器", "支援單封電郵、單個文檔、Teams 頻道或 Dynamics 記錄精準恢復", "香港企業目錄價有效至 2027-02-28"],
+        en: ["Closes Microsoft Shared-Responsibility data-loss gaps from insider deletion or ransomware", "Includes encrypted cloud backup storage — zero storage hardware to manage", "Item-level restore for individual emails, SharePoint permissions, Teams chats & Dynamics records", "Live Brocent HK pricing valid through 2027-02-28"],
+        ja: ["Microsoft責任共有モデルで顧客責任となる誤削除・退職者削除・ランサム被害から完全保護", "クラウドストレージ込みのため自社バックアップサーバー不要", "メール1通・ファイル1件・Teamsチャット単位での高速リストアに対応", "香港法人カタログ価格（2027-02-28迄有効）"]
       },
       faq: {
         q: { zh: "M365 里离职员工账号注销后，他的历史邮件备份还能保留吗？", "zh-tw": "M365 裡離職員工賬號註銷後，他的歷史電郵備份還能保留嗎？", en: "Are departed employees' backed-up mailboxes retained after M365 license removal?", ja: "退職者のM365ライセンス削除後もバックアップデータは保持されますか？" },
@@ -592,10 +585,10 @@
         { id: "d365-sales", label: { zh: "Dynamics 365 Sales Enterprise 销售 CRM (Attach)", "zh-tw": "Dynamics 365 Sales CRM (Attach)", en: "Dynamics 365 Sales Enterprise Attach", ja: "Dynamics 365 Sales CRM (Attach)" }, sku: "FIN-D365-915", hkd: 164.96, usd: 164.96 / 7.84 }
       ],
       highlights: {
-        zh: ["FINOS Ingram HK 2026-12-16 同步现价（HKD 未含税，有效至 2027-02-28）", "Gemini 企业版原生嵌入 Gmail、Docs、Sheets 与 Meet，承诺企业输入数据绝不用于公共模型训练", "Dynamics 365 Business Central 支持中、港、新跨国多账套财务合并、多币种汇率与进销存管理", "支持对公月结/年结账单，免除海外企业卡风控断服风险"],
-        "zh-tw": ["FINOS 香港最新目錄價（有效至 2027-02-28）", "Gemini 企業版深度集成 Gmail / Docs / Meet，承諾企業數據絕不用於外部訓練", "Dynamics 365 Business Central 支援多公司多幣種合併財務與供應鏈管理", "正規企業對公結算開票"],
-        en: ["Live FINOS HK catalog pricing (HKD excl. tax, valid through 2027-02-28)", "Gemini Business AI embedded in Gmail, Docs, Sheets & Meet with strict zero-data-training privacy", "Dynamics 365 Business Central unifies multi-company APAC accounting, FX & supply chain", "Direct corporate invoice billing without credit-card interruptions"],
-        ja: ["FINOS香港最新カタログ価格（2027-02-28迄有効）", "Gmail・Docs・Meetに統合された法人向けGemini AI（社内データの外部AI学習利用なし）", "Dynamics 365 Business Centralでアジア複数法人の多通貨会計・購買在庫を一元管理", "安心の法人請求書払い対応"]
+        zh: ["官方企业目录价（HKD 未含税，有效期至 2027-02-28）", "Gemini 企业版原生嵌入 Gmail、Docs、Sheets 与 Meet，承诺企业输入数据绝不用于公共模型训练", "Dynamics 365 Business Central 支持中、港、新跨国多账套财务合并、多币种汇率与进销存管理", "支持对公月结/年结账单，免除海外企业卡风控断服风险"],
+        "zh-tw": ["香港企業目錄價（有效至 2027-02-28）", "Gemini 企業版深度集成 Gmail / Docs / Meet，承諾企業數據絕不用於外部訓練", "Dynamics 365 Business Central 支援多公司多幣種合併財務與供應鏈管理", "正規企業對公結算開票"],
+        en: ["Authorized commercial pricing (HKD excl. tax, valid through 2027-02-28)", "Gemini Business AI embedded in Gmail, Docs, Sheets & Meet with strict zero-data-training privacy", "Dynamics 365 Business Central unifies multi-company APAC accounting, FX & supply chain", "Direct corporate invoice billing without credit-card interruptions"],
+        ja: ["香港法人カタログ価格（2027-02-28迄有効）", "Gmail・Docs・Meetに統合された法人向けGemini AI（社内データの外部AI学習利用なし）", "Dynamics 365 Business Centralでアジア複数法人の多通貨会計・購買在庫を一元管理", "安心の法人請求書払い対応"]
       },
       faq: {
         q: { zh: "员工用免费个人 AI 账号和公司采购 Gemini 企业版有什么本质区别？", "zh-tw": "員工用免費個人 AI 賬號和公司採購 Gemini 企業版有甚麼本質區別？", en: "How does Gemini Enterprise differ from consumer AI accounts?", ja: "個人向け無料AIと法人向けGemini Enterpriseの違いは何ですか？" },
@@ -642,9 +635,9 @@
       ],
       highlights: {
         zh: ["块级差分同步专利：修改几百 MB 的 PSD / AutoCAD 图纸仅上传变动字节，跨国传输极快", "外发客户链接支持密码保护、有效期截止与禁止下载仅在线预览", "离职员工设备一键远程擦除企业同步文件夹", "Dropbox Sign 提供防篡改数字指纹与国际合规电子合同签署审计链"],
-        "zh-tw": ["塊級差分同步技術：修改大型設計圖紙僅上傳變動字節，跨國同步極快", "外發連結支援密碼、到期日與禁止下載權限控制", "離職員工電腦一鍵遠程擦除企業資料夾", "FINOS 香港目錄價有效期至 2027-02-28"],
+        "zh-tw": ["塊級差分同步技術：修改大型設計圖紙僅上傳變動字節，跨國同步極快", "外發連結支援密碼、到期日與禁止下載權限控制", "離職員工電腦一鍵遠程擦除企業資料夾", "香港企業目錄價有效期至 2027-02-28"],
         en: ["Patented block-level delta sync transfers only modified bytes on multi-GB CAD/video files", "Password-protected, expiring external client links with download disablement", "1-click remote wipe of corporate folders when employees offboard", "Dropbox Sign adds legally binding tamper-evident contract eSignatures"],
-        ja: ["独自のブロック差分同期により、数百MBのCADや動画も変更差分のみ超高速同期", "パスワード・有効期限・ダウンロード禁止設定付きの安全な社外共有リンク", "退職・紛失端末からの企業フォルダ遠隔ワイプ機能", "FINOS香港公式カタログ価格（2027-02-28迄有効）"]
+        ja: ["独自のブロック差分同期により、数百MBのCADや動画も変更差分のみ超高速同期", "パスワード・有効期限・ダウンロード禁止設定付きの安全な社外共有リンク", "退職・紛失端末からの企業フォルダ遠隔ワイプ機能", "香港法人カタログ価格（2027-02-28迄有効）"]
       },
       faq: {
         q: { zh: "Dropbox Business 最低几席起订？", "zh-tw": "Dropbox Business 最低幾席起訂？", en: "What is the minimum seat count for Dropbox Business?", ja: "Dropbox Businessの最小契約席数は何席からですか？" },
@@ -718,24 +711,24 @@
         ja: "VMware/Hyper-Vサーバー即時復旧、AcronisクラウドDR、モバイルMDM統制"
       },
       tags: {
-        zh: ["机房防勒索必备", "FINOS渠道直供"],
-        "zh-tw": ["機房防勒索必備", "FINOS渠道直供"],
+        zh: ["机房防勒索必备", "官方授权"],
+        "zh-tw": ["機房防勒索必備", "官方授权"],
         en: ["Immutable DR", "UEM / MDM"],
         ja: ["ランサム対策", "MDM統合"]
       },
       unitLabel: { zh: "套/年", "zh-tw": "套/年", en: "license/yr", ja: "本/年" },
       defaultQty: 5,
       variants: [
-        { id: "veeam-m365", label: { zh: "Veeam Backup for M365 (FINOS香港价 HK$166.28/年)", "zh-tw": "Veeam Backup for M365 (HK$166.28/年)", en: "Veeam Backup for M365 (HK$166.28/user/yr)", ja: "Veeam Backup for M365 (年額)" }, sku: "FIN-VEE-286", usd: 166.28 / 7.84, default: true },
+        { id: "veeam-m365", label: { zh: "Veeam Backup for M365 (HK$166.28/年)", "zh-tw": "Veeam Backup for M365 (HK$166.28/年)", en: "Veeam Backup for M365 (HK$166.28/user/yr)", ja: "Veeam Backup for M365 (年額)" }, sku: "FIN-VEE-286", usd: 166.28 / 7.84, default: true },
         { id: "veeam-vul", label: { zh: "Veeam Data Platform 虚拟机/服务器许可 (每负载/年)", "zh-tw": "Veeam Data Platform 伺服器許可", en: "Veeam Data Platform Essentials (Per Workload/yr)", ja: "Veeam Data Platform (サーバー/年)" }, sku: "VEE-DP-VUL", usd: 108.00 },
         { id: "acronis-wk", label: { zh: "Acronis Cyber Protect 整机云灾备 (每工作负载/年)", "zh-tw": "Acronis Cyber Protect 整機雲災備", en: "Acronis Cyber Protect Standard (Per Workload/yr)", ja: "Acronis Cyber Protect (年額)" }, sku: "FIN-ACR-2354", usd: 69.00 },
         { id: "hexnode-pro", label: { zh: "Hexnode UEM 手机/平板/Mac 跨平台 MDM (每台/年)", "zh-tw": "Hexnode UEM 跨平台設備管控", en: "Hexnode UEM Pro MDM (US$2.20/mo × 12)", ja: "Hexnode UEM Pro MDM (年額)" }, sku: "FIN-HEX-3683", usd: 26.40 },
         { id: "vkey-vos", label: { zh: "V-Key V-OS 金融级移动身份安全 SDK/许可 (每年)", "zh-tw": "V-Key V-OS 金融級移動身份安全", en: "V-Key V-OS Trusted Identity (HK$24/mo × 12)", ja: "V-Key V-OS モバイル認証 (年額)" }, sku: "FIN-VKY-1920", usd: (24 * 12) / 7.84 }
       ],
       highlights: {
-        zh: ["Veeam 支持不可变备份存储库（Immutable Repository），即使管理员密码被盗勒索软件也无法删除备份", "Instant VM Recovery 技术可在几分钟内直接从备份文件拉起故障业务服务器", "Hexnode UEM（FINOS 现价 US$2.20/月起）轻松锁定企业 iPad、POS 终端、安卓扫码枪与 Mac", "可搭配群晖 Synology NAS 构建“本地高速恢复 + 云端异地容灾”3-2-1 架构"],
+        zh: ["Veeam 支持不可变备份存储库（Immutable Repository），即使管理员密码被盗勒索软件也无法删除备份", "Instant VM Recovery 技术可在几分钟内直接从备份文件拉起故障业务服务器", "Hexnode UEM（US$2.20/月起）轻松锁定企业 iPad、POS 终端、安卓扫码枪与 Mac", "可搭配群晖 Synology NAS 构建“本地高速恢复 + 云端异地容灾”3-2-1 架构"],
         "zh-tw": ["支援不可變備份存儲庫，杜絕勒索軟件連同備份一併加密", "Instant VM Recovery 分鐘級拉起故障伺服器", "Hexnode UEM 統一鎖定企業 iPad、門市 POS 與辦公電腦", "可搭配群暉 NAS 構建 3-2-1 異地容災架構"],
-        en: ["Immutable backup repositories prevent ransomware from encrypting or wiping backups", "Instant VM Recovery boots failed servers directly from backup storage in minutes", "Hexnode UEM (FINOS US$2.20/mo) manages iOS, Android, macOS, Windows & kiosk devices", "Pair with Synology NAS for complete 3-2-1 hybrid disaster recovery"],
+        en: ["Immutable backup repositories prevent ransomware from encrypting or wiping backups", "Instant VM Recovery boots failed servers directly from backup storage in minutes", "Hexnode UEM (Brocent US$2.20/mo) manages iOS, Android, macOS, Windows & kiosk devices", "Pair with Synology NAS for complete 3-2-1 hybrid disaster recovery"],
         ja: ["イミュータブル（書き換え不能）バックアップによりランサムウェアのバックアップ破壊を防止", "障害発生時も数分で仮想サーバーを即時起動（Instant VM Recovery）", "Hexnode UEMでiPad・Android・Mac・キオスク端末を一元管理", "Synology NASと組み合わせた3-2-1ハイブリッドBCP構成に対応"]
       },
       faq: {
@@ -744,7 +737,7 @@
       }
     },
 
-    /* ================= 2F: COMMERCIAL LAPTOPS, NETWORK & NAS HARDWARE ================= */
+    
     {
       id: "lenovo-thinkpad-enterprise",
       cat: "pc-office",
@@ -764,9 +757,9 @@
         ja: "Lenovo ThinkPad T14 Gen 6 / X1 Carbon 法人向け標準モバイルPC"
       },
       oneLiner: {
-        zh: "英迈三地行货渠道直供，支持当地键盘布局、3年原厂上门保修与 Autopilot 预装寄送",
-        "zh-tw": "英邁三地行貨直供，支援當地鍵盤佈局、3年原廠上門保修與 Autopilot 預裝寄送",
-        en: "Local SG/HK/CN Ingram supply with regional keyboard, 3Y Premier Onsite & Autopilot staging",
+        zh: "中港新三地正规行货供应，支持当地键盘布局、3年原厂上门保修与 Autopilot 预装寄送",
+        "zh-tw": "中港新三地正規行貨供應，支援當地鍵盤佈局、3年原廠上門保修與 Autopilot 預裝寄送",
+        en: "Local SG/HK/CN authorized commercial supply with regional keyboard, 3Y Premier Onsite & Autopilot staging",
         ja: "シンガポール・香港・中国現地正規調達＋3年オンサイト保守＋初期設定配送"
       },
       tags: {
@@ -796,14 +789,14 @@
         }
       },
       highlights: {
-        zh: ["统一跨国标准机型：一处下单即可分别在香港、新加坡、上海/深圳当地渠道出库并享受当地原厂上门联保", "预装 Windows 11 Pro 专业版，完美兼容企业域控、BitLocker 磁盘加密与硬件 TPM 2.0", "受 FINOS 硬件批次有效期门禁保护：不挂虚高或过期价格，提交购物车即刻锁定当日英迈现价", "可选博迅 WaaS 库房代存备机，新员工入职提前 48 小时直接发往家里或工位"],
-        "zh-tw": ["一處下單即可分別在香港、新加坡、中國內地當地出庫並享受當地原廠上門保修", "預裝 Windows 11 Pro 專業版，兼容企業域控與 BitLocker 加密", "受 FINOS 批次有效期門禁保護：加入購物車即按當日渠道現價鎖單", "可選博迅 WaaS 庫房代管備機，新員工入職直送到家"],
-        en: ["Standardize corporate specs across SG, HK & Mainland China with local country warranty & power cords", "Ships with Windows 11 Pro commercial license & hardware TPM 2.0 for BitLocker/Intune", "FINOS Expiry-Gate protected: add to Quote Cart for same-day locked Ingram channel pricing", "Optional WaaS buffer-stock warehousing for 48-hour new-hire laptop dispatch"],
-        ja: ["シンガポール・香港・中国本土で統一スペックの法人PCを現地正規ルートから調達（現地電源・現地保証付）", "Windows 11 Pro標準搭載、Intune・BitLocker・Windows Autopilotに完全対応", "FINOS有効期限ゲート管理：カート投入後、当日の最新ディストリビューター在庫価格でロック見積を発行", "博迅倉庫での予備機保管（WaaS）・入社者への個別発送もワンストップ対応"]
+        zh: ["统一跨国标准机型：一处下单即可分别在香港、新加坡、上海/深圳当地渠道出库并享受当地原厂上门联保", "预装 Windows 11 Pro 专业版，完美兼容企业域控、BitLocker 磁盘加密与硬件 TPM 2.0", "支持按实时库存获取正式报价单，自报价单签发日起锁定价格 7–14 天", "可选博迅 WaaS 库房代存备机，新员工入职提前 48 小时直接发往家里或工位"],
+        "zh-tw": ["一處下單即可分別在香港、新加坡、中國內地當地出庫並享受當地原廠上門保修", "預裝 Windows 11 Pro 專業版，兼容企業域控與 BitLocker 加密", "支援按即時庫存獲取正式報價單，鎖定價格 7–14 天", "可選博迅 WaaS 庫房代管備機，新員工入職直送到家"],
+        en: ["Standardize corporate specs across SG, HK & Mainland China with local country warranty & power cords", "Ships with Windows 11 Pro commercial license & hardware TPM 2.0 for BitLocker/Intune", "Brocent Expiry-Gate protected: add to Quote Cart for same-day locked Authorized channel pricing", "Optional WaaS buffer-stock warehousing for 48-hour new-hire laptop dispatch"],
+        ja: ["シンガポール・香港・中国本土で統一スペックの法人PCを現地正規ルートから調達（現地電源・現地保証付）", "Windows 11 Pro標準搭載、Intune・BitLocker・Windows Autopilotに完全対応", "最新在庫に基づき正式見積書を発行（7〜14日間価格固定）", "博迅倉庫での予備機保管（WaaS）・入社者への個別発送もワンストップ対応"]
       },
       faq: {
         q: { zh: "为什么商用电脑显示“当日渠道锁价”而不是固定标价？", "zh-tw": "為甚麼商用電腦顯示「當日渠道鎖價」而不是固定標價？", en: "Why are commercial laptops quoted via same-day channel lock?", ja: "法人PCが固定価格ではなく「当日価格ロック（RFQ）」となっている理由は？" },
-        a: { zh: "英迈等总代商用 PC 批次价格与内存/汇率双周浮动（且 FINOS 自动拦截了已过期的历史批次以防误导）。您只需选好型号与台数加入购物车提交，顾问将在工作时间 2 小时内返回当日有效的最低渠道锁价单。", "zh-tw": "商用 PC 渠道批次隨庫存與匯率雙週浮動，FINOS 自動屏蔽過期批次。加入購物車提交後 2 小時內即可獲得當日有效鎖價單。", en: "Distributor PC batch pricing updates bi-weekly with RAM/FX shifts (and FINOS automatically suppresses lapsed SG/HK batches). Submit your cart for a firm locked quote within 2 business hours.", ja: "法人PCの卸ロット価格は在庫・為替により隔週で変動し、期限切れロットの誤提示を防ぐためです。カートから送信後、2営業時間以内に当日有効な確定見積を回答します。" }
+        a: { zh: "商用电脑受配置批次与汇率影响存在日常价格波动。将所需型号与数量加入购物车提交后，我们将在 2 个工作小时内确认实时库存并出具正式报价单。", "zh-tw": "商用 PC 渠道批次隨庫存與匯率雙週浮動，Brocent 自動屏蔽過期批次。加入購物車提交後 2 小時內即可獲得當日有效鎖價單。", en: "Distributor PC batch pricing updates bi-weekly with RAM/FX shifts (and Brocent automatically suppresses lapsed SG/HK batches). Submit your cart for a firm locked quote within 2 business hours.", ja: "法人PCの卸ロット価格は在庫・為替により隔週で変動し、期限切れロットの誤提示を防ぐためです。カートから送信後、2営業時間以内に当日有効な確定見積を回答します。" }
       }
     },
 
@@ -1041,7 +1034,7 @@
       }
     },
 
-    /* ================= 3F & 4F: INFRA OPS, PENTEST & OFFICE TURNKEY ENGINEERING ================= */
+    
     {
       id: "network-server-ops",
       cat: "managed-ops",
@@ -1235,11 +1228,11 @@
     }
   ];
 
-  /* 4. Homepage Promotional Banner Slides (经典商城轮播主视觉，清爽有质感) */
+  
   const heroSlides = [
     {
       id: "slide-finos",
-      tag: { zh: "FINOS 亚太官方正版直供", "zh-tw": "FINOS 亞太官方正版直供", en: "FINOS APAC AUTHORIZED CHANNEL", ja: "FINOS アジア正規ライセンス直販" },
+      tag: { zh: "官方授权商业订阅", "zh-tw": "官方授權商業訂閱", en: "AUTHORIZED COMMERCIAL CHANNEL", ja: "メーカー正規法人ライセンス" },
       title: { zh: "国际主流企业软件 · 阶梯团购直采季", "zh-tw": "國際主流企業軟件 · 階梯團購直採季", en: "Enterprise Cloud & Security Licensing at Volume Tiers", ja: "法人クラウド＆セキュリティ 段階ボリューム直販" },
       sub: { zh: "Bitdefender 满50席直降17% · Cisco Duo HK$288/年 · AvePoint M365备份 HK$16.49/月 · 支持中/港/新本地对公发票", "zh-tw": "Bitdefender 滿50席直降17% · Cisco Duo HK$288/年 · AvePoint M365備份 HK$16.49/月 · 支援中/港/新對公發票", en: "Bitdefender -17% at 50+ seats · Cisco Duo HK$288/yr · AvePoint Backup HK$16.49/mo · Local CN/HK/SG corporate billing", ja: "Bitdefender 50席〜17%OFF・Cisco Duo HK$288/年・AvePoint HK$16.49/月・中港新の現地通貨請求対応" },
       cta: { zh: "立即选购正版软件 →", "zh-tw": "立即選購正版軟件 →", en: "Shop Software Deals →", ja: "対象ソフトを見る →" },
@@ -1269,7 +1262,7 @@
     }
   ];
 
-  /* 5. High-Craft Studio Product Render SVG Engine (Clean Apple/Ubiquiti/JD Lightbox Visuals) */
+  
   function getStudioSvg(type) {
     switch (type) {
       case "studio-thinkpad":

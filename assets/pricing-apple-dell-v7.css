@@ -149,3 +149,50 @@ html.dark .ads-btn-obsidian {
 html.dark .dds-spec-row:nth-child(odd) {
   background-color: rgba(255, 255, 255, 0.03);
 }
+
+/* Mobile Floating Capsule Dock — immune to iPhone R55 rounded screen corners & collapsed Safari toolbar */
+.brocent-mobile-dock {
+  position: fixed !important;
+  left: max(16px, calc(env(safe-area-inset-left, 0px) + 16px)) !important;
+  right: max(16px, calc(env(safe-area-inset-right, 0px) + 16px)) !important;
+  bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 10px) !important;
+  border-radius: 24px !important;
+  padding: 10px 12px !important;
+  background-color: rgba(255, 255, 255, 0.94) !important;
+  backdrop-filter: saturate(180%) blur(22px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(22px) !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16), 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+  z-index: 40 !important;
+}
+
+html.dark .brocent-mobile-dock {
+  background-color: rgba(28, 28, 30, 0.94) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65) !important;
+}
+
+.brocent-safe-pb {
+  padding-bottom: calc(max(20px, env(safe-area-inset-bottom, 0px)) + 12px) !important;
+}
+
+.brocent-page-safe-bottom {
+  padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+@media (min-width: 640px) {
+  .brocent-page-safe-bottom {
+    padding-bottom: 3.5rem !important;
+  }
+}
+
+.brocent-toast-safe {
+  bottom: calc(max(16px, env(safe-area-inset-bottom, 0px)) + 82px) !important;
+}
+
+@media (min-width: 640px) {
+  .brocent-toast-safe {
+    bottom: 1.5rem !important;
+  }
+}
+

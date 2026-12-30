@@ -1,27 +1,13 @@
-/* ==========================================================================
-   BROCENT GLOBAL STORE — V5 STANDARDIZED INDEPENDENT PRODUCT PAGE ENGINE
-   Purpose:
-     1) Defines a single, standardized 6-module Enterprise PDP Schema that gives
-        EVERY product (33 flagship product families / 122 MPNs today, scaling to
-        128,640+ FINOS SKUs) its own rich, authoritative, SEO/GEO-ready independent page.
-     2) Combines 4 Standardized Commercial Archetypes (Cloud SaaS / Commercial Hardware /
-        Managed IT & Tokens / Fixed-Scope Audits & Office Projects) with category &
-        product-specific technical specification sheets, variant comparison matrices,
-        subscription & licensing rules, delivery timelines, and procurement FAQs.
-   STRICT GUARDRAIL: Public list prices & customer rules ONLY. Zero cost/margin data.
-   ========================================================================== */
+
 (function () {
-  /* ------------------------------------------------------------------------
-     1. FOUR STANDARDIZED COMMERCIAL ARCHETYPES (订阅/采购/保修规则标准化母版)
-     Every SKU in a 100,000+ catalog belongs to one of these 4 rule engines.
-     ------------------------------------------------------------------------ */
+  
   const ARCHETYPES = {
     cloud_subscription: {
       id: "cloud_subscription",
-      badge: { zh: "标准模版 A · 云端订阅与软件授权", "zh-tw": "標準模版 A · 雲端訂閱與軟件授權", en: "Template A · Cloud SaaS & Software Licensing", ja: "標準テンプレートA · クラウド・ソフトウェア契約" },
+      badge: { zh: "云端订阅与软件授权", "zh-tw": "雲端訂閱與軟件授權", en: "Cloud SaaS & Software Licensing", ja: "クラウド・ソフトウェア契約" },
       quickPills: {
-        zh: ["✓ 原厂直发客户独立租户", "✓ 支持中途增席按日折算 (Co-terming)", "✓ 网页阶梯价即正式合同锁价", "✓ 支持老租户零停机平滑续费"],
-        "zh-tw": ["✓ 原廠直發客戶獨立租戶", "✓ 支援中途增席按日折算", "✓ 網頁階梯價即正式合約鎖價", "✓ 支援舊租戶零停機續費"],
+        zh: ["✓ 原厂直发客户独立租户", "✓ 支持中途增席按日折算 (Co-terming)", "✓ 网页阶梯价即正式合同锁价", "✓ 支持现有租户零停机平滑续期"],
+        "zh-tw": ["✓ 原廠直發客戶獨立租戶", "✓ 支援中途增席按日折算", "✓ 網頁階梯價即正式合約鎖價", "✓ 支援現有租戶零停機續期"],
         en: ["✓ Provisioned to Your Own Tenant", "✓ Pro-Rata Mid-Term Seat Add-On", "✓ Automatic Volume Tier Lock", "✓ Zero-Downtime Renewal Transfer"],
         ja: ["✓ 自社専用テナントへ直接発行", "✓ 期中追加シートの日割・月割統合", "✓ ボリューム段階割引自動適用", "✓ 既存テナント無停止移管対応"]
       },
@@ -90,7 +76,7 @@
       ],
       timeline: [
         { step: "T + 0.5h", title: { zh: "锁定商城阶梯价与租户域名核验", "zh-tw": "鎖定商城階梯價與租戶域名核驗", en: "Price Lock & Tenant ID Verification", ja: "価格ロックとテナントID確認" }, desc: { zh: "提交报价结算单，确认新开企业租户域名或现有 Tenant ID / Partner Link。", "zh-tw": "確認新開租戶或現有 Tenant ID 關聯。", en: "Confirm new tenant domain or existing Tenant ID link.", ja: "新規ドメインまたは既存テナントIDを確認します。" } },
-        { step: "T + 1~4h", title: { zh: "原厂云后台直发正式授权", "zh-tw": "原廠雲後台直發正式授權", en: "Direct OEM License Provisioning", ja: "メーカークラウドから即時ライセンス発行" }, desc: { zh: "通过 Ingram Cloud / 原厂 CSP 接口自动注入席位，管理后台立即可见可用数量。", "zh-tw": "自動注入授權席位，管理後台即時生效。", en: "Seats appear live in your Admin Center within 1–4 business hours.", ja: "1〜4営業時間以内に管理コンソールへ自動反映されます。" } },
+        { step: "T + 1~4h", title: { zh: "原厂云后台直发正式授权", "zh-tw": "原廠雲後台直發正式授權", en: "Direct OEM License Provisioning", ja: "メーカークラウドから即時ライセンス発行" }, desc: { zh: "通过原厂官方授权接口自动开通席位，管理后台立即可见可用数量。", "zh-tw": "自動開通授權席位，管理後台即時生效。", en: "Seats appear live in your Admin Center within 1–4 business hours.", ja: "1〜4営業時間以内に管理コンソールへ自動反映されます。" } },
         { step: "T + 1d", title: { zh: "安全基线初始化与策略交付（可选加购）", "zh-tw": "保安基線初始化與策略交付", en: "Security Baseline & Policy Rollout", ja: "初期ポリシー設定・導入支援" }, desc: { zh: "如勾选博迅部署服务包，工程师远程协助完成 DNS/MFA/条件访问或终端探针静默分发。", "zh-tw": "工程師協助完成 DNS、MFA 或探針靜默分發。", en: "Optional Brocent engineer setup for DNS, MFA, Conditional Access or silent agent push.", ja: "オプション選択時、博迅エンジニアがMFAやエージェント配布を代行。" } },
         { step: "持续履约", title: { zh: "多币种合规发票与到期前 30 天续费预警", "zh-tw": "多幣種合規發票與續費預警", en: "Local Tax Invoicing & Renewal Alerts", ja: "現地通貨請求書発行と更新アラート" }, desc: { zh: "按所选国家出具本地对公账单/6%增值税专票，并提供合约期内随时增席与技术升级通道。", "zh-tw": "出具本地合規發票並提供合約期技術支援。", en: "Receive local corporate tax invoice plus 30-day pre-renewal optimization review.", ja: "各国通貨での適格請求書発行と満了30日前の構成見直しを実施。" } }
       ]
@@ -98,10 +84,10 @@
 
     commercial_hardware: {
       id: "commercial_hardware",
-      badge: { zh: "标准模版 B · 商用硬件设备与原厂备件", "zh-tw": "標準模版 B · 商用硬件設備與原廠備件", en: "Template B · Commercial Hardware & OEM Spares", ja: "標準テンプレートB · 法人ハードウェア・純正保守部品" },
+      badge: { zh: "商用硬件设备与原厂备件", "zh-tw": "商用硬件設備與原廠備件", en: "Commercial Hardware & OEM Spares", ja: "法人ハードウェア・純正保守部品" },
       quickPills: {
-        zh: ["✓ 授权总代全新原封正品", "✓ 出库附 S/N 序列号溯源清单", "✓ 支持 ABM / Autopilot 企业预注册", "✓ 142 国当地电压制式与上门联保"],
-        "zh-tw": ["✓ 授權總代全新原封正品", "✓ 出庫附 S/N 序列號溯源清單", "✓ 支援 ABM / Autopilot 預註冊", "✓ 142 國當地電壓與上門聯保"],
+        zh: ["✓ 官方渠道全新原封正品", "✓ 出库附 S/N 序列号溯源清单", "✓ 支持 ABM / Autopilot 企业预注册", "✓ 142 国当地电压制式与上门联保"],
+        "zh-tw": ["✓ 官方渠道全新原封正品", "✓ 出庫附 S/N 序列號溯源清單", "✓ 支援 ABM / Autopilot 預註冊", "✓ 142 國當地電壓與上門聯保"],
         en: ["✓ Factory-Sealed Authorized Stock", "✓ Full S/N Asset Provenance List", "✓ ABM / Autopilot Pre-Enrollment", "✓ Local Power Cord & OEM Onsite SLA"],
         ja: ["✓ 正規ディストリビューター新品未開封", "✓ 出荷時S/Nシリアル一覧提出", "✓ ABM / Autopilot事前登録対応", "✓ 現地電源規格＆メーカー訪問保守"]
       },
@@ -111,20 +97,20 @@
           code: "HW-01",
           title: { zh: "目录现货价与「当日渠道锁价」机制", "zh-tw": "目錄現貨價與「當日渠道鎖價」機制", en: "Published Stock Price & 2-Hour Channel Lock", ja: "在庫定価および当日2時間ディストリビューター価格ロック" },
           desc: {
-            zh: "标有明确单价的机型在有效期内可直接锁价下单；标有「当日渠道锁价」的机型（受全球晶圆/内存/汇率日波动或跨区现货批次影响），加入购物车提交后 2 工作小时内出具当地总代实时库存书面锁价单，锁价单有效期内（通常 7–14 天）绝不涨价。",
-            "zh-tw": "現貨機型直接鎖價；「當日渠道鎖價」機型提交後 2 小時內反饋當地總代即時庫存與書面鎖價單。",
+            zh: "标有明确单价的机型在有效期内可直接锁价下单；标有「当日渠道锁价」的机型（受全球晶圆/内存/汇率日波动或跨区现货批次影响），加入购物车提交后 2 工作小时内出具当地现货库实时库存书面锁价单，锁价单有效期内（通常 7–14 天）绝不涨价。",
+            "zh-tw": "現貨機型直接鎖價；「當日渠道鎖價」機型提交後 2 小時內反饋當地現貨庫即時庫存與書面鎖價單。",
             en: "Priced models lock immediately; 'Same-Day Price Lock' SKUs return a binding 7–14 day distributor stock & price confirmation within 2 business hours.",
             ja: "表示価格モデルは即時ロック。「当日価格ロック」対象品は2営業時間以内に現地代理店の最新在庫・確定見積書（7〜14日間有効）を回答します。"
           }
         },
         {
           code: "HW-02",
-          title: { zh: "100% 授权总代溯源与箱标验收", "zh-tw": "100% 授權總代溯源與箱標驗收", en: "Authorized Distributor Provenance & S/N Manifest", ja: "正規一次代理店ルート証明とシリアル番号管理" },
+          title: { zh: "全新原封正品与序列号验收", "zh-tw": "全新原封正品與序列號驗收", en: "Authorized Distributor Provenance & S/N Manifest", ja: "正規一次代理店ルート証明とシリアル番号管理" },
           desc: {
-            zh: "所有硬件均采购自 Ingram Micro（英迈）等各国官方授权总代，拒绝水货、翻新或拆封改配机；发货随附《设备交付与 S/N 序列号验收报告》，可直接导入企业固定资产台账。",
-            "zh-tw": "全線採購自英邁等官方授權總代，全新未拆封，隨附 S/N 序列號清單供企業資產入庫。",
-            en: "Sourced strictly through tier-1 authorized distributors (Ingram Micro, etc.), factory-sealed with pre-shipment S/N asset CSV/PDF manifests.",
-            ja: "Ingram Micro等の正規ディストリビューター経由の新品未開封品のみを供給。資産台帳にそのまま登録可能なS/N一覧表を納品します。"
+            zh: "所有硬件均为官方授权渠道全新未拆封正品，发货随附《设备交付与 S/N 序列号验收清单》，方便企业直接录入固定资产台账。",
+            "zh-tw": "全線均為官方授權渠道全新未拆封正品，隨附 S/N 序列號清單供企業資產入庫。",
+            en: "Factory-sealed genuine commercial hardware delivered with a complete S/N asset manifest for corporate inventory tracking.",
+            ja: "正規法人チャネルの新品未開封品のみを供給。固定資産台帳にそのまま登録できるS/N一覧表を納品します。"
           }
         },
         {
@@ -169,7 +155,7 @@
         }
       ],
       timeline: [
-        { step: "T + 2h", title: { zh: "库存核验与正式书面锁价", "zh-tw": "庫存核驗與正式書面鎖價", en: "Regional Stock Check & Price Lock", ja: "現地在庫確保と確定見積ロック" }, desc: { zh: "锁定交付国总代批次库存、电源键盘制式与阶梯总价。", "zh-tw": "鎖定交付國總代現貨批次與制式。", en: "Confirm hub inventory, regional power/keyboard spec, and binding price.", ja: "納品国ハブ在庫・電源/キーボード仕様・価格を確定します。" } },
+        { step: "T + 2h", title: { zh: "库存核验与正式书面锁价", "zh-tw": "庫存核驗與正式書面鎖價", en: "Regional Stock Check & Price Lock", ja: "現地在庫確保と確定見積ロック" }, desc: { zh: "锁定交付国官方渠道批次库存、电源键盘制式与阶梯总价。", "zh-tw": "鎖定交付國官方渠道現貨批次與制式。", en: "Confirm hub inventory, regional power/keyboard spec, and binding price.", ja: "納品国ハブ在庫・電源/キーボード仕様・価格を確定します。" } },
         { step: "T + 1~3d", title: { zh: "出库预检、ABM/MDM 预注册与物流派送", "zh-tw": "出庫預檢、ABM 預註冊與派送", en: "ABM/Autopilot Enrollment & Dispatch", ja: "ABM/Autopilot登録および出荷配送" }, desc: { zh: "现货机型 1–3 工作日出库（CTO 定制机按原厂排期），同步上传设备 S/N 清单。", "zh-tw": "現貨 1–3 工作日出庫並同步 S/N 清單。", en: "In-stock units ship in 1–3 business days with digital S/N tracking manifest.", ja: "在庫品は1〜3営業日で出荷し、S/N資産リストを事前共有します。" } },
         { step: "到货当日", title: { zh: "箱标核验与现场上架/装机（可选加购）", "zh-tw": "箱標核驗與現場上架/裝機", en: "Delivery Sign-Off & Optional Rack/Desk Setup", ja: "納品検収および現地キッティング・設置" }, desc: { zh: "支持加购博迅当地工程师拆箱上架、系统镜像刷写、旧机数据迁移与线缆整理。", "zh-tw": "可選配博迅當地工程師拆箱上架與裝機遷移。", en: "Optional onsite unpacking, rack mounting, OS imaging & cable dressing by Brocent engineers.", ja: "オプションで現地エンジニアによる開梱・ラッキング・初期設定を実施。" } },
         { step: "质保期内", title: { zh: "原厂当地上门保修 + 博迅托管代维协同", "zh-tw": "原廠當地上門保修 + 博迅協同", en: "OEM Onsite Warranty & Brocent Care", ja: "メーカー現地訪問修理＋博迅窓口サポート" }, desc: { zh: "故障时可由博迅代报原厂上门换件并提供备机/远程应急支撑。", "zh-tw": "故障可由博迅代報原廠上門換件。", en: "Brocent coordinates OEM onsite part dispatch and remote troubleshooting.", ja: "障害時は博迅がメーカー訪問修理手配や切り分けを一元代行可能。" } }
@@ -178,11 +164,11 @@
 
     managed_service: {
       id: "managed_service",
-      badge: { zh: "标准模版 C · 博迅全球自营 IT 托管与现场工时", "zh-tw": "標準模版 C · 博迅全球自營 IT 託管與現場工時", en: "Template C · Brocent Global Managed IT & Field Tokens", ja: "標準テンプレートC · 博迅グローバルIT運用保守・時間トークン" },
+      badge: { zh: "博迅全球自营 IT 管理与现场工时", "zh-tw": "博迅全球自營 IT 管理與現場工時", en: "Brocent Global Managed IT & Field Tokens", ja: "博迅グローバルIT運用保守・時間トークン" },
       quickPills: {
-        zh: ["✓ 全球 142 国统一 SLA 交付", "✓ 官方 PRICE_BOARD 明码实价", "✓ 支持年约优惠或按月灵活签约", "✓ 每月出具透明工时与巡检健康报告"],
-        "zh-tw": ["✓ 全球 142 國統一 SLA 交付", "✓ 官方 PRICE_BOARD 明碼實價", "✓ 支援年約優惠或按月靈活簽約", "✓ 每月出具工時與巡檢報告"],
-        en: ["✓ Unified 142-Country Service SLA", "✓ Official Transparent Rate Card", "✓ Annual Standard or Monthly Flex", "✓ Monthly Ticket & Token Ledger Report"],
+        zh: ["✓ 全球 142 国统一 SLA 交付", "✓ 官方标准费率明码实价", "✓ 支持年约优惠或按月灵活签约", "✓ 每月出具工时与巡检报告"],
+        "zh-tw": ["✓ 全球 142 國統一 SLA 交付", "✓ 官方標準費率明碼實價", "✓ 支援年約優惠或按月靈活簽約", "✓ 每月出具工時與巡檢報告"],
+        en: ["✓ Unified 142-Country Service SLA", "✓ Official Transparent Rate Card", "✓ Annual Standard or Monthly Flex", "✓ Monthly Ticket & Token Statement"],
         ja: ["✓ 世界142カ国統一SLA対応", "✓ 公式レートカード明朗会計", "✓ 年間契約または月次柔軟契約", "✓ 月次チケット・工数消化レポート提出"]
       },
       rulesTitle: { zh: "服务合约周期、SLA 响应、工时核销与服务边界规则", "zh-tw": "服務合約週期、SLA 響應、工時核銷與服務邊界規則", en: "Service Commitment, SLA Response, Token Deduction & Scope Rules", ja: "保守契約期間・SLA応答・トークン消化粒度・サービス範囲規約" },
@@ -337,11 +323,7 @@
     }
   };
 
-  /* ------------------------------------------------------------------------
-     2. PRODUCT-SPECIFIC RICH DOSSIERS FOR ALL 33 PRODUCT FAMILIES
-     (详细产品描述 · 痛点与架构价值 · 3大企业选型场景 · 12+项核心技术规格参数 ·
-      产品专属订阅/采购补充规则 · 交付清单 · 深度采购FAQ)
-     ------------------------------------------------------------------------ */
+  
   const PRODUCT_DOSSIERS = {
     "m365-cis-audit": {
       archetype: "fixed_project_audit",
@@ -391,7 +373,7 @@
       archetype: "managed_service",
       overview: [
         "对于在亚太、欧美多地设有办公室的跨国企业或 15–200 人成长型团队，自聘专职 IT 往往面临「成本高昂（单名工程师年薪加社保动辄数万美金）、请假离职即断档、懂桌面却不懂网络安全与防火墙、外地分支无人管」四大困境。",
-        "博迅（Brocent）企业 IT 全面托管外包（Managed IT Support）将您全球分支的日常桌面支持、入离职设备与账号流转、24×7 终端监控补丁、云租户管理及当地现场上门整合成透明的「按席位包月订阅」。一套合同覆盖全球 142 个国家，直接调取官方 PRICING_CARD 与 PRICE_BOARD 当地货币标准单价，花费不到半名全职员工的成本即可拥有完整的多语种二三线专家团队。"
+        "博迅（Brocent）企业 IT 全面管理服务（Managed IT Support）将您全球分支的日常桌面支持、入离职设备与账号流转、7×24 终端监控补丁、云租户管理及当地现场上门整合成透明的「按席位包月订阅」。一套合同覆盖全球 142 个国家，按当地货币公开标准单价结算，花费不到半名全职员工的成本即可拥有完整的多语种二三线专家团队。"
       ],
       capabilities: [
         { title: "多语种服务台极速响应 (中/粤/英/日)", desc: "员工通过 Teams、邮件或直线电话一键报障，商业版与旗舰版享 15–30 分钟首次响应，解决 Outlook、打印、VPN、系统卡顿与软件安装。" },
@@ -431,7 +413,7 @@
       archetype: "cloud_subscription",
       overview: [
         "传统免费杀毒或系统自带防护面对现代无文件勒索软件（Fileless Ransomware）、凭证窃取与供应链攻击时极易被静默绕过；而部分欧美顶级 EDR 动辄每台每年近 200 美金且必须另配专职安全分析师才能看懂告警。",
-        "Bitdefender GravityZone 是连续多年在 AV-Comparatives 与 MITRE ATT&CK 评测中斩获最高检出率与最低误报率的企业级统一终端安全平台。博迅通过 FINOS 渠道直连亚太官方阶梯价格库（有效期至 2027-05-04），将防病毒、反勒索自动回滚、风险漏洞评估、EDR 攻击链可视化乃至 24×7 原厂安全专家代值守（MDR）整合在极轻量的单一探针内，数量满 25 / 50 / 100 席自动触发大幅阶梯直降。"
+        "Bitdefender GravityZone 是连续多年在 AV-Comparatives 与 MITRE ATT&CK 评测中斩获最高检出率与最低误报率的企业级统一终端安全平台。博迅提供官方企业阶梯报价（有效期至 2027-05-04），将防病毒、反勒索自动回滚、风险漏洞评估、EDR 攻击链可视化乃至 24×7 原厂安全专家代值守（MDR）整合在极轻量的单一探针内，数量满 25 / 50 / 100 席自动触发大幅阶梯直降。"
       ],
       capabilities: [
         { title: "勒索软件实时行为拦截与自动回滚", desc: "一旦监测到异常进程试图批量加密文档，毫秒级终止恶意进程并自动从安全缓存无损恢复被篡改文件。" },
@@ -449,10 +431,10 @@
         ["支持终端操作系统", "Windows 10 / 11 · macOS (Intel & Apple Silicon M1–M4) · 主流企业版 Linux"],
         ["支持服务器工作负载", "Windows Server 2016 / 2019 / 2022 / 2025 · RHEL / Ubuntu / Debian / SUSE · VMware / AWS / Azure"],
         ["核心防护模块", "机器学习反恶意软件 · 勒索软件自动缓解回滚 · 网络攻击防御 (Exploit Defense) · 网页反钓鱼过滤 · 外设U盘管控"],
-        ["EDR / XDR 溯源能力", "ATS (含 Cloud Sandbox 沙箱与风险管理) · Ultra & MDR (含全量 EDR 攻击链图谱与远程终端响应)"],
+        ["EDR / XDR 溯源能力", "ATS (含云端动态分析与风险管理) · Ultra & MDR (含全量 EDR 攻击链图谱与远程终端响应)"],
         ["终端资源占用", "单一融合探针架构，日常空闲内存占用极低，不拖慢办公笔记本编译与表格运算"],
         ["阶梯计价跳档节点", "Core/Adv/ATS/Ultra: 5–24席 / 25–49席 / 50–99席 / 100+席 四级自动降价；MDR 系列: 50–99席 / 100+席"],
-        ["FINOS 目录价有效期", "当前公开阶梯目录价锁定有效至 2027-05-04（支持选配 1年 / 2年 / 3年锁价周期）"]
+        ["目录价有效期", "当前公开阶梯目录价锁定有效至 2027-05-04（支持选配 1年 / 2年 / 3年锁价周期）"]
       ],
       ruleOverrides: [
         { code: "BD-起订", title: "各版本最低起订席位数 (MOQ) 规则", desc: "Core / Advanced / ATS / Ultra 标准最低起订量为 5 席；含 24×7 人工 SOC 值守的 MDR Foundations 与 MDR Enterprise 原厂最低起订量为 50 席（切换至 MDR 版本时系统自动将起订数量对齐至 50 席）。" },
@@ -474,23 +456,23 @@
       archetype: "managed_service",
       overview: [
         "许多跨国企业在亚太、欧洲、美洲或新兴市场设有 3–15 人的销售代表处、研发小组或零售门店——平时总部远程就能管，但一旦遇到当地断网、路由器死机、新买服务器要上架、高管电脑黑屏或员工离职要现场收电脑，总部 IT 飞过去既来不及、差旅费又高达数千美金。",
-        "博迅（Brocent）全球 142 国预付工程师工时令牌卡（Global IT Engineering Token Card）直接绑定官网公开 `PRICE_BOARD` 全球 142 国实时工时费率表：一次充值 20h / 50h / 100h（相比零散单次呼叫立省 5%–15%），即可按需在东京、新加坡、香港、上海、胡志明市、悉尼、迪拜、伦敦、法兰克福、圣保罗等全球 142 个国家随时呼叫当地博迅双语工程师现场或远程支援。"
+        "博迅（Brocent）全球 142 国预付工程师工时服务包基于官网公开的全球 142 国标准工时费率执行：一次采购 20h / 50h / 100h（相比零散单次呼叫节省 5%–15%），即可按需在东京、新加坡、香港、上海、胡志明市、悉尼、迪拜、伦敦、法兰克福、圣保罗等全球 142 个国家随时预约当地博迅双语工程师现场或远程支援。"
       ],
       capabilities: [
-        { title: "全球 142 国官方标准费率一键切换", desc: "支持 19 种主要国家本地货币开票结算及全球 USD/EUR 统签，彻底告别每次临时找陌生外包询价议价的漫长审批。" },
-        { title: "四大技术专业栈按透明系数随心调派", desc: "同一张工时卡既可呼叫桌面支持 EUC (1.0×)，也可按标准系数呼叫网络无线工程师 (1.2×)、服务器存储专家 (1.35×) 或网络安全应急专家 (1.5×)。" },
-        { title: "NBD 次日上门与核心城市 4h/6h 紧急救援", desc: "覆盖全球 142 国 NBD 次营业日现场派遣，并在官方 PRICE_BOARD 标注的核心商业城市支持 6 小时内紧急带备件/工具上门。" },
-        { title: "每单电子签收与月度余额流水账单", desc: "每次远程或现场服务完成后发送工时核销单（列明处理人、时长与剩余小时数），财务与 IT 总监随时掌控全球运维消耗。" }
+        { title: "全球 142 国官方标准费率一键切换", desc: "支持 19 种主要国家本地货币开票结算及全球 USD/EUR 统签，告别每次临时寻找当地外包询价议价的漫长审批。" },
+        { title: "四大技术专业栈按透明系数调派", desc: "同一工时池既可预约桌面支持 EUC (1.0×)，也可按标准系数预约网络无线工程师 (1.2×)、服务器存储专家 (1.35×) 或网络安全应急专家 (1.5×)。" },
+        { title: "NBD 次日上门与核心城市 6h 紧急响应", desc: "覆盖全球 142 国 NBD 次营业日现场派遣，并在主要核心商业城市支持 6 小时内紧急上门。" },
+        { title: "每单电子签收与月度余额对账单", desc: "每次远程或现场服务完成后出具工时签收单（列明处理人、时长与剩余小时数），财务与 IT 负责人随时掌握全球工时使用情况。" }
       ],
       scenarios: [
-        { tag: "灵活用工 · 20 小时入门卡", title: "海外分支刚设立、偶发需要现场跑腿与远程二线支援", rec: "选 20 小时标准令牌卡：免去每次走采购立项审批流程，12 个月内随叫随到。" },
-        { tag: "跨国主力 ★ · 50 小时进阶卡 (约95折)", title: "在 2–5 个国家设有小型办公室或门店的跨国团队", rec: "选 50 小时进阶卡：支持多国分支共用同一工时池，兼顾日常排障与小型设备更换上架。" },
-        { tag: "集团储备 · 100 小时企业池 (约9折)", title: "总部集中管控全球数十个网点，需兜底全球现场 Smart Hands", rec: "选 100 小时集团年框池：单价最优，配备专属调度经理协调全球多时区并发工单。" }
+        { tag: "灵活用工 · 20 小时标准包", title: "海外分支刚设立、偶发需要现场支持与远程二线支援", rec: "选 20 小时标准包：免去每次单次采购审批流程，12 个月内按需调用。" },
+        { tag: "跨国主力 ★ · 50 小时进阶包 (约95折)", title: "在 2–5 个国家设有小型办公室或门店的跨国团队", rec: "选 50 小时进阶包：支持多国分支共用同一工时池，兼顾日常排障与小型设备更换上架。" },
+        { tag: "集团储备 · 100 小时企业池 (约9折)", title: "总部集中管理全球多个网点，需保障全球现场技术支持", rec: "选 100 小时集团工时池：单价更优，配备专属项目协调经理统筹跨时区工单。" }
       ],
       specs: [
         ["覆盖国家与地区数量", "全球 142 个官方直达国家（亚洲38 · 欧洲45 · 美洲23 · 非洲32 · 大洋洲4）"],
-        ["可选工时卡面额", "20 小时标准卡 · 50 小时进阶卡 · 100 小时集团共享池 · 10 小时后付费单次包 (+5%)"],
-        ["工时卡有效期", "自订单生效日起 12 个自然月（到期续购可将未使用余量平滑顺延 90 天）"],
+        ["可选工时规格", "20 小时标准包 · 50 小时进阶包 · 100 小时集团共享池 · 10 小时单次包 (+5%)"],
+        ["工时包有效期", "自订单生效日起 12 个自然月（到期续购可将未使用余量顺延 90 天）"],
         ["专业级别折算系数", "桌面/终端 EUC: 1.0× · 网络与Wi-Fi: 1.2× · 服务器与虚拟化: 1.35× · 网络安全加固: 1.5×"],
         ["最小计费核销粒度", "远程技术支持：0.5 小时起（超出按 0.5h 计）；现场工程师上门：2.0 小时起（超出按 0.5h 计）"],
         ["工作时段与非工作时段", "标准费率适用于当地周一至周五 09:00–18:00；夜间/周末/法定假日紧急割接按 1.5×–2.0× 倍率扣减工时"],
@@ -498,14 +480,14 @@
         ["结算与开票币种", "支持 19 种当地货币直接开具对公发票，或集团总部 USD / HKD / SGD / EUR 统一结算"]
       ],
       deliverables: [
-        "企业专属《博迅全球 142 国工时令牌账户激活函》与唯一集团调度编号",
-        "全球 7×24 紧急报障与现场派遣预约直通入口",
+        "企业专属《博迅全球 142 国工时服务账户确认函》与集团调度编号",
+        "全球 7×24 紧急报障与现场派遣预约入口",
         "每次现场/远程任务《工程师服务完工确认单 (Service Worksheet)》",
         "月度《全球各分支工时消耗与余额对账单》"
       ],
       extraFaqs: [
-        { q: "如果我在香港买了 50 小时工时卡，中途需要派工程师去德国慕尼黑或越南河内办公室现场处理断网，怎么扣工时？", a: "完全无需重新签合同！系统直接按官网公开 `PRICE_BOARD` 中德国（US$86/h）与香港基线费率的透明等值比例自动折算扣减小时数，一张卡即可通行全球 142 国。" },
-        { q: "现场工程师上门可以帮忙带网线、模块或做机柜理线吗？", a: "工程师上门标配便携测线仪、Console 调试线、电动工具与常规水晶头扎带；如需采购交换机、AP、跳线或大容量硬盘，可在商城同单选购由工程师带货上门安装。" }
+        { q: "如果我在香港买了 50 小时工时包，中途需要派工程师去德国慕尼黑或越南河内办公室现场处理断网，怎么扣工时？", a: "无需重新签署合同。系统按官网公开的德国（US$86/h）与香港基准费率比例自动折算扣减小时数，同一工时池可在全球 142 国通用。" },
+        { q: "现场工程师上门可以帮忙带网线、模块或做机柜理线吗？", a: "工程师上门标配便携测线仪、Console 调试线、电动工具与常规辅材；如需采购交换机、AP、跳线或硬盘，可在商城同单选购并安排上门安装。" }
       ]
     },
 
@@ -513,7 +495,7 @@
       archetype: "cloud_subscription",
       overview: [
         "Microsoft 365 是全球企业协同办公与零信任身份管理的数字底座。然而企业直接用信用卡在官网零散绑卡购买常遇到三大痛点：缺乏香港/新加坡本地商业账单或中国大陆 6% 增值税专用发票、员工离职与跨区主体许可证混乱、以及缺乏双语 CSP 工程师协助排查邮件退信与租户安全策略。",
-        "博迅作为微软授权云解决方案提供商（CSP），通过 FINOS 实时同步中国香港（HKD）、新加坡（SGD）及中国大陆（CNY 含 6% 专票，世纪互联或全球版合规路由）三大结算区公开目录价：不仅与官方透明对标、支持对公月结/年结开票，更支持将分散在信用卡或其他代理商的现有租户零停机平滑纳管。"
+        "博迅作为微软授权云解决方案提供商（CSP），提供中国香港（HKD）、新加坡（SGD）及中国大陆（CNY 含 6% 专票，世纪互联或全球版合规路由）三大结算区公开目录价：不仅与官方透明对标、支持对公月结/年结开票，更支持将分散在信用卡或其他代理商的现有租户零停机平滑纳管。"
       ],
       capabilities: [
         { title: "港 / 新 / 中三地主体合规分账与 6% 专票", desc: "支持集团按员工所属劳动合同主体分别开具香港 HKD Invoice、新加坡 SGD Tax Invoice 或中国大陆 6% 增值税专用发票。" },
@@ -538,7 +520,7 @@
       ],
       ruleOverrides: [
         { code: "MS-NCE", title: "微软全球 NCE 订阅承诺与 72 小时退改窗口", desc: "本目录展示价格为微软 NCE「年约承诺（Annual Commitment）」标准月折算单价：订单开通后 72 小时内可免费退订或减席；超过 72 小时后该年度周期内席位数锁定（可随时增席或原位升级更高版本，不可中途减席，到期续约前可自由减席）。如需随时可减席的 NCE 按月灵活计划，按微软全球政策加收 20% 溢价。" },
-        { code: "MS-CN", title: "中国大陆区（CNY 含 6% 专票）版本说明", desc: "切换至「中国大陆 (CNY 含6%专票)」时，价格直接同步 FINOS 大陆正规渠道含税人民币目录价，可用于一般纳税人进项抵扣；请注意大陆世纪互联运营版与全球版租户数据物理隔离，下单时博迅顾问将为您二次确认租户归属区。" }
+        { code: "MS-CN", title: "中国大陆区（CNY 含 6% 专票）版本说明", desc: "切换至「中国大陆 (CNY 含6%专票)」时，价格采用中国大陆含税人民币企业目录价，可用于一般纳税人进项抵扣；请注意大陆世纪互联运营版与全球版租户数据物理隔离，下单时博迅顾问将为您二次确认租户归属区。" }
       ],
       deliverables: [
         "Microsoft 365 官方商业授权席位（直接注入贵司 `*.onmicrosoft.com` 独立租户后台）",
@@ -553,13 +535,7 @@
     }
   };
 
-  /* ------------------------------------------------------------------------
-     3. SMART CATEGORY & PRODUCT SPEC GENERATOR FOR REMAINING 28 FAMILIES
-        (& ANY FUTURE 100,000+ FINOS INGESTED SKUs!)
-     Guarantees EVERY SINGLE ONE of the 33 products has rich, domain-accurate
-     overview paragraphs, 4 capability cards, 3 sizing scenarios, 10-12 spec rows,
-     standardized subscription/hardware/service rules, deliverables & 4 FAQs!
-     ------------------------------------------------------------------------ */
+  
   const CATEGORY_TEMPLATES = {
     "pc-office": {
       archetype: "commercial_hardware",
@@ -576,7 +552,7 @@
           ["接口与扩展性", isMini ? "双 DisplayPort/HDMI 多屏输出 · 千兆 RJ45 有线网口 · 多组高速 USB-A / USB-C" : "双 Thunderbolt 4 / USB4 全功能雷电口 · HDMI 外接投影 · 高速 Wi-Fi 6E / Wi-Fi 7"],
           ["跨国键盘与电源适配", `支持按交付国 (${cty.name.zh} ${cty.id}) 选配 US英文 / 繁体 / 日文JIS / 欧洲键盘及当地认证电源线`],
           ["原厂商用保修基准", "标配原厂商用保修（可在上方规格栏一键升级至 3年 NBD 次营业日上门或 5年全保修）"],
-          ["供货与调拨枢纽", `${cty.hub} 授权总代（Ingram Micro 等）全新未拆封直供，附完整 S/N 序列号验收单`]
+          ["供货与调拨枢纽", `${cty.hub} 官方授权渠道全新未拆封直供，附完整 S/N 序列号验收单`]
         ];
       },
       capabilities: [
@@ -597,7 +573,7 @@
         "如勾选装机服务包：含企业标准软件预装、BitLocker/FileVault 加密策略启用与工位签收单"
       ],
       faqs: [
-        { q: "为什么部分电脑型号显示「当日渠道锁价」而不是固定死的价格？", a: "联想、戴尔、惠普与苹果商用电脑在亚太及全球总代仓存在每日批次特价、大单阶梯折让以及内存/汇率实时波动。您只需将心仪型号与台数加入购物车提交，博迅商务会在 2 工作小时内向交付国当地授权总代锁定最新现货底盘并向您出具书面有效锁价单（通常锁价 7–14 天），往往比挂固定虚高零售价更实惠。" },
+        { q: "为什么部分电脑型号显示「当日渠道锁价」而不是固定死的价格？", a: "联想、戴尔、惠普与苹果商用电脑在亚太及全球本地仓存在每日批次特价、大单阶梯折让以及内存/汇率实时波动。您只需将心仪型号与台数加入购物车提交，博迅商务会在 2 工作小时内向交付国当地正规供应链锁定最新现货底盘并向您出具书面有效锁价单（通常锁价 7–14 天），往往比挂固定虚高零售价更实惠。" },
         { q: "我们可以总部在香港或新加坡统一付款，但要求把电脑分别寄到上海、东京和吉隆坡的员工手里吗？", a: "完全支持！博迅依托 8 大区域供货枢纽，在各交付国当地调拨合规电压与当地保修的行货，避免了总部买完再跨国邮寄产生的高额关税、锂电池清关扣货与异地无保修风险。" },
         { q: "旧电脑淘汰下来的硬盘数据怎么安全处理？", a: "您可同步搭配商城内的「ITAD 认证资产回收与销毁服务」，博迅当地工程师上门回收旧机并出具符合 NIST 800-88 / ISO 标准的序列号级数据擦除或物理消磁粉碎证书。" }
       ]
@@ -653,7 +629,7 @@
           ["带外远程管理 (OOBM)", isUps ? "支持 SNMP / NMC 网络管理卡联动服务器断电前自动优雅关机" : isParts ? "兼容 Dell PowerEdge / HPE ProLiant / Lenovo ThinkSystem 带外固件健康监控" : "内置 iDRAC9 Enterprise / HPE iLO Advanced 独立远程 KVM 与硬件故障预警"],
           ["推荐工作负载", isUps ? "保护核心防火墙、PoE 交换机、NAS 存储与虚拟化宿主机免受市电闪断损坏" : isParts ? "虚拟化集群内存扩容、数据库高 IOPS 读写加速与现场紧急坏盘备件替换" : "VMware ESXi / Hyper-V / Proxmox 虚拟化、本地 AD 域控、ERP 数据库与边缘文件服务器"],
           ["质保与紧急 SLA", "支持升级 3年 NBD 次营业日现场保修 或 5年 7×24×4h 关键业务现场换件 SLA"],
-          ["交付国市电与供货仓", `自动匹配 ${cty.name.zh} (${cty.id}) 机房 PDU 插座制式 · 由 ${cty.hub} 授权总代直供`]
+          ["交付国市电与供货仓", `自动匹配 ${cty.name.zh} (${cty.id}) 机房 PDU 插座制式 · 由 ${cty.hub} 官方授权渠道直供`]
         ];
       },
       capabilities: [
@@ -803,7 +779,7 @@
         ];
       },
       capabilities: [
-        { title: "填补公有云「责任共担模型」致命盲区", desc: "微软与谷歌只负责云机房硬件不坏，不负责员工误删、离职恶意清空或黑客勒索加密后的历史回滚——独立第三方每日自动备份是数据最后一道保险。" },
+        { title: "完善公有云「责任共担模型」数据保护", desc: "微软与谷歌只负责云机房硬件不坏，不负责员工误删、离职恶意清空或黑客勒索加密后的历史回滚——独立第三方每日自动备份是数据最后一道保险。" },
         { title: "单封邮件与单个文档级自助秒级找回", desc: "无需为了找回高管半年前误删的一份合同而回滚整个公司站点，支持关键词搜索一键原位无损恢复。" },
         { title: "跨租户并购拆分零停机平滑搬家", desc: "集团收购拆分、域名更换或从 Google/自建邮箱迁往 M365 时，后台增量同步历史邮件与云盘权限，周末无感完成切换。" },
         { title: "满足 3-2-1-1-0 黄金灾备审计硬指标", desc: "轻松实现本地+异地云端双副本与不可变防篡改锁定，从容通过金融、医药、制造业与上市公司 IT 内控审计。" }
@@ -936,22 +912,22 @@
     }
   };
 
-  /* Helper: Build complete standardized dossier for ANY product p and active variant v */
+  
   function getStandardDossier(product, activeVariant, countryObj) {
     const v = activeVariant || (product.variants && product.variants[0]) || { sku: "STD-SKU", label: product.title };
-    const cty = countryObj || { id: "HK", iso3: "HKG", currency: "HKD", hub: "HK-HUB", localBilling: true, usdHr: 75, s6: 120, name: { zh: "中国香港", "zh-tw": "中國香港", en: "Hong Kong", ja: "香港" } };
+    const cty = countryObj || { id: "HK", iso3: "HKG", currency: "HKD", hub: "HK", localBilling: true, usdHr: 75, s6: 120, name: { zh: "中国香港", "zh-tw": "中國香港", en: "Hong Kong", ja: "香港" } };
     const custom = PRODUCT_DOSSIERS[product.id] || null;
     const catTpl = CATEGORY_TEMPLATES[product.cat] || CATEGORY_TEMPLATES["cloud-suite"];
     const archKey = (custom && custom.archetype) || catTpl.archetype || "cloud_subscription";
     const arch = ARCHETYPES[archKey] || ARCHETYPES.cloud_subscription;
 
-    /* 1. Rich Product Narrative Paragraphs */
+    
     const overview = (custom && custom.overview) || [
-      `${product.title.zh} 是由 ${product.brand} 原厂出品、面向现代跨国企业与高成长团队打造的专业级商业解决方案（核心定位：${product.oneLiner.zh}）。相较于个人零售渠道或缺乏技术兜底的纯牌照倒卖，企业通过博迅（Brocent）全球官方商城直采，可一次性获得原厂正规商业授权/总代原封硬件溯源、透明阶梯集采价格与全球 142 国本地化交付协同。`,
-      `在当前所选交付国家/地区（${cty.name.zh} · ${cty.iso3}，由 ${cty.hub} 枢纽与本地服务网络支撑），本产品支持 ${cty.currency} 等 19 种结算货币合规对公账单/发票结算，并可在订单页直接连带勾选博迅工程师初始化部署、策略加固或长期托管代维服务，真正实现「软硬件采买 + 落地实施 + 全球售后」一张合同闭环。`
+      `${product.title.zh} 是由 ${product.brand} 原厂出品、面向跨国企业与成长型团队打造的专业级商业解决方案（${product.oneLiner.zh}）。企业通过博迅（Brocent）企业商城采购，可一站式获得原厂正版商业授权或全新正品硬件保障、公开阶梯价格与全球 142 国本地化交付支持。`,
+      `在当前所选交付国家/地区（${cty.name.zh}），本产品支持 ${cty.currency} 等 19 种结算货币对公结算与合规发票申请，并可按需选配博迅工程师初始化部署、安全策略加固或日常运维支持服务。`
     ];
 
-    /* 2. 4 Core Capability Cards (Merge product highlights with category deep capabilities) */
+    
     let capabilities = [];
     if (custom && custom.capabilities) {
       capabilities = custom.capabilities;
@@ -969,10 +945,10 @@
       }
     }
 
-    /* 3. 3 Sizing & Buyer Scenarios */
+    
     const scenarios = (custom && custom.scenarios) || catTpl.scenarios;
 
-    /* 4. Complete Structured Technical Specification Sheet (3 Standardized Groups!) */
+    
     const billingNature = product.billingKind === "onetime"
       ? "一次性固定项目 / 审计服务 (CapEx / OpEx 可选)"
       : (product.billingKind === "hardware" || product.billingKind === "hardware_rfq")
@@ -984,21 +960,21 @@
     const groupGeneral = [
       ["商品标准编码 (SPU ID)", product.id.toUpperCase()],
       ["当前选定原厂料号 (MPN)", v.sku],
-      ["品牌 / 服务商", `${product.brand} ${product.selfOperated ? "（博迅全球官方自营）" : "（FINOS / 官方授权商业渠道直供）"}`],
+      ["品牌 / 服务商", `${product.brand} ${product.selfOperated ? "（博迅全球官方自营）" : "（官方授权商业渠道）"}`],
       ["计费与财务核算属性", billingNature],
-      ["报价锁价有效期", product.rfqMode ? "提交后 2 工作小时出具当地总代实时书面锁价单（有效 7–14 天）" : `目录明码实价有效至 ${product.validUntil}（生成报价单即刻锁价）`]
+      ["报价锁价有效期", product.rfqMode ? "提交后 2 工作小时出具当地现货库实时书面锁价单（有效 7–14 天）" : `目录明码实价有效至 ${product.validUntil}（生成报价单即刻锁价）`]
     ];
 
     const groupTech = (custom && custom.specs) ? custom.specs : catTpl.specBuilder(product, v, cty);
 
     const groupFulfillment = [
       ["全球支持交付范围", "博迅官方覆盖 142 个国家与地区（亚洲38 · 欧洲45 · 美洲23 · 非洲32 · 大洋洲4）"],
-      ["当前所选交付国与调拨仓", `${cty.name.zh} (${cty.iso3}) — ${product.delivery === "cloud" ? "原厂云后台全球直发 (1–4h)" : product.delivery === "engineer" ? `博迅当地工程师直达 (L1 基线 US$${cty.usdHr}/h)` : `${cty.hub} 区域授权总代仓供货`}`],
+      ["当前所选交付国与调拨仓", `${cty.name.zh} (${cty.iso3}) — ${product.delivery === "cloud" ? "原厂云后台全球直发 (1–4h)" : product.delivery === "engineer" ? `博迅当地工程师直达 (L1 基线 US$${cty.usdHr}/h)` : `${cty.hub} 区域官方授权渠道仓供货`}`],
       ["支持对公结算货币", `当前选定 ${cty.currency}（全站支持 HKD / SGD / CNY含6%专票 / JPY / EUR / GBP / USD 等 19 种货币）`],
       ["连带实施与托管支持", product.addon ? `支持同单选配：${product.addon.label.zh}` : "支持搭配博迅全球 142 国工时令牌卡或按席位包月托管服务"]
     ];
 
-    /* 5. Standardized Commercial / Subscription / Warranty Rules (Product Overrides + Archetype 6 Rules) */
+    
     const combinedRules = [];
     if (custom && custom.ruleOverrides) {
       custom.ruleOverrides.forEach(r => {
@@ -1010,7 +986,7 @@
         });
       });
     }
-    /* Automatic MOQ / Volume Tier Rule Injection if product has volume tiers! */
+    
     if (v.tiers && v.tiers.length && !(custom && custom.ruleOverrides && custom.ruleOverrides.some(x => x.code.includes("起订")))) {
       const minQ = v.tiers[0].min;
       const ladderStr = v.tiers.map(t => `≥${t.min}单位: US$${t.usd.toFixed(2)}`).join(" → ");
@@ -1023,11 +999,11 @@
     }
     arch.rules.forEach(r => combinedRules.push(r));
 
-    /* 6. Deliverables & 4-Step Timeline */
+    
     const deliverables = (custom && custom.deliverables) || catTpl.deliverables;
     const timeline = arch.timeline;
 
-    /* 7. Comprehensive FAQs (Product primary FAQ + Product extra FAQs + Category FAQs = 4~5 rich Q&As!) */
+    
     const faqs = [];
     if (product.faq && product.faq.q) {
       faqs.push({ q: product.faq.q, a: product.faq.a });
@@ -1041,7 +1017,7 @@
       });
     }
 
-    /* Canonical Independent Product URL Path */
+    
     const canonicalSlug = `/pricing/products/${product.id}`;
     const canonicalSkuUrl = `https://www.brocent.com/pricing/products/${product.id}?sku=${encodeURIComponent(v.sku)}`;
 
@@ -1064,11 +1040,7 @@
     };
   }
 
-  /* ------------------------------------------------------------------------
-     4. SHARED CROSS-PAGE PERSISTENT STATE HELPER (localStorage Sync)
-     Keeps Cart, Country (142), Currency (19), Language (4) synced seamlessly
-     between pricing-marketplace-redesign.html and pricing-product-detail.html!
-     ------------------------------------------------------------------------ */
+  
   const STORAGE_KEY = "brocent_mall_v5_shared_state";
 
   function loadSharedState() {

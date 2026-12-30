@@ -101,11 +101,11 @@
     if (!items.length) return "";
 
     var labels = {
-      zh: { h: "最近浏览足迹", sub: "本机自动留存 90 天 · 离开网页再回来可随时接力选配", clear: "清除足迹" },
-      "zh-tw": { h: "最近瀏覽足跡", sub: "本機自動留存 90 天 · 離開網頁再回來可隨時接力選配", clear: "清除足跡" },
-      en: { h: "Recently Viewed", sub: "Saved locally for 90 days so you can pick up right where you left off", clear: "Clear history" },
-      ja: { h: "最近チェックした製品", sub: "ブラウザに90日間自動保存・中断した場所から再開可能", clear: "履歴を消去" }
-    }[lang] || { h: "Recently Viewed", sub: "", clear: "Clear" };
+      zh: { h: "最近浏览", clear: "清除记录" },
+      "zh-tw": { h: "最近瀏覽", clear: "清除記錄" },
+      en: { h: "Recently Viewed", clear: "Clear" },
+      ja: { h: "最近チェックした商品", clear: "履歴を消去" }
+    }[lang] || { h: "Recently Viewed", clear: "Clear" };
 
     var pdpBase = o.pdpBase || "./pricing-product-detail.html";
     var locText = function (v) {
@@ -124,7 +124,7 @@
             '<div class="text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] line-clamp-2 leading-snug">' + locText(it.title) + '</div>' +
           '</div>' +
           '<div class="pt-2 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between text-xs">' +
-            '<span class="font-semibold tabular-nums text-[#1d1d1f] dark:text-white">' + (it.priceDisplay || "Configure") + '</span>' +
+            '<span class="font-semibold tabular-nums text-[#1d1d1f] dark:text-white">' + (it.priceDisplay || "") + '</span>' +
             '<span class="text-[#0071e3] dark:text-[#2997ff] font-medium">›</span>' +
           '</div>' +
         '</a>'
@@ -133,11 +133,10 @@
 
     return (
       '<section class="space-y-3 pt-2 no-print" id="ads-recently-viewed-band">' +
-        '<div class="flex flex-wrap items-baseline justify-between gap-2">' +
-          '<div class="flex items-center gap-2 flex-wrap">' +
+        '<div class="flex items-center justify-between gap-2">' +
+          '<div class="flex items-center gap-2">' +
             '<span class="text-[#6e6e73] dark:text-[#a1a1a6]">' + ICONS.clock + '</span>' +
             '<h2 class="text-sm sm:text-base font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">' + labels.h + '</h2>' +
-            '<span class="text-xs text-[#6e6e73] dark:text-[#a1a1a6]">' + labels.sub + '</span>' +
           '</div>' +
           '<button type="button" onclick="window.BROCENT_V7.clearAndRefreshRecent()" class="text-xs text-[#6e6e73] hover:text-[#1d1d1f] dark:hover:text-white transition">' + labels.clear + '</button>' +
         '</div>' +

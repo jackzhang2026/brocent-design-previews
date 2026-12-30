@@ -1,12 +1,4 @@
-/* ==========================================================================
-   BROCENT ENTERPRISE IT STOREFRONT — VERIFIED CATALOG & PRICING DATA
-   Source of truth: BROCENT-WEBSITE master branch (2026-12 verified)
-   - PRICING_CARD (14 markets, valid through 2026-12-31)
-   - PRICE_BOARD (Token & Dispatch rates, updated 2026-11-08, FX 2026-11-06)
-   - PER_DEVICE Infra Ops (v5.2, min US$99/mo, valid through 2026-12-31)
-   - M365_AUDIT_BANDS + Promo YE26-M365AUDIT (-15% through 2026-12-31)
-   - M365_PLANS (updated 2026-12-07) & 3rd-Party Vendor Catalogs
-   ========================================================================== */
+
 
 window.BROCENT_STORE_DATA = {
   meta: {
@@ -295,7 +287,7 @@ window.BROCENT_STORE_DATA = {
       }
     },
 
-    /* === DEPARTMENT 2: SECURITY & CIS AUDITS === */
+    
     {
       id: "m365-cis-audit",
       sku: "BCS-SEC-M365",
@@ -411,7 +403,7 @@ window.BROCENT_STORE_DATA = {
       }
     },
 
-    /* === DEPARTMENT 3: NETWORK, SERVER & BACKUP OPS === */
+    
     {
       id: "net-server-ops",
       sku: "BCS-OPS-INFRA",
@@ -503,7 +495,7 @@ window.BROCENT_STORE_DATA = {
       }
     },
 
-    /* === DEPARTMENT 4: TURNKEY PROJECTS & ADVISORY === */
+    
     {
       id: "office-it-setup",
       sku: "BCS-PRJ-OFFC",
@@ -596,7 +588,7 @@ window.BROCENT_STORE_DATA = {
       }
     },
 
-    /* === DEPARTMENT 5: CLOUD SAAS & SECURITY LICENSES (38+ VENDORS) === */
+    
     {
       id: "lic-m365-biz-standard",
       sku: "LIC-MS-BSTD",
@@ -696,7 +688,7 @@ window.BROCENT_STORE_DATA = {
       }
     },
 
-    /* === DEPARTMENT 6: ENTERPRISE NETWORK & STORAGE HARDWARE === */
+    
     {
       id: "hw-fortinet-unifi",
       sku: "HW-NET-FWAP",
@@ -747,15 +739,15 @@ window.BROCENT_STORE_DATA = {
     }
   ],
 
-  /* === VENDOR & HARDWARE SUBPAGE CATALOGS (FOR SUBPAGE TEMPLATE 3 & 4) === */
+  
   vendorCatalogs: {
     m365: {
       brand: "Microsoft 365",
       route: "/pricing/microsoft-365",
       updated: "2026-12-07",
       tagline: {
-        zh: "香港分销建议未税价 · 新加坡未税价 · 中国大陆含 6% 增值税专票渠道价",
-        "zh-tw": "香港分銷建議未稅價 · 新加坡未稅價 · 中國內地含 6% 增值稅渠道價",
+        zh: "香港 HKD 未税价 · 新加坡 SGD 未税价 · 中国大陆 CNY 含 6% 专票价",
+        "zh-tw": "香港 HKD 未稅價 · 新加坡 SGD 未稅價 · 中國內地 CNY 含 6% 發票價",
         en: "HK distributor excl. tax · SG excl. tax · Mainland China incl. 6% VAT invoice",
         ja: "香港（税別）・シンガポール（税別）・中国本土（6%増値税発票込）公式チャネル価格"
       },
@@ -895,7 +887,7 @@ window.BROCENT_STORE_DATA = {
     }
   },
 
-  /* === 6 COMMERCIAL AISLES FOR /pricing/third-party-tools === */
+  
   aisles: [
     {
       id: "productivity-collaboration",
@@ -959,7 +951,7 @@ window.BROCENT_STORE_DATA = {
     }
   ],
 
-  /* === 72-ROUTE ARCHITECTURE MAPPING FOR DESIGN ITERATION REVIEW === */
+  
   architectureMap: [
     {
       template: "Hub · Storefront Home",

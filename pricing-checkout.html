@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>企业一屏式收银台 &amp; FINOS 履约交接中心 — 博迅全球企业商城 Brocent Global Store</title>
-  <meta name="description" content="博迅（Brocent）企业商城一屏式收银台：支持新客免注册极速下单与 FINOS 后台静默开户（Magic Link 免密激活）、老客邮箱验证码调取授信账期（Net 30）、Stripe/FPS/PayNow 在线即付或一键生成正式盖章锁价报价单。" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>订单结算与自助开票 — 博迅（Brocent）企业商城</title>
+  <meta name="description" content="博迅（Brocent）企业商城订单结算：支持免注册下单、本地或跨境签约主体选择、在线支付与对公汇款结算，以及付款后在线自助申请合规发票。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1426'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Inter,sans-serif' font-weight='800' font-size='18' fill='%23ffffff'%3EB%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -81,37 +81,37 @@
 <body class="overflow-x-hidden selection:bg-[#0071e3]/20">
 
   <div id="checkout-root" class="min-h-screen flex flex-col">
-    <!-- 1. APPLE/DELL ARCHITECTURAL GLOBAL RIBBON -->
+    <!-- 1. TOP UTILITY RIBBON -->
     <div class="bg-[#1d1d1f] text-[#d2d2d7] text-xs border-b border-white/10 no-print">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-2">
         <div class="flex items-center gap-3.5 min-w-0">
-          <a href="./pricing-marketplace-redesign.html" class="font-medium text-white hover:text-[#2997ff] transition truncate">← Brocent Store</a>
+          <a id="utl-back-store" href="./pricing-marketplace-redesign.html" class="font-medium text-white hover:text-[#2997ff] transition truncate">← 返回企业商城</a>
           <span class="hidden sm:inline text-white/20">|</span>
-          <span class="hidden sm:inline-block font-mono text-[11px] text-[#a1a1a6]">11 Legal Entities · T1–T6 Global Tax &amp; Settlement Engine</span>
+          <span id="utl-chk-sub" class="hidden sm:inline-block text-[11px] text-[#a1a1a6]">多币种对公结算 · 本地与跨境合规开票</span>
         </div>
 
         <div class="flex items-center gap-2 shrink-0">
           <button type="button" onclick="openCountryModal(true)" class="h-6 px-2.5 rounded-full bg-white/10 text-[11px] font-medium text-white inline-flex items-center gap-1.5 max-w-[145px] sm:max-w-none truncate">
-            <span id="hdr-country-short">Hong Kong (HK)</span>
+            <span id="hdr-country-short">中国香港 (HK)</span>
           </button>
 
           <label for="top-cur-sel" class="sr-only">Currency</label>
           <select id="top-cur-sel" onchange="changeCurrency(this.value)" class="h-6 px-2 rounded-md bg-white/10 text-white border border-white/15 font-mono text-[11px] font-medium focus:outline-none"></select>
 
-          <button type="button" onclick="openEntityModal(true)" class="h-6 px-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-mono text-[11px] font-medium inline-flex items-center gap-1 transition">
-            <span class="hidden sm:inline">11 Legal Entities &amp; Tax Rules</span><span class="sm:hidden">11 Entities</span>
-          </button>
-
-          <button type="button" onclick="openApiSpecModal(true)" class="hidden lg:inline-flex h-6 px-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-mono text-[11px] font-medium items-center gap-1 transition">
-            <span>FINOS API Contract</span>
-          </button>
+          <label for="top-lang-sel" class="sr-only">Language</label>
+          <select id="top-lang-sel" onchange="changeLang(this.value)" class="h-6 px-2 rounded-md bg-white/10 text-white border border-white/15 text-[11px] font-medium focus:outline-none">
+            <option value="zh" class="text-slate-900">简体中文</option>
+            <option value="zh-tw" class="text-slate-900">繁體中文</option>
+            <option value="en" class="text-slate-900">English</option>
+            <option value="ja" class="text-slate-900">日本語</option>
+          </select>
 
           <button type="button" id="theme-toggle-btn" onclick="toggleDarkTheme()" aria-label="Toggle Theme" class="w-6 h-6 rounded-md bg-white/10 border border-white/15 text-white/80 hover:text-white inline-flex items-center justify-center text-[11px]">◐</button>
         </div>
       </div>
     </div>
 
-    <!-- 2. APPLE FROSTED GLASS CHECKOUT HEADER -->
+    <!-- 2. STICKY CHECKOUT HEADER -->
     <header class="sticky top-0 z-40 ads-glass-nav no-print">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -119,37 +119,34 @@
             <span class="w-8 h-8 rounded-lg bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] font-bold text-sm inline-flex items-center justify-center">B</span>
             <div class="leading-none">
               <div class="flex items-center gap-1.5">
-                <span class="font-bold tracking-tight text-sm sm:text-[15px] text-[#1d1d1f] dark:text-white">Brocent</span>
-                <span class="text-xs font-medium text-[#6e6e73] dark:text-[#a1a1a6]">Enterprise Checkout</span>
+                <span class="font-bold tracking-tight text-sm sm:text-[15px] text-[#1d1d1f] dark:text-white">博迅 Brocent</span>
+                <span id="hdr-chk-badge" class="text-xs font-medium text-[#6e6e73] dark:text-[#a1a1a6]">订单结算</span>
               </div>
-              <div class="text-[10px] text-[#86868b] mt-0.5">Zero Pre-Registration · Auto-Saved Draft · Post-Payment E-Invoice</div>
+              <div id="hdr-chk-sub" class="text-[10px] text-[#86868b] mt-0.5">免注册下单 · 自动保存草稿 · 付款后自助开票</div>
             </div>
           </a>
         </div>
 
         <div class="flex items-center gap-3">
           <button type="button" onclick="shareCheckoutBag()" class="h-8 px-3.5 rounded-full border border-black/[0.1] dark:border-white/[0.14] hover:border-[#0071e3] bg-white dark:bg-[#161617] text-xs font-medium text-[#0071e3] dark:text-[#2997ff] inline-flex items-center gap-1.5 transition">
-            <span>复制跨设备 / 转交财务审批链接</span>
+            <span id="hdr-share-btn">复制分享链接</span>
           </button>
           <div id="checkout-stepper" class="hidden md:flex items-center gap-2 text-xs font-semibold"></div>
         </div>
       </div>
     </header>
 
-    <!-- 3. MAIN CHECKOUT / POST-ORDER FINOS HANDOVER STAGE -->
-    <main id="checkout-stage" class="flex-1 pb-24 sm:pb-14"></main>
+    <!-- 3. MAIN CHECKOUT / CONFIRMATION STAGE -->
+    <main id="checkout-stage" class="flex-1 brocent-page-safe-bottom"></main>
 
     <!-- 4. FOOTER -->
     <footer class="bg-white dark:bg-[#161617] border-t border-black/[0.08] dark:border-white/[0.1] mt-auto no-print">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-7 pb-24 sm:pb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#6e6e73]">
-        <div>
-          <strong class="text-[#1d1d1f] dark:text-white">Brocent 11 Legal Entities × T1–T6 Global Transaction &amp; Tax Engine (V7)</strong>
-          <span class="block sm:inline sm:ml-2">Local subsidiary deductible e-invoices, HK/SG/PL 0% offshore contracting, and post-payment self-service statutory invoicing.</span>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-7 pb-28 sm:pb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#6e6e73]">
+        <div id="ftr-chk-copy">
+          © 博迅（Brocent）企业商城 · 支持本地含税签约、跨境结算与付款后自助开票
         </div>
         <div class="flex items-center gap-2 shrink-0 flex-wrap">
-          <button type="button" onclick="openEntityModal(true)" class="px-3.5 py-1.5 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] text-[#1d1d1f] dark:text-white font-medium hover:bg-black/[0.08] transition">11 Legal Entities Registry</button>
-          <button type="button" onclick="openApiSpecModal(true)" class="px-3.5 py-1.5 rounded-full bg-[#f5f5f7] dark:bg-white/[0.08] text-[#1d1d1f] dark:text-white font-medium hover:bg-black/[0.08] transition">FINOS API Contract</button>
-          <a href="./pricing-marketplace-redesign.html" class="px-3.5 py-1.5 rounded-full border border-black/[0.1] dark:border-white/[0.14] text-[#1d1d1f] dark:text-white font-medium">Return to Store</a>
+          <a id="ftr-back-store" href="./pricing-marketplace-redesign.html" class="px-3.5 py-1.5 rounded-full border border-black/[0.1] dark:border-white/[0.14] text-[#1d1d1f] dark:text-white font-medium">← 返回商城首页</a>
         </div>
       </div>
     </footer>
@@ -157,24 +154,14 @@
 
   <!-- 5. 142-COUNTRY MODAL -->
   <div id="country-modal" role="dialog" aria-modal="true" aria-label="Select Delivery Country" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto no-print">
-    <div id="country-modal-inner" class="max-w-4xl mx-auto my-3 sm:my-6 bg-white dark:bg-[#161617] rounded-[22px] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl overflow-hidden"></div>
+    <div id="country-modal-inner" class="max-w-4xl mx-auto my-3 sm:my-6 bg-white dark:bg-[#161617] rounded-[22px] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl overflow-hidden brocent-safe-pb"></div>
   </div>
 
-  <!-- 6. BROCENT.COM <-> FINOS PRODUCTION API CONTRACT & RBAC SPEC MODAL -->
-  <div id="api-spec-modal" role="dialog" aria-modal="true" aria-label="Website to FINOS Integration Contract" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto no-print">
-    <div id="api-spec-modal-inner" class="max-w-5xl mx-auto my-3 sm:my-6 bg-white dark:bg-[#161617] rounded-[22px] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl overflow-hidden"></div>
-  </div>
-
-  <!-- 6B. BROCENT 11 LEGAL ENTITIES & T1-T6 GLOBAL TRANSACTION RULEBOOK MODAL -->
-  <div id="entity-modal" role="dialog" aria-modal="true" aria-label="Brocent 11 Legal Entities and Tax Rules" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto no-print">
-    <div id="entity-modal-inner" class="max-w-6xl mx-auto my-3 sm:my-6 bg-white dark:bg-[#161617] rounded-[22px] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl overflow-hidden"></div>
-  </div>
-
-  <!-- 7. MOBILE STICKY SUBMIT BAR -->
-  <div id="mobile-checkout-bar" class="sm:hidden fixed bottom-0 left-0 right-0 z-30 ads-glass-nav border-t border-black/[0.08] px-3 py-2 shadow-lg no-print"></div>
+  <!-- 6. MOBILE CORNER-SAFE FLOATING CAPSULE DOCK -->
+  <div id="mobile-checkout-bar" class="sm:hidden brocent-mobile-dock no-print"></div>
 
   <!-- Toast -->
-  <div id="toast-box" class="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-50 space-y-2 pointer-events-none no-print"></div>
+  <div id="toast-box" class="fixed brocent-toast-safe right-4 sm:right-6 z-50 space-y-2 pointer-events-none no-print"></div>
 
   <!-- Printable Formal Quote / Proforma Invoice Sheet -->
   <section id="print-quote-doc" class="hidden p-8 max-w-4xl mx-auto"></section>
@@ -200,6 +187,7 @@
         ? window.BROCENT_V7.hydrateSharedStateFromUrl()
         : null;
       const saved = hydratedFromUrl || (STD && STD.loadSharedState && STD.loadSharedState()) || {};
+
       const fallbackCart = [
         {
           uid: "seed-mit-hk-biz",
@@ -211,12 +199,12 @@
           unitUsd: 295 / 7.84,
           nativeCur: "HKD",
           nativeUnit: 295,
-          title: { zh: "企业 IT 全面托管外包 — Business 商业全包版 (中国香港)", "zh-tw": "企業 IT 全面託管外包 — Business 商業全包版", en: "Managed IT Support — Business (Hong Kong)", ja: "マネージドIT保守 — Business" },
+          title: { zh: "企业 IT 托管运维服务 — Business 标准版（中国香港）", "zh-tw": "企業 IT 託管運維服務 — Business 標準版（中國香港）", en: "Managed IT Support — Business (Hong Kong)", ja: "マネージドIT保守 — Business（香港）" },
           unitText: { zh: "席/月", "zh-tw": "席/月", en: "user/mo", ja: "席/月" }
         },
         {
           uid: "seed-bd-35",
-          sku: "FIN-BD-2479",
+          sku: "BD-GZ-BS",
           productId: "bitdefender-gravityzone",
           recurring: true,
           isRfq: false,
@@ -224,7 +212,7 @@
           unitUsd: 29.55 / 12,
           nativeCur: "USD",
           nativeUnit: 29.55 / 12,
-          title: { zh: "Bitdefender GravityZone Business Security (25–49席阶梯价)", "zh-tw": "Bitdefender GravityZone Business Security", en: "Bitdefender GravityZone Business Security", ja: "Bitdefender GravityZone Business Security" },
+          title: { zh: "Bitdefender GravityZone Business Security（25–49席）", "zh-tw": "Bitdefender GravityZone Business Security（25–49席）", en: "Bitdefender GravityZone Business Security (25–49 Seats)", ja: "Bitdefender GravityZone Business Security（25〜49席）" },
           unitText: { zh: "席/月(年付折算)", "zh-tw": "席/月(年付折算)", en: "user/mo (eq.)", ja: "席/月(換算)" }
         },
         {
@@ -237,44 +225,10 @@
           unitUsd: 841.50,
           nativeCur: "USD",
           nativeUnit: 841.50,
-          title: { zh: "Microsoft 365 CIS 安全基准深度审计 (11–25 用户 · 85折)", "zh-tw": "M365 CIS 保安基準深度審計", en: "M365 CIS Security Audit (11–25 Users)", ja: "M365 CISセキュリティ監査" },
+          title: { zh: "Microsoft 365 CIS 安全基准深度审计（11–25 用户）", "zh-tw": "Microsoft 365 CIS 保安基準深度審計（11–25 用戶）", en: "M365 CIS Security Audit (11–25 Users)", ja: "M365 CISセキュリティ監査（11〜25名）" },
           unitText: { zh: "次", "zh-tw": "次", en: "audit", ja: "回" }
         }
       ];
-
-      /* Simulated Returning FINOS Enterprise Profiles for OTP Recognition Demo */
-      const RETURNING_PROFILES = {
-        "procurement@apex-capital.hk": {
-          finosCustomerId: "FIN-CUS-00892",
-          companyName: "Apex Global Capital (HK) Limited",
-          contactName: "Vivian Chow (VP of Procurement & Finance)",
-          phone: "+852 3908 6612",
-          address: "Suite 2806, Two International Finance Centre, 8 Finance Street, Central, Hong Kong",
-          taxId: "BR-61920488-000",
-          m365Tenant: "apexcapital.onmicrosoft.com",
-          creditTerms: "Net 30 月结授信已激活",
-          creditLimitUsd: 35000,
-          accountManager: "Kelly Xue (Brocent HK Enterprise Desk)",
-          existingAssets: 42,
-          activeTickets: 1,
-          tokenBalanceHrs: 34.5
-        },
-        "it-admin@pacific-mfg.sg": {
-          finosCustomerId: "FIN-CUS-01407",
-          companyName: "Pacific Precision Manufacturing Pte. Ltd.",
-          contactName: " Marcus Tan (Regional IT & Procurement Lead)",
-          phone: "+65 6812 9400",
-          address: "10 Marina Boulevard, #19-01 Marina Bay Financial Centre, Singapore 018983",
-          taxId: "UEN 201938471K",
-          m365Tenant: "pacificmfg.onmicrosoft.com",
-          creditTerms: "Net 30 月结授信已激活",
-          creditLimitUsd: 50000,
-          accountManager: "Melvin Arthur (Brocent SG Enterprise Desk)",
-          existingAssets: 86,
-          activeTickets: 2,
-          tokenBalanceHrs: 68.0
-        }
-      };
 
       const draft = (window.BROCENT_V7 && window.BROCENT_V7.loadCheckoutDraft()) || {};
 
@@ -285,14 +239,13 @@
         currency: saved.currency || "HKD",
         step: "checkout",
         authMode: "new_guest",
-        otpEmail: "procurement@apex-capital.hk",
+        otpEmail: "",
         otpSent: false,
-        otpCode: "882910",
+        otpCode: "",
         verifiedProfile: null,
         contractPreference: saved.contractPreference || draft.contractPreference || "local_tax_invoice",
         needLocalTaxInvoice: false,
         hasValidEuVat: true,
-        activeScenarioKey: "",
         workEmail: draft.workEmail || saved.workEmail || "",
         companyName: draft.companyName || saved.companyName || "",
         contactName: draft.contactName || "",
@@ -304,23 +257,678 @@
         tenantDomain: draft.tenantDomain || "",
         payTrack: draft.payTrack || "formal_quote_wire",
         instantMethod: "card",
-        voucherInput: "",
-        voucherApplied: false,
         agreeTerms: true,
         formError: "",
         submittedOrder: null,
-        portalPreviewRole: "billing_buyer",
         einvoiceFormOpen: false,
         einvoiceIssued: false,
         einvoiceTaxIdInput: "",
-        einvoiceBranchInput: "00000 (Head Office)",
+        einvoiceBranchInput: "",
+        einvoiceTitleInput: "",
+        einvoiceKind: "",
+        einvoiceError: "",
+        einvoiceTicketRef: "",
+        einvoiceIssuedLabel: "",
+        remittanceRefInput: "",
+        remittanceReceiptRef: "",
         countryModalOpen: false,
         countrySearch: "",
         countryCont: "all",
-        apiSpecOpen: false,
-        entityModalOpen: false,
         cart: (Array.isArray(saved.cart) && saved.cart.length > 0) ? saved.cart : fallbackCart
       };
+
+      const rfqTextMap = {
+        zh: "按单报价",
+        "zh-tw": "按單報價",
+        en: "Quote on Request",
+        ja: "個別見積"
+      };
+
+      function getCopy() {
+        return {
+          zh: {
+            backStore: "← 返回企业商城",
+            utlSub: "多币种对公结算 · 本地与跨境合规开票",
+            hdrBadge: "订单结算",
+            hdrSub: "免注册下单 · 自动保存草稿 · 付款后自助开票",
+            shareBtn: "复制分享链接",
+            shareToast: "已复制结算清单链接，可在其他设备打开或转交同事确认",
+            ftrCopy: "© 博迅（Brocent）企业商城 · 支持本地含税签约、跨境结算与付款后自助开票",
+            ftrBack: "← 返回商城首页",
+            step1: "1. 选购商品",
+            step2: "2. 确认结算信息",
+            step3: "3. 付款与自助开票",
+            emptyTitle: "购物车暂无待结算商品",
+            emptyBtn: "前往商城选购商品 →",
+            b1Title: "采购企业与联系人信息",
+            modeGuest: "首次采购 / 免登录",
+            modeCredit: "签约客户账期验证",
+            otpPrompt: "输入已签约月结协议的企业邮箱，获取 6 位验证码以启用 Net 30 月结账期：",
+            sendOtp: "获取验证码",
+            resendOtp: "重新获取",
+            otpSentHint: "验证码已发送，请输入 6 位数字验证码：",
+            verifyOtpBtn: "验证企业账户 →",
+            verifiedLabel: "✓ 已启用 Net 30 月结账期",
+            accountMgr: "专属客户经理：",
+            switchAcct: "退出验证",
+            lblEmail: "企业工作邮箱",
+            hintEmail: "用于接收正式报价单、订单确认函与付款凭证",
+            lblCompany: "签约 / 开票企业全称",
+            phCompany: "例如：某某科技有限公司 / ABC Technology Ltd.",
+            hintCompany: "将作为报价单、商业账单及发票的买方抬头",
+            lblContact: "联系人姓名",
+            phContact: "如：张经理 / Alex Wong",
+            lblPhone: "联系电话",
+            phPhone: "+852 / +65 / +86 联系电话",
+            lblDelivCountry: "商品交付与服务地区",
+            switchShort: "切换 ›",
+            lblPo: "内部采购单号 PO#（选填）",
+            phPo: "选填：内部采购单号（税号可在付款后开票时填写）",
+            autoSaved: "填写内容已在本机自动保存",
+            shareInline: "需转交同事或财务付款？复制分享链接 ›",
+            b2Title: "交付与开通配置",
+            cloudTitle: "云订阅与软件授权开通方式（1–4 工作小时开通）",
+            tenantExisting: "开通至现有企业租户 / 账户",
+            tenantNew: "免费新建独立企业租户",
+            phTenant: "选填现有租户域名（如 company.com 或 company.onmicrosoft.com）",
+            newTenantHint: "✓ 博迅技术团队将按贵司邮箱域名协助初始化独立官方租户，并将最高管理员权限完整移交贵司。",
+            hwTitle: "硬件收货地址",
+            hwLocalFit: "适配当地电源制式与原厂保修",
+            phAddress: "请输入详细办公或机房收货地址",
+            esignTitle: "电子服务协议签署",
+            esignDesc: "订单包含托管运维或安全审计服务；提交订单后系统将发送标准服务协议或保密协议（NDA）电子签署链接，不影响当前下单锁价。",
+            stdTermsNote: "✓ 当前商品适用标准企业采购与原厂保修条款，订单确认后即可安排开通与出库。",
+            b3Title: "签约主体与开票方式",
+            lblBuyerCountry: "买方付款企业所在国家/地区",
+            lblActualDeliv: "实际交付国家/地区",
+            modeLocalTitle: "本地主体含税签约",
+            modeLocalBadge: "支持本地税票",
+            modeNoLocalBadge: "暂无本地主体",
+            modeLocalDesc: (name) => `由 ${name} 签约收款，付款完成后可按当地税制在线自助申请正规税务发票。`,
+            modeNoLocalDesc: (ctyName) => `${ctyName} 暂由博迅区域结算主体提供跨境签约与商业发票结算。`,
+            modeOffshoreTitle: "跨境主体免税签约",
+            modeOffshoreBadge: "0% 跨境税率",
+            modeOffshoreDesc: "由博迅香港、新加坡或欧洲主体跨境签约结算，符合跨境零税率条件时免收当地增值税/GST（开具跨境商业发票 Commercial Invoice）。",
+            needLocalInvChk: (invName) => `付款后需申请【${invName}】用于本地税务抵扣`,
+            euVatChk: "持有有效欧盟 VIES VAT 税号（适用欧盟跨境 0% 反向征收）",
+            contractEntityLbl: "当前匹配签约与收款主体",
+            regAddrLbl: "注册地址：",
+            invPolicyNote: (invName) => `开票说明：下单时无需强制填写税号，付款完成后可在线提交开票资料自助申请【${invName}】。`,
+            taxNoticeTitle: "跨境税务与成本提示：",
+            switchLocalHwBtn: (name) => `切换为【${name}】本地含税签约 →`,
+            b4Title: "付款与结算方式",
+            payeeLbl: "收款主体：",
+            trQuoteBadge: "对公常用",
+            trQuoteTitle: "生成正式报价单 / 对公汇款",
+            trQuoteDesc: "立即生成含收款账户与 14 天有效期的正式报价单，便于内部审批或银行公对公转账。",
+            trOnlineBadge: "即时开通",
+            trOnlineTitle: "在线支付",
+            trOnlineRfqLock: "清单含按单报价商品，请先生成正式报价单确认单价后再支付。",
+            trOnlineCnDesc: "支持支付宝、微信支付及企业网银在线付款。",
+            trOnlineGlobalDesc: "支持企业信用卡（Visa / Mastercard / Amex）及本地快捷支付（FPS / PayNow / SEPA 等）。",
+            trNet30BadgeOk: "已启用",
+            trNet30BadgeReq: "签约客户",
+            trNet30Title: "Net 30 月结账期",
+            trNet30DescOk: (amt) => `可用授信额度 US$${amt}，提交后直接安排交付并计入月度账单。`,
+            trNet30DescReq: "已签约月结协议的企业客户，完成上方邮箱验证码核验后即可使用。",
+            quoteInfoTitle: "✓ 正式报价单与对公汇款说明：",
+            quoteInfo1: (name, reg) => `签约与收款主体：${name}（${reg}）`,
+            quoteInfo2: (bank) => `对公收款账户：${bank}`,
+            quoteInfo3: (inv) => `款项到账后可在线自助填写开票信息申请 ${inv}。`,
+            onlineRedirectNote: "✓ 提交订单后将跳转至加密安全支付页面完成付款；付款完成后可按需自助申请发票。",
+            net30OkTitle: (name) => `✓ 已验证 ${name} 月结授信账户`,
+            net30OkDesc: "订单金额将计入贵司月度账单（Net 30），提交后即刻安排授权开通与交付。",
+            net30ReqTitle: "请先完成签约客户邮箱验证",
+            net30ReqDesc: "请在上方「采购企业与联系人信息」中切换至「签约客户账期验证」获取验证码；首次采购建议选择「生成正式报价单 / 对公汇款」或「在线支付」。",
+            agreeText: (name) => `我已核对采购清单，确认由 ${name} 作为本次订单的签约与收款主体，并同意按照商城商业供应条款执行结算与售后服务。`,
+            btnSubmitRfq: "提交询价并生成正式报价单 →",
+            btnSubmitOnline: (amt) => `确认订单并前往在线支付（${amt}） →`,
+            btnSubmitNet30: (amt) => `使用 Net 30 月结账期提交订单（${amt}） →`,
+            btnSubmitQuote: "锁定价格并生成正式报价单 →",
+            mobBtnOnline: "前往支付",
+            mobBtnNet30: "月结下单",
+            mobBtnQuote: "生成报价单",
+            bagTitle: "商品与费用明细",
+            continueShop: "+ 继续选购",
+            typeHw: "硬件设备",
+            typeSub: "软件与订阅",
+            typeSvc: "技术服务",
+            shareCardTitle: "跨设备查看或转交财务付款",
+            shareCardSub: "免登录打开链接即可同步当前清单与金额",
+            netSubLbl: "商品小计（不含税）",
+            hwUpliftLbl: (pct) => `跨境本地采购税费补差 (+${pct}%)`,
+            taxLbl: "预计税费",
+            taxZero: "0% 免税 / 零税率",
+            entityShortLbl: "签约主体",
+            totalPayLbl: "应付总额",
+            totalQuoteLbl: "报价单总额",
+            errEmail: "请填写有效的企业工作邮箱。",
+            errCompany: "请填写签约或开票企业全称。",
+            errNet30: "使用 Net 30 月结账期前，请先完成签约客户邮箱验证码核验，或改选其他结算方式。",
+            errTerms: "请先勾选确认订单签约主体与供应条款。",
+            /* Stage B: Order Confirmation & Self-Service E-Invoice */
+            confBadgePaid: "✓ 订单已确认 · 正在安排交付",
+            confBadgeNet30: "✓ 月结订单已确认 · 正在安排交付",
+            confBadgeQuote: "✓ 价格已锁定 · 正式报价单已生成",
+            refLbl: "单号：",
+            confTitle: (comp) => `${comp} — 订单已提交`,
+            confSub: (email) => `正式报价单 / 订单确认函已发送至 ${email}。您可随时在下方完成在线支付、登记银行汇款凭证，或在付款完成后自助申请发票。`,
+            btnPrintPdf: "打印 / 导出 PDF 报价单",
+            btnBackEdit: "← 返回修改订单信息",
+            sumRegion: "交付国家/地区",
+            sumEntity: "签约主体",
+            sumRec: "周期订阅小计",
+            sumTotalPaid: "已确认总额",
+            sumTotalQuote: "报价单总额（14天有效）",
+            cardPayTitle: "付款与汇款凭证登记",
+            statusPaid: "已付款 / 履约中",
+            statusQuote: "待付款（14天锁价有效）",
+            bankAcctLbl: "收款账户：",
+            paidNote: (ref) => `付款记录已确认（凭证号：${ref}），技术与供应链团队已开始安排交付。`,
+            unpaidNote: "您可点击下方按钮前往在线支付，或在对公转账完成后填写银行汇款流水号以便财务快速核销。",
+            phRemit: "填写银行转账流水号 / 汇款参考号",
+            btnRemit: "提交汇款凭证",
+            btnDownloadPdf: "下载 PDF 报价单",
+            btnPayNow: "前往在线支付 →",
+            cardInvTitle: "付款后自助申请发票",
+            invEntityLbl: "开票主体：",
+            invOffshoreNote: "当前订单为跨境免税签约，支持开具正式跨境商业发票（Commercial Invoice）。",
+            invLocalNote: (invName) => `为确保企业开票抬头与税号准确，付款完成后可在此核对资料并申请【${invName}】。`,
+            invSubmittedMsg: (ref, label, tax) => `✓ 开票申请已提交（申请单号：${ref} · 发票类型：${label} · 税号：${tax}），电子发票开具后将发送至您的收票邮箱。`,
+            btnCloseInv: "收起开票表单",
+            btnOpenInv: "填写开票信息 / 申请发票",
+            invFormTitle: (name) => `自助申请发票 — ${name}`,
+            invTypeLbl: "发票类型 *",
+            invBuyerLbl: "发票抬头（企业全称） *",
+            invTaxIdLbl: "纳税人识别号 / 企业注册号 *",
+            invBankOrEmailLbl: "开户行及账号（专票必填）或收票邮箱",
+            btnCancel: "取消",
+            btnSubmitInv: "提交开票申请 →",
+            ctyModalTitle: "选择商品交付与服务国家 / 地区（142 国）",
+            ctySearchPh: "搜索国家/地区名称、ISO 代码或币种..."
+          },
+          "zh-tw": {
+            backStore: "← 返回企業商城",
+            utlSub: "多幣種對公結算 · 本地與跨境合規開票",
+            hdrBadge: "訂單結算",
+            hdrSub: "免註冊下單 · 自動儲存草稿 · 付款後自助開票",
+            shareBtn: "複製分享連結",
+            shareToast: "已複製結算清單連結，可在其他裝置開啟或轉交同事確認",
+            ftrCopy: "© 博迅（Brocent）企業商城 · 支援本地含稅簽約、跨境結算與付款後自助開票",
+            ftrBack: "← 返回商城首頁",
+            step1: "1. 選購商品",
+            step2: "2. 確認結算資訊",
+            step3: "3. 付款與自助開票",
+            emptyTitle: "購物車暫無待結算商品",
+            emptyBtn: "前往商城選購商品 →",
+            b1Title: "採購企業與聯絡人資訊",
+            modeGuest: "首次採購 / 免登入",
+            modeCredit: "簽約客戶賬期驗證",
+            otpPrompt: "輸入已簽約月結協議的企業電郵，獲取 6 位驗證碼以啟用 Net 30 月結賬期：",
+            sendOtp: "獲取驗證碼",
+            resendOtp: "重新獲取",
+            otpSentHint: "驗證碼已發送，請輸入 6 位數字驗證碼：",
+            verifyOtpBtn: "驗證企業賬戶 →",
+            verifiedLabel: "✓ 已啟用 Net 30 月結賬期",
+            accountMgr: "專屬客戶經理：",
+            switchAcct: "退出驗證",
+            lblEmail: "企業工作電郵",
+            hintEmail: "用於接收正式報價單、訂單確認函與付款憑證",
+            lblCompany: "簽約 / 開票企業全稱",
+            phCompany: "例如：某某科技有限公司 / ABC Technology Ltd.",
+            hintCompany: "將作為報價單、商業賬單及發票的買方抬頭",
+            lblContact: "聯絡人姓名",
+            phContact: "如：陳經理 / Alex Wong",
+            lblPhone: "聯絡電話",
+            phPhone: "+852 / +65 / +886 聯絡電話",
+            lblDelivCountry: "商品交付與服務地區",
+            switchShort: "切換 ›",
+            lblPo: "內部採購單號 PO#（選填）",
+            phPo: "選填：內部採購單號（統編/稅號可在付款後開票時填寫）",
+            autoSaved: "填寫內容已在本機自動儲存",
+            shareInline: "需轉交同事或財務付款？複製分享連結 ›",
+            b2Title: "交付與開通配置",
+            cloudTitle: "雲訂閱與軟件授權開通方式（1–4 工作小時開通）",
+            tenantExisting: "開通至現有企業租戶 / 賬戶",
+            tenantNew: "免費新建獨立企業租戶",
+            phTenant: "選填現有租戶網域（如 company.com 或 company.onmicrosoft.com）",
+            newTenantHint: "✓ 博迅技術團隊將按貴司電郵網域協助初始化獨立官方租戶，並將最高管理員權限完整移交貴司。",
+            hwTitle: "硬件收貨地址",
+            hwLocalFit: "適配當地電源制式與原廠保養",
+            phAddress: "請輸入詳細辦公或機房收貨地址",
+            esignTitle: "電子服務協議簽署",
+            esignDesc: "訂單包含託管運維或保安審計服務；提交訂單後系統將發送標準服務協議或保密協議（NDA）電子簽署連結。",
+            stdTermsNote: "✓ 當前商品適用標準企業採購與原廠保養條款，訂單確認後即可安排開通與出庫。",
+            b3Title: "簽約主體與開票方式",
+            lblBuyerCountry: "買方付款企業所在國家/地區",
+            lblActualDeliv: "實際交付國家/地區",
+            modeLocalTitle: "本地主體含稅簽約",
+            modeLocalBadge: "支援本地稅票",
+            modeNoLocalBadge: "暫無本地主體",
+            modeLocalDesc: (name) => `由 ${name} 簽約收款，付款完成後可按當地稅制線上自助申請正規稅務發票。`,
+            modeNoLocalDesc: (ctyName) => `${ctyName} 暫由博迅區域結算主體提供跨境簽約與商業發票結算。`,
+            modeOffshoreTitle: "跨境主體免稅簽約",
+            modeOffshoreBadge: "0% 跨境稅率",
+            modeOffshoreDesc: "由博迅香港、新加坡或歐洲主體跨境簽約結算，符合跨境零稅率條件時免收當地增值稅/GST（開具 Commercial Invoice）。",
+            needLocalInvChk: (invName) => `付款後需申請【${invName}】用於本地稅務抵扣`,
+            euVatChk: "持有有效歐盟 VIES VAT 稅號（適用歐盟跨境 0% 反向徵收）",
+            contractEntityLbl: "當前匹配簽約與收款主體",
+            regAddrLbl: "註冊地址：",
+            invPolicyNote: (invName) => `開票說明：下單時無需強制填寫稅號，付款完成後可線上提交開票資料自助申請【${invName}】。`,
+            taxNoticeTitle: "跨境稅務與成本提示：",
+            switchLocalHwBtn: (name) => `切換為【${name}】本地含稅簽約 →`,
+            b4Title: "付款與結算方式",
+            payeeLbl: "收款主體：",
+            trQuoteBadge: "對公常用",
+            trQuoteTitle: "生成正式報價單 / 對公匯款",
+            trQuoteDesc: "立即生成含收款賬戶與 14 天有效期的正式報價單，便於內部審批或銀行對公轉賬。",
+            trOnlineBadge: "即時開通",
+            trOnlineTitle: "線上支付",
+            trOnlineRfqLock: "清單含按單報價商品，請先生成正式報價單確認單價後再支付。",
+            trOnlineCnDesc: "支援支付寶、微信支付及企業網銀線上付款。",
+            trOnlineGlobalDesc: "支援企業信用卡（Visa / Mastercard / Amex）及本地快捷支付（FPS / PayNow / SEPA 等）。",
+            trNet30BadgeOk: "已啟用",
+            trNet30BadgeReq: "簽約客戶",
+            trNet30Title: "Net 30 月結賬期",
+            trNet30DescOk: (amt) => `可用授信額度 US$${amt}，提交後直接安排交付並計入月度賬單。`,
+            trNet30DescReq: "已簽約月結協議的企業客戶，完成上方電郵驗證碼核驗後即可使用。",
+            quoteInfoTitle: "✓ 正式報價單與對公匯款說明：",
+            quoteInfo1: (name, reg) => `簽約與收款主體：${name}（${reg}）`,
+            quoteInfo2: (bank) => `對公收款賬戶：${bank}`,
+            quoteInfo3: (inv) => `款項到賬後可線上自助填寫開票資訊申請 ${inv}。`,
+            onlineRedirectNote: "✓ 提交訂單後將跳轉至加密安全支付頁面完成付款；付款完成後可按需自助申請發票。",
+            net30OkTitle: (name) => `✓ 已驗證 ${name} 月結授信賬戶`,
+            net30OkDesc: "訂單金額將計入貴司月度賬單（Net 30），提交後即刻安排授權開通與交付。",
+            net30ReqTitle: "請先完成簽約客戶電郵驗證",
+            net30ReqDesc: "請在上方切換至「簽約客戶賬期驗證」獲取驗證碼；首次採購建議選擇「生成正式報價單 / 對公匯款」或「線上支付」。",
+            agreeText: (name) => `我已核對採購清單，確認由 ${name} 作為本次訂單的簽約與收款主體，並同意按照商城商業供應條款執行結算與售後服務。`,
+            btnSubmitRfq: "提交詢價並生成正式報價單 →",
+            btnSubmitOnline: (amt) => `確認訂單並前往線上支付（${amt}） →`,
+            btnSubmitNet30: (amt) => `使用 Net 30 月結賬期提交訂單（${amt}） →`,
+            btnSubmitQuote: "鎖定價格並生成正式報價單 →",
+            mobBtnOnline: "前往支付",
+            mobBtnNet30: "月結下單",
+            mobBtnQuote: "生成報價單",
+            bagTitle: "商品與費用明細",
+            continueShop: "+ 繼續選購",
+            typeHw: "硬件設備",
+            typeSub: "軟件與訂閱",
+            typeSvc: "技術服務",
+            shareCardTitle: "跨裝置查看或轉交財務付款",
+            shareCardSub: "免登入開啟連結即可同步當前清單與金額",
+            netSubLbl: "商品小計（不含稅）",
+            hwUpliftLbl: (pct) => `跨境本地採購稅費補差 (+${pct}%)`,
+            taxLbl: "預計稅費",
+            taxZero: "0% 免稅 / 零稅率",
+            entityShortLbl: "簽約主體",
+            totalPayLbl: "應付總額",
+            totalQuoteLbl: "報價單總額",
+            errEmail: "請填寫有效的企業工作電郵。",
+            errCompany: "請填寫簽約或開票企業全稱。",
+            errNet30: "使用 Net 30 月結賬期前，請先完成簽約客戶電郵驗證碼核驗，或改選其他結算方式。",
+            errTerms: "請先勾選確認訂單簽約主體與供應條款。",
+            confBadgePaid: "✓ 訂單已確認 · 正在安排交付",
+            confBadgeNet30: "✓ 月結訂單已確認 · 正在安排交付",
+            confBadgeQuote: "✓ 價格已鎖定 · 正式報價單已生成",
+            refLbl: "單號：",
+            confTitle: (comp) => `${comp} — 訂單已提交`,
+            confSub: (email) => `正式報價單 / 訂單確認函已發送至 ${email}。您可隨時在下方完成線上支付、登記銀行匯款憑證，或在付款完成後自助申請發票。`,
+            btnPrintPdf: "列印 / 匯出 PDF 報價單",
+            btnBackEdit: "← 返回修改訂單資訊",
+            sumRegion: "交付國家/地區",
+            sumEntity: "簽約主體",
+            sumRec: "週期訂閱小計",
+            sumTotalPaid: "已確認總額",
+            sumTotalQuote: "報價單總額（14天有效）",
+            cardPayTitle: "付款與匯款憑證登記",
+            statusPaid: "已付款 / 履約中",
+            statusQuote: "待付款（14天鎖價有效）",
+            bankAcctLbl: "收款賬戶：",
+            paidNote: (ref) => `付款記錄已確認（憑證號：${ref}），技術與供應鏈團隊已開始安排交付。`,
+            unpaidNote: "您可點擊下方按鈕前往線上支付，或在對公轉賬完成後填寫銀行匯款流水號以便財務核銷。",
+            phRemit: "填寫銀行轉賬流水號 / 匯款參考號",
+            btnRemit: "提交匯款憑證",
+            btnDownloadPdf: "下載 PDF 報價單",
+            btnPayNow: "前往線上支付 →",
+            cardInvTitle: "付款後自助申請發票",
+            invEntityLbl: "開票主體：",
+            invOffshoreNote: "當前訂單為跨境免稅簽約，支援開具正式跨境商業發票（Commercial Invoice）。",
+            invLocalNote: (invName) => `為確保企業開票抬頭與統編/稅號準確，付款完成後可在此核對資料並申請【${invName}】。`,
+            invSubmittedMsg: (ref, label, tax) => `✓ 開票申請已提交（申請單號：${ref} · 發票類型：${label} · 稅號：${tax}），電子發票開具後將發送至您的收票電郵。`,
+            btnCloseInv: "收起開票表單",
+            btnOpenInv: "填寫開票資訊 / 申請發票",
+            invFormTitle: (name) => `自助申請發票 — ${name}`,
+            invTypeLbl: "發票類型 *",
+            invBuyerLbl: "發票抬頭（企業全稱） *",
+            invTaxIdLbl: "統一編號 / 納稅識別號 *",
+            invBankOrEmailLbl: "開戶行及賬號或收票電郵",
+            btnCancel: "取消",
+            btnSubmitInv: "提交開票申請 →",
+            ctyModalTitle: "選擇商品交付與服務國家 / 地區（142 國）",
+            ctySearchPh: "搜尋國家/地區名稱、ISO 代碼或幣種..."
+          },
+          en: {
+            backStore: "← Brocent Store",
+            utlSub: "Multi-Currency Corporate Billing · Local & Cross-Border Invoicing",
+            hdrBadge: "Checkout",
+            hdrSub: "No Pre-Registration · Auto-Saved Draft · Post-Payment Tax Invoice",
+            shareBtn: "Copy Share Link",
+            shareToast: "Shareable checkout link copied to clipboard.",
+            ftrCopy: "© Brocent Enterprise Store · Local Tax Contracting, Cross-Border Settlement & Self-Service Invoicing",
+            ftrBack: "← Back to Store",
+            step1: "1. Select Items",
+            step2: "2. Billing & Contracting",
+            step3: "3. Payment & Invoice",
+            emptyTitle: "Your cart is currently empty",
+            emptyBtn: "Browse Store →",
+            b1Title: "Company & Contact Details",
+            modeGuest: "Guest Checkout",
+            modeCredit: "Account Net 30 Verification",
+            otpPrompt: "Enter your registered corporate email to verify Net 30 credit terms via a 6-digit code:",
+            sendOtp: "Send Code",
+            resendOtp: "Resend Code",
+            otpSentHint: "Enter the 6-digit verification code sent to your email:",
+            verifyOtpBtn: "Verify Account →",
+            verifiedLabel: "✓ Net 30 Credit Terms Active",
+            accountMgr: "Account Manager: ",
+            switchAcct: "Sign Out",
+            lblEmail: "Work Email",
+            hintEmail: "Receives official quote, order confirmation, and payment receipt",
+            lblCompany: "Legal Company Name",
+            phCompany: "e.g., ABC Technology Limited",
+            hintCompany: "Used as buyer name on official quotes, invoices, and agreements",
+            lblContact: "Contact Name",
+            phContact: "e.g., Alex Wong",
+            lblPhone: "Phone Number",
+            phPhone: "+852 / +65 / +1 phone number",
+            lblDelivCountry: "Delivery Country / Region",
+            switchShort: "Change ›",
+            lblPo: "Internal PO Number (Optional)",
+            phPo: "Optional: Internal PO# (Tax ID can be submitted after payment)",
+            autoSaved: "Draft saved automatically on this device",
+            shareInline: "Forwarding to Finance for payment? Copy share link ›",
+            b2Title: "Delivery & Provisioning",
+            cloudTitle: "Cloud Subscription & License Provisioning (1–4 Business Hours)",
+            tenantExisting: "Provision to Existing Corporate Tenant",
+            tenantNew: "Create New Official Tenant",
+            phTenant: "Optional: Existing tenant domain (e.g., company.com)",
+            newTenantHint: "✓ Our cloud specialists will initialize a clean official tenant under your domain and transfer full Global Admin ownership.",
+            hwTitle: "Hardware Shipping Address",
+            hwLocalFit: "Matched to local power plug & warranty",
+            phAddress: "Enter street, building, floor, and city for hardware delivery",
+            esignTitle: "Digital Service Agreement",
+            esignDesc: "Your cart includes managed IT or security audit services. An e-signature link for the standard service or NDA agreement will be emailed upon submission.",
+            stdTermsNote: "✓ Covered by standard commercial purchase and manufacturer warranty terms.",
+            b3Title: "Contracting Entity & Invoicing",
+            lblBuyerCountry: "Buyer Billing Country / Region",
+            lblActualDeliv: "Delivery Country / Region",
+            modeLocalTitle: "Local Entity Contracting",
+            modeLocalBadge: "Local Tax Invoice",
+            modeNoLocalBadge: "Regional Hub Only",
+            modeLocalDesc: (name) => `Contract and settle locally with ${name}; request statutory local tax invoices online after payment.`,
+            modeNoLocalDesc: (ctyName) => `Orders for ${ctyName} are contracted via Brocent's regional settlement entity with a Commercial Invoice.`,
+            modeOffshoreTitle: "Cross-Border Contracting",
+            modeOffshoreBadge: "0% Export / Reverse Charge",
+            modeOffshoreDesc: "Contract cross-border with Brocent Hong Kong, Singapore, or Europe at 0% VAT/GST where eligible (Commercial Invoice issued).",
+            needLocalInvChk: (invName) => `We require a local deductible [${invName}] after payment`,
+            euVatChk: "We hold a valid EU VIES VAT ID (0% Intra-EU Reverse Charge)",
+            contractEntityLbl: "Contracting & Receiving Entity",
+            regAddrLbl: "Registered Address: ",
+            invPolicyNote: (invName) => `Invoicing: Tax ID is not required before payment. Request [${invName}] online anytime after payment.`,
+            taxNoticeTitle: "Cross-Border Tax Notice:",
+            switchLocalHwBtn: (name) => `Switch to local contracting with [${name}] →`,
+            b4Title: "Payment Method",
+            payeeLbl: "Payee: ",
+            trQuoteBadge: "Corporate Wire",
+            trQuoteTitle: "Official Quote / Bank Transfer",
+            trQuoteDesc: "Generate a 14-day price-locked official quote with corporate bank details for PO approval or wire transfer.",
+            trOnlineBadge: "Instant",
+            trOnlineTitle: "Pay Online",
+            trOnlineRfqLock: "Cart includes quote-on-request items. Generate an official quote first to confirm unit pricing.",
+            trOnlineCnDesc: "Alipay, WeChat Pay, and Corporate Online Banking.",
+            trOnlineGlobalDesc: "Corporate Cards (Visa / Mastercard / Amex) and local rails (FPS / PayNow / SEPA / ACH).",
+            trNet30BadgeOk: "Active",
+            trNet30BadgeReq: "Contracted",
+            trNet30Title: "Net 30 Credit Terms",
+            trNet30DescOk: (amt) => `Available credit US$${amt}. Immediate fulfillment billed to your monthly statement.`,
+            trNet30DescReq: "Verify your contracted corporate email above to place orders on Net 30 terms.",
+            quoteInfoTitle: "✓ Official Quote & Bank Wire Details:",
+            quoteInfo1: (name, reg) => `Contracting Entity: ${name} (${reg})`,
+            quoteInfo2: (bank) => `Receiving Bank Account: ${bank}`,
+            quoteInfo3: (inv) => `Request ${inv} online once payment is settled.`,
+            onlineRedirectNote: "✓ You will be directed to an encrypted payment session upon confirmation; tax invoices can be requested after payment.",
+            net30OkTitle: (name) => `✓ Net 30 Credit Account Verified (${name})`,
+            net30OkDesc: "This order will be added to your monthly statement (Net 30) with immediate fulfillment.",
+            net30ReqTitle: "Corporate Email Verification Required",
+            net30ReqDesc: "Switch to 'Account Net 30 Verification' in Step 1 above, or choose 'Official Quote / Bank Transfer' or 'Pay Online'.",
+            agreeText: (name) => `I confirm ${name} as the contracting and receiving entity for this order and agree to the commercial supply terms.`,
+            btnSubmitRfq: "Submit Quote Request →",
+            btnSubmitOnline: (amt) => `Confirm & Pay Online (${amt}) →`,
+            btnSubmitNet30: (amt) => `Place Order on Net 30 (${amt}) →`,
+            btnSubmitQuote: "Lock Price & Generate Official Quote →",
+            mobBtnOnline: "Pay Online",
+            mobBtnNet30: "Place Order",
+            mobBtnQuote: "Get Quote",
+            bagTitle: "Order Summary",
+            continueShop: "+ Add Items",
+            typeHw: "Hardware",
+            typeSub: "Subscription",
+            typeSvc: "Service",
+            shareCardTitle: "Share with Finance or Team",
+            shareCardSub: "Open link on any device without signing in",
+            netSubLbl: "Subtotal (Excl. Tax)",
+            hwUpliftLbl: (pct) => `Cross-Border Local Sourcing Tax Adjustment (+${pct}%)`,
+            taxLbl: "Estimated Tax",
+            taxZero: "0% Exempt / Zero-Rated",
+            entityShortLbl: "Contracting Entity",
+            totalPayLbl: "Total Due",
+            totalQuoteLbl: "Quote Total",
+            errEmail: "Please enter a valid work email address.",
+            errCompany: "Please enter your legal company name.",
+            errNet30: "Please complete corporate email verification in Step 1 to use Net 30 terms, or select another payment method.",
+            errTerms: "Please confirm the contracting entity and commercial terms.",
+            confBadgePaid: "✓ Order Confirmed · Fulfillment Started",
+            confBadgeNet30: "✓ Net 30 Order Confirmed · Fulfillment Started",
+            confBadgeQuote: "✓ Price Locked · Official Quote Issued",
+            refLbl: "Reference: ",
+            confTitle: (comp) => `${comp} — Order Submitted`,
+            confSub: (email) => `Your official quote / confirmation has been sent to ${email}. Complete payment, submit wire remittance references, or request your tax invoice below.`,
+            btnPrintPdf: "Print / Export PDF Quote",
+            btnBackEdit: "← Edit Order Details",
+            sumRegion: "Delivery Region",
+            sumEntity: "Contracting Entity",
+            sumRec: "Recurring Subtotal",
+            sumTotalPaid: "Confirmed Total",
+            sumTotalQuote: "Quote Total (Valid 14 Days)",
+            cardPayTitle: "Payment & Wire Remittance",
+            statusPaid: "Paid / In Fulfillment",
+            statusQuote: "Awaiting Payment (14-Day Lock)",
+            bankAcctLbl: "Bank Account: ",
+            paidNote: (ref) => `Payment confirmed (Reference: ${ref}). Fulfillment is underway.`,
+            unpaidNote: "Pay online immediately or enter your bank wire reference number once transferred.",
+            phRemit: "Enter bank wire / FPS / PayNow reference",
+            btnRemit: "Submit Reference",
+            btnDownloadPdf: "Download PDF Quote",
+            btnPayNow: "Pay Online Now →",
+            cardInvTitle: "Post-Payment Tax Invoice Request",
+            invEntityLbl: "Issuing Entity: ",
+            invOffshoreNote: "Cross-border zero-rated contracting: formal Commercial Invoice available.",
+            invLocalNote: (invName) => `Verify your company title and tax registration number after payment to request [${invName}].`,
+            invSubmittedMsg: (ref, label, tax) => `✓ Invoice request submitted (Ref: ${ref} · Type: ${label} · Tax ID: ${tax}). The e-invoice will be sent to your billing email.`,
+            btnCloseInv: "Hide Invoice Form",
+            btnOpenInv: "Request Tax Invoice",
+            invFormTitle: (name) => `Request Tax Invoice — ${name}`,
+            invTypeLbl: "Invoice Type *",
+            invBuyerLbl: "Legal Buyer Name *",
+            invTaxIdLbl: "Tax Registration ID / VAT / UEN *",
+            invBankOrEmailLbl: "Bank Account (CN Special VAT) or Billing Email",
+            btnCancel: "Cancel",
+            btnSubmitInv: "Submit Invoice Request →",
+            ctyModalTitle: "Select Delivery Country / Region (142 Supported)",
+            ctySearchPh: "Search country/region, ISO code, or currency..."
+          },
+          ja: {
+            backStore: "← 法人ストアへ戻る",
+            utlSub: "多通貨法人決済 · 現地・クロスボーダー適格請求書対応",
+            hdrBadge: "ご注文手続き",
+            hdrSub: "会員登録不要 · 下書き自動保存 · お支払い後の請求書発行",
+            shareBtn: "共有リンクをコピー",
+            shareToast: "決済リストの共有リンクをコピーしました",
+            ftrCopy: "© 博迅（Brocent）法人ストア · 現地法人契約・クロスボーダー決済・請求書発行対応",
+            ftrBack: "← ストアトップへ",
+            step1: "1. 商品選択",
+            step2: "2. 決済情報の確認",
+            step3: "3. お支払い・請求書申請",
+            emptyTitle: "カートに商品がありません",
+            emptyBtn: "ストアで商品を選ぶ →",
+            b1Title: "法人・ご担当者情報",
+            modeGuest: "初回購入（登録不要）",
+            modeCredit: "売掛（Net 30）認証",
+            otpPrompt: "売掛契約済みの法人メールアドレスを入力し、6桁の認証コードを取得してください：",
+            sendOtp: "コード送信",
+            resendOtp: "再送信",
+            otpSentHint: "メールに送信された6桁の認証コードを入力してください：",
+            verifyOtpBtn: "アカウントを認証 →",
+            verifiedLabel: "✓ Net 30 売掛決済が有効です",
+            accountMgr: "担当マネージャー：",
+            switchAcct: "認証を解除",
+            lblEmail: "法人メールアドレス",
+            hintEmail: "正式見積書・注文確認書・領収書の送付先",
+            lblCompany: "契約・請求先法人名",
+            phCompany: "例：ABC株式会社 / ABC Technology Ltd.",
+            hintCompany: "見積書および請求書の宛名として使用されます",
+            lblContact: "ご担当者名",
+            phContact: "例：山田 太郎 / Alex Wong",
+            lblPhone: "電話番号",
+            phPhone: "+81 / +852 / +65 電話番号",
+            lblDelivCountry: "納品・サービス提供国",
+            switchShort: "変更 ›",
+            lblPo: "社内発注番号 PO#（任意）",
+            phPo: "任意：社内PO番号（法人番号・税番号は支払後に登録可能）",
+            autoSaved: "入力内容は自動的に保存されます",
+            shareInline: "経理・承認者へ共有する場合はリンクをコピー ›",
+            b2Title: "納品・開通設定",
+            cloudTitle: "クラウドライセンス開通方法（1〜4営業時間）",
+            tenantExisting: "既存テナントへ追加",
+            tenantNew: "新規テナントを無料作成",
+            phTenant: "任意：既存テナントドメイン（例: company.com）",
+            newTenantHint: "✓ 貴社ドメインで公式テナントを新規構築し、管理者権限を完全に移管いたします。",
+            hwTitle: "ハードウェア納品先住所",
+            hwLocalFit: "現地の電源規格・メーカー保証に適合",
+            phAddress: "納品先のオフィス・データセンター住所を入力",
+            esignTitle: "電子契約のご案内",
+            esignDesc: "マネージド保守または監査サービスが含まれています。注文送信後、標準契約書またはNDAの電子署名リンクをメールでお送りします。",
+            stdTermsNote: "✓ 標準法人取引条件およびメーカー保証が適用され、確認後すぐに手配いたします。",
+            b3Title: "契約法人と請求方式",
+            lblBuyerCountry: "支払法人の所在国・地域",
+            lblActualDeliv: "実際の納品先国・地域",
+            modeLocalTitle: "現地法人との税込契約",
+            modeLocalBadge: "現地適格請求書対応",
+            modeNoLocalBadge: "地域拠点契約",
+            modeLocalDesc: (name) => `${name} と契約・決済し、お支払い後に現地の適格請求書（インボイス）を申請いただけます。`,
+            modeNoLocalDesc: (ctyName) => `${ctyName} 向けは博迅の地域決済法人とのクロスボーダー契約（Commercial Invoice）となります。`,
+            modeOffshoreTitle: "クロスボーダー免税契約",
+            modeOffshoreBadge: "0% 免税 / ゼロ税率",
+            modeOffshoreDesc: "博迅の香港・シンガポール・欧州法人とクロスボーダー決済を行い、条件を満たす場合は現地消費税/GSTが0%となります。",
+            needLocalInvChk: (invName) => `お支払い後に現地の【${invName}】を申請する`,
+            euVatChk: "有効な EU VIES VAT 番号を保有（EUリバースチャージ 0%）",
+            contractEntityLbl: "契約・請求発行法人",
+            regAddrLbl: "登記住所：",
+            invPolicyNote: (invName) => `請求書発行：ご注文時の税番号入力は不要です。お支払い後にオンラインで【${invName}】を申請できます。`,
+            taxNoticeTitle: "クロスボーダー税務のご案内：",
+            switchLocalHwBtn: (name) => `【${name}】との現地契約に切り替える →`,
+            b4Title: "お支払い方法",
+            payeeLbl: "受取法人：",
+            trQuoteBadge: "銀行振込",
+            trQuoteTitle: "正式見積書の発行 / 銀行振込",
+            trQuoteDesc: "14日間価格保証の正式見積書（振込先口座記載）を即時発行します。稟議や銀行振込に最適です。",
+            trOnlineBadge: "即時決済",
+            trOnlineTitle: "オンライン決済",
+            trOnlineRfqLock: "個別見積商品が含まれているため、先に正式見積書を発行してください。",
+            trOnlineCnDesc: "Alipay、WeChat Pay、法人ネットバンキングに対応。",
+            trOnlineGlobalDesc: "法人カード（Visa / Mastercard / Amex）および現地決済（FPS / PayNow / SEPA 等）に対応。",
+            trNet30BadgeOk: "利用可能",
+            trNet30BadgeReq: "契約法人",
+            trNet30Title: "Net 30 月末締め翌月末払い",
+            trNet30DescOk: (amt) => `利用可能枠 US$${amt}。ご注文後すぐに手配を開始し月次請求書へ計上します。`,
+            trNet30DescReq: "売掛契約済みのお客様は、上部のメール認証完了後にご利用いただけます。",
+            quoteInfoTitle: "✓ 正式見積書・銀行振込のご案内：",
+            quoteInfo1: (name, reg) => `契約・受取法人：${name}（${reg}）`,
+            quoteInfo2: (bank) => `振込先口座：${bank}`,
+            quoteInfo3: (inv) => `ご入金確認後、オンラインで ${inv} を申請いただけます。`,
+            onlineRedirectNote: "✓ 確定後、暗号化された決済画面へ移動します。請求書はお支払い後に申請可能です。",
+            net30OkTitle: (name) => `✓ ${name} 売掛アカウント認証済み`,
+            net30OkDesc: "月次請求（Net 30）に計上し、ただちにライセンス発行・出荷手配を開始します。",
+            net30ReqTitle: "法人メール認証が必要です",
+            net30ReqDesc: "ステップ1で「売掛（Net 30）認証」を行うか、「正式見積書の発行」または「オンライン決済」をご選択ください。",
+            agreeText: (name) => `注文内容を確認し、${name} を契約・決済法人とすること、および取引規約に同意します。`,
+            btnSubmitRfq: "見積依頼を送信して見積書を発行 →",
+            btnSubmitOnline: (amt) => `注文を確定してオンライン決済へ（${amt}） →`,
+            btnSubmitNet30: (amt) => `Net 30 売掛で注文を確定（${amt}） →`,
+            btnSubmitQuote: "価格を確定して正式見積書を発行 →",
+            mobBtnOnline: "決済へ進む",
+            mobBtnNet30: "売掛で注文",
+            mobBtnQuote: "見積書発行",
+            bagTitle: "ご注文内容・金額明細",
+            continueShop: "+ 商品を追加",
+            typeHw: "ハードウェア",
+            typeSub: "サブスクリプション",
+            typeSvc: "技術サービス",
+            shareCardTitle: "経理・承認者へ共有",
+            shareCardSub: "ログイン不要で同じ見積・カート内容を復元",
+            netSubLbl: "商品小計（税抜）",
+            hwUpliftLbl: (pct) => `クロスボーダー現地調達税額調整 (+${pct}%)`,
+            taxLbl: "消費税・付加価値税",
+            taxZero: "0% 免税 / ゼロ税率",
+            entityShortLbl: "契約法人",
+            totalPayLbl: "お支払い総額",
+            totalQuoteLbl: "お見積総額",
+            errEmail: "有効な法人メールアドレスを入力してください。",
+            errCompany: "契約・請求先法人名を入力してください。",
+            errNet30: "Net 30 を利用するにはステップ1でメール認証を完了するか、別のお支払い方法を選択してください。",
+            errTerms: "契約法人および取引規約への同意にチェックを入れてください。",
+            confBadgePaid: "✓ ご注文確定 · 手配を開始しました",
+            confBadgeNet30: "✓ 売掛注文確定 · 手配を開始しました",
+            confBadgeQuote: "✓ 価格ロック完了 · 正式見積書を発行しました",
+            refLbl: "受付番号：",
+            confTitle: (comp) => `${comp} — ご注文ありがとうございます`,
+            confSub: (email) => `正式見積書・注文確認メールを ${email} 宛に送信しました。下記よりオンライン決済、振込控え番号の登録、およびお支払い後の適格請求書申請が可能です。`,
+            btnPrintPdf: "見積書を印刷 / PDF出力",
+            btnBackEdit: "← 注文内容を修正",
+            sumRegion: "納品国・地域",
+            sumEntity: "契約法人",
+            sumRec: "月額・年額小計",
+            sumTotalPaid: "確定総額",
+            sumTotalQuote: "お見積総額（14日間有効）",
+            cardPayTitle: "お支払い・振込番号の登録",
+            statusPaid: "決済完了 / 手配中",
+            statusQuote: "お支払い待ち（14日間有効）",
+            bankAcctLbl: "振込先口座：",
+            paidNote: (ref) => `お支払いを確認しました（参照番号：${ref}）。納品手配を進めております。`,
+            unpaidNote: "オンライン決済へ進むか、銀行振込後に振込参照番号をご登録ください。",
+            phRemit: "銀行振込の参照番号を入力",
+            btnRemit: "振込番号を登録",
+            btnDownloadPdf: "PDF見積書をダウンロード",
+            btnPayNow: "オンライン決済へ進む →",
+            cardInvTitle: "お支払い後の適格請求書申請",
+            invEntityLbl: "発行法人：",
+            invOffshoreNote: "クロスボーダー免税契約のため、正式な Commercial Invoice を発行いたします。",
+            invLocalNote: (invName) => `お支払い完了後、宛名と法人番号・税番号を確認のうえ【${invName}】を申請いただけます。`,
+            invSubmittedMsg: (ref, label, tax) => `✓ 請求書の発行申請を受け付けました（申請番号：${ref} · 種類：${label} · 税番号：${tax}）。`,
+            btnCloseInv: "フォームを閉じる",
+            btnOpenInv: "請求書情報を入力して申請",
+            invFormTitle: (name) => `請求書の発行申請 — ${name}`,
+            invTypeLbl: "請求書の種類 *",
+            invBuyerLbl: "請求先法人名 *",
+            invTaxIdLbl: "法人番号 / 税番号 / VAT *",
+            invBankOrEmailLbl: "送付先メールアドレス（または銀行口座）",
+            btnCancel: "キャンセル",
+            btnSubmitInv: "請求書を申請する →",
+            ctyModalTitle: "納品・サービス提供国を選択（142カ国）",
+            ctySearchPh: "国名・ISOコード・通貨で検索..."
+          }
+        }[state.lang];
+      }
 
       function persistShared() {
         if (STD && STD.saveSharedState) {
@@ -353,10 +961,11 @@
       }
 
       window.shareCheckoutBag = function () {
+        const C = getCopy();
         persistShared();
         if (window.BROCENT_V7) {
           window.BROCENT_V7.copyShareLink(state, window.location.href.split("?")[0], function () {
-            toast("跨设备 / 转交财务老板审批专属链接已复制，在任意手机或电脑点开即可 1 秒还原完整清单与税额！");
+            toast(C.shareToast);
           });
         }
       };
@@ -402,7 +1011,6 @@
         return meta.decimals === 0 ? Math.round(unitNum * item.qty) : Math.round(unitNum * item.qty * 100) / 100;
       }
 
-      /* Inspect Cart Composition & Evaluate 11-Entity × T1-T6 Tax/Cross-Border Engine */
       function analyzeCartComposition() {
         let recTotal = 0, oneTotal = 0, rfqCount = 0;
         let serviceSubtotal = 0, hardwareSubtotal = 0;
@@ -457,10 +1065,19 @@
         };
       }
 
-      /* --- RENDER HEADER & STEPPER --- */
       function renderHeader() {
+        const C = getCopy();
         const cty = getCountry();
+        document.getElementById("utl-back-store").textContent = C.backStore;
+        document.getElementById("utl-chk-sub").textContent = C.utlSub;
+        document.getElementById("hdr-chk-badge").textContent = C.hdrBadge;
+        document.getElementById("hdr-chk-sub").textContent = C.hdrSub;
+        document.getElementById("hdr-share-btn").textContent = C.shareBtn;
+        document.getElementById("ftr-chk-copy").textContent = C.ftrCopy;
+        document.getElementById("ftr-back-store").textContent = C.ftrBack;
         document.getElementById("hdr-country-short").textContent = `${loc(cty.name)} (${cty.id})`;
+        document.getElementById("top-lang-sel").value = state.lang;
+
         const curOrder = ["HKD", "SGD", "CNY", "USD", "EUR", "GBP", "JPY", "TWD", "MYR", "THB", "VND", "IDR", "INR", "KRW", "AUD", "AED", "MOP", "BRL", "MXN"];
         document.getElementById("top-cur-sel").innerHTML = curOrder.filter(k => BASE.currencies[k]).map(k => {
           const m = BASE.currencies[k];
@@ -470,135 +1087,102 @@
         const isDone = state.step === "confirmed";
         document.getElementById("checkout-stepper").innerHTML = `
           <a href="./pricing-marketplace-redesign.html" class="px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 flex items-center gap-1">
-            <span>✓</span><span class="hidden sm:inline">1. 官网零登录选品加购</span><span class="sm:hidden">1.选品</span>
+            <span>✓</span><span>${C.step1}</span>
           </a>
           <span class="text-slate-300">→</span>
           <span class="px-2.5 py-1 rounded-full ${!isDone ? 'bg-slate-950 text-white dark:bg-teal-600' : 'bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300'} flex items-center gap-1">
-            <span>${isDone ? '✓' : '2'}</span><span>2. 11法人智能匹配收银</span>
+            <span>${isDone ? '✓' : '2'}</span><span>${C.step2}</span>
           </span>
           <span class="text-slate-300">→</span>
           <span class="px-2.5 py-1 rounded-full ${isDone ? 'bg-slate-950 text-white dark:bg-teal-600' : 'bg-slate-100 dark:bg-slate-800 text-slate-400'} flex items-center gap-1">
-            <span>3</span><span class="hidden sm:inline">3. FINOS 门户自助开票与履约</span><span class="sm:hidden">3.自助开票</span>
+            <span>${C.step3}</span>
           </span>
         `;
       }
 
       /* ===================================================================== */
-      /* STAGE A: ONE-SCREEN ENTERPRISE CHECKOUT (www.brocent.com/checkout)    */
+      /* STAGE A: PRODUCTION ENTERPRISE CHECKOUT                               */
       /* ===================================================================== */
       function renderCheckoutForm() {
+        const C = getCopy();
         const cty = getCountry();
         const comp = analyzeCartComposition();
         const tx = comp.taxEval;
         const ent = tx.entity;
 
-        /* Auto-adjust payment track if RFQ items exist and user hasn't picked */
         if (comp.rfqCount > 0 && state.payTrack === "instant_pay") {
           state.payTrack = "formal_quote_wire";
         }
 
         const primaryBtnLabel = comp.rfqCount > 0
-          ? `提交 FINOS 锁定现货价并生成 ${ent.prefix} 正式报价单（2h内反馈） →`
+          ? C.btnSubmitRfq
           : state.payTrack === "instant_pay"
-          ? `立即安全支付 ${fmtAmount(comp.dueNow)}（${ent.code} 主体收单 · 付款后门户自助开票） →`
+          ? C.btnSubmitOnline(fmtAmount(comp.dueNow))
           : state.payTrack === "net30_credit"
-          ? `使用老客 Net 30 授信额度一键下单 (${fmtAmount(comp.dueNow)}) →`
-          : `一键锁定阶梯价 · 生成 ${ent.legalName} 正式报价单 →`;
+          ? C.btnSubmitNet30(fmtAmount(comp.dueNow))
+          : C.btnSubmitQuote;
 
-        document.getElementById("mobile-checkout-bar").innerHTML = `
-          <div class="flex items-center justify-between gap-2.5">
-            <div class="min-w-0">
-              <div class="text-[10px] text-slate-500 truncate">${tx.modeCode} · ${ent.code}签约 (${state.currency})</div>
-              <div class="font-mono text-sm font-extrabold text-[#1d1d1f] dark:text-white tabular-nums truncate">${fmtAmount(comp.dueNow)}${comp.rfqCount ? ` + ${comp.rfqCount}项锁价` : ""}</div>
+        const mobBar = document.getElementById("mobile-checkout-bar");
+        if (state.cart.length === 0) {
+          mobBar.classList.add("hidden");
+          mobBar.innerHTML = "";
+        } else {
+          mobBar.classList.remove("hidden");
+          mobBar.innerHTML = `
+            <div class="flex items-center justify-between gap-2.5">
+              <div class="min-w-0 pl-1">
+                <div class="text-[10px] text-slate-500 truncate">${ent.legalName}</div>
+                <div class="font-mono text-sm font-extrabold text-[#1d1d1f] dark:text-white tabular-nums truncate">${fmtAmount(comp.dueNow)}${comp.rfqCount ? ` + ${comp.rfqCount} ${rfqTextMap[state.lang]}` : ""}</div>
+              </div>
+              <button type="button" onclick="submitEnterpriseOrder()" class="px-4 h-10 rounded-full ads-btn-primary text-xs font-semibold shrink-0 whitespace-nowrap">
+                ${state.payTrack === "instant_pay" ? C.mobBtnOnline : state.payTrack === "net30_credit" ? C.mobBtnNet30 : C.mobBtnQuote}
+              </button>
             </div>
-            <button type="button" onclick="submitEnterpriseOrder()" class="px-4 h-10 rounded-full ads-btn-primary text-xs shrink-0">
-              ${state.payTrack === "instant_pay" ? "立即支付下单" : state.payTrack === "net30_credit" ? "授信一键下单" : "生成正式锁价单"}
-            </button>
-          </div>
-        `;
+          `;
+        }
 
         return `
-          <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6 space-y-4 fade-in">
-
-            <!-- Interactive Cross-Border & Tax Scenario Quick-Test Strip -->
-            <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-2.5 text-xs">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-mono text-[10px] font-extrabold">实时规则沙盒</span>
-                  <span class="font-bold text-slate-100">一键模拟博迅 11 家全球法人在典型跨境与本地开票场景下的自动路由与税款结算：</span>
-                </div>
-                <button type="button" onclick="openEntityModal(true)" class="text-amber-300 hover:text-amber-200 font-mono text-[11px] font-bold underline">查看全部 11 家公司营业执照与 T1–T6 规则表 →</button>
-              </div>
-              <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                <button type="button" onclick="applyTaxScenario('sg_to_hk_zero_gst')" class="p-2.5 rounded-xl border text-left transition ${state.activeScenarioKey === 'sg_to_hk_zero_gst' ? 'bg-teal-900/60 border-teal-400 text-white' : 'bg-slate-800/80 border-slate-700 text-slate-200 hover:border-teal-500'}">
-                  <div class="font-mono text-[10px] text-teal-300 font-bold">场景① 新加坡客户跨境免 9% GST (T2)</div>
-                  <div class="font-bold mt-0.5 leading-snug">新加坡买服务 → 切换香港公司签约立减 9% GST</div>
-                </button>
-                <button type="button" onclick="applyTaxScenario('hk_pay_vn_hardware')" class="p-2.5 rounded-xl border text-left transition ${state.activeScenarioKey === 'hk_pay_vn_hardware' ? 'bg-amber-900/50 border-amber-400 text-white' : 'bg-slate-800/80 border-slate-700 text-slate-200 hover:border-amber-500'}">
-                  <div class="font-mono text-[10px] text-amber-300 font-bold">场景② 香港收款+越南本地采买硬件 (T4)</div>
-                  <div class="font-bold mt-0.5 leading-snug">自动补偿 +12% 沉淀进项税 vs 切越南主体开红票</div>
-                </button>
-                <button type="button" onclick="applyTaxScenario('cn_strict_fapiao')" class="p-2.5 rounded-xl border text-left transition ${state.activeScenarioKey === 'cn_strict_fapiao' ? 'bg-teal-900/60 border-teal-400 text-white' : 'bg-slate-800/80 border-slate-700 text-slate-200 hover:border-teal-500'}">
-                  <div class="font-mono text-[10px] text-teal-300 font-bold">场景③ 中国大陆三流合一专票硬锁 (T6)</div>
-                  <div class="font-bold mt-0.5 leading-snug">锁定北京博迅尼科 + 支付宝/微信/公对公 + 数电专票</div>
-                </button>
-                <button type="button" onclick="applyTaxScenario('de_eu_poland_hub')" class="p-2.5 rounded-xl border text-left transition ${state.activeScenarioKey === 'de_eu_poland_hub' ? 'bg-teal-900/60 border-teal-400 text-white' : 'bg-slate-800/80 border-slate-700 text-slate-200 hover:border-teal-500'}">
-                  <div class="font-mono text-[10px] text-teal-300 font-bold">场景④ 德国客户签波兰欧盟主体 (T3)</div>
-                  <div class="font-bold mt-0.5 leading-snug">PL5214064537 欧盟 VIES 税号 0% 反向征收</div>
-                </button>
-              </div>
-            </div>
-
+          <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6 space-y-5 fade-in">
             ${state.cart.length === 0 ? `
               <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 py-20 text-center space-y-4">
-                <div class="text-base font-extrabold text-slate-800 dark:text-white">收银台暂无待结算商品</div>
-                <div class="flex items-center justify-center gap-3">
-                  <a href="./pricing-marketplace-redesign.html" class="px-5 py-2.5 rounded-full bg-teal-700 text-white text-xs font-extrabold">前往商城选购商品 →</a>
-                  <button type="button" onclick="restoreDemoCart()" class="px-4 py-2.5 rounded-full border border-slate-300 dark:border-slate-700 text-xs font-bold">载入企业跨品类演示清单</button>
+                <div class="text-base font-extrabold text-slate-800 dark:text-white">${C.emptyTitle}</div>
+                <div class="flex items-center justify-center">
+                  <a href="./pricing-marketplace-redesign.html" class="px-5 py-2.5 rounded-full bg-teal-700 text-white text-xs font-extrabold">${C.emptyBtn}</a>
                 </div>
               </div>
             ` : `
               <div class="grid lg:grid-cols-12 gap-6 items-start">
 
-                <!-- ========================================================= -->
-                <!-- LEFT 7 COLS: 3-BLOCK ONE-SCREEN ENTERPRISE CHECKOUT       -->
-                <!-- ========================================================= -->
+                <!-- LEFT 7 COLS: CHECKOUT STEPS -->
                 <div class="lg:col-span-7 min-w-0 space-y-5">
 
-                  <!-- BLOCK 1: IDENTITY & CORPORATE HEADER (New Guest vs Returning FINOS OTP) -->
+                  <!-- STEP 1: COMPANY & CONTACT DETAILS -->
                   <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4 shadow-2xs">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
                       <div class="flex items-center gap-2">
                         <span class="w-6 h-6 rounded-full bg-slate-900 dark:bg-teal-600 text-white font-mono text-xs font-extrabold inline-flex items-center justify-center">1</span>
-                        <h2 class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">企业采购主体与接收人信息</h2>
+                        <h2 class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">${C.b1Title}</h2>
                       </div>
 
-                      <!-- Mode Toggle: New Client Zero-Reg vs Returning FINOS Client -->
                       <div class="inline-flex rounded-xl p-0.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[11px] font-bold">
-                        <button type="button" onclick="setAuthMode('new_guest')" class="px-2.5 py-1 rounded-lg transition ${state.authMode === 'new_guest' ? 'bg-white dark:bg-slate-950 text-teal-800 dark:text-teal-300 shadow-2xs' : 'text-slate-500'}">新客免注册直拍</button>
-                        <button type="button" onclick="setAuthMode('returning_otp')" class="px-2.5 py-1 rounded-lg transition ${state.authMode === 'returning_otp' ? 'bg-white dark:bg-slate-950 text-teal-800 dark:text-teal-300 shadow-2xs' : 'text-slate-500'}">老客调取账期/抬头</button>
+                        <button type="button" onclick="setAuthMode('new_guest')" class="px-2.5 py-1 rounded-lg transition ${state.authMode === 'new_guest' ? 'bg-white dark:bg-slate-950 text-teal-800 dark:text-teal-300 shadow-2xs' : 'text-slate-500'}">${C.modeGuest}</button>
+                        <button type="button" onclick="setAuthMode('returning_otp')" class="px-2.5 py-1 rounded-lg transition ${state.authMode === 'returning_otp' ? 'bg-white dark:bg-slate-950 text-teal-800 dark:text-teal-300 shadow-2xs' : 'text-slate-500'}">${C.modeCredit}</button>
                       </div>
                     </div>
 
                     ${state.authMode === "returning_otp" && !state.verifiedProfile ? `
-                      <!-- Returning FINOS Customer Lightweight Email OTP Box -->
                       <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3 text-xs">
-                        <div class="font-bold text-slate-900 dark:text-white">输入您在博迅 FINOS 客户门户登记的企业邮箱（免记密码，6位验证码秒级识别公司档案与授信额度）：</div>
-                        <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                          <span class="text-slate-400">一键填入老客演示账号：</span>
-                          <button type="button" onclick="fillDemoReturning('procurement@apex-capital.hk')" class="px-2 py-0.5 rounded bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300 font-mono font-semibold border border-teal-200 dark:border-teal-800">香港金融老客 (HKD Net 30)</button>
-                          <button type="button" onclick="fillDemoReturning('it-admin@pacific-mfg.sg')" class="px-2 py-0.5 rounded bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300 font-mono font-semibold border border-teal-200 dark:border-teal-800">新加坡制造老客 (SGD Net 30)</button>
-                        </div>
+                        <div class="font-bold text-slate-900 dark:text-white">${C.otpPrompt}</div>
                         <div class="flex flex-col sm:flex-row gap-2">
                           <input type="email" value="${state.otpEmail}" oninput="state.otpEmail=this.value" placeholder="name@company.com" class="flex-1 h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono" />
-                          <button type="button" onclick="sendDemoOtp()" class="h-10 px-4 rounded-xl bg-slate-900 dark:bg-teal-700 text-white font-bold shrink-0">${state.otpSent ? '重新发送验证码' : '发送 6 位验证码'}</button>
+                          <button type="button" onclick="sendOtpCode()" class="h-10 px-4 rounded-xl bg-slate-900 dark:bg-teal-700 text-white font-bold shrink-0">${state.otpSent ? C.resendOtp : C.sendOtp}</button>
                         </div>
                         ${state.otpSent ? `
                           <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center gap-2">
-                            <span class="text-[11px] text-teal-700 dark:text-teal-300 font-semibold">✓ 已发送至邮箱（演示验证码已自动填入 <code>882910</code>）：</span>
+                            <span class="text-[11px] text-teal-700 dark:text-teal-300 font-semibold">${C.otpSentHint}</span>
                             <div class="flex items-center gap-2 sm:ml-auto">
-                              <input type="text" maxlength="6" value="${state.otpCode}" oninput="state.otpCode=this.value" class="w-28 h-9 px-3 rounded-lg border border-teal-600 bg-white dark:bg-slate-950 font-mono font-extrabold text-center tracking-widest" />
-                              <button type="button" onclick="verifyDemoOtp()" class="h-9 px-4 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-extrabold">验证并带出企业档案 →</button>
+                              <input type="text" maxlength="6" value="${state.otpCode}" oninput="state.otpCode=this.value" placeholder="6位验证码" class="w-28 h-9 px-3 rounded-lg border border-teal-600 bg-white dark:bg-slate-950 font-mono font-extrabold text-center tracking-widest" />
+                              <button type="button" onclick="verifyOtpCode()" class="h-9 px-4 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-extrabold">${C.verifyOtpBtn}</button>
                             </div>
                           </div>
                         ` : ""}
@@ -606,207 +1190,179 @@
                     ` : ""}
 
                     ${state.verifiedProfile ? `
-                      <!-- Verified Returning FINOS Customer Banner -->
                       <div class="p-3.5 rounded-xl bg-teal-50/80 dark:bg-teal-950/40 border border-teal-300 dark:border-teal-700 flex flex-wrap items-center justify-between gap-2 text-xs">
                         <div class="space-y-0.5">
                           <div class="flex items-center gap-2 flex-wrap">
-                            <span class="px-2 py-0.5 rounded bg-teal-700 text-white font-mono text-[10px] font-bold">${state.verifiedProfile.finosCustomerId}</span>
                             <strong class="text-slate-950 dark:text-white">${state.verifiedProfile.companyName}</strong>
-                            <span class="text-teal-800 dark:text-teal-300 font-bold">✓ ${state.verifiedProfile.creditTerms}</span>
+                            <span class="text-teal-800 dark:text-teal-300 font-bold">${C.verifiedLabel}</span>
                           </div>
                           <div class="text-[11px] text-slate-600 dark:text-slate-300">
-                            专属客户经理：${state.verifiedProfile.accountManager} · 已纳管资产 ${state.verifiedProfile.existingAssets} 台 · 现有工时池余量 ${state.verifiedProfile.tokenBalanceHrs}h
+                            ${C.accountMgr}${state.verifiedProfile.accountManager}
                           </div>
                         </div>
-                        <button type="button" onclick="clearVerifiedProfile()" class="text-[11px] text-slate-500 underline">切换账号</button>
+                        <button type="button" onclick="clearVerifiedProfile()" class="text-[11px] text-slate-500 underline">${C.switchAcct}</button>
                       </div>
                     ` : ""}
 
-                    <!-- Buyer Form Grid -->
                     <div class="grid sm:grid-cols-2 gap-3.5 text-xs">
                       <div class="space-y-1">
-                        <label class="font-bold text-slate-700 dark:text-slate-200">企业工作邮箱 <span class="text-red-500">*</span></label>
-                        <input id="inp-email" type="email" value="${state.workEmail}" oninput="state.workEmail=this.value;persistShared()" placeholder="procurement@yourcompany.com" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
-                        <p class="text-[11px] text-slate-400">接收正式盖章报价单/订单凭证与 FINOS 免密激活链接</p>
+                        <label class="font-bold text-slate-700 dark:text-slate-200">${C.lblEmail} <span class="text-red-500">*</span></label>
+                        <input id="inp-email" type="email" value="${state.workEmail}" oninput="state.workEmail=this.value;persistShared()" placeholder="name@company.com" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
+                        <p class="text-[11px] text-slate-400">${C.hintEmail}</p>
                       </div>
 
                       <div class="space-y-1">
-                        <label class="font-bold text-slate-700 dark:text-slate-200">签约/开票企业全称 <span class="text-red-500">*</span></label>
-                        <input id="inp-company" type="text" value="${state.companyName}" oninput="state.companyName=this.value;persistShared()" placeholder="例如：ABC Technology (HK) Limited" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
-                        <p class="text-[11px] text-slate-400">直接作为正式商业账单、增值税专票与合同甲方法定抬头</p>
+                        <label class="font-bold text-slate-700 dark:text-slate-200">${C.lblCompany} <span class="text-red-500">*</span></label>
+                        <input id="inp-company" type="text" value="${state.companyName}" oninput="state.companyName=this.value;persistShared()" placeholder="${C.phCompany}" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
+                        <p class="text-[11px] text-slate-400">${C.hintCompany}</p>
                       </div>
 
                       <div class="space-y-1">
-                        <label class="font-bold text-slate-700 dark:text-slate-200">采购联系人姓名 <span class="text-[#0071e3]">*</span></label>
-                        <input id="inp-contact" type="text" value="${state.contactName}" oninput="state.contactName=this.value;persistShared()" placeholder="如：张经理 / Alex Wong" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
+                        <label class="font-bold text-slate-700 dark:text-slate-200">${C.lblContact}</label>
+                        <input id="inp-contact" type="text" value="${state.contactName}" oninput="state.contactName=this.value;persistShared()" placeholder="${C.phContact}" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
                       </div>
 
                       <div class="space-y-1">
-                        <label class="font-bold text-slate-700 dark:text-slate-200">联系电话 / WhatsApp / 微信</label>
-                        <input type="tel" value="${state.phone}" oninput="state.phone=this.value;persistShared()" placeholder="+852 / +65 / +86 手机号码（用于紧急交付确认）" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
+                        <label class="font-bold text-slate-700 dark:text-slate-200">${C.lblPhone}</label>
+                        <input type="tel" value="${state.phone}" oninput="state.phone=this.value;persistShared()" placeholder="${C.phPhone}" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
                       </div>
 
                       <div class="space-y-1">
-                        <label class="font-bold text-slate-700 dark:text-slate-200">交付与服务执行国家 (142国)</label>
+                        <label class="font-bold text-slate-700 dark:text-slate-200">${C.lblDelivCountry}</label>
                         <button type="button" onclick="openCountryModal(true)" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 flex items-center justify-between font-bold">
-                          <span>${loc(cty.name)} (${cty.iso3} · ${cty.hub})</span>
-                          <span class="text-[#0071e3] dark:text-[#2997ff] text-[11px]">切换 ›</span>
+                          <span>${loc(cty.name)} (${cty.id})</span>
+                          <span class="text-[#0071e3] dark:text-[#2997ff] text-[11px]">${C.switchShort}</span>
                         </button>
                       </div>
 
                       <div class="space-y-1">
-                        <label class="font-bold text-slate-700 dark:text-slate-200">贵司内部采购单号 PO# / 税号（选填）</label>
-                        <input type="text" value="${state.poNumber || state.taxId}" oninput="state.poNumber=this.value;persistShared()" placeholder="${cty.id === 'CN' ? '选填：统一社会信用代码（开6%专票用）或 PO#' : '选填：内部 PO 编号或 VAT/UEN 税号（可后补）'}" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
+                        <label class="font-bold text-slate-700 dark:text-slate-200">${C.lblPo}</label>
+                        <input type="text" value="${state.poNumber}" oninput="state.poNumber=this.value;persistShared()" placeholder="${C.phPo}" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
                       </div>
                     </div>
-                    <div class="pt-1 flex items-center justify-between text-[11px] text-[#6e6e73]">
-                      <span>草稿与采购清单已在本机自动持久化保存（关闭页面不丢失）</span>
-                      <button type="button" onclick="shareCheckoutBag()" class="font-medium text-[#0071e3] dark:text-[#2997ff] hover:underline">换电脑或转交老板审批？复制专属链接 ›</button>
+
+                    <div class="pt-1 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#6e6e73]">
+                      <span>${C.autoSaved}</span>
+                      <button type="button" onclick="shareCheckoutBag()" class="font-medium text-[#0071e3] dark:text-[#2997ff] hover:underline">${C.shareInline}</button>
                     </div>
                   </section>
 
-                  <!-- BLOCK 2: SMART DELIVERY & CONDITIONAL FINOS SIGNING CENTER GATE -->
+                  <!-- STEP 2: DELIVERY & PROVISIONING -->
                   <section class="ads-card p-4 sm:p-6 space-y-4 text-xs">
                     <div class="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
                       <span class="w-6 h-6 rounded-full bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] font-mono text-xs font-bold inline-flex items-center justify-center">2</span>
-                      <h2 class="text-sm sm:text-base font-semibold text-[#1d1d1f] dark:text-white">商品开通、收货与协议签署方式（按清单品项自动匹配）</h2>
+                      <h2 class="text-sm sm:text-base font-semibold text-[#1d1d1f] dark:text-white">${C.b2Title}</h2>
                     </div>
 
                     ${comp.hasCloud ? `
                       <div class="p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] space-y-2">
-                        <div class="font-semibold text-[#1d1d1f] dark:text-white">云端软件授权交付配置（1–4 工作小时原厂云直发）</div>
+                        <div class="font-semibold text-[#1d1d1f] dark:text-white">${C.cloudTitle}</div>
                         <div class="flex flex-wrap gap-2">
-                          <button type="button" onclick="state.tenantMode='existing';renderPage()" class="px-3 py-1.5 rounded-full border font-semibold ${state.tenantMode === 'existing' ? 'sku-pill-active text-[#0071e3]' : 'border-black/[0.1] dark:border-white/[0.14] text-[#6e6e73]'}">注入现有企业租户 / 控制台</button>
-                          <button type="button" onclick="state.tenantMode='new_tenant';renderPage()" class="px-3 py-1.5 rounded-full border font-semibold ${state.tenantMode === 'new_tenant' ? 'sku-pill-active text-[#0071e3]' : 'border-black/[0.1] dark:border-white/[0.14] text-[#6e6e73]'}">免费新建企业独立官方租户</button>
+                          <button type="button" onclick="state.tenantMode='existing';renderPage()" class="px-3 py-1.5 rounded-full border font-semibold ${state.tenantMode === 'existing' ? 'sku-pill-active text-[#0071e3]' : 'border-black/[0.1] dark:border-white/[0.14] text-[#6e6e73]'}">${C.tenantExisting}</button>
+                          <button type="button" onclick="state.tenantMode='new_tenant';renderPage()" class="px-3 py-1.5 rounded-full border font-semibold ${state.tenantMode === 'new_tenant' ? 'sku-pill-active text-[#0071e3]' : 'border-black/[0.1] dark:border-white/[0.14] text-[#6e6e73]'}">${C.tenantNew}</button>
                         </div>
                         ${state.tenantMode === "existing" ? `
-                          <input type="text" value="${state.tenantDomain}" oninput="state.tenantDomain=this.value;persistShared()" placeholder="选填现有租户主域名（如 company.com 或 company.onmicrosoft.com）" class="w-full h-9 px-3 rounded-xl border border-black/[0.12] dark:border-white/[0.14] bg-white dark:bg-black font-mono text-xs" />
-                        ` : `<div class="text-[11px] text-[#6e6e73]">✓ 博迅 CSP 团队将按贵司企业邮箱域名免费初始化全新官方独立租户，并将最高 Global Admin 权限 100% 移交贵司。</div>`}
+                          <input type="text" value="${state.tenantDomain}" oninput="state.tenantDomain=this.value;persistShared()" placeholder="${C.phTenant}" class="w-full h-9 px-3 rounded-xl border border-black/[0.12] dark:border-white/[0.14] bg-white dark:bg-black font-mono text-xs" />
+                        ` : `<div class="text-[11px] text-[#6e6e73]">${C.newTenantHint}</div>`}
                       </div>
                     ` : ""}
 
                     ${comp.hasHardware ? `
                       <div class="p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] space-y-2">
-                        <div class="flex items-center justify-between">
-                          <span class="font-semibold text-[#1d1d1f] dark:text-white">物理硬件收货地址（由 ${cty.hub} 授权总代仓直发 ${loc(cty.name)}）</span>
-                          <span class="font-mono text-[10px] text-[#0071e3] dark:text-[#2997ff]">自动适配 ${cty.id} 电源制式与当地联保</span>
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                          <span class="font-semibold text-[#1d1d1f] dark:text-white">${C.hwTitle}（${loc(cty.name)}）</span>
+                          <span class="text-[11px] text-[#0071e3] dark:text-[#2997ff]">${C.hwLocalFit}</span>
                         </div>
-                        <input type="text" value="${state.shippingAddress}" oninput="state.shippingAddress=this.value;persistShared()" placeholder="输入 ${loc(cty.name)} 办公室或机房详细收货地址" class="w-full h-9 px-3 rounded-xl border border-black/[0.12] dark:border-white/[0.14] bg-white dark:bg-black text-xs" />
+                        <input type="text" value="${state.shippingAddress}" oninput="state.shippingAddress=this.value;persistShared()" placeholder="${C.phAddress}" class="w-full h-9 px-3 rounded-xl border border-black/[0.12] dark:border-white/[0.14] bg-white dark:bg-black text-xs" />
                       </div>
                     ` : ""}
 
                     ${(comp.hasManagedMsa || comp.hasAuditNda) ? `
-                      <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-300 dark:border-amber-800 space-y-1.5">
-                        <div class="font-extrabold text-amber-950 dark:text-amber-200 flex items-center gap-1.5">
-                          <span>按需电子签约联动（FINOS Signing Center）</span>
-                        </div>
-                        <p class="text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed">
-                          检测到清单包含 ${comp.hasManagedMsa ? "<strong>包月 IT 托管服务</strong>（适用公开标准《Managed IT Services Agreement v0.3》）" : ""} ${comp.hasManagedMsa && comp.hasAuditNda ? "及" : ""} ${comp.hasAuditNda ? "<strong>安全审计/测试服务</strong>（适用《双向保密与只读授权协议 NDA》）" : ""}。
-                          <strong>收银台无需停顿等待盖章</strong>——订单提交后，FINOS Signing Center 将自动向您的邮箱推送在线电子签署信封。
-                        </p>
+                      <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-300 dark:border-amber-800 space-y-1">
+                        <div class="font-extrabold text-amber-950 dark:text-amber-200">${C.esignTitle}</div>
+                        <p class="text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed">${C.esignDesc}</p>
                       </div>
                     ` : `
                       <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300">
-                        ✓ 当前清单为标准软硬件/工时品项，适用商城标准商业采购条款，<strong>免签冗长线下主合同，付款或PO确认后即刻出库/下发</strong>。
+                        ${C.stdTermsNote}
                       </div>
                     `}
                   </section>
 
-                  <!-- BLOCK 2.5: 11-ENTITY CONTRACTING, CROSS-BORDER TAX & POST-PAYMENT INVOICE SELECTOR -->
+                  <!-- STEP 3: CONTRACTING ENTITY & INVOICING -->
                   <section class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-teal-600/35 dark:border-teal-500/40 p-4 sm:p-6 space-y-4 shadow-2xs text-xs">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-                      <div class="flex items-center gap-2">
-                        <span class="px-2 py-0.5 rounded bg-teal-700 text-white font-mono text-[11px] font-extrabold">${tx.modeCode}</span>
-                        <h2 class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">签约主体、跨境税务与发票模式（11 法人智能路由）</h2>
-                      </div>
-                      <button type="button" onclick="openEntityModal(true)" class="text-[11px] font-bold text-teal-700 dark:text-teal-300 underline">11 家签约法人证照详情 →</button>
+                    <div class="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+                      <span class="w-6 h-6 rounded-full bg-teal-700 text-white font-mono text-xs font-extrabold inline-flex items-center justify-center">3</span>
+                      <h2 class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">${C.b3Title}</h2>
                     </div>
 
-                    <!-- Buyer Paying Country vs Delivery Country Row -->
                     <div class="grid sm:grid-cols-2 gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
                       <div class="space-y-1">
-                        <label class="text-[11px] font-bold text-slate-600 dark:text-slate-300">买方付款主体注册国 (Buyer Country)</label>
+                        <label class="text-[11px] font-bold text-slate-600 dark:text-slate-300">${C.lblBuyerCountry}</label>
                         <select onchange="setBuyerCountry(this.value)" class="w-full h-9 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-bold text-xs">
                           ${MALL.countries142.map(c => `<option value="${c.id}" ${(state.buyerCountryId || state.countryId) === c.id ? "selected" : ""}>${loc(c.name)} (${c.id})</option>`).join("")}
                         </select>
                       </div>
                       <div class="space-y-1">
-                        <label class="text-[11px] font-bold text-slate-600 dark:text-slate-300">实际服务/硬件交付落地国 (Delivery Country)</label>
+                        <label class="text-[11px] font-bold text-slate-600 dark:text-slate-300">${C.lblActualDeliv}</label>
                         <button type="button" onclick="openCountryModal(true)" class="w-full h-9 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 flex items-center justify-between font-bold text-xs">
                           <span>${loc(cty.name)} (${cty.id})</span>
-                          <span class="text-teal-700 dark:text-teal-300 text-[11px]">切换 ▾</span>
+                          <span class="text-teal-700 dark:text-teal-300 text-[11px]">${C.switchShort}</span>
                         </button>
                       </div>
                     </div>
 
-                    <!-- Contracting Mode Choice: Local Subsidiary w/ Statutory Tax Invoice vs Offshore Hub 0% Tax -->
                     <div class="grid sm:grid-cols-2 gap-2.5">
                       <button type="button" ${!tx.localDelivEntity ? "disabled" : ""} onclick="setContractPreference('local_tax_invoice')" class="p-3.5 rounded-xl border text-left space-y-1.5 transition ${!tx.localDelivEntity ? 'opacity-45 cursor-not-allowed border-slate-200 dark:border-slate-800' : state.contractPreference !== 'offshore_hub' ? 'sku-pill-active' : 'border-slate-200 dark:border-slate-700 hover:border-teal-600'}">
                         <div class="flex items-center justify-between gap-2">
-                          <span class="font-extrabold text-slate-900 dark:text-white">本地子公司含税签约 (T1/T6)</span>
-                          <span class="px-1.5 py-0.5 rounded bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300 font-mono text-[10px] font-bold">${tx.localDelivEntity ? tx.localDelivEntity.code + " 自有实体" : "无本地法人"}</span>
+                          <span class="font-extrabold text-slate-900 dark:text-white">${C.modeLocalTitle}</span>
+                          <span class="px-1.5 py-0.5 rounded bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300 text-[10px] font-bold">${tx.localDelivEntity ? C.modeLocalBadge : C.modeNoLocalBadge}</span>
                         </div>
                         <p class="text-[11px] text-slate-500 leading-relaxed">
-                          ${tx.localDelivEntity
-                            ? `由 <strong>${tx.localDelivEntity.legalName}</strong> 签约收款，付款后可在门户自助申领当地政府法定电子税票（硬件进项税 100% 抵扣零损耗）。`
-                            : `博迅在 ${loc(cty.name)} 暂无本地开票法人（归属 131 个伙伴覆盖国），自动由右侧区域跨境结算中心签约。`}
+                          ${tx.localDelivEntity ? C.modeLocalDesc(tx.localDelivEntity.legalName) : C.modeNoLocalDesc(loc(cty.name))}
                         </p>
                       </button>
 
                       <button type="button" ${state.needLocalTaxInvoice ? "disabled" : ""} onclick="setContractPreference('offshore_hub')" class="p-3.5 rounded-xl border text-left space-y-1.5 transition ${state.needLocalTaxInvoice ? 'opacity-45 cursor-not-allowed border-slate-200 dark:border-slate-800' : (state.contractPreference === 'offshore_hub' || !tx.localDelivEntity) ? 'sku-pill-active' : 'border-slate-200 dark:border-slate-700 hover:border-teal-600'}">
                         <div class="flex items-center justify-between gap-2">
-                          <span class="font-extrabold text-slate-900 dark:text-white">香港/新加坡/波兰跨境签约 (T2–T5)</span>
-                          <span class="px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 font-mono text-[10px] font-bold">0% 销项税</span>
+                          <span class="font-extrabold text-slate-900 dark:text-white">${C.modeOffshoreTitle}</span>
+                          <span class="px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 text-[10px] font-bold">${C.modeOffshoreBadge}</span>
                         </div>
-                        <p class="text-[11px] text-slate-500 leading-relaxed">
-                          跨境支付给博迅离岸中心（香港 0% 税 / 新加坡国际服务 0% 零税率 / 波兰欧盟反向征收 0%），免缴当地增值税/GST（不开交付国本地税票）。
-                        </p>
+                        <p class="text-[11px] text-slate-500 leading-relaxed">${C.modeOffshoreDesc}</p>
                       </button>
                     </div>
 
-                    <!-- Hard Ringfence Toggle: Need Local Statutory Deductible Tax Invoice -->
                     ${tx.localDelivEntity ? `
-                      <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 cursor-pointer">
-                        <div class="flex items-center gap-2">
-                          <input type="checkbox" ${state.needLocalTaxInvoice ? "checked" : ""} onchange="toggleNeedLocalInvoice(this.checked)" class="rounded text-teal-700" />
-                          <span class="font-bold text-slate-800 dark:text-slate-100">我司付款后需要申领【${tx.localDelivEntity.eInvoiceName}】用于本地进项抵扣</span>
-                        </div>
-                        <span class="font-mono text-[10px] text-teal-700 dark:text-teal-300 shrink-0">勾选即硬锁三流合一</span>
+                      <label class="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                        <input type="checkbox" ${state.needLocalTaxInvoice ? "checked" : ""} onchange="toggleNeedLocalInvoice(this.checked)" class="rounded text-teal-700" />
+                        <span class="font-bold text-slate-800 dark:text-slate-100">${C.needLocalInvChk(tx.localDelivEntity.eInvoiceName)}</span>
                       </label>
                     ` : ""}
 
                     ${TAXENG.EU27.has(tx.buyerIso) && tx.buyerIso !== "PL" ? `
-                      <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 cursor-pointer">
-                        <div class="flex items-center gap-2">
-                          <input type="checkbox" ${state.hasValidEuVat ? "checked" : ""} onchange="state.hasValidEuVat=this.checked;renderPage()" class="rounded text-blue-700" />
-                          <span class="font-bold text-blue-950 dark:text-blue-200">我司持有欧盟有效 VIES VAT 税号（适用波兰主体 PL5214064537 0% 欧盟反向征收）</span>
-                        </div>
-                        <span class="font-mono text-[10px] text-blue-700 dark:text-blue-300">Art. 196</span>
+                      <label class="flex items-center gap-2.5 p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 cursor-pointer">
+                        <input type="checkbox" ${state.hasValidEuVat ? "checked" : ""} onchange="state.hasValidEuVat=this.checked;renderPage()" class="rounded text-blue-700" />
+                        <span class="font-bold text-blue-950 dark:text-blue-200">${C.euVatChk}</span>
                       </label>
                     ` : ""}
 
-                    <!-- Matched FINOS Legal Entity Official Credential Card -->
                     <div class="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800 space-y-1.5">
-                      <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="font-mono text-[11px] font-bold text-teal-800 dark:text-teal-300">${tx.modeTitle}</span>
-                        <span class="font-mono text-[10px] px-2 py-0.5 rounded ${ent.sealVerified ? 'bg-teal-700 text-white' : 'bg-amber-100 text-amber-900'}">${ent.sealVerified ? '✓ FINOS 电子章已认证' : '⚠ FINOS 待上传电子章'}</span>
-                      </div>
+                      <div class="text-[11px] font-bold text-teal-800 dark:text-teal-300">${C.contractEntityLbl}</div>
                       <div class="font-extrabold text-sm text-slate-950 dark:text-white">${ent.legalName}</div>
                       <div class="text-[11px] font-mono text-slate-600 dark:text-slate-300">${ent.regLabel}</div>
-                      <div class="text-[11px] text-slate-500 dark:text-slate-400">法定注册地址：${ent.address}</div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400">${C.regAddrLbl}${ent.address}</div>
                       <div class="text-[11px] text-teal-800 dark:text-teal-300 font-semibold pt-1">
-                        📌 开票机制：下单付款不强制拦截税号 → <strong>付款到账后在 FINOS 客户门户自助提交资质申领【${ent.eInvoiceName}】</strong>
+                        ${C.invPolicyNote(ent.eInvoiceName)}
                       </div>
                     </div>
 
-                    <!-- Live Cross-Border Warnings (e.g. T4 Hardware Trapped VAT or Cross-Border WHT) -->
                     ${tx.warnings.map(w => `
                       <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 text-amber-950 dark:text-amber-200 space-y-2 leading-relaxed">
-                        <div class="font-bold">跨境税务与采购成本保护引擎提示：</div>
+                        <div class="font-bold">${C.taxNoticeTitle}</div>
                         <div>${w}</div>
                         ${tx.canSplitHwToLocal && tx.localDelivEntity ? `
                           <button type="button" onclick="switchToLocalEntityForHw('${tx.localDelivEntity.code}')" class="px-3 py-1.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-bold text-[11px]">
-                            一键切换为【${tx.localDelivEntity.legalName}】本地含税直签（免除 +${tx.hwCrossBorderUpliftPct}% 跨境沉淀税损并获当地红票） →
+                            ${C.switchLocalHwBtn(tx.localDelivEntity.legalName)}
                           </button>
                         ` : ""}
                       </div>
@@ -819,102 +1375,75 @@
                     `).join("")}
                   </section>
 
-                  <!-- BLOCK 3: THREE-TRACK B2B PAYMENT & QUOTE SETTLEMENT -->
+                  <!-- STEP 4: PAYMENT & SETTLEMENT -->
                   <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-6 space-y-4 shadow-2xs text-xs">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
                       <div class="flex items-center gap-2">
-                        <span class="w-6 h-6 rounded-full bg-slate-900 dark:bg-teal-600 text-white font-mono text-xs font-extrabold inline-flex items-center justify-center">3</span>
-                        <h2 class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">选择结算与付款轨道（按签约主体自动隔离境内/跨境收单）</h2>
+                        <span class="w-6 h-6 rounded-full bg-slate-900 dark:bg-teal-600 text-white font-mono text-xs font-extrabold inline-flex items-center justify-center">4</span>
+                        <h2 class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">${C.b4Title}</h2>
                       </div>
-                      <span class="font-mono text-[11px] text-slate-500">收款法人：${ent.code} (Org #${ent.orgId})</span>
+                      <span class="text-[11px] text-slate-500">${C.payeeLbl}${ent.legalName}</span>
                     </div>
 
                     <div class="grid sm:grid-cols-3 gap-2.5">
-                      <!-- Track 1: Formal Locked Quote / Bank Wire / PO (B2B #1 Choice) -->
                       <button type="button" onclick="selectPayTrack('formal_quote_wire')" class="p-3.5 rounded-xl border text-left flex flex-col justify-between gap-2 transition ${state.payTrack === 'formal_quote_wire' ? 'sku-pill-active' : 'border-slate-200 dark:border-slate-700 hover:border-teal-600'}">
                         <div class="space-y-1">
-                          <div class="flex items-center justify-between">
-                            <span class="text-sm">📄</span>
-                            <span class="px-1.5 py-0.5 rounded bg-teal-100 dark:bg-teal-900/70 text-teal-800 dark:text-teal-300 text-[10px] font-bold">大额 B2B 零手续费</span>
-                          </div>
-                          <div class="font-extrabold text-slate-900 dark:text-white leading-snug">生成正式锁价单 / 对公电汇</div>
+                          <span class="inline-block px-1.5 py-0.5 rounded bg-teal-100 dark:bg-teal-900/70 text-teal-800 dark:text-teal-300 text-[10px] font-bold">${C.trQuoteBadge}</span>
+                          <div class="font-extrabold text-slate-900 dark:text-white leading-snug">${C.trQuoteTitle}</div>
                         </div>
-                        <div class="text-[11px] text-slate-500">秒出 ${ent.prefix}-QT 正式报价单供内部走审批、回传 PO 或银行公对公转账（免 3.4% 卡费损）</div>
+                        <div class="text-[11px] text-slate-500">${C.trQuoteDesc}</div>
                       </button>
 
-                      <!-- Track 2: Instant Online Pay (CN Domestic Alipay/WeChat vs Overseas Single Stripe Dynamic) -->
                       <button type="button" ${comp.rfqCount > 0 ? "disabled" : ""} onclick="selectPayTrack('instant_pay')" class="p-3.5 rounded-xl border text-left flex flex-col justify-between gap-2 transition ${comp.rfqCount > 0 ? 'opacity-45 cursor-not-allowed border-slate-200 dark:border-slate-800' : state.payTrack === 'instant_pay' ? 'sku-pill-active' : 'border-slate-200 dark:border-slate-700 hover:border-teal-600'}">
                         <div class="space-y-1">
-                          <div class="flex items-center justify-between">
-                            <span class="text-sm">💳</span>
-                            <span class="px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-300 text-[10px] font-bold">极速秒开</span>
-                          </div>
-                          <div class="font-extrabold text-slate-900 dark:text-white leading-snug">在线即付直购</div>
+                          <span class="inline-block px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-300 text-[10px] font-bold">${C.trOnlineBadge}</span>
+                          <div class="font-extrabold text-slate-900 dark:text-white leading-snug">${C.trOnlineTitle}</div>
                         </div>
-                        <div class="text-[11px] text-slate-500">${comp.rfqCount > 0 ? '清单含实时询价硬件，请先用左项锁价后再在线支付' : ent.code === 'CN' ? '境内直连：支付宝企业付 / 微信支付 / 银联企业网银（0.6% 本土费率）' : '海外统一 Stripe 动态收银：企业卡 / HK FPS / SG PayNow / EU SEPA / US ACH'}</div>
+                        <div class="text-[11px] text-slate-500">${comp.rfqCount > 0 ? C.trOnlineRfqLock : ent.code === 'CN' ? C.trOnlineCnDesc : C.trOnlineGlobalDesc}</div>
                       </button>
 
-                      <!-- Track 3: Returning Customer Net 30 Credit Terms -->
                       <button type="button" onclick="selectPayTrack('net30_credit')" class="p-3.5 rounded-xl border text-left flex flex-col justify-between gap-2 transition ${state.payTrack === 'net30_credit' ? 'sku-pill-active' : 'border-slate-200 dark:border-slate-700 hover:border-teal-600'}">
                         <div class="space-y-1">
-                          <div class="flex items-center justify-between">
-                            
-                            <span class="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 text-[10px] font-bold">${state.verifiedProfile ? '已授信可用' : '老客专享'}</span>
-                          </div>
-                          <div class="font-extrabold text-slate-900 dark:text-white leading-snug">Net 30 授信月结挂账</div>
+                          <span class="inline-block px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-300 text-[10px] font-bold">${state.verifiedProfile ? C.trNet30BadgeOk : C.trNet30BadgeReq}</span>
+                          <div class="font-extrabold text-slate-900 dark:text-white leading-snug">${C.trNet30Title}</div>
                         </div>
-                        <div class="text-[11px] text-slate-500">${state.verifiedProfile ? `可用额度 US$${state.verifiedProfile.creditLimitUsd.toLocaleString()}，0首付直接启动交付` : '签约老客户通过上方邮箱验证码识别后即可一键挂账下单'}</div>
+                        <div class="text-[11px] text-slate-500">${state.verifiedProfile ? C.trNet30DescOk(state.verifiedProfile.creditLimitUsd.toLocaleString()) : C.trNet30DescReq}</div>
                       </button>
                     </div>
 
-                    <!-- Contextual Payment Track Details -->
                     ${state.payTrack === "formal_quote_wire" ? `
                       <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
-                        <div class="font-extrabold text-slate-900 dark:text-white">✓ 正式书面锁价报价单（FINOS ${ent.prefix}-QT-2026-*）说明：</div>
+                        <div class="font-extrabold text-slate-900 dark:text-white">${C.quoteInfoTitle}</div>
                         <ul class="space-y-1 text-[11px] text-slate-600 dark:text-slate-300 list-disc pl-4">
-                          <li>签约与收款主体：<strong>${ent.legalName}</strong>（<code>${ent.regLabel}</code>）；</li>
-                          <li>专属收款账户：<strong>${ent.bankChannel}</strong>；</li>
-                          <li>到账核销后，贵司财务可在 FINOS 客户门户一键自助申请 <strong>${ent.eInvoiceName}</strong>。</li>
+                          <li>${C.quoteInfo1(ent.legalName, ent.regLabel)}</li>
+                          <li>${C.quoteInfo2(ent.bankChannel)}</li>
+                          <li>${C.quoteInfo3(ent.eInvoiceName)}</li>
                         </ul>
                       </div>
                     ` : state.payTrack === "instant_pay" ? `
-                      <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+                      <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                           <span class="font-extrabold text-slate-900 dark:text-white">${ent.onlineGateway}</span>
-                          <div class="flex items-center gap-1.5 font-mono text-[10px]">
+                          <div class="flex items-center gap-1.5 text-[11px]">
                             ${ent.code === "CN" ? `
-                              <button type="button" onclick="state.instantMethod='fps_paynow';renderPage()" class="px-2 py-1 rounded border ${state.instantMethod === 'fps_paynow' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white dark:bg-slate-900 border-slate-300'}">支付宝 / 微信扫码</button>
-                              <button type="button" onclick="state.instantMethod='card';renderPage()" class="px-2 py-1 rounded border ${state.instantMethod === 'card' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white dark:bg-slate-900 border-slate-300'}">企业网银公对公</button>
+                              <button type="button" onclick="state.instantMethod='fps_paynow';renderPage()" class="px-2.5 py-1 rounded-lg border font-semibold ${state.instantMethod === 'fps_paynow' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700'}">支付宝 / 微信支付</button>
+                              <button type="button" onclick="state.instantMethod='card';renderPage()" class="px-2.5 py-1 rounded-lg border font-semibold ${state.instantMethod === 'card' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700'}">企业网银</button>
                             ` : `
-                              <button type="button" onclick="state.instantMethod='card';renderPage()" class="px-2 py-1 rounded border ${state.instantMethod === 'card' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white dark:bg-slate-900 border-slate-300'}">Visa / Master / Amex</button>
-                              <button type="button" onclick="state.instantMethod='fps_paynow';renderPage()" class="px-2 py-1 rounded border ${state.instantMethod === 'fps_paynow' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white dark:bg-slate-900 border-slate-300'}">HK FPS / SG PayNow / SEPA</button>
+                              <button type="button" onclick="state.instantMethod='card';renderPage()" class="px-2.5 py-1 rounded-lg border font-semibold ${state.instantMethod === 'card' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700'}">Visa / Mastercard / Amex</button>
+                              <button type="button" onclick="state.instantMethod='fps_paynow';renderPage()" class="px-2.5 py-1 rounded-lg border font-semibold ${state.instantMethod === 'fps_paynow' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700'}">FPS / PayNow / SEPA</button>
                             `}
                           </div>
                         </div>
-                        ${ent.code === "CN" ? `
-                          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-teal-200 dark:border-teal-800 text-[11px] text-slate-700 dark:text-slate-200">
-                            ✓ 已启用<strong>中国大陆境内直连收单通道</strong>（资金直达 <code>北京博迅尼科科技有限公司</code> 境内人民币基本户，不走境外 Stripe，完美符合金税四期数电专票“三流合一”要求）。
-                          </div>
-                        ` : state.instantMethod === "card" ? `
-                          <div class="grid sm:grid-cols-12 gap-2.5">
-                            <input type="text" value="4242 •••• •••• 4242 (Stripe Enterprise 动态商务卡收银)" readonly class="sm:col-span-7 h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs" />
-                            <input type="text" value="08 / 29" readonly class="sm:col-span-3 h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs text-center" />
-                            <input type="text" value="•••" readonly class="sm:col-span-2 h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs text-center" />
-                          </div>
-                        ` : `
-                          <div class="p-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-[11px] text-slate-600 dark:text-slate-300">
-                            ✓ 提交后即刻按收款主体展示 <strong>${ent.code === 'SG' ? 'DBS Singapore PayNow (UEN 201832261R) 动态码' : ent.code === 'PL' ? '欧盟 SEPA Instant 欧元直扣凭证' : 'HSBC Hong Kong FPS 转数快动态二维码'}</strong>，到账后可在门户自助申领税票。
-                          </div>
-                        `}
+                        <div class="text-[11px] text-slate-600 dark:text-slate-300">${C.onlineRedirectNote}</div>
                       </div>
                     ` : `
-                      <div class="p-4 rounded-xl ${state.verifiedProfile ? 'bg-teal-50/70 dark:bg-teal-950/30 border-teal-300 dark:border-teal-700' : 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-300 dark:border-amber-700'} border space-y-2">
+                      <div class="p-4 rounded-xl ${state.verifiedProfile ? 'bg-teal-50/70 dark:bg-teal-950/30 border-teal-300 dark:border-teal-700' : 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-300 dark:border-amber-700'} border space-y-1.5">
                         ${state.verifiedProfile ? `
-                          <div class="font-extrabold text-teal-950 dark:text-teal-200">✓ 已核验 ${state.verifiedProfile.companyName} 有效月结授信账户</div>
-                          <p class="text-[11px] text-slate-600 dark:text-slate-300">本次订单金额将直接计入贵司 FINOS 月度合并账单（Net 30 天账期），提交后无需等待付款确认，技术团队立即启动许可证下发与工程师排期。</p>
+                          <div class="font-extrabold text-teal-950 dark:text-teal-200">${C.net30OkTitle(state.verifiedProfile.companyName)}</div>
+                          <p class="text-[11px] text-slate-600 dark:text-slate-300">${C.net30OkDesc}</p>
                         ` : `
-                          <div class="font-extrabold text-amber-950 dark:text-amber-200">需先完成老客户邮箱轻认证方可挂账下单</div>
-                          <p class="text-[11px] text-slate-600 dark:text-slate-300">请点击第 1 步右上角「老客调取账期/抬头」完成 6 位邮箱验证码校验；若贵司首次采购希望申请月结账期，请先选择「生成正式锁价单」，在 FINOS 门户在线提交授信申请。</p>
+                          <div class="font-extrabold text-amber-950 dark:text-amber-200">${C.net30ReqTitle}</div>
+                          <p class="text-[11px] text-slate-600 dark:text-slate-300">${C.net30ReqDesc}</p>
                         `}
                       </div>
                     `}
@@ -924,7 +1453,7 @@
                     <label class="flex items-start gap-2 pt-1 cursor-pointer">
                       <input type="checkbox" ${state.agreeTerms ? "checked" : ""} onchange="state.agreeTerms=this.checked" class="mt-0.5 rounded text-teal-700" />
                       <span class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                        我确认由 <strong>${ent.legalName}</strong> 作为签约及收款主体，同意按 <code>${tx.modeCode}</code> 标准税务定式执行结算${tx.hwCrossBorderUpliftPct > 0 ? "（含跨境本地采买完税包干条款，不重复开具交付地本地税票）" : "（付款后在 FINOS 客户门户自助提交税号申领法定发票）"}。
+                        ${C.agreeText(ent.legalName)}
                       </span>
                     </label>
 
@@ -934,16 +1463,14 @@
                   </section>
                 </div>
 
-                <!-- ========================================================= -->
-                <!-- RIGHT 5 COLS: APPLE BAG & LIVE T1-T6 TAX LEDGER           -->
-                <!-- ========================================================= -->
+                <!-- RIGHT 5 COLS: ORDER SUMMARY & TAX BREAKDOWN -->
                 <aside class="lg:col-span-5 min-w-0 ads-card p-5 sm:p-6 space-y-4 lg:sticky lg:top-20 text-xs">
                   <div class="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.08] pb-3">
                     <div>
-                      <h2 class="text-sm sm:text-base font-semibold text-[#1d1d1f] dark:text-white">企业采购袋与税务结算明细 (${state.cart.length} 项)</h2>
-                      <div class="text-[11px] text-[#6e6e73]">买方：${tx.buyerIso} → 交付：${loc(cty.name)} (${cty.id}) · 签约法人：${ent.code}</div>
+                      <h2 class="text-sm sm:text-base font-semibold text-[#1d1d1f] dark:text-white">${C.bagTitle} (${state.cart.length})</h2>
+                      <div class="text-[11px] text-[#6e6e73]">${loc(cty.name)} (${cty.id}) · ${state.currency}</div>
                     </div>
-                    <a href="./pricing-marketplace-redesign.html" class="text-xs font-medium text-[#0071e3] dark:text-[#2997ff] hover:underline">+ 继续选购</a>
+                    <a href="./pricing-marketplace-redesign.html" class="text-xs font-medium text-[#0071e3] dark:text-[#2997ff] hover:underline">${C.continueShop}</a>
                   </div>
 
                   <div class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">
@@ -951,15 +1478,16 @@
                       const sub = getCartLineSubtotal(it);
                       const prodRef = MALL.products.find(p => p.id === it.productId);
                       const valMeta = (V8 && prodRef) ? V8.getPriceValidityMeta(prodRef, prodRef.variants[0], state.lang) : null;
+                      const itemTypeLabel = it.isHardware ? C.typeHw : it.recurring ? C.typeSub : C.typeSvc;
                       return `
                         <div class="p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] space-y-2">
                           <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
                               <a href="./pricing-product-detail.html?id=${encodeURIComponent(it.productId)}&country=${state.countryId}" class="font-semibold text-[#1d1d1f] dark:text-white hover:text-[#0071e3] leading-snug block">${loc(it.title)}</a>
-                              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 font-mono text-[10px] text-[#86868b]">
-                                <span>MPN: ${it.sku}</span>
+                              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 text-[10px] text-[#86868b]">
+                                <span class="font-mono">${it.sku}</span>
                                 <span>·</span>
-                                <span>${it.isHardware ? "Physical Hardware" : it.recurring ? "Subscription (OpEx)" : "Engineering / Audit"}</span>
+                                <span>${itemTypeLabel}</span>
                                 ${valMeta ? `<span>·</span><span class="text-[#0071e3] dark:text-[#2997ff]">${valMeta.shortBadge}</span>` : ""}
                               </div>
                               ${it.paymentPlanLabel ? `<div class="mt-1 inline-flex items-center px-2 py-0.5 rounded-md bg-[#0071e3]/[0.08] text-[#0066cc] dark:text-[#2997ff] text-[10px] font-medium">${loc(it.paymentPlanLabel)}</div>` : ""}
@@ -973,7 +1501,7 @@
                               <button type="button" onclick="stepItem('${it.uid}', 1)" class="w-6 h-6 font-semibold">+</button>
                             </div>
                             <div class="text-right font-mono font-semibold text-[#1d1d1f] dark:text-white tabular-nums">
-                              ${it.isRfq ? "2h Channel Price Lock" : fmtAmount(sub)}
+                              ${it.isRfq ? rfqTextMap[state.lang] : fmtAmount(sub)}
                               <span class="text-[10px] font-normal text-[#86868b] ml-0.5">/${loc(it.unitText)}</span>
                             </div>
                           </div>
@@ -982,41 +1510,39 @@
                     }).join("")}
                   </div>
 
-                  <!-- Cross-Device & CFO/Approver Shareable Bag Link Card -->
                   <div class="p-3 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                      <div class="text-[11px] font-semibold text-[#1d1d1f] dark:text-white">跨设备接力 / 转交老板或财务付款</div>
-                      <div class="text-[10px] text-[#6e6e73] truncate">免登录一键还原完整采购清单与 11 国税额</div>
+                      <div class="text-[11px] font-semibold text-[#1d1d1f] dark:text-white">${C.shareCardTitle}</div>
+                      <div class="text-[10px] text-[#6e6e73] truncate">${C.shareCardSub}</div>
                     </div>
                     <button type="button" onclick="shareCheckoutBag()" class="px-3 py-1.5 rounded-full bg-white dark:bg-[#161617] border border-black/[0.1] dark:border-white/[0.14] hover:border-[#0071e3] text-[11px] font-semibold text-[#0071e3] dark:text-[#2997ff] shrink-0 transition">
-                      复制专属链接
+                      ${C.shareBtn}
                     </button>
                   </div>
 
-                  <!-- Financial & Tax Engine Totals Breakdown -->
                   <div class="p-4 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] space-y-2.5">
                     <div class="flex justify-between">
-                      <span class="text-[#6e6e73]">未税目录净额合计 (Net Excl. Tax)</span>
+                      <span class="text-[#6e6e73]">${C.netSubLbl}</span>
                       <span class="font-mono font-semibold text-[#1d1d1f] dark:text-white tabular-nums">${fmtAmount(comp.netSubtotal)}</span>
                     </div>
                     ${comp.hwUpliftAmt > 0 ? `
                       <div class="flex justify-between text-amber-800 dark:text-amber-300">
-                        <span>跨境异地本地硬件完税与调拨缓冲 (+${tx.hwCrossBorderUpliftPct}%)</span>
+                        <span>${C.hwUpliftLbl(tx.hwCrossBorderUpliftPct)}</span>
                         <span class="font-mono font-semibold tabular-nums">+${fmtAmount(comp.hwUpliftAmt)}</span>
                       </div>
                     ` : ""}
                     <div class="flex justify-between ${comp.totalTaxAmt === 0 ? 'text-[#0071e3] dark:text-[#2997ff]' : 'text-[#1d1d1f] dark:text-white'}">
-                      <span>法定销项税 (${tx.outputServiceTaxPct === 0 && tx.outputGoodsTaxPct === 0 ? '0% 跨境免税/零税率' : ent.taxName})</span>
+                      <span>${C.taxLbl} (${tx.outputServiceTaxPct === 0 && tx.outputGoodsTaxPct === 0 ? C.taxZero : ent.taxName})</span>
                       <span class="font-mono font-semibold tabular-nums">${comp.totalTaxAmt === 0 ? fmtAmount(0) + ' (0%)' : '+' + fmtAmount(comp.totalTaxAmt)}</span>
                     </div>
                     <div class="flex justify-between text-[11px] text-[#6e6e73]">
-                      <span>签约及开票法人</span>
-                      <span class="font-mono truncate max-w-[210px] text-[#1d1d1f] dark:text-white">${ent.legalName}</span>
+                      <span>${C.entityShortLbl}</span>
+                      <span class="truncate max-w-[210px] font-medium text-[#1d1d1f] dark:text-white">${ent.legalName}</span>
                     </div>
                     <div class="pt-2.5 border-t border-black/[0.08] dark:border-white/[0.1] flex items-baseline justify-between">
-                      <span class="font-semibold text-sm text-[#1d1d1f] dark:text-white">${state.payTrack === "instant_pay" ? "应付总额" : "正式锁价总额"}</span>
+                      <span class="font-semibold text-sm text-[#1d1d1f] dark:text-white">${state.payTrack === "instant_pay" ? C.totalPayLbl : C.totalQuoteLbl}</span>
                       <span class="font-mono text-xl font-semibold text-[#1d1d1f] dark:text-white tabular-nums tracking-tight">
-                        ${fmtAmount(comp.dueNow)}${comp.rfqCount ? ` + ${comp.rfqCount} RFQ` : ""}
+                        ${fmtAmount(comp.dueNow)}${comp.rfqCount ? ` + ${comp.rfqCount} ${rfqTextMap[state.lang]}` : ""}
                       </span>
                     </div>
                   </div>
@@ -1030,473 +1556,184 @@
       }
 
       /* ===================================================================== */
-      /* STAGE B: POST-ORDER CONFIRMATION & FINOS DUAL-ROLE PORTAL SANDBOX     */
+      /* STAGE B: ORDER / QUOTE CONFIRMATION, PAYMENT & SELF-SERVICE INVOICE   */
       /* ===================================================================== */
-      function renderOrderConfirmedAndPortalSandbox() {
+      function renderOrderConfirmed() {
+        const C = getCopy();
         const ord = state.submittedOrder;
         const cty = getCountry(ord.countryId);
-        const isPaid = ord.payTrack === "instant_pay" || ord.payTrack === "net30_credit";
+        const isPaid = ord.payTrack === "instant_pay" || ord.payTrack === "net30_credit" || Boolean(state.remittanceReceiptRef);
 
-        document.getElementById("mobile-checkout-bar").innerHTML = `
+        const mobBar = document.getElementById("mobile-checkout-bar");
+        mobBar.classList.remove("hidden");
+        mobBar.innerHTML = `
           <div class="flex items-center gap-2">
-            <button type="button" onclick="printQuoteSheet()" class="flex-1 h-10 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-extrabold">打印 / 导出 PDF</button>
-            <button type="button" onclick="backToEditCheckout()" class="flex-1 h-10 rounded-full bg-teal-700 text-white text-xs font-extrabold">返回收银台重测</button>
+            <button type="button" onclick="printQuoteSheet()" class="flex-1 h-10 rounded-full border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold">${C.btnPrintPdf}</button>
+            <button type="button" onclick="backToEditCheckout()" class="flex-1 h-10 rounded-full ads-btn-primary text-xs font-semibold">${C.btnBackEdit}</button>
           </div>
         `;
 
         return `
           <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-5 sm:pt-7 space-y-6 fade-in">
 
-            <!-- 1. ORDER / FORMAL QUOTE SUCCESS & MAGIC LINK PROVISIONING CARD -->
+            <!-- 1. CONFIRMATION SUMMARY CARD -->
             <section class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-teal-600/50 p-5 sm:p-8 shadow-sm space-y-5">
               <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
                 <div class="space-y-1.5">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full bg-teal-700 text-white font-mono text-xs font-extrabold">
-                      ${ord.payTrack === "instant_pay" ? "✓ 在线支付成功 · 已转入 FINOS 自动交付" : ord.payTrack === "net30_credit" ? "✓ Net 30 授信挂账成功 · 已启动交付" : "✓ 商城阶梯价已锁定 · FINOS 正式报价单已签发"}
+                    <span class="px-2.5 py-0.5 rounded-full bg-teal-700 text-white text-xs font-bold">
+                      ${ord.payTrack === "instant_pay" ? C.confBadgePaid : ord.payTrack === "net30_credit" ? C.confBadgeNet30 : C.confBadgeQuote}
                     </span>
-                    <span class="font-mono text-xs text-slate-500">FINOS 单号：<strong class="text-slate-950 dark:text-white">${ord.finosRef}</strong></span>
+                    <span class="font-mono text-xs text-slate-500">${C.refLbl}<strong class="text-slate-950 dark:text-white">${ord.orderRef}</strong></span>
                   </div>
                   <h1 class="text-lg sm:text-2xl font-extrabold text-slate-950 dark:text-white">
-                    ${ord.companyName} — 感谢在博迅全球企业商城下单！
+                    ${C.confTitle(ord.companyName)}
                   </h1>
-                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-                    ${ord.isNewSilentAccount
-                      ? `系统已通过 HMAC 签名接口在 FINOS 后台为您<strong>自动静默建档（客户号 ${ord.finosCustomerId}）</strong>，并已向 <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono">${ord.workEmail}</code> 发送了正式 PDF 报价/收据及 <strong>免密一键登录门户链接（Magic Link）</strong>。`
-                      : `已自动关联贵司现有 FINOS 档案（<code>${ord.finosCustomerId}</code>），订单、发票与新增订阅/设备资产已实时同步至贵司客户门户。`}
+                  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    ${C.confSub(ord.workEmail)}
                   </p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                  <button type="button" onclick="printQuoteSheet()" class="px-4 py-2.5 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-xs font-extrabold shadow-xs">打印 / 导出正式 PDF 报价结算单</button>
-                  <button type="button" onclick="backToEditCheckout()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold">← 返回修改结算方式</button>
+                  <button type="button" onclick="printQuoteSheet()" class="px-4 py-2.5 rounded-xl bg-slate-950 dark:bg-white text-white dark:text-slate-950 text-xs font-extrabold shadow-xs">${C.btnPrintPdf}</button>
+                  <button type="button" onclick="backToEditCheckout()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold">${C.btnBackEdit}</button>
                 </div>
               </div>
 
-              <!-- Summary Strip -->
               <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
                 <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-                  <div class="text-slate-400">交付国家与枢纽</div>
-                  <div class="font-extrabold text-slate-900 dark:text-white mt-0.5">${loc(cty.name)} (${cty.hub})</div>
+                  <div class="text-slate-400">${C.sumRegion}</div>
+                  <div class="font-extrabold text-slate-900 dark:text-white mt-0.5">${loc(cty.name)} (${cty.id})</div>
                 </div>
                 <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-                  <div class="text-slate-400">出票与签约主体</div>
+                  <div class="text-slate-400">${C.sumEntity}</div>
                   <div class="font-extrabold text-slate-900 dark:text-white mt-0.5 truncate">${ord.entity}</div>
                 </div>
                 <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-                  <div class="text-slate-400">月度周期订阅 (OpEx)</div>
+                  <div class="text-slate-400">${C.sumRec}</div>
                   <div class="font-mono font-extrabold text-slate-900 dark:text-white mt-0.5">${fmtAmount(ord.recTotal, ord.currency)} / mo</div>
                 </div>
                 <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-                  <div class="text-slate-400">${isPaid ? "已结算/挂账总额" : "14天锁定总价"}</div>
-                  <div class="font-mono font-extrabold text-[#1d1d1f] dark:text-white mt-0.5">${fmtAmount(ord.dueNow, ord.currency)}${ord.rfqCount ? ` + ${ord.rfqCount} RFQ` : ""}</div>
+                  <div class="text-slate-400">${isPaid ? C.sumTotalPaid : C.sumTotalQuote}</div>
+                  <div class="font-mono font-extrabold text-[#1d1d1f] dark:text-white mt-0.5">${fmtAmount(ord.dueNow, ord.currency)}${ord.rfqCount ? ` + ${ord.rfqCount} ${rfqTextMap[state.lang]}` : ""}</div>
                 </div>
               </div>
             </section>
 
-            <!-- ============================================================= -->
-            <!-- 2. INTERACTIVE FINOS CUSTOMER PORTAL DUAL-ROLE HANDOVER VIEW  -->
-            <!--    Proves how customer.brocent.com cleanly separates          -->
-            <!--    Buyer/Finance vs IT Ticket User roles post-checkout!       -->
-            <!-- ============================================================= -->
-            <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
-              <div class="p-4 sm:p-6 bg-slate-900 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div class="space-y-1">
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="px-2 py-0.5 rounded bg-teal-500/20 text-teal-300 border border-teal-500/40 font-mono text-[10px] font-bold">customer.brocent.com · FINOS 后厂承接实景沙盒</span>
-                    <span class="text-xs text-slate-300">客户点击确认邮件中的 Magic Link 后进入的门户视图：</span>
-                  </div>
-                  <h2 class="text-base sm:text-lg font-extrabold">FINOS 客户门户「双角色分权视图」—— 采购财务不看杂乱工单，IT 员工不碰敏感账单</h2>
+            <!-- 2. PAYMENT & POST-PAYMENT SELF-SERVICE TAX INVOICE -->
+            <div class="grid md:grid-cols-2 gap-5 text-xs">
+              <!-- Payment & Wire Remittance Card -->
+              <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-3.5 shadow-2xs">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">${C.cardPayTitle}</h2>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isPaid ? 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300' : 'bg-amber-100 text-amber-800'}">${isPaid ? C.statusPaid : C.statusQuote}</span>
                 </div>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                  ${C.bankAcctLbl}<strong class="font-mono text-slate-900 dark:text-white">${ord.bank}</strong><br>
+                  ${isPaid
+                    ? C.paidNote(state.remittanceReceiptRef || ord.orderRef)
+                    : C.unpaidNote}
+                </p>
+                ${!isPaid ? `
+                  <div class="flex gap-2">
+                    <input type="text" value="${state.remittanceRefInput || ''}" oninput="state.remittanceRefInput=this.value" placeholder="${C.phRemit}" class="flex-1 min-w-0 h-9 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-xs" />
+                    <button type="button" onclick="submitRemittanceProof()" class="px-3.5 h-9 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold shrink-0">${C.btnRemit}</button>
+                  </div>
+                ` : ""}
+                <div class="pt-1 flex flex-wrap gap-2">
+                  <button type="button" onclick="printQuoteSheet()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-bold">${C.btnDownloadPdf}</button>
+                  ${!isPaid && ord.rfqCount === 0 ? `<button type="button" onclick="startOnlinePaymentSession()" class="px-4 py-2 rounded-xl bg-[#0071e3] text-white font-bold">${C.btnPayNow}</button>` : ""}
+                </div>
+              </section>
 
-                <!-- Dual Role Toggle! -->
-                <div class="inline-flex rounded-xl p-1 bg-slate-800 border border-slate-700 text-xs font-extrabold shrink-0 self-start lg:self-auto">
-                  <button type="button" onclick="setPortalRole('billing_buyer')" class="px-3.5 py-2 rounded-lg transition ${state.portalPreviewRole === 'billing_buyer' ? 'bg-teal-600 text-white shadow-xs' : 'text-slate-300 hover:text-white'}">
-                    💼 采购与财务角色 (Buyer / Billing)
+              <!-- Self-Service Tax Invoice Card -->
+              <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6 space-y-3.5 shadow-2xs">
+                <div class="flex items-center justify-between gap-2">
+                  <h2 class="text-sm sm:text-base font-extrabold text-slate-950 dark:text-white">${C.cardInvTitle}</h2>
+                  <span class="px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300 text-[11px] font-bold">${ord.eInvoiceName}</span>
+                </div>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                  ${C.invEntityLbl}<strong>${ord.entity}</strong>（<span class="font-mono">${ord.entityRegLabel}</span>）<br>
+                  ${ord.isCrossBorderZeroTax ? C.invOffshoreNote : C.invLocalNote(ord.eInvoiceName)}
+                </p>
+                ${state.einvoiceIssued ? `
+                  <div class="p-3 rounded-xl bg-teal-50 dark:bg-teal-950/50 border border-teal-300 dark:border-teal-700 text-teal-900 dark:text-teal-200 font-bold leading-relaxed">
+                    ${C.invSubmittedMsg(state.einvoiceTicketRef, state.einvoiceIssuedLabel || ord.eInvoiceName, state.einvoiceTaxIdInput)}
+                  </div>
+                ` : `
+                  <button type="button" onclick="toggleEinvoiceForm()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold">
+                    ${state.einvoiceFormOpen ? C.btnCloseInv : C.btnOpenInv}
                   </button>
-                  <button type="button" onclick="setPortalRole('it_operator')" class="px-3.5 py-2 rounded-lg transition ${state.portalPreviewRole === 'it_operator' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-300 hover:text-white'}">
-                    IT 运维与工单角色 (IT / Tickets)
-                  </button>
-                </div>
-              </div>
+                `}
+              </section>
+            </div>
 
-              ${state.portalPreviewRole === "billing_buyer" ? `
-                <!-- ROLE VIEW A: PROCUREMENT & FINANCE (Clean Orders, Quotes, Invoices, Subscriptions, Signing) -->
-                <div class="p-4 sm:p-6 space-y-5 text-xs">
-                  <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <span class="font-extrabold text-slate-900 dark:text-white">当前门户导航（仅展示商务与财务模块）：</span>
-                      <span class="px-2.5 py-1 rounded-lg bg-teal-700 text-white font-bold">订单与锁价单 (1)</span>
-                      <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">发票与对公水单</span>
-                      <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">云订阅自助增席/续费</span>
-                      <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">电子合同 Signing Center</span>
-                    </div>
-                    <span class="text-[11px] text-teal-700 dark:text-teal-400 font-semibold">✓ 已自动隐藏一线员工日常 IT 报障工单干扰</span>
+            ${state.einvoiceFormOpen && !state.einvoiceIssued ? `
+              <section class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-teal-600/40 p-5 sm:p-6 space-y-4 text-xs fade-in">
+                <div class="font-extrabold text-sm text-slate-950 dark:text-white">${C.invFormTitle(ord.eInvoiceName)}</div>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                  <div class="space-y-1">
+                    <label class="font-bold text-slate-700 dark:text-slate-200">${C.invTypeLbl}</label>
+                    <select onchange="state.einvoiceKind=this.value;renderPage()" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-semibold">
+                      ${ord.isCrossBorderZeroTax || ord.entityCode === "HK"
+                        ? `<option value="crossborder_commercial_invoice">Commercial Invoice (0%)</option>`
+                        : ord.entityCode === "CN"
+                          ? `<option value="cn_special_fapiao" ${state.einvoiceKind !== 'cn_general_fapiao' ? 'selected' : ''}>增值税专用发票（数电专票）</option><option value="cn_general_fapiao" ${state.einvoiceKind === 'cn_general_fapiao' ? 'selected' : ''}>增值税普通发票（数电普票）</option>`
+                          : `<option value="local_statutory_tax_invoice">${ord.eInvoiceName}</option><option value="crossborder_commercial_invoice">Commercial Invoice</option>`}
+                    </select>
                   </div>
-
-                  <div class="grid md:grid-cols-3 gap-4">
-                    <!-- Card 1: Order / Quote Status & Regional Payment / Remittance Proof -->
-                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
-                      <div class="flex items-center justify-between">
-                        <span class="font-mono text-[11px] font-bold text-teal-700 dark:text-teal-300">${ord.finosRef}</span>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isPaid || state.remittanceReceiptRef ? 'bg-teal-100 text-teal-800' : 'bg-amber-100 text-amber-800'}">${isPaid || state.remittanceReceiptRef ? '已收款核销 / 履约中' : '锁价有效 (14天)'}</span>
-                      </div>
-                      <div class="font-extrabold text-sm text-slate-900 dark:text-white">FINOS 商机与锁价单已落库（共 ${ord.items.length} 项）</div>
-                      <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                        收款渠道：<code>${ord.bank}</code>。<br>
-                        ${isPaid || state.remittanceReceiptRef
-                          ? `款项/授信已核销（${state.remittanceReceiptRef || "ONLINE-PAID"}），云授权 1–4h 自动下发，硬件 S/N 出库归档。`
-                          : "支持唤起分区域在线收银台（Stripe / 支付宝 / 微信 / PayNow / 转数快 FPS）或登记银行电汇流水号核销。"}
-                      </p>
-                      ${!isPaid && !state.remittanceReceiptRef ? `
-                        <div class="pt-1 flex gap-1.5">
-                          <input type="text" value="${state.remittanceRefInput || ''}" oninput="state.remittanceRefInput=this.value" placeholder="输入水单号 / PayNow / FPS 流水号" class="flex-1 min-w-0 h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 font-mono text-[11px]" />
-                          <button type="button" onclick="submitDemoRemittanceProof()" class="px-3 h-8 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-[11px] shrink-0">登记核销</button>
-                        </div>
-                      ` : ""}
-                      <div class="pt-1 flex gap-2 flex-wrap">
-                        <button type="button" onclick="printQuoteSheet()" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 font-bold text-[11px]">下载 PDF 报价/账单</button>
-                        ${!isPaid && !state.remittanceReceiptRef ? `<button type="button" onclick="launchDemoStripeSession()" class="px-3 py-1.5 rounded-lg bg-[#0071e3] text-white font-bold text-[11px]">唤起区域在线支付 →</button>` : ""}
-                      </div>
-                    </div>
-
-                    <!-- Card 2: Post-Payment Self-Service Statutory E-Invoice Center -->
-                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
-                      <div class="flex items-center justify-between">
-                        <span class="font-mono text-[11px] font-bold text-slate-500">POST-PAYMENT E-INVOICE</span>
-                        <span class="px-2 py-0.5 rounded bg-teal-100 dark:bg-teal-950 text-teal-800 dark:text-teal-300 font-mono text-[10px] font-bold">${ord.modeCode}</span>
-                      </div>
-                      <div class="font-extrabold text-sm text-slate-900 dark:text-white">付款后自助申请法定电子税票（不默认乱开）</div>
-                      <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                        开票法人：<strong>${ord.entity}</strong>（<code>${ord.entityRegLabel}</code>）。<br>
-                        ${(ord.hwCrossBorderUpliftPct > 0 || ord.modeCode === "T2" || ord.modeCode === "T3" || ord.modeCode === "T4")
-                          ? "本单采用 0% 跨境枢纽签约（T2/T3/T4），依法仅签发离岸签约主体 0% Commercial Invoice，系统已硬锁禁止申领交付地本地抵扣专票/红票。"
-                          : `遵循各国税控法规付款瞬间不盲开；核对抬头税号后点击下方自助申领【${ord.eInvoiceName}】。`}
-                      </p>
-                      ${state.einvoiceIssued ? `
-                        <div class="p-2.5 rounded-lg bg-teal-50 dark:bg-teal-950/50 border border-teal-300 dark:border-teal-700 text-[11px] text-teal-900 dark:text-teal-200 font-bold">
-                          ✓ 已提交 FINOS 税控队列（单号：<code>${state.einvoiceTicketRef || 'EINV-2026-881204'}</code> · 票种：${state.einvoiceIssuedLabel || ord.eInvoiceName} · 税号：${state.einvoiceTaxIdInput || "0% 跨境免税号"}）。
-                        </div>
-                      ` : `
-                        <button type="button" onclick="toggleEinvoiceForm()" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-bold text-[11px]">
-                          ${state.einvoiceFormOpen ? "收起自助开票工作台" : "自助申请法定税票 / Commercial Invoice"}
-                        </button>
-                      `}
-                    </div>
-
-                    <!-- Card 3: Subscriptions & Signing Center -->
-                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
-                      <div class="font-mono text-[11px] font-bold text-slate-500">SIGNING CENTER &amp; CO-TERMING</div>
-                      <div class="font-extrabold text-sm text-slate-900 dark:text-white">电子合同签署与云订阅自助增席</div>
-                      <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                        ${(ord.hasManagedMsa || ord.hasAuditNda)
-                          ? "系统已自动生成待签《Managed IT 服务协议 / 保密协议 NDA》电子信封，法务或负责人在线点选即可完成签署。"
-                          : "已购云许可证到期前 30 天自动提醒，采购可在此一键按剩余天数折算（Co-terming）自助增购席位。"}
-                      </p>
-                      <button type="button" onclick="toast('演示：已调起 FINOS Signing Center 在线电子签章预览')" class="px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-teal-700 text-white font-bold text-[11px]">
-                        ${(ord.hasManagedMsa || ord.hasAuditNda) ? "在线签署电子协议" : "自助增购云席位"}
-                      </button>
-                    </div>
+                  <div class="space-y-1">
+                    <label class="font-bold text-slate-700 dark:text-slate-200">${C.invBuyerLbl}</label>
+                    <input type="text" value="${state.einvoiceTitleInput || ord.companyName}" oninput="state.einvoiceTitleInput=this.value" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-bold" />
                   </div>
-
-                  ${state.einvoiceFormOpen && !state.einvoiceIssued ? `
-                    <div class="p-4 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-300 dark:border-teal-700 space-y-3 fade-in">
-                      <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="font-extrabold text-sm text-slate-950 dark:text-white">POST /api/public-store/invoice-request — 自助申领【${ord.eInvoiceName}】</div>
-                        <span class="font-mono text-[10px] text-teal-800 dark:text-teal-300">11国法定税号格式强校验 · T2/T3/T4 跨境税锁联动</span>
-                      </div>
-                      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                        <div class="space-y-1">
-                          <label class="font-bold text-slate-700 dark:text-slate-200">申请法定票种 *</label>
-                          <select onchange="state.einvoiceKind=this.value;renderPage()" class="w-full h-9 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold">
-                            ${(ord.hwCrossBorderUpliftPct > 0 || ord.modeCode === "T2" || ord.modeCode === "T3" || ord.modeCode === "T4" || ord.entityCode === "HK")
-                              ? `<option value="crossborder_commercial_invoice">0% 跨境商业发票 (Offshore Commercial Invoice)</option>`
-                              : ord.entityCode === "CN"
-                                ? `<option value="cn_special_fapiao" ${state.einvoiceKind !== 'cn_general_fapiao' ? 'selected' : ''}>金税四期 · 数电增值税专用发票 (6%/13%)</option><option value="cn_general_fapiao" ${state.einvoiceKind === 'cn_general_fapiao' ? 'selected' : ''}>金税四期 · 数电增值税普通发票</option>`
-                                : `<option value="local_statutory_tax_invoice">${ord.eInvoiceName}</option><option value="crossborder_commercial_invoice">标准商业发票 (Commercial Invoice)</option>`}
-                          </select>
-                        </div>
-                        <div class="space-y-1">
-                          <label class="font-bold text-slate-700 dark:text-slate-200">${ord.eInvoiceFields[0] || "买方法定企业抬头"} *</label>
-                          <input type="text" value="${state.einvoiceTitleInput || ord.companyName}" oninput="state.einvoiceTitleInput=this.value" class="w-full h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-bold" />
-                        </div>
-                        <div class="space-y-1">
-                          <label class="font-bold text-slate-700 dark:text-slate-200">${ord.eInvoiceFields[1] || "法定纳税识别号 / UEN / 统编 / VAT"} *</label>
-                          <input type="text" value="${state.einvoiceTaxIdInput || ''}" oninput="state.einvoiceTaxIdInput=this.value" placeholder="${ord.entityCode === 'CN' ? '18位统一社会信用代码' : ord.entityCode === 'TW' ? '8位统一编号 (GUI)' : ord.entityCode === 'SG' ? '9-10位 ACRA UEN' : ord.entityCode === 'VN' ? '10/13位越南税号 MST' : '输入法定税号'}" class="w-full h-9 px-3 rounded-lg border border-teal-500 bg-white dark:bg-slate-900 font-mono text-xs" />
-                        </div>
-                        <div class="space-y-1">
-                          <label class="font-bold text-slate-700 dark:text-slate-200">${ord.entityCode === 'CN' && state.einvoiceKind !== 'cn_general_fapiao' ? '基本户开户行及账号 (数电专票必填) *' : (ord.eInvoiceFields[2] || '收票邮箱 / Peppol ID')}</label>
-                          <input type="text" value="${state.einvoiceBranchInput || ''}" oninput="state.einvoiceBranchInput=this.value" placeholder="${ord.entityCode === 'CN' ? '如：招商银行北京朝阳支行 1109****' : ord.workEmail}" class="w-full h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs" />
-                        </div>
-                      </div>
-                      ${state.einvoiceError ? `<div class="p-2.5 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800 text-red-700 dark:text-red-300 text-[11px] font-bold">${state.einvoiceError}</div>` : ""}
-                      <div class="flex items-center justify-end gap-2">
-                        <button type="button" onclick="toggleEinvoiceForm()" class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-bold">取消</button>
-                        <button type="button" onclick="issueStatutoryEinvoice()" class="px-4 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold">校验法定税号并提交 FINOS 开票队列 →</button>
-                      </div>
-                    </div>
-                  ` : ""}
-                </div>
-              ` : `
-                <!-- ROLE VIEW B: IT ADMIN & TICKET USER (Tickets, Token Balance, S/N Assets, Projects — Zero Financial Exposure) -->
-                <div class="p-4 sm:p-6 space-y-5 text-xs">
-                  <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-slate-800">
-                    <div class="flex items-center gap-2 flex-wrap">
-                      <span class="font-extrabold text-slate-900 dark:text-white">当前门户导航（仅展示 IT 运维与工单模块）：</span>
-                      <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold">工单服务台 Tickets</span>
-                      <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">S/N 硬件资产台账</span>
-                      <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">142国工时令牌余额</span>
-                      <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold">新办/审计项目看板</span>
-                    </div>
-                    <span class="text-[11px] text-blue-700 dark:text-blue-400 font-semibold">财务发票与授信扣款已按 RBAC 权限向普通提单员隔离</span>
+                  <div class="space-y-1">
+                    <label class="font-bold text-slate-700 dark:text-slate-200">${C.invTaxIdLbl}</label>
+                    <input type="text" value="${state.einvoiceTaxIdInput || ''}" oninput="state.einvoiceTaxIdInput=this.value" placeholder="${ord.entityCode === 'CN' ? '18位统一社会信用代码' : ord.entityCode === 'TW' ? '8位统一编号' : ord.entityCode === 'SG' ? 'ACRA UEN' : ord.entityCode === 'VN' ? '10/13位税号 MST' : 'Tax ID / VAT'}" class="w-full h-10 px-3 rounded-xl border border-teal-500 bg-white dark:bg-slate-950 font-mono text-xs" />
                   </div>
-
-                  <div class="grid md:grid-cols-3 gap-4">
-                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
-                      <div class="font-mono text-[11px] font-bold text-blue-700 dark:text-blue-400">BCS IT TICKETS &amp; SLA</div>
-                      <div class="font-extrabold text-sm text-slate-900 dark:text-white">多语种工单报障与 142 国现场派单</div>
-                      <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                        商城购买的「包月 IT 托管」或「预付工时令牌卡」生效后，客户 IT 与授权员工直接在此提工单、查看 15–30 分钟首次响应 SLA 与现场工程师上门轨迹。
-                      </p>
-                      <button type="button" onclick="toast('演示：已新建 IT 支持工单并关联刚购买的托管/工时服务权益')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold text-[11px]">+ 提交新 IT 支持工单</button>
-                    </div>
-
-                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
-                      <div class="font-mono text-[11px] font-bold text-slate-500">BCS IT ASSET MANAGER</div>
-                      <div class="font-extrabold text-sm text-slate-900 dark:text-white">商城所购硬件自动入库资产台账</div>
-                      <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                        在官网商城采购的每一台笔记本、服务器、防火墙出库后，其 <strong>原厂 S/N 序列号与保修到期日自动写入此处</strong>；设备故障时点一下该资产即可一键转报修工单。
-                      </p>
-                      <button type="button" onclick="toast('演示：展开查看 S/N 序列号、Intune/ABM 状态与原厂 NBD 保修期')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 font-bold text-[11px]">查看已纳管硬件 S/N 台账</button>
-                    </div>
-
-                    <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2.5">
-                      <div class="font-mono text-[11px] font-bold text-slate-500">REQUEST TO BUYER WORKFLOW</div>
-                      <div class="font-extrabold text-sm text-slate-900 dark:text-white">需增购配件？一键推给公司采购审批</div>
-                      <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
-                        普通 IT 运维员在商城配好扩展坞或新员工电脑清单后，可生成「内部请购单」一键推送给公司的 <code>Buyer / 采购财务角色</code> 审批付款，权责严密不越权。
-                      </p>
-                      <a href="./pricing-marketplace-redesign.html" class="inline-block px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-600 font-bold text-[11px]">去商城选配件发起请购 →</a>
-                    </div>
+                  <div class="space-y-1">
+                    <label class="font-bold text-slate-700 dark:text-slate-200">${C.invBankOrEmailLbl}</label>
+                    <input type="text" value="${state.einvoiceBranchInput || ''}" oninput="state.einvoiceBranchInput=this.value" placeholder="${ord.entityCode === 'CN' ? '开户银行及账号' : ord.workEmail}" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs" />
                   </div>
                 </div>
-              `}
-            </section>
-          </div>
-        `;
-      }
-
-      /* ===================================================================== */
-      /* MODAL 6B: BROCENT 11 LEGAL ENTITIES & T1-T6 GLOBAL TAX RULEBOOK       */
-      /* ===================================================================== */
-      function renderEntityModal() {
-        if (!state.entityModalOpen) return;
-        const rows = TAXENG.ENTITY_LIST;
-        document.getElementById("entity-modal-inner").innerHTML = `
-          <div class="px-5 sm:px-6 py-4 bg-slate-950 text-white flex items-center justify-between gap-3">
-            <div>
-              <div class="text-[11px] font-mono text-amber-300">FINOS MCP LIVE REGISTRY · 11 ACTIVE CONTRACTING ENTITIES × 6 TRANSACTION MODES</div>
-              <h3 class="text-sm sm:text-base font-extrabold">博迅（Brocent）全球 11 家法定签约组织证照主台账 &amp; T1–T6 标准跨境税务引擎</h3>
-            </div>
-            <button type="button" onclick="openEntityModal(false)" class="w-8 h-8 rounded-lg bg-slate-800 text-white">✕</button>
-          </div>
-
-          <div class="p-4 sm:p-6 space-y-5 text-xs max-h-[82vh] overflow-y-auto">
-            <div class="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 text-slate-800 dark:text-slate-200 leading-relaxed">
-              <strong>组合收敛数学逻辑：</strong> <code>142 买方国 × 11 家博迅法人 × 142 交付国 × 4 类税法标的 = 887,216 种理论组合</code>。通过下方 <strong>11 家法人注册表</strong> 与 <strong>T1–T6 六大标准交易定式</strong>，全部交易实现 100% 自动判别；未来新设第 12 家海外公司（如韩国 KR / 迪拜 AE）仅需在 FINOS 新增一行法人配置，全站零代码修改即时生效。
-            </div>
-
-            <!-- 11 Legal Entities Table -->
-            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
-              <table class="w-full text-left border-collapse">
-                <thead>
-                  <tr class="bg-slate-900 text-white text-[11px]">
-                    <th class="p-2.5">FINOS ID</th>
-                    <th class="p-2.5">国家/角色</th>
-                    <th class="p-2.5">法定全称 &amp; 注册地址</th>
-                    <th class="p-2.5">营业执照号 / 注册编号 / 税号</th>
-                    <th class="p-2.5">法定税率 &amp; 电子票制</th>
-                    <th class="p-2.5">FINOS 印章/数据状态</th>
-                  </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-                  ${rows.map(e => `
-                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 align-top">
-                      <td class="p-2.5 font-mono font-bold whitespace-nowrap">Org #${e.orgId}<br><span class="text-[10px] text-teal-700 dark:text-teal-400">${e.prefix}-QT-*</span></td>
-                      <td class="p-2.5 font-bold whitespace-nowrap">${e.code}${e.canActAsHub ? '<span class="block text-[10px] text-blue-600 dark:text-blue-400">跨境枢纽</span>' : '<span class="block text-[10px] text-slate-400">本地闭环</span>'}</td>
-                      <td class="p-2.5 min-w-[230px]">
-                        <div class="font-extrabold text-slate-900 dark:text-white">${e.legalName}</div>
-                        <div class="text-[11px] text-slate-500 mt-0.5">${e.address}</div>
-                      </td>
-                      <td class="p-2.5 font-mono text-[11px] min-w-[180px] text-slate-800 dark:text-slate-200">${e.regLabel}</td>
-                      <td class="p-2.5 min-w-[190px]">
-                        <div class="font-bold text-slate-900 dark:text-white">${e.taxName}</div>
-                        <div class="text-[11px] text-slate-500 mt-0.5">${e.eInvoiceName}</div>
-                      </td>
-                      <td class="p-2.5 min-w-[160px]">
-                        <span class="inline-block px-2 py-0.5 rounded font-mono text-[10px] font-bold ${e.sealVerified ? 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300' : 'bg-amber-100 text-amber-900'}">${e.sealVerified ? '✓ 电子章已就绪' : '⚠ 待传电子章'}</span>
-                        <div class="text-[10px] text-slate-500 mt-1">${e.finosStatus}</div>
-                      </td>
-                    </tr>
-                  `).join("")}
-                </tbody>
-              </table>
-            </div>
-
-            <!-- 6 Standard Transaction Modes Summary -->
-            <div class="grid md:grid-cols-3 gap-3">
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
-                <div class="font-mono font-extrabold text-teal-700 dark:text-teal-300">T1 · 本国对本国标准闭环 (11国)</div>
-                <p class="text-[11px] text-slate-600 dark:text-slate-300">当地子公司 + 本币 + 法定销项税；本地硬件进项税 100% 对冲抵扣；付款后门户自助申请本地电子税票。</p>
-              </div>
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
-                <div class="font-mono font-extrabold text-blue-700 dark:text-blue-300">T2 · 离岸枢纽 0% 免税服务直签</div>
-                <p class="text-[11px] text-slate-600 dark:text-slate-300">新加坡等海外企业采购云/远程服务切换香港公司 (BR 64102064) 签约免 9% GST；高 WHT 国按 MSA 7.3 自动税款还原。</p>
-              </div>
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
-                <div class="font-mono font-extrabold text-indigo-700 dark:text-indigo-300">T3 · 欧盟27国波兰枢纽反向征收</div>
-                <p class="text-[11px] text-slate-600 dark:text-slate-300">欧盟企业凭有效 VIES VAT 税号与波兰主体 (PL5214064537) 签约 EUR 结算，适用 0% Intra-EU Reverse Charge。</p>
-              </div>
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
-                <div class="font-mono font-extrabold text-amber-700 dark:text-amber-300">T4 · 离岸统签 + 子公司本地交付</div>
-                <p class="text-[11px] text-slate-600 dark:text-slate-300">香港收款、越南/泰国本地采买硬件时，首选一键拆单转 T1；若坚持离岸统付则自动叠加【本地沉淀进项税+跨境调拨溢价】并锁死不重开当地红票。</p>
-              </div>
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
-                <div class="font-mono font-extrabold text-slate-800 dark:text-slate-200">T5 · 区域枢纽 + 131国伙伴完税交付</div>
-                <p class="text-[11px] text-slate-600 dark:text-slate-300">无本地法人国家按大洲路由至 HK/SG/PL/US 枢纽；严禁冒充当地海关进口商 IOR，硬件一律按伙伴 DDP 完税包干供货。</p>
-              </div>
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1">
-                <div class="font-mono font-extrabold text-red-700 dark:text-red-300">T6 · 法定强监管三流合一硬锁</div>
-                <p class="text-[11px] text-slate-600 dark:text-slate-300">凡需大陆数电专票、印度 GST 抵扣、台湾统编三联票、越南红票，系统硬锁本地主体+境内账户收单，物理隔离境外 Stripe。</p>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
-      /* ===================================================================== */
-      /* PRODUCTION API CONTRACT MODAL (www.brocent.com <-> FINOS)             */
-      /* ===================================================================== */
-      function renderApiSpecModal() {
-        if (!state.apiSpecOpen) return;
-        const comp = analyzeCartComposition();
-        const tx = comp.taxEval;
-        document.getElementById("api-spec-modal-inner").innerHTML = `
-          <div class="px-5 sm:px-6 py-4 bg-slate-950 text-white flex items-center justify-between gap-3">
-            <div>
-              <div class="text-[11px] font-mono text-teal-300">LIVE PRODUCTION API SUITE · BROCENT-WEBSITE ↔ FINOS (fin.centoffer.com/sales-mcp)</div>
-              <h3 class="text-sm sm:text-base font-extrabold">官网商城与 FINOS 后厂直连：五大无状态 HMAC 生产接口与 11 法人税控契约</h3>
-            </div>
-            <button type="button" onclick="openApiSpecModal(false)" class="w-8 h-8 rounded-lg bg-slate-800 text-white">✕</button>
-          </div>
-
-          <div class="p-5 sm:p-6 space-y-5 text-xs max-h-[82vh] overflow-y-auto">
-            <div class="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-800 text-slate-700 dark:text-slate-200 leading-relaxed">
-              <strong>生产级安全与解耦底座：</strong> 官网 <code>BROCENT-WEBSITE</code> 服务端以无状态 <code>HMAC-SHA256</code> 签发令牌（<code>storeSessionTokens.ts</code>）串联全链路，价格与付款计划系数 <strong>100% 服务端权威重算</strong>，并通过 Streamable HTTP MCP 桥接器（<code>finosMcpBridge.ts</code>）实时落库 FINOS 客户、商机与 14 天锁价单：
-            </div>
-
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
-                <span class="px-2 py-0.5 rounded bg-slate-900 dark:bg-teal-700 text-white font-mono text-[10px] font-bold">API 01 · 老客轻认证 &amp; Net 30 授信</span>
-                <div class="font-mono font-bold text-slate-900 dark:text-white break-all">POST /api/public-store/customer-otp</div>
-                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                  实时查询 FINOS 企业档案，通过 Microsoft Graph 发送 6 位验证码，常量时间比对后签发 30m <code>checkoutSessionToken</code> 解锁月结授信。
-                </p>
-              </div>
-
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
-                <span class="px-2 py-0.5 rounded bg-slate-900 dark:bg-teal-700 text-white font-mono text-[10px] font-bold">API 02 · 权威计价 &amp; 锁价单落库</span>
-                <div class="font-mono font-bold text-slate-900 dark:text-white break-all">POST /api/public-store/checkout</div>
-                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                  拦截下架 EOS SKU 与篡改价格，自动去重/静默建档 FINOS <code>Customer + OPTY + 14d Estimate Draft</code>，签发 14 天 <code>orderAccessToken</code>。
-                </p>
-              </div>
-
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
-                <span class="px-2 py-0.5 rounded bg-slate-900 dark:bg-teal-700 text-white font-mono text-[10px] font-bold">API 03 · 分区域收银 &amp; 水单核销</span>
-                <div class="font-mono font-bold text-slate-900 dark:text-white break-all">POST /api/public-store/payment-session</div>
-                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                  按签约主体与币种动态路由支付宝/微信/PayNow/FPS/SEPA/FPX/Card，或登记电汇水单号生成 <code>PAY-2026-*</code> 写入 FINOS 商机流水。
-                </p>
-              </div>
-
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
-                <span class="px-2 py-0.5 rounded bg-slate-900 dark:bg-teal-700 text-white font-mono text-[10px] font-bold">API 04 · 支付网关签名回调</span>
-                <div class="font-mono font-bold text-slate-900 dark:text-white break-all">POST /api/public-store/payment-webhook</div>
-                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                  校验 <code>Stripe-Signature</code> (HMAC-SHA256 + 300s 防重放)，回写 FINOS 到账状态并<strong>严格遵循付款瞬间不盲开发票</strong>。
-                </p>
-              </div>
-
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
-                <span class="px-2 py-0.5 rounded bg-slate-900 dark:bg-teal-700 text-white font-mono text-[10px] font-bold">API 05 · 付款后自助法定电子税票</span>
-                <div class="font-mono font-bold text-slate-900 dark:text-white break-all">POST /api/public-store/invoice-request</div>
-                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                  强校验 11 国税号（18位信用代码+专票开户行、8位统编、ACRA UEN、越南 MST 等）与 T2/T3/T4 离岸税锁，写入 FINOS <code>EINV-2026-*</code> 队列。
-                </p>
-              </div>
-
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-1.5">
-                <span class="px-2 py-0.5 rounded bg-slate-700 text-white font-mono text-[10px] font-bold">SECURITY · 底价与毛利物理隔离</span>
-                <div class="font-mono font-bold text-slate-900 dark:text-white break-all">finosMcpBridge.ts · Zero-Leak</div>
-                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                  仅使用服务端环境变量 <code>FINOS_MCP_TOKEN</code> 通信；总代 <code>reseller_price</code> 与毛利字段永不下发浏览器端。
-                </p>
-              </div>
-            </div>
-
-            <div class="space-y-1.5">
-              <div class="font-mono text-[11px] font-bold text-slate-700 dark:text-slate-300">当前收银台状态实时生成的服务端落库与区域收单载荷预览：</div>
-              <pre class="p-3.5 rounded-xl bg-slate-950 text-teal-300 font-mono text-[11px] overflow-x-auto leading-relaxed">{
-  "idempotency_key": "chk_20261229_${tx.entity.code.toLowerCase()}_9f82c1",
-  "transaction_archetype": "${tx.modeCode}",
-  "finos_issuing_org_id": ${tx.entity.orgId},
-  "finos_issuing_legal_name": "${tx.entity.legalName}",
-  "buyer_country_iso2": "${tx.buyerIso}",
-  "delivery_country_iso2": "${state.countryId}",
-  "settlement_currency": "${state.currency}",
-  "order_access_token": "eyJ0eXAiOiJvcmRlcl9hY2Nlc3MiLCJleHAiOjE3NjgyN...",
-  "tax_and_einvoice_policy": {
-    "output_service_tax_pct": ${tx.outputServiceTaxPct},
-    "output_goods_tax_pct": ${tx.outputGoodsTaxPct},
-    "crossborder_trapped_hw_uplift_pct": ${tx.hwCrossBorderUpliftPct},
-    "lock_no_local_delivery_tax_invoice": ${Boolean(tx.hwCrossBorderUpliftPct > 0 || tx.modeCode === "T2" || tx.modeCode === "T3" || tx.modeCode === "T4")},
-    "post_payment_einvoice_system": "${tx.entity.eInvoiceName}"
-  }
-}</pre>
-            </div>
+                ${state.einvoiceError ? `<div class="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800 text-red-700 dark:text-red-300 text-xs font-bold">${state.einvoiceError}</div>` : ""}
+                <div class="flex items-center justify-end gap-2">
+                  <button type="button" onclick="toggleEinvoiceForm()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold">${C.btnCancel}</button>
+                  <button type="button" onclick="issueStatutoryEinvoice()" class="px-5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold">${C.btnSubmitInv}</button>
+                </div>
+              </section>
+            ` : ""}
           </div>
         `;
       }
 
       function renderCountryModal() {
         if (!state.countryModalOpen) return;
+        const C = getCopy();
         const q = state.countrySearch.trim().toLowerCase();
         const list = MALL.countries142.filter(c => {
           if (state.countryCont !== "all" && c.continent !== state.countryCont) return false;
-          if (q) return `${c.id} ${c.iso3} ${c.name.zh} ${c.name.en} ${c.currency} ${c.hub}`.toLowerCase().includes(q);
+          if (q) return `${c.id} ${c.iso3} ${c.name.zh} ${c.name.en} ${c.currency}`.toLowerCase().includes(q);
           return true;
         });
         const hubsQuick = ["HK", "SG", "CN", "JP", "TW", "MY", "VN", "TH", "IN", "PL", "US", "DE", "AE", "AU"];
         document.getElementById("country-modal-inner").innerHTML = `
           <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
-            <h3 class="text-sm sm:text-base font-extrabold">选择交付与服务执行国家 (全球 142 国 · 含 11 个自有法人国)</h3>
+            <h3 class="text-sm sm:text-base font-extrabold">${C.ctyModalTitle}</h3>
             <button type="button" onclick="openCountryModal(false)" class="w-8 h-8 rounded-lg bg-slate-800 text-white">✕</button>
           </div>
           <div class="p-4 sm:p-5 space-y-3.5 text-xs">
-            <input id="country-search-inp" type="search" value="${state.countrySearch}" oninput="onCountrySearch(this.value)" placeholder="搜索国家名称、ISO 代码或货币..." class="w-full h-10 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
+            <input id="country-search-inp" type="search" value="${state.countrySearch}" oninput="onCountrySearch(this.value)" placeholder="${C.ctySearchPh}" class="w-full h-10 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
             <div class="flex items-center gap-1.5 flex-wrap">
               ${hubsQuick.map(code => {
                 const c = getCountry(code);
-                const hasEnt = Boolean(TAXENG.ENTITIES[code]);
-                return `<button type="button" onclick="selectCountry('${c.id}')" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold ${state.countryId === c.id ? 'bg-teal-700 text-white border-teal-700' : 'border-slate-200 dark:border-slate-700'}">${loc(c.name)} (${c.currency})${hasEnt ? ' · 自有法人' : ''}</button>`;
+                return `<button type="button" onclick="selectCountry('${c.id}')" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold ${state.countryId === c.id ? 'bg-teal-700 text-white border-teal-700' : 'border-slate-200 dark:border-slate-700'}">${loc(c.name)} (${c.currency})</button>`;
               }).join("")}
             </div>
             <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-[48vh] overflow-y-auto pr-1">
               ${list.map(c => `
                 <button type="button" onclick="selectCountry('${c.id}')" class="p-2.5 rounded-xl border text-left flex items-center justify-between gap-2 ${c.id === state.countryId ? 'sku-pill-active' : 'border-slate-200 dark:border-slate-800'}">
                   <span class="font-bold truncate">${loc(c.name)}</span>
-                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 shrink-0">${c.id} · ${c.currency}${TAXENG.ENTITIES[c.id] ? ' ★' : ''}</span>
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 shrink-0">${c.id} · ${c.currency}</span>
                 </button>
               `).join("")}
             </div>
@@ -1508,97 +1745,28 @@
         renderHeader();
         const stage = document.getElementById("checkout-stage");
         stage.innerHTML = state.step === "confirmed"
-          ? renderOrderConfirmedAndPortalSandbox()
+          ? renderOrderConfirmed()
           : renderCheckoutForm();
         renderCountryModal();
-        renderApiSpecModal();
-        renderEntityModal();
       }
       window.state = state;
       window.persistShared = persistShared;
       window.renderPage = renderPage;
 
       /* --- INTERACTIVE HANDLERS --- */
-      window.applyTaxScenario = function (key) {
-        state.activeScenarioKey = key;
-        state.step = "checkout";
-        state.einvoiceFormOpen = false;
-        state.einvoiceIssued = false;
-        /* Remove temporary scenario hardware row first if re-switching */
-        state.cart = state.cart.filter(i => i.uid !== "scenario-vn-laptop");
-
-        if (key === "sg_to_hk_zero_gst") {
-          state.buyerCountryId = "SG";
-          state.countryId = "SG";
-          state.currency = "SGD";
+      window.setBuyerCountry = function (iso2) {
+        state.buyerCountryId = iso2;
+        if (iso2 !== state.countryId) {
           state.needLocalTaxInvoice = false;
-          state.contractPreference = "offshore_hub";
-          state.companyName = "Merlion Digital Ventures Pte. Ltd.";
-          state.workEmail = "finance@merlion-ventures.sg";
-          toast("已载入场景①：新加坡客户切换香港公司 (BR 64102064) 跨境买服务，合法免除 9% SG GST！");
-        } else if (key === "hk_pay_vn_hardware") {
-          state.buyerCountryId = "HK";
-          state.countryId = "VN";
-          state.currency = "USD";
-          state.needLocalTaxInvoice = false;
-          state.contractPreference = "offshore_hub";
-          state.companyName = "Pacific Regional Holdings (HK) Limited";
-          state.workEmail = "it-procurement@pacific-regional.hk";
-          state.shippingAddress = " District 1, Ho Chi Minh City, Vietnam (越南分公司办公室)";
-          state.cart.unshift({
-            uid: "scenario-vn-laptop",
-            sku: "LEN-T14G5-VN",
-            productId: "enterprise-laptop-workstation",
-            isHardware: true,
-            recurring: false,
-            isRfq: false,
-            qty: 10,
-            unitUsd: 1180,
-            nativeCur: "USD",
-            nativeUnit: 1180,
-            title: { zh: "Lenovo ThinkPad T14 Gen 5 企业商用本 (越南本地总代采买交付)", "zh-tw": "Lenovo ThinkPad T14 Gen 5", en: "Lenovo ThinkPad T14 Gen 5 (Vietnam Local Sourcing)", ja: "Lenovo ThinkPad T14 Gen 5" },
-            unitText: { zh: "台", "zh-tw": "台", en: "unit", ja: "台" }
-          });
-          toast("已载入场景②：香港收款 + 越南本地买硬件，已自动触发 T4 沉淀进项税 +12% 补偿保护！");
-        } else if (key === "cn_strict_fapiao") {
-          state.buyerCountryId = "CN";
-          state.countryId = "CN";
-          state.currency = "CNY";
-          state.needLocalTaxInvoice = true;
-          state.contractPreference = "local_tax_invoice";
-          state.payTrack = "instant_pay";
-          state.instantMethod = "fps_paynow";
-          state.companyName = "上海远景智造科技股份有限公司";
-          state.workEmail = "caigou@yuanjing-tech.cn";
-          toast("已载入场景③：中国大陆硬锁北京博迅尼科 (91110105565788739G) + 境内支付宝/微信/公对公 + 数电专票！");
-        } else if (key === "de_eu_poland_hub") {
-          state.buyerCountryId = "DE";
-          state.countryId = "DE";
-          state.currency = "EUR";
-          state.needLocalTaxInvoice = false;
-          state.contractPreference = "offshore_hub";
-          state.hasValidEuVat = true;
-          state.companyName = "RheinTech Mobility GmbH (DE298410552)";
-          state.workEmail = "einkauf@rheintech.de";
-          toast("已载入场景④：德国企业由波兰欧盟主体 (PL5214064537) 签约，适用 0% 欧盟反向征收！");
         }
         persistShared();
         renderPage();
       };
 
-      window.setBuyerCountry = function (iso2) {
-        state.buyerCountryId = iso2;
-        state.activeScenarioKey = "";
-        if (iso2 !== state.countryId) {
-          state.needLocalTaxInvoice = false;
-        }
-        renderPage();
-      };
-
       window.setContractPreference = function (pref) {
         state.contractPreference = pref;
-        state.activeScenarioKey = "";
         if (pref === "offshore_hub") state.needLocalTaxInvoice = false;
+        persistShared();
         renderPage();
       };
 
@@ -1608,6 +1776,7 @@
           state.contractPreference = "local_tax_invoice";
           state.buyerCountryId = state.countryId;
         }
+        persistShared();
         renderPage();
       };
 
@@ -1619,14 +1788,8 @@
         const c = getCountry(entityCode);
         if (BASE.currencies[c.currency]) state.currency = c.currency;
         persistShared();
-        toast(`已切换为 ${TAXENG.ENTITIES[entityCode].legalName} 本地直签：免除跨境沉淀税溢价，付款后可申领本地红票/税票！`);
+        toast(`${TAXENG.ENTITIES[entityCode].legalName}`);
         renderPage();
-      };
-
-      window.openEntityModal = function (open) {
-        state.entityModalOpen = open;
-        document.getElementById("entity-modal").classList.toggle("hidden", !open);
-        if (open) renderEntityModal();
       };
 
       window.toggleEinvoiceForm = function () {
@@ -1635,35 +1798,34 @@
         renderPage();
       };
 
-      window.submitDemoRemittanceProof = function () {
+      window.submitRemittanceProof = function () {
         const raw = (state.remittanceRefInput || "").trim();
         if (raw.length < 4) {
-          toast("请输入至少 4 位银行水单号 / PayNow / 转数快 FPS / 支付宝流水号");
+          toast(state.lang === "en" ? "Please enter a valid bank reference (at least 4 characters)." : "请输入至少 4 位银行汇款流水号或付款参考号");
           return;
         }
         const receipt = `PAY-2026-${Math.floor(100000 + Math.random() * 899999)}`;
         state.remittanceReceiptRef = `${receipt} (${raw})`;
-        toast(`已写入 FINOS 财务核销队列：${receipt}`);
+        toast(state.lang === "en" ? `Payment reference recorded: ${receipt}` : `汇款凭证已提交：${receipt}`);
         renderPage();
       };
 
-      window.launchDemoStripeSession = function () {
+      window.startOnlinePaymentSession = function () {
         const ord = state.submittedOrder;
         if (!ord) return;
         const railMap = {
-          CNY: "支付宝 / 微信支付 / 银联企业收银台",
-          SGD: "Stripe SG (PayNow QR / 企业信用卡 / Alipay)",
-          HKD: "Stripe HK (转数快 FPS / 企业卡 / AlipayHK / WeChat Pay HK)",
-          EUR: "Stripe EU (SEPA Direct Debit / 企业卡)",
-          PLN: "Stripe PL (Przelewy24 / SEPA / 企业卡)",
-          MYR: "Stripe MY (FPX 企业网银 / 企业卡)",
-          THB: "Stripe TH (PromptPay QR / 企业卡)",
-          USD: "Stripe Global (Corporate Card / US ACH)"
+          CNY: "支付宝 / 微信支付 / 企业网银",
+          SGD: "PayNow / Corporate Card",
+          HKD: "FPS 转数快 / Corporate Card",
+          EUR: "SEPA / Corporate Card",
+          MYR: "FPX / Corporate Card",
+          THB: "PromptPay / Corporate Card",
+          USD: "Corporate Card / ACH"
         };
-        const rail = railMap[ord.currency] || `Stripe Regional Checkout (${ord.currency})`;
+        const rail = railMap[ord.currency] || `Online Payment (${ord.currency})`;
         const receipt = `PAY-2026-${Math.floor(100000 + Math.random() * 899999)}`;
-        state.remittanceReceiptRef = `${receipt} [ONLINE · ${rail}]`;
-        toast(`已通过 ${rail} 完成在线收单并触发 Webhook 到账回写（付款瞬间不盲开发票，请按需在右侧自助申领税票）`);
+        state.remittanceReceiptRef = `${receipt} (${rail})`;
+        toast(state.lang === "en" ? `Online payment completed (${receipt}). You may now request your tax invoice.` : `已完成在线支付（凭证号：${receipt}），可按需自助申请发票`);
         renderPage();
       };
 
@@ -1671,8 +1833,7 @@
         const ord = state.submittedOrder;
         if (!ord) return;
         state.einvoiceError = "";
-        const isLockedOffshore = Boolean(ord.hwCrossBorderUpliftPct > 0 || ord.modeCode === "T2" || ord.modeCode === "T3" || ord.modeCode === "T4" || ord.entityCode === "HK");
-        const kind = isLockedOffshore
+        const kind = (ord.isCrossBorderZeroTax || ord.entityCode === "HK")
           ? "crossborder_commercial_invoice"
           : (state.einvoiceKind || (ord.entityCode === "CN" ? "cn_special_fapiao" : "local_statutory_tax_invoice"));
         const title = (state.einvoiceTitleInput || ord.companyName || "").trim();
@@ -1680,23 +1841,23 @@
         const branchOrEmail = (state.einvoiceBranchInput || "").trim();
 
         if (title.length < 2) {
-          state.einvoiceError = "请填写完整的买方法定企业抬头（至少 2 个字符）。";
+          state.einvoiceError = state.lang === "en" ? "Please enter your legal buyer company name." : "请填写完整的发票抬头（企业全称）。";
           renderPage();
           return;
         }
 
         if (kind !== "crossborder_commercial_invoice") {
           const rules = {
-            CN: { re: /^[0-9A-HJ-NPQRTUWXY]{2}\d{6}[0-9A-HJ-NPQRTUWXY]{10}$/, msg: "中国大陆金税四期开票须输入有效的 18 位统一社会信用代码（如 91310000MA1FL8829X）。" },
-            TW: { re: /^\d{8}$/, msg: "台湾三联式电子统一发票须输入 8 位营利事业统一编号（GUI）。" },
-            SG: { re: /^[0-9A-Z]{8,10}$/, msg: "新加坡 InvoiceNow / GST 税票须输入 8–10 位 ACRA UEN 编号。" },
-            VN: { re: /^\d{10}(-\d{3})?$/, msg: "越南增值税红票（Hóa đơn GTGT）须输入 10 位或 13 位越南税号 MST（如 0316882910）。" },
-            IN: { re: /^\d{2}[A-Z0-9]{13}$/, msg: "印度 GST E-Invoice (IRP) 须输入标准 15 位 GSTIN 税号。" },
-            MY: { re: /^[A-Z0-9-]{8,16}$/, msg: "马来西亚 LHDN MyInvois 电子税票须输入 8–16 位 TIN / SSM 编号。" },
-            TH: { re: /^\d{13}$/, msg: "泰国 e-Tax Invoice 须输入 13 位法定纳税识别号。" },
-            JP: { re: /^T?\d{13}$/, msg: "日本适格请求书（Qualified Invoice）须输入 13 位法人番号。" },
-            PL: { re: /^(PL)?[A-Z0-9]{8,14}$/, msg: "波兰 KSeF / 欧盟 VAT 税票须输入有效 NIP 或欧盟 VIES VAT 税号。" },
-            US: { re: /^\d{2}-?\d{7}$/, msg: "美国商业税务凭证请输入 9 位联邦 EIN（如 12-3456789）。" }
+            CN: { re: /^[0-9A-HJ-NPQRTUWXY]{2}\d{6}[0-9A-HJ-NPQRTUWXY]{10}$/, msg: "请填写有效的 18 位统一社会信用代码（如 91310000MA1FL8829X）。" },
+            TW: { re: /^\d{8}$/, msg: "请填写有效的 8 位统一编号。" },
+            SG: { re: /^[0-9A-Z]{8,10}$/, msg: "请填写有效的 8–10 位新加坡 UEN 编号。" },
+            VN: { re: /^\d{10}(-\d{3})?$/, msg: "请填写有效的 10 位或 13 位越南税号（MST）。" },
+            IN: { re: /^\d{2}[A-Z0-9]{13}$/, msg: "请填写有效的 15 位印度 GSTIN 税号。" },
+            MY: { re: /^[A-Z0-9-]{8,16}$/, msg: "请填写有效的 8–16 位马来西亚 TIN / SSM 编号。" },
+            TH: { re: /^\d{13}$/, msg: "请填写有效的 13 位泰国纳税识别号。" },
+            JP: { re: /^T?\d{13}$/, msg: "请填写有效的 13 位日本法人番号。" },
+            PL: { re: /^(PL)?[A-Z0-9]{8,14}$/, msg: "请填写有效的欧盟 VAT 或波兰 NIP 税号。" },
+            US: { re: /^\d{2}-?\d{7}$/, msg: "请填写有效的 9 位美国联邦税号（EIN）。" }
           };
           const rule = rules[ord.entityCode];
           if (rule && !rule.re.test(taxId)) {
@@ -1705,24 +1866,24 @@
             return;
           }
           if (ord.entityCode === "CN" && kind === "cn_special_fapiao" && branchOrEmail.length < 6) {
-            state.einvoiceError = "申请中国大陆【数电增值税专用发票】时，必须填写买方基本户开户银行及银行账号。";
+            state.einvoiceError = "申请增值税专用发票时，请填写买方基本户开户银行及账号。";
             renderPage();
             return;
           }
         }
 
-        state.einvoiceTaxIdInput = taxId || "OFFSHORE-0PCT-EXEMPT";
-        state.einvoiceTicketRef = `EINV-2026-${Math.floor(100000 + Math.random() * 899999)}`;
+        state.einvoiceTaxIdInput = taxId || "0% Commercial Invoice";
+        state.einvoiceTicketRef = `INV-2026-${Math.floor(100000 + Math.random() * 899999)}`;
         state.einvoiceIssuedLabel = kind === "crossborder_commercial_invoice"
-          ? "0% 跨境商业发票 (Commercial Invoice)"
+          ? "Commercial Invoice (0%)"
           : kind === "cn_special_fapiao"
-            ? "金税四期 · 数电增值税专用发票"
+            ? "增值税专用发票"
             : kind === "cn_general_fapiao"
-              ? "金税四期 · 数电增值税普通发票"
+              ? "增值税普通发票"
               : ord.eInvoiceName;
         state.einvoiceIssued = true;
         state.einvoiceFormOpen = false;
-        toast(`法定税票申请已通过校验并写入 FINOS 队列：${state.einvoiceTicketRef}`);
+        toast(state.lang === "en" ? `Invoice request submitted: ${state.einvoiceTicketRef}` : `开票申请已提交：${state.einvoiceTicketRef}`);
         renderPage();
       };
 
@@ -1731,52 +1892,41 @@
         state.formError = "";
         renderPage();
       };
-      window.fillDemoReturning = function (email) {
-        state.otpEmail = email;
-        state.otpSent = true;
-        state.otpCode = "882910";
-        renderPage();
-      };
-      window.sendDemoOtp = function () {
+      window.sendOtpCode = function () {
         if (!state.otpEmail.trim() || !state.otpEmail.includes("@")) {
-          toast("请输入有效的企业邮箱地址");
+          toast(state.lang === "en" ? "Please enter a valid corporate email." : "请输入有效的企业工作邮箱");
           return;
         }
         state.otpSent = true;
-        state.otpCode = "882910";
-        toast(`已向 ${state.otpEmail} 发送 6 位一次性验证码`);
+        toast(state.lang === "en" ? `Verification code sent to ${state.otpEmail}` : `验证码已发送至 ${state.otpEmail}`);
         renderPage();
       };
-      window.verifyDemoOtp = function () {
+      window.verifyOtpCode = function () {
         const key = state.otpEmail.trim().toLowerCase();
-        const prof = RETURNING_PROFILES[key] || {
-          finosCustomerId: "FIN-CUS-02195",
-          companyName: key.split("@")[1] ? `${key.split("@")[1].split(".")[0].toUpperCase()} Enterprise Holdings Ltd.` : "Verified Enterprise Client Ltd.",
-          contactName: "Enterprise Procurement Lead",
-          phone: "+852 3100 8800",
-          address: "Corporate Tower, Business District",
-          taxId: "CORP-VERIFIED",
-          m365Tenant: (key.split("@")[1] || "client").replace(/\..*$/, "") + ".onmicrosoft.com",
-          creditTerms: "Net 30 月结授信已激活",
+        if (!key || !key.includes("@") || (state.otpCode || "").trim().length < 4) {
+          toast(state.lang === "en" ? "Please enter the 6-digit verification code." : "请输入收到的 6 位验证码");
+          return;
+        }
+        const domainBase = (key.split("@")[1] || "enterprise").split(".")[0];
+        const prof = {
+          companyName: state.companyName || `${domainBase.charAt(0).toUpperCase() + domainBase.slice(1)} Enterprise Ltd.`,
+          contactName: state.contactName || "",
+          phone: state.phone || "",
+          address: state.shippingAddress || "",
+          m365Tenant: `${domainBase}.onmicrosoft.com`,
           creditLimitUsd: 30000,
-          accountManager: "Brocent Enterprise Account Desk",
-          existingAssets: 28,
-          activeTickets: 0,
-          tokenBalanceHrs: 20.0
+          accountManager: "Brocent Enterprise Account Team"
         };
         state.verifiedProfile = prof;
-        state.workEmail = state.otpEmail.trim();
+        state.workEmail = key;
         state.companyName = prof.companyName;
-        state.contactName = prof.contactName;
-        state.phone = prof.phone;
-        state.shippingAddress = prof.address;
-        state.tenantDomain = prof.m365Tenant;
+        if (!state.tenantDomain) state.tenantDomain = prof.m365Tenant;
         if (key.endsWith(".sg")) { state.countryId = "SG"; state.buyerCountryId = "SG"; state.currency = "SGD"; }
         else if (key.endsWith(".hk")) { state.countryId = "HK"; state.buyerCountryId = "HK"; state.currency = "HKD"; }
         const comp = analyzeCartComposition();
         if (comp.rfqCount === 0) state.payTrack = "net30_credit";
         persistShared();
-        toast(`欢迎回来！已调出 ${prof.companyName} 档案与 Net 30 授信账期`);
+        toast(state.lang === "en" ? "Corporate Net 30 account verified." : `已验证 ${prof.companyName} 月结授信账户`);
         renderPage();
       };
       window.clearVerifiedProfile = function () {
@@ -1791,8 +1941,8 @@
         state.formError = "";
         if (tr === "net30_credit" && !state.verifiedProfile) {
           state.authMode = "returning_otp";
-          state.otpSent = true;
         }
+        persistShared();
         renderPage();
       };
 
@@ -1809,25 +1959,35 @@
         persistShared();
         renderPage();
       };
-      window.restoreDemoCart = function () {
-        state.cart = JSON.parse(JSON.stringify(fallbackCart));
-        persistShared();
-        renderPage();
-      };
 
       window.submitEnterpriseOrder = function () {
+        const C = getCopy();
         state.formError = "";
-        const email = (state.workEmail || "").trim() || (state.verifiedProfile ? state.otpEmail : "procurement@demo-enterprise.com");
-        const company = (state.companyName || "").trim() || "Demo Global Enterprise Limited";
-        const contact = (state.contactName || "").trim() || "Procurement Manager";
+        const email = (state.workEmail || "").trim();
+        const company = (state.companyName || "").trim();
+        const contact = (state.contactName || "").trim();
 
+        if (!email || !email.includes("@")) {
+          state.formError = C.errEmail;
+          renderPage();
+          const el = document.getElementById("inp-email");
+          if (el) el.focus();
+          return;
+        }
+        if (company.length < 2) {
+          state.formError = C.errCompany;
+          renderPage();
+          const el = document.getElementById("inp-company");
+          if (el) el.focus();
+          return;
+        }
         if (state.payTrack === "net30_credit" && !state.verifiedProfile) {
-          state.formError = "使用 Net 30 月结授信前，请先在上方第 1 步点击「验证并带出企业档案」完成老客邮箱核验（或改选「生成正式锁价单 / 在线即付」）。";
+          state.formError = C.errNet30;
           renderPage();
           return;
         }
         if (!state.agreeTerms) {
-          state.formError = "请先勾选同意商业供应条款后再提交。";
+          state.formError = C.errTerms;
           renderPage();
           return;
         }
@@ -1851,30 +2011,27 @@
         const comp = analyzeCartComposition();
         const tx = comp.taxEval;
         const ent = tx.entity;
-        state.einvoiceKind = (tx.hwCrossBorderUpliftPct > 0 || tx.modeCode === "T2" || tx.modeCode === "T3" || tx.modeCode === "T4" || ent.code === "HK")
+        const isCrossBorderZeroTax = Boolean(tx.hwCrossBorderUpliftPct > 0 || (tx.outputServiceTaxPct === 0 && tx.outputGoodsTaxPct === 0 && ent.code !== cty.id) || ent.code === "HK");
+        state.einvoiceKind = isCrossBorderZeroTax
           ? "crossborder_commercial_invoice"
           : (ent.code === "CN" ? "cn_special_fapiao" : "local_statutory_tax_invoice");
         const docKind = state.payTrack === "formal_quote_wire" ? "QT" : "SO";
         const refNum = `${ent.prefix}-${docKind}-2026-${Math.floor(10000 + Math.random() * 89999)}`;
 
         state.submittedOrder = {
-          finosRef: refNum,
-          isNewSilentAccount: !state.verifiedProfile,
-          finosCustomerId: state.verifiedProfile ? state.verifiedProfile.finosCustomerId : `FIN-CUS-NEW${Math.floor(1000 + Math.random() * 8999)}`,
+          orderRef: refNum,
           companyName: company,
           workEmail: email,
           contactName: contact,
           countryId: cty.id,
           currency: state.currency,
-          modeCode: tx.modeCode,
           entityCode: ent.code,
           entity: ent.legalName,
           entityRegLabel: ent.regLabel,
           entityAddress: ent.address,
           bank: ent.bankChannel,
           eInvoiceName: ent.eInvoiceName,
-          eInvoiceFields: ent.eInvoiceFields,
-          hwCrossBorderUpliftPct: tx.hwCrossBorderUpliftPct,
+          isCrossBorderZeroTax,
           payTrack: state.payTrack,
           recTotal: comp.recTotal,
           oneTotal: comp.oneTotal,
@@ -1883,12 +2040,9 @@
           totalTaxAmt: comp.totalTaxAmt,
           dueNow: comp.dueNow,
           rfqCount: comp.rfqCount,
-          hasManagedMsa: comp.hasManagedMsa,
-          hasAuditNda: comp.hasAuditNda,
           items: JSON.parse(JSON.stringify(state.cart))
         };
         state.step = "confirmed";
-        state.portalPreviewRole = "billing_buyer";
         window.scrollTo({ top: 0, behavior: "smooth" });
         renderPage();
       };
@@ -1898,17 +2052,13 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
         renderPage();
       };
-      window.setPortalRole = function (r) {
-        state.portalPreviewRole = r;
-        renderPage();
-      };
 
       window.printQuoteSheet = function () {
         const comp = analyzeCartComposition();
         const tx = comp.taxEval;
         const ent = tx.entity;
         const cty = getCountry();
-        const ref = state.submittedOrder ? state.submittedOrder.finosRef : `${ent.prefix}-QT-2026-PREVIEW`;
+        const ref = state.submittedOrder ? state.submittedOrder.orderRef : `${ent.prefix}-QT-2026`;
         const compName = state.companyName || "Enterprise Client";
         document.getElementById("print-quote-doc").innerHTML = `
           <div style="border-bottom:2px solid #0f172a;padding-bottom:14px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:flex-end;">
@@ -1916,21 +2066,21 @@
               <div style="font-size:19px;font-weight:800;">${ent.legalName}</div>
               <div style="font-size:11px;color:#334155;font-family:monospace;">${ent.regLabel}</div>
               <div style="font-size:11px;color:#475569;">Registered Office: ${ent.address}</div>
-              <div style="font-size:11px;color:#475569;">Bank Settlement: ${ent.bankChannel}</div>
+              <div style="font-size:11px;color:#475569;">Bank Account: ${ent.bankChannel}</div>
             </div>
             <div style="text-align:right;font-family:monospace;font-size:11px;">
-              <div>FINOS Ref: <strong>${ref}</strong> (${tx.modeCode})</div>
+              <div>Reference: <strong>${ref}</strong></div>
               <div>Client: ${compName}</div>
-              <div>Buyer: ${tx.buyerIso} → Delivery: ${loc(cty.name)} (${cty.id}) · ${state.currency}</div>
+              <div>Delivery: ${loc(cty.name)} (${cty.id}) · ${state.currency}</div>
             </div>
           </div>
           <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:18px;">
             <thead>
               <tr style="border-bottom:1px solid #94a3b8;text-align:left;">
-                <th style="padding:8px 4px;">MPN / SKU</th>
-                <th style="padding:8px 4px;">Specification</th>
+                <th style="padding:8px 4px;">Part No. (SKU)</th>
+                <th style="padding:8px 4px;">Product / Specification</th>
                 <th style="padding:8px 4px;text-align:right;">Qty</th>
-                <th style="padding:8px 4px;text-align:right;">Net Subtotal (${state.currency})</th>
+                <th style="padding:8px 4px;text-align:right;">Subtotal (${state.currency})</th>
               </tr>
             </thead>
             <tbody>
@@ -1939,16 +2089,16 @@
                   <td style="padding:8px 4px;font-family:monospace;">${i.sku}</td>
                   <td style="padding:8px 4px;">${loc(i.title)}</td>
                   <td style="padding:8px 4px;text-align:right;font-family:monospace;">${i.qty}</td>
-                  <td style="padding:8px 4px;text-align:right;font-family:monospace;font-weight:700;">${i.isRfq ? "2h Channel Price Lock" : fmtAmount(getCartLineSubtotal(i))}</td>
+                  <td style="padding:8px 4px;text-align:right;font-family:monospace;font-weight:700;">${i.isRfq ? rfqTextMap[state.lang] : fmtAmount(getCartLineSubtotal(i))}</td>
                 </tr>
               `).join("")}
             </tbody>
           </table>
-          <div style="text-align:right;font-family:monospace;font-size:12px;space-y:4px;">
-            <div>Net Catalog Subtotal: <strong>${fmtAmount(comp.netSubtotal)}</strong></div>
-            ${comp.hwUpliftAmt > 0 ? `<div>Cross-Border Local Tax-Paid Hardware Uplift (+${tx.hwCrossBorderUpliftPct}%): <strong>+${fmtAmount(comp.hwUpliftAmt)}</strong></div>` : ""}
-            <div>Statutory Output Tax (${tx.outputServiceTaxPct === 0 && tx.outputGoodsTaxPct === 0 ? "0% Offshore / Zero-Rated" : ent.taxName}): <strong>${ fmtAmount(comp.totalTaxAmt) }</strong></div>
-            <div style="font-size:15px;margin-top:6px;">Total Payable (${state.currency}): <strong>${fmtAmount(comp.dueNow)}${comp.rfqCount ? ` + ${comp.rfqCount} RFQ` : ""}</strong></div>
+          <div style="text-align:right;font-family:monospace;font-size:12px;">
+            <div>Subtotal (Excl. Tax): <strong>${fmtAmount(comp.netSubtotal)}</strong></div>
+            ${comp.hwUpliftAmt > 0 ? `<div>Cross-Border Local Tax Adjustment (+${tx.hwCrossBorderUpliftPct}%): <strong>+${fmtAmount(comp.hwUpliftAmt)}</strong></div>` : ""}
+            <div>Tax (${tx.outputServiceTaxPct === 0 && tx.outputGoodsTaxPct === 0 ? "0% Exempt / Zero-Rated" : ent.taxName}): <strong>${fmtAmount(comp.totalTaxAmt)}</strong></div>
+            <div style="font-size:15px;margin-top:6px;">Total (${state.currency}): <strong>${fmtAmount(comp.dueNow)}${comp.rfqCount ? ` + ${comp.rfqCount} ${rfqTextMap[state.lang]}` : ""}</strong></div>
           </div>
         `;
         window.print();
@@ -1964,20 +2114,15 @@
         const wasSame = state.buyerCountryId === state.countryId;
         state.countryId = iso2;
         if (wasSame) state.buyerCountryId = iso2;
-        state.activeScenarioKey = "";
         const c = getCountry(iso2);
         if (BASE.currencies[c.currency]) state.currency = c.currency;
         persistShared();
         openCountryModal(false);
-        toast(`已切换交付国至 ${loc(c.name)} (${c.currency} · 11法人税务引擎已重算)`);
+        toast(`${loc(c.name)} (${c.currency})`);
         renderPage();
       };
       window.changeCurrency = function (c) { state.currency = c; persistShared(); renderPage(); };
-      window.openApiSpecModal = function (open) {
-        state.apiSpecOpen = open;
-        document.getElementById("api-spec-modal").classList.toggle("hidden", !open);
-        if (open) renderApiSpecModal();
-      };
+      window.changeLang = function (l) { state.lang = l; persistShared(); renderPage(); };
       window.toggleDarkTheme = function () {
         const dark = document.documentElement.classList.toggle("dark");
         document.getElementById("theme-toggle-btn").textContent = dark ? "☀" : "☾";
@@ -1989,12 +2134,12 @@
         el.className = "px-4 py-2.5 rounded-full bg-slate-950 text-white text-xs font-bold shadow-xl flex items-center gap-2 fade-in";
         el.innerHTML = `<span class="text-teal-400">✓</span><span>${msg}</span>`;
         box.appendChild(el);
-        setTimeout(() => el.remove(), 3000);
+        setTimeout(() => el.remove(), 2800);
       }
       window.toast = toast;
 
-      /* Hydrate URL Params (?track=instant_pay&country=SG&scenario=sg_to_hk_zero_gst&demo=confirmed) */
       const qs = new URLSearchParams(window.location.search);
+      if (qs.get("lang") && ["zh", "zh-tw", "en", "ja"].includes(qs.get("lang"))) state.lang = qs.get("lang");
       if (qs.get("country") && MALL.countries142.some(c => c.id === qs.get("country").toUpperCase())) {
         const c = getCountry(qs.get("country").toUpperCase());
         state.countryId = c.id;
@@ -2007,14 +2152,7 @@
       if (document.documentElement.classList.contains("dark")) {
         document.getElementById("theme-toggle-btn").textContent = "☀";
       }
-      if (qs.get("scenario")) {
-        window.applyTaxScenario(qs.get("scenario"));
-      } else {
-        renderPage();
-      }
-      if (qs.get("demo") === "confirmed") {
-        window.submitEnterpriseOrder();
-      }
+      renderPage();
     })();
   </script>
 </body>

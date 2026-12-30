@@ -43,15 +43,15 @@
     Fortinet: { logo: "./assets/logos/fortinet.svg", partnerTier: "Fortinet Engage Partner", accent: "#dc2626", platforms: "FortiOS · FortiASIC SOC4 · FortiGuard" },
     Ubiquiti: { logo: "./assets/logos/ubiquiti.svg", partnerTier: "Enterprise UniFi Integrator", accent: "#0071e3", platforms: "UniFi OS · Wi-Fi 7 · 10G SFP+" },
     Synology: { logo: "./assets/logos/synology.svg", partnerTier: "Synology Enterprise Partner", accent: "#334155", platforms: "DSM 7.2 · Active Backup · Btrfs" },
-    Lenovo: { logo: "./assets/logos/lenovo.svg", partnerTier: "Ingram Micro Authorized Commercial", accent: "#e11d48", platforms: "ThinkPad · ThinkCentre · Autopilot" },
-    Dell: { logo: "./assets/logos/dell.svg", partnerTier: "Ingram Micro Commercial & Server", accent: "#0071e3", platforms: "Latitude · Precision · PowerEdge" },
+    Lenovo: { logo: "./assets/logos/lenovo.svg", partnerTier: "Authorized Commercial Partner", accent: "#e11d48", platforms: "ThinkPad · ThinkCentre · Autopilot" },
+    Dell: { logo: "./assets/logos/dell.svg", partnerTier: "Authorized Commercial & Server Partner", accent: "#0071e3", platforms: "Latitude · Precision · PowerEdge" },
     Apple: { logo: "./assets/logos/apple.svg", partnerTier: "Commercial ABM Zero-Touch Channel", accent: "#1d1d1f", platforms: "Apple Silicon · ABM Pre-Enrolled" },
     Yealink: { logo: "./assets/logos/yealink.png", partnerTier: "Certified Teams & Zoom Rooms AV", accent: "#0d9488", platforms: "Teams Rooms · Zoom Rooms · BYOD" },
     CommScope: { logo: "./assets/logos/commscope.svg", partnerTier: "Enterprise Workspace & Cabling", accent: "#0369a1", platforms: "Thunderbolt 4 · Cat6A · Fiber" },
     Kingston: { logo: "./assets/logos/kingston.svg", partnerTier: "Kingston Server Premier Datacenter", accent: "#be123c", platforms: "DDR5 ECC RDIMM · Enterprise NVMe" },
     APC: { logo: "./assets/logos/apc.svg", partnerTier: "Schneider Electric APC Partner", accent: "#059669", platforms: "Smart-UPS On-Line 2U · NMC3" },
     HPE: { logo: "./assets/logos/hpe.svg", partnerTier: "Authorized Enterprise Server & Care", accent: "#01a982", platforms: "ProLiant · Pointnext · ProSupport" },
-    Brocent: { logo: "./assets/logos/brocent-logo-alpha.png", partnerTier: "Brocent Direct Global SLA (142 Countries)", accent: "#0071e3", platforms: "11 Legal Entities · 24×7 Multilingual Desk" }
+    Brocent: { logo: "./assets/logos/brocent-logo-alpha.png", partnerTier: "Brocent Global Enterprise Services", accent: "#0071e3", platforms: "142 Countries · 24×7 Multilingual Support" }
   };
 
   /* =========================================================================
@@ -190,174 +190,164 @@
         { src: "./assets/oem/parts-1-ddr5.webp", zoomable: true, tag: { zh: "DDR5 ECC RDIMM 服务器注册内存条", "zh-tw": "DDR5 ECC RDIMM 伺服器記憶體", en: "DDR5 ECC Registered DIMM", ja: "DDR5 ECC Registered サーバーメモリ正面" }, caption: { zh: "Kingston Server Premier 锁定 BOM 颗粒企业级 DDR5/DDR4 ECC RDIMM，通过 Intel Xeon / AMD EPYC 双认证", en: "Kingston Server Premier locked-BOM DDR5 ECC RDIMM validated on Intel Xeon & AMD EPYC" } },
         { src: "./assets/oem/parts-2-nvme.webp", zoomable: true, tag: { zh: "数据中心级 PLP 掉电保护 U.2 NVMe", "zh-tw": "數據中心級 PLP 掉電保護 U.2 NVMe", en: "Enterprise U.2 NVMe PLP SSD", ja: "PLP電源喪失保護搭載 U.2 NVMe SSD外観" }, caption: { zh: "内置硬件级板载钽电容掉电保护（PLP）与端到端数据路径保护，满足高并发数据库与 vSAN 混合读写", en: "Hardware Power Loss Protection (PLP) & predictable QoS latency for RAID, SQL & VMware vSAN" } },
         { src: "./assets/oem/parts-3-family.webp", zoomable: true, tag: { zh: "服务器对称内存 + 企业固态扩容组合", "zh-tw": "伺服器對稱記憶體 + 企業固態擴容組合", en: "Matched Memory & NVMe Upgrade Kit", ja: "サーバー増設用 ECC RDIMM＋U.2 NVMe 構成" }, caption: { zh: "下单提供服务器 Service Tag / 序列号，博迅架构师免费核验通道插法、Rank 规则与原厂热插拔托架兼容性", en: "Provide your server Service Tag / S/N at checkout for free DIMM channel & drive caddy verification" } },
-        { src: "./assets/oem/parts-4-wms.webp", zoomable: true, tag: { zh: "通道对称扩容与原厂序列号溯源规格", "zh-tw": "通道對稱擴容與原廠序列號溯源規格", en: "Channel & S/N Provenance Spec", ja: "メモリチャネル構成＆正規S/N検品仕様" }, caption: { zh: "100% 英迈总代原封防静电托盘直供，出库逐件登记原厂 S/N 序列号写入 FINOS 资产台账", en: "100% tier-1 distributor factory-sealed stock with individual S/N recorded in your FINOS asset ledger" } }
+        { src: "./assets/oem/parts-4-wms.webp", zoomable: true, tag: { zh: "通道对称扩容与序列号核验规格", "zh-tw": "通道對稱擴容與序列號核驗規格", en: "Channel & S/N Verification Spec", ja: "メモリチャネル構成＆S/N検品仕様" }, caption: { zh: "原厂全新防静电包装直供，发货随附完整 S/N 序列号清单供企业固定资产入库", en: "Factory-sealed genuine components shipped with a complete S/N manifest for enterprise asset tracking" } }
       ]
     },
     "fortinet-fortigate-60e-eos": {
       visualType: "hardware",
-      modelCode: "FG-60E-BDL (End-of-Sale Archived)",
+      modelCode: "FG-60E-BDL",
       slides: [
-        { src: "./assets/oem/fortigate-1-hero.webp", zoomable: true, tag: { zh: "历史停售型号归档参考图", "zh-tw": "歷史停售型號歸檔參考圖", en: "Archived EOS Reference View", ja: "販売終了モデル参考外観" }, caption: { zh: "FortiGate 60E 上一代硬件已由原厂停止新机销售（End-of-Sale），全面由 FortiSOC4 架构 FortiGate 60F 替代", en: "FortiGate 60E hardware has reached OEM End-of-Sale (EOS); superseded by FortiGate 60F" } },
-        { src: "./assets/oem/fortigate-4-sdwan.webp", zoomable: true, tag: { zh: "升级替代款 FG-60F 10端口兼容对照", "zh-tw": "升級替代款 FG-60F 10端口兼容對照", en: "Successor FG-60F Port Map", ja: "後継機 FG-60F ポート互換仕様図" }, caption: { zh: "升级替代款 FortiGate 60F 保持完全一致的 10× GE RJ45 桌面尺寸，防火墙吞吐性能由 3 Gbps 跃升至 10 Gbps", en: "Successor FortiGate 60F maintains a drop-in 10x GE RJ45 footprint while boosting firewall throughput to 10 Gbps" } }
+        { src: "./assets/oem/fortigate-1-hero.webp", zoomable: true, tag: { zh: "停产型号外观参考", "zh-tw": "停產型號外觀參考", en: "Discontinued Model Reference", ja: "販売終了モデル参考外観" }, caption: { zh: "FortiGate 60E 已停止新机销售，由新一代 FortiGate 60F 全面替代", en: "FortiGate 60E has reached End-of-Sale and is replaced by FortiGate 60F" } },
+        { src: "./assets/oem/fortigate-4-sdwan.webp", zoomable: true, tag: { zh: "替代款 FG-60F 端口规格图", "zh-tw": "替代款 FG-60F 端口規格圖", en: "Successor FG-60F Port Map", ja: "後継機 FG-60F ポート仕様図" }, caption: { zh: "现行 FortiGate 60F 保持相同的 10 端口桌面机身尺寸，防火墙吞吐性能提升至 10 Gbps", en: "Active FortiGate 60F keeps the same 10-port desktop footprint while increasing firewall throughput to 10 Gbps" } }
       ]
     },
 
-    /* ---------------- CATEGORY 2: THIRD-PARTY COMMERCIAL SOFTWARE & CLOUD SAAS ----------------
-       Standardized Official Digital Software License Plate (CDW / Dell / Azure Marketplace standard).
-       Zero cross-brand borrowed screenshots; Slide 2 ONLY present when 100% authentic full-width native UI exists! */
     "microsoft-365-csp": {
       visualType: "software",
       slides: [
-        { src: "./assets/oem/sw-card-m365.webp", zoomable: false, tag: { zh: "微软 CSP 官方数字订阅授权立牌", "zh-tw": "微軟 CSP 官方數字訂閱授權立牌", en: "Official Microsoft CSP License", ja: "Microsoft CSP 公式デジタルライセンス" }, caption: { zh: "微软官方 CSP Direct 直发贵司独立租户（1–4 工作小时生效），客户保留 100% Global Admin 最高权限，支持期中按天折算增席", en: "Direct Microsoft CSP NCE provisioning to your tenant (1–4h) with 100% client Global Admin ownership" } }
+        { src: "./assets/oem/sw-card-m365.webp", zoomable: false, tag: { zh: "微软官方商业订阅授权", "zh-tw": "微軟官方商業訂閱授權", en: "Official Microsoft CSP License", ja: "Microsoft CSP 公式ライセンス" }, caption: { zh: "微软官方 CSP 订阅直发企业独立租户（1–4 工作小时开通），企业保留完整管理员权限，支持按需增购席位", en: "Direct Microsoft CSP provisioning to your tenant (1–4h) with full Global Admin ownership" } }
       ]
     },
     "microsoft-office365-e3-legacy": {
       visualType: "software",
       slides: [
-        { src: "./assets/oem/sw-card-o365-legacy.webp", zoomable: false, tag: { zh: "存量续期专用数字授权归档立牌", "zh-tw": "存量續期專用數字授權歸檔立牌", en: "Legacy Renewal Entitlement Card", ja: "旧契約更新専用デジタルライセンス" }, caption: { zh: "仅限已在 FINOS 登记的存量老租户续期使用；新采购企业请点击右侧一键切换至现行 Microsoft 365 CSP NCE", en: "Restricted to grandfathered tenant renewals; net-new deployments should select active Microsoft 365 CSP NCE" } }
+        { src: "./assets/oem/sw-card-o365-legacy.webp", zoomable: false, tag: { zh: "存量续期专用订阅", "zh-tw": "存量續期專用訂閱", en: "Existing Renewal Subscription", ja: "既存契約更新専用ライセンス" }, caption: { zh: "仅面向已签约企业租户续期使用；新购企业请选择现行 Microsoft 365 商业订阅", en: "Available for existing tenant renewals only; new deployments should select active Microsoft 365 plans" } }
       ]
     },
     "bitdefender-gravityzone": {
       visualType: "software",
       slides: [
-        { src: "./assets/oem/sw-card-bitdefender.webp", zoomable: false, tag: { zh: "Bitdefender 官方商业授权立牌", "zh-tw": "Bitdefender 官方商業授權立牌", en: "Official Bitdefender License", ja: "Bitdefender 公式法人ライセンス" }, caption: { zh: "Bitdefender 亚太 Tier-3 授权直供，支持 5–500+ 终端阶梯自动折算，1–4h 开通官方 GravityZone 云端独立租户", en: "Authorized Bitdefender APAC Tier-3 channel license with automated 5–500+ endpoint volume tiers" } },
-        { src: "./assets/oem/sw-ui-bitdefender-1.webp", zoomable: true, tag: { zh: "GravityZone 原厂云控制台真实界面", "zh-tw": "GravityZone 原廠雲控制台真實介面", en: "Native GravityZone Console UI", ja: "GravityZone 管理コンソール実画面" }, caption: { zh: "Bitdefender GravityZone Control Center 原生管理台：集中查看全网 Windows/macOS/Linux 终端风险评分与防勒索拦截态势", en: "Authentic Bitdefender GravityZone Control Center dashboard showing live endpoint security & XDR telemetry" } }
+        { src: "./assets/oem/sw-card-bitdefender.webp", zoomable: false, tag: { zh: "Bitdefender 企业版官方授权", "zh-tw": "Bitdefender 企業版官方授權", en: "Official Bitdefender License", ja: "Bitdefender 公式法人ライセンス" }, caption: { zh: "Bitdefender 官方企业授权，支持 5–500+ 终端阶梯报价，1–4 小时开通 GravityZone 云端管理控制台", en: "Official Bitdefender commercial license with 5–500+ endpoint volume tiers and cloud console access" } },
+        { src: "./assets/oem/sw-ui-bitdefender-1.webp", zoomable: true, tag: { zh: "GravityZone 云控制台界面", "zh-tw": "GravityZone 雲控制台介面", en: "GravityZone Console UI", ja: "GravityZone 管理画面" }, caption: { zh: "Bitdefender GravityZone 管理后台：集中查看 Windows / macOS / Linux 终端风险评分与安全策略", en: "Bitdefender GravityZone Control Center showing endpoint risk posture and threat protection telemetry" } }
       ]
     },
     "cisco-cloud-security": {
       visualType: "software",
       slides: [
-        { src: "./assets/oem/sw-card-cisco-sec.webp", zoomable: false, tag: { zh: "思科安全云官方商业订阅立牌", "zh-tw": "思科安全雲官方商業訂閱立牌", en: "Official Cisco Security License", ja: "Cisco Security 公式サブスクリプション" }, caption: { zh: "Cisco Authorized Partner 正版直供：涵盖 Duo 零信任多因素认证与 Umbrella DNS 边界威胁拦截订阅", en: "Authorized Cisco Duo MFA & Umbrella DNS cloud security subscription delivered directly to your org" } },
-        { src: "./assets/oem/sw-ui-cisco.webp", zoomable: true, tag: { zh: "思科云端安全与网络可视化原生后台", "zh-tw": "思科雲端安全與網絡可視化原生後台", en: "Native Cisco Cloud Dashboard", ja: "Cisco クラウド管理ダッシュボード実画面" }, caption: { zh: "思科原生 Web 与移动端管理视图：统一监控多分支网络健康度、终端接入合规与异常 DNS 请求拦截", en: "Authentic Cisco cloud & mobile administration dashboard for branch health and policy enforcement" } }
+        { src: "./assets/oem/sw-card-cisco-sec.webp", zoomable: false, tag: { zh: "思科云安全官方订阅授权", "zh-tw": "思科雲安全官方訂閱授權", en: "Official Cisco Security License", ja: "Cisco Security 公式ライセンス" }, caption: { zh: "思科官方授权订阅：包含 Duo 多因素身份认证与 Umbrella DNS 云端威胁防护", en: "Authorized Cisco Duo MFA & Umbrella DNS cloud security subscription" } },
+        { src: "./assets/oem/sw-ui-cisco.webp", zoomable: true, tag: { zh: "思科云端安全管理界面", "zh-tw": "思科雲端安全管理介面", en: "Cisco Cloud Dashboard", ja: "Cisco クラウド管理画面" }, caption: { zh: "思科云端管理控制台：统一监控分支网络健康度、终端接入状态与异常请求拦截", en: "Cisco cloud administration dashboard for branch health and security policy enforcement" } }
       ]
     },
     "avepoint-m365-backup": {
       visualType: "software",
       slides: [
-        { src: "./assets/oem/sw-card-avepoint.webp", zoomable: false, tag: { zh: "AvePoint M365 云备份官方授权立牌", "zh-tw": "AvePoint M365 雲備份官方授權立牌", en: "Official AvePoint SaaS License", ja: "AvePoint Cloud Backup 公式ライセンス" }, caption: { zh: "AvePoint 官方授权直发：每日 4 次全自动不可变备份 Exchange、OneDrive、SharePoint、Teams 与 Entra ID", en: "Authorized AvePoint Cloud Backup subscription with 4x daily immutable M365 protection & granular restore" } }
+        { src: "./assets/oem/sw-card-avepoint.webp", zoomable: false, tag: { zh: "AvePoint M365 云备份授权", "zh-tw": "AvePoint M365 雲備份授權", en: "Official AvePoint SaaS License", ja: "AvePoint Cloud Backup 公式ライセンス" }, caption: { zh: "每日 4 次自动备份 Exchange、OneDrive、SharePoint、Teams 与 Entra ID 数据，支持单封邮件或文件级恢复", en: "Automated 4x daily immutable M365 backup with granular item-level recovery" } }
       ]
     },
     "dynamics-gemini-ai": {
       visualType: "software",
       slides: [
-        { src: "./assets/oem/sw-card-google-ai.webp", zoomable: false, tag: { zh: "Google Workspace 与企业 AI 授权立牌", "zh-tw": "Google Workspace 與企業 AI 授權立牌", en: "Official Workspace & AI License", ja: "Google Workspace & 法人AIライセンス" }, caption: { zh: "官方商业版 Google Workspace / Gemini / M365 Copilot 席位直发，严格执行商业数据不用于公网模型训练隔离协议", en: "Official commercial Google Workspace, Gemini & Copilot seats with zero-training enterprise data privacy" } }
+        { src: "./assets/oem/sw-card-google-ai.webp", zoomable: false, tag: { zh: "Google Workspace 与企业 AI 订阅", "zh-tw": "Google Workspace 與企業 AI 訂閱", en: "Official Workspace & AI License", ja: "Google Workspace & 法人AIライセンス" }, caption: { zh: "Google Workspace、Gemini 企业版与 Microsoft 365 Copilot 官方商业订阅，企业数据不用于公共模型训练", en: "Commercial Google Workspace, Gemini & Copilot subscriptions with enterprise data privacy protection" } }
       ]
     },
     "dropbox-business-sign": {
       visualType: "software",
       slides: [
-        { src: "./assets/oem/sw-card-dropbox.webp", zoomable: false, tag: { zh: "Dropbox Business 官方商业授权立牌", "zh-tw": "Dropbox Business 官方商業授權立牌", en: "Official Dropbox Business License", ja: "Dropbox Business 公式法人ライセンス" }, caption: { zh: "Dropbox 商业渠道正版授权：包含跨国大文件增量秒传、180 天防勒索版本回滚与 Dropbox Sign 电子签章", en: "Authorized Dropbox Business & Dropbox Sign commercial team subscription with 180-day ransomware rewind" } }
+        { src: "./assets/oem/sw-card-dropbox.webp", zoomable: false, tag: { zh: "Dropbox Business 企业订阅", "zh-tw": "Dropbox Business 企業訂閱", en: "Official Dropbox Business License", ja: "Dropbox Business 公式法人ライセンス" }, caption: { zh: "Dropbox 企业团队版与 Dropbox Sign 电子签章订阅，支持大文件增量同步与 180 天版本恢复", en: "Dropbox Business & Dropbox Sign team subscription with 180-day version recovery" } }
       ]
     },
     "crowdstrike-falcon": {
       visualType: "software",
       slides: [
-        { src: "./assets/oem/sw-card-crowdstrike.webp", zoomable: false, tag: { zh: "CrowdStrike Falcon 官方授权立牌", "zh-tw": "CrowdStrike Falcon 官方授權立牌", en: "Official CrowdStrike Falcon License", ja: "CrowdStrike Falcon 公式法人ライセンス" }, caption: { zh: "CrowdStrike 授权渠道直开客户独立 Falcon CID 云租户，单一极轻量探针实现 AI 原生 EDR/XDR 与威胁狩猎", en: "Authorized CrowdStrike Falcon Pro / Enterprise / OverWatch MDR provisioned to your dedicated Falcon CID" } }
+        { src: "./assets/oem/sw-card-crowdstrike.webp", zoomable: false, tag: { zh: "CrowdStrike Falcon 企业授权", "zh-tw": "CrowdStrike Falcon 企業授權", en: "Official CrowdStrike Falcon License", ja: "CrowdStrike Falcon 公式法人ライセンス" }, caption: { zh: "开通企业独立 Falcon 云控制台，通过轻量级终端探针提供 EDR / XDR 威胁检测与响应", en: "CrowdStrike Falcon Pro / Enterprise / OverWatch MDR provisioned to your dedicated Falcon console" } }
       ]
     },
     "veeam-acronis-dr": {
       visualType: "software",
       slides: [
-        { src: "./assets/oem/sw-card-veeam-acronis.webp", zoomable: false, tag: { zh: "Veeam 与 Acronis 容灾软件授权立牌", "zh-tw": "Veeam 與 Acronis 容災軟件授權立牌", en: "Official Veeam & Acronis License", ja: "Veeam / Acronis 公式バックアップライセンス" }, caption: { zh: "Veeam VCSP / ProPartner 与 Acronis Cyber Cloud 官方通用工作负载许可（VUL），支持虚拟机、物理机与云主机自由迁移", en: "Authorized Veeam Universal License (VUL) & Acronis Cyber Protect with immutable WORM ransomware defense" } }
+        { src: "./assets/oem/sw-card-veeam-acronis.webp", zoomable: false, tag: { zh: "Veeam 与 Acronis 备份容灾授权", "zh-tw": "Veeam 與 Acronis 備份容災授權", en: "Official Veeam & Acronis License", ja: "Veeam / Acronis 公式ライセンス" }, caption: { zh: "Veeam 与 Acronis 通用工作负载备份订阅，支持虚拟机、物理服务器与云主机备份恢复", en: "Veeam Universal License (VUL) & Acronis Cyber Protect with immutable backup protection" } }
       ]
     },
     "adobe-acrobat-creative": {
       visualType: "software",
       slides: [
-        { src: "./assets/oem/sw-card-adobe.webp", zoomable: false, tag: { zh: "Adobe VIP 商业团队版官方授权立牌", "zh-tw": "Adobe VIP 商業團隊版官方授權立牌", en: "Official Adobe VIP Commercial License", ja: "Adobe VIP 法人チーム版公式ライセンス" }, caption: { zh: "Adobe VIP Marketplace 商业授权直发贵司 Admin Console，员工离职可随时一键回收并重新分配许可证", en: "Official Adobe VIP Marketplace commercial subscription with instant seat reassignment in Admin Console" } }
+        { src: "./assets/oem/sw-card-adobe.webp", zoomable: false, tag: { zh: "Adobe VIP 企业团队版授权", "zh-tw": "Adobe VIP 企業團隊版授權", en: "Official Adobe VIP Commercial License", ja: "Adobe VIP 法人チーム版ライセンス" }, caption: { zh: "Adobe VIP 企业版直发企业 Admin Console，支持管理员随时回收并重新分配许可证", en: "Official Adobe VIP commercial subscription with central seat reassignment in Admin Console" } }
       ]
     },
     "okta-1password-iam": {
       visualType: "software",
       slides: [
-        { src: "./assets/oem/sw-card-okta-1password.webp", zoomable: false, tag: { zh: "Okta SSO 与 1Password 官方授权立牌", "zh-tw": "Okta SSO 與 1Password 官方授權立牌", en: "Official Okta & 1Password License", ja: "Okta & 1Password 公式法人ライセンス" }, caption: { zh: "企业身份治理与特权密钥保险库商业订阅：预置 7,000+ SAML/OIDC/SCIM 应用连接器，离职一键全局断权", en: "Authorized Okta Workforce Identity & 1Password Business zero-knowledge enterprise vault subscriptions" } }
+        { src: "./assets/oem/sw-card-okta-1password.webp", zoomable: false, tag: { zh: "Okta 与 1Password 企业版授权", "zh-tw": "Okta 與 1Password 企業版授權", en: "Official Okta & 1Password License", ja: "Okta & 1Password 公式法人ライセンス" }, caption: { zh: "单点登录身份管理与团队密码库商业订阅，集成 7,000+ 企业应用连接器", en: "Okta Workforce Identity & 1Password Business subscriptions for unified SSO and credential management" } }
       ]
     },
     "digicert-knowbe4-sec": {
       visualType: "software",
       slides: [
-        { src: "./assets/oem/sw-card-digicert-knowbe4.webp", zoomable: false, tag: { zh: "DigiCert 证书与 KnowBe4 授权立牌", "zh-tw": "DigiCert 證書與 KnowBe4 授權立牌", en: "Official DigiCert & KnowBe4 License", ja: "DigiCert SSL & KnowBe4 公式ライセンス" }, caption: { zh: "DigiCert CertCentral 企业级 OV/EV 通配符 SSL 证书与 KnowBe4 KMSAT 多语种反钓鱼演练平台正版订阅", en: "Official DigiCert OV/EV TLS certificates & KnowBe4 KMSAT security awareness training subscriptions" } }
+        { src: "./assets/oem/sw-card-digicert-knowbe4.webp", zoomable: false, tag: { zh: "DigiCert SSL 证书与安全意识培训", "zh-tw": "DigiCert SSL 證書與安全意識培訓", en: "Official DigiCert & KnowBe4 License", ja: "DigiCert SSL & KnowBe4 公式ライセンス" }, caption: { zh: "DigiCert 企业级 OV/EV 通配符 SSL 证书与 KnowBe4 多语种反钓鱼演练订阅", en: "DigiCert OV/EV TLS certificates & KnowBe4 security awareness training subscriptions" } }
       ]
     },
     "jamf-splashtop-bittitan": {
       visualType: "software",
       slides: [
-        { src: "./assets/oem/sw-card-jamf-splashtop.webp", zoomable: false, tag: { zh: "Jamf Apple MDM 与 Splashtop 授权立牌", "zh-tw": "Jamf Apple MDM 與 Splashtop 授權立牌", en: "Official Jamf & Splashtop License", ja: "Jamf Pro & Splashtop 公式法人ライセンス" }, caption: { zh: "Jamf Pro 苹果生态零接触 MDM 管理订阅与 Splashtop Enterprise 企业远程支持中心正版授权", en: "Authorized Jamf Pro Apple MDM, Splashtop Enterprise remote support & BitTitan UserWiz migration licenses" } }
+        { src: "./assets/oem/sw-card-jamf-splashtop.webp", zoomable: false, tag: { zh: "Jamf Apple 设备管理与远程支持", "zh-tw": "Jamf Apple 設備管理與遠程支援", en: "Official Jamf & Splashtop License", ja: "Jamf Pro & Splashtop 公式ライセンス" }, caption: { zh: "Jamf Pro Apple 设备零接触管理与 Splashtop 企业远程支持软件订阅", en: "Jamf Pro Apple MDM, Splashtop Enterprise remote support & BitTitan mailbox migration licenses" } }
       ]
     },
     "windows-server-sql-rhel": {
       visualType: "software",
       slides: [
-        { src: "./assets/oem/sw-card-winserver-rhel.webp", zoomable: false, tag: { zh: "数据中心操作系统与数据库数字许可证", "zh-tw": "數據中心作業系統與資料庫數字許可證", en: "Datacenter OS & SQL Digital License", ja: "Windows Server / SQL / RHEL 公式ライセンス" }, caption: { zh: "明确标注为纯商业软件数字许可（不含物理服务器硬件）：涵盖 Windows Server 核心包、SQL Server 与 Red Hat Enterprise Linux", en: "Pure digital software licensing (hardware sold separately): Windows Server Core packs, SQL Server & RHEL" } }
+        { src: "./assets/oem/sw-card-winserver-rhel.webp", zoomable: false, tag: { zh: "服务器操作系统与数据库软件许可", "zh-tw": "伺服器作業系統與資料庫軟件許可", en: "Server OS & Database Licensing", ja: "Windows Server / SQL / RHEL ライセンス" }, caption: { zh: "商业服务器软件数字许可（不含物理硬件）：涵盖 Windows Server 核心包、SQL Server 与 Red Hat Enterprise Linux", en: "Commercial server software licensing (hardware sold separately): Windows Server, SQL Server & RHEL" } }
       ]
     },
 
-    /* ---------------- CATEGORY 3: THIRD-PARTY OEM CARE & SUPPORT CONTRACTS ---------------- */
     "oem-prosupport-forticare": {
       visualType: "oem_service",
       slides: [
-        { src: "./assets/oem/oem-care-support.webp", zoomable: false, tag: { zh: "第三方原厂维保与续保电子合约立牌", "zh-tw": "第三方原廠維保與續保電子合約立牌", en: "Official OEM Care & Support Pack", ja: "メーカー公式保守（Care Pack）電子契約" }, caption: { zh: "涵盖 Dell ProSupport 4h、Fortinet FortiCare/FortiGuard UTP、Cisco Smart Net 及过保服务器第三方维保（按设备 S/N 绑定生效）", en: "Official OEM warranty extensions, FortiGuard UTP / Smart Net renewals & 24x7x4hr mission-critical support" } }
+        { src: "./assets/oem/oem-care-support.webp", zoomable: false, tag: { zh: "原厂维保与延保电子合约", "zh-tw": "原廠維保與延保電子合約", en: "Official OEM Care & Support Pack", ja: "メーカー公式保守契約" }, caption: { zh: "涵盖 Dell ProSupport 4h、Fortinet FortiCare/FortiGuard UTP、Cisco Smart Net 及服务器延保服务（按设备序列号绑定生效）", en: "Official OEM warranty extensions, FortiGuard UTP / Smart Net renewals & 24x7x4hr onsite hardware support" } }
       ]
     },
 
-    /* ---------------- CATEGORY 4: BROCENT FIRST-PARTY MANAGED IT, AUDITS & ENGINEERING ----------------
-       Slide 1 is ALWAYS the uniform Swiss-editorial Brocent Official SLA Service Blueprint Plate (zero random office photos).
-       Slide 2+ ONLY includes verified clean Boardroom Deliverable Report Samples or cropped patch-panel proof! */
     "managed-it-plan": {
       visualType: "service",
       slides: [
-        { src: "./assets/oem/svc-plate-managed-it.webp", zoomable: false, tag: { zh: "博迅自营包月 IT 托管 SLA 标准规格牌", "zh-tw": "博迅自營包月 IT 託管 SLA 標準規格牌", en: "Brocent Managed IT SLA Blueprint", ja: "博迅マネージドIT運用 SLA標準仕様プレート" }, caption: { zh: "博迅自营多语种（中/英/粤/日）服务台 + 亚太及全球现场巡检 SLA 标准合约，P1 故障 15 分钟首次响应", en: "Standardized per-seat Managed IT SLA contract with 15-minute P1 response, RMM patching & vCIO governance" } }
+        { src: "./assets/oem/svc-plate-managed-it.webp", zoomable: false, tag: { zh: "企业 IT 托管服务方案概览", "zh-tw": "企業 IT 託管服務方案概覽", en: "Managed IT Service Overview", ja: "マネージドIT運用サービス概要" }, caption: { zh: "多语种（中/英/粤/日）远程服务台与现场技术支持，紧急故障 15 分钟内响应", en: "Per-seat Managed IT support with 15-minute critical response, endpoint patching & monthly IT reporting" } }
       ]
     },
     "prepaid-token-card": {
       visualType: "service",
       slides: [
-        { src: "./assets/oem/svc-plate-token-card.webp", zoomable: false, tag: { zh: "全球 142 国预付技术工时令牌规格牌", "zh-tw": "全球 142 國預付技術工時令牌規格牌", en: "142-Country Engineering Token Card", ja: "世界142カ国共通 技術トークン仕様プレート" }, caption: { zh: "一份预付工时池跨全球 142 国分支办公室通用核销，按 0.5h 远程 / 2h 上门及标准技术等级系数透明扣减", en: "Single prepaid engineering token pool valid across 142 countries with transparent skill multipliers" } },
-        { src: "./assets/oem/svc-delivery-manifest.webp", zoomable: true, tag: { zh: "真实交付样本：工时签收与验收清单", "zh-tw": "真實交付樣本：工時簽收與驗收清單", en: "Deliverable Sample — Signed Manifest", ja: "納品サンプル：作業完了サイン＆検収明細票" }, caption: { zh: "每次现场或远程支持均出具标准化服务签收单，经客户确认后在 FINOS 门户实时扣减并留存审计凭证", en: "Every service dispatch generates a signed acceptance manifest logged in your FINOS token ledger" } }
+        { src: "./assets/oem/svc-plate-token-card.webp", zoomable: false, tag: { zh: "全球 142 国预付技术工时包", "zh-tw": "全球 142 國預付技術工時包", en: "142-Country Engineering Token Pack", ja: "世界142カ国対応 技術時間パック" }, caption: { zh: "统一预付工时池支持全球 142 个国家与地区分支机构通用核销，按远程与现场服务标准透明扣减", en: "Prepaid engineering hours valid across 142 countries with transparent remote and onsite rates" } },
+        { src: "./assets/oem/svc-delivery-manifest.webp", zoomable: true, tag: { zh: "交付样本：服务签收与工时确认单", "zh-tw": "交付樣本：服務簽收與工時確認單", en: "Sample — Signed Work-Order Manifest", ja: "納品サンプル：作業完了確認票" }, caption: { zh: "每次远程或现场服务完成后均出具标准化签收单，经客户确认后核销工时", en: "Every service dispatch generates a signed work-order manifest before hours are deducted" } }
       ]
     },
     "m365-cis-audit": {
       visualType: "service",
       slides: [
-        { src: "./assets/oem/svc-plate-cis-audit.webp", zoomable: false, tag: { zh: "M365 CIS 安全基准审计服务规格牌", "zh-tw": "M365 CIS 保安基準審計服務規格牌", en: "CIS M365 Audit Service Blueprint", ja: "M365 CISセキュリティ監査 仕様プレート" }, caption: { zh: "全程只读权限非侵入式核查 85+ 项 CIS Microsoft 365 v3.1 安全基线，5–7 工作日输出董事会级双语加固路线图", en: "Non-intrusive read-only assessment of 85+ CIS v3.1 controls delivered within 5–7 business days" } },
-        { src: "./assets/oem/svc-cis-audit-report.webp", zoomable: true, tag: { zh: "真实交付样本：CIS 安全审计报告样张", "zh-tw": "真實交付樣本：CIS 保安審計報告樣張", en: "Deliverable Sample — CIS Audit Report", ja: "納品サンプル：CISセキュリティ監査報告書" }, caption: { zh: "可点击右上角高清放大检视：真实脱敏《Microsoft 365 CIS 安全审计报告》封面与合规评分体系样张", en: "Click Zoom to inspect the authentic redacted Brocent CIS Microsoft 365 Security Audit Report cover" } }
+        { src: "./assets/oem/svc-plate-cis-audit.webp", zoomable: false, tag: { zh: "Microsoft 365 安全基准审计方案", "zh-tw": "Microsoft 365 保安基準審計方案", en: "M365 CIS Security Audit Overview", ja: "M365 CISセキュリティ監査概要" }, caption: { zh: "以只读权限核查 85+ 项 CIS Microsoft 365 v3.1 安全配置基线，5–7 个工作日交付双语评估报告与加固建议", en: "Read-only assessment of 85+ CIS v3.1 controls delivered within 5–7 business days" } },
+        { src: "./assets/oem/svc-cis-audit-report.webp", zoomable: true, tag: { zh: "交付样本：CIS 安全审计报告", "zh-tw": "交付樣本：CIS 保安審計報告", en: "Sample — CIS Security Audit Report", ja: "納品サンプル：CISセキュリティ監査報告書" }, caption: { zh: "脱敏版《Microsoft 365 CIS 安全审计报告》封面与风险评分体系样本", en: "Redacted sample of the Brocent CIS Microsoft 365 Security Audit Report" } }
       ]
     },
     "penetration-testing": {
       visualType: "service",
       slides: [
-        { src: "./assets/oem/svc-plate-pentest.webp", zoomable: false, tag: { zh: "OSCP/CREST 人工渗透测试服务规格牌", "zh-tw": "OSCP/CREST 人工滲透測試服務規格牌", en: "Manual Penetration Test Blueprint", ja: "OSCP/CREST準拠 手動ペネトレーション仕様" }, caption: { zh: "资深安全顾问 100% 人工深度构造业务逻辑与越权漏洞验证，签署双向 NDA 与零停机 ROE，包含 1 次免费复测", en: "100% manual OSCP/CREST exploitation governed by mutual NDA & non-disruptive ROE, including 1 free re-test" } },
-        { src: "./assets/oem/svc-cis-audit-report.webp", zoomable: true, tag: { zh: "真实交付样本：安全评估报告装帧样张", "zh-tw": "真實交付樣本：安全評估報告裝幀樣張", en: "Deliverable Sample — Executive Report", ja: "納品サンプル：経営層・開発者向け診断報告書" }, caption: { zh: "交付物包含面向管理层与外部审计的《安全评估结项证明》及面向研发团队的《CVSS 复现步骤与修复代码指南》", en: "Includes bilingual executive attestation letter and developer-level CVSS PoC remediation guide" } }
+        { src: "./assets/oem/svc-plate-pentest.webp", zoomable: false, tag: { zh: "人工渗透测试与安全评估方案", "zh-tw": "人工滲透測試與安全評估方案", en: "Manual Penetration Testing Overview", ja: "手動ペネトレーションテスト概要" }, caption: { zh: "安全顾问人工开展业务逻辑与权限漏洞测试，签署保密协议，包含 1 次修复后免费复测", en: "Manual OSCP/CREST penetration testing under mutual NDA, including 1 complimentary remediation re-test" } },
+        { src: "./assets/oem/svc-cis-audit-report.webp", zoomable: true, tag: { zh: "交付样本：安全评估报告", "zh-tw": "交付樣本：安全評估報告", en: "Sample — Security Assessment Report", ja: "納品サンプル：脆弱性診断報告書" }, caption: { zh: "包含管理层评估摘要证明与研发团队漏洞复现及修复建议文档", en: "Includes executive attestation summary and technical CVSS remediation guide" } }
       ]
     },
     "network-server-ops": {
       visualType: "service",
       slides: [
-        { src: "./assets/oem/svc-plate-netops.webp", zoomable: false, tag: { zh: "7×24 网络与服务器 NOC 纳管规格牌", "zh-tw": "7×24 網絡與伺服器 NOC 納管規格牌", en: "24×7 Network & Server NOC Blueprint", ja: "24時間NW・サーバー監視運用 仕様プレート" }, caption: { zh: "按实际设备台数透明包月纳管：涵盖 7×24 SNMP/Syslog 告警响应、配置每日自动备份与高危 CVE 固件窗口升级", en: "Predictable per-device monthly NOC operations: 24x7 alerting, nightly config backups & CVE firmware patching" } },
-        { src: "./assets/oem/svc-netops-cabling.webp", zoomable: true, tag: { zh: "工程交付标准：双标签规范核心交换机柜", "zh-tw": "工程交付標準：雙標籤規範核心交換機櫃", en: "Engineering Standard — Core Switch Rack", ja: "施工品質基準：コアスイッチ標準整線ラック" }, caption: { zh: "博迅网络工程团队标准化机柜理线与端口双标签台账规范，确保后期远程与现场排障零误拔", en: "Brocent standardized core switch cable dressing and dual-end port labeling for error-free maintenance" } }
+        { src: "./assets/oem/svc-plate-netops.webp", zoomable: false, tag: { zh: "7×24 网络与服务器运维方案", "zh-tw": "7×24 網絡與伺服器運維方案", en: "24×7 Network & Server Operations", ja: "24時間NW・サーバー監視運用概要" }, caption: { zh: "按设备数量包月管理：包含 7×24 监控告警响应、配置文件每日自动备份与安全补丁升级", en: "Per-device monthly operations covering 24x7 monitoring, nightly config backups & security patching" } },
+        { src: "./assets/oem/svc-netops-cabling.webp", zoomable: true, tag: { zh: "工程标准：核心机柜规范理线", "zh-tw": "工程標準：核心機櫃規範理線", en: "Engineering Standard — Rack Cabling", ja: "施工基準：コアスイッチ整線ラック" }, caption: { zh: "标准化机柜理线与端口双标签台账，便于日常维护与快速排障", en: "Standardized switch cable management and dual-end port labeling" } }
       ]
     },
     "office-turnkey-setup": {
       visualType: "service",
       slides: [
-        { src: "./assets/oem/svc-plate-turnkey.webp", zoomable: false, tag: { zh: "新办公室弱电总包与无线勘测规格牌", "zh-tw": "新辦公室弱電總包與無線勘測規格牌", en: "Turnkey Office IT & Cabling Blueprint", ja: "新オフィス弱電構築・Wi-Fi設計 仕様プレート" }, caption: { zh: "从装修图纸弱电交底、六类/超六类综合布线、42U 机房机柜建设到 Ekahau 无线热力图调优的一站式交钥匙工程", en: "End-to-end office IT fit-out: MEP blueprint review, Cat6A cabling, MDF rack build & Ekahau Wi-Fi survey" } },
-        { src: "./assets/oem/svc-wifi-heatmap.webp", zoomable: true, tag: { zh: "真实交付样本：Ekahau 无线覆盖热力图", "zh-tw": "真實交付樣本：Ekahau 無線覆蓋熱力圖", en: "Deliverable Sample — Ekahau RF Heatmap", ja: "納品サンプル：Ekahau 5GHz/6GHz 電波ヒートマップ" }, caption: { zh: "可点击高清放大检视：基于办公室 CAD 墙体衰减建模输出的 5GHz/6GHz 信号强度与漫游覆盖热力图报告样页", en: "Click Zoom to inspect the authentic Ekahau 5GHz/6GHz predictive RF coverage heatmap deliverable sample" } },
-        { src: "./assets/oem/svc-turnkey-rack.webp", zoomable: true, tag: { zh: "工程交付标准：配线架端接与理线工艺", "zh-tw": "工程交付標準：配線架端接與理線工藝", en: "Deliverable Standard — Patch Panel Build", ja: "施工品質基準：パッチパネル成端・Fluke認証" }, caption: { zh: "所有信息点均执行配线架规范端接与 Fluke Networks 逐点导通测试，随竣工包移交完整点位对照表", en: "Every Cat6A drop is terminated to structured patch panels and certified with Fluke test reports" } }
+        { src: "./assets/oem/svc-plate-turnkey.webp", zoomable: false, tag: { zh: "新办公室弱电与机房建设方案", "zh-tw": "新辦公室弱電與機房建設方案", en: "Office IT Fit-Out & Cabling Overview", ja: "新オフィス弱電・IT構築概要" }, caption: { zh: "涵盖弱电图纸设计、综合布线、机房机柜建设与办公室无线网络覆盖调优", en: "End-to-end office IT fit-out: structured cabling, server rack build & Ekahau Wi-Fi survey" } },
+        { src: "./assets/oem/svc-wifi-heatmap.webp", zoomable: true, tag: { zh: "交付样本：Ekahau 无线热力图", "zh-tw": "交付樣本：Ekahau 無線熱力圖", en: "Sample — Ekahau Wi-Fi Heatmap", ja: "納品サンプル：Ekahau Wi-Fiヒートマップ" }, caption: { zh: "基于办公室平面图输出的 5GHz / 6GHz 无线信号覆盖与漫游热力图样本", en: "Ekahau 5GHz/6GHz RF coverage and roaming heatmap deliverable sample" } },
+        { src: "./assets/oem/svc-turnkey-rack.webp", zoomable: true, tag: { zh: "工程标准：配线架端接与测试", "zh-tw": "工程標準：配線架端接與測試", en: "Engineering Standard — Patch Panel", ja: "施工基準：パッチパネル成端" }, caption: { zh: "信息点规范端接并通过 Fluke 导通测试，随竣工文档移交完整点位表", en: "Structured Cat6A patch panel termination certified with Fluke test reports" } }
       ]
     },
     "office-relocation-itad": {
       visualType: "service",
       slides: [
-        { src: "./assets/oem/svc-plate-itad.webp", zoomable: false, tag: { zh: "全球统采暂存、机房搬迁与 ITAD 规格牌", "zh-tw": "全球統採暫存、機房搬遷與 ITAD 規格牌", en: "Global Staging, Relocation & ITAD Plate", ja: "グローバル保管・移設・ITADデータ消去 仕様" }, caption: { zh: "涵盖跨国员工电脑预装暂存直发、周末零停机机房搬迁，以及符合 NIST 800-88 标准的退役硬盘物理销毁", en: "Regional hub buffer staging, weekend zero-downtime server relocation & certified NIST 800-88 ITAD" } },
-        { src: "./assets/oem/svc-itad-cert.webp", zoomable: true, tag: { zh: "真实交付样本：NIST 数据销毁官方证书", "zh-tw": "真實交付樣本：NIST 數據銷毀官方證書", en: "Deliverable Sample — Destruction Cert", ja: "納品サンプル：データ消去・物理破壊証明書" }, caption: { zh: "可点击高清放大检视：每一块退役硬盘均登记唯一 S/N 序列号并签发满足 ISO 27001 / SOX 审计的数据销毁证明", en: "Click Zoom to inspect the authentic redacted Certificate of Data Destruction with per-drive S/N logging" } },
-        { src: "./assets/oem/svc-delivery-manifest.webp", zoomable: true, tag: { zh: "真实交付样本：S/N 设备出库与验收单", "zh-tw": "真實交付樣本：S/N 設備出庫與驗收單", en: "Deliverable Sample — S/N Asset Manifest", ja: "納品サンプル：S/Nシリアル資産引渡・検収票" }, caption: { zh: "可点击高清放大检视：统采出库与搬迁复原逐台核验原厂 S/N 序列号与实物照片，交付标准化签收报告", en: "Click Zoom to inspect the serialized hardware delivery & photographic acceptance report sample" } }
+        { src: "./assets/oem/svc-plate-itad.webp", zoomable: false, tag: { zh: "设备暂存、机房搬迁与数据销毁方案", "zh-tw": "設備暫存、機房搬遷與數據銷毀方案", en: "Staging, Relocation & ITAD Overview", ja: "機器保管・移設・データ消去概要" }, caption: { zh: "涵盖办公电脑预装派发、机房设备搬迁及符合 NIST 800-88 标准的硬盘数据销毁服务", en: "Device pre-staging, weekend server relocation & certified NIST 800-88 data destruction" } },
+        { src: "./assets/oem/svc-itad-cert.webp", zoomable: true, tag: { zh: "交付样本：数据销毁证明书", "zh-tw": "交付樣本：數據銷毀證明書", en: "Sample — Data Destruction Certificate", ja: "納品サンプル：データ消去証明書" }, caption: { zh: "逐盘登记硬盘序列号并签发满足合规审计要求的数据销毁证明书", en: "Redacted sample Certificate of Data Destruction with serialized drive logging" } },
+        { src: "./assets/oem/svc-delivery-manifest.webp", zoomable: true, tag: { zh: "交付样本：设备序列号验收报告", "zh-tw": "交付樣本：設備序列號驗收報告", en: "Sample — Hardware Delivery Report", ja: "納品サンプル：機器検収報告書" }, caption: { zh: "逐台核对设备序列号与外观状态，交付标准化到货验收报告", en: "Serialized hardware delivery and acceptance report sample" } }
       ]
     }
   };
 
-  /* =========================================================================
-     3. BENCHMARK DELISTED (EOS), RENEWAL-ONLY & 3RD-PARTY OEM CARE CATALOG ITEMS
-     ========================================================================= */
   var LIFECYCLE_BENCHMARK_PRODUCTS = [
     {
       id: "oem-prosupport-forticare",
@@ -370,36 +360,35 @@
       billingKind: "license_annual",
       validUntil: "2027-03-31",
       effectiveFrom: "2026-10-01",
-      pricebookRef: "FINOS #OEM-CARE-2026",
       title: {
-        zh: "第三方原厂维保与续保服务包 (Dell ProSupport 4h · FortiCare UTP · Cisco Smart Net)",
-        "zh-tw": "第三方原廠維保與續保服務包 (Dell ProSupport 4h · FortiCare UTP · Cisco Smart Net)",
-        en: "Authorized OEM Support & Care Packs (Dell ProSupport 4h · FortiCare · Smart Net)",
-        ja: "メーカー公式保守・延長保証パック (Dell ProSupport 4h · FortiCare · Smart Net)"
+        zh: "原厂维保与延保服务包 (Dell ProSupport · FortiCare · Cisco Smart Net)",
+        "zh-tw": "原廠維保與延保服務包 (Dell ProSupport · FortiCare · Cisco Smart Net)",
+        en: "Official OEM Support & Care Packs (Dell ProSupport · FortiCare · Smart Net)",
+        ja: "メーカー公式保守・延長保証パック (Dell ProSupport · FortiCare · Smart Net)"
       },
       oneLiner: {
-        zh: "按存量服务器/防火墙 S/N 序列号一键续订原厂 7×24×4h 关键业务备件上门维保或跨品牌第三方维保（TPM）",
-        "zh-tw": "按存量伺服器/防火牆 S/N 序列號續訂原廠 7×24×4h 備件上門保養或跨品牌第三方維保（TPM）",
-        en: "Bind official OEM 24x7x4hr onsite mission-critical warranty or multi-vendor TPM directly to existing hardware S/Ns",
-        ja: "既存サーバー・NW機器のS/Nに紐づくメーカー公式24時間4時間オンサイト保守・延長保証契約"
+        zh: "按现有服务器与网络设备序列号续订原厂 7×24×4h 上门维保或延保服务",
+        "zh-tw": "按現有伺服器與網絡設備序列號續訂原廠 7×24×4h 上門保養或延保服務",
+        en: "Renew official OEM 24x7x4hr onsite warranty or hardware support packs by device serial number",
+        ja: "既存サーバー・NW機器のシリアル番号で更新できるメーカー公式オンサイト保守契約"
       },
-      tags: { zh: ["第三方原厂服务", "7×24×4h备件"], "zh-tw": ["第三方原廠服務", "7×24×4h備件"], en: ["3rd-Party OEM Care", "24×7×4h SLA"], ja: ["メーカー公式保守", "24×7×4h SLA"] },
+      tags: { zh: ["原厂延保", "7×24×4h上门"], "zh-tw": ["原廠延保", "7×24×4h上門"], en: ["OEM Care Pack", "24×7×4h SLA"], ja: ["メーカー保守", "24×7×4h SLA"] },
       unitLabel: { zh: "台/年", "zh-tw": "台/年", en: "device/yr", ja: "台/年" },
       defaultQty: 2,
       variants: [
         { id: "forticare-utp-1y", label: { zh: "Fortinet FortiCare + FortiGuard UTP 年度续保 (60F/80F)", "zh-tw": "FortiCare + FortiGuard UTP 年度續保", en: "FortiCare 24×7 + UTP Renewal (1Yr)", ja: "FortiCare 24×7 + UTP 更新 (1年)" }, sku: "FC-10-0060F-950-02-12", usd: 395, default: true },
-        { id: "dell-prosupport-4h", label: { zh: "Dell ProSupport Mission Critical 7×24×4h 服务器年度延保", "zh-tw": "Dell ProSupport 7×24×4h 伺服器延保", en: "Dell ProSupport 24×7×4hr Server Care (1Yr)", ja: "Dell ProSupport 24×7×4h サーバー保守 (1年)" }, sku: "DL-PS4H-1U-1YR", usd: 680 },
-        { id: "cisco-smartnet-8x5", label: { zh: "Cisco Smart Net Total Care 8×5×NBD 交换机原厂维保", "zh-tw": "Cisco Smart Net 8×5×NBD 原廠維保", en: "Cisco Smart Net Total Care 8×5×NBD (1Yr)", ja: "Cisco Smart Net 8×5×NBD 公式保守 (1年)" }, sku: "CON-SNT-C1300-24P", usd: 210 }
+        { id: "dell-prosupport-4h", label: { zh: "Dell ProSupport 7×24×4h 服务器年度延保", "zh-tw": "Dell ProSupport 7×24×4h 伺服器延保", en: "Dell ProSupport 24×7×4hr Server Care (1Yr)", ja: "Dell ProSupport 24×7×4h サーバー保守 (1年)" }, sku: "DL-PS4H-1U-1YR", usd: 680 },
+        { id: "cisco-smartnet-8x5", label: { zh: "Cisco Smart Net 8×5×NBD 交换机年度维保", "zh-tw": "Cisco Smart Net 8×5×NBD 交換機維保", en: "Cisco Smart Net Total Care 8×5×NBD (1Yr)", ja: "Cisco Smart Net 8×5×NBD 保守 (1年)" }, sku: "CON-SNT-C1300-24P", usd: 210 }
       ],
       highlights: {
-        zh: ["原厂官方电子维保合约号（Service Contract ID）直绑贵司设备 S/N / Service Tag，原厂官网实时可查到期日", "支持将多批不同月份采购的防火墙/服务器按统一截止日对齐续保（Co-Terming），告别碎片化漏续断保风险", "对于已过原厂 EOSL 停保年限的核心旧服务器，可无缝切换博迅多品牌第三方备件库 4h 上门维保（TPM）"],
-        "zh-tw": ["原廠官方電子合約號直綁設備 S/N，原廠官網實時可查", "支援多台不同到期日設備按統一財年截止日對齊續保（Co-Terming）"],
-        en: ["Official OEM electronic contract ID registered directly against your hardware S/N or Service Tag", "Supports fleet-wide co-terming to align scattered hardware warranty expirations to a single annual date"],
-        ja: ["メーカー公式サポート契約IDを機器シリアル番号へ直接登録（メーカーポータルで確認可能）", "複数機器の保守満了日を単一日に揃えるコターム（期間調整）更新に対応"]
+        zh: ["电子维保合约直接绑定企业设备序列号（S/N / Service Tag），原厂官网可查保修到期日", "支持将多批次采购设备的维保到期日对齐至同一天（Co-Terming），方便年度统一续费管理", "对于已过原厂维保年限的旧服务器，可选配多品牌备件上门维保方案"],
+        "zh-tw": ["電子保養合約直綁設備序列號，原廠官網可查到期日", "支援多台設備按統一截止日對齊續保，簡化年度管理"],
+        en: ["Electronic support contract registered directly against your hardware S/N or Service Tag", "Supports fleet co-terming to align scattered warranty expiration dates"],
+        ja: ["サポート契約IDを機器シリアル番号へ直接登録", "複数機器の保守満了日を単一日に揃える期間調整更新に対応"]
       },
       faq: {
-        q: { zh: "购买第三方原厂维保需要寄送设备吗？", "zh-tw": "購買第三方原廠維保需要寄送設備嗎？", en: "How is an OEM Care Pack delivered and activated?", ja: "メーカー保守パックの納品・有効化方法は？" },
-        a: { zh: "无需寄送任何硬件。下单或结算时备注设备原厂序列号（S/N 或 Dell Service Tag），1–3 工作日内由原厂签发电子维保授权书并自动顺延官网保修期。", "zh-tw": "無需寄送硬件，備註設備 S/N 後 1–3 工作日內直綁原廠系統生效。", en: "100% electronic activation — provide your hardware S/N or Service Tag at checkout and official OEM entitlement activates within 1–3 business days.", ja: "機器の送付は不要です。シリアル番号をご指定いただくだけで1〜3営業日以内にメーカー保守契約が電子登録されます。" }
+        q: { zh: "购买原厂延保服务需要寄送设备吗？", "zh-tw": "購買原廠延保服務需要寄送設備嗎？", en: "How is an OEM Care Pack activated?", ja: "メーカー保守パックの有効化方法は？" },
+        a: { zh: "无需寄送硬件。下单时填写设备序列号（S/N 或 Service Tag），1–3 个工作日内完成原厂电子合约绑定并顺延保修期。", "zh-tw": "無需寄送硬件，提供設備序列號後 1–3 個工作日內完成原廠系統綁定。", en: "No hardware shipment needed — provide your device S/N at checkout and entitlement activates electronically within 1–3 business days.", ja: "機器の送付は不要です。シリアル番号をご指定いただくだけで1〜3営業日以内に電子登録されます。" }
       }
     },
     {
@@ -412,10 +401,10 @@
       listingStatus: "off_shelf",
       offShelfDate: "2026-06-30",
       offShelfReason: {
-        zh: "原厂已停止新机销售（End-of-Sale），全面升级至搭载 SOC4 芯片的 FortiGate 60F 系列",
-        "zh-tw": "原廠已停止新機銷售（End-of-Sale），全面升級至搭載 SOC4 晶片的 FortiGate 60F 系列",
-        en: "Reached OEM End-of-Sale (EOS); superseded by FortiSOC4-powered FortiGate 60F Series",
-        ja: "メーカー新規販売終了（End-of-Sale）。FortiSOC4搭載の後継機 FortiGate 60F へ移行済み"
+        zh: "该型号已由原厂停止新机销售，请选购现行替代型号 FortiGate 60F。",
+        "zh-tw": "該型號已由原廠停止新機銷售，請選購現行替代型號 FortiGate 60F。",
+        en: "Discontinued by manufacturer; replaced by FortiGate 60F.",
+        ja: "メーカー販売終了モデルです。後継機 FortiGate 60F をお選びください。"
       },
       replacementProductId: "fortinet-fortigate",
       replacementLabel: {
@@ -427,34 +416,33 @@
       billingKind: "hardware",
       validUntil: "2026-06-30",
       effectiveFrom: "2024-01-01",
-      pricebookRef: "FINOS-ARCHIVE #FTNT-EOS-2026",
       title: {
-        zh: "Fortinet FortiGate 60E 硬件防火墙【已下架停售归档 · 请选购 60F 替代款】",
-        "zh-tw": "Fortinet FortiGate 60E 硬件防火牆【已下架停售歸檔 · 請選購 60F 替代款】",
-        en: "Fortinet FortiGate 60E Appliance [Delisted / EOS — Replaced by FortiGate 60F]",
-        ja: "Fortinet FortiGate 60E アプライアンス【販売終了(EOS)・後継機 60F 案内】"
+        zh: "Fortinet FortiGate 60E 硬件防火墙（已停产）",
+        "zh-tw": "Fortinet FortiGate 60E 硬件防火牆（已停產）",
+        en: "Fortinet FortiGate 60E Appliance (Discontinued)",
+        ja: "Fortinet FortiGate 60E アプライアンス（販売終了）"
       },
       oneLiner: {
-        zh: "SEO 历史料号归档页（保留规格参数备查，已关闭新购加购通道，存量设备可联系续保或以旧换新 60F）",
-        "zh-tw": "SEO 歷史料號歸檔頁（保留規格備查，已關閉新購通道，存量設備可聯繫續保或換新 60F）",
-        en: "Archived EOS specification page — new orders disabled; one-click migration to active FortiGate 60F",
-        ja: "販売終了モデルの仕様アーカイブページ。新規発注は停止しており、後継機 FortiGate 60F へワンクリック移動可能"
+        zh: "历史型号规格查询页，新采购请选择现行型号 FortiGate 60F",
+        "zh-tw": "歷史型號規格查詢頁，新採購請選擇現行型號 FortiGate 60F",
+        en: "Archived specification page — select active model FortiGate 60F for new orders",
+        ja: "旧モデル仕様ページ。新規導入は現行モデル FortiGate 60F をご選択ください"
       },
-      tags: { zh: ["已下架 EOS", "有升级替代款"], "zh-tw": ["已下架 EOS", "有升級替代款"], en: ["Off-Shelf / EOS", "Successor Available"], ja: ["販売終了 EOS", "後継機あり"] },
+      tags: { zh: ["已停产", "可看替代款"], "zh-tw": ["已停產", "可看替代款"], en: ["Discontinued", "Replacement Available"], ja: ["販売終了", "後継機あり"] },
       unitLabel: { zh: "台", "zh-tw": "台", en: "unit", ja: "台" },
       defaultQty: 1,
       variants: [
-        { id: "fg60e-eos", label: { zh: "FortiGate 60E 整机 (已停售 EOS)", "zh-tw": "FortiGate 60E 整機 (已停售 EOS)", en: "FortiGate 60E Base (EOS)", ja: "FortiGate 60E 本体 (販売終了)" }, sku: "FG-60E-BDL-EOS", usd: 690, default: true }
+        { id: "fg60e-eos", label: { zh: "FortiGate 60E 整机（已停产）", "zh-tw": "FortiGate 60E 整機（已停產）", en: "FortiGate 60E Base (Discontinued)", ja: "FortiGate 60E 本体（販売終了）" }, sku: "FG-60E-BDL-EOS", usd: 690, default: true }
       ],
       highlights: {
-        zh: ["本页面遵循行业标杆电商规范保留历史料号规格，避免采购老清单检索 404", "新项目请点击右侧替代型号卡片一键切换至在售款 FortiGate 60F（吞吐性能提升 3 倍）", "已有存量 FortiGate 60E 设备的老客户在原厂 EOSL 截止前仍可通过 FINOS 门户单独申请维保续期"],
-        "zh-tw": ["保留歷史料號規格供資產核對，新購請一鍵跳轉至在售替代款 FortiGate 60F", "存量 60E 設備於原廠 EOSL 前仍可聯繫客戶經理評估續保或 Trade-up 換新折扣"],
-        en: ["Preserved for BOM cross-reference & SEO continuity with zero 404 broken links", "New deployments should switch 1-click to active FortiGate 60F (10 Gbps vs 3 Gbps firewall throughput)", "Existing FG-60E fleet owners qualify for Fortinet Trade-Up discounts to FG-60F"],
-        ja: ["過去の型番照会・資産管理用に仕様ページを保持（新規カート追加はロック済み）", "新規導入は後継の現役モデル FortiGate 60F へワンクリックで切り替え可能", "既存 60E 保有企業様向けのリプレース優待プログラムに対応"]
+        zh: ["保留历史型号技术规格供企业资产核对与升级选型参考", "新项目可直接切换至现行款 FortiGate 60F（防火墙吞吐性能提升至 10 Gbps）", "现有 FortiGate 60E 在保设备可联系顾问评估续保或以旧换新方案"],
+        "zh-tw": ["保留歷史型號規格供企業資產核對，新購請切換至現行款 FortiGate 60F", "現有 60E 設備可聯繫顧問評估續保或升級換新方案"],
+        en: ["Specifications retained for legacy asset reference and upgrade planning", "Switch directly to active FortiGate 60F (10 Gbps firewall throughput)", "Trade-up options available for existing FG-60E deployments"],
+        ja: ["既存資産の仕様確認・リプレース検討用アーカイブ", "新規導入は現行モデル FortiGate 60F へ切り替え可能", "既存 60E 保有企業向けアップグレード相談に対応"]
       },
       faq: {
-        q: { zh: "为什么已下架停售的产品还保留详情页？", "zh-tw": "為什麼已下架停售的產品還保留詳情頁？", en: "Why keep an archived page for an End-of-Sale (EOS) SKU?", ja: "販売終了(EOS)モデルのページが残っている理由は？" },
-        a: { zh: "企业 IT 采购经常拿着往年 BOM 料号（如 FG-60E）核对规格与替代型号。参照 CDW 与 Dell 标准做法，停售品保留规格页并明确标注「已下架」及官方升级替代链接，同时锁死新购按钮防止误拍。", "zh-tw": "方便企業採購按舊 BOM 料號查詢規格並一鍵跳轉官方替代新款，同時鎖定下單按鈕防止誤購。", en: "Enterprise buyers often search legacy BOM part numbers. Following CDW/Dell best practice, archived EOS pages lock new checkout while guiding buyers directly to the verified replacement MPN.", ja: "過年度の調達型番から後継モデルを正確に特定できるよう仕様を公開しつつ、誤発注防止のためカート追加をロックしています。" }
+        q: { zh: "为什么已停产型号仍保留产品页？", "zh-tw": "為什麼已停產型號仍保留產品頁？", en: "Why is this discontinued model still listed?", ja: "販売終了モデルが掲載されている理由は？" },
+        a: { zh: "方便企业采购按既有清单料号核对参数并快速找到对应的新一代替代型号，同时已关闭下单按钮避免误购。", "zh-tw": "方便企業按既有料號核對規格並快速找到現行替代型號，同時關閉下單按鈕避免誤購。", en: "Retained so buyers searching legacy part numbers can compare specs and jump directly to the active replacement model without mis-ordering.", ja: "旧型番から後継モデルを正確に確認できるよう仕様を掲載しており、誤発注防止のため購入ボタンは無効化しています。" }
       }
     },
     {
@@ -467,56 +455,52 @@
       listingStatus: "renewal_only",
       offShelfDate: "2026-10-01",
       offShelfReason: {
-        zh: "微软旧版 Open / Legacy 许可通道已停止新客首购，仅开放存量在约租户平滑续期或一键迁移至新版 CSP NCE",
-        "zh-tw": "微軟舊版 Legacy 授權通道已停止新客首購，僅開放存量租戶續期或一鍵升級至新版 CSP NCE",
-        en: "Legacy licensing track closed to net-new tenants; available for existing contract renewals or NCE migration",
-        ja: "旧ライセンス体系のため新規契約受付終了。既存契約の更新または現行 Microsoft 365 CSP NCE への移行専用"
+        zh: "旧版许可仅面向现有签约租户续期开放；新采购企业请选择现行 Microsoft 365 商业订阅。",
+        "zh-tw": "舊版授權僅面向現有簽約租戶續期開放；新採購企業請選擇現行 Microsoft 365 商業訂閱。",
+        en: "Available for existing contract renewals only; new deployments should select active Microsoft 365 plans.",
+        ja: "既存ご契約テナントの更新専用です。新規導入は現行 Microsoft 365 プランをお選びください。"
       },
       replacementProductId: "microsoft-365-csp",
       replacementLabel: {
-        zh: "Microsoft 365 CSP NCE 现行正式企业订阅 (Business Premium / E3)",
-        "zh-tw": "Microsoft 365 CSP NCE 現行正式企業訂閱 (Business Premium / E3)",
-        en: "Microsoft 365 CSP NCE Active Commercial Plans (Business Premium / E3)",
-        ja: "Microsoft 365 CSP NCE 現行法人プラン (Business Premium / E3)"
+        zh: "Microsoft 365 企业云订阅 (Business Premium / E3)",
+        "zh-tw": "Microsoft 365 企業雲訂閱 (Business Premium / E3)",
+        en: "Microsoft 365 Commercial Plans (Business Premium / E3)",
+        ja: "Microsoft 365 法人プラン (Business Premium / E3)"
       },
       billingKind: "license_annual",
       validUntil: "2027-02-28",
       effectiveFrom: "2026-10-01",
-      pricebookRef: "FINOS #MS-LEGACY-RENEW-2026",
       title: {
-        zh: "Office 365 E3 传统存量续费专享许可【仅限存量续期 · 新购请选 M365 NCE】",
-        "zh-tw": "Office 365 E3 傳統存量續費專享授權【僅限存量續期 · 新購請選 M365 NCE】",
-        en: "Office 365 E3 Legacy Grandfather Renewal SKU [Existing Renewals Only]",
-        ja: "Office 365 E3 旧契約継続専用SKU【既存更新のみ・新規はM365 NCEへ】"
+        zh: "Office 365 E3 企业订阅（仅限存量续期）",
+        "zh-tw": "Office 365 E3 企業訂閱（僅限存量續期）",
+        en: "Office 365 E3 Subscription (Existing Renewals Only)",
+        ja: "Office 365 E3 サブスクリプション（既存更新専用）"
       },
       oneLiner: {
-        zh: "供尚未切换 NCE 的存量签约老客户核验邮箱续期使用；新采购企业推荐选择含 Intune + Defender 的 Microsoft 365 NCE",
-        "zh-tw": "供存量簽約老客戶續期使用；新採購企業推薦選擇含 Intune + Defender 的 Microsoft 365 NCE",
-        en: "For grandfathered FINOS tenant renewals via OTP; net-new buyers should select active Microsoft 365 CSP NCE",
-        ja: "既存ご契約企業の継続更新専用。新規導入のお客様は現行 Microsoft 365 CSP NCE をご選択ください"
+        zh: "仅供现有在约企业租户续期使用；新购企业推荐选择 Microsoft 365 Business Premium 或 E3",
+        "zh-tw": "僅供現有在約企業租戶續期使用；新購企業推薦選擇 Microsoft 365 Business Premium 或 E3",
+        en: "For existing tenant renewals only; new buyers should select Microsoft 365 Business Premium or E3",
+        ja: "既存ご契約企業の継続更新専用。新規導入は現行 Microsoft 365 プランをご選択ください"
       },
-      tags: { zh: ["仅存量续费", "推荐转NCE"], "zh-tw": ["僅存量續費", "推薦轉NCE"], en: ["Renewal Only", "Migrate to NCE"], ja: ["既存更新専用", "NCE移行推奨"] },
+      tags: { zh: ["仅限续期", "可升级新版"], "zh-tw": ["僅限續期", "可升級新版"], en: ["Renewal Only", "Upgrade Available"], ja: ["既存更新専用", "現行版移行可"] },
       unitLabel: { zh: "席/年", "zh-tw": "席/年", en: "user/yr", ja: "席/年" },
       defaultQty: 20,
       variants: [
-        { id: "o365-e3-ren", label: { zh: "Office 365 E3 存量年度续期 (Legacy)", "zh-tw": "Office 365 E3 存量年度續期", en: "Office 365 E3 Grandfather Renewal", ja: "Office 365 E3 既存更新枠" }, sku: "MS-LEG-O365E3-REN", usd: 276.00, default: true }
+        { id: "o365-e3-ren", label: { zh: "Office 365 E3 年度续期", "zh-tw": "Office 365 E3 年度續期", en: "Office 365 E3 Annual Renewal", ja: "Office 365 E3 年間更新" }, sku: "MS-LEG-O365E3-REN", usd: 276.00, default: true }
       ],
       highlights: {
-        zh: ["仅限已在博迅 FINOS 门户登记 Tenant ID 的存量客户续期或平迁", "支持零停机一键转换为新版 Microsoft 365 Business Premium / E3 (NCE) 并享多年锁价"],
-        "zh-tw": ["僅限已於博迅 FINOS 登記 Tenant ID 的存量客戶續期", "支援零停機一鍵升級為新版 Microsoft 365 CSP NCE"],
-        en: ["Restricted to existing FINOS-registered tenant renewals", "Supports zero-downtime in-place transition to active Microsoft 365 CSP NCE"],
-        ja: ["FINOS登録済み既存テナントの更新専用", "無停止で現行 Microsoft 365 CSP NCE への切り替えが可能"]
+        zh: ["仅限现有已登记企业租户续期使用", "支持无停机平滑升级至现行 Microsoft 365 Business Premium / E3 订阅"],
+        "zh-tw": ["僅限現有已登記企業租戶續期使用", "支援無停機平滑升級至現行 Microsoft 365 訂閱"],
+        en: ["Available exclusively for existing registered tenant renewals", "Supports zero-downtime upgrade to active Microsoft 365 plans"],
+        ja: ["登録済み既存テナントの更新専用", "無停止で現行 Microsoft 365 プランへの切り替えが可能"]
       },
       faq: {
-        q: { zh: "老租户转入新版 Microsoft 365 NCE 会丢失邮件或网盘数据吗？", "zh-tw": "舊租戶轉入新版 Microsoft 365 NCE 會遺失資料嗎？", en: "Does transitioning from Legacy to CSP NCE affect existing mailboxes or OneDrive?", ja: "旧プランから現行CSP NCEへの切替でメール等のデータは消えませんか？" },
-        a: { zh: "100% 零数据影响。仅在微软后台替换底层许可证绑定，员工账号、历史邮件、OneDrive 与 Teams 数据纹丝不动。", "zh-tw": "100% 零影響，僅更新底層授權綁定，所有電郵與雲端硬碟數據原封不動。", en: "Zero data impact — license reassignment occurs seamlessly in Admin Center without touching user mailboxes or files.", ja: "データ影響は一切ありません。管理センター上でライセンス割当を切り替えるのみで無停止移行できます。" }
+        q: { zh: "从旧版升级到新版 Microsoft 365 会影响现有邮件或文件吗？", "zh-tw": "從舊版升級到新版 Microsoft 365 會影響現有電郵或檔案嗎？", en: "Does upgrading affect existing mailboxes or OneDrive files?", ja: "現行プランへの切替でメールやファイルに影響はありますか？" },
+        a: { zh: "不影响任何数据。仅在管理后台更新许可证分配，员工账号、历史邮件、OneDrive 与 Teams 数据均完整保留。", "zh-tw": "不影響任何數據，僅於後台更新授權分配，所有電郵與雲端檔案完整保留。", en: "No data impact — only license assignments are updated in Admin Center while all mailboxes and files remain intact.", ja: "データへの影響は一切ありません。管理センター上でライセンス割当を更新するのみで移行できます。" }
       }
     }
   ];
 
-  /* =========================================================================
-     4. MERCHANT LISTING STATUS, PRICE VALIDITY & PAYMENT PLANS COMPUTATION
-     ========================================================================= */
   var LISTING_STATUS_META = {
     on_sale: {
       code: "on_sale",
@@ -525,12 +509,12 @@
       schemaOrg: "https://schema.org/InStock",
       dotCls: "bg-emerald-500",
       pillCls: "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 border-emerald-500/25",
-      label: { zh: "在售 · 现货/直发", "zh-tw": "在售 · 現貨/直發", en: "Active · In Stock", ja: "販売中 · 即納/即時発行" },
+      label: { zh: "现货在售", "zh-tw": "現貨在售", en: "In Stock", ja: "在庫あり" },
       detail: {
-        zh: "商家正常上架在售：云授权付款/PO确认后 1–4 工作小时直发；现货硬件 1–3 工作日总代仓出库。",
-        "zh-tw": "商家正常上架在售：雲端授權 1–4 工作小時直發；現貨硬件 1–3 工作日出庫。",
-        en: "Actively merchandised: 1–4h cloud license provisioning or 1–3 business day regional hub dispatch.",
-        ja: "現在販売中：クラウドライセンスは1〜4時間発行、在庫ハードウェアは1〜3営業日出荷。"
+        zh: "支持直接下单：云端软件 1–4 工作小时开通，现货硬件 1–3 工作日安排发出。",
+        "zh-tw": "支援直接下單：雲端軟件 1–4 工作小時開通，現貨硬件 1–3 工作日安排發出。",
+        en: "Available for immediate order: 1–4h cloud license delivery or 1–3 business day hardware dispatch.",
+        ja: "即時注文対応：クラウドライセンスは1〜4時間発行、在庫機器は1〜3営業日で出荷。"
       }
     },
     channel_lock: {
@@ -540,12 +524,12 @@
       schemaOrg: "https://schema.org/PreOrder",
       dotCls: "bg-[#0071e3]",
       pillCls: "bg-[#0071e3]/10 text-[#0066cc] dark:text-[#2997ff] border-[#0071e3]/25",
-      label: { zh: "在售 · 2h 渠道实时锁价", "zh-tw": "在售 · 2h 渠道即時鎖價", en: "Active · 2h Channel Lock", ja: "販売中 · 2h卸在庫価格確定" },
+      label: { zh: "按单报价", "zh-tw": "按單報價", en: "Quote on Request", ja: "都度見積" },
       detail: {
-        zh: "在售按单锁价机型：因全球晶圆/内存及各国总代现货批次每日波动，加入购物袋提交后 2 工作小时内反馈英迈/总代当日书面锁价单。",
-        "zh-tw": "在售按單鎖價機型：加入購物袋提交後 2 工作小時內反饋當地總代當日現貨書面鎖價單。",
-        en: "Active CTO / daily-indexed hardware: add to bag to receive a binding regional distributor stock & price lock within 2 business hours.",
-        ja: "為替・卸在庫連動モデル：バッグから送信後2営業時間以内に正規代理店の確定在庫・ロック見積を回答。"
+        zh: "受配置定制与批次库存影响，提交清单后 2 个工作小时内确认实时库存与正式报价单。",
+        "zh-tw": "受配置定制與批次庫存影響，提交清單後 2 個工作小時內確認即時庫存與正式報價單。",
+        en: "Add to cart and submit to receive confirmed stock availability and a formal locked quote within 2 business hours.",
+        ja: "カートから送信後、2営業時間以内に最新在庫と確定見積書をご案内いたします。"
       }
     },
     renewal_only: {
@@ -555,12 +539,12 @@
       schemaOrg: "https://schema.org/LimitedAvailability",
       dotCls: "bg-amber-500",
       pillCls: "bg-amber-500/12 text-amber-800 dark:text-amber-300 border-amber-500/30",
-      label: { zh: "受限上架 · 仅限存量续费", "zh-tw": "受限上架 · 僅限存量續費", en: "Restricted · Renewal Only", ja: "限定公開 · 既存契約更新のみ" },
+      label: { zh: "仅限续期", "zh-tw": "僅限續期", en: "Renewal Only", ja: "更新専用" },
       detail: {
-        zh: "存量续期保护状态：原厂已关闭新客首购，仅限博迅 FINOS 在约老客户续期；新客请点击下方推荐替代在售型号。",
-        "zh-tw": "存量續期保護狀態：僅限 FINOS 在約老客戶續期；新客請點擊下方推薦替代在售型號。",
-        en: "Grandfathered SKU open strictly for existing FINOS contract renewals; net-new buyers are directed to the active replacement SKU.",
-        ja: "既存ご契約企業の契約更新専用SKUです。新規導入のお客様は推奨後継モデルをご選択ください。"
+        zh: "仅面向现有在约客户续期开放；新采购企业请选择下方推荐的现行型号。",
+        "zh-tw": "僅面向現有在約客戶續期開放；新採購企業請選擇下方推薦的現行型號。",
+        en: "Available for existing contract renewals only; new customers should select the active replacement model below.",
+        ja: "既存ご契約のお客様の更新専用です。新規導入は下記の現行推奨モデルをご選択ください。"
       }
     },
     off_shelf: {
@@ -570,12 +554,12 @@
       schemaOrg: "https://schema.org/Discontinued",
       dotCls: "bg-[#6e6e73]",
       pillCls: "bg-black/[0.06] dark:bg-white/[0.1] text-[#6e6e73] dark:text-[#a1a1a6] border-black/[0.12] dark:border-white/[0.16]",
-      label: { zh: "已下架 · 停售归档 (EOS)", "zh-tw": "已下架 · 停售歸檔 (EOS)", en: "Off-Shelf · Delisted (EOS)", ja: "販売終了 · 掲載アーカイブ (EOS)" },
+      label: { zh: "已停产", "zh-tw": "已停產", en: "Discontinued", ja: "販売終了" },
       detail: {
-        zh: "商品已下架停售：已锁定加购按钮防止误拍，保留完整技术参数供企业 BOM 核对，并支持一键跳转升级替代新品。",
-        "zh-tw": "商品已下架停售：已鎖定加購按鈕防止誤拍，保留技術規格供 BOM 核對並支援一鍵跳轉替代新品。",
-        en: "Delisted / End-of-Sale: checkout disabled to prevent mis-ordering; preserved for BOM lookup with 1-click jump to active replacement.",
-        ja: "新規販売終了（カート追加ロック済）。過年度BOM照会用に仕様を保持し、後継モデルへの切替案内を表示しています。"
+        zh: "该型号已停止销售并关闭下单通道，您可核对历史规格或跳转至现行替代型号。",
+        "zh-tw": "該型號已停止銷售並關閉下單通道，您可核對歷史規格或跳轉至現行替代型號。",
+        en: "This model has been discontinued. Review legacy specs below or switch to the active replacement model.",
+        ja: "本モデルは販売を終了しております。下記の後継現行モデルをご検討ください。"
       }
     }
   };
@@ -605,25 +589,19 @@
         effectiveFrom: product.effectiveFrom || "2024-01-01",
         validUntil: eosDate,
         daysRemaining: 0,
-        pricebookRef: product.pricebookRef || "FINOS-EOS-ARCHIVE",
-        shortBadge: { zh: "已于 " + eosDate + " 停售下架", "zh-tw": "已於 " + eosDate + " 停售下架", en: "EOS Delisted " + eosDate, ja: eosDate + " 販売終了" }[l],
+        pricebookRef: "Archived",
+        shortBadge: { zh: "已停产", "zh-tw": "已停產", en: "Discontinued", ja: "販売終了" }[l],
         fullText: {
-          zh: "历史归档参考价已于 " + eosDate + " 失效停用（价格册 " + (product.pricebookRef || "FINOS-EOS") + "）",
-          "zh-tw": "歷史歸檔參考價已於 " + eosDate + " 失效停用",
-          en: "Historical list price retired on " + eosDate + " (" + (product.pricebookRef || "FINOS-EOS") + ")",
-          ja: "旧参考価格は " + eosDate + " をもって終了しました"
+          zh: "该型号已于 " + eosDate + " 停止销售",
+          "zh-tw": "該型號已於 " + eosDate + " 停止銷售",
+          en: "Discontinued on " + eosDate,
+          ja: eosDate + " 販売終了"
         }[l]
       };
     }
 
-    var vu = (variant && variant.validUntil) || product.validUntil || "2026-12-31";
-    var eff = product.effectiveFrom || (vu.indexOf("2027-05") === 0 ? "2026-11-05" : vu.indexOf("2027-02") === 0 ? "2026-10-01" : "2026-07-01");
-    var pbRef = product.pricebookRef || (
-      product.brand === "Bitdefender" ? "FINOS #BD-ASIA-T3" :
-      product.brand === "Microsoft" ? "FINOS #MS-CSP-NCE" :
-      product.selfOperated ? "Brocent Official Rate Card 2026H2" :
-      "FINOS & Ingram Micro Authorized Feed"
-    );
+    var vu = (variant && variant.validUntil) || product.validUntil || "2027-03-31";
+    var eff = product.effectiveFrom || "2026-10-01";
 
     if (!/^\d{4}-\d{2}-\d{2}$/.test(vu) || product.rfqMode || (variant && variant.rfq)) {
       return {
@@ -632,13 +610,13 @@
         effectiveFrom: TODAY_ISO,
         validUntil: "Quote +14 Days",
         daysRemaining: 14,
-        pricebookRef: "Ingram Micro CN/HK/SG Daily Spot Feed",
-        shortBadge: { zh: "当日实时锁价 · 报价单锁 7–14 天", "zh-tw": "當日即時鎖價 · 報價單鎖 7–14 天", en: "2h Spot Lock · Quote Valid 7–14d", ja: "当日価格ロック · 見積7〜14日有効" }[l],
+        pricebookRef: "Spot Quote",
+        shortBadge: { zh: "按单报价 · 报价有效 7–14 天", "zh-tw": "按單報價 · 報價有效 7–14 天", en: "Quoted within 2h · Valid 7–14d", ja: "2時間以内回答 · 7〜14日有効" }[l],
         fullText: {
-          zh: "动态现货批次计价：提交清单后 2 工作小时内出具书面锁价单，自出单日起锁定本币总价 7–14 个自然日（来源：Ingram Micro 每日现货库）",
-          "zh-tw": "動態現貨批次計價：提交後 2 工作小時內出具書面鎖價單，自出單日起鎖定總價 7–14 個自然日",
-          en: "Daily distributor spot pricing: binding written quote issued within 2 business hours and price-locked for 7–14 calendar days",
-          ja: "日次ディストリビュータ在庫連動：依頼後2営業時間以内に確定見積を発行し、7〜14日間価格をロックします"
+          zh: "提交清单后 2 个工作小时内出具正式报价单，报价单有效锁定期为 7–14 天",
+          "zh-tw": "提交清單後 2 個工作小時內出具正式報價單，報價單有效鎖定期為 7–14 天",
+          en: "Formal written quote issued within 2 business hours and locked for 7–14 calendar days",
+          ja: "ご依頼後2営業時間以内に正式見積書を発行し、7〜14日間価格を保証いたします"
         }[l]
       };
     }
@@ -655,13 +633,13 @@
         effectiveFrom: eff,
         validUntil: vu,
         daysRemaining: 0,
-        pricebookRef: pbRef,
-        shortBadge: { zh: "目录价已到期 · 自动转实时锁价", "zh-tw": "目錄價已到期 · 自動轉即時鎖價", en: "Pricebook Expired · Live Quote Lock", ja: "価格改定中 · 最新見積ロック対応" }[l],
+        pricebookRef: "Refresh",
+        shortBadge: { zh: "提交获取最新报价", "zh-tw": "提交獲取最新報價", en: "Request Updated Quote", ja: "最新見積対応" }[l],
         fullText: {
-          zh: "原目录有效期（至 " + vu + "）已届满，系统已启动防过期熔断保护，提交后按最新批次价为您人工复核锁价。",
-          "zh-tw": "原目錄有效期（至 " + vu + "）已屆滿，提交後按最新批次價為您鎖價。",
-          en: "Published window ended " + vu + "; circuit-breaker active — submit for refreshed pricebook lock.",
-          ja: "掲載価格有効期限（" + vu + "）経過のため、最新価格にて見積ロックを発行いたします。"
+          zh: "当前批次目录价正在更新，提交清单后将按最新价格出具正式报价单。",
+          "zh-tw": "當前批次目錄價正在更新，提交清單後將按最新價格出具正式報價單。",
+          en: "Catalog pricing is refreshing; submit your cart for an updated formal quote.",
+          ja: "価格改定中のため、最新単価にて正式見積書を発行いたします。"
         }[l]
       };
     }
@@ -672,25 +650,22 @@
       effectiveFrom: eff,
       validUntil: vu,
       daysRemaining: days,
-      pricebookRef: pbRef,
+      pricebookRef: "Published",
       shortBadge: {
-        zh: "价格有效至 " + vu + (days <= 15 ? " (剩 " + days + " 天)" : ""),
-        "zh-tw": "價格有效至 " + vu + (days <= 15 ? " (剩 " + days + " 天)" : ""),
-        en: "Price Valid Thru " + vu + (days <= 15 ? " (" + days + "d left)" : ""),
-        ja: "価格有効期限: " + vu + (days <= 15 ? " (残り" + days + "日)" : "")
+        zh: "价格有效至 " + vu,
+        "zh-tw": "價格有效至 " + vu,
+        en: "Valid thru " + vu,
+        ja: vu + " まで有効"
       }[l],
       fullText: {
-        zh: "生效区间：" + eff + " 至 " + vu + "（剩余 " + days + " 天有效 · 价格册：" + pbRef + " · 生成正式报价单后额外享 14 天锁价保护）",
-        "zh-tw": "生效區間：" + eff + " 至 " + vu + "（剩餘 " + days + " 天有效 · 價格冊：" + pbRef + " · 正式報價單享 14 天鎖價）",
-        en: "Effective " + eff + " to " + vu + " (" + days + " days remaining · Source: " + pbRef + " · Formal quotes lock rate for 14 days)",
-        ja: "適用期間: " + eff + " 〜 " + vu + "（残り" + days + "日間有効 · 出典: " + pbRef + " · 公式見積発行後14日間レート固定）"
+        zh: "当前目录价有效期至 " + vu + "（生成正式报价单后锁定价格 14 天）",
+        "zh-tw": "當前目錄價有效期至 " + vu + "（生成正式報價單後鎖定價格 14 天）",
+        en: "Published pricing valid through " + vu + " (formal quotes lock pricing for 14 days)",
+        ja: "掲載価格有効期限：" + vu + "（正式見積書の発行後14日間価格を固定）"
       }[l]
     };
   }
 
-  /* =========================================================================
-     5. STRUCTURED ENTERPRISE PAYMENT PLANS (软件订阅 / 硬件设备 / 工程与工时)
-     ========================================================================= */
   function getPaymentPlans(product) {
     var bk = product.billingKind || "onetime";
     if (bk === "license_annual" || bk === "license_monthly" || bk === "subscription") {
@@ -699,49 +674,49 @@
           id: "annual_upfront",
           mult: 1.0,
           default: true,
-          badge: { zh: "最优基准价", "zh-tw": "最優基準價", en: "Best Value 1.00×", ja: "標準最安 1.00×" },
-          title: { zh: "年约年付 (Annual Upfront)", "zh-tw": "年約年付 (Annual Upfront)", en: "Annual Commitment · Upfront", ja: "年間契約・年額一括払い" },
+          badge: { zh: "标准优惠价", "zh-tw": "標準優惠價", en: "Standard", ja: "標準年払" },
+          title: { zh: "按年预付", "zh-tw": "按年預付", en: "Annual Upfront", ja: "年間一括払い" },
           schedule: {
-            zh: "签约开通时一次性支付 12 个月总价；全年锁死阶梯折扣，中途扩编增席按剩余天数精确折算 (Co-Terming)。",
-            "zh-tw": "開通時一次性支付 12 個月總價；全年鎖定階梯折扣，中途增席按剩餘天數折算。",
-            en: "Billed 100% upfront for 12-month term; locks volume tier rate with pro-rata co-termed mid-year seat add-ons.",
-            ja: "12ヶ月分を一括請求。年間ボリューム単価を固定し、期中シート追加は残存期間の日割/月割で統合可能。"
+            zh: "一次性支付 12 个月费用，全年锁定单价；期中新增席位按剩余天数折算。",
+            "zh-tw": "一次性支付 12 個月費用，全年鎖定單價；期中新增席位按剩餘天數折算。",
+            en: "Billed upfront for 12 months with locked tier pricing and pro-rata mid-term seat additions.",
+            ja: "12ヶ月分を一括請求。期中のシート追加は残存期間の日割・月割計算に対応。"
           }
         },
         {
           id: "annual_monthly_bill",
           mult: 1.05,
-          badge: { zh: "平滑现金流", "zh-tw": "平滑現金流", en: "12m Term / Mo Bill", ja: "12ヶ月契約・月次払" },
-          title: { zh: "年约月付 (12期按月出账 · ×1.05)", "zh-tw": "年約月付 (12期按月出賬 · ×1.05)", en: "Annual Term · Monthly Billing (×1.05)", ja: "年間契約・月次分割請求 (×1.05)" },
+          badge: { zh: "分月付款", "zh-tw": "分月付款", en: "Monthly Bill", ja: "月次分割" },
+          title: { zh: "年约月付 (×1.05)", "zh-tw": "年約月付 (×1.05)", en: "Annual Plan · Monthly Billing (×1.05)", ja: "年間契約・月次請求 (×1.05)" },
           schedule: {
-            zh: "承诺 12 个月订阅期，分 12 期按月自动扣款或月结出票（含原厂 NCE 分期系数 +5%），大幅降低年度一次性预算占用。",
-            "zh-tw": "承諾 12 個月訂閱期，分 12 期按月出單付款（+5% 分期係數），降低一次性現金流壓力。",
-            en: "12-month commitment invoiced in 12 monthly installments (+5% OEM NCE installment factor) to smooth OpEx cash flow.",
-            ja: "12ヶ月契約を毎月分割で請求（+5%係数）。初期キャッシュアウトを抑えたOpEx平準化に最適。"
+            zh: "12 个月订阅期分 12 期按月付款，减轻一次性预算支出。",
+            "zh-tw": "12 個月訂閱期分 12 期按月付款，減輕一次性預算支出。",
+            en: "12-month subscription billed in 12 monthly installments (+5%).",
+            ja: "12ヶ月契約を毎月分割でご請求（+5%）。初期費用を抑えた運用に最適。"
           }
         },
         {
           id: "monthly_flex",
           mult: 1.20,
-          badge: { zh: "随时减席/退订", "zh-tw": "隨時減席/退訂", en: "No Lock-In ×1.20", ja: "縛りなし月次 ×1.20" },
-          title: { zh: "按月灵活无绑定 (Monthly Flex · ×1.20)", "zh-tw": "按月靈活無綁定 (Monthly Flex · ×1.20)", en: "Monthly Flex · Cancel Anytime (×1.20)", ja: "月次フレキシブル契約 (×1.20)" },
+          badge: { zh: "按月灵活", "zh-tw": "按月靈活", en: "Flexible", ja: "月単位契約" },
+          title: { zh: "按月订阅 (×1.20)", "zh-tw": "按月訂閱 (×1.20)", en: "Monthly Flexible (×1.20)", ja: "月次フレキシブル (×1.20)" },
           schedule: {
-            zh: "无年度死约绑定（遵循微软 NCE / 托管月结 ×1.20 灵活系数），适合短期项目组、外包团队或人员弹性波动期，下月可随时减席。",
-            "zh-tw": "無年度綁定（×1.20 靈活係數），適合短期專案或人員波動期，次月可自由減席或終止。",
-            en: "Zero annual lock-in (1.20× NCE monthly flex rate); ideal for seasonal contractors or pilot rollouts — reduce or cancel monthly.",
-            ja: "年間拘束なし（1.20×月次係数）。短期プロジェクトや検証導入に向き、翌月からの減席・解約が可能。"
+            zh: "无年度绑定，适合短期项目或人数波动团队，次月可按需调整或取消。",
+            "zh-tw": "無年度綁定，適合短期專案或人數波動團隊，次月可按需調整或取消。",
+            en: "No annual commitment; adjust seat counts or cancel at the end of any month.",
+            ja: "年間拘束なし。短期プロジェクト向けに翌月からの減席・解約が可能。"
           }
         },
         {
           id: "multiyear_3y_lock",
           mult: 0.93,
-          badge: { zh: "3年锁价省7%", "zh-tw": "3年鎖價省7%", en: "3-Yr Hedge -7%/yr", ja: "3年一括ロック -7%" },
-          title: { zh: "3 年长期锁价计划 (年均 ×0.93)", "zh-tw": "3 年長期鎖價計劃 (年均 ×0.93)", en: "3-Year Multi-Year Price Lock (0.93×/yr)", ja: "3年間一括価格ロック (年平均 ×0.93)" },
+          badge: { zh: "立省 7%", "zh-tw": "立省 7%", en: "Save 7%", ja: "7% OFF" },
+          title: { zh: "3 年长期锁价 (×0.93)", "zh-tw": "3 年長期鎖價 (×0.93)", en: "3-Year Price Lock (×0.93)", ja: "3年間価格ロック (×0.93)" },
           schedule: {
-            zh: "一次性锁定 36 个月目录优惠价，彻底规避各大软件原厂每年 8%–15% 常规普涨，支持三年合并开具全额进项抵扣税票。",
-            "zh-tw": "一次性鎖定 36 個月優惠單價，徹底免疫原廠年度普漲，支援合併開具全額稅務發票。",
-            en: "Locks 36-month unit pricing upfront (-7% annualized) to immunize IT budgets against annual 8%–15% OEM list price hikes.",
-            ja: "36ヶ月間の優遇単価を確定し、メーカーの年次値上げリスクを完全回避。一括適格請求書の発行に対応。"
+            zh: "锁定 36 个月优惠单价，规避厂商年度调价风险。",
+            "zh-tw": "鎖定 36 個月優惠單價，規避廠商年度調價風險。",
+            en: "Locks 36-month unit pricing upfront (-7% per year) against vendor price increases.",
+            ja: "36ヶ月間の優遇単価を確定し、メーカーの年次価格改定リスクを回避。"
           }
         }
       ];
@@ -753,128 +728,124 @@
           id: "hw_100_upfront",
           mult: 1.0,
           default: true,
-          badge: { zh: "现货极速发运", "zh-tw": "現貨極速發運", en: "Fastest Dispatch", ja: "最短出荷・標準" },
-          title: { zh: "100% 现货全款直付 (在线支付 / 对公电汇)", "zh-tw": "100% 現貨全款直付 (網上付款 / 電匯)", en: "100% Upfront (Gateway or Corporate Wire)", ja: "100% 出荷前一括決済（カード/銀行振込）" },
+          badge: { zh: "优先发货", "zh-tw": "優先發貨", en: "Standard", ja: "標準決済" },
+          title: { zh: "全款支付", "zh-tw": "全款支付", en: "100% Payment Before Dispatch", ja: "出荷前一括決済" },
           schedule: {
-            zh: "款到即刻锁定总代仓现货批次排仓出库（1–3 工作日发运），收款后在 FINOS 门户自助核对抬头开具全额增值税专票/税票。",
-            "zh-tw": "款到即刻鎖定總代現貨出庫（1–3 工作日發運），付款後於 FINOS 門戶自助申請全額法定發票。",
-            en: "Immediate regional distributor stock allocation & 1–3 BD dispatch upon payment; self-service statutory tax invoice in FINOS.",
-            ja: "入金確認後ただちに正規代理店在庫を引き当て1〜3営業日で出荷。決済後にFINOSから法定請求書を発行。"
+            zh: "确认收款后 1–3 个工作日安排现货发出，付款后可在线申请发票。",
+            "zh-tw": "確認收款後 1–3 個工作日安排現貨發出，付款後可在線申請發票。",
+            en: "In-stock orders ship within 1–3 business days after payment confirmation.",
+            ja: "ご入金確認後1〜3営業日で出荷手配。お支払い後にオンラインで請求書・インボイスを発行可能。"
           }
         },
         {
           id: "hw_50_50_milestone",
           mult: 1.0,
-          badge: { zh: "大额/CTO适用", "zh-tw": "大額/CTO適用", en: "CTO / Bulk PO", ja: "CTO/大口PO分割" },
-          title: { zh: "50% 预付锁货排产 + 50% 到货验收结清", "zh-tw": "50% 預付鎖貨排產 + 50% 到貨驗收結清", en: "50% PO Deposit + 50% Upon Delivery", ja: "発注時50%前受＋納品検収後50%精算" },
+          badge: { zh: "大额/定制适用", "zh-tw": "大額/定制適用", en: "Bulk / CTO", ja: "大口・CTO" },
+          title: { zh: "50% 预付款 + 50% 到货验收结清", "zh-tw": "50% 預付款 + 50% 到貨驗收結清", en: "50% Deposit + 50% on Delivery", ja: "発注時50%＋納品後50%" },
           schedule: {
-            zh: "适用于单笔满 US$5,000 的批量采购或原厂 CTO 定制服务器/笔记本：签发 PO 支付 50% 启动备货，设备送达签收 S/N 清单后 7 日内付清尾款。",
-            "zh-tw": "適用於單筆滿 US$5,000 批量採購或原廠 CTO 定制機：50% 預付排產，到貨核對 S/N 簽收後 7 日內結清尾款。",
-            en: "For orders ≥ US$5,000 or custom CTO builds: 50% deposit with PO to allocate production, 50% balance due within 7 days of delivery.",
-            ja: "US$5,000以上の大口調達・CTO構成向け：PO発行時50%着手金、納品・S/N検収後7日以内に残金50%をお支払い。"
+            zh: "适用于满 US$5,000 批量订单或定制机型：预付 50% 启动备货，到货签收后 7 日内结清尾款。",
+            "zh-tw": "適用於滿 US$5,000 批量訂單或定制機型：預付 50% 啟動備貨，到貨簽收後 7 日內結清尾款。",
+            en: "Available for orders ≥ US$5,000 or custom builds: 50% deposit on order, 50% within 7 days of delivery.",
+            ja: "US$5,000以上の大口注文・CTO構成向け：発注時50%、納品検収後7日以内に残50%のお支払い。"
           }
         },
         {
           id: "hw_net30_credit",
           mult: 1.0,
-          badge: { zh: "授信老客专享", "zh-tw": "授信老客專享", en: "Approved MSA", ja: "与信承認企業向け" },
-          title: { zh: "Net 30 企业月结授信 (凭 PO 零预付直发)", "zh-tw": "Net 30 企業月結授信 (憑 PO 直發)", en: "Net 30 Corporate Credit (Ship on PO)", ja: "Net 30 掛け払い（PO受領後即時出荷）" },
+          badge: { zh: "签约客户", "zh-tw": "簽約客戶", en: "Net 30", ja: "掛け払い" },
+          title: { zh: "企业月结（Net 30）", "zh-tw": "企業月結（Net 30）", en: "Net 30 Corporate Credit", ja: "法人月次掛け払い（Net 30）" },
           schedule: {
-            zh: "已通过博迅 FINOS 信用核准的签约企业客户，结算页通过 6 位企业邮箱验证码即可调用授信额度，凭正式 PO 先行发货，收货后 30 天对公月结。",
-            "zh-tw": "已獲 FINOS 授信批核之簽約客戶，憑正式 PO 零預付先行發貨，簽收後 30 天對公結算。",
-            en: "FINOS credit-approved corporate accounts dispatch immediately against an official PO with 30-day net settlement terms.",
-            ja: "FINOS与信枠承認済みの法人様は、メールOTP認証により発注書(PO)のみで即時出荷、納品30日後払いに対応。"
+            zh: "已开通月结授信的企业客户验证企业邮箱后即可凭采购单先行发货，收货 30 天内结算。",
+            "zh-tw": "已開通月結授信的企業客戶驗證企業電郵後即可憑採購單先行發貨，收貨 30 天內結算。",
+            en: "Approved credit accounts ship immediately against your PO with 30-day payment terms.",
+            ja: "与信登録済みの法人様は発注書のみで即時出荷、納品後30日以内の請求書払いに対応。"
           }
         },
         {
           id: "hw_36m_opex_daas",
           mult: 0.033,
           isMonthlyInstallment: true,
-          badge: { zh: "CapEx 转 OpEx", "zh-tw": "CapEx 轉 OpEx", en: "36m HaaS / DaaS", ja: "36ヶ月OpEx月額化" },
-          title: { zh: "36 个月企业设备订阅租赁 (按月约 ×3.3% OpEx)", "zh-tw": "36 個月設備訂閱租賃 (按月約 ×3.3%)", en: "36-Month HaaS / DaaS OpEx Subscription", ja: "36ヶ月 DaaS/HaaS サブスクリプション" },
+          badge: { zh: "按月租赁", "zh-tw": "按月租賃", en: "36m Leasing", ja: "36ヶ月月額" },
+          title: { zh: "36 个月企业设备租赁", "zh-tw": "36 個月企業設備租賃", en: "36-Month Device Subscription", ja: "36ヶ月法人デバイスリース" },
           schedule: {
-            zh: "满 US$5,000 硬件项目可申请转为 36 期按月固定运营费用（OpEx），包含全周期原厂上门保修与博迅备机兜底，无需一次性占用固定资产预算。",
-            "zh-tw": "滿 US$5,000 硬件專案可轉為 36 期按月固定營運支出（OpEx），含全週期保修與備機保障。",
-            en: "Convert ≥ US$5,000 CapEx hardware fleets into predictable 36-month OpEx monthly billing bundled with lifecycle warranty & spares.",
-            ja: "US$5,000以上の機器導入を36ヶ月の定額OpEx費用へ転換可能（保守・代替機サポート込み、固定資産計上不要）。"
+            zh: "满 US$5,000 硬件采购可转为 36 期按月付费，包含在租期内的原厂上门保修服务。",
+            "zh-tw": "滿 US$5,000 硬件採購可轉為 36 期按月付費，包含租期內原廠上門保養服務。",
+            en: "For hardware fleets ≥ US$5,000: fixed monthly payments over 36 months including warranty coverage.",
+            ja: "US$5,000以上の機器導入を36ヶ月の定額払いに変換可能（期間中のオンサイト保守込み）。"
           }
         }
       ];
     }
 
-    /* Prepaid Tokens, Audits & Turnkey Office Projects */
     return [
       {
         id: "proj_100_upfront",
         mult: 1.0,
         default: true,
-        badge: { zh: "即刻排期启动", "zh-tw": "即刻排期啟動", en: "Instant Kickoff", ja: "即時キックオフ" },
-        title: { zh: "100% 标准预付锁价 (工时卡激活 12 个月有效)", "zh-tw": "100% 標準預付鎖價 (工時卡 12 個月有效)", en: "100% Standard Upfront Lock", ja: "100% 事前一括決済（12ヶ月有効ロック）" },
+        badge: { zh: "标准方案", "zh-tw": "標準方案", en: "Standard", ja: "標準一括" },
+        title: { zh: "一次性预付", "zh-tw": "一次性預付", en: "100% Upfront", ja: "一括前払い" },
         schedule: {
-          zh: "工时令牌卡及中小型标准安全审计付款后即刻激活工时池并指派项目顾问启动排期。",
-          "zh-tw": "工時令牌卡及標準安全審計付款後即刻啟動工時池並指派專案顧問。",
-          en: "Activates 12-month global engineering token pool or schedules lead security consultant kickoff immediately.",
-          ja: "決済完了後ただちに12ヶ月有効のトークンプールを有効化、または監査リードコンサルタントをアサイン。"
+          zh: "付款确认后立即激活工时包或安排顾问启动项目排期。",
+          "zh-tw": "付款確認後立即激活工時包或安排顧問啟動專案排期。",
+          en: "Activates prepaid hours or schedules project kickoff immediately upon payment.",
+          ja: "お支払い確認後ただちに時間パックを有効化、または担当エンジニアを手配します。"
         }
       },
       {
         id: "proj_50_50_milestone",
         mult: 1.0,
-        badge: { zh: "工程里程碑付款", "zh-tw": "工程里程碑付款", en: "50% / 50% Milestone", ja: "着手50%・完了50%" },
-        title: { zh: "50% 签约进场预付 + 50% 竣工/终版报告验收付清", "zh-tw": "50% 簽約進場預付 + 50% 竣工/報告驗收結清", en: "50% Kickoff + 50% Upon Final Deliverable", ja: "契約着手時50%＋納品検収完了後50%" },
+        badge: { zh: "分阶段付款", "zh-tw": "分階段付款", en: "Milestone", ja: "分割払い" },
+        title: { zh: "50% 启动款 + 50% 验收尾款", "zh-tw": "50% 啟動款 + 50% 驗收尾款", en: "50% Kickoff + 50% on Completion", ja: "着手時50%＋検収完了後50%" },
         schedule: {
-          zh: "适用于新办公室弱电建设、机房搬迁及大型渗透测试项目：签约支付 50% 进场实施，交付竣工文档或终版审计报告验收后支付 50% 尾款。",
-          "zh-tw": "適用於辦公室弱電建設、機房搬遷及滲透測試：50% 進場啟動，竣工驗收或交付終版報告後結清 50% 尾款。",
-          en: "Standard for office IT fit-outs, relocations & red-team engagements: 50% at kickoff, 50% upon sign-off of final report / as-built handover.",
-          ja: "オフィス構築・移設・ペネトレーションテスト標準条件：着手時50%、最終報告書または竣工検収完了時に残50%。"
+          zh: "适用于办公室弱电建设、机房搬迁与渗透测试项目：签约支付 50% 进场，交付验收后支付 50%。",
+          "zh-tw": "適用於辦公室弱電建設、機房搬遷與滲透測試專案：簽約支付 50% 進場，交付驗收後支付 50%。",
+          en: "For office fit-outs, relocations & security testing: 50% at kickoff, 50% upon final acceptance.",
+          ja: "オフィス構築・移設・診断案件向け：着手時50%、完了報告・検収時に残50%をお支払い。"
         }
       },
       {
         id: "proj_net30_credit",
         mult: 1.0,
-        badge: { zh: "FINOS 授信月结", "zh-tw": "FINOS 授信月結", en: "Net 30 MSA", ja: "Net 30 月末締翌月払" },
-        title: { zh: "Net 30 签约老客户月结授信通道", "zh-tw": "Net 30 簽約老客戶月結授信通道", en: "Net 30 Corporate Credit Order", ja: "Net 30 法人与信掛け払い" },
+        badge: { zh: "签约客户", "zh-tw": "簽約客戶", en: "Net 30", ja: "掛け払い" },
+        title: { zh: "企业月结（Net 30）", "zh-tw": "企業月結（Net 30）", en: "Net 30 Corporate Credit", ja: "法人月次掛け払い（Net 30）" },
         schedule: {
-          zh: "已签约 FINOS 主服务协议（MSA）客户凭企业邮箱 OTP 验证即可直接派单实施，按月汇总开票结算。",
-          "zh-tw": "已簽約 FINOS 主服務協議客戶憑企業電郵驗證即可直接派單，按月對賬結算。",
-          en: "Existing FINOS MSA clients can dispatch field engineers or audits immediately against approved Net 30 credit.",
-          ja: "FINOS基本契約締結済みのお客様は、承認済み与信枠にて即時エンジニア手配・月末締め請求が可能。"
+          zh: "已签约月结客户验证企业邮箱后可直接安排实施，按月对账结算。",
+          "zh-tw": "已簽約月結客戶驗證企業電郵後可直接安排實施，按月對賬結算。",
+          en: "Existing MSA accounts can schedule services immediately under Net 30 monthly billing.",
+          ja: "基本契約締結済みの法人様は与信枠にて即時手配・月末締め請求に対応。"
         }
       }
     ];
   }
 
-  /* =========================================================================
-     6. STANDARDIZED 4-POINT PRICING & TAX BASIS EXPLANATION
-     ========================================================================= */
   function getPricingNotes(product, countryObj, lang) {
     var l = lang || "zh";
     var cid = (countryObj && countryObj.id) || "HK";
     var cname = countryObj && countryObj.name ? (countryObj.name[l] || countryObj.name.zh || cid) : cid;
     var notes = {
       zh: [
-        { k: "计价与税费口径", v: cid === "CN" ? "当前选定中国大陆（CNY）：页面展示为未税目录基准单价；进入一屏结算页选择【北京博迅尼科】本地含税签约时，系统自动按国家法定税率核算（软件订阅/技术服务 6% 增值税数电专票，实体硬件设备 13% 增值税数电专票）。" : "当前选定 " + cname + "：展示价格均为不含税目录净价（Excl. VAT/GST）。在一屏结算页可自由切换「博迅当地子公司含税开票签约」或「香港/新加坡/波兰离岸枢纽 0% 销项税跨境签约」。" },
-        { k: "价格包含与不含边界", v: product.visual && product_is_hw(product) ? "包含：官方授权总代全新原封正品硬件、标准原厂保修及同区商业标准派送、S/N 序列号出库资产清单。不含：跨国异地完税调拨进项税补偿（仅跨境买硬件异地交付 T4/T5 模式触发，结算页透明单列）及工程师上门拆箱上架人工费（可勾选加购）。" : "包含：原厂官方正版云授权/服务配额、版本期内安全更新及博迅多币种合规账单管家服务。不含：定制化租户迁移或人工安全策略配置（可在上方一键勾选「博迅代办实施包」合并结算）。" },
-        { k: "汇率与书面锁价保护", v: "页面外币折算基于 FINOS 企业结算汇率基准；一旦在结算页点击【生成正式锁价报价单 PDF】，单据编号与本币金额将刚性锁定 14 个自然日（动态现货硬件锁定 7 天），锁定期内不受汇率或原厂调价影响。" },
-        { k: "付款后自助开票机制", v: "遵循中国金税四期数电票、新加坡 InvoiceNow、台湾统一发票、马来 MyInvois、越南红票及波兰 KSeF 严格监管：付款瞬间不盲目强开发票，付款到账后您可随时在 FINOS 客户门户核对准确税号抬头，一键自助申领法定电子税票。" }
+        { k: "税费说明", v: cid === "CN" ? "页面展示为不含税单价。结算时如选择北京博迅尼科本地开票，按国家税率加计增值税（软件与技术服务 6%，硬件设备 13%）。" : "当前地区（" + cname + "）展示价格为不含税单价。结算时可选择当地公司含税开票或香港/新加坡/波兰跨境免税结算。" },
+        { k: "费用包含范围", v: product_is_hw(product) ? "包含原厂全新正品设备、标准原厂保修及设备序列号清单；上门安装上架服务可按需勾选加购。" : "包含官方商业授权或对应技术服务配额；迁移部署与定制实施可按需勾选加购。" },
+        { k: "报价有效期", v: "在结算页生成正式报价单后，单价与结算汇率自动锁定 14 天（按单报价硬件锁定 7 天）。" },
+        { k: "发票申请", v: "付款完成后，可直接在订单确认页填写开票抬头与税号，在线申请增值税发票或商业发票。" }
       ],
       "zh-tw": [
-        { k: "計價與稅費口徑", v: "展示價格均為不含稅目錄淨價（Excl. VAT/GST）。結算頁可按 T1–T6 引擎自由選擇「博迅當地法人含稅發票簽約（如台灣 5% 統一發票 / 新加坡 9% GST / 大陸專票）」或「香港/新加坡/波蘭樞紐 0% 銷項稅跨境簽約」。" },
-        { k: "價格包含與不含邊界", v: "軟件授權含原廠正式許可與版本更新；硬件含授權總代全新原封行貨、原廠標準保修與 S/N 序列號清單（跨區完稅調撥或工程師上門上架按需透明選配）。" },
-        { k: "匯率與書面鎖價保護", v: "於結算頁生成【FINOS 正式鎖價報價單 PDF】後，本幣金額剛性鎖定 14 個自然日（現貨鎖價硬件 7 天），期間免疫匯率波動。" },
-        { k: "付款後自助開票機制", v: "付款完成瞬間先簽發收款憑證，不預設盲目開票；到帳後可隨時於 FINOS 門戶核對統編/稅號一鍵申請當地法定電子稅票或 Commercial Invoice。" }
+        { k: "稅費說明", v: "頁面展示價格均為未稅單價。結算時可選擇當地分公司含稅開票，或選擇香港/新加坡/波蘭主體跨境結算。" },
+        { k: "費用包含範圍", v: "軟件含官方正式授權與版本更新；硬件含原廠全新正品、標準保養與序列號清單（上門安裝可按需選配）。" },
+        { k: "報價有效期", v: "生成正式報價單後，單價與匯率鎖定 14 天（按單報價硬件鎖定 7 天）。" },
+        { k: "發票申請", v: "付款完成後，可於訂單確認頁填寫公司抬頭與統編/稅號，在線申請電子發票或商業發票。" }
       ],
       en: [
-        { k: "Tax & Currency Basis", v: "All catalog prices are shown net of tax (Excl. VAT/GST/SST). At One-Screen Checkout, our 11-Entity T1–T6 Tax Engine lets you select either Onshore Local Subsidiary Contracting (deductible local e-invoice) or 0% Output-Tax Offshore Hub Contracting (HK / SG / PL EU VIES Reverse Charge)." },
-        { k: "Inclusions & Scope", v: "Software licenses include official OEM tenant entitlement, product updates & FINOS billing governance (turnkey migration/hardening optional). Hardware includes factory-sealed tier-1 distributor stock, standard OEM warranty & S/N manifest." },
-        { k: "14-Day Formal Quote Lock", v: "Generating an official FINOS Formal Quote PDF at checkout locks your local-currency unit pricing and FX rate for 14 calendar days (7 days for spot-locked channel hardware)." },
-        { k: "Post-Payment Self-Service E-Invoice", v: "To prevent statutory tax-ID errors across strict government e-invoice regimes (CN Golden Tax, SG Peppol, TW GUI, MY MyInvois, VN e-VAT, PL KSeF), official tax invoices are requested self-service in FINOS after payment clears." }
+        { k: "Tax Basis", v: "Displayed prices exclude tax. At checkout, choose local subsidiary billing with domestic tax invoice or 0% cross-border commercial invoicing." },
+        { k: "What's Included", v: "Software includes official tenant licensing and updates. Hardware includes factory-sealed genuine units, OEM warranty, and S/N manifest." },
+        { k: "Quote Validity", v: "Formal quotes generated at checkout lock your pricing and exchange rate for 14 days (7 days for spot-quoted hardware)." },
+        { k: "Invoicing", v: "After payment, submit or confirm your company tax ID online to receive your official tax invoice or commercial invoice." }
       ],
       ja: [
-        { k: "税抜表示と11法人税務判定", v: "表示価格はすべて税抜カタログ単価です。決済画面にて博迅日本株式会社等の現地法人契約（適格請求書発行）または香港・シンガポール・ポーランド拠点オフショア契約（0%課税）を選択可能です。" },
-        { k: "価格に含まれる範囲", v: "ソフトウェアはメーカー公式テナント発行・アップデート権を包含（初期構築代行はオプション追加可能）。ハードウェアは正規一次代理店新品・メーカー標準保証・S/N資産一覧表を含みます。" },
-        { k: "14日間公式見積ロック保証", v: "決済画面で「FINOS公式ロック見積書PDF」を発行すると、現地通貨建て単価および為替レートが14日間（スポット在庫機器は7日間）確定ロックされます。" },
-        { k: "決済後の電子インボイス自己申請", v: "各国の厳格な電子インボイス制度に準拠し、お支払い完了後にFINOSポータルから法人番号・宛名を確認のうえワンクリックで適格請求書を発行できます。" }
+        { k: "税表示について", v: "表示価格はすべて税抜です。決済画面にて現地法人契約（適格請求書対応）またはオフショア拠点契約を選択できます。" },
+        { k: "価格に含まれる内容", v: "ソフトウェアは公式ライセンス発行権、ハードウェアは新品本体・メーカー標準保証・シリアル番号一覧を含みます。" },
+        { k: "見積有効期限", v: "決済画面で正式見積書を発行すると、単価と為替レートが14日間（都度見積機器は7日間）保証されます。" },
+        { k: "請求書・インボイス発行", v: "お支払い完了後、宛名と登録番号をご入力いただくことで適格請求書または商業インボイスを発行できます。" }
       ]
     };
     return notes[l] || notes.en;
@@ -884,10 +855,6 @@
     return p && (p.billingKind === "hardware" || p.billingKind === "hardware_rfq" || p.delivery === "channel");
   }
 
-  /* =========================================================================
-     7. V9 UNIFIED 4-CATEGORY VISUAL RENDERERS (100% WYSIWYG IMAGE PARITY)
-     Card == PDP Stage == Thumbnail == Lightbox (Zero HTML-inside-Lightbox bugs!)
-     ========================================================================= */
   function getGalleryDefinition(product, lang) {
     var l = lang || "zh";
     var reg = PRODUCT_GALLERIES[product.id];
@@ -912,7 +879,6 @@
       };
     }
 
-    /* Fallback for any future dynamically-added software SKU */
     return {
       visualType: "software",
       modelCode: primarySku,
@@ -923,67 +889,36 @@
           kind: "image",
           zoomable: false,
           src: "./assets/oem/sw-card-collab-remote.webp",
-          tag: { zh: "官方商业数字授权立牌", "zh-tw": "官方商業數字授權立牌", en: "Official Digital License", ja: "公式デジタルライセンス" }[l] || "Official Digital License",
-          caption: { zh: product.brand + " 官方商业授权 (" + bmeta.partnerTier + ") · 1–4h 直发贵司独立租户", en: product.brand + " commercial license (" + bmeta.partnerTier + ") · 1–4h direct tenant provisioning" }[l] || product.brand
+          tag: { zh: "官方商业授权", "zh-tw": "官方商業授權", en: "Official Commercial License", ja: "公式法人ライセンス" }[l] || "Official Commercial License",
+          caption: { zh: product.brand + " 官方商业订阅授权 · 1–4 工作小时开通", en: product.brand + " official commercial subscription · 1–4h provisioning" }[l] || product.brand
         }
       ]
     };
   }
 
-  /**
-   * Renders the standardized 1200x900 (4:3) Studio Card Header on the Storefront Hub.
-   * Every category (Hardware / 3rd-Party Software / 3rd-Party OEM Care / Brocent SLA Service)
-   * renders a pure #F5F5F7 studio-proportioned 1200x900 WebP asset with object-contain!
-   */
   function renderUnifiedCardVisualHtml(product, lang) {
     var l = lang || "zh";
     var g = getGalleryDefinition(product, l);
     var st = getListingStatus(product, product.variants ? product.variants[0] : null);
-    var primarySku = (product.variants && product.variants[0]) ? product.variants[0].sku : product.id.toUpperCase();
     var isOff = st.code === "off_shelf";
 
-    var topBadges =
-      '<div class="absolute top-2.5 left-2.5 right-2.5 z-10 flex items-center justify-between gap-1.5 pointer-events-none">' +
-        '<span class="px-2 py-0.5 rounded-full bg-white/90 dark:bg-black/70 backdrop-blur-md border border-black/[0.07] dark:border-white/[0.12] font-mono text-[10px] font-medium text-[#6e6e73] dark:text-[#d2d2d7] truncate max-w-[54%]">' + primarySku + '</span>' +
-        '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border backdrop-blur-md text-[10px] font-semibold shrink-0 ' + st.pillCls + '">' +
+    /* Clean Apple/Dell studio visual: only show a single compact status pill top-right */
+    var statusBadge =
+      '<div class="absolute top-3 right-3 z-10 pointer-events-none">' +
+        '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border backdrop-blur-md text-[10px] font-semibold bg-white/90 dark:bg-black/70 ' + st.pillCls + '">' +
           '<span class="w-1.5 h-1.5 rounded-full ' + st.dotCls + '"></span>' +
           '<span>' + (st.label[l] || st.label.en) + '</span>' +
         '</span>' +
       '</div>';
 
-    var typePillText = "";
-    if (g.visualType === "hardware") {
-      typePillText = g.slides.length + (l === "en" ? " Studio Angles" : " 角度真机图");
-    } else if (g.visualType === "software") {
-      typePillText = l === "en" ? "Digital License" : (l === "ja" ? "デジタルライセンス" : "官方数字授权");
-    } else if (g.visualType === "oem_service") {
-      typePillText = l === "en" ? "OEM Care Pack" : (l === "ja" ? "メーカー公式保守" : "第三方原厂维保");
-    } else {
-      typePillText = g.slides.length > 1
-        ? (l === "en" ? "Brocent SLA + Sample" : "博迅 SLA · 含交付样张")
-        : (l === "en" ? "Brocent Direct SLA" : "博迅自营 SLA");
-    }
-
-    var bottomLeftBadge =
-      '<span class="absolute bottom-2.5 left-2.5 z-10 px-2 py-0.5 rounded-full bg-black/65 text-white font-mono text-[10px] font-medium backdrop-blur-sm pointer-events-none">' +
-        typePillText +
-      '</span>';
-
-    var varCountBadge = (product.variants && product.variants.length > 1)
-      ? '<span class="absolute bottom-2.5 right-2.5 z-10 px-2 py-0.5 rounded-full bg-white/90 dark:bg-black/70 border border-black/[0.07] dark:border-white/[0.12] text-[10px] font-medium text-[#6e6e73] dark:text-[#d2d2d7] pointer-events-none">' + product.variants.length + (l === "en" ? " SKUs" : " 款规格") + '</span>'
-      : "";
-
     return (
       '<div class="relative aspect-[4/3] w-full overflow-hidden rounded-t-[19px] bg-[#f5f5f7] dark:bg-[#1c1c1e] border-b border-black/[0.05] dark:border-white/[0.07] ' + (isOff ? 'grayscale opacity-70' : '') + '">' +
-        topBadges + bottomLeftBadge + varCountBadge +
+        statusBadge +
         '<img src="' + g.slides[0].src + '" alt="' + (product.title[l] || product.title.en) + '" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" loading="lazy" />' +
       '</div>'
     );
   }
 
-  /**
-   * Renders the active PDP Gallery Stage slide (100% pure 1200x900 studio WebP image)
-   */
   function renderPdpGallerySlideHtml(product, slideIdx, countryObj, lang) {
     var l = lang || "zh";
     var g = getGalleryDefinition(product, l);
