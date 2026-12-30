@@ -250,13 +250,13 @@
   <section id="print-bom-sheet" class="hidden p-8 max-w-4xl mx-auto"></section>
 
   <!-- 8. DATA MODULES + STOREFRONT ENGINE -->
-  <script src="./assets/pricing-marketplace-data.js"></script>
-  <script src="./assets/pricing-catalog-expansion.js"></script>
-  <script src="./assets/pricing-mall-v3-catalog.js"></script>
-  <script src="./assets/pricing-mall-v4-scale.js"></script>
-  <script src="./assets/pricing-pdp-standard.js"></script>
-  <script src="./assets/pricing-apple-dell-v7.js"></script>
-  <script src="./assets/pricing-oem-merchandising-v8.js"></script>
+  <script src="./assets/pricing-marketplace-data.js?v=11"></script>
+  <script src="./assets/pricing-catalog-expansion.js?v=11"></script>
+  <script src="./assets/pricing-mall-v3-catalog.js?v=11"></script>
+  <script src="./assets/pricing-mall-v4-scale.js?v=11"></script>
+  <script src="./assets/pricing-pdp-standard.js?v=11"></script>
+  <script src="./assets/pricing-apple-dell-v7.js?v=11"></script>
+  <script src="./assets/pricing-oem-merchandising-v8.js?v=11"></script>
   <script>
     (function () {
       const BASE = window.BROCENT_STORE_DATA;
@@ -265,6 +265,10 @@
       const V8 = window.BROCENT_V8_MERCH;
       const PRODUCT_SLUG_ALIASES = {
         "dell-poweredge": "dell-hpe-rack-servers",
+        "brocent-token-pack": "prepaid-token-card",
+        "token-service": "prepaid-token-card",
+        "managed-it": "managed-it-support",
+        "red-team-engagement": "cybersecurity-services",
         "cisco": "cisco-catalyst-meraki-switches",
         "apc-ups": "apc-smart-ups-rack",
         "avepoint": "avepoint-m365-backup",
