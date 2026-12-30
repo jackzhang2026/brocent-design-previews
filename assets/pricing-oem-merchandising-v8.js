@@ -18,7 +18,7 @@
  * 5. Standardized 4-Pillar Pricing & Tax Disclosure Panel.
  */
 (function () {
-  var TODAY_ISO = "2026-12-27";
+  var TODAY_ISO = new Date().toISOString().slice(0, 10);
 
   /* =========================================================================
      1. VERIFIED OEM BRAND LOGOS & CONSOLE METADATA FOR TYPE-S SOFTWARE CARDS
@@ -600,7 +600,7 @@
       };
     }
 
-    var vu = (variant && variant.validUntil) || product.validUntil || "2027-03-31";
+    var vu = (variant && variant.validUntil) || product.validUntil || "2027-06-30";
     var eff = product.effectiveFrom || "2026-10-01";
 
     if (!/^\d{4}-\d{2}-\d{2}$/.test(vu) || product.rfqMode || (variant && variant.rfq)) {
@@ -668,38 +668,38 @@
 
   function getPaymentPlans(product) {
     var bk = product.billingKind || "onetime";
-    if (bk === "license_annual" || bk === "license_monthly" || bk === "subscription") {
+    if (bk === "license_monthly" || bk === "subscription") {
       return [
         {
-          id: "annual_upfront",
+          id: "annual_monthly_std",
           mult: 1.0,
           default: true,
-          badge: { zh: "标准优惠价", "zh-tw": "標準優惠價", en: "Standard", ja: "標準年払" },
-          title: { zh: "按年预付", "zh-tw": "按年預付", en: "Annual Upfront", ja: "年間一括払い" },
+          badge: { zh: "标准月付", "zh-tw": "標準月付", en: "Standard", ja: "標準月払" },
+          title: { zh: "年约月付（标准价）", "zh-tw": "年約月付（標準價）", en: "Annual Commitment · Monthly Billing", ja: "年間契約・月次払い" },
           schedule: {
-            zh: "一次性支付 12 个月费用，全年锁定单价；期中新增席位按剩余天数折算。",
-            "zh-tw": "一次性支付 12 個月費用，全年鎖定單價；期中新增席位按剩餘天數折算。",
-            en: "Billed upfront for 12 months with locked tier pricing and pro-rata mid-term seat additions.",
-            ja: "12ヶ月分を一括請求。期中のシート追加は残存期間の日割・月割計算に対応。"
+            zh: "签订 12 个月服务期并按月结算，锁定年度单价，期中可随时增配席位。",
+            "zh-tw": "簽訂 12 個月服務期並按月結算，鎖定年度單價，期中可隨時增配席位。",
+            en: "12-month commitment billed monthly at standard catalog rate.",
+            ja: "12ヶ月契約で毎月ご請求。期中のシート追加にも柔軟に対応。"
           }
         },
         {
-          id: "annual_monthly_bill",
-          mult: 1.05,
-          badge: { zh: "分月付款", "zh-tw": "分月付款", en: "Monthly Bill", ja: "月次分割" },
-          title: { zh: "年约月付 (×1.05)", "zh-tw": "年約月付 (×1.05)", en: "Annual Plan · Monthly Billing (×1.05)", ja: "年間契約・月次請求 (×1.05)" },
+          id: "annual_prepaid_save5",
+          mult: 0.95,
+          badge: { zh: "年付省 5%", "zh-tw": "年付省 5%", en: "Save 5%", ja: "年払 5%OFF" },
+          title: { zh: "按年预付 (×0.95)", "zh-tw": "按年預付 (×0.95)", en: "Annual Prepaid (-5%)", ja: "年間一括前払い (-5%)" },
           schedule: {
-            zh: "12 个月订阅期分 12 期按月付款，减轻一次性预算支出。",
-            "zh-tw": "12 個月訂閱期分 12 期按月付款，減輕一次性預算支出。",
-            en: "12-month subscription billed in 12 monthly installments (+5%).",
-            ja: "12ヶ月契約を毎月分割でご請求（+5%）。初期費用を抑えた運用に最適。"
+            zh: "一次性预付 12 个月费用享 95 折优惠，全年锁定汇率与单价。",
+            "zh-tw": "一次性預付 12 個月費用享 95 折優惠，全年鎖定匯率與單價。",
+            en: "Prepay 12 months upfront for a 5% discount with full-year price protection.",
+            ja: "12ヶ月分の一括前払いで5%割引を適用。"
           }
         },
         {
           id: "monthly_flex",
           mult: 1.20,
           badge: { zh: "按月灵活", "zh-tw": "按月靈活", en: "Flexible", ja: "月単位契約" },
-          title: { zh: "按月订阅 (×1.20)", "zh-tw": "按月訂閱 (×1.20)", en: "Monthly Flexible (×1.20)", ja: "月次フレキシブル (×1.20)" },
+          title: { zh: "按月灵活订阅 (×1.20)", "zh-tw": "按月靈活訂閱 (×1.20)", en: "Month-to-Month Flex (×1.20)", ja: "月次フレキシブル (×1.20)" },
           schedule: {
             zh: "无年度绑定，适合短期项目或人数波动团队，次月可按需调整或取消。",
             "zh-tw": "無年度綁定，適合短期專案或人數波動團隊，次月可按需調整或取消。",
@@ -710,13 +710,55 @@
         {
           id: "multiyear_3y_lock",
           mult: 0.93,
-          badge: { zh: "立省 7%", "zh-tw": "立省 7%", en: "Save 7%", ja: "7% OFF" },
-          title: { zh: "3 年长期锁价 (×0.93)", "zh-tw": "3 年長期鎖價 (×0.93)", en: "3-Year Price Lock (×0.93)", ja: "3年間価格ロック (×0.93)" },
+          badge: { zh: "3年省 7%", "zh-tw": "3年省 7%", en: "Save 7%", ja: "3年 7%OFF" },
+          title: { zh: "3 年长期锁价 (×0.93)", "zh-tw": "3 年長期鎖價 (×0.93)", en: "3-Year Price Lock (-7%)", ja: "3年間価格ロック (-7%)" },
           schedule: {
             zh: "锁定 36 个月优惠单价，规避厂商年度调价风险。",
             "zh-tw": "鎖定 36 個月優惠單價，規避廠商年度調價風險。",
-            en: "Locks 36-month unit pricing upfront (-7% per year) against vendor price increases.",
+            en: "Locks 36-month unit pricing (-7%) against vendor price increases.",
             ja: "36ヶ月間の優遇単価を確定し、メーカーの年次価格改定リスクを回避。"
+          }
+        }
+      ];
+    }
+
+    if (bk === "license_annual") {
+      return [
+        {
+          id: "annual_upfront",
+          mult: 1.0,
+          default: true,
+          badge: { zh: "标准年付", "zh-tw": "標準年付", en: "Standard", ja: "標準年払" },
+          title: { zh: "按年预付（标准年费）", "zh-tw": "按年預付（標準年費）", en: "Annual Upfront", ja: "年間一括払い" },
+          schedule: {
+            zh: "一次性支付 12 个月授权费用，全年锁定阶梯单价；期中新增席位按剩余天数折算。",
+            "zh-tw": "一次性支付 12 個月授權費用，全年鎖定階梯單價；期中新增席位按剩餘天數折算。",
+            en: "Billed upfront for 12 months with locked tier pricing and pro-rata mid-term seat additions.",
+            ja: "12ヶ月分を一括請求。期中のシート追加は残存期間の日割・月割計算に対応。"
+          }
+        },
+        {
+          id: "annual_monthly_bill",
+          mult: 1.05,
+          badge: { zh: "分月付款", "zh-tw": "分月付款", en: "12 Installments", ja: "月次分割" },
+          title: { zh: "年约分期月付 (×1.05)", "zh-tw": "年約分期月付 (×1.05)", en: "Annual Plan · Monthly Installments (×1.05)", ja: "年間契約・月次分割請求 (×1.05)" },
+          schedule: {
+            zh: "12 个月年度授权分 12 期按月对公结算，减轻一次性预算支出。",
+            "zh-tw": "12 個月年度授權分 12 期按月對公結算，減輕一次性預算支出。",
+            en: "12-month annual license billed in 12 monthly corporate installments (+5%).",
+            ja: "12ヶ月ライセンスを毎月分割でご請求（+5%）。"
+          }
+        },
+        {
+          id: "multiyear_3y_lock",
+          mult: 0.93,
+          badge: { zh: "3年省 7%", "zh-tw": "3年省 7%", en: "Save 7%/yr", ja: "3年 7%OFF" },
+          title: { zh: "3 年长期锁价 (×0.93/年)", "zh-tw": "3 年長期鎖價 (×0.93/年)", en: "3-Year Price Lock (-7%/yr)", ja: "3年間価格ロック (-7%/年)" },
+          schedule: {
+            zh: "锁定 3 年优惠年费单价，规避原厂年度调价风险。",
+            "zh-tw": "鎖定 3 年優惠年費單價，規避原廠年度調價風險。",
+            en: "Locks 3-year annual licensing rate (-7%/yr) against OEM price increases.",
+            ja: "3年間の優遇年額単価を確定し、メーカーの年次価格改定リスクを回避。"
           }
         }
       ];

@@ -168,7 +168,7 @@
 
   <!-- SHARED DATA MODULES -->
   <script src="./assets/pricing-marketplace-data.js"></script>
-  <script src="./assets/pricing-finos-expansion.js"></script>
+  <script src="./assets/pricing-catalog-expansion.js"></script>
   <script src="./assets/pricing-mall-v3-catalog.js"></script>
   <script src="./assets/pricing-mall-v4-scale.js"></script>
   <script src="./assets/pricing-pdp-standard.js"></script>
@@ -182,6 +182,11 @@
       const STD = window.BROCENT_PDP_STANDARD;
       const TAXENG = window.BROCENT_ENTITY_TAX_ENGINE;
       const V8 = window.BROCENT_V8_MERCH;
+      function esc(v) {
+        return (window.BROCENT_V7 && window.BROCENT_V7.escHtml)
+          ? window.BROCENT_V7.escHtml(v)
+          : String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
 
       const hydratedFromUrl = (window.BROCENT_V7 && window.BROCENT_V7.hydrateSharedStateFromUrl)
         ? window.BROCENT_V7.hydrateSharedStateFromUrl()
@@ -274,7 +279,7 @@
         countryModalOpen: false,
         countrySearch: "",
         countryCont: "all",
-        cart: (Array.isArray(saved.cart) && saved.cart.length > 0) ? saved.cart : fallbackCart
+        cart: Array.isArray(saved.cart) ? saved.cart : fallbackCart
       };
 
       const rfqTextMap = {
@@ -975,11 +980,9 @@
         return MALL.countries142.find(c => c.id === (iso2 || state.countryId)) || MALL.countries142[0];
       }
 
-      function roundByCur(val, decimals) {
-        if (decimals > 0) return Math.round(val * 100) / 100;
-        if (val >= 10000) return Math.round(val / 100) * 100;
-        if (val >= 1000) return Math.round(val / 10) * 10;
-        if (val >= 100) return Math.round(val / 5) * 5;
+      function roundByCur(val, decimals, curCode) {
+        if (curCode === "USD" || decimals > 0) return Math.round(val * 100) / 100;
+        if (curCode === "VND" || curCode === "IDR") return Math.round(val / 100) * 100;
         return Math.round(val);
       }
       function fmtAmount(num, curCode) {
@@ -993,11 +996,9 @@
         const s = num.toLocaleString("en-US", { minimumFractionDigits: meta.decimals, maximumFractionDigits: meta.decimals });
         return `${meta.symbol}${s}`;
       }
-      function convertUsdToDisplayNum(usd, exactSmall) {
+      function convertUsdToDisplayNum(usd) {
         const meta = BASE.currencies[state.currency] || BASE.currencies.USD;
-        if (state.currency === "USD") return Math.round(usd * 100) / 100;
-        if (exactSmall && usd * meta.rateToUsd < 100 && meta.decimals === 0) return Math.round(usd * meta.rateToUsd);
-        return roundByCur(usd * meta.rateToUsd, meta.decimals);
+        return roundByCur(usd * meta.rateToUsd, meta.decimals, state.currency);
       }
       function getCartLineSubtotal(item) {
         if (item.isRfq) return 0;
@@ -1039,6 +1040,37 @@
         const meta = BASE.currencies[state.currency] || BASE.currencies.USD;
         const roundCur = (n) => meta.decimals === 0 ? Math.round(n) : Math.round(n * 100) / 100;
 
+        const preEval = TAXENG.evaluateTransaction({
+          buyerCountryId: state.buyerCountryId || state.countryId,
+          deliveryCountryId: state.countryId,
+          deliveryContinent: cty.continent,
+          contractPreference: state.contractPreference,
+          needLocalTaxInvoice: state.needLocalTaxInvoice,
+          hasValidEuVat: state.hasValidEuVat,
+          serviceSubtotal: 1,
+          hardwareSubtotal: 0,
+          hasHardware,
+          hasOnsite
+        });
+        if (preEval.isDomesticRingfenced && state.contractPreference !== "local_tax_invoice") {
+          state.contractPreference = "local_tax_invoice";
+        }
+        if (Array.isArray(preEval.entity.acceptedCurrencies) && !preEval.entity.acceptedCurrencies.includes(state.currency)) {
+          if (BASE.currencies[preEval.entity.defaultCurrency]) {
+            state.currency = preEval.entity.defaultCurrency;
+          }
+          recTotal = 0; oneTotal = 0; serviceSubtotal = 0; hardwareSubtotal = 0;
+          for (const it of state.cart) {
+            if (it.isRfq) continue;
+            const prod = MALL.products.find(p => p.id === it.productId);
+            const isItemHw = Boolean(it.isHardware || (prod && (prod.delivery === "channel" || prod.billingKind === "hardware" || prod.billingKind === "hardware_rfq")));
+            const sub = getCartLineSubtotal(it);
+            if (it.recurring) recTotal += sub; else oneTotal += sub;
+            if (isItemHw) hardwareSubtotal += sub; else serviceSubtotal += sub;
+          }
+        }
+        const effMeta = BASE.currencies[state.currency] || BASE.currencies.USD;
+        const roundEff = (n) => effMeta.decimals === 0 ? Math.round(n) : Math.round(n * 100) / 100;
         const taxEval = TAXENG.evaluateTransaction({
           buyerCountryId: state.buyerCountryId || state.countryId,
           deliveryCountryId: state.countryId,
@@ -1052,10 +1084,10 @@
           hasOnsite
         });
 
-        const hwUpliftAmt = roundCur(taxEval.hwUpliftAmt);
-        const totalTaxAmt = roundCur(taxEval.totalTaxAmt);
+        const hwUpliftAmt = roundEff(taxEval.hwUpliftAmt);
+        const totalTaxAmt = roundEff(taxEval.totalTaxAmt);
         const netSubtotal = recTotal + oneTotal;
-        const dueNow = roundCur(netSubtotal + hwUpliftAmt + totalTaxAmt);
+        const dueNow = roundEff(netSubtotal + hwUpliftAmt + totalTaxAmt);
 
         return {
           recTotal, oneTotal, netSubtotal, serviceSubtotal, hardwareSubtotal,
@@ -1081,7 +1113,7 @@
         const curOrder = ["HKD", "SGD", "CNY", "USD", "EUR", "GBP", "JPY", "TWD", "MYR", "THB", "VND", "IDR", "INR", "KRW", "AUD", "AED", "MOP", "BRL", "MXN"];
         document.getElementById("top-cur-sel").innerHTML = curOrder.filter(k => BASE.currencies[k]).map(k => {
           const m = BASE.currencies[k];
-          return `<option value="${k}" ${state.currency === k ? "selected" : ""}>${k} ${loc(m.label)}</option>`;
+          const lbl = loc(m.label); const disp = (!lbl || lbl.toUpperCase() === k.toUpperCase()) ? `(${m.symbol.trim()})` : lbl; return `<option value="${k}" ${state.currency === k ? "selected" : ""}>${k} ${esc(disp)}</option>`;
         }).join("");
 
         const isDone = state.step === "confirmed";
@@ -1174,14 +1206,14 @@
                       <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3 text-xs">
                         <div class="font-bold text-slate-900 dark:text-white">${C.otpPrompt}</div>
                         <div class="flex flex-col sm:flex-row gap-2">
-                          <input type="email" value="${state.otpEmail}" oninput="state.otpEmail=this.value" placeholder="name@company.com" class="flex-1 h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono" />
+                          <input type="email" value="${esc(state.otpEmail)}" oninput="state.otpEmail=this.value" placeholder="name@company.com" class="flex-1 h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-mono" />
                           <button type="button" onclick="sendOtpCode()" class="h-10 px-4 rounded-xl bg-slate-900 dark:bg-teal-700 text-white font-bold shrink-0">${state.otpSent ? C.resendOtp : C.sendOtp}</button>
                         </div>
                         ${state.otpSent ? `
                           <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center gap-2">
                             <span class="text-[11px] text-teal-700 dark:text-teal-300 font-semibold">${C.otpSentHint}</span>
                             <div class="flex items-center gap-2 sm:ml-auto">
-                              <input type="text" maxlength="6" value="${state.otpCode}" oninput="state.otpCode=this.value" placeholder="6位验证码" class="w-28 h-9 px-3 rounded-lg border border-teal-600 bg-white dark:bg-slate-950 font-mono font-extrabold text-center tracking-widest" />
+                              <input type="text" maxlength="6" value="${esc(state.otpCode)}" oninput="state.otpCode=this.value" placeholder="6位验证码" class="w-28 h-9 px-3 rounded-lg border border-teal-600 bg-white dark:bg-slate-950 font-mono font-extrabold text-center tracking-widest" />
                               <button type="button" onclick="verifyOtpCode()" class="h-9 px-4 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-extrabold">${C.verifyOtpBtn}</button>
                             </div>
                           </div>
@@ -1193,7 +1225,7 @@
                       <div class="p-3.5 rounded-xl bg-teal-50/80 dark:bg-teal-950/40 border border-teal-300 dark:border-teal-700 flex flex-wrap items-center justify-between gap-2 text-xs">
                         <div class="space-y-0.5">
                           <div class="flex items-center gap-2 flex-wrap">
-                            <strong class="text-slate-950 dark:text-white">${state.verifiedProfile.companyName}</strong>
+                            <strong class="text-slate-950 dark:text-white">${esc(state.verifiedProfile.companyName)}</strong>
                             <span class="text-teal-800 dark:text-teal-300 font-bold">${C.verifiedLabel}</span>
                           </div>
                           <div class="text-[11px] text-slate-600 dark:text-slate-300">
@@ -1207,24 +1239,24 @@
                     <div class="grid sm:grid-cols-2 gap-3.5 text-xs">
                       <div class="space-y-1">
                         <label class="font-bold text-slate-700 dark:text-slate-200">${C.lblEmail} <span class="text-red-500">*</span></label>
-                        <input id="inp-email" type="email" value="${state.workEmail}" oninput="state.workEmail=this.value;persistShared()" placeholder="name@company.com" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
+                        <input id="inp-email" type="email" value="${esc(state.workEmail)}" oninput="state.workEmail=this.value;persistShared()" placeholder="name@company.com" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
                         <p class="text-[11px] text-slate-400">${C.hintEmail}</p>
                       </div>
 
                       <div class="space-y-1">
                         <label class="font-bold text-slate-700 dark:text-slate-200">${C.lblCompany} <span class="text-red-500">*</span></label>
-                        <input id="inp-company" type="text" value="${state.companyName}" oninput="state.companyName=this.value;persistShared()" placeholder="${C.phCompany}" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
+                        <input id="inp-company" type="text" value="${esc(state.companyName)}" oninput="state.companyName=this.value;persistShared()" placeholder="${C.phCompany}" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
                         <p class="text-[11px] text-slate-400">${C.hintCompany}</p>
                       </div>
 
                       <div class="space-y-1">
                         <label class="font-bold text-slate-700 dark:text-slate-200">${C.lblContact}</label>
-                        <input id="inp-contact" type="text" value="${state.contactName}" oninput="state.contactName=this.value;persistShared()" placeholder="${C.phContact}" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
+                        <input id="inp-contact" type="text" value="${esc(state.contactName)}" oninput="state.contactName=this.value;persistShared()" placeholder="${C.phContact}" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
                       </div>
 
                       <div class="space-y-1">
                         <label class="font-bold text-slate-700 dark:text-slate-200">${C.lblPhone}</label>
-                        <input type="tel" value="${state.phone}" oninput="state.phone=this.value;persistShared()" placeholder="${C.phPhone}" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
+                        <input type="tel" value="${esc(state.phone)}" oninput="state.phone=this.value;persistShared()" placeholder="${C.phPhone}" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
                       </div>
 
                       <div class="space-y-1">
@@ -1237,7 +1269,7 @@
 
                       <div class="space-y-1">
                         <label class="font-bold text-slate-700 dark:text-slate-200">${C.lblPo}</label>
-                        <input type="text" value="${state.poNumber}" oninput="state.poNumber=this.value;persistShared()" placeholder="${C.phPo}" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
+                        <input type="text" value="${esc(state.poNumber)}" oninput="state.poNumber=this.value;persistShared()" placeholder="${C.phPo}" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 focus:bg-white" />
                       </div>
                     </div>
 
@@ -1262,7 +1294,7 @@
                           <button type="button" onclick="state.tenantMode='new_tenant';renderPage()" class="px-3 py-1.5 rounded-full border font-semibold ${state.tenantMode === 'new_tenant' ? 'sku-pill-active text-[#0071e3]' : 'border-black/[0.1] dark:border-white/[0.14] text-[#6e6e73]'}">${C.tenantNew}</button>
                         </div>
                         ${state.tenantMode === "existing" ? `
-                          <input type="text" value="${state.tenantDomain}" oninput="state.tenantDomain=this.value;persistShared()" placeholder="${C.phTenant}" class="w-full h-9 px-3 rounded-xl border border-black/[0.12] dark:border-white/[0.14] bg-white dark:bg-black font-mono text-xs" />
+                          <input type="text" value="${esc(state.tenantDomain)}" oninput="state.tenantDomain=this.value;persistShared()" placeholder="${C.phTenant}" class="w-full h-9 px-3 rounded-xl border border-black/[0.12] dark:border-white/[0.14] bg-white dark:bg-black font-mono text-xs" />
                         ` : `<div class="text-[11px] text-[#6e6e73]">${C.newTenantHint}</div>`}
                       </div>
                     ` : ""}
@@ -1273,7 +1305,7 @@
                           <span class="font-semibold text-[#1d1d1f] dark:text-white">${C.hwTitle}（${loc(cty.name)}）</span>
                           <span class="text-[11px] text-[#0071e3] dark:text-[#2997ff]">${C.hwLocalFit}</span>
                         </div>
-                        <input type="text" value="${state.shippingAddress}" oninput="state.shippingAddress=this.value;persistShared()" placeholder="${C.phAddress}" class="w-full h-9 px-3 rounded-xl border border-black/[0.12] dark:border-white/[0.14] bg-white dark:bg-black text-xs" />
+                        <input type="text" value="${esc(state.shippingAddress)}" oninput="state.shippingAddress=this.value;persistShared()" placeholder="${C.phAddress}" class="w-full h-9 px-3 rounded-xl border border-black/[0.12] dark:border-white/[0.14] bg-white dark:bg-black text-xs" />
                       </div>
                     ` : ""}
 
@@ -1323,7 +1355,7 @@
                         </p>
                       </button>
 
-                      <button type="button" ${state.needLocalTaxInvoice ? "disabled" : ""} onclick="setContractPreference('offshore_hub')" class="p-3.5 rounded-xl border text-left space-y-1.5 transition ${state.needLocalTaxInvoice ? 'opacity-45 cursor-not-allowed border-slate-200 dark:border-slate-800' : (state.contractPreference === 'offshore_hub' || !tx.localDelivEntity) ? 'sku-pill-active' : 'border-slate-200 dark:border-slate-700 hover:border-teal-600'}">
+                      <button type="button" ${(state.needLocalTaxInvoice || tx.isDomesticRingfenced) ? "disabled" : ""} onclick="setContractPreference('offshore_hub')" class="p-3.5 rounded-xl border text-left space-y-1.5 transition ${(state.needLocalTaxInvoice || tx.isDomesticRingfenced) ? 'opacity-45 cursor-not-allowed border-slate-200 dark:border-slate-800' : (state.contractPreference === 'offshore_hub' || !tx.localDelivEntity) ? 'sku-pill-active' : 'border-slate-200 dark:border-slate-700 hover:border-teal-600'}">
                         <div class="flex items-center justify-between gap-2">
                           <span class="font-extrabold text-slate-900 dark:text-white">${C.modeOffshoreTitle}</span>
                           <span class="px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300 text-[10px] font-bold">${C.modeOffshoreBadge}</span>
@@ -1339,7 +1371,7 @@
                       </label>
                     ` : ""}
 
-                    ${TAXENG.EU27.has(tx.buyerIso) && tx.buyerIso !== "PL" ? `
+                    ${TAXENG.EU27.has(tx.buyerIso) && TAXENG.EU27.has(tx.delivIso) && tx.buyerIso !== "PL" ? `
                       <label class="flex items-center gap-2.5 p-3 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 cursor-pointer">
                         <input type="checkbox" ${state.hasValidEuVat ? "checked" : ""} onchange="state.hasValidEuVat=this.checked;renderPage()" class="rounded text-blue-700" />
                         <span class="font-bold text-blue-950 dark:text-blue-200">${C.euVatChk}</span>
@@ -1439,7 +1471,7 @@
                     ` : `
                       <div class="p-4 rounded-xl ${state.verifiedProfile ? 'bg-teal-50/70 dark:bg-teal-950/30 border-teal-300 dark:border-teal-700' : 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-300 dark:border-amber-700'} border space-y-1.5">
                         ${state.verifiedProfile ? `
-                          <div class="font-extrabold text-teal-950 dark:text-teal-200">${C.net30OkTitle(state.verifiedProfile.companyName)}</div>
+                          <div class="font-extrabold text-teal-950 dark:text-teal-200">${esc(C.net30OkTitle(state.verifiedProfile.companyName))}</div>
                           <p class="text-[11px] text-slate-600 dark:text-slate-300">${C.net30OkDesc}</p>
                         ` : `
                           <div class="font-extrabold text-amber-950 dark:text-amber-200">${C.net30ReqTitle}</div>
@@ -1483,14 +1515,14 @@
                         <div class="p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] space-y-2">
                           <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
-                              <a href="./pricing-product-detail.html?id=${encodeURIComponent(it.productId)}&country=${state.countryId}" class="font-semibold text-[#1d1d1f] dark:text-white hover:text-[#0071e3] leading-snug block">${loc(it.title)}</a>
+                              <a href="./pricing-product-detail.html?id=${encodeURIComponent(it.productId)}&country=${state.countryId}" class="font-semibold text-[#1d1d1f] dark:text-white hover:text-[#0071e3] leading-snug block">${esc(loc(it.title))}</a>
                               <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5 text-[10px] text-[#86868b]">
-                                <span class="font-mono">${it.sku}</span>
+                                <span class="font-mono">${esc(it.sku)}</span>
                                 <span>·</span>
                                 <span>${itemTypeLabel}</span>
                                 ${valMeta ? `<span>·</span><span class="text-[#0071e3] dark:text-[#2997ff]">${valMeta.shortBadge}</span>` : ""}
                               </div>
-                              ${it.paymentPlanLabel ? `<div class="mt-1 inline-flex items-center px-2 py-0.5 rounded-md bg-[#0071e3]/[0.08] text-[#0066cc] dark:text-[#2997ff] text-[10px] font-medium">${loc(it.paymentPlanLabel)}</div>` : ""}
+                              ${it.paymentPlanLabel ? `<div class="mt-1 inline-flex items-center px-2 py-0.5 rounded-md bg-[#0071e3]/[0.08] text-[#0066cc] dark:text-[#2997ff] text-[10px] font-medium">${esc(loc(it.paymentPlanLabel))}</div>` : ""}
                             </div>
                             <button type="button" onclick="removeItem('${it.uid}')" aria-label="Remove item" class="text-[#86868b] hover:text-[#1d1d1f]">✕</button>
                           </div>
@@ -1502,7 +1534,7 @@
                             </div>
                             <div class="text-right font-mono font-semibold text-[#1d1d1f] dark:text-white tabular-nums">
                               ${it.isRfq ? rfqTextMap[state.lang] : fmtAmount(sub)}
-                              <span class="text-[10px] font-normal text-[#86868b] ml-0.5">/${loc(it.unitText)}</span>
+                              <span class="text-[10px] font-normal text-[#86868b] ml-0.5">/${esc(loc(it.unitText))}</span>
                             </div>
                           </div>
                         </div>
@@ -1587,10 +1619,10 @@
                     <span class="font-mono text-xs text-slate-500">${C.refLbl}<strong class="text-slate-950 dark:text-white">${ord.orderRef}</strong></span>
                   </div>
                   <h1 class="text-lg sm:text-2xl font-extrabold text-slate-950 dark:text-white">
-                    ${C.confTitle(ord.companyName)}
+                    ${esc(C.confTitle(ord.companyName))}
                   </h1>
                   <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    ${C.confSub(ord.workEmail)}
+                    ${esc(C.confSub(ord.workEmail))}
                   </p>
                 </div>
 
@@ -1631,12 +1663,12 @@
                 <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
                   ${C.bankAcctLbl}<strong class="font-mono text-slate-900 dark:text-white">${ord.bank}</strong><br>
                   ${isPaid
-                    ? C.paidNote(state.remittanceReceiptRef || ord.orderRef)
+                    ? esc(C.paidNote(state.remittanceReceiptRef || ord.orderRef))
                     : C.unpaidNote}
                 </p>
                 ${!isPaid ? `
                   <div class="flex gap-2">
-                    <input type="text" value="${state.remittanceRefInput || ''}" oninput="state.remittanceRefInput=this.value" placeholder="${C.phRemit}" class="flex-1 min-w-0 h-9 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-xs" />
+                    <input type="text" value="${esc(state.remittanceRefInput || '')}" oninput="state.remittanceRefInput=this.value" placeholder="${C.phRemit}" class="flex-1 min-w-0 h-9 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-xs" />
                     <button type="button" onclick="submitRemittanceProof()" class="px-3.5 h-9 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold shrink-0">${C.btnRemit}</button>
                   </div>
                 ` : ""}
@@ -1658,7 +1690,7 @@
                 </p>
                 ${state.einvoiceIssued ? `
                   <div class="p-3 rounded-xl bg-teal-50 dark:bg-teal-950/50 border border-teal-300 dark:border-teal-700 text-teal-900 dark:text-teal-200 font-bold leading-relaxed">
-                    ${C.invSubmittedMsg(state.einvoiceTicketRef, state.einvoiceIssuedLabel || ord.eInvoiceName, state.einvoiceTaxIdInput)}
+                    ${esc(C.invSubmittedMsg(state.einvoiceTicketRef, state.einvoiceIssuedLabel || ord.eInvoiceName, state.einvoiceTaxIdInput))}
                   </div>
                 ` : `
                   <button type="button" onclick="toggleEinvoiceForm()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold">
@@ -1684,15 +1716,15 @@
                   </div>
                   <div class="space-y-1">
                     <label class="font-bold text-slate-700 dark:text-slate-200">${C.invBuyerLbl}</label>
-                    <input type="text" value="${state.einvoiceTitleInput || ord.companyName}" oninput="state.einvoiceTitleInput=this.value" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-bold" />
+                    <input type="text" value="${esc(state.einvoiceTitleInput || ord.companyName)}" oninput="state.einvoiceTitleInput=this.value" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-bold" />
                   </div>
                   <div class="space-y-1">
                     <label class="font-bold text-slate-700 dark:text-slate-200">${C.invTaxIdLbl}</label>
-                    <input type="text" value="${state.einvoiceTaxIdInput || ''}" oninput="state.einvoiceTaxIdInput=this.value" placeholder="${ord.entityCode === 'CN' ? '18位统一社会信用代码' : ord.entityCode === 'TW' ? '8位统一编号' : ord.entityCode === 'SG' ? 'ACRA UEN' : ord.entityCode === 'VN' ? '10/13位税号 MST' : 'Tax ID / VAT'}" class="w-full h-10 px-3 rounded-xl border border-teal-500 bg-white dark:bg-slate-950 font-mono text-xs" />
+                    <input type="text" value="${esc(state.einvoiceTaxIdInput || '')}" oninput="state.einvoiceTaxIdInput=this.value" placeholder="${ord.entityCode === 'CN' ? '18位统一社会信用代码' : ord.entityCode === 'TW' ? '8位统一编号' : ord.entityCode === 'SG' ? 'ACRA UEN' : ord.entityCode === 'VN' ? '10/13位税号 MST' : 'Tax ID / VAT'}" class="w-full h-10 px-3 rounded-xl border border-teal-500 bg-white dark:bg-slate-950 font-mono text-xs" />
                   </div>
                   <div class="space-y-1">
                     <label class="font-bold text-slate-700 dark:text-slate-200">${C.invBankOrEmailLbl}</label>
-                    <input type="text" value="${state.einvoiceBranchInput || ''}" oninput="state.einvoiceBranchInput=this.value" placeholder="${ord.entityCode === 'CN' ? '开户银行及账号' : ord.workEmail}" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs" />
+                    <input type="text" value="${esc(state.einvoiceBranchInput || '')}" oninput="state.einvoiceBranchInput=this.value" placeholder="${ord.entityCode === 'CN' ? '开户银行及账号' : esc(ord.workEmail)}" class="w-full h-10 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs" />
                   </div>
                 </div>
                 ${state.einvoiceError ? `<div class="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800 text-red-700 dark:text-red-300 text-xs font-bold">${state.einvoiceError}</div>` : ""}
@@ -1722,7 +1754,7 @@
             <button type="button" onclick="openCountryModal(false)" class="w-8 h-8 rounded-lg bg-slate-800 text-white">✕</button>
           </div>
           <div class="p-4 sm:p-5 space-y-3.5 text-xs">
-            <input id="country-search-inp" type="search" value="${state.countrySearch}" oninput="onCountrySearch(this.value)" placeholder="${C.ctySearchPh}" class="w-full h-10 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
+            <input id="country-search-inp" type="search" value="${esc(state.countrySearch)}" oninput="onCountrySearch(this.value)" placeholder="${C.ctySearchPh}" class="w-full h-10 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950" />
             <div class="flex items-center gap-1.5 flex-wrap">
               ${hubsQuick.map(code => {
                 const c = getCountry(code);
@@ -1903,7 +1935,7 @@
       };
       window.verifyOtpCode = function () {
         const key = state.otpEmail.trim().toLowerCase();
-        if (!key || !key.includes("@") || (state.otpCode || "").trim().length < 4) {
+        if (!key || !key.includes("@") || !/^\d{6}$/.test((state.otpCode || "").trim())) {
           toast(state.lang === "en" ? "Please enter the 6-digit verification code." : "请输入收到的 6 位验证码");
           return;
         }
@@ -1949,8 +1981,12 @@
       window.stepItem = function (uid, d) {
         const idx = state.cart.findIndex(x => x.uid === uid);
         if (idx === -1) return;
-        state.cart[idx].qty += d;
-        if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+        const minQ = Math.max(1, Number(state.cart[idx].minQty) || 1);
+        if (d < 0 && state.cart[idx].qty <= minQ) {
+          state.cart.splice(idx, 1);
+        } else {
+          state.cart[idx].qty = Math.max(minQ, state.cart[idx].qty + d);
+        }
         persistShared();
         renderPage();
       };
@@ -2042,12 +2078,18 @@
           rfqCount: comp.rfqCount,
           items: JSON.parse(JSON.stringify(state.cart))
         };
+        state.cart = [];
+        persistShared();
         state.step = "confirmed";
         window.scrollTo({ top: 0, behavior: "smooth" });
         renderPage();
       };
 
       window.backToEditCheckout = function () {
+        if (state.submittedOrder && Array.isArray(state.submittedOrder.items) && state.cart.length === 0) {
+          state.cart = JSON.parse(JSON.stringify(state.submittedOrder.items));
+          persistShared();
+        }
         state.step = "checkout";
         window.scrollTo({ top: 0, behavior: "smooth" });
         renderPage();
@@ -2070,7 +2112,7 @@
             </div>
             <div style="text-align:right;font-family:monospace;font-size:11px;">
               <div>Reference: <strong>${ref}</strong></div>
-              <div>Client: ${compName}</div>
+              <div>Client: ${esc(compName)}</div>
               <div>Delivery: ${loc(cty.name)} (${cty.id}) · ${state.currency}</div>
             </div>
           </div>
@@ -2086,8 +2128,8 @@
             <tbody>
               ${state.cart.map(i => `
                 <tr style="border-bottom:1px solid #e2e8f0;">
-                  <td style="padding:8px 4px;font-family:monospace;">${i.sku}</td>
-                  <td style="padding:8px 4px;">${loc(i.title)}</td>
+                  <td style="padding:8px 4px;font-family:monospace;">${esc(i.sku)}</td>
+                  <td style="padding:8px 4px;">${esc(loc(i.title))}</td>
                   <td style="padding:8px 4px;text-align:right;font-family:monospace;">${i.qty}</td>
                   <td style="padding:8px 4px;text-align:right;font-family:monospace;font-weight:700;">${i.isRfq ? rfqTextMap[state.lang] : fmtAmount(getCartLineSubtotal(i))}</td>
                 </tr>
@@ -2132,7 +2174,7 @@
         const box = document.getElementById("toast-box");
         const el = document.createElement("div");
         el.className = "px-4 py-2.5 rounded-full bg-slate-950 text-white text-xs font-bold shadow-xl flex items-center gap-2 fade-in";
-        el.innerHTML = `<span class="text-teal-400">✓</span><span>${msg}</span>`;
+        const ic = document.createElement("span"); ic.className = "text-teal-400"; ic.textContent = "✓"; const tx = document.createElement("span"); tx.textContent = String(msg || ""); el.append(ic, tx);
         box.appendChild(el);
         setTimeout(() => el.remove(), 2800);
       }

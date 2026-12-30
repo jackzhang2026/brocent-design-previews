@@ -251,7 +251,7 @@
 
   <!-- 8. DATA MODULES + STOREFRONT ENGINE -->
   <script src="./assets/pricing-marketplace-data.js"></script>
-  <script src="./assets/pricing-finos-expansion.js"></script>
+  <script src="./assets/pricing-catalog-expansion.js"></script>
   <script src="./assets/pricing-mall-v3-catalog.js"></script>
   <script src="./assets/pricing-mall-v4-scale.js"></script>
   <script src="./assets/pricing-pdp-standard.js"></script>
@@ -263,6 +263,31 @@
       const MALL = window.BROCENT_MALL_V3;
       const STD = window.BROCENT_PDP_STANDARD;
       const V8 = window.BROCENT_V8_MERCH;
+      const PRODUCT_SLUG_ALIASES = {
+        "dell-poweredge": "dell-hpe-rack-servers",
+        "cisco": "cisco-catalyst-meraki-switches",
+        "apc-ups": "apc-smart-ups-rack",
+        "avepoint": "avepoint-m365-backup",
+        "dropbox": "dropbox-business-sign",
+        "redhat": "windows-server-sql-rhel",
+        "oem-care-pack": "oem-prosupport-forticare",
+        "commercial-workstations": "dell-hp-workstations",
+        "enterprise-endpoints-workstations": "lenovo-thinkpad-enterprise",
+        "fortinet": "fortinet-fortigate",
+        "bitdefender": "bitdefender-gravityzone",
+        "microsoft-365": "microsoft-365-csp",
+        "ubiquiti-unifi": "ubiquiti-unifi-network",
+        "synology": "synology-enterprise-nas"
+      };
+      function resolveProductAlias(rawId) {
+        const k = String(rawId || "").trim().toLowerCase();
+        return PRODUCT_SLUG_ALIASES[k] || rawId;
+      }
+      function esc(v) {
+        return (window.BROCENT_V7 && window.BROCENT_V7.escHtml)
+          ? window.BROCENT_V7.escHtml(v)
+          : String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
 
       /* --- 4-LOCALE COMMERCIAL STOREFRONT UI COPY --- */
       const I18N = {
@@ -684,11 +709,9 @@
       function getDirectSeatMarket(iso2) {
         return BASE.markets.find(m => m.id === iso2) || null;
       }
-      function roundByCur(val, decimals) {
-        if (decimals > 0) return Math.round(val * 100) / 100;
-        if (val >= 10000) return Math.round(val / 100) * 100;
-        if (val >= 1000) return Math.round(val / 10) * 10;
-        if (val >= 100) return Math.round(val / 5) * 5;
+      function roundByCur(val, decimals, curCode) {
+        if (curCode === "USD" || decimals > 0) return Math.round(val * 100) / 100;
+        if (curCode === "VND" || curCode === "IDR") return Math.round(val / 100) * 100;
         return Math.round(val);
       }
       function fmtAmount(num, curCode) {
@@ -702,13 +725,9 @@
         const s = num.toLocaleString("en-US", { minimumFractionDigits: meta.decimals, maximumFractionDigits: meta.decimals });
         return `${meta.symbol}${s}`;
       }
-      function convertUsdToDisplayNum(usd, exactSmall) {
+      function convertUsdToDisplayNum(usd) {
         const meta = BASE.currencies[state.currency] || BASE.currencies.USD;
-        if (state.currency === "USD") return Math.round(usd * 100) / 100;
-        if (exactSmall && usd * meta.rateToUsd < 100 && meta.decimals === 0) {
-          return Math.round(usd * meta.rateToUsd);
-        }
-        return roundByCur(usd * meta.rateToUsd, meta.decimals);
+        return roundByCur(usd * meta.rateToUsd, meta.decimals, state.currency);
       }
       function fmtSmartDisplay(nativeCur, nativeUnit, unitUsd) {
         if (nativeCur && nativeCur === state.currency && typeof nativeUnit === "number" && BASE.currencies[nativeCur]) {
@@ -745,7 +764,7 @@
           };
         }
 
-        /* 1) Managed IT Seat Engine — Exact PRICING_CARD for 14 markets + Official PRICE_BOARD ratio for remaining 128 countries! */
+        /* 1) Managed IT Regional Seat Pricing */
         if (product.pricingEngine === "market_seat") {
           const directMk = getDirectSeatMarket(cty.id);
           if (directMk) {
@@ -770,7 +789,7 @@
           };
         }
 
-        /* 2) Global 142-Country Engineer Token Card & Dispatch Engine (Exact official PRICE_BOARD rate!) */
+        /* 2) Global 142-Country Engineer Token Card & Dispatch Pricing */
         if (product.pricingEngine === "dispatch_token") {
           const specObj = (product.subSpecs || []).find(s => s.id === subSpecId) || { factor: 1 };
           const postFactor = variant.postpaid ? 1.05 : 1;
@@ -1409,7 +1428,7 @@
             <!-- Brand Filter -->
             <div class="space-y-2 pt-2 border-t border-slate-200 dark:border-slate-800">
               <div class="font-semibold text-slate-700 dark:text-slate-200">${t.facetBrand}</div>
-              <input type="search" value="${state.brandQuery}" oninput="setBrandSearch(this.value)" placeholder="${brandSearchPh}" class="w-full h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs" />
+              <input type="search" value="${esc(state.brandQuery)}" oninput="setBrandSearch(this.value)" placeholder="${brandSearchPh}" class="w-full h-8 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs" />
               <div class="max-h-44 overflow-y-auto space-y-0.5 pr-1">
                 ${filteredBrands.map(b => `
                   <button type="button" onclick="setFacet('brand', '${b.id}')" class="w-full px-2.5 py-1 rounded-lg text-left flex items-center justify-between ${state.brand === b.id ? 'bg-[#0071e3] text-white font-semibold' : 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'}">
@@ -1530,7 +1549,7 @@
                 <span>›</span>
                 <span class="font-semibold text-[#1d1d1f] dark:text-white">${loc(activeCatObj.name)}</span>
                 ${state.brand !== "all" ? `<span>›</span><button type="button" onclick="setFacet('brand', 'all')" class="px-2 py-0.5 rounded-full bg-[#0071e3]/10 text-[#0071e3] dark:text-[#2997ff] font-semibold">${state.brand} ✕</button>` : ""}
-                ${state.search.trim() ? `<span>›</span><span class="px-2 py-0.5 rounded bg-black/[0.06] dark:bg-white/[0.1] font-mono">“${state.search.trim()}”</span>` : ""}
+                ${state.search.trim() ? `<span>›</span><span class="px-2 py-0.5 rounded bg-black/[0.06] dark:bg-white/[0.1] font-mono">“${esc(state.search.trim())}”</span>` : ""}
               </div>
               <button type="button" onclick="toggleMobileFacetDrawer(true)" class="lg:hidden px-3.5 py-1.5 rounded-full bg-white dark:bg-[#161617] border border-black/[0.1] dark:border-white/[0.14] font-semibold text-xs">${mobFilterBtn}</button>
             </div>
@@ -2052,7 +2071,7 @@
           </div>
 
           <div class="p-4 sm:p-5 space-y-4 text-xs">
-            <input id="country-search-inp" type="search" value="${state.countrySearch}" oninput="onCountrySearch(this.value)" placeholder="${searchPh}" class="w-full h-10 px-3.5 rounded-xl border border-black/[0.12] dark:border-white/[0.16] bg-[#f5f5f7] dark:bg-black text-xs sm:text-sm focus:outline-none focus:border-[#0071e3]" />
+            <input id="country-search-inp" type="search" value="${esc(state.countrySearch)}" oninput="onCountrySearch(this.value)" placeholder="${searchPh}" class="w-full h-10 px-3.5 rounded-xl border border-black/[0.12] dark:border-white/[0.16] bg-[#f5f5f7] dark:bg-black text-xs sm:text-sm focus:outline-none focus:border-[#0071e3]" />
 
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="text-[11px] font-medium text-[#86868b] mr-1">${quickLbl}</span>
@@ -2138,7 +2157,7 @@
 
           <div class="p-5 space-y-4 text-xs">
             <p class="text-[#6e6e73] dark:text-[#d2d2d7]">${bomHint}</p>
-            <textarea rows="5" oninput="onBomInput(this.value)" class="w-full p-3 rounded-xl border border-black/[0.12] dark:border-white/[0.16] bg-[#f5f5f7] dark:bg-black font-mono text-xs focus:outline-none focus:border-[#0071e3]">${state.bomText}</textarea>
+            <textarea rows="5" oninput="onBomInput(this.value)" class="w-full p-3 rounded-xl border border-black/[0.12] dark:border-white/[0.16] bg-[#f5f5f7] dark:bg-black font-mono text-xs focus:outline-none focus:border-[#0071e3]">${esc(state.bomText)}</textarea>
 
             <div class="border border-black/[0.08] dark:border-white/[0.1] rounded-xl overflow-hidden max-h-56 overflow-y-auto">
               <table class="w-full text-xs border-collapse">
@@ -2154,8 +2173,8 @@
                   ${rows.map(r => {
                     if (r.notFound) {
                       const customDesc = state.lang === "en"
-                        ? `Custom item "${r.raw}" (quote confirmed by specialist)`
-                        : `定制型号 “${r.raw}”（提交后由顾问确认报价）`;
+                        ? `Custom item "${esc(r.raw)}" (quote confirmed by specialist)`
+                        : `定制型号 “${esc(r.raw)}”（提交后由顾问确认报价）`;
                       return `<tr><td class="py-2 px-3 font-mono text-amber-600">${ui().rfqPriceTxt}</td><td class="py-2 px-3 text-[#6e6e73]">${customDesc}</td><td class="py-2 px-3 text-right font-mono">${r.qty}</td><td class="py-2 px-3 text-right font-mono text-amber-600">${ui().rfqPriceTxt}</td></tr>`;
                     }
                     const ev = evaluateProductVariant(r.p, r.v, r.qty);
@@ -2290,7 +2309,7 @@
 
         const curSel = document.getElementById("top-cur-sel");
         curSel.innerHTML = Object.values(BASE.currencies).map(c =>
-          `<option value="${c.code}" ${c.code === state.currency ? "selected" : ""}>${c.code} ${loc(c.label)}</option>`
+          (() => { const lbl = loc(c.label); const disp = (!lbl || lbl.toUpperCase() === c.code.toUpperCase()) ? `(${c.symbol.trim()})` : lbl; return `<option value="${c.code}" ${c.code === state.currency ? "selected" : ""}>${c.code} ${esc(disp)}</option>`; })()
         ).join("");
         document.getElementById("top-lang-sel").value = state.lang;
 
@@ -2335,8 +2354,8 @@
           <div class="p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.05] space-y-2">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <div class="font-mono text-[10px] text-[#86868b]">${it.sku}</div>
-                <button type="button" onclick="openCartDrawer(false); openPdp('${it.productId || 'managed-it-plan'}')" class="text-left text-xs font-semibold text-[#1d1d1f] dark:text-white hover:text-[#0071e3] leading-snug">${loc(it.title)}</button>
+                <div class="font-mono text-[10px] text-[#86868b]">${esc(it.sku)}</div>
+                <button type="button" onclick="openCartDrawer(false); openPdp('${esc(it.productId || 'managed-it-plan')}')" class="text-left text-xs font-semibold text-[#1d1d1f] dark:text-white hover:text-[#0071e3] leading-snug">${esc(loc(it.title))}</button>
               </div>
               <button type="button" onclick="removeCartUid('${it.uid}')" class="text-[#86868b] hover:text-[#1d1d1f] dark:hover:text-white text-xs px-1">✕</button>
             </div>
@@ -2350,7 +2369,7 @@
                 <div class="font-mono text-xs font-semibold text-[#1d1d1f] dark:text-white tabular-nums">
                   ${it.isRfq ? t.rfqPriceTxt : fmtAmount(getCartLineSubtotal(it))}
                 </div>
-                <div class="text-[10px] text-[#86868b]">${loc(it.unitText)}</div>
+                <div class="text-[10px] text-[#86868b]">${esc(loc(it.unitText))}</div>
               </div>
             </div>
           </div>
@@ -2661,7 +2680,7 @@
             <div style="text-align:right;font-family:monospace;font-size:11px;">
               <div>Delivery Country: ${loc(cty.name)} (${cty.iso3})</div>
               <div>Currency: ${state.currency} (Excl. Tax)</div>
-              ${state.companyName ? `<div>Client: ${state.companyName}</div>` : ""}
+              ${state.companyName ? `<div>Client: ${esc(state.companyName)}</div>` : ""}
             </div>
           </div>
           <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:16px;">
@@ -2676,8 +2695,8 @@
             <tbody>
               ${state.cart.map(i => `
                 <tr style="border-bottom:1px solid #e5e7eb;">
-                  <td style="padding:8px 4px;font-family:monospace;">${i.sku}</td>
-                  <td style="padding:8px 4px;">${loc(i.title)}</td>
+                  <td style="padding:8px 4px;font-family:monospace;">${esc(i.sku)}</td>
+                  <td style="padding:8px 4px;">${esc(loc(i.title))}</td>
                   <td style="padding:8px 4px;text-align:right;font-family:monospace;">${i.qty}</td>
                   <td style="padding:8px 4px;text-align:right;font-family:monospace;font-weight:700;">${i.isRfq ? "Quote on Request" : fmtAmount(getCartLineSubtotal(i))}</td>
                 </tr>
@@ -2718,7 +2737,7 @@
         const box = document.getElementById("toast-box");
         const el = document.createElement("div");
         el.className = "px-4 py-2.5 rounded-full bg-[#1d1d1f] text-white text-xs font-semibold shadow-xl flex items-center gap-2 fade-in";
-        el.innerHTML = `<span class="text-[#2997ff]">✓</span><span>${msg}</span>`;
+        const ic = document.createElement("span"); ic.className = "text-[#2997ff]"; ic.textContent = "✓"; const tx = document.createElement("span"); tx.textContent = String(msg || ""); el.append(ic, tx);
         box.appendChild(el);
         setTimeout(() => el.remove(), 2400);
       }
@@ -2732,7 +2751,7 @@
         if (BASE.currencies[c.currency]) state.currency = c.currency;
         if (["HK", "SG", "CN"].includes(c.id)) state.pdpRegion = c.id;
       }
-      const deepTarget = (qs.get("product") || qs.get("sku") || "").trim();
+      const deepTarget = resolveProductAlias((qs.get("product") || qs.get("sku") || "").trim());
       if (deepTarget) {
         persistSharedStore();
         const directProd = MALL.products.find(p => p.id.toLowerCase() === deepTarget.toLowerCase());

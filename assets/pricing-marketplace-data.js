@@ -5,7 +5,7 @@ window.BROCENT_STORE_DATA = {
     fxDate: "2026-11-06",
     priceBoardUpdated: "2026-11-08",
     m365Updated: "2026-12-07",
-    validUntil: "2026-12-31",
+    validUntil: "2027-06-30",
     promoCodeM365: "YE26-M365AUDIT",
     promoDiscountPct: 15
   },
@@ -14,7 +14,7 @@ window.BROCENT_STORE_DATA = {
     USD: { code: "USD", symbol: "US$", rateToUsd: 1, decimals: 2 },
     HKD: { code: "HKD", symbol: "HK$", rateToUsd: 7.84, decimals: 0 },
     SGD: { code: "SGD", symbol: "S$", rateToUsd: 1.28, decimals: 2 },
-    CNY: { code: "CNY", symbol: "CN¥", rateToUsd: 6.67, decimals: 0 },
+    CNY: { code: "CNY", symbol: "CN¥", rateToUsd: 7.24, decimals: 0 },
     JPY: { code: "JPY", symbol: "¥", rateToUsd: 158, decimals: 0 },
     TWD: { code: "TWD", symbol: "NT$", rateToUsd: 33, decimals: 0 },
     EUR: { code: "EUR", symbol: "€", rateToUsd: 0.90, decimals: 2 }
@@ -605,7 +605,7 @@ window.BROCENT_STORE_DATA = {
       visualType: "brand",
       brandMark: "M365",
       brandColor: "#0078D4",
-      badge: { zh: "微软官方渠道价 · 港/新/中本地开票", "zh-tw": "微軟官方渠道價 · 港/新/中本地開票", en: "Microsoft CSP · Local HK/SG/CN Invoice", ja: "Microsoft CSP・現地通貨請求" },
+      badge: { zh: "微软官方企业目录价 · 港/新/中本地开票", "zh-tw": "微軟官方企業目錄價 · 港/新/中本地開票", en: "Microsoft CSP · Local HK/SG/CN Invoice", ja: "Microsoft CSP・現地通貨請求" },
       title: { zh: "Microsoft 365 商业版 / 企业版全系授权 (含 Copilot)", "zh-tw": "Microsoft 365 商業版 / 企業版全系授權 (含 Copilot)", en: "Microsoft 365 Business, Enterprise & Copilot", ja: "Microsoft 365 Business / Enterprise / Copilot" },
       subtitle: { zh: "涵盖 Business Basic/Standard/Premium、E3/E5、Intune 及 Copilot；支持香港、新加坡及中国大陆合规开票。", "zh-tw": "涵蓋 Business Basic/Standard/Premium、E3/E5、Intune 及 Copilot；支援香港、新加坡及中國內地合規開票。", en: "Business Basic, Standard, Premium, E3/E5, Intune & Copilot sourced and managed on local HK/SG/CN invoices.", ja: "Business Basic/Standard/Premium、E3/E5、Intune、Copilotを現地法人請求で調達・管理。" },
       specs: {

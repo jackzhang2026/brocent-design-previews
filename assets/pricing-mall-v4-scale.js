@@ -472,7 +472,7 @@
       ribbon: { zh: "Teams/Zoom认证", "zh-tw": "Teams/Zoom認證", en: "Teams Certified", ja: "Teams/Zoom認定" },
       ribbonType: "tier",
       billingKind: "hardware",
-      validUntil: "2026-12-31",
+      validUntil: "2027-06-30",
       title: {
         zh: "Yealink 亿联 / Logitech 罗技 4K 智能视频会议室一体机套装",
         "zh-tw": "Yealink 億聯 / Logitech 羅技 4K 智能視像會議室一體機套裝",
@@ -518,7 +518,7 @@
       route: "/pricing/structured-cabling",
       visual: "studio-dock-cables",
       billingKind: "hardware",
-      validUntil: "2026-12-31",
+      validUntil: "2027-06-30",
       title: {
         zh: "企业雷电 4 扩展坞、Jabra 降噪耳机 & 康普六类网线/10G光模块配件",
         "zh-tw": "企業雷電 4 擴展塢、Jabra 降噪耳機 & 康普六類網線/10G光模組配件",
@@ -654,7 +654,7 @@
       route: "/pricing/hardware-storage",
       visual: "studio-ups-rack",
       billingKind: "hardware",
-      validUntil: "2026-12-31",
+      validUntil: "2027-06-30",
       title: {
         zh: "APC Smart-UPS 机架式不间断电源、远程网卡与 42U/24U 标准机柜",
         "zh-tw": "APC Smart-UPS 機架式不斷電系統、遠程網卡與標準機櫃",
@@ -747,7 +747,7 @@
       route: "/pricing/adobe-acrobat",
       visual: "studio-adobe-cad",
       billingKind: "license_annual",
-      validUntil: "2026-12-31",
+      validUntil: "2027-06-30",
       title: {
         zh: "Adobe Acrobat Pro 企业 PDF 编辑签章 & Creative Cloud 团队设计正版",
         "zh-tw": "Adobe Acrobat Pro 企業 PDF 編輯簽章 & Creative Cloud 團隊設計正版",
@@ -790,7 +790,7 @@
       route: "/pricing/identity-access",
       visual: "studio-ssl-iam",
       billingKind: "license_annual",
-      validUntil: "2026-12-31",
+      validUntil: "2027-06-30",
       title: {
         zh: "Okta 企业统一单点登录 (SSO) & 1Password 团队共享特权密码保险库",
         "zh-tw": "Okta 企業統一單點登入 (SSO) & 1Password 團隊共享密碼保險庫",
@@ -831,7 +831,7 @@
       route: "/pricing/digicert",
       visual: "studio-ssl-iam",
       billingKind: "license_annual",
-      validUntil: "2026-12-31",
+      validUntil: "2027-06-30",
       title: {
         zh: "DigiCert 企业级 OV/EV 通配符 SSL 证书 & KnowBe4 员工防钓鱼演练",
         "zh-tw": "DigiCert 企業級 OV/EV 通配符 SSL 證書 & KnowBe4 員工防釣魚演練",
@@ -892,7 +892,7 @@
       variants: [
         { id: "jamf-now", label: { zh: "Jamf Now / Business 轻量苹果设备管控 (每台 Mac/iPad 每年)", "zh-tw": "Jamf Now 輕量蘋果設備管控 (每台/年)", en: "Jamf Now Apple MDM (Per Device/yr)", ja: "Jamf Now Apple MDM (1台/年)" }, sku: "JAMF-NOW-YR", usd: 48.00 },
         { id: "jamf-pro", label: { zh: "Jamf Pro 苹果企业级全功能 MDM (macOS 新版本零日兼容) ★", "zh-tw": "Jamf Pro 蘋果企業級全功能 MDM ★", en: "Jamf Pro Enterprise Apple MDM ★", ja: "Jamf Pro 法人フル機能MDM ★" }, sku: "JAMF-PRO-MAC", usd: 99.00, default: true },
-        { id: "bittitan-mbx", label: { zh: "BitTitan MigrationWiz 邮箱迁移许可 (HK$113/席)", "zh-tw": "BitTitan MigrationWiz 郵箱遷移許可", en: "BitTitan MigrationWiz Mailbox License (One-Time/1Y)", ja: "BitTitan MigrationWiz メールボックス移行" }, sku: "FIN-BT-80", usd: 14.50 },
+        { id: "bittitan-mbx", label: { zh: "BitTitan MigrationWiz 邮箱迁移许可 (HK$113/席)", "zh-tw": "BitTitan MigrationWiz 郵箱遷移許可", en: "BitTitan MigrationWiz Mailbox License (One-Time/1Y)", ja: "BitTitan MigrationWiz メールボックス移行" }, sku: "BCS-BT-80", usd: 14.50 },
         { id: "splashtop-sos", label: { zh: "Splashtop SOS 无人值守与按需远程桌面支持 (每并发技术员/年)", "zh-tw": "Splashtop SOS 企業遠程支援 (每技術員/年)", en: "Splashtop SOS Remote Support (Per Technician/yr)", ja: "Splashtop SOS 遠隔サポート (技術者/年)" }, sku: "SPL-SOS-TECH", usd: 239.00 }
       ],
       highlights: {
@@ -935,9 +935,9 @@
       unitLabel: { zh: "套(8核)/年", "zh-tw": "套(8核)/年", en: "pack/yr", ja: "パック/年" },
       defaultQty: 2,
       variants: [
-        { id: "ws-std-8c", label: { zh: "Windows Server 2025 Standard 标准版 (8核包 · CSP年订阅 · 16核起配) ★", "zh-tw": "Windows Server 2025 Standard (8核包 · 年訂閱) ★", en: "Windows Server 2025 Standard (8-Core CSP Annual) ★", ja: "Windows Server 2025 Standard (8コア年額) ★" }, sku: "FIN-WS25-8C", usd: 198, default: true },
-        { id: "ws-cal", label: { zh: "Windows Server User CAL 用户访问客户端许可 (每用户/年)", "zh-tw": "Windows Server User CAL 存取許可", en: "Windows Server User CAL (CSP Annual)", ja: "Windows Server User CAL (年額)" }, sku: "FIN-WS-UCAL", usd: 22 },
-        { id: "sql-std-2c", label: { zh: "Microsoft SQL Server Standard 数据库标准版 (2核授权包 · 年订阅)", "zh-tw": "SQL Server Standard 數據庫 (2核包 · 年訂閱)", en: "SQL Server Standard (2-Core Pack CSP Annual)", ja: "SQL Server Standard (2コア年額)" }, sku: "FIN-SQL-2C", usd: 1480 },
+        { id: "ws-std-8c", label: { zh: "Windows Server 2025 Standard 标准版 (8核包 · CSP年订阅 · 16核起配) ★", "zh-tw": "Windows Server 2025 Standard (8核包 · 年訂閱) ★", en: "Windows Server 2025 Standard (8-Core CSP Annual) ★", ja: "Windows Server 2025 Standard (8コア年額) ★" }, sku: "BCS-WS25-8C", usd: 198, default: true },
+        { id: "ws-cal", label: { zh: "Windows Server User CAL 用户访问客户端许可 (每用户/年)", "zh-tw": "Windows Server User CAL 存取許可", en: "Windows Server User CAL (CSP Annual)", ja: "Windows Server User CAL (年額)" }, sku: "BCS-WS-UCAL", usd: 22 },
+        { id: "sql-std-2c", label: { zh: "Microsoft SQL Server Standard 数据库标准版 (2核授权包 · 年订阅)", "zh-tw": "SQL Server Standard 數據庫 (2核包 · 年訂閱)", en: "SQL Server Standard (2-Core Pack CSP Annual)", ja: "SQL Server Standard (2コア年額)" }, sku: "BCS-SQL-2C", usd: 1480 },
         { id: "rhel-srv", label: { zh: "Red Hat Enterprise Linux Server (物理或双虚拟节点标准支持 · 每年)", "zh-tw": "Red Hat Enterprise Linux Server (每年)", en: "Red Hat Enterprise Linux Server Standard (1Y)", ja: "Red Hat Enterprise Linux Server (1年保守込)" }, sku: "RHEL-STD-1Y", usd: 849 }
       ],
       addon: {

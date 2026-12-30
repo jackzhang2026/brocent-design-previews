@@ -67,7 +67,7 @@
           code: "SUB-06",
           title: { zh: "100% 客户自有租户主权", "zh-tw": "100% 客戶自有租戶主權", en: "100% Client Tenant Sovereignty", ja: "100% お客様自身のテナント所有権" },
           desc: {
-            zh: "所有云端许可证均直接下发至贵司名下独立官方租户（贵司保留最高 Global Admin 所有权）；支持其他代理商存量租户通过官方合作伙伴关联链接零停机转入博迅统一开票与运维。",
+            zh: "所有云端许可证均直接下发至贵司名下独立官方租户（贵司保留最高 Global Admin 所有权）；支持既有存量租户通过官方合作伙伴关联链接零停机平滑转入博迅统一开票与运维。",
             "zh-tw": "授權直接下發至貴司名下獨立官方租戶（貴司保留最高管理權），支援存量租戶零停機平滑轉入。",
             en: "Licenses bind directly to your corporate tenant where you retain full Global Admin ownership; existing tenants transfer with zero downtime.",
             ja: "すべてのライセンスは貴社名義の公式テナントに直接紐付き、最高管理者権限は貴社が保持します。他社からの無停止商流移管にも対応。"
@@ -350,11 +350,11 @@
         ["适用许可证版本", "兼容 Business Basic / Standard / Premium 及 Enterprise E3 / E5 混合租户"],
         ["标准交付周期", "授权开通后 5–7 个工作日完成取证、分析与管理层解读汇报"],
         ["报告语言与格式", "中英双语（支持繁/日定制）：高管摘要 PDF + 85项逐条配置证据 Excel 矩阵"],
-        ["限时优惠规则", "年终促销码 YE26-M365AUDIT 已自动扣减 15%（有效期至 2026-12-31）"],
+        ["限时优惠规则", "年终促销码 YE26-M365AUDIT 已自动扣减 15%（有效期至 2027-06-30）"],
         ["整改后免费复测", "客户或博迅完成 P1/P2 高危项修复后，30 天内免费执行 1 次复测并更新达标分数"]
       ],
       ruleOverrides: [
-        { code: "AUD-优惠", title: "年终 85 折自动锁价（YE26-M365AUDIT）", desc: "当前商城展示价格已自动扣减 15% 优惠（如 11–25 用户档由原价 US$990 直降至 US$841.50），生成正式报价单后价格锁定至 2026-12-31。" },
+        { code: "AUD-优惠", title: "年终 85 折自动锁价（YE26-M365AUDIT）", desc: "当前商城展示价格已自动扣减 15% 优惠（如 11–25 用户档由原价 US$990 直降至 US$841.50），生成正式报价单后价格锁定至 2027-06-30。" },
         { code: "AUD-超限", title: "150 用户以上或跨多租户集团计费规则", desc: "单租户超过 150 名活跃授权用户、或集团拥有多个独立 M365 Tenant 需合并审计时，按多租户合并工程量阶梯核定，绝不按人头线性暴涨。" }
       ],
       deliverables: [
@@ -495,7 +495,7 @@
       archetype: "cloud_subscription",
       overview: [
         "Microsoft 365 是全球企业协同办公与零信任身份管理的数字底座。然而企业直接用信用卡在官网零散绑卡购买常遇到三大痛点：缺乏香港/新加坡本地商业账单或中国大陆 6% 增值税专用发票、员工离职与跨区主体许可证混乱、以及缺乏双语 CSP 工程师协助排查邮件退信与租户安全策略。",
-        "博迅作为微软授权云解决方案提供商（CSP），提供中国香港（HKD）、新加坡（SGD）及中国大陆（CNY 含 6% 专票，世纪互联或全球版合规路由）三大结算区公开目录价：不仅与官方透明对标、支持对公月结/年结开票，更支持将分散在信用卡或其他代理商的现有租户零停机平滑纳管。"
+        "博迅作为微软授权云解决方案提供商（CSP），提供中国香港（HKD）、新加坡（SGD）及中国大陆（CNY 含 6% 专票，世纪互联或全球版合规路由）三大结算区公开目录价：不仅与官方透明对标、支持对公月结/年结开票，更支持将分散在信用卡或不同采购渠道的现有租户零停机平滑纳管。"
       ],
       capabilities: [
         { title: "港 / 新 / 中三地主体合规分账与 6% 专票", desc: "支持集团按员工所属劳动合同主体分别开具香港 HKD Invoice、新加坡 SGD Tax Invoice 或中国大陆 6% 增值税专用发票。" },
@@ -715,7 +715,7 @@
       scenarios: [
         { tag: "标准部门采购 · 5–30席", title: "业务、法务、设计或财务团队正版化合规采购", rec: "按实际使用人数精准购买商业席位，集中挂在公司企业控制台名下，随时按需调配。" },
         { tag: "全员办公底座 · 30–300席", title: "跨国协同文档、视频会议与企业知识库 AI 提效", rec: "采用基础版+高阶版混合配比策略，核心管理与外勤团队叠加电子签章或 AI 助手扩展包。" },
-        { tag: "存量续费降本 · 代理商整合", title: "目前分散在多张信用卡或不同国家零散续费的集团客户", rec: "由博迅协助将各分子公司零散订阅合并至统一企业 VIP / CSP 阶梯合同，统一到期日并降低综合单价。" }
+        { tag: "存量续费降本 · 集团统一集采", title: "目前分散在多张信用卡或不同国家零散续费的集团客户", rec: "由博迅协助将各分子公司零散订阅合并至统一企业 VIP / CSP 阶梯合同，统一到期日并降低综合单价。" }
       ],
       deliverables: [
         "官方企业管理控制台（Admin Console）正式商业授权席位注入通知单",
@@ -1018,8 +1018,9 @@
     }
 
     
-    const canonicalSlug = `/pricing/products/${product.id}`;
-    const canonicalSkuUrl = `https://www.brocent.com/pricing/products/${product.id}?sku=${encodeURIComponent(v.sku)}`;
+    const realRoute = (product.route && product.route.startsWith("/pricing")) ? product.route : "/pricing";
+    const canonicalSlug = realRoute;
+    const canonicalSkuUrl = `https://www.brocent.com${realRoute}?sku=${encodeURIComponent(v.sku)}`;
 
     return {
       archetype: arch,

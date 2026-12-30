@@ -1,6 +1,6 @@
 /**
  * Brocent Global Storefront V7 — Persistence, Cross-Device Shareable Cart Link,
- * Form Draft Auto-Save, 90-Day Recently Viewed Footprint & Precision 1.5px SVG Icons.
+ * Form Draft Auto-Save, 90-Day Recently Viewed Footprint, XSS Sanitization & 1.5px SVG Icons.
  */
 (function () {
   var RECENT_KEY = "brocent_mall_v7_recent";
@@ -8,6 +8,16 @@
   var SHARED_CART_KEY = "brocent_mall_v5_shared_state";
   var RECENT_TTL_MS = 90 * 24 * 3600 * 1000;
   var MAX_RECENT = 12;
+  var MAX_SHARED_ITEMS = 50;
+
+  function escHtml(val) {
+    return String(val == null ? "" : val)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
 
   /* 1.5px Stroke Architectural Monochrome SVG Icons (Apple SF / Dell DDS style) */
   var ICONS = {
@@ -37,7 +47,9 @@
 
   function fromBase64Url(token) {
     try {
-      var b64 = String(token || "").replace(/-/g, "+").replace(/_/g, "/");
+      var raw = String(token || "");
+      if (!raw || raw.length > 24000) return null;
+      var b64 = raw.replace(/-/g, "+").replace(/_/g, "/");
       while (b64.length % 4) b64 += "=";
       var bin = atob(b64);
       var bytes = new Uint8Array(bin.length);
@@ -57,7 +69,7 @@
       if (!Array.isArray(arr)) return [];
       var now = Date.now();
       return arr.filter(function (x) {
-        return x && x.id && (!x.ts || now - x.ts < RECENT_TTL_MS);
+        return x && typeof x.id === "string" && x.id.length > 0 && (!x.ts || now - x.ts < RECENT_TTL_MS);
       });
     } catch (e) {
       return [];
@@ -71,12 +83,12 @@
         return x.id !== item.id;
       });
       list.unshift({
-        id: item.id,
-        sku: item.sku || "",
-        brand: item.brand || "Brocent",
+        id: String(item.id).slice(0, 80),
+        sku: String(item.sku || "").slice(0, 80),
+        brand: String(item.brand || "Brocent").slice(0, 60),
         title: item.title || {},
         unitLabel: item.unitLabel || {},
-        priceDisplay: item.priceDisplay || "",
+        priceDisplay: String(item.priceDisplay || "").slice(0, 60),
         ts: Date.now()
       });
       localStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, MAX_RECENT)));
@@ -112,19 +124,26 @@
       return typeof v === "string" ? v : (v ? (v[lang] || v.zh || v.en || "") : "");
     };
 
+    var mall = window.BROCENT_MALL_V3;
+
     var cards = items.map(function (it) {
+      var prodRef = (mall && Array.isArray(mall.products))
+        ? mall.products.find(function (p) { return p.id === it.id; })
+        : null;
+      var titleObj = prodRef ? prodRef.title : it.title;
+      var brandTxt = prodRef ? prodRef.brand : it.brand;
       var href = pdpBase + "?id=" + encodeURIComponent(it.id) + "&country=" + encodeURIComponent(countryId) + (lang !== "zh" ? "&lang=" + encodeURIComponent(lang) : "");
       return (
-        '<a href="' + href + '" class="ads-card ads-card-interactive p-3.5 flex flex-col justify-between gap-2 min-w-[205px] max-w-[240px] shrink-0">' +
+        '<a href="' + escHtml(href) + '" class="ads-card ads-card-interactive p-3.5 flex flex-col justify-between gap-2 min-w-[205px] max-w-[240px] shrink-0">' +
           '<div class="space-y-1">' +
             '<div class="flex items-center justify-between gap-2 text-[11px] text-[#6e6e73] dark:text-[#a1a1a6]">' +
-              '<span class="font-semibold truncate">' + it.brand + '</span>' +
-              (it.sku ? '<span class="font-mono text-[10px] truncate">' + it.sku + '</span>' : '') +
+              '<span class="font-semibold truncate">' + escHtml(brandTxt) + '</span>' +
+              (it.sku ? '<span class="font-mono text-[10px] truncate">' + escHtml(it.sku) + '</span>' : '') +
             '</div>' +
-            '<div class="text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] line-clamp-2 leading-snug">' + locText(it.title) + '</div>' +
+            '<div class="text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] line-clamp-2 leading-snug">' + escHtml(locText(titleObj)) + '</div>' +
           '</div>' +
           '<div class="pt-2 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between text-xs">' +
-            '<span class="font-semibold tabular-nums text-[#1d1d1f] dark:text-white">' + (it.priceDisplay || "") + '</span>' +
+            '<span class="font-semibold tabular-nums text-[#1d1d1f] dark:text-white">' + escHtml(it.priceDisplay || "") + '</span>' +
             '<span class="text-[#0071e3] dark:text-[#2997ff] font-medium">›</span>' +
           '</div>' +
         '</a>'
@@ -136,9 +155,9 @@
         '<div class="flex items-center justify-between gap-2">' +
           '<div class="flex items-center gap-2">' +
             '<span class="text-[#6e6e73] dark:text-[#a1a1a6]">' + ICONS.clock + '</span>' +
-            '<h2 class="text-sm sm:text-base font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">' + labels.h + '</h2>' +
+            '<h2 class="text-sm sm:text-base font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">' + escHtml(labels.h) + '</h2>' +
           '</div>' +
-          '<button type="button" onclick="window.BROCENT_V7.clearAndRefreshRecent()" class="text-xs text-[#6e6e73] hover:text-[#1d1d1f] dark:hover:text-white transition">' + labels.clear + '</button>' +
+          '<button type="button" onclick="window.BROCENT_V7.clearAndRefreshRecent()" class="text-xs text-[#6e6e73] hover:text-[#1d1d1f] dark:hover:text-white transition">' + escHtml(labels.clear) + '</button>' +
         '</div>' +
         '<div class="flex items-stretch gap-3 overflow-x-auto no-scrollbar pb-1">' + cards + '</div>' +
       '</section>'
@@ -166,7 +185,7 @@
     }
   }
 
-  /* --- 3. CROSS-DEVICE & BOSS/CFO-APPROVAL SHAREABLE CART LINK (?cart=...) --- */
+  /* --- 3. CROSS-DEVICE & FINANCE-APPROVAL SHAREABLE CART LINK (?cart=...) --- */
   function buildShareableCheckoutUrl(stateObj, targetCheckoutUrl) {
     var s = stateObj || {};
     var cart = Array.isArray(s.cart) ? s.cart : [];
@@ -177,26 +196,52 @@
       cur: s.currency || "HKD",
       pref: s.contractPreference || "local_tax_invoice",
       l: s.lang || "zh",
-      i: cart.slice(0, 30).map(function (it) {
+      i: cart.slice(0, 35).map(function (it) {
         return {
-          p: it.productId || "",
-          s: it.sku || "",
-          q: Number(it.qty) || 1,
+          p: String(it.productId || "").slice(0, 64),
+          s: String(it.sku || "").slice(0, 64),
+          q: Math.max(1, Math.min(99999, Math.floor(Number(it.qty) || 1))),
           u: Math.round((Number(it.unitUsd) || 0) * 100) / 100,
-          nc: it.nativeCur || "USD",
+          nc: String(it.nativeCur || "USD").slice(0, 8),
           nu: Math.round((Number(it.nativeUnit) || 0) * 100) / 100,
           r: it.recurring ? 1 : 0,
           h: it.isHardware ? 1 : 0,
           rfq: it.isRfq ? 1 : 0,
-          t: typeof it.title === "string" ? it.title : (it.title ? (it.title.zh || it.title.en || it.sku) : it.sku),
-          te: typeof it.title === "object" && it.title ? (it.title.en || it.title.zh || it.sku) : "",
-          ut: typeof it.unitText === "string" ? it.unitText : (it.unitText ? (it.unitText.zh || it.unitText.en || "unit") : "unit")
+          pl: it.paymentPlanId ? String(it.paymentPlanId).slice(0, 32) : undefined,
+          t: String(typeof it.title === "string" ? it.title : (it.title ? (it.title.zh || it.title.en || it.sku) : it.sku)).slice(0, 120),
+          te: String(typeof it.title === "object" && it.title ? (it.title.en || it.title.zh || it.sku) : "").slice(0, 120),
+          ut: String(typeof it.unitText === "string" ? it.unitText : (it.unitText ? (it.unitText.zh || it.unitText.en || "unit") : "unit")).slice(0, 32)
         };
       })
     };
     var token = toBase64Url(compact);
     var base = targetCheckoutUrl || new URL("./pricing-checkout.html", window.location.href).href.split("?")[0];
     return base + "?cart=" + token;
+  }
+
+  function cleanPlainText(s, maxLen) {
+    return String(s == null ? "" : s).replace(/[<>]/g, "").trim().slice(0, maxLen || 120);
+  }
+
+  function findAuthoritativeVariant(skuRaw, prodIdRaw) {
+    var mall = window.BROCENT_MALL_V3;
+    if (!mall || !Array.isArray(mall.products)) return null;
+    var skuNeedle = String(skuRaw || "").trim().toLowerCase();
+    var pidNeedle = String(prodIdRaw || "").trim().toLowerCase();
+    for (var i = 0; i < mall.products.length; i++) {
+      var p = mall.products[i];
+      if (!Array.isArray(p.variants)) continue;
+      for (var j = 0; j < p.variants.length; j++) {
+        var v = p.variants[j];
+        if (skuNeedle && String(v.sku || "").toLowerCase() === skuNeedle) {
+          return { p: p, v: v };
+        }
+      }
+      if (!skuNeedle && pidNeedle && String(p.id || "").toLowerCase() === pidNeedle) {
+        return { p: p, v: p.variants[0] };
+      }
+    }
+    return null;
   }
 
   function hydrateSharedStateFromUrl() {
@@ -207,31 +252,122 @@
       var data = fromBase64Url(token);
       if (!data || !Array.isArray(data.i) || !data.i.length) return null;
 
-      var hydratedCart = data.i.map(function (x, idx) {
-        return {
-          uid: "shared-" + idx + "-" + (x.s || "item"),
-          productId: x.p || "shared-item",
-          sku: x.s || "BCS-ITEM",
-          qty: Math.max(1, Number(x.q) || 1),
-          unitUsd: Number(x.u) || 0,
-          nativeCur: x.nc || "USD",
-          nativeUnit: Number(x.nu) || 0,
-          recurring: Boolean(x.r),
-          isHardware: Boolean(x.h),
-          isRfq: Boolean(x.rfq),
-          title: { zh: x.t, "zh-tw": x.t, en: x.te || x.t, ja: x.te || x.t },
-          unitText: { zh: x.ut || "项", "zh-tw": x.ut || "項", en: x.ut || "unit", ja: x.ut || "式" }
-        };
-      });
+      var hydratedCart = [];
+      var list = data.i.slice(0, MAX_SHARED_ITEMS);
+      for (var idx = 0; idx < list.length; idx++) {
+        var x = list[idx] || {};
+        var cleanSku = cleanPlainText(x.s, 64) || "BCS-ITEM";
+        var cleanPid = cleanPlainText(x.p, 64) || "shared-item";
+        var auth = findAuthoritativeVariant(cleanSku, cleanPid);
+
+        if (auth && auth.p.listingStatus === "off_shelf") {
+          continue;
+        }
+
+        var minQ = (auth && auth.v && Array.isArray(auth.v.tiers) && auth.v.tiers.length)
+          ? auth.v.tiers[0].min
+          : 1;
+        var qty = Math.max(minQ, Math.min(99999, Math.floor(Number(x.q) || minQ)));
+
+        var isRfq = true;
+        var unitUsd = 0;
+        var nativeCur = "USD";
+        var nativeUnit = 0;
+        var recurring = Boolean(x.r);
+        var isHardware = Boolean(x.h);
+        var safeTitleZh = cleanPlainText(x.t, 120) || cleanSku;
+        var safeTitleEn = cleanPlainText(x.te || x.t, 120) || cleanSku;
+        var safeUnit = cleanPlainText(x.ut, 32) || "unit";
+
+        if (auth) {
+          var p = auth.p;
+          var v = auth.v;
+          isHardware = Boolean(p.delivery === "channel" || p.billingKind === "hardware" || p.billingKind === "hardware_rfq");
+          isRfq = Boolean(p.rfqMode || v.rfq);
+          safeTitleZh = (p.title && p.title.zh ? p.title.zh : safeTitleZh) + (v.label && v.label.zh ? " — " + v.label.zh : "");
+          safeTitleEn = (p.title && p.title.en ? p.title.en : safeTitleEn) + (v.label && v.label.en ? " — " + v.label.en : "");
+          if (!isRfq) {
+            if (Array.isArray(v.tiers) && v.tiers.length) {
+              var activeT = v.tiers[0];
+              for (var ti = 0; ti < v.tiers.length; ti++) {
+                if (qty >= v.tiers[ti].min) activeT = v.tiers[ti];
+              }
+              var isAnnualLic = p.billingKind === "license_annual";
+              recurring = p.billingKind === "subscription" || isAnnualLic;
+              var mFactor = isAnnualLic ? (1 / 12) : 1;
+              unitUsd = activeT.usd * mFactor;
+              nativeCur = "USD";
+              nativeUnit = unitUsd;
+            } else if (Array.isArray(v.tiersHkd) && v.tiersHkd.length) {
+              var activeH = v.tiersHkd[0];
+              for (var hi = 0; hi < v.tiersHkd.length; hi++) {
+                if (qty >= v.tiersHkd[hi].min) activeH = v.tiersHkd[hi];
+              }
+              recurring = true;
+              nativeCur = "HKD";
+              nativeUnit = activeH.hkd / 12;
+              unitUsd = nativeUnit / 7.84;
+            } else if (p.nativeCurrency === "HKD" && typeof v.hkd === "number") {
+              var isAnnHkd = p.billingKind === "license_annual";
+              recurring = true;
+              nativeCur = "HKD";
+              nativeUnit = isAnnHkd ? (v.hkd / 12) : v.hkd;
+              unitUsd = nativeUnit / 7.84;
+            } else if (typeof v.usd === "number" && v.usd > 0) {
+              var isAnnUsd = p.billingKind === "license_annual";
+              recurring = p.billingKind === "subscription" || p.billingKind === "license_monthly" || isAnnUsd;
+              unitUsd = isAnnUsd ? (v.usd / 12) : v.usd;
+              nativeCur = "USD";
+              nativeUnit = unitUsd;
+            } else if (Number(x.u) > 0 && (p.pricingEngine === "market_seat" || p.pricingEngine === "dispatch_token" || p.pricingEngine === "regional_hk_sg_cn")) {
+              isRfq = false;
+              unitUsd = Math.max(0.01, Math.min(250000, Number(x.u) || 0));
+              nativeCur = cleanPlainText(x.nc, 6) || "USD";
+              nativeUnit = Math.max(0.01, Math.min(250000000, Number(x.nu) || unitUsd));
+            }
+          }
+        }
+
+        hydratedCart.push({
+          uid: "shared-" + idx + "-" + cleanSku.replace(/[^A-Za-z0-9_-]/g, ""),
+          productId: auth ? auth.p.id : cleanPid.replace(/[^A-Za-z0-9_-]/g, ""),
+          sku: auth && auth.v ? auth.v.sku : cleanSku,
+          qty: qty,
+          minQty: minQ,
+          unitUsd: isRfq ? 0 : unitUsd,
+          nativeCur: isRfq ? "USD" : nativeCur,
+          nativeUnit: isRfq ? 0 : nativeUnit,
+          recurring: recurring,
+          isHardware: isHardware,
+          isRfq: isRfq,
+          paymentPlanId: cleanPlainText(x.pl, 32) || undefined,
+          title: {
+            zh: safeTitleZh,
+            "zh-tw": auth && auth.p.title && auth.p.title["zh-tw"] ? auth.p.title["zh-tw"] : safeTitleZh,
+            en: safeTitleEn,
+            ja: auth && auth.p.title && auth.p.title.ja ? auth.p.title.ja : safeTitleEn
+          },
+          unitText: { zh: safeUnit, "zh-tw": safeUnit, en: safeUnit, ja: safeUnit }
+        });
+      }
+
+      if (!hydratedCart.length) return null;
+
+      var allowedLangs = { zh: 1, "zh-tw": 1, en: 1, ja: 1 };
+      var safeCountry = cleanPlainText(data.c, 3).toUpperCase().replace(/[^A-Z]/g, "") || "HK";
+      var safeBuyer = cleanPlainText(data.b || data.c, 3).toUpperCase().replace(/[^A-Z]/g, "") || safeCountry;
+      var safeCur = cleanPlainText(data.cur, 4).toUpperCase().replace(/[^A-Z]/g, "") || "HKD";
+      var safePref = data.pref === "offshore_hub" ? "offshore_hub" : "local_tax_invoice";
+      var safeLang = allowedLangs[data.l] ? data.l : "zh";
 
       var existingRaw = localStorage.getItem(SHARED_CART_KEY);
       var existing = existingRaw ? JSON.parse(existingRaw) : {};
       var merged = Object.assign({}, existing, {
-        countryId: data.c || existing.countryId || "HK",
-        buyerCountryId: data.b || data.c || "HK",
-        currency: data.cur || existing.currency || "HKD",
-        contractPreference: data.pref || "local_tax_invoice",
-        lang: data.l || existing.lang || "zh",
+        countryId: safeCountry,
+        buyerCountryId: safeBuyer,
+        currency: safeCur,
+        contractPreference: safePref,
+        lang: safeLang,
         cart: hydratedCart
       });
       localStorage.setItem(SHARED_CART_KEY, JSON.stringify(merged));
@@ -247,20 +383,21 @@
       navigator.clipboard.writeText(url).then(function () {
         if (onCopied) onCopied(url);
       }).catch(function () {
-        window.prompt("Copy shareable procurement bag link:", url);
+        window.prompt("Copy shareable cart link:", url);
       });
     } else {
-      window.prompt("Copy shareable procurement bag link:", url);
+      window.prompt("Copy shareable cart link:", url);
     }
     return url;
   }
 
-  // Hydrate immediately before page scripts read `brocent_mall_v5_shared_state`!
   var hydratedOnBoot = hydrateSharedStateFromUrl();
 
   window.BROCENT_V7 = {
     ICONS: ICONS,
+    escHtml: escHtml,
     hydratedOnBoot: hydratedOnBoot,
+    hydrateSharedStateFromUrl: hydrateSharedStateFromUrl,
     getRecentlyViewed: getRecentlyViewed,
     recordProductView: recordProductView,
     clearRecentlyViewed: clearRecentlyViewed,

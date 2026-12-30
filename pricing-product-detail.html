@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>商品详情 — 博迅企业商城 Brocent Store</title>
   <meta id="meta-desc" name="description" content="博迅（Brocent）企业商城商品详情：提供产品介绍、技术规格参数表、订阅与保修条款、交付清单及阶梯报价。" />
-  <link id="canonical-link" rel="canonical" href="https://www.brocent.com/pricing/products/bitdefender-gravityzone" />
+  <link id="canonical-link" rel="canonical" href="https://www.brocent.com/pricing/fortinet" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1426'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Inter,sans-serif' font-weight='800' font-size='18' fill='%23ffffff'%3EB%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -224,7 +224,7 @@
 
   <!-- SHARED DATA & STANDARD PDP MODULES -->
   <script src="./assets/pricing-marketplace-data.js"></script>
-  <script src="./assets/pricing-finos-expansion.js"></script>
+  <script src="./assets/pricing-catalog-expansion.js"></script>
   <script src="./assets/pricing-mall-v3-catalog.js"></script>
   <script src="./assets/pricing-mall-v4-scale.js"></script>
   <script src="./assets/pricing-pdp-standard.js"></script>
@@ -236,6 +236,31 @@
       const MALL = window.BROCENT_MALL_V3;
       const STD = window.BROCENT_PDP_STANDARD;
       const V8 = window.BROCENT_V8_MERCH;
+      const PRODUCT_SLUG_ALIASES = {
+        "dell-poweredge": "dell-hpe-rack-servers",
+        "cisco": "cisco-catalyst-meraki-switches",
+        "apc-ups": "apc-smart-ups-rack",
+        "avepoint": "avepoint-m365-backup",
+        "dropbox": "dropbox-business-sign",
+        "redhat": "windows-server-sql-rhel",
+        "oem-care-pack": "oem-prosupport-forticare",
+        "commercial-workstations": "dell-hp-workstations",
+        "enterprise-endpoints-workstations": "lenovo-thinkpad-enterprise",
+        "fortinet": "fortinet-fortigate",
+        "bitdefender": "bitdefender-gravityzone",
+        "microsoft-365": "microsoft-365-csp",
+        "ubiquiti-unifi": "ubiquiti-unifi-network",
+        "synology": "synology-enterprise-nas"
+      };
+      function resolveProductAlias(rawId) {
+        const k = String(rawId || "").trim().toLowerCase();
+        return PRODUCT_SLUG_ALIASES[k] || rawId;
+      }
+      function esc(v) {
+        return (window.BROCENT_V7 && window.BROCENT_V7.escHtml)
+          ? window.BROCENT_V7.escHtml(v)
+          : String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
 
       const hydratedUrl = (window.BROCENT_V7 && window.BROCENT_V7.hydrateSharedStateFromUrl)
         ? window.BROCENT_V7.hydrateSharedStateFromUrl()
@@ -274,7 +299,7 @@
         term: "annual",
         subSpec: "EUC",
         qty: 25,
-        addon: true,
+        addon: false,
         galleryIdx: 0,
         cartOpen: false,
         companyName: saved.companyName || "",
@@ -315,11 +340,9 @@
       function getDirectSeatMarket(iso2) {
         return BASE.markets.find(m => m.id === iso2) || null;
       }
-      function roundByCur(val, decimals) {
-        if (decimals > 0) return Math.round(val * 100) / 100;
-        if (val >= 10000) return Math.round(val / 100) * 100;
-        if (val >= 1000) return Math.round(val / 10) * 10;
-        if (val >= 100) return Math.round(val / 5) * 5;
+      function roundByCur(val, decimals, curCode) {
+        if (curCode === "USD" || decimals > 0) return Math.round(val * 100) / 100;
+        if (curCode === "VND" || curCode === "IDR") return Math.round(val / 100) * 100;
         return Math.round(val);
       }
       function fmtAmount(num, curCode) {
@@ -333,13 +356,9 @@
         const s = num.toLocaleString("en-US", { minimumFractionDigits: meta.decimals, maximumFractionDigits: meta.decimals });
         return `${meta.symbol}${s}`;
       }
-      function convertUsdToDisplayNum(usd, exactSmall) {
+      function convertUsdToDisplayNum(usd) {
         const meta = BASE.currencies[state.currency] || BASE.currencies.USD;
-        if (state.currency === "USD") return Math.round(usd * 100) / 100;
-        if (exactSmall && usd * meta.rateToUsd < 100 && meta.decimals === 0) {
-          return Math.round(usd * meta.rateToUsd);
-        }
-        return roundByCur(usd * meta.rateToUsd, meta.decimals);
+        return roundByCur(usd * meta.rateToUsd, meta.decimals, state.currency);
       }
       function fmtSmartDisplay(nativeCur, nativeUnit, unitUsd) {
         if (nativeCur && nativeCur === state.currency && typeof nativeUnit === "number" && BASE.currencies[nativeCur]) {
@@ -484,7 +503,7 @@
       function syncUrlAndSeoMeta(prod, variant, dossier, ev) {
         const cty = getCountry();
         const st = V8 ? V8.getListingStatus(prod, variant) : { schemaOrg: "https://schema.org/InStock" };
-        const valMeta = V8 ? V8.getPriceValidityMeta(prod, variant, state.lang) : { validUntil: "2026-12-31" };
+        const valMeta = V8 ? V8.getPriceValidityMeta(prod, variant, state.lang) : { validUntil: "2027-06-30" };
         const gal = V8 ? V8.getGalleryDefinition(prod, state.lang) : { slides: [] };
 
         const url = new URL(window.location.href);
@@ -529,7 +548,7 @@
             "url": dossier.canonicalSkuUrl,
             "priceCurrency": ev.nativeCur,
             "price": Number((ev.nativeUnit || ev.unitUsd).toFixed(2)),
-            "priceValidUntil": /^\d{4}-\d{2}-\d{2}$/.test(valMeta.validUntil) ? valMeta.validUntil : "2026-12-31",
+            "priceValidUntil": /^\d{4}-\d{2}-\d{2}$/.test(valMeta.validUntil) ? valMeta.validUntil : "2027-06-30",
             "availability": st.schemaOrg,
             "areaServed": cty.iso3,
             "seller": { "@type": "Organization", "name": "Brocent (博迅)" }
@@ -664,7 +683,7 @@
         const curOrder = ["HKD", "SGD", "CNY", "USD", "EUR", "GBP", "JPY", "TWD", "MYR", "THB", "VND", "IDR", "INR", "KRW", "AUD", "AED", "MOP", "BRL", "MXN"];
         document.getElementById("top-cur-sel").innerHTML = curOrder.filter(k => BASE.currencies[k]).map(k => {
           const m = BASE.currencies[k];
-          return `<option value="${k}" ${state.currency === k ? "selected" : ""}>${k} ${loc(m.label)}</option>`;
+          const lbl = loc(m.label); const disp = (!lbl || lbl.toUpperCase() === k.toUpperCase()) ? `(${m.symbol.trim()})` : lbl; return `<option value="${k}" ${state.currency === k ? "selected" : ""}>${k} ${esc(disp)}</option>`;
         }).join("");
 
         document.getElementById("hdr-cart-badge").textContent = String(state.cart.length);
@@ -1212,7 +1231,7 @@
                       ${V8.renderPdpGallerySlideHtml(p, safeGalIdx, cty, state.lang)}
                     </div>
 
-                    <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-black/70 text-white backdrop-blur-md text-[10px] font-medium pointer-events-none">
+                    <div class="absolute top-3 left-3 z-10 max-w-[calc(100%-6.75rem)] truncate px-2.5 py-1 rounded-full bg-black/70 text-white backdrop-blur-md text-[10px] font-medium pointer-events-none">
                       ${gal.slides.length > 1 ? `${safeGalIdx + 1} / ${gal.slides.length} · ${curSlide.tag}` : curSlide.tag}
                     </div>
 
@@ -1249,7 +1268,7 @@
                   <div class="p-4 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.08] space-y-2.5 text-xs">
                     <div class="flex items-center justify-between gap-2 border-b border-black/[0.06] dark:border-white/[0.08] pb-2.5">
                       <div class="flex items-center gap-2.5 min-w-0">
-                        <img src="${gal.brandMeta.logo}" alt="${p.brand}" class="h-5 w-auto max-w-[90px] object-contain" />
+                        <span class="inline-flex items-center justify-center rounded-md bg-white dark:bg-white/95 px-2 py-0.5 border border-black/[0.06] shrink-0"><img src="${gal.brandMeta.logo}" alt="${esc(p.brand)}" class="h-4 w-auto max-w-[82px] object-contain" /></span>
                         <span class="text-[11px] font-semibold text-[#1d1d1f] dark:text-white truncate">${gal.brandMeta.partnerTier}</span>
                       </div>
                       <span class="font-mono text-[11px] text-[#0071e3] dark:text-[#2997ff] shrink-0">${C.partNo}: ${fullMpnCode}</span>
@@ -1780,7 +1799,7 @@
                   <div class="text-[11px] text-teal-700 dark:text-teal-400 font-bold">${C.g03Eye}</div>
                   <div class="text-sm font-extrabold text-slate-900 dark:text-white">${C.g03Title(cty.usdHr)}</div>
                   <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                    ${C.g03Desc(loc(cty.name), cty.s6)}
+                    ${C.g03Desc(loc(cty.name), (cty.s6 !== null && typeof cty.s6 === 'number') ? Math.round(cty.usdHr * (1 + cty.s6) * 100) / 100 : null)}
                   </p>
                 </div>
               </div>
@@ -1850,8 +1869,8 @@
             <div class="p-3.5 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.05] space-y-2">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0">
-                  <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white leading-snug">${loc(it.title)}</div>
-                  <div class="font-mono text-[10px] text-[#86868b] mt-0.5">${it.sku}</div>
+                  <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white leading-snug">${esc(loc(it.title))}</div>
+                  <div class="font-mono text-[10px] text-[#86868b] mt-0.5">${esc(it.sku)}</div>
                   ${it.paymentPlanLabel ? `<div class="mt-1 inline-block px-2 py-0.5 rounded bg-[#0071e3]/[0.08] text-[#0066cc] dark:text-[#2997ff] text-[10px] font-medium">${loc(it.paymentPlanLabel)}</div>` : ""}
                 </div>
                 <button type="button" onclick="removeCartUid('${it.uid}')" class="text-xs text-[#86868b] hover:text-[#1d1d1f]">✕</button>
@@ -1864,7 +1883,7 @@
                 </div>
                 <div class="text-right font-mono text-xs font-semibold text-[#1d1d1f] dark:text-white tabular-nums">
                   ${it.isRfq ? rfqTextMap[state.lang] : `${fmtAmount(lineSub)}`}
-                  <span class="text-[10px] font-normal text-[#86868b] block">${loc(it.unitText)}</span>
+                  <span class="text-[10px] font-normal text-[#86868b] block">${esc(loc(it.unitText))}</span>
                 </div>
               </div>
             </div>
@@ -1991,7 +2010,7 @@
             <button type="button" onclick="openCountryModal(false)" class="w-8 h-8 rounded-lg bg-slate-800 text-white">✕</button>
           </div>
           <div class="p-4 sm:p-5 space-y-4 text-xs">
-            <input id="country-search-inp" type="search" value="${state.countrySearch}" oninput="onCountrySearch(this.value)" placeholder="${C.ctySearchPh}" class="w-full h-10 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm" />
+            <input id="country-search-inp" type="search" value="${esc(state.countrySearch)}" oninput="onCountrySearch(this.value)" placeholder="${C.ctySearchPh}" class="w-full h-10 px-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm" />
             <div class="flex items-center gap-1.5 flex-wrap">
               <span class="text-[11px] font-bold text-slate-400 mr-1">${C.ctyCommon}</span>
               ${hubsQuick.map(code => {
@@ -2031,7 +2050,8 @@
 
       /* --- ACTIONS --- */
       function initProductState(prodId, skuOrVarId) {
-        const p = MALL.products.find(x => x.id === prodId) || MALL.products[0];
+        const aliased = resolveProductAlias(prodId);
+        const p = MALL.products.find(x => x.id === aliased) || MALL.products[0];
         state.productId = p.id;
         let vr = null;
         if (skuOrVarId) {
@@ -2045,7 +2065,7 @@
         state.paymentPlanId = defPlan ? defPlan.id : "";
         const minTier = vr.tiers ? vr.tiers[0].min : 1;
         state.qty = p.fixedQty ? 1 : Math.max(minTier, p.defaultQty || 1);
-        state.addon = !!p.addon;
+        state.addon = false;
         state.galleryIdx = 0;
       }
 
@@ -2238,8 +2258,8 @@
             <tbody>
               ${state.cart.map(i => `
                 <tr style="border-bottom:1px solid #e5e7eb;">
-                  <td style="padding:8px 4px;font-family:monospace;">${i.sku}</td>
-                  <td style="padding:8px 4px;">${loc(i.title)}</td>
+                  <td style="padding:8px 4px;font-family:monospace;">${esc(i.sku)}</td>
+                  <td style="padding:8px 4px;">${esc(loc(i.title))}</td>
                   <td style="padding:8px 4px;text-align:right;font-family:monospace;">${i.qty}</td>
                   <td style="padding:8px 4px;text-align:right;font-family:monospace;font-weight:700;">${i.isRfq ? rfqTextMap[state.lang] : fmtAmount(getCartLineSubtotal(i))}</td>
                 </tr>
@@ -2330,7 +2350,7 @@
         const box = document.getElementById("toast-box");
         const el = document.createElement("div");
         el.className = "px-4 py-2.5 rounded-full bg-slate-950 text-white text-xs font-bold shadow-xl flex items-center gap-2";
-        el.innerHTML = `<span class="text-teal-400">✓</span><span>${msg}</span>`;
+        const ic = document.createElement("span"); ic.className = "text-teal-400"; ic.textContent = "✓"; const tx = document.createElement("span"); tx.textContent = String(msg || ""); el.append(ic, tx);
         box.appendChild(el);
         setTimeout(() => el.remove(), 2400);
       }
@@ -2344,7 +2364,7 @@
         if (BASE.currencies[c.currency]) state.currency = c.currency;
         if (["HK", "SG", "CN"].includes(c.id)) state.region = c.id;
       }
-      const targetId = (qs.get("id") || qs.get("product") || "").trim();
+      const targetId = resolveProductAlias((qs.get("id") || qs.get("product") || "").trim());
       const targetSku = (qs.get("sku") || "").trim();
       let matchedProd = MALL.products.find(p => p.id.toLowerCase() === targetId.toLowerCase());
       if (!matchedProd && targetSku) {

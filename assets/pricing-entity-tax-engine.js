@@ -10,14 +10,12 @@
 
   const ENTITIES = {
     SG: {
-      orgId: 1,
       code: "SG",
       prefix: "SG",
       legalName: "BROCENT ASIA CLOUD SERVICE PTE. LTD.",
       localLabel: "新加坡 · BROCENT ASIA CLOUD SERVICE PTE. LTD.",
       regLabel: "ACRA UEN: 201832261R",
       regNo: "201832261R",
-      sealVerified: true,
       address: "151 Chin Swee Road, #14-05, Manhattan House, Singapore 169876",
       defaultCurrency: "SGD",
       acceptedCurrencies: ["SGD", "USD"],
@@ -32,17 +30,15 @@
       eInvoiceFields: ["企业注册全称", "ACRA UEN 编号", "接收邮箱或账单地址"]
     },
     HK: {
-      orgId: 2,
       code: "HK",
       prefix: "HK",
       legalName: "BROCENT CLOUD SERVICE CO., LIMITED",
       localLabel: "中国香港 · BROCENT CLOUD SERVICE CO., LIMITED",
-      regLabel: "商业登记证 BR: 64102064 · 公司编号 CR: 2172298",
+      regLabel: "HK BR No.: 64102064 · CR No.: 2172298",
       regNo: "BR 64102064 / CR 2172298",
-      sealVerified: true,
       address: "Workshop E, 3/F, Capital Trade Centre, No. 62 Tsun Yip Street, Kwun Tong, Kowloon, Hong Kong",
       defaultCurrency: "HKD",
-      acceptedCurrencies: ["HKD", "USD", "EUR"],
+      acceptedCurrencies: ["HKD", "USD", "EUR", "GBP", "AUD"],
       canActAsHub: true,
       serviceTaxPct: 0.0,
       goodsTaxPct: 0.0,
@@ -54,14 +50,12 @@
       eInvoiceFields: ["企业英文或中文全称", "账单地址", "收票邮箱"]
     },
     IN: {
-      orgId: 3,
       code: "IN",
       prefix: "IN",
       legalName: "BROCENT INDIA CLOUD SERVICE PRIVATE LIMITED",
       localLabel: "印度 · BROCENT INDIA CLOUD SERVICE PRIVATE LIMITED",
       regLabel: "MCA CIN: U72200OR2022PTC039125",
       regNo: "U72200OR2022PTC039125",
-      sealVerified: true,
       address: "Flat No- 301, Plot No-1551/2748, Metro Satelite Hanspal, Bhubaneswar, Khordha, Odisha 752101, India",
       defaultCurrency: "INR",
       acceptedCurrencies: ["INR"],
@@ -75,14 +69,12 @@
       eInvoiceFields: ["企业注册全称", "15 位 GSTIN 税号", "收票邮箱"]
     },
     CN: {
-      orgId: 4,
       code: "CN",
       prefix: "CN",
       legalName: "北京博迅尼科科技有限公司",
       localLabel: "中国大陆 · 北京博迅尼科科技有限公司",
       regLabel: "统一社会信用代码: 91110105565788739G",
       regNo: "91110105565788739G",
-      sealVerified: true,
       address: "北京市朝阳区广渠路8号优士阁A座2511室",
       defaultCurrency: "CNY",
       acceptedCurrencies: ["CNY"],
@@ -96,14 +88,12 @@
       eInvoiceFields: ["企业发票抬头", "18 位统一社会信用代码", "开户银行及账号（专票必填）"]
     },
     JP: {
-      orgId: 5,
       code: "JP",
       prefix: "JP",
-      legalName: "博迅日本株式會社 (Brocent Japan K.K.)",
-      localLabel: "日本 · 博迅日本株式會社",
+      legalName: "博迅日本株式会社",
+      localLabel: "日本 · 博迅日本株式会社",
       regLabel: "法人番号: 1010001214464",
       regNo: "1010001214464",
-      sealVerified: true,
       address: "〒110-0016 東京都台東区台東1丁目24番9号 ブライト秋葉原B1F",
       defaultCurrency: "JPY",
       acceptedCurrencies: ["JPY", "USD"],
@@ -117,14 +107,12 @@
       eInvoiceFields: ["法人正式名称", "13 位法人番号", "收票邮箱"]
     },
     TW: {
-      orgId: 6,
       code: "TW",
       prefix: "TW",
       legalName: "台灣博森特資訊技術服務有限公司",
-      localLabel: "中国台湾 · 台灣博森特資訊技術服務有限公司",
+      localLabel: "中国台湾 · 台灣博森特資訊技術服務有限公司 (Brocent Taiwan)",
       regLabel: "統一編號: 90224109",
       regNo: "90224109",
-      sealVerified: true,
       address: "臺北市信義區基隆路一段393號11樓之3 (110058)",
       defaultCurrency: "TWD",
       acceptedCurrencies: ["TWD", "USD"],
@@ -138,14 +126,12 @@
       eInvoiceFields: ["公司发票抬头", "8 位统一编号", "电子发票接收邮箱"]
     },
     MY: {
-      orgId: 8,
       code: "MY",
       prefix: "MY",
       legalName: "BROCENT CLOUD SERVICE (MALAYSIA) SDN. BHD.",
       localLabel: "马来西亚 · BROCENT CLOUD SERVICE (MALAYSIA) SDN. BHD.",
       regLabel: "SSM Reg No.: 202401039515 (1585362-D)",
       regNo: "202401039515 (1585362-D)",
-      sealVerified: true,
       address: "Level 7, Mercu 2, No. 3, Jalan Bangsar, KL Eco City, 59200 Kuala Lumpur, Malaysia",
       defaultCurrency: "MYR",
       acceptedCurrencies: ["MYR", "USD"],
@@ -159,14 +145,12 @@
       eInvoiceFields: ["企业注册全称", "TIN 税号 / SSM 注册号", "收票邮箱"]
     },
     PL: {
-      orgId: 9,
       code: "PL",
       prefix: "PL",
       legalName: "BROCENT CLOUD SERVICE (POLAND) LLC SP. Z O.O.",
       localLabel: "波兰及欧盟区 · BROCENT CLOUD SERVICE (POLAND) LLC SP. Z O.O.",
       regLabel: "EU VAT / NIP: PL5214064537 · KRS: 0001098247",
       regNo: "PL5214064537",
-      sealVerified: true,
       address: "ul. Domaniewska 37, lok. 2.43, 02-672 Warszawa, Poland",
       defaultCurrency: "EUR",
       acceptedCurrencies: ["EUR", "PLN", "USD"],
@@ -181,14 +165,12 @@
       eInvoiceFields: ["企业法定名称", "欧盟 VAT 税号 / NIP", "收票邮箱"]
     },
     TH: {
-      orgId: 10,
       code: "TH",
       prefix: "TH",
       legalName: "BROCENT CLOUD SERVICE (THAILAND) CO., LTD.",
       localLabel: "泰国 · BROCENT CLOUD SERVICE (THAILAND) CO., LTD.",
       regLabel: "Tax ID: 0105567192940",
       regNo: "0105567192940",
-      sealVerified: true,
       address: "785/5 Pracha Uthit Rd, Samsen Nok, Huai Khwang, Bangkok 10310, Thailand",
       defaultCurrency: "THB",
       acceptedCurrencies: ["THB", "USD"],
@@ -202,14 +184,12 @@
       eInvoiceFields: ["企业法定全称", "13 位税务登记号", "总公司 (00000) 或分支编号"]
     },
     VN: {
-      orgId: 11,
       code: "VN",
       prefix: "VN",
       legalName: "BROCENT CLOUD SERVICE (VIETNAM) CO., LTD.",
       localLabel: "越南 · BROCENT CLOUD SERVICE (VIETNAM) CO., LTD.",
       regLabel: "企业税号 (MST): 0318976727",
       regNo: "0318976727",
-      sealVerified: true,
       address: "46th Floor, Bitexco Financial Tower, No. 2, Hai Trieu Street, District 1, Ho Chi Minh City, Vietnam",
       defaultCurrency: "VND",
       acceptedCurrencies: ["VND", "USD"],
@@ -223,14 +203,12 @@
       eInvoiceFields: ["越南文企业法定名称", "10 位或 13 位税号 (MST)", "注册地址或收票邮箱"]
     },
     US: {
-      orgId: 12,
       code: "US",
       prefix: "US",
       legalName: "BROCENT CLOUD SERVICE (USA) LLC",
       localLabel: "美国 · BROCENT CLOUD SERVICE (USA) LLC",
       regLabel: "Delaware Registered LLC",
       regNo: "Delaware LLC",
-      sealVerified: true,
       address: "United States (Delaware Registered Entity)",
       defaultCurrency: "USD",
       acceptedCurrencies: ["USD"],
@@ -249,43 +227,48 @@
   const COUNTRY_TAX_RULES = {
     CN: { localEntity: "CN", defaultHub: "HK", goodsVat: 13.0, serviceVat: 6.0, crossBorderWht: 6.0, icFxBuffer: 2.0, strictRingfence: true },
     HK: { localEntity: "HK", defaultHub: "HK", goodsVat: 0.0, serviceVat: 0.0, crossBorderWht: 0.0, icFxBuffer: 0.0, strictRingfence: false },
-    SG: { localEntity: "SG", defaultHub: "HK", goodsVat: 9.0, serviceVat: 9.0, crossBorderWht: 0.0, icFxBuffer: 1.5, strictRingfence: false },
+    SG: { localEntity: "SG", defaultHub: "HK", goodsVat: 9.0, serviceVat: 9.0, crossBorderWht: 0.0, icFxBuffer: 2.0, strictRingfence: false },
     TW: { localEntity: "TW", defaultHub: "HK", goodsVat: 5.0, serviceVat: 5.0, crossBorderWht: 20.0, icFxBuffer: 2.0, strictRingfence: false },
-    JP: { localEntity: "JP", defaultHub: "HK", goodsVat: 10.0, serviceVat: 10.0, crossBorderWht: 0.0, icFxBuffer: 1.5, strictRingfence: false },
+    JP: { localEntity: "JP", defaultHub: "HK", goodsVat: 10.0, serviceVat: 10.0, crossBorderWht: 0.0, icFxBuffer: 2.0, strictRingfence: false },
     MY: { localEntity: "MY", defaultHub: "SG", goodsVat: 10.0, serviceVat: 8.0, crossBorderWht: 10.0, icFxBuffer: 2.0, strictRingfence: false },
     TH: { localEntity: "TH", defaultHub: "SG", goodsVat: 7.0, serviceVat: 7.0, crossBorderWht: 15.0, icFxBuffer: 2.0, strictRingfence: false },
     VN: { localEntity: "VN", defaultHub: "HK", goodsVat: 10.0, serviceVat: 8.0, crossBorderWht: 10.0, icFxBuffer: 2.0, strictRingfence: false },
-    IN: { localEntity: "IN", defaultHub: "SG", goodsVat: 18.0, serviceVat: 18.0, crossBorderWht: 10.0, icFxBuffer: 2.5, strictRingfence: true },
-    PL: { localEntity: "PL", defaultHub: "PL", goodsVat: 23.0, serviceVat: 23.0, crossBorderWht: 0.0, icFxBuffer: 1.5, strictRingfence: false },
-    US: { localEntity: "US", defaultHub: "HK", goodsVat: 8.0, serviceVat: 0.0, crossBorderWht: 0.0, icFxBuffer: 1.0, strictRingfence: false },
-    DE: { localEntity: null, defaultHub: "PL", goodsVat: 19.0, serviceVat: 19.0, crossBorderWht: 0.0, icFxBuffer: 1.5, strictRingfence: false },
-    FR: { localEntity: null, defaultHub: "PL", goodsVat: 20.0, serviceVat: 20.0, crossBorderWht: 0.0, icFxBuffer: 1.5, strictRingfence: false },
-    NL: { localEntity: null, defaultHub: "PL", goodsVat: 21.0, serviceVat: 21.0, crossBorderWht: 0.0, icFxBuffer: 1.5, strictRingfence: false },
-    GB: { localEntity: null, defaultHub: "HK", goodsVat: 20.0, serviceVat: 20.0, crossBorderWht: 0.0, icFxBuffer: 1.5, strictRingfence: false },
-    AU: { localEntity: null, defaultHub: "SG", goodsVat: 10.0, serviceVat: 10.0, crossBorderWht: 0.0, icFxBuffer: 1.5, strictRingfence: false },
-    AE: { localEntity: null, defaultHub: "SG", goodsVat: 5.0, serviceVat: 5.0, crossBorderWht: 0.0, icFxBuffer: 1.5, strictRingfence: false },
+    IN: { localEntity: "IN", defaultHub: "SG", goodsVat: 18.0, serviceVat: 18.0, crossBorderWht: 10.0, icFxBuffer: 2.0, strictRingfence: true },
+    PL: { localEntity: "PL", defaultHub: "PL", goodsVat: 23.0, serviceVat: 23.0, crossBorderWht: 0.0, icFxBuffer: 2.0, strictRingfence: false },
+    US: { localEntity: "US", defaultHub: "HK", goodsVat: 8.0, serviceVat: 0.0, crossBorderWht: 0.0, icFxBuffer: 2.0, strictRingfence: false },
+    DE: { localEntity: null, defaultHub: "PL", goodsVat: 19.0, serviceVat: 19.0, crossBorderWht: 0.0, icFxBuffer: 2.0, strictRingfence: false },
+    FR: { localEntity: null, defaultHub: "PL", goodsVat: 20.0, serviceVat: 20.0, crossBorderWht: 0.0, icFxBuffer: 2.0, strictRingfence: false },
+    NL: { localEntity: null, defaultHub: "PL", goodsVat: 21.0, serviceVat: 21.0, crossBorderWht: 0.0, icFxBuffer: 2.0, strictRingfence: false },
+    GB: { localEntity: null, defaultHub: "HK", goodsVat: 20.0, serviceVat: 20.0, crossBorderWht: 0.0, icFxBuffer: 2.0, strictRingfence: false },
+    AU: { localEntity: null, defaultHub: "SG", goodsVat: 10.0, serviceVat: 10.0, crossBorderWht: 0.0, icFxBuffer: 2.0, strictRingfence: false },
+    NZ: { localEntity: null, defaultHub: "SG", goodsVat: 15.0, serviceVat: 15.0, crossBorderWht: 0.0, icFxBuffer: 2.0, strictRingfence: false },
+    AE: { localEntity: null, defaultHub: "SG", goodsVat: 5.0, serviceVat: 5.0, crossBorderWht: 0.0, icFxBuffer: 2.0, strictRingfence: false },
+    SA: { localEntity: null, defaultHub: "SG", goodsVat: 15.0, serviceVat: 15.0, crossBorderWht: 5.0, icFxBuffer: 2.0, strictRingfence: false },
     KR: { localEntity: null, defaultHub: "HK", goodsVat: 10.0, serviceVat: 10.0, crossBorderWht: 0.0, icFxBuffer: 2.0, strictRingfence: false },
-    ID: { localEntity: null, defaultHub: "SG", goodsVat: 11.0, serviceVat: 11.0, crossBorderWht: 10.0, icFxBuffer: 2.5, strictRingfence: false },
-    PH: { localEntity: null, defaultHub: "SG", goodsVat: 12.0, serviceVat: 12.0, crossBorderWht: 25.0, icFxBuffer: 2.5, strictRingfence: false },
-    MX: { localEntity: null, defaultHub: "HK", goodsVat: 16.0, serviceVat: 16.0, crossBorderWht: 0.0, icFxBuffer: 2.0, strictRingfence: false }
+    MO: { localEntity: null, defaultHub: "HK", goodsVat: 0.0, serviceVat: 0.0, crossBorderWht: 0.0, icFxBuffer: 0.0, strictRingfence: false },
+    ID: { localEntity: null, defaultHub: "SG", goodsVat: 11.0, serviceVat: 11.0, crossBorderWht: 10.0, icFxBuffer: 2.0, strictRingfence: false },
+    PH: { localEntity: null, defaultHub: "SG", goodsVat: 12.0, serviceVat: 12.0, crossBorderWht: 25.0, icFxBuffer: 2.0, strictRingfence: false },
+    CA: { localEntity: null, defaultHub: "US", goodsVat: 5.0, serviceVat: 5.0, crossBorderWht: 0.0, icFxBuffer: 2.0, strictRingfence: false },
+    MX: { localEntity: null, defaultHub: "HK", goodsVat: 16.0, serviceVat: 16.0, crossBorderWht: 0.0, icFxBuffer: 2.0, strictRingfence: false },
+    BR: { localEntity: null, defaultHub: "HK", goodsVat: 17.0, serviceVat: 17.0, crossBorderWht: 15.0, icFxBuffer: 2.0, strictRingfence: false }
   };
 
   function getCountryRule(iso2, continent) {
     if (COUNTRY_TAX_RULES[iso2]) return COUNTRY_TAX_RULES[iso2];
     if (EU27.has(iso2)) {
-      return { localEntity: null, defaultHub: "PL", goodsVat: 21.0, serviceVat: 21.0, crossBorderWht: 0.0, icFxBuffer: 1.5, strictRingfence: false };
+      return { localEntity: null, defaultHub: "PL", goodsVat: 21.0, serviceVat: 21.0, crossBorderWht: 0.0, icFxBuffer: 2.0, strictRingfence: false };
     }
-    const defaultHub = continent === "europe" ? "HK" : continent === "americas" ? "HK" : "SG";
+    const defaultHub = (continent === "europe" || continent === "americas") ? "HK" : "SG";
     return { localEntity: null, defaultHub, goodsVat: 10.0, serviceVat: 10.0, crossBorderWht: 0.0, icFxBuffer: 2.0, strictRingfence: false };
   }
 
   function evaluateTransaction(opts) {
-    const buyerIso = opts.buyerCountryId || opts.deliveryCountryId || "HK";
-    const delivIso = opts.deliveryCountryId || "HK";
+    const buyerIso = (opts.buyerCountryId || opts.deliveryCountryId || "HK").toUpperCase();
+    const delivIso = (opts.deliveryCountryId || "HK").toUpperCase();
     const delivRule = getCountryRule(delivIso, opts.deliveryContinent);
     const buyerRule = getCountryRule(buyerIso, opts.deliveryContinent);
 
-    let modeCode = "T1";
+    let taxMode = "local_standard";
     let modeTitle = "本地公司签约与开票";
     let sellingEntityCode = delivRule.localEntity || delivRule.defaultHub;
     let outputServiceTaxPct = 0;
@@ -294,39 +277,49 @@
     let whtGrossUpAlertPct = 0;
     let warnings = [];
     let benefits = [];
-    let canSwitchToOffshore = false;
     let canSplitHwToLocal = false;
 
     const localDelivEntity = delivRule.localEntity ? ENTITIES[delivRule.localEntity] : null;
     const localBuyerEntity = buyerRule.localEntity ? ENTITIES[buyerRule.localEntity] : null;
 
-    if (delivIso !== "HK" && (localDelivEntity || localBuyerEntity)) {
-      canSwitchToOffshore = true;
-    }
+    const isDomesticRingfenced = Boolean(
+      buyerIso === delivIso && delivRule.strictRingfence && localDelivEntity
+    );
+    const canSwitchToOffshore = Boolean(
+      !isDomesticRingfenced && delivIso !== "HK" && (localDelivEntity || localBuyerEntity)
+    );
+    const isIntraEu = EU27.has(buyerIso) && EU27.has(delivIso) && buyerIso !== "PL";
 
-    if (opts.needLocalTaxInvoice && localDelivEntity && buyerIso === delivIso) {
+    if (isDomesticRingfenced && localDelivEntity) {
       sellingEntityCode = localDelivEntity.code;
-      modeCode = delivRule.strictRingfence ? "T6" : "T1";
+      taxMode = "statutory_local";
+      modeTitle = "本地法定主体含税签约";
+      outputServiceTaxPct = localDelivEntity.serviceTaxPct;
+      outputGoodsTaxPct = localDelivEntity.goodsTaxPct;
+      benefits.push(`依据当地税务与结算合规要求，由 ${localDelivEntity.legalName} 本币含税签约，付款后可在线申请【${localDelivEntity.eInvoiceName}】。`);
+    } else if (opts.needLocalTaxInvoice && localDelivEntity && buyerIso === delivIso) {
+      sellingEntityCode = localDelivEntity.code;
+      taxMode = delivRule.strictRingfence ? "statutory_local" : "local_standard";
       modeTitle = "本地公司签约（含本地法定税票）";
       outputServiceTaxPct = localDelivEntity.serviceTaxPct;
       outputGoodsTaxPct = localDelivEntity.goodsTaxPct;
       benefits.push(`付款完成后可在线申请【${localDelivEntity.eInvoiceName}】。`);
-    } else if (EU27.has(buyerIso) && buyerIso !== "PL" && (opts.contractPreference === "offshore_hub" || !localBuyerEntity)) {
+    } else if (isIntraEu && (opts.contractPreference === "offshore_hub" || !localBuyerEntity)) {
       sellingEntityCode = "PL";
-      modeCode = "T3";
+      taxMode = "eu_reverse_charge";
       modeTitle = "欧盟跨境结算（波兰主体签约）";
-      if (opts.hasValidEuVat !== false) {
+      if (opts.hasValidEuVat === true) {
         outputServiceTaxPct = 0.0;
         outputGoodsTaxPct = 0.0;
-        benefits.push("凭有效欧盟企业 VAT 税号适用 0% 反向征收（Intra-EU Reverse Charge）。");
+        benefits.push("凭有效欧盟企业 VIES VAT 税号适用 0% 反向征收（Intra-EU Reverse Charge）。");
       } else {
         outputServiceTaxPct = 23.0;
         outputGoodsTaxPct = 23.0;
-        warnings.push("未提供有效欧盟 VAT 税号时需按 23% 计收增值税；补充有效税号后可减免为 0%。");
+        warnings.push("未提供有效欧盟 VIES VAT 税号时需按 23% 计收增值税；补充有效欧盟税号后可减免为 0%。");
       }
     } else if (opts.contractPreference !== "offshore_hub" && localDelivEntity && buyerIso === delivIso) {
       sellingEntityCode = localDelivEntity.code;
-      modeCode = "T1";
+      taxMode = "local_standard";
       modeTitle = "本地公司签约与开票";
       outputServiceTaxPct = localDelivEntity.serviceTaxPct;
       outputGoodsTaxPct = localDelivEntity.goodsTaxPct;
@@ -337,39 +330,41 @@
     } else {
       if (buyerIso === "SG") {
         sellingEntityCode = "HK";
-      } else if (EU27.has(buyerIso) && buyerIso !== "PL") {
+      } else if (isIntraEu) {
         sellingEntityCode = "PL";
+      } else if (delivRule.defaultHub && delivRule.defaultHub !== buyerIso) {
+        sellingEntityCode = delivRule.defaultHub;
       } else {
-        sellingEntityCode = delivRule.defaultHub === "SG" && buyerIso !== "SG" ? "SG" : "HK";
+        sellingEntityCode = "HK";
       }
 
       outputServiceTaxPct = 0.0;
       outputGoodsTaxPct = 0.0;
 
       if (localDelivEntity && localDelivEntity.code !== sellingEntityCode && (opts.hasHardware || opts.hasOnsite)) {
-        modeCode = "T4";
+        taxMode = "crossborder_hardware_local";
         modeTitle = "跨境签约 + 当地交付";
         if (opts.hasHardware) {
           hwCrossBorderUpliftPct = delivRule.goodsVat + delivRule.icFxBuffer;
           canSplitHwToLocal = true;
           warnings.push(
-            `跨境结算包含硬件当地完税交付费用（+${hwCrossBorderUpliftPct}%），且仅开具商业发票。如需当地税务发票并免除该项费用，可切换为当地公司签约。`
+            `跨境结算包含硬件当地采购税费调整（+${hwCrossBorderUpliftPct}%），且仅开具商业发票。如需当地税务发票并免除该项费用，可切换为当地公司签约。`
           );
         } else {
-          benefits.push(`跨境统一结算，现场服务由博迅当地团队执行交付。`);
+          benefits.push("跨境统一结算，现场服务由博迅当地团队执行交付。");
         }
       } else if (!localDelivEntity) {
-        modeCode = "T5";
+        taxMode = "partner_market_delivery";
         modeTitle = "跨境签约 + 当地完税配送";
         if (opts.hasHardware) {
           hwCrossBorderUpliftPct = delivRule.goodsVat + delivRule.icFxBuffer;
           warnings.push(
-            `硬件按交付地完税价格配送（含当地流转税与清关配送费用 +${hwCrossBorderUpliftPct}%），无需贵司另行办理进口手续。`
+            `硬件按交付地完税价格配送（含当地流转税与跨境结算调整 +${hwCrossBorderUpliftPct}%），无需贵司另行办理进口手续。`
           );
         }
-        benefits.push(`开具 ${ENTITIES[sellingEntityCode].offshoreZeroRatedName}，支持企业总部或区域中心统一结算。`);
+        benefits.push(`开具 ${ENTITIES[sellingEntityCode].offshoreZeroRatedName || "正式商业发票"}，支持企业总部或区域中心统一结算。`);
       } else {
-        modeCode = "T2";
+        taxMode = "crossborder_zero";
         modeTitle = "跨境结算（0% 税率）";
         benefits.push(`由 ${ENTITIES[sellingEntityCode].legalName} 跨境签约，适用 0% 销项税并开具正式商业发票。`);
       }
@@ -377,7 +372,7 @@
       if (buyerIso !== sellingEntityCode && buyerRule.crossBorderWht > 0 && opts.serviceSubtotal > 0) {
         whtGrossUpAlertPct = buyerRule.crossBorderWht;
         warnings.push(
-          `跨境支付技术服务费可能涉及付款地银行代扣预提税（订单金额为不含代扣税净额）${localBuyerEntity ? "；建议选择当地公司签约以简化税务手续。" : "。"}`
+          `跨境支付技术服务费可能涉及付款地银行约 ${whtGrossUpAlertPct}% 代扣预提税（订单金额为不含代扣税净额）${localBuyerEntity ? "；建议选择当地公司签约以简化税务手续。" : "。"}`
         );
       }
     }
@@ -390,7 +385,7 @@
     const grandTotal = (opts.serviceSubtotal || 0) + (opts.hardwareSubtotal || 0) + hwUpliftAmt + totalTaxAmt;
 
     return {
-      modeCode,
+      taxMode,
       modeTitle,
       entity,
       buyerIso,
@@ -406,6 +401,7 @@
       hwUpliftAmt,
       totalTaxAmt,
       grandTotal,
+      isDomesticRingfenced,
       canSwitchToOffshore,
       canSplitHwToLocal,
       warnings,

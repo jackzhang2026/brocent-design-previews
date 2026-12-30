@@ -113,7 +113,7 @@
       ribbon: { zh: "限时 85 折", "zh-tw": "限時 85 折", en: "15% OFF", ja: "15% OFF" },
       ribbonType: "sale",
       billingKind: "onetime",
-      validUntil: "2026-12-31",
+      validUntil: "2027-06-30",
       title: {
         zh: "Microsoft 365 CIS 安全基准深度审计（含整改路线图）",
         "zh-tw": "Microsoft 365 CIS 保安基準深度審計（含修復路線圖）",
@@ -177,7 +177,7 @@
       ribbonType: "hot",
       billingKind: "subscription",
       pricingEngine: "market_seat",
-      validUntil: "2026-12-31",
+      validUntil: "2027-06-30",
       title: {
         zh: "企业 IT 全面托管外包服务（按席位包月 · 14 国本地定价）",
         "zh-tw": "企業 IT 全面託管外包服務（按席位包月 · 14 國本地定價）",
@@ -250,32 +250,32 @@
       variants: [
         {
           id: "bd-biz", label: { zh: "Business 防勒索标准版 ★", "zh-tw": "Business 防勒索標準版 ★", en: "Business Security ★", ja: "Business 標準防ランサム ★" },
-          sku: "FIN-BD-2479", usd: 31.92, listUsd: 57.00, default: true,
+          sku: "BCS-BD-2479", usd: 31.92, listUsd: 57.00, default: true,
           tiers: [{ min: 3, usd: 31.92 }, { min: 15, usd: 30.72 }, { min: 25, usd: 29.52 }, { min: 50, usd: 26.40 }]
         },
         {
           id: "bd-prem", label: { zh: "Premium 云沙箱增强版", "zh-tw": "Premium 雲沙箱增強版", en: "Business Premium (Sandbox)", ja: "Premium (クラウドサンドボックス)" },
-          sku: "FIN-BD-2480", usd: 67.08, listUsd: 74.00,
+          sku: "BCS-BD-2480", usd: 67.08, listUsd: 74.00,
           tiers: [{ min: 5, usd: 67.08 }, { min: 15, usd: 62.64 }, { min: 25, usd: 58.20 }, { min: 50, usd: 51.48 }]
         },
         {
           id: "bd-ent", label: { zh: "Enterprise 完整 EDR 溯源版", "zh-tw": "Enterprise 完整 EDR 溯源版", en: "Enterprise (Full EDR)", ja: "Enterprise (フルEDR搭載)" },
-          sku: "FIN-BD-2481", usd: 70.32, listUsd: 96.00,
+          sku: "BCS-BD-2481", usd: 70.32, listUsd: 96.00,
           tiers: [{ min: 5, usd: 70.32 }, { min: 15, usd: 65.04 }, { min: 25, usd: 60.96 }, { min: 50, usd: 57.00 }]
         },
         {
           id: "bd-xdr", label: { zh: "Defense XDR 跨云身份联动 (50席起)", "zh-tw": "Defense XDR 跨雲身份聯動 (50席起)", en: "Defense XDR (Min 50 Seats)", ja: "Defense XDR (最小50席〜)" },
-          sku: "FIN-BD-2482", usd: 99.96,
+          sku: "BCS-BD-2482", usd: 99.96,
           tiers: [{ min: 50, usd: 99.96 }, { min: 100, usd: 93.96 }, { min: 150, usd: 88.32 }, { min: 250, usd: 83.04 }]
         },
         {
           id: "bd-mdr", label: { zh: "7×24 MDR 原厂专家托管狩猎 (50席起)", "zh-tw": "7×24 MDR 原廠專家託管狩獵 (50席起)", en: "24×7 Managed MDR SOC (50+)", ja: "24×7 MDR マネージドSOC (50席〜)" },
-          sku: "FIN-BD-2483", usd: 78.60,
+          sku: "BCS-BD-2483", usd: 78.60,
           tiers: [{ min: 50, usd: 78.60 }, { min: 100, usd: 74.64 }, { min: 150, usd: 70.92 }, { min: 250, usd: 67.44 }]
         },
         {
           id: "bd-phasr", label: { zh: "PHASR 攻击面收敛 / AI 管控附加包", "zh-tw": "PHASR 攻擊面收斂 / AI 管控附加包", en: "PHASR / AI Visibility Add-On", ja: "PHASR / 生成AI統制アドオン" },
-          sku: "FIN-BD-2501", usd: 26.40,
+          sku: "BCS-BD-2501", usd: 26.40,
           tiers: [{ min: 5, usd: 26.40 }, { min: 15, usd: 25.08 }, { min: 25, usd: 23.76 }, { min: 50, usd: 22.56 }]
         }
       ],
@@ -315,7 +315,7 @@
       ribbonType: "hot",
       billingKind: "prepaid",
       pricingEngine: "dispatch_token",
-      validUntil: "2026-12-31",
+      validUntil: "2027-06-30",
       title: {
         zh: "全球 IT 工程师预付工时令牌卡 & 按需现场派遣（20h / 30h / 50h）",
         "zh-tw": "全球 IT 工程師預付工時令牌卡 & 按需現場派遣（20h / 30h / 50h）",
@@ -396,8 +396,8 @@
         { id: "m365-basic", label: { zh: "Business Basic 基础版 (网页Office+邮箱)", "zh-tw": "Business Basic 基礎版", en: "Business Basic (Web + 50GB Mail)", ja: "Business Basic (Web版＋メール)" }, sku: "MS-BIZ-BAS", prices: { HK: { sym: "HK$", val: 46.80, usd: 5.97 }, SG: { sym: "S$", val: 7.80, usd: 6.09 }, CN: { sym: "CN¥", val: 39.63, usd: 5.94 } } },
         { id: "m365-std", label: { zh: "Business Standard 商业标准版 (含桌面Office) ★", "zh-tw": "Business Standard 商業標準版 ★", en: "Business Standard (Desktop Apps) ★", ja: "Business Standard (デスクトップ版) ★" }, sku: "MS-BIZ-STD", default: true, prices: { HK: { sym: "HK$", val: 97.35, usd: 12.42 }, SG: { sym: "S$", val: 16.20, usd: 12.66 }, CN: { sym: "CN¥", val: 82.57, usd: 12.38 } } },
         { id: "m365-prem", label: { zh: "Business Premium 高级安全版 (含Intune+Defender)", "zh-tw": "Business Premium 高級保安版", en: "Business Premium (Intune + Defender)", ja: "Business Premium (Intune統合)" }, sku: "MS-BIZ-PRM", prices: { HK: { sym: "HK$", val: 171.60, usd: 21.89 }, SG: { sym: "S$", val: 28.60, usd: 22.34 }, CN: { sym: "CN¥", val: 151.93, usd: 22.78 } } },
-        { id: "m365-e3", label: { zh: "Microsoft 365 E3 大中型企业版 (100G邮箱+DLP)", "zh-tw": "Microsoft 365 E3 企業版", en: "Microsoft 365 E3 Enterprise", ja: "Microsoft 365 E3 エンタープライズ" }, sku: "FIN-MS-2145", prices: { HK: { sym: "HK$", val: 321.68, usd: 41.03 }, SG: { sym: "S$", val: 52.50, usd: 41.02 }, CN: { sym: "CN¥", val: 192.63, usd: 28.88 } } },
-        { id: "entra-p1", label: { zh: "Entra ID P1 零信任条件访问独立包", "zh-tw": "Entra ID P1 條件存取獨立包", en: "Microsoft Entra ID P1 (IAM / SSO)", ja: "Entra ID P1 (条件付きアクセス)" }, sku: "FIN-MS-937", prices: { HK: { sym: "HK$", val: 57.74, usd: 7.36 }, SG: { sym: "S$", val: 9.42, usd: 7.36 }, CN: { sym: "CN¥", val: 39.63, usd: 5.94 } } },
+        { id: "m365-e3", label: { zh: "Microsoft 365 E3 大中型企业版 (100G邮箱+DLP)", "zh-tw": "Microsoft 365 E3 企業版", en: "Microsoft 365 E3 Enterprise", ja: "Microsoft 365 E3 エンタープライズ" }, sku: "BCS-MS-2145", prices: { HK: { sym: "HK$", val: 321.68, usd: 41.03 }, SG: { sym: "S$", val: 52.50, usd: 41.02 }, CN: { sym: "CN¥", val: 192.63, usd: 28.88 } } },
+        { id: "entra-p1", label: { zh: "Entra ID P1 零信任条件访问独立包", "zh-tw": "Entra ID P1 條件存取獨立包", en: "Microsoft Entra ID P1 (IAM / SSO)", ja: "Entra ID P1 (条件付きアクセス)" }, sku: "BCS-MS-937", prices: { HK: { sym: "HK$", val: 57.74, usd: 7.36 }, SG: { sym: "S$", val: 9.42, usd: 7.36 }, CN: { sym: "CN¥", val: 39.63, usd: 5.94 } } },
         { id: "m365-copilot", label: { zh: "Microsoft 365 Copilot 企业 AI 助手", "zh-tw": "Microsoft 365 Copilot 企業 AI", en: "Microsoft 365 Copilot AI Add-On", ja: "Microsoft 365 Copilot AI" }, sku: "MS-COPILOT", prices: { HK: { sym: "HK$", val: 234.00, usd: 29.85 }, SG: { sym: "S$", val: 39.00, usd: 30.47 }, CN: { sym: "CN¥", val: 216.00, usd: 32.38 } } }
       ],
       addon: {
@@ -412,7 +412,7 @@
         }
       },
       highlights: {
-        zh: ["告别海外信用卡绑卡烦恼：提供正规对公合同与港币/新币/人民币 6% 增值税专票", "现有微软直购或其他代理商老租户可平滑转入，邮件与 Teams 数据零丢失", "席位增减即买即通，由博迅微软认证工程师提供二线技术兜底", "Brocent 实时渠道目录价有效期至 2027-02-28"],
+        zh: ["告别海外信用卡绑卡烦恼：提供正规对公合同与港币/新币/人民币 6% 增值税专票", "现有微软直购或其他服务商老租户可平滑转入，邮件与 Teams 数据零丢失", "席位增减即买即通，由博迅微软认证工程师提供二线技术兜底", "Brocent 实时企业目录价有效期至 2027-02-28"],
         "zh-tw": ["告別海外信用卡扣款煩惱：正規對公合約與港幣/新幣/人民幣合規發票", "現有舊租戶可零停機平滑轉入，數據與權限完整保留", "席位隨時彈性增減，博迅微軟認證工程師技術支援", "當前目錄價有效期至 2027-02-28"],
         en: ["Replace corporate credit-card billing with clean local HKD, SGD or CNY VAT corporate invoices", "Seamless partner transfer for existing Microsoft tenants with zero data or downtime impact", "Instant license provisioning backed by Brocent Microsoft-certified engineers", "Live Brocent CSP catalog rates valid through 2027-02-28"],
         ja: ["法人カード決済不要：香港・シンガポール・中国での現地通貨請求書払いに完全対応", "既存テナントのデータ・設定を維持したまま無停止でライセンス移管可能", "即日ライセンス追加・博迅のMicrosoft認定エンジニアによる技術サポート付", "公式カタログ価格（2027-02-28迄有効）"]
@@ -456,11 +456,11 @@
       unitLabel: { zh: "用户/年", "zh-tw": "用戶/年", en: "user/yr", ja: "ユーザー/年" },
       defaultQty: 25,
       variants: [
-        { id: "duo-ess", label: { zh: "Cisco Duo Essentials MFA 基础版 ★", "zh-tw": "Cisco Duo Essentials MFA 基礎版 ★", en: "Duo Essentials MFA ★", ja: "Duo Essentials MFA ★" }, sku: "FIN-DUO-111", hkd: 288.00, usd: 288 / 7.84, default: true },
-        { id: "duo-adv", label: { zh: "Cisco Duo Advantage 终端健康核验版", "zh-tw": "Cisco Duo Advantage 終端健康核驗版", en: "Duo Advantage (Device Posture)", ja: "Duo Advantage (端末検疫付)" }, sku: "FIN-DUO-110", hkd: 576.00, usd: 576 / 7.84 },
-        { id: "umb-ess", label: { zh: "Umbrella DNS 防钓鱼标准版 (满100席优惠)", "zh-tw": "Umbrella DNS 防釣魚標準版", en: "Umbrella DNS Security Essentials", ja: "Umbrella DNS Essentials" }, sku: "FIN-UMB-120", hkd: 432.00, usd: 432 / 7.84, tiersHkd: [{ min: 1, hkd: 432.00 }, { min: 100, hkd: 367.68 }] },
-        { id: "amp-ep", label: { zh: "Cisco Secure Endpoint 云端 EDR (按年折算)", "zh-tw": "Cisco Secure Endpoint 雲端 EDR", en: "Cisco Secure Endpoint AMP4E (Annual)", ja: "Secure Endpoint AMP4E (年額)" }, sku: "FIN-AMP-107", hkd: 748.80, usd: 748.80 / 7.84 },
-        { id: "webex-3", label: { zh: "Cisco Webex 3.0 会议+云电话全套 (按年)", "zh-tw": "Cisco Webex 3.0 會議+雲電話全套", en: "Webex 3.0 Meetings + Calling (Annual)", ja: "Webex 3.0 会議＋クラウド電話 (年額)" }, sku: "FIN-WBX-106", hkd: 2256.00, usd: 2256 / 7.84 }
+        { id: "duo-ess", label: { zh: "Cisco Duo Essentials MFA 基础版 ★", "zh-tw": "Cisco Duo Essentials MFA 基礎版 ★", en: "Duo Essentials MFA ★", ja: "Duo Essentials MFA ★" }, sku: "BCS-DUO-111", hkd: 288.00, usd: 288 / 7.84, default: true },
+        { id: "duo-adv", label: { zh: "Cisco Duo Advantage 终端健康核验版", "zh-tw": "Cisco Duo Advantage 終端健康核驗版", en: "Duo Advantage (Device Posture)", ja: "Duo Advantage (端末検疫付)" }, sku: "BCS-DUO-110", hkd: 576.00, usd: 576 / 7.84 },
+        { id: "umb-ess", label: { zh: "Umbrella DNS 防钓鱼标准版 (满100席优惠)", "zh-tw": "Umbrella DNS 防釣魚標準版", en: "Umbrella DNS Security Essentials", ja: "Umbrella DNS Essentials" }, sku: "BCS-UMB-120", hkd: 432.00, usd: 432 / 7.84, tiersHkd: [{ min: 1, hkd: 432.00 }, { min: 100, hkd: 367.68 }] },
+        { id: "amp-ep", label: { zh: "Cisco Secure Endpoint 云端 EDR (按年折算)", "zh-tw": "Cisco Secure Endpoint 雲端 EDR", en: "Cisco Secure Endpoint AMP4E (Annual)", ja: "Secure Endpoint AMP4E (年額)" }, sku: "BCS-AMP-107", hkd: 748.80, usd: 748.80 / 7.84 },
+        { id: "webex-3", label: { zh: "Cisco Webex 3.0 会议+云电话全套 (按年)", "zh-tw": "Cisco Webex 3.0 會議+雲電話全套", en: "Webex 3.0 Meetings + Calling (Annual)", ja: "Webex 3.0 会議＋クラウド電話 (年額)" }, sku: "BCS-WBX-106", hkd: 2256.00, usd: 2256 / 7.84 }
       ],
       addon: {
         sku: "BCS-PRJ-CSCO",
@@ -517,11 +517,11 @@
       unitLabel: { zh: "用户/月", "zh-tw": "用戶/月", en: "user/mo", ja: "ユーザー/月" },
       defaultQty: 30,
       variants: [
-        { id: "avpt-m365-mo", label: { zh: "M365 全套云备份 (3年保留 · 月付) ★", "zh-tw": "M365 全套雲備份 (3年保留 · 月付) ★", en: "M365 Cloud Backup Core (Monthly) ★", ja: "M365バックアップ (3年保持・月払) ★" }, sku: "FIN-AVPT-340", hkd: 16.49, usd: 16.49 / 7.84, default: true },
-        { id: "avpt-m365-yr", label: { zh: "M365 全套云备份 (年一次性付清省18%)", "zh-tw": "M365 全套雲備份 (年付省18%)", en: "M365 Cloud Backup (Annual Upfront · HK$13.5/mo eq.)", ja: "M365バックアップ (年一括割安)" }, sku: "FIN-AVPT-381", hkd: 13.50, usd: 13.50 / 7.84 },
-        { id: "avpt-exo", label: { zh: "Exchange 邮箱 + OneDrive 轻量备份", "zh-tw": "Exchange 郵箱 + OneDrive 輕量備份", en: "Exchange + OneDrive Backup", ja: "Exchange + OneDrive バックアップ" }, sku: "FIN-AVPT-344", hkd: 14.50, usd: 14.50 / 7.84 },
-        { id: "avpt-d365", label: { zh: "Dynamics 365 ERP/CRM 字段级备份", "zh-tw": "Dynamics 365 ERP/CRM 欄位級備份", en: "Dynamics 365 Cloud Backup", ja: "Dynamics 365 クラウドバックアップ" }, sku: "FIN-AVPT-342", hkd: 29.00, usd: 29.00 / 7.84 },
-        { id: "avpt-fly", label: { zh: "AvePoint FLY 跨租户并购迁移 (按月折算)", "zh-tw": "AvePoint FLY 跨租戶併購遷移", en: "AvePoint FLY Tenant Migration (HK$188.58/yr)", ja: "AvePoint FLY テナント間移行" }, sku: "FIN-AVPT-2261", hkd: 15.72, usd: 15.72 / 7.84 }
+        { id: "avpt-m365-mo", label: { zh: "M365 全套云备份 (3年保留 · 月付) ★", "zh-tw": "M365 全套雲備份 (3年保留 · 月付) ★", en: "M365 Cloud Backup Core (Monthly) ★", ja: "M365バックアップ (3年保持・月払) ★" }, sku: "BCS-AVPT-340", hkd: 16.49, usd: 16.49 / 7.84, default: true },
+        { id: "avpt-m365-yr", label: { zh: "M365 全套云备份 (年一次性付清省18%)", "zh-tw": "M365 全套雲備份 (年付省18%)", en: "M365 Cloud Backup (Annual Upfront · HK$13.5/mo eq.)", ja: "M365バックアップ (年一括割安)" }, sku: "BCS-AVPT-381", hkd: 13.50, usd: 13.50 / 7.84 },
+        { id: "avpt-exo", label: { zh: "Exchange 邮箱 + OneDrive 轻量备份", "zh-tw": "Exchange 郵箱 + OneDrive 輕量備份", en: "Exchange + OneDrive Backup", ja: "Exchange + OneDrive バックアップ" }, sku: "BCS-AVPT-344", hkd: 14.50, usd: 14.50 / 7.84 },
+        { id: "avpt-d365", label: { zh: "Dynamics 365 ERP/CRM 字段级备份", "zh-tw": "Dynamics 365 ERP/CRM 欄位級備份", en: "Dynamics 365 Cloud Backup", ja: "Dynamics 365 クラウドバックアップ" }, sku: "BCS-AVPT-342", hkd: 29.00, usd: 29.00 / 7.84 },
+        { id: "avpt-fly", label: { zh: "AvePoint FLY 跨租户并购迁移 (按月折算)", "zh-tw": "AvePoint FLY 跨租戶併購遷移", en: "AvePoint FLY Tenant Migration (HK$188.58/yr)", ja: "AvePoint FLY テナント間移行" }, sku: "BCS-AVPT-2261", hkd: 15.72, usd: 15.72 / 7.84 }
       ],
       addon: {
         sku: "BCS-PRJ-AVPT",
@@ -578,11 +578,11 @@
       unitLabel: { zh: "用户/月", "zh-tw": "用戶/月", en: "user/mo", ja: "ユーザー/月" },
       defaultQty: 10,
       variants: [
-        { id: "gws-std", label: { zh: "Google Workspace Business Standard (2TB云盘)", "zh-tw": "Google Workspace Business Standard", en: "Google Workspace Business Standard (2TB)", ja: "Google Workspace Standard (2TB)" }, sku: "FIN-GWS-221", hkd: 109.90, usd: 109.90 / 7.84 },
-        { id: "gws-gemini", label: { zh: "Google Gemini Enterprise Business 企业 AI ★", "zh-tw": "Google Gemini Enterprise 企業 AI ★", en: "Google Gemini Enterprise Business AI ★", ja: "Google Gemini 法人AIアドオン ★" }, sku: "FIN-GWS-2256", hkd: 164.85, usd: 164.85 / 7.84, default: true },
-        { id: "gws-plus", label: { zh: "Google Workspace Business Plus (5TB+Vault)", "zh-tw": "Google Workspace Business Plus", en: "Google Workspace Business Plus (5TB)", ja: "Google Workspace Plus (5TB)" }, sku: "FIN-GWS-211", hkd: 172.70, usd: 172.70 / 7.84 },
-        { id: "d365-bc", label: { zh: "Microsoft Dynamics 365 Business Central 云 ERP", "zh-tw": "Dynamics 365 Business Central 雲 ERP", en: "Dynamics 365 Business Central Essentials ERP", ja: "Dynamics 365 Business Central ERP" }, sku: "FIN-D365-1111", hkd: 659.86, usd: 659.86 / 7.84 },
-        { id: "d365-sales", label: { zh: "Dynamics 365 Sales Enterprise 销售 CRM (Attach)", "zh-tw": "Dynamics 365 Sales CRM (Attach)", en: "Dynamics 365 Sales Enterprise Attach", ja: "Dynamics 365 Sales CRM (Attach)" }, sku: "FIN-D365-915", hkd: 164.96, usd: 164.96 / 7.84 }
+        { id: "gws-std", label: { zh: "Google Workspace Business Standard (2TB云盘)", "zh-tw": "Google Workspace Business Standard", en: "Google Workspace Business Standard (2TB)", ja: "Google Workspace Standard (2TB)" }, sku: "BCS-GWS-221", hkd: 109.90, usd: 109.90 / 7.84 },
+        { id: "gws-gemini", label: { zh: "Google Gemini Enterprise Business 企业 AI ★", "zh-tw": "Google Gemini Enterprise 企業 AI ★", en: "Google Gemini Enterprise Business AI ★", ja: "Google Gemini 法人AIアドオン ★" }, sku: "BCS-GWS-2256", hkd: 164.85, usd: 164.85 / 7.84, default: true },
+        { id: "gws-plus", label: { zh: "Google Workspace Business Plus (5TB+Vault)", "zh-tw": "Google Workspace Business Plus", en: "Google Workspace Business Plus (5TB)", ja: "Google Workspace Plus (5TB)" }, sku: "BCS-GWS-211", hkd: 172.70, usd: 172.70 / 7.84 },
+        { id: "d365-bc", label: { zh: "Microsoft Dynamics 365 Business Central 云 ERP", "zh-tw": "Dynamics 365 Business Central 雲 ERP", en: "Dynamics 365 Business Central Essentials ERP", ja: "Dynamics 365 Business Central ERP" }, sku: "BCS-D365-1111", hkd: 659.86, usd: 659.86 / 7.84 },
+        { id: "d365-sales", label: { zh: "Dynamics 365 Sales Enterprise 销售 CRM (Attach)", "zh-tw": "Dynamics 365 Sales CRM (Attach)", en: "Dynamics 365 Sales Enterprise Attach", ja: "Dynamics 365 Sales CRM (Attach)" }, sku: "BCS-D365-915", hkd: 164.96, usd: 164.96 / 7.84 }
       ],
       highlights: {
         zh: ["官方企业目录价（HKD 未含税，有效期至 2027-02-28）", "Gemini 企业版原生嵌入 Gmail、Docs、Sheets 与 Meet，承诺企业输入数据绝不用于公共模型训练", "Dynamics 365 Business Central 支持中、港、新跨国多账套财务合并、多币种汇率与进销存管理", "支持对公月结/年结账单，免除海外企业卡风控断服风险"],
@@ -628,10 +628,10 @@
       unitLabel: { zh: "用户/月", "zh-tw": "用戶/月", en: "user/mo", ja: "ユーザー/月" },
       defaultQty: 10,
       variants: [
-        { id: "dbx-std", label: { zh: "Business Standard 标准团队版 (5TB 共享) ★", "zh-tw": "Business Standard 標準團隊版 (5TB) ★", en: "Business Standard (5TB Pool) ★", ja: "Business Standard (5TB共有) ★" }, sku: "FIN-DBX-75", hkd: 116.55, usd: 116.55 / 7.84, default: true },
-        { id: "dbx-srv", label: { zh: "Business + Server Integration 服务器同步版", "zh-tw": "Business + Server 伺服器同步版", en: "Business + Server Integration", ja: "Business + サーバー連携版" }, sku: "FIN-DBX-74", hkd: 155.10, usd: 155.10 / 7.84 },
-        { id: "dbx-adv", label: { zh: "Business Advanced 高级版 (弹性大容量+审计)", "zh-tw": "Business Advanced 高級審計版", en: "Business Advanced (Audit + Tiered Storage)", ja: "Business Advanced (大容量＋監査)" }, sku: "FIN-DBX-72", hkd: 186.48, usd: 186.48 / 7.84 },
-        { id: "dbx-sign", label: { zh: "Dropbox Sign (原HelloSign) 企业电子签 (按月折算)", "zh-tw": "Dropbox Sign 企業電子簽章", en: "Dropbox Sign Enterprise eSignature (HK$372.96/yr)", ja: "Dropbox Sign 法人電子署名" }, sku: "FIN-DBX-302", hkd: 31.08, usd: 31.08 / 7.84 }
+        { id: "dbx-std", label: { zh: "Business Standard 标准团队版 (5TB 共享) ★", "zh-tw": "Business Standard 標準團隊版 (5TB) ★", en: "Business Standard (5TB Pool) ★", ja: "Business Standard (5TB共有) ★" }, sku: "BCS-DBX-75", hkd: 116.55, usd: 116.55 / 7.84, default: true },
+        { id: "dbx-srv", label: { zh: "Business + Server Integration 服务器同步版", "zh-tw": "Business + Server 伺服器同步版", en: "Business + Server Integration", ja: "Business + サーバー連携版" }, sku: "BCS-DBX-74", hkd: 155.10, usd: 155.10 / 7.84 },
+        { id: "dbx-adv", label: { zh: "Business Advanced 高级版 (弹性大容量+审计)", "zh-tw": "Business Advanced 高級審計版", en: "Business Advanced (Audit + Tiered Storage)", ja: "Business Advanced (大容量＋監査)" }, sku: "BCS-DBX-72", hkd: 186.48, usd: 186.48 / 7.84 },
+        { id: "dbx-sign", label: { zh: "Dropbox Sign (原HelloSign) 企业电子签 (按月折算)", "zh-tw": "Dropbox Sign 企業電子簽章", en: "Dropbox Sign Enterprise eSignature (HK$372.96/yr)", ja: "Dropbox Sign 法人電子署名" }, sku: "BCS-DBX-302", hkd: 31.08, usd: 31.08 / 7.84 }
       ],
       highlights: {
         zh: ["块级差分同步专利：修改几百 MB 的 PSD / AutoCAD 图纸仅上传变动字节，跨国传输极快", "外发客户链接支持密码保护、有效期截止与禁止下载仅在线预览", "离职员工设备一键远程擦除企业同步文件夹", "Dropbox Sign 提供防篡改数字指纹与国际合规电子合同签署审计链"],
@@ -652,7 +652,7 @@
       route: "/pricing/crowdstrike",
       visual: "studio-crowdstrike",
       billingKind: "license_annual",
-      validUntil: "2026-12-31",
+      validUntil: "2027-06-30",
       title: {
         zh: "CrowdStrike Falcon 云原生终端安全 EDR 与威胁情报订阅",
         "zh-tw": "CrowdStrike Falcon 雲原生終端保安 EDR 與威脅情報訂閱",
@@ -719,11 +719,11 @@
       unitLabel: { zh: "套/年", "zh-tw": "套/年", en: "license/yr", ja: "本/年" },
       defaultQty: 5,
       variants: [
-        { id: "veeam-m365", label: { zh: "Veeam Backup for M365 (HK$166.28/年)", "zh-tw": "Veeam Backup for M365 (HK$166.28/年)", en: "Veeam Backup for M365 (HK$166.28/user/yr)", ja: "Veeam Backup for M365 (年額)" }, sku: "FIN-VEE-286", usd: 166.28 / 7.84, default: true },
+        { id: "veeam-m365", label: { zh: "Veeam Backup for M365 (HK$166.28/年)", "zh-tw": "Veeam Backup for M365 (HK$166.28/年)", en: "Veeam Backup for M365 (HK$166.28/user/yr)", ja: "Veeam Backup for M365 (年額)" }, sku: "BCS-VEE-286", usd: 166.28 / 7.84, default: true },
         { id: "veeam-vul", label: { zh: "Veeam Data Platform 虚拟机/服务器许可 (每负载/年)", "zh-tw": "Veeam Data Platform 伺服器許可", en: "Veeam Data Platform Essentials (Per Workload/yr)", ja: "Veeam Data Platform (サーバー/年)" }, sku: "VEE-DP-VUL", usd: 108.00 },
-        { id: "acronis-wk", label: { zh: "Acronis Cyber Protect 整机云灾备 (每工作负载/年)", "zh-tw": "Acronis Cyber Protect 整機雲災備", en: "Acronis Cyber Protect Standard (Per Workload/yr)", ja: "Acronis Cyber Protect (年額)" }, sku: "FIN-ACR-2354", usd: 69.00 },
-        { id: "hexnode-pro", label: { zh: "Hexnode UEM 手机/平板/Mac 跨平台 MDM (每台/年)", "zh-tw": "Hexnode UEM 跨平台設備管控", en: "Hexnode UEM Pro MDM (US$2.20/mo × 12)", ja: "Hexnode UEM Pro MDM (年額)" }, sku: "FIN-HEX-3683", usd: 26.40 },
-        { id: "vkey-vos", label: { zh: "V-Key V-OS 金融级移动身份安全 SDK/许可 (每年)", "zh-tw": "V-Key V-OS 金融級移動身份安全", en: "V-Key V-OS Trusted Identity (HK$24/mo × 12)", ja: "V-Key V-OS モバイル認証 (年額)" }, sku: "FIN-VKY-1920", usd: (24 * 12) / 7.84 }
+        { id: "acronis-wk", label: { zh: "Acronis Cyber Protect 整机云灾备 (每工作负载/年)", "zh-tw": "Acronis Cyber Protect 整機雲災備", en: "Acronis Cyber Protect Standard (Per Workload/yr)", ja: "Acronis Cyber Protect (年額)" }, sku: "BCS-ACR-2354", usd: 69.00 },
+        { id: "hexnode-pro", label: { zh: "Hexnode UEM 手机/平板/Mac 跨平台 MDM (每台/年)", "zh-tw": "Hexnode UEM 跨平台設備管控", en: "Hexnode UEM Pro MDM (US$2.20/mo × 12)", ja: "Hexnode UEM Pro MDM (年額)" }, sku: "BCS-HEX-3683", usd: 26.40 },
+        { id: "vkey-vos", label: { zh: "V-Key V-OS 金融级移动身份安全 SDK/许可 (每年)", "zh-tw": "V-Key V-OS 金融級移動身份安全", en: "V-Key V-OS Trusted Identity (HK$24/mo × 12)", ja: "V-Key V-OS モバイル認証 (年額)" }, sku: "BCS-VKY-1920", usd: (24 * 12) / 7.84 }
       ],
       highlights: {
         zh: ["Veeam 支持不可变备份存储库（Immutable Repository），即使管理员密码被盗勒索软件也无法删除备份", "Instant VM Recovery 技术可在几分钟内直接从备份文件拉起故障业务服务器", "Hexnode UEM（US$2.20/月起）轻松锁定企业 iPad、POS 终端、安卓扫码枪与 Mac", "可搭配群晖 Synology NAS 构建“本地高速恢复 + 云端异地容灾”3-2-1 架构"],
@@ -869,7 +869,7 @@
       route: "/pricing/fortinet",
       visual: "studio-fortigate",
       billingKind: "hardware",
-      validUntil: "2026-12-31",
+      validUntil: "2027-06-30",
       title: {
         zh: "Fortinet FortiGate 企业下一代防火墙 (NGFW) 与 SD-WAN 安全网关",
         "zh-tw": "Fortinet FortiGate 企業下一代防火牆 (NGFW) 與 SD-WAN 保安閘道",
@@ -928,7 +928,7 @@
       ribbon: { zh: "零年费授权", "zh-tw": "零年費授權", en: "Zero License Fee", ja: "年間ライセンス0円" },
       ribbonType: "tier",
       billingKind: "hardware",
-      validUntil: "2026-12-31",
+      validUntil: "2027-06-30",
       title: {
         zh: "Ubiquiti UniFi 企业级 Wi-Fi 7 吸顶无线 AP、万兆核心网关与 PoE 交换机",
         "zh-tw": "Ubiquiti UniFi 企業級 Wi-Fi 7 吸頂無線 AP、萬兆核心閘道與 PoE 交換機",
@@ -985,7 +985,7 @@
       route: "/pricing/synology",
       visual: "studio-synology",
       billingKind: "hardware",
-      validUntil: "2026-12-31",
+      validUntil: "2027-06-30",
       title: {
         zh: "Synology 群晖企业级私有云文件服务器与免授权 M365 备份一体机",
         "zh-tw": "Synology 群暉企業級私有雲檔案伺服器與免授權 M365 備份一體機",
@@ -1044,7 +1044,7 @@
       visual: "studio-device-ops",
       galleryPhoto: "./assets/turnkey-build/real-cisco-aruba-rack.webp",
       billingKind: "subscription",
-      validUntil: "2026-12-31",
+      validUntil: "2027-06-30",
       title: {
         zh: "机房服务器、防火墙与交换机 7×24 按台托管运维（全球阶梯单价）",
         "zh-tw": "機房伺服器、防火牆與交換機 7×24 按台託管運維（全球階梯單價）",
@@ -1097,7 +1097,7 @@
       ribbon: { zh: "交钥匙工程", "zh-tw": "交鑰匙工程", en: "Turnkey Build", ja: "新設オフィス一括" },
       ribbonType: "brand",
       billingKind: "onetime",
-      validUntil: "2026-12-31",
+      validUntil: "2027-06-30",
       title: {
         zh: "新办公室 IT 弱电装修、机房组网与会议室交钥匙开荒工程",
         "zh-tw": "新辦公室 IT 弱電裝修、機房組網與會議室交鑰匙開荒工程",
@@ -1145,7 +1145,7 @@
       photoUrl: "./assets/turnkey-build/real-warehouse-lift.webp",
       galleryPhoto: "./assets/brocent-itad-certificate-destruction-vietnam-redacted.webp",
       billingKind: "onetime",
-      validUntil: "2026-12-31",
+      validUntil: "2027-06-30",
       title: {
         zh: "企业办公室周末零停机 IT 搬迁 & ISO 认证旧设备数据销毁回收 (ITAD)",
         "zh-tw": "企業辦公室週末零停機 IT 搬遷 & ISO 認證舊設備數據銷毀回收 (ITAD)",
@@ -1190,7 +1190,7 @@
       route: "/pricing/penetration-testing",
       visual: "studio-pentest",
       billingKind: "onetime",
-      validUntil: "2026-12-31",
+      validUntil: "2027-06-30",
       title: {
         zh: "企业外网 Web / API 人工渗透测试与修复免费复测服务",
         "zh-tw": "企業外網 Web / API 人工滲透測試與修復免費複測服務",
@@ -1231,7 +1231,7 @@
   
   const heroSlides = [
     {
-      id: "slide-finos",
+      id: "slide-cloud-catalog",
       tag: { zh: "官方授权商业订阅", "zh-tw": "官方授權商業訂閱", en: "AUTHORIZED COMMERCIAL CHANNEL", ja: "メーカー正規法人ライセンス" },
       title: { zh: "国际主流企业软件 · 阶梯团购直采季", "zh-tw": "國際主流企業軟件 · 階梯團購直採季", en: "Enterprise Cloud & Security Licensing at Volume Tiers", ja: "法人クラウド＆セキュリティ 段階ボリューム直販" },
       sub: { zh: "Bitdefender 满50席直降17% · Cisco Duo HK$288/年 · AvePoint M365备份 HK$16.49/月 · 支持中/港/新本地对公发票", "zh-tw": "Bitdefender 滿50席直降17% · Cisco Duo HK$288/年 · AvePoint M365備份 HK$16.49/月 · 支援中/港/新對公發票", en: "Bitdefender -17% at 50+ seats · Cisco Duo HK$288/yr · AvePoint Backup HK$16.49/mo · Local CN/HK/SG corporate billing", ja: "Bitdefender 50席〜17%OFF・Cisco Duo HK$288/年・AvePoint HK$16.49/月・中港新の現地通貨請求対応" },
@@ -1254,7 +1254,7 @@
       id: "slide-managed",
       tag: { zh: "博迅自营王牌 · 14 市场透明目录价", "zh-tw": "博迅自營王牌 · 14 市場透明目錄價", en: "BROCENT FLAGSHIP · 14 APAC MARKETS", ja: "博迅フラッグシップ · 14市場明朗定価" },
       title: { zh: "企业 IT 包月托管与 100+ 国工程师工时卡", "zh-tw": "企業 IT 包月託管與 100+ 國工程師工時卡", en: "Managed IT Subscriptions & 100+ Country Token Cards", ja: "法人IT月額フル保守＆100カ国共通エンジニア時間カード" },
-      sub: { zh: "香港 HK$195/席起 · 新加坡 S$32/席起 · 官网标价即正式合同报价，无需冗长议价电话", "zh-tw": "香港 HK$195/席起 · 新加坡 S$32/席起 · 官網標價即正式合約報價，無需冗長議價電話", en: "From HK$195 / S$32 / US$25 per seat · Website price equals formal written quote — zero haggling", ja: "香港HK$195・シンガポールS$32/席〜・Web公開価格そのままの正式見積を即時発行" },
+      sub: { zh: "香港 HK$195/席起 · 新加坡 S$100/席起 · 官网标价即正式合同报价，无需冗长议价电话", "zh-tw": "香港 HK$195/席起 · 新加坡 S$100/席起 · 官網標價即正式合約報價，無需冗長議價電話", en: "From HK$195 / S$100 / US$25 per seat · Website price equals formal written quote — zero haggling", ja: "香港HK$195・シンガポールS$100/席〜・Web公開価格そのままの正式見積を即時発行" },
       cta: { zh: "选配包月方案 →", "zh-tw": "選配包月方案 →", en: "Explore Managed IT →", ja: "保守プランを選ぶ →" },
       actionProductId: "managed-it-plan",
       bgAccent: "linear-gradient(135deg, #0b1426 0%, #0f766e 100%)",
