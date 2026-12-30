@@ -2313,7 +2313,7 @@
 
         const curSel = document.getElementById("top-cur-sel");
         curSel.innerHTML = Object.values(BASE.currencies).map(c =>
-          (() => { const lbl = loc(c.label); const disp = (!lbl || lbl.toUpperCase() === c.code.toUpperCase()) ? `(${c.symbol.trim()})` : lbl; return `<option value="${c.code}" ${c.code === state.currency ? "selected" : ""}>${c.code} ${esc(disp)}</option>`; })()
+          (() => { const lbl = (loc(c.label) || "").replace(new RegExp("^" + c.code + "\\s*", "i"), "").trim(); const disp = lbl || `(${c.symbol.trim()})`; return `<option value="${c.code}" ${c.code === state.currency ? "selected" : ""}>${c.code} ${esc(disp)}</option>`; })()
         ).join("");
         document.getElementById("top-lang-sel").value = state.lang;
 

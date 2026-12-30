@@ -1113,7 +1113,7 @@
         const curOrder = ["HKD", "SGD", "CNY", "USD", "EUR", "GBP", "JPY", "TWD", "MYR", "THB", "VND", "IDR", "INR", "KRW", "AUD", "AED", "MOP", "BRL", "MXN"];
         document.getElementById("top-cur-sel").innerHTML = curOrder.filter(k => BASE.currencies[k]).map(k => {
           const m = BASE.currencies[k];
-          const lbl = loc(m.label); const disp = (!lbl || lbl.toUpperCase() === k.toUpperCase()) ? `(${m.symbol.trim()})` : lbl; return `<option value="${k}" ${state.currency === k ? "selected" : ""}>${k} ${esc(disp)}</option>`;
+          const lbl = (loc(m.label) || "").replace(new RegExp("^" + k + "\\s*", "i"), "").trim(); const disp = lbl || `(${m.symbol.trim()})`; return `<option value="${k}" ${state.currency === k ? "selected" : ""}>${k} ${esc(disp)}</option>`;
         }).join("");
 
         const isDone = state.step === "confirmed";
