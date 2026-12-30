@@ -186,13 +186,27 @@
   ]
 }
   </script>
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var qTheme = params.get('theme');
+        var saved = localStorage.getItem('theme');
+        var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = qTheme ? qTheme === 'dark' : (saved ? saved === 'dark' : sysDark);
+        if (isDark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
+      color-scheme: light;
       --bg: #FFFFFF;
+      --surface: #FFFFFF;
       --stone: #F5F4F0;
       --stone-2: #EAE7DF;
       --ink: #0B0C0F;
@@ -207,6 +221,22 @@
       --sans: "Inter", "PingFang SC", "PingFang HK", "Noto Sans SC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
+    html.dark {
+      color-scheme: dark;
+      --bg: #090B10;
+      --surface: #121722;
+      --stone: #101520;
+      --stone-2: #1B2333;
+      --ink: #F8FAFC;
+      --ink-2: #DCE4F0;
+      --ink-3: #B4C1D4;
+      --line: #253045;
+      --accent: #F05A28;
+      --accent-hover: #FF6E3D;
+      --teal: #2DD4BF;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --green: #34D399;
+    }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
     body {
@@ -217,6 +247,7 @@
       -webkit-font-smoothing: antialiased;
       font-feature-settings: "tnum" 1;
       line-height: 1.6;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
     .mono { font-family: var(--mono); }
     .nb { white-space: nowrap; }
@@ -226,8 +257,11 @@
 
     /* Clean Apple / FortiOS Product Header */
     .top-header {
-      background: #FFFFFF;
+      background: var(--surface);
       border-bottom: 1px solid var(--line);
+    }
+    html.dark .top-header {
+      background: #0B0E15;
     }
     .top-header-in {
       height: 58px;
@@ -235,6 +269,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+    }
+    .logo-mark {
+      background: #0B0C0F;
+      color: #FFFFFF;
+      border: 1px solid transparent;
+    }
+    html.dark .logo-mark {
+      background: #172030;
+      border-color: #33425B;
+      color: #F8FAFC;
     }
 
     /* Sticky 5-Tab Chapter Bar — wraps cleanly on mobile so ZERO tabs are ever hidden off-screen! */
@@ -247,6 +291,11 @@
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid #C8C4B8;
       box-shadow: 0 6px 20px rgba(11, 12, 15, 0.04);
+    }
+    html.dark .chapter-bar {
+      background: rgba(11, 14, 21, 0.94);
+      border-bottom-color: #253045;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
     }
     .chapter-in {
       display: flex;
@@ -282,14 +331,25 @@
       transition: all 0.15s ease;
       white-space: nowrap;
     }
+    html.dark .ctab {
+      background: #161D2B;
+      border-color: #253147;
+      color: #DCE4F0;
+    }
     @media (max-width: 639px) {
       .ctab { font-size: 12.5px; padding: 6px 10px; flex: 1 1 auto; justify-content: center; }
     }
     .ctab:hover { background: var(--stone-2); }
     .ctab.active {
-      background: var(--ink);
+      background: #0B0C0F;
       color: #FFFFFF;
       box-shadow: 0 2px 8px rgba(11, 12, 15, 0.18);
+    }
+    html.dark .ctab.active {
+      background: #F8FAFC;
+      color: #090B10;
+      border-color: #F8FAFC;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
     }
     .ctab-badge {
       font-family: var(--mono);
@@ -300,15 +360,57 @@
       color: #B9380E;
       font-weight: 800;
     }
+    html.dark .ctab-badge {
+      background: rgba(240, 90, 40, 0.24);
+      color: #FF9C7D;
+    }
     .ctab.active .ctab-badge {
       background: #2DD4BF;
       color: #041311;
+    }
+    html.dark .ctab.active .ctab-badge {
+      background: #0D5C63;
+      color: #CCFBF1;
+    }
+
+    /* Layer Switcher Pills (Tab 2) */
+    .lbtn {
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--stone);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lbtn:hover { background: var(--stone-2); }
+    .lbtn.active {
+      background: #0B0C0F;
+      color: #FFFFFF;
+      border-color: #0B0C0F;
+    }
+    html.dark .lbtn.active {
+      background: #F8FAFC;
+      color: #090B10;
+      border-color: #F8FAFC;
     }
 
     /* SSR Tab Panels */
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
     @media print { .tab-panel { display: block !important; } }
+
+    /* Hero Band (Light & Dark Mode) */
+    .hero-band {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 55%, #F5F4F0 100%);
+    }
+    html.dark .hero-band {
+      background:
+        radial-gradient(ellipse at 25% 0%, rgba(45, 212, 191, 0.09) 0%, transparent 58%),
+        linear-gradient(180deg, #090B10 0%, #0D121B 100%);
+    }
 
     /* Balanced Display Typography — Zero Orphan Line-Breaks */
     .eyebrow {
@@ -368,14 +470,23 @@
     .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
     .btn-outline {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      background: #FFFFFF; color: var(--ink);
+      background: var(--surface); color: var(--ink);
       border: 1.5px solid var(--ink);
       font-weight: 800; font-size: 14.5px;
       padding: 12px 22px; border-radius: 8px;
       cursor: pointer; text-decoration: none;
-      transition: background 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
     .btn-outline:hover { background: var(--stone); }
+    html.dark .btn-outline {
+      background: #151C2A;
+      border-color: #475569;
+      color: #F8FAFC;
+    }
+    html.dark .btn-outline:hover {
+      background: #1E273B;
+      border-color: #F8FAFC;
+    }
 
     /* Tactile Studio Window & Anodized Dark Hardware Materials */
     .studio-window {
@@ -388,6 +499,12 @@
         0 28px 60px -16px rgba(11, 14, 20, 0.32),
         0 4px 16px rgba(11, 14, 20, 0.12);
       overflow: hidden;
+    }
+    html.dark .studio-window {
+      border-color: #33425B;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 28px 64px -12px rgba(0, 0, 0, 0.72);
     }
     .studio-chrome {
       background: linear-gradient(180deg, #1F2633 0%, #171C26 100%);
@@ -431,18 +548,25 @@
 
     /* Tactile Surfaces & Bento Cards */
     .surface-card {
-      background: #FFFFFF;
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 26px;
       box-shadow: 0 2px 10px rgba(11, 12, 15, 0.025);
     }
+    html.dark .surface-card {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 10px 26px rgba(0, 0, 0, 0.3);
+    }
     .surface-featured {
-      background: #FFFFFF;
+      background: var(--surface);
       border: 2px solid var(--ink);
       border-radius: 14px;
       padding: 26px;
       box-shadow: 0 16px 36px -14px rgba(11, 12, 15, 0.12);
+    }
+    html.dark .surface-featured {
+      border-color: #2DD4BF;
+      box-shadow: inset 0 1px 0 rgba(45, 212, 191, 0.14), 0 18px 42px -14px rgba(45, 212, 191, 0.16);
     }
     .bento-visual {
       background: linear-gradient(180deg, #161C26 0%, #0E1219 100%);
@@ -451,6 +575,10 @@
       border-radius: 11px;
       padding: 18px;
       color: #FFFFFF;
+    }
+    html.dark .bento-visual {
+      background: linear-gradient(180deg, #0D121B 0%, #080B11 100%);
+      border-color: #2B374D;
     }
 
     /* Physical Desk Monitor Mockup */
@@ -472,7 +600,7 @@
 
     /* Expandable Drawers */
     details.spec-drawer {
-      background: #FFFFFF;
+      background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 12px;
       padding: 16px 22px;
@@ -498,40 +626,96 @@
       padding: 3px 9px; border-radius: 6px;
     }
 
-    /* Language Switch */
+    /* Language Switch & Brocent ThemeToggle */
     .lang-switch {
       display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--stone);
     }
     .lang-opt {
-      padding: 5px 10px; font-size: 12px; font-weight: 800; color: var(--ink-2); cursor: pointer; border: none; background: transparent;
+      padding: 5px 9px; font-size: 12px; font-weight: 800; color: var(--ink-2); cursor: pointer; border: none; background: transparent;
     }
-    .lang-opt.active { background: var(--ink); color: #FFFFFF; }
+    .lang-opt.active { background: #0B0C0F; color: #FFFFFF; }
+    html.dark .lang-opt.active { background: #F8FAFC; color: #090B10; }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--stone);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .theme-btn:hover { background: var(--stone-2); }
+    .theme-btn .icon-sun { display: none; }
+    .theme-btn .icon-moon { display: block; }
+    html.dark .theme-btn .icon-sun { display: block; color: #FCD34D; }
+    html.dark .theme-btn .icon-moon { display: none; }
+
+    /* Form Controls in Light & Dark Mode */
+    input[type="search"], input[type="email"], input[type="text"] {
+      background: var(--surface);
+      color: var(--ink);
+    }
+    html.dark input[type="search"], html.dark input[type="email"], html.dark input[type="text"] {
+      background: #0F141F;
+      color: #F8FAFC;
+      border-color: #36455E !important;
+    }
+    html.dark input::placeholder { color: #8B9BB4; }
+
+    /* Comprehensive Dark Mode Remapping for Utility Classes */
+    html.dark .bg-white { background-color: #161D2B !important; }
+    html.dark .bg-\[\#F5F4F0\] { background-color: #0F141E !important; }
+    html.dark .bg-\[\#EAE7DF\] { background-color: #212B3E !important; }
+    html.dark .bg-\[\#E8F3F3\] { background-color: rgba(45, 212, 191, 0.15) !important; }
+    html.dark .bg-\[\#DCFCE7\], html.dark .bg-\[\#ECFDF5\] { background-color: rgba(16, 185, 129, 0.16) !important; }
+    html.dark .bg-\[\#FEF3C7\] { background-color: rgba(245, 158, 11, 0.18) !important; }
+    html.dark span.bg-\[\#0B0C0F\] { background-color: #2DD4BF !important; color: #041311 !important; }
+    html.dark div.bg-\[\#0B0C0F\], html.dark footer.bg-\[\#0B0C0F\] {
+      background-color: #06080D !important;
+      border-color: #243044 !important;
+    }
+    html.dark .text-\[\#0B0C0F\]:not(.bg-\[\#F59E0B\]):not(.bg-\[\#2DD4BF\]),
+    html.dark .text-\[\#0B0B0E\] { color: #F8FAFC !important; }
+    html.dark .text-\[\#1C1E26\], html.dark .text-\[\#2E2E3A\] { color: #DCE4F0 !important; }
+    html.dark .text-\[\#383B47\] { color: #B4C1D4 !important; }
+    html.dark .text-\[\#0D5C63\] { color: #5EEAD4 !important; }
+    html.dark .text-\[\#0A7B52\], html.dark .text-\[\#166534\], html.dark .text-\[\#065F46\] { color: #6EE7B7 !important; }
+    html.dark .text-\[\#92400E\] { color: #FCD34D !important; }
+    html.dark .text-\[\#D94E1F\] { color: #FF7D52 !important; }
+    html.dark .border-\[\#DFDCD3\], html.dark .border-\[\#EAE7DF\] { border-color: #253045 !important; }
+    html.dark .border-\[\#0B0C0F\], html.dark .border-\[\#1C1E26\] { border-color: #3B4A64 !important; }
+    html.dark .divide-\[\#EAE7DF\] > :not([hidden]) ~ :not([hidden]) { border-color: #222C3E !important; }
 
     /* Modals */
     .modal-mask {
       position: fixed; inset: 0; z-index: 100;
-      background: rgba(11, 12, 15, 0.65);
-      backdrop-filter: blur(4px);
+      background: rgba(5, 7, 11, 0.74);
+      backdrop-filter: blur(5px);
       display: none; align-items: center; justify-content: center;
       padding: 18px;
     }
     .modal-mask.open { display: flex; }
     .modal-card {
-      background: #FFFFFF; color: var(--ink);
-      border: 1.5px solid var(--ink); border-radius: 14px;
+      background: var(--surface); color: var(--ink);
+      border: 1.5px solid var(--line); border-radius: 14px;
       max-width: 760px; width: 100%; max-height: 88vh; overflow-y: auto;
       padding: 28px;
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. CLEAN PRODUCTION TOP HEADER (Zero Debug Clutter!) -->
+  <!-- 1. CLEAN PRODUCTION TOP HEADER (With Brocent Light/Dark ThemeToggle!) -->
   <header class="top-header">
     <div class="shell top-header-in">
-      <div class="flex items-center gap-3">
-        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#0B0C0F] text-white mono text-sm font-bold shadow-sm">B_</span>
+      <div class="flex items-center gap-2.5">
+        <span class="logo-mark inline-flex items-center justify-center w-8 h-8 rounded-lg mono text-sm font-bold shadow-sm">B_</span>
         <div class="flex items-center gap-2">
           <span class="font-black text-lg tracking-tight">BerryOS</span>
           <span class="hidden sm:inline-block text-xs font-bold px-2.5 py-0.5 rounded-md bg-[#E8F3F3] text-[#0D5C63]">
@@ -542,12 +726,20 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-opt active" data-lang-btn="zh" onclick="switchLang('zh')">简体</button>
           <button type="button" class="lang-opt" data-lang-btn="zh-tw" onclick="switchLang('zh-tw')">繁體</button>
           <button type="button" class="lang-opt" data-lang-btn="en" onclick="switchLang('en')">EN</button>
         </div>
+        <button type="button" id="themeToggle" onclick="toggleTheme()" class="theme-btn" aria-label="Toggle dark mode" title="切换浅色 / 深色模式 (Light / Dark)">
+          <svg class="icon-moon w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
+          </svg>
+          <svg class="icon-sun w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" />
+          </svg>
+        </button>
         <button type="button" onclick="openLead('BerryOS 15-Min Live Demo')" class="hidden sm:inline-flex btn-primary !py-2 !px-4 !text-xs">
           <span data-i18n="zh">预约演示</span>
           <span data-i18n="zh-tw" hidden>預約演示</span>
@@ -597,7 +789,7 @@
          ===================================================================== -->
     <section id="panel-overview" role="tabpanel" aria-labelledby="tabbtn-overview" class="tab-panel active">
       <!-- HERO SECTION -->
-      <div class="bg-gradient-to-b from-white via-white to-[#F5F4F0] pt-10 pb-16 md:pt-14 md:pb-20 border-b border-[#DFDCD3]">
+      <div class="hero-band pt-10 pb-16 md:pt-14 md:pb-20 border-b border-[#DFDCD3]">
         <div class="shell">
           <div class="eyebrow">
             <span data-i18n="zh">博迅自研远程监控与安全运维平台</span>
@@ -1056,7 +1248,7 @@
                 <span data-i18n="en" hidden>Live release roadmap and weekly updates,<br class="hidden sm:inline" /> shared openly with every client.</span>
               </h2>
             </div>
-            <button type="button" onclick="activateTab('roadmap')" class="btn-outline !bg-white self-start md:self-auto">
+            <button type="button" onclick="activateTab('roadmap')" class="btn-outline self-start md:self-auto">
               <span data-i18n="zh">查看全部 4 期周报与 20 项功能明细 →</span>
               <span data-i18n="zh-tw" hidden>查看全部 4 期週報與 20 項功能明細 →</span>
               <span data-i18n="en" hidden>Open Full Changelog &amp; 20-Module Matrix →</span>
@@ -1417,7 +1609,7 @@
               </div>
 
               <!-- Zone B: Customer Firewall Boundary -->
-              <div class="lg:col-span-2 p-4 rounded-xl bg-[#0B0C0F] text-white flex flex-col items-center justify-center text-center gap-2">
+              <div class="lg:col-span-2 p-4 rounded-xl bg-[#0B0C0F] text-white border border-[#2A364B] flex flex-col items-center justify-center text-center gap-2">
                 <span class="px-2.5 py-0.5 rounded bg-[#D94E1F] mono text-xs font-extrabold">0 INBOUND</span>
                 <div class="font-black text-sm mt-1" data-i18n="zh">客户防火墙保持全关</div>
                 <div class="font-black text-sm mt-1" data-i18n="zh-tw" hidden>客戶防火牆保持全關</div>
@@ -1528,11 +1720,11 @@
                   <span data-i18n="en" hidden>Five Clean Platform Layers (Click any layer to inspect)</span>
                 </h3>
                 <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 mt-4">
-                  <button type="button" onclick="selectLayer(5)" data-lbtn="5" class="p-2.5 rounded-lg bg-[#0B0C0F] text-white text-xs font-extrabold cursor-pointer">L5 工作台</button>
-                  <button type="button" onclick="selectLayer(4)" data-lbtn="4" class="p-2.5 rounded-lg bg-[#F5F4F0] text-[#0B0C0F] text-xs font-extrabold cursor-pointer">L4 诊断与签批</button>
-                  <button type="button" onclick="selectLayer(3)" data-lbtn="3" class="p-2.5 rounded-lg bg-[#F5F4F0] text-[#0B0C0F] text-xs font-extrabold cursor-pointer">L3 资产与补丁</button>
-                  <button type="button" onclick="selectLayer(2)" data-lbtn="2" class="p-2.5 rounded-lg bg-[#F5F4F0] text-[#0B0C0F] text-xs font-extrabold cursor-pointer">L2 加密通道</button>
-                  <button type="button" onclick="selectLayer(1)" data-lbtn="1" class="p-2.5 rounded-lg bg-[#F5F4F0] text-[#0B0C0F] text-xs font-extrabold cursor-pointer">L1 终端与探针</button>
+                  <button type="button" onclick="selectLayer(5)" data-lbtn="5" class="lbtn active">L5 工作台</button>
+                  <button type="button" onclick="selectLayer(4)" data-lbtn="4" class="lbtn">L4 诊断与签批</button>
+                  <button type="button" onclick="selectLayer(3)" data-lbtn="3" class="lbtn">L3 资产与补丁</button>
+                  <button type="button" onclick="selectLayer(2)" data-lbtn="2" class="lbtn">L2 加密通道</button>
+                  <button type="button" onclick="selectLayer(1)" data-lbtn="1" class="lbtn">L1 终端与探针</button>
                 </div>
 
                 <div class="mt-5 p-5 rounded-xl bg-[#F5F4F0] border border-[#DFDCD3]">
@@ -2369,17 +2561,28 @@
       updateInteractiveLabels();
     }
 
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+        try {
+          if (!localStorage.getItem('theme')) {
+            document.documentElement.classList.toggle('dark', e.matches);
+          }
+        } catch (err) {}
+      });
+    }
+
     function selectLayer(num) {
       [1,2,3,4,5].forEach(n => {
         const p = document.querySelector('[data-lpanel="' + n + '"]');
         const b = document.querySelector('[data-lbtn="' + n + '"]');
         const on = n === num;
         if (p) p.hidden = !on;
-        if (b) {
-          b.className = on
-            ? 'p-2.5 rounded-lg bg-[#0B0C0F] text-white text-xs font-extrabold cursor-pointer'
-            : 'p-2.5 rounded-lg bg-[#F5F4F0] text-[#0B0C0F] text-xs font-extrabold cursor-pointer';
-        }
+        if (b) b.className = on ? 'lbtn active' : 'lbtn';
       });
     }
 
