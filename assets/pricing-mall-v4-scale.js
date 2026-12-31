@@ -346,17 +346,22 @@
 
   
   const extraBrands = [
-    { id: "Apple", name: "Apple 苹果商用", color: "#111827", badge: "Mac直采" },
-    { id: "APC", name: "APC 施耐德", color: "#15803d", badge: "机房UPS" },
-    { id: "Yealink", name: "Yealink 亿联", color: "#0d9488", badge: "Teams会议" },
-    { id: "Adobe", name: "Adobe", color: "#dc2626", badge: "PDF/创意" },
-    { id: "Okta", name: "Okta / 1Password", color: "#1e40af", badge: "零信任SSO" },
-    { id: "DigiCert", name: "DigiCert", color: "#0284c7", badge: "SSL证书" },
-    { id: "Jamf", name: "Jamf", color: "#4f46e5", badge: "Apple管控" },
-    { id: "Kingston", name: "Kingston / Samsung", color: "#334155", badge: "服务器内存SSD" },
-    { id: "CommScope", name: "CommScope / FS", color: "#0369a1", badge: "光模块布线" }
+    { id: "HPE", logo: "./assets/logos/hpe.svg", name: { zh: "HPE 慧与", "zh-tw": "HPE 慧與", en: "HPE ProLiant", ja: "HPE ProLiant" }, color: "#01a982", badge: { zh: "ProLiant服务器", "zh-tw": "ProLiant伺服器", en: "Rack Servers", ja: "サーバー" } },
+    { id: "APC", logo: "./assets/logos/apc.svg", name: { zh: "APC 施耐德", "zh-tw": "APC 施耐德", en: "APC Schneider", ja: "APC Schneider" }, color: "#15803d", badge: { zh: "机房在线UPS", "zh-tw": "機房在線UPS", en: "Online UPS", ja: "機房UPS" } },
+    { id: "Yealink", logo: "./assets/logos/yealink.png", name: { zh: "Yealink 亿联", "zh-tw": "Yealink 億聯", en: "Yealink Rooms", ja: "Yealink" }, color: "#0d9488", badge: { zh: "4K视频会议", "zh-tw": "4K視訊會議", en: "Teams / Zoom AV", ja: "Web会議AV" } },
+    { id: "Adobe", logo: "./assets/logos/adobe-acrobat.svg", name: { zh: "Adobe", "zh-tw": "Adobe", en: "Adobe VIP", ja: "Adobe VIP" }, color: "#dc2626", badge: { zh: "Acrobat与创意", "zh-tw": "Acrobat與創意", en: "Acrobat & CC", ja: "PDF・Creative" } },
+    { id: "Okta", logo: "./assets/logos/okta.svg", name: { zh: "Okta · 1Password", "zh-tw": "Okta · 1Password", en: "Okta & 1Password", ja: "Okta & 1Password" }, color: "#1e40af", badge: { zh: "零信任SSO", "zh-tw": "零信任SSO", en: "Workforce IAM", ja: "ゼロトラストIAM" } },
+    { id: "DigiCert", logo: "./assets/logos/digicert.svg", name: { zh: "DigiCert", "zh-tw": "DigiCert", en: "DigiCert PKI", ja: "DigiCert" }, color: "#0284c7", badge: { zh: "OV/EV数字证书", "zh-tw": "OV/EV數碼證書", en: "TLS / SSL PKI", ja: "SSLサーバー証明書" } },
+    { id: "Jamf", logo: "./assets/logos/jamf.svg", name: { zh: "Jamf", "zh-tw": "Jamf", en: "Jamf Pro MDM", ja: "Jamf Pro" }, color: "#4f46e5", badge: { zh: "Apple设备管控", "zh-tw": "Apple設備管控", en: "Apple MDM", ja: "Apple端末管理" } },
+    { id: "Kingston", logo: "./assets/logos/kingston.svg", name: { zh: "Kingston · Samsung", "zh-tw": "Kingston · Samsung", en: "Kingston & Samsung", ja: "Kingston・Samsung" }, color: "#334155", badge: { zh: "ECC内存/企业SSD", "zh-tw": "ECC記憶體/企業SSD", en: "ECC RAM & NVMe", ja: "ECCメモリ・SSD" } },
+    { id: "CommScope", logo: "./assets/logos/commscope.svg", name: { zh: "CommScope", "zh-tw": "CommScope", en: "CommScope", ja: "CommScope" }, color: "#0369a1", badge: { zh: "万兆光模块布线", "zh-tw": "萬兆光模組佈線", en: "SFP+ & Cat6A", ja: "光モジュール配線" } }
   ];
-  MALL.brands = [...MALL.brands, ...extraBrands];
+  const seenBrandIds = new Set();
+  MALL.brands = [...MALL.brands, ...extraBrands].filter(function (b) {
+    if (!b || !b.id || seenBrandIds.has(b.id)) return false;
+    seenBrandIds.add(b.id);
+    return true;
+  });
 
   
   const l2Mapping = {

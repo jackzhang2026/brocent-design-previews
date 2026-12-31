@@ -126,12 +126,18 @@
 
     var mall = window.BROCENT_MALL_V3;
 
+    var rfqLoc = { zh: "按单报价", "zh-tw": "按單報價", en: "Quote on Request", ja: "個別見積" }[lang] || "Quote on Request";
     var cards = items.map(function (it) {
       var prodRef = (mall && Array.isArray(mall.products))
         ? mall.products.find(function (p) { return p.id === it.id; })
         : null;
       var titleObj = prodRef ? prodRef.title : it.title;
       var brandTxt = prodRef ? prodRef.brand : it.brand;
+      var isRfqPrice = Boolean(
+        (prodRef && (prodRef.rfqMode || (prodRef.variants && prodRef.variants[0] && prodRef.variants[0].rfq))) ||
+        /^(按单报价|按單報價|Request Quote|Quote on Request|個別見積|都度見積)$/i.test(String(it.priceDisplay || "").trim())
+      );
+      var dispPrice = isRfqPrice ? rfqLoc : (it.priceDisplay || "");
       var href = pdpBase + "?id=" + encodeURIComponent(it.id) + "&country=" + encodeURIComponent(countryId) + (lang !== "zh" ? "&lang=" + encodeURIComponent(lang) : "");
       return (
         '<a href="' + escHtml(href) + '" class="ads-card ads-card-interactive p-3.5 flex flex-col justify-between gap-2 min-w-[205px] max-w-[240px] shrink-0">' +
@@ -143,7 +149,7 @@
             '<div class="text-xs font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] line-clamp-2 leading-snug">' + escHtml(locText(titleObj)) + '</div>' +
           '</div>' +
           '<div class="pt-2 border-t border-black/[0.06] dark:border-white/[0.08] flex items-center justify-between text-xs">' +
-            '<span class="font-semibold tabular-nums text-[#1d1d1f] dark:text-white">' + escHtml(it.priceDisplay || "") + '</span>' +
+            '<span class="font-semibold tabular-nums text-[#1d1d1f] dark:text-white">' + escHtml(dispPrice) + '</span>' +
             '<span class="text-[#0071e3] dark:text-[#2997ff] font-medium">›</span>' +
           '</div>' +
         '</a>'

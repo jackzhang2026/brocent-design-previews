@@ -1306,7 +1306,7 @@
       return (
         '<div class="relative w-full h-full overflow-hidden select-none bg-[#07131c]">' +
           (theme.photo
-            ? '<img src="' + escAttr(theme.photo) + '" alt="' + escAttr(display) + '" class="absolute inset-0 w-full h-full object-cover object-center opacity-55 group-hover:scale-[1.05] transition-transform duration-700" loading="lazy" />'
+            ? '<img src="' + escAttr(theme.photo) + '" alt="' + escAttr(display) + '" class="absolute inset-0 w-full h-full object-cover object-center opacity-55 group-hover:scale-[1.05] transition-transform duration-700" decoding="async" />'
             : '') +
           '<div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(6,16,26,0.38) 0%, rgba(6,18,29,0.78) 54%, rgba(5,14,23,0.96) 100%);"></div>' +
           '<div class="relative z-10 w-full h-full ' + padCls + ' flex flex-col justify-between text-left">' +
@@ -1343,7 +1343,7 @@
             logos.map(function (lg) {
               return (
                 '<span class="inline-flex items-center justify-center h-7 px-2.5 rounded-lg bg-white/95 border border-white/40 shadow-sm">' +
-                  '<img src="' + escAttr(lg) + '" alt="' + escAttr(product.brand) + '" class="h-4 w-auto max-w-[78px] object-contain" loading="lazy" />' +
+                  '<img src="' + escAttr(lg) + '" alt="' + escAttr(product.brand) + '" class="h-4 w-auto max-w-[78px] object-contain" decoding="async" />' +
                 '</span>'
               );
             }).join("") +
@@ -1401,12 +1401,12 @@
         (bmeta && bmeta.logo
           ? '<div class="absolute top-3 left-3 z-20 pointer-events-none">' +
               '<span class="inline-flex items-center justify-center h-6 px-2 rounded-lg bg-white/95 border border-black/[0.07] shadow-2xs">' +
-                '<img src="' + escAttr(bmeta.logo) + '" alt="' + escAttr(product.brand) + '" class="h-3.5 w-auto max-w-[68px] object-contain" loading="lazy" />' +
+                '<img src="' + escAttr(bmeta.logo) + '" alt="' + escAttr(product.brand) + '" class="h-3.5 w-auto max-w-[68px] object-contain" decoding="async" />' +
               '</span>' +
             '</div>'
           : '') +
         '<div class="w-full h-full p-3 sm:p-4 flex items-center justify-center">' +
-          '<img src="' + escAttr(g.slides[0].src) + '" alt="' + escAttr(product.title[l] || product.title.en) + '" class="w-full h-full object-contain transition-transform duration-500 hw-cutout-shadow ' + scaleCls + '" loading="lazy" />' +
+          '<img src="' + escAttr(g.slides[0].src) + '" alt="' + escAttr(product.title[l] || product.title.en) + '" class="w-full h-full object-contain transition-transform duration-500 hw-cutout-shadow ' + scaleCls + '" decoding="async" />' +
         '</div>' +
         (g.modelCode
           ? '<div class="absolute bottom-2.5 left-3 z-20 pointer-events-none">' +

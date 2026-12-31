@@ -99,7 +99,7 @@
       #mall-root { display: none !important; }
     }
   </style>
-  <link rel="stylesheet" href="./assets/pricing-apple-dell-v7.css?v=12" />
+  <link rel="stylesheet" href="./assets/pricing-apple-dell-v7.css?v=13" />
 </head>
 <body class="overflow-x-hidden selection:bg-[#0071e3]/20">
 
@@ -250,13 +250,13 @@
   <section id="print-bom-sheet" class="hidden p-8 max-w-4xl mx-auto"></section>
 
   <!-- 8. DATA MODULES + STOREFRONT ENGINE -->
-  <script src="./assets/pricing-marketplace-data.js?v=12"></script>
-  <script src="./assets/pricing-catalog-expansion.js?v=12"></script>
-  <script src="./assets/pricing-mall-v3-catalog.js?v=12"></script>
-  <script src="./assets/pricing-mall-v4-scale.js?v=12"></script>
-  <script src="./assets/pricing-pdp-standard.js?v=12"></script>
-  <script src="./assets/pricing-apple-dell-v7.js?v=12"></script>
-  <script src="./assets/pricing-oem-merchandising-v8.js?v=12"></script>
+  <script src="./assets/pricing-marketplace-data.js?v=13"></script>
+  <script src="./assets/pricing-catalog-expansion.js?v=13"></script>
+  <script src="./assets/pricing-mall-v3-catalog.js?v=13"></script>
+  <script src="./assets/pricing-mall-v4-scale.js?v=13"></script>
+  <script src="./assets/pricing-pdp-standard.js?v=13"></script>
+  <script src="./assets/pricing-apple-dell-v7.js?v=13"></script>
+  <script src="./assets/pricing-oem-merchandising-v8.js?v=13"></script>
   <script>
     (function () {
       const BASE = window.BROCENT_STORE_DATA;
@@ -1166,21 +1166,21 @@
         if (cv.kind === "hw") {
           wellHtml = `
             <div class="w-full h-14 rounded-xl hw-studio-well border border-slate-900/[0.05] dark:border-white/[0.08] p-1.5 flex items-center justify-center overflow-hidden">
-              <img src="${cv.img}" alt="${esc(loc(d.short))}" class="h-full w-auto object-contain group-hover:scale-110 transition-transform duration-300 hw-cutout-shadow" loading="lazy" />
+              <img src="${cv.img}" alt="${esc(loc(d.short))}" class="h-full w-auto object-contain group-hover:scale-110 transition-transform duration-300 hw-cutout-shadow" decoding="async" />
             </div>
           `;
         } else if (cv.kind === "sw") {
           wellHtml = `
             <div class="w-full h-14 rounded-xl p-2 flex items-center justify-center relative overflow-hidden" style="background:${cv.bg};">
               <span class="inline-flex items-center justify-center h-8 px-2.5 rounded-lg bg-white/95 shadow-sm">
-                <img src="${cv.logo}" alt="${esc(loc(d.short))}" class="h-4.5 w-auto max-w-[64px] object-contain group-hover:scale-105 transition-transform" loading="lazy" />
+                <img src="${cv.logo}" alt="${esc(loc(d.short))}" class="h-[18px] w-auto max-w-[64px] object-contain group-hover:scale-105 transition-transform" decoding="async" />
               </span>
             </div>
           `;
         } else {
           wellHtml = `
             <div class="w-full h-14 rounded-xl relative overflow-hidden bg-[#071521]">
-              <img src="${cv.img}" alt="${esc(loc(d.short))}" class="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:scale-110 transition-transform duration-500" loading="lazy" />
+              <img src="${cv.img}" alt="${esc(loc(d.short))}" class="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:scale-110 transition-transform duration-500" decoding="async" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#06131f]/90 via-[#06131f]/35 to-transparent"></div>
               <span class="relative z-10 h-full w-full flex items-end justify-center pb-1.5">
                 <span class="px-2 py-0.5 rounded bg-teal-400/25 border border-teal-300/35 text-[9.5px] font-mono font-bold text-teal-100">${cv.badge}</span>
@@ -1358,11 +1358,11 @@
                   <a href="${getIndependentPdpHref(c.targetId)}" onclick="recordCardClick('${c.targetId}')" class="group rounded-2xl border border-white/12 bg-white/[0.05] hover:bg-white/[0.09] hover:border-sky-400/50 overflow-hidden flex flex-col justify-between transition-all">
                     <div>
                       <div class="relative h-36 w-full overflow-hidden bg-[#060c17]">
-                        <img src="${c.photo}" alt="${esc(c.title)}" class="w-full h-full object-cover opacity-55 group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+                        <img src="${c.photo}" alt="${esc(c.title)}" class="w-full h-full object-cover opacity-55 group-hover:scale-105 transition-transform duration-700" decoding="async" />
                         <div class="absolute inset-0 bg-gradient-to-r from-[#070f1d]/90 via-[#070f1d]/55 to-transparent"></div>
                         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-sky-500/25 border border-sky-300/30 backdrop-blur-sm font-mono text-[10px] font-bold text-sky-200">${esc(c.badge)}</span>
                         <div class="absolute right-3 bottom-2 w-24 h-20 rounded-xl bg-white/95 p-1.5 shadow-lg flex items-center justify-center">
-                          <img src="${c.hwImg}" alt="" class="w-full h-full object-contain group-hover:scale-105 transition-transform" loading="lazy" />
+                          <img src="${c.hwImg}" alt="" class="w-full h-full object-contain group-hover:scale-105 transition-transform" decoding="async" />
                         </div>
                       </div>
                       <div class="p-5 pb-3 space-y-2">
@@ -1604,7 +1604,7 @@
                       return `
                         <a href="${getIndependentPdpHref(hp.id)}" onclick="recordCardClick('${hp.id}')" class="group rounded-2xl bg-white/[0.07] hover:bg-white/[0.13] border border-white/12 hover:border-sky-400/50 p-2.5 flex items-center gap-3 transition-all">
                           <div class="w-14 h-12 rounded-xl bg-white/95 p-1 shrink-0 flex items-center justify-center shadow-sm">
-                            <img src="${hImg}" alt="${esc(hp.brand)}" class="w-full h-full object-contain group-hover:scale-105 transition-transform" loading="lazy" />
+                            <img src="${hImg}" alt="${esc(hp.brand)}" class="w-full h-full object-contain group-hover:scale-105 transition-transform" decoding="async" />
                           </div>
                           <div class="min-w-0 flex-1">
                             <div class="text-[10px] font-mono font-bold uppercase text-sky-300 truncate">${esc(hp.brand)}</div>
@@ -1641,7 +1641,7 @@
 
                 <!-- Bottom Spotlight: 142-Country Field Engineering & Turnkey Build -->
                 <button type="button" onclick="filterByDeptAndL2('managed-ops', 'all')" class="flex-1 rounded-[24px] p-6 text-left text-white relative overflow-hidden border border-white/12 shadow-lg group flex flex-col justify-between gap-4 bg-[#071520] transition-transform hover:-translate-y-1">
-                  <img src="./assets/turnkey-build/real-structured-cabling-rack.webp" alt="Brocent Engineering" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+                  <img src="./assets/turnkey-build/real-structured-cabling-rack.webp" alt="Brocent Engineering" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-700" decoding="async" />
                   <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(6,19,29,0.45) 0%, rgba(6,19,29,0.88) 65%, rgba(5,15,24,0.97) 100%);"></div>
                   <div class="relative z-10 flex items-center justify-between gap-2">
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 text-[#0f172a] text-[10px] font-extrabold shadow-xs">
@@ -1685,7 +1685,7 @@
                   <button type="button" onclick="filterByBrand('${b.id}')" class="px-3 py-2 rounded-xl bg-[#f8fafc] hover:bg-white dark:bg-white/[0.04] dark:hover:bg-white/[0.09] border border-slate-900/[0.07] dark:border-white/[0.1] hover:border-[#0071e3] hover:shadow-sm flex items-center gap-2.5 text-left transition group min-w-0">
                     ${b.logo ? `
                       <span class="w-7 h-7 rounded-lg bg-white border border-black/[0.06] shadow-2xs shrink-0 inline-flex items-center justify-center p-1">
-                        <img src="${b.logo}" alt="${esc(loc(b.name))}" class="w-full h-full object-contain" loading="lazy" />
+                        <img src="${b.logo}" alt="${esc(loc(b.name))}" class="w-full h-full object-contain" decoding="async" />
                       </span>
                     ` : ""}
                     <div class="min-w-0 flex-1">
@@ -1863,7 +1863,7 @@
           }
           if (state.cat !== "all" && p.cat !== state.cat) return false;
           if (state.l2 !== "all" && p.l2 !== state.l2) return false;
-          if (state.brand !== "all" && p.brand !== state.brand) return false;
+          if (state.brand !== "all" && p.brand !== state.brand && !(state.brand === "HPE" && p.id === "dell-hpe-rack-servers")) return false;
           if (state.deliveryFilter !== "all" && p.delivery !== state.deliveryFilter) return false;
           if (state.priceBand !== "all") {
             const u = getCardStartingPrice(p).usdSort;
@@ -2678,6 +2678,13 @@
       function renderHeaderAndFooter() {
         const t = ui();
         const cty = getCountry();
+        document.documentElement.lang = state.lang === "zh" ? "zh-CN" : state.lang === "zh-tw" ? "zh-Hant" : state.lang;
+        document.title = {
+          zh: "博迅企业商城 Brocent Store — 全球 IT 软硬件、正版云订阅与技术服务",
+          "zh-tw": "博迅企業商城 Brocent Store — 全球 IT 軟硬件、正版雲訂閱與技術服務",
+          en: "Brocent Store — Global Enterprise IT Hardware, Cloud Licenses & Field Engineering",
+          ja: "博迅（Brocent）法人ITストア — グローバル法人IT機器・クラウド・現地保守"
+        }[state.lang] || "Brocent Store";
         document.getElementById("utl-official").textContent = t.utlOfficial;
         document.getElementById("utl-scale-pill").textContent = t.utlScale;
         document.getElementById("utl-promise").textContent = t.utlPromise;
