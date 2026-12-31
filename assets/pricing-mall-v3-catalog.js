@@ -80,21 +80,21 @@
   
   const brands = [
     { id: "all", name: { zh: "全部品牌", "zh-tw": "全部品牌", en: "All Brands", ja: "全ブランド" }, badge: "" },
-    { id: "Brocent", name: "Brocent 博迅自营", color: "#0f766e", badge: "官方自营" },
-    { id: "Microsoft", name: "Microsoft 微软", color: "#2563eb", badge: "CSP直供" },
-    { id: "Bitdefender", name: "Bitdefender", color: "#dc2626", badge: "阶梯团购" },
-    { id: "Cisco", name: "Cisco 思科", color: "#0284c7", badge: "香港现货" },
-    { id: "AvePoint", name: "AvePoint", color: "#991b1b", badge: "M365备份" },
-    { id: "Google", name: "Google 谷歌", color: "#1d4ed8", badge: "Gemini AI" },
-    { id: "Dropbox", name: "Dropbox", color: "#0061ff", badge: "企业云盘" },
-    { id: "Lenovo", name: "Lenovo 联想", color: "#e11d48", badge: "商用直采" },
-    { id: "Dell", name: "Dell 戴尔", color: "#0369a1", badge: "商用直采" },
-    { id: "HP", name: "HP 惠普", color: "#0f172a", badge: "工作站" },
-    { id: "Fortinet", name: "Fortinet 飞塔", color: "#b91c1c", badge: "防火墙" },
-    { id: "Ubiquiti", name: "Ubiquiti UniFi", color: "#1d4ed8", badge: "Wi-Fi 7" },
-    { id: "Synology", name: "Synology 群晖", color: "#334155", badge: "企业NAS" },
-    { id: "CrowdStrike", name: "CrowdStrike", color: "#991b1b", badge: "Falcon" },
-    { id: "Veeam", name: "Veeam / Acronis", color: "#15803d", badge: "灾备恢复" }
+    { id: "Brocent", logo: "./assets/logos/brocent-logo-alpha.png", name: { zh: "博迅自营", "zh-tw": "博迅自營", en: "Brocent Direct", ja: "博迅直営" }, color: "#0f766e", badge: { zh: "142国技术交付", "zh-tw": "142國技術交付", en: "142-Country SLA", ja: "142カ国対応" } },
+    { id: "Microsoft", logo: "./assets/logos/microsoft.svg", name: { zh: "Microsoft 微软", "zh-tw": "Microsoft 微軟", en: "Microsoft", ja: "Microsoft" }, color: "#2563eb", badge: { zh: "官方CSP直发", "zh-tw": "官方CSP直發", en: "CSP Direct", ja: "公式CSP" } },
+    { id: "Dell", logo: "./assets/logos/dell.svg", name: { zh: "Dell 戴尔", "zh-tw": "Dell 戴爾", en: "Dell Technologies", ja: "Dell" }, color: "#0369a1", badge: { zh: "服务器/商用本", "zh-tw": "伺服器/商用本", en: "PowerEdge & PC", ja: "サーバー・PC" } },
+    { id: "Fortinet", logo: "./assets/logos/fortinet.svg", name: { zh: "Fortinet 飞塔", "zh-tw": "Fortinet 飛塔", en: "Fortinet", ja: "Fortinet" }, color: "#b91c1c", badge: { zh: "NGFW防火墙", "zh-tw": "NGFW防火牆", en: "FortiGate NGFW", ja: "次世代FW" } },
+    { id: "Lenovo", logo: "./assets/logos/lenovo.svg", name: { zh: "Lenovo 联想", "zh-tw": "Lenovo 聯想", en: "Lenovo", ja: "Lenovo" }, color: "#e11d48", badge: { zh: "ThinkPad商用", "zh-tw": "ThinkPad商用", en: "ThinkPad Fleet", ja: "ThinkPad" } },
+    { id: "Apple", logo: "./assets/logos/apple.svg", name: { zh: "Apple 苹果商用", "zh-tw": "Apple 蘋果商用", en: "Apple Business", ja: "Apple法人" }, color: "#1d1d1f", badge: { zh: "ABM零接触直绑", "zh-tw": "ABM零接觸直綁", en: "ABM Zero-Touch", ja: "ABM対応" } },
+    { id: "Cisco", logo: "./assets/logos/cisco.svg", name: { zh: "Cisco 思科", "zh-tw": "Cisco 思科", en: "Cisco", ja: "Cisco" }, color: "#0284c7", badge: { zh: "交换机/零信任", "zh-tw": "交換機/零信任", en: "Catalyst & Duo", ja: "NW・Duo" } },
+    { id: "Ubiquiti", logo: "./assets/logos/ubiquiti.svg", name: { zh: "Ubiquiti UniFi", "zh-tw": "Ubiquiti UniFi", en: "Ubiquiti UniFi", ja: "Ubiquiti UniFi" }, color: "#1d4ed8", badge: { zh: "Wi-Fi 7 组网", "zh-tw": "Wi-Fi 7 組網", en: "Enterprise Wi-Fi 7", ja: "Wi-Fi 7" } },
+    { id: "Bitdefender", logo: "./assets/logos/bitdefender-mark.svg", name: { zh: "Bitdefender", "zh-tw": "Bitdefender", en: "Bitdefender", ja: "Bitdefender" }, color: "#dc2626", badge: { zh: "EDR终端防护", "zh-tw": "EDR終端防護", en: "GravityZone EDR", ja: "EDR・MDR" } },
+    { id: "Synology", logo: "./assets/logos/synology.svg", name: { zh: "Synology 群晖", "zh-tw": "Synology 群暉", en: "Synology", ja: "Synology" }, color: "#334155", badge: { zh: "企业NAS存储", "zh-tw": "企業NAS儲存", en: "Enterprise NAS", ja: "法人NAS" } },
+    { id: "CrowdStrike", logo: "./assets/logos/crowdstrike.svg", name: { zh: "CrowdStrike", "zh-tw": "CrowdStrike", en: "CrowdStrike", ja: "CrowdStrike" }, color: "#991b1b", badge: { zh: "Falcon XDR", "zh-tw": "Falcon XDR", en: "Falcon XDR", ja: "Falcon XDR" } },
+    { id: "Google", logo: "./assets/logos/google-workspace.svg", name: { zh: "Google 谷歌", "zh-tw": "Google", en: "Google Cloud", ja: "Google" }, color: "#1d4ed8", badge: { zh: "Workspace AI", "zh-tw": "Workspace AI", en: "Workspace & AI", ja: "Workspace" } },
+    { id: "Veeam", logo: "./assets/logos/veeam.svg", name: { zh: "Veeam 数据灾备", "zh-tw": "Veeam 數據災備", en: "Veeam & Acronis", ja: "Veeam" }, color: "#15803d", badge: { zh: "整机灾备恢复", "zh-tw": "整機災備恢復", en: "Backup & DR", ja: "BCP対策" } },
+    { id: "AvePoint", logo: "./assets/logos/avepoint.svg", name: { zh: "AvePoint", "zh-tw": "AvePoint", en: "AvePoint", ja: "AvePoint" }, color: "#991b1b", badge: { zh: "M365云备份", "zh-tw": "M365雲備份", en: "M365 Backup", ja: "M365保護" } },
+    { id: "Dropbox", logo: "./assets/logos/dropbox.svg", name: { zh: "Dropbox", "zh-tw": "Dropbox", en: "Dropbox", ja: "Dropbox" }, color: "#0061ff", badge: { zh: "团队云盘电子签", "zh-tw": "團隊雲盤電子簽", en: "Cloud & eSign", ja: "クラウド署名" } }
   ];
 
   

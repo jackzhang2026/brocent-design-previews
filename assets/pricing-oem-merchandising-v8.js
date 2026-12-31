@@ -938,25 +938,481 @@
     };
   }
 
+  var HARDWARE_SCALE_BOOST = {
+    "server-ram-ssd-parts": "scale-[1.24] group-hover:scale-[1.30]",
+    "apc-smart-ups-rack": "scale-[1.18] group-hover:scale-[1.24]",
+    "cisco-catalyst-meraki-switches": "scale-[1.16] group-hover:scale-[1.22]",
+    "dell-hpe-rack-servers": "scale-[1.16] group-hover:scale-[1.22]",
+    "ubiquiti-unifi-network": "scale-[1.15] group-hover:scale-[1.21]",
+    "docks-cabling-accessories": "scale-[1.14] group-hover:scale-[1.20]"
+  };
+
+  var CARD_VISUAL_THEMES = {
+    /* ---- 14 COMMERCIAL CLOUD & SOFTWARE PRODUCTS ---- */
+    "microsoft-365-csp": {
+      kind: "software",
+      bg: "linear-gradient(135deg, #091e42 0%, #123e82 55%, #0284c7 130%)",
+      glow: "rgba(56, 189, 248, 0.28)",
+      logos: ["./assets/logos/microsoft.svg"],
+      eyebrow: { zh: "微软官方 CSP 直发订阅", "zh-tw": "微軟官方 CSP 直發訂閱", en: "OFFICIAL MICROSOFT CSP", ja: "Microsoft 公式 CSP" },
+      display: { zh: "Microsoft 365 & Copilot", "zh-tw": "Microsoft 365 & Copilot", en: "Microsoft 365 & Copilot", ja: "Microsoft 365 & Copilot" },
+      sub: { zh: "Business Basic / Standard / Premium / E3", "zh-tw": "Business Basic / Standard / Premium / E3", en: "Business Basic · Standard · Premium · E3", ja: "Business Basic / Standard / Premium / E3" },
+      chips: {
+        zh: ["1–4h 直发租户", "本地专票 / 多币种"],
+        "zh-tw": ["1–4h 直發租戶", "多幣種本地稅票"],
+        en: ["1–4h Provisioning", "Local Tax Invoice"],
+        ja: ["1〜4時間即時発行", "適格請求書対応"]
+      }
+    },
+    "microsoft-office365-e3-legacy": {
+      kind: "software",
+      bg: "linear-gradient(135deg, #1e293b 0%, #334155 60%, #475569 130%)",
+      glow: "rgba(148, 163, 184, 0.22)",
+      logos: ["./assets/logos/microsoft.svg"],
+      eyebrow: { zh: "存量签约租户续期专用", "zh-tw": "存量簽約租戶續期專用", en: "EXISTING TENANT RENEWAL", ja: "既存契約テナント更新専用" },
+      display: { zh: "Office 365 E3 续期许可", "zh-tw": "Office 365 E3 續期授權", en: "Office 365 E3 Renewal", ja: "Office 365 E3 更新版" },
+      sub: { zh: "支持平滑升级至现行 Microsoft 365", "zh-tw": "支援平滑升級至現行 Microsoft 365", en: "Zero-Downtime Upgrade to M365 Available", ja: "現行 Microsoft 365 への無停止移行対応" },
+      chips: {
+        zh: ["仅限存量续期", "零停机升级"],
+        "zh-tw": ["僅限存量續期", "零停機升級"],
+        en: ["Renewal Only", "Seamless Upgrade"],
+        ja: ["既存更新専用", "無停止移行可"]
+      }
+    },
+    "bitdefender-gravityzone": {
+      kind: "software",
+      bg: "linear-gradient(135deg, #1c060c 0%, #650f23 58%, #be123c 130%)",
+      glow: "rgba(251, 113, 133, 0.26)",
+      logos: ["./assets/logos/bitdefender-mark.svg"],
+      eyebrow: { zh: "企业终端防勒索与托管检测", "zh-tw": "企業終端防勒索與託管檢測", en: "ENDPOINT EDR · XDR · MDR", ja: "法人向け EDR · XDR · MDR" },
+      display: { zh: "Bitdefender GravityZone", "zh-tw": "Bitdefender GravityZone", en: "Bitdefender GravityZone", ja: "Bitdefender GravityZone" },
+      sub: { zh: "Win · macOS · Linux · Server 统一防护", "zh-tw": "Win · macOS · Linux · Server 統一防護", en: "Unified Win · macOS · Linux · Server Defense", ja: "Win・macOS・Linux・サーバー統合保護" },
+      chips: {
+        zh: ["15/25/50/100席阶梯价", "云端控制台直开"],
+        "zh-tw": ["15/25/50/100席階梯價", "雲端控制台直開"],
+        en: ["Volume Tier Pricing", "Cloud Console"],
+        ja: ["数量階層割引", "クラウド管理"]
+      }
+    },
+    "cisco-cloud-security": {
+      kind: "software",
+      bg: "linear-gradient(135deg, #062033 0%, #075985 58%, #0284c7 130%)",
+      glow: "rgba(56, 189, 248, 0.26)",
+      logos: ["./assets/logos/cisco.svg"],
+      eyebrow: { zh: "思科零信任身份与 DNS 防护", "zh-tw": "思科零信任身份與 DNS 防護", en: "CISCO ZERO-TRUST SECURITY", ja: "Cisco ゼロトラストセキュリティ" },
+      display: { zh: "Cisco Duo & Umbrella", "zh-tw": "Cisco Duo & Umbrella", en: "Cisco Duo & Umbrella", ja: "Cisco Duo & Umbrella" },
+      sub: { zh: "一键推送 MFA 多因素认证 + 恶意域名拦截", "zh-tw": "一鍵推送 MFA 多因素認證 + 惡意域名攔截", en: "1-Tap Push MFA · DNS-Layer Threat Block", ja: "ワンタップMFA認証・DNS脅威ブロック" },
+      chips: {
+        zh: ["VPN / SSO 双重认证", "DNS 钓鱼阻断"],
+        "zh-tw": ["VPN / SSO 雙重認證", "DNS 釣魚阻斷"],
+        en: ["SSO & VPN MFA", "DNS Threat Shield"],
+        ja: ["SSO/VPN 多要素認証", "DNS層防御"]
+      }
+    },
+    "avepoint-m365-backup": {
+      kind: "software",
+      bg: "linear-gradient(135deg, #210812 0%, #701433 58%, #be123c 130%)",
+      glow: "rgba(244, 63, 94, 0.24)",
+      logos: ["./assets/logos/avepoint.svg"],
+      eyebrow: { zh: "SaaS 云端不可篡改数据保护", "zh-tw": "SaaS 雲端不可篡改資料保護", en: "IMMUTABLE M365 CLOUD BACKUP", ja: "M365 クラウド不変バックアップ" },
+      display: { zh: "AvePoint Cloud Backup", "zh-tw": "AvePoint Cloud Backup", en: "AvePoint Cloud Backup", ja: "AvePoint Cloud Backup" },
+      sub: { zh: "Exchange · SharePoint · OneDrive · Teams", "zh-tw": "Exchange · SharePoint · OneDrive · Teams", en: "Exchange · SharePoint · OneDrive · Teams", ja: "Exchange・SharePoint・OneDrive・Teams" },
+      chips: {
+        zh: ["每日 4 次自动备份", "FLY 跨租户迁移"],
+        "zh-tw": ["每日 4 次自動備份", "FLY 跨租戶遷移"],
+        en: ["4× Daily Backup", "Granular Restore"],
+        ja: ["1日4回自動保護", "メール/ファイル単位復旧"]
+      }
+    },
+    "dynamics-gemini-ai": {
+      kind: "software",
+      bg: "linear-gradient(135deg, #0d1b42 0%, #1d4ed8 58%, #3b82f6 130%)",
+      glow: "rgba(96, 165, 250, 0.28)",
+      logos: ["./assets/logos/google-workspace.svg"],
+      eyebrow: { zh: "企业云办公与商业数据隔离 AI", "zh-tw": "企業雲辦公與商業資料隔離 AI", en: "WORKSPACE & ENTERPRISE AI", ja: "法人クラウド＆データ保護AI" },
+      display: { zh: "Workspace + Gemini AI", "zh-tw": "Workspace + Gemini AI", en: "Google Workspace & AI", ja: "Google Workspace & AI" },
+      sub: { zh: "Gmail / Docs 企业套件 · Dynamics 365 ERP", "zh-tw": "Gmail / Docs 企業套件 · Dynamics 365 ERP", en: "Enterprise Gmail & Docs · Zero-Training AI", ja: "学習利用されない法人専用 Gemini AI 統合" },
+      chips: {
+        zh: ["企业数据零训练外泄", "多币种 ERP 协同"],
+        "zh-tw": ["企業資料零訓練外洩", "多幣種 ERP 協同"],
+        en: ["Zero-Training Privacy", "Business / Enterprise"],
+        ja: ["法人データ隔離保護", "即日テナント発行"]
+      }
+    },
+    "dropbox-business-sign": {
+      kind: "software",
+      bg: "linear-gradient(135deg, #06153d 0%, #0047b3 58%, #0061ff 130%)",
+      glow: "rgba(59, 130, 246, 0.28)",
+      logos: ["./assets/logos/dropbox.svg"],
+      eyebrow: { zh: "跨国大文件极速同步与电子签", "zh-tw": "跨國大檔案極速同步與電子簽", en: "TEAM CLOUD & LEGAL ESIGN", ja: "大容量高速同期＆電子署名" },
+      display: { zh: "Dropbox Business & Sign", "zh-tw": "Dropbox Business & Sign", en: "Dropbox Business & Sign", ja: "Dropbox Business & Sign" },
+      sub: { zh: "CAD / 视频块级增量同步 · 180 天版本回滚", "zh-tw": "CAD / 影片區塊級增量同步 · 180 天版本回滾", en: "Block-Level Delta Sync · 180-Day Rewind", ja: "ブロック差分同期・180日バージョン復元" },
+      chips: {
+        zh: ["5TB+ 团队共享空间", "合规电子签署"],
+        "zh-tw": ["5TB+ 團隊共享空間", "合規電子簽署"],
+        en: ["5TB+ Team Storage", "Legally-Binding eSign"],
+        ja: ["5TB+ チーム容量", "法的効力のある電子署名"]
+      }
+    },
+    "crowdstrike-falcon": {
+      kind: "software",
+      bg: "linear-gradient(135deg, #131316 0%, #4c080f 60%, #b91c1c 130%)",
+      glow: "rgba(239, 68, 68, 0.26)",
+      logos: ["./assets/logos/crowdstrike.svg"],
+      eyebrow: { zh: "云原生轻量级探针与威胁狩猎", "zh-tw": "雲原生輕量級探針與威脅狩獵", en: "CLOUD-NATIVE NGAV & XDR", ja: "クラウドネイティブ NGAV & XDR" },
+      display: { zh: "CrowdStrike Falcon", "zh-tw": "CrowdStrike Falcon", en: "CrowdStrike Falcon", ja: "CrowdStrike Falcon" },
+      sub: { zh: "Pro · Enterprise · OverWatch 7×24 狩猎", "zh-tw": "Pro · Enterprise · OverWatch 7×24 狩獵", en: "Single Lightweight Agent · Instant Cloud Telemetry", ja: "単一軽量センサーによるリアルタイム脅威検知" },
+      chips: {
+        zh: ["独立 Falcon 控制台", "零重启极速部署"],
+        "zh-tw": ["獨立 Falcon 控制台", "零重啟極速部署"],
+        en: ["Dedicated Console", "Zero-Reboot Sensor"],
+        ja: ["専用コンソール発行", "再起動不要導入"]
+      }
+    },
+    "veeam-acronis-dr": {
+      kind: "software",
+      bg: "linear-gradient(135deg, #042215 0%, #065f46 58%, #059669 130%)",
+      glow: "rgba(52, 211, 153, 0.25)",
+      logos: ["./assets/logos/veeam.svg", "./assets/logos/acronis.png"],
+      eyebrow: { zh: "虚拟机与物理服务器秒级容灾", "zh-tw": "虛擬機與物理伺服器秒級容災", en: "INSTANT VM & HYBRID CLOUD DR", ja: "仮想・物理サーバー即時BCP復旧" },
+      display: { zh: "Veeam & Acronis 灾备", "zh-tw": "Veeam & Acronis 災備", en: "Veeam & Acronis DR", ja: "Veeam & Acronis DR" },
+      sub: { zh: "VMware · Hyper-V · 物理机不可变防勒索备份", "zh-tw": "VMware · Hyper-V · 物理機不可變防勒索備份", en: "VMware · Hyper-V · Bare-Metal Immutable Backup", ja: "VMware・Hyper-V・物理サーバー不変バックアップ" },
+      chips: {
+        zh: ["VUL 通用工作负载", "分钟级整机拉起"],
+        "zh-tw": ["VUL 通用工作負載", "分鐘級整機拉起"],
+        en: ["Universal License", "Instant VM Recovery"],
+        ja: ["ユニバーサルライセンス", "即時VM起動"]
+      }
+    },
+    "adobe-acrobat-creative": {
+      kind: "software",
+      bg: "linear-gradient(135deg, #210708 0%, #7f1d1d 58%, #dc2626 130%)",
+      glow: "rgba(248, 113, 113, 0.26)",
+      logos: ["./assets/logos/adobe-acrobat.svg"],
+      eyebrow: { zh: "Adobe VIP 企业团队商业授权", "zh-tw": "Adobe VIP 企業團隊商業授權", en: "ADOBE VIP COMMERCIAL", ja: "Adobe VIP 法人ライセンス" },
+      display: { zh: "Acrobat Pro & Creative", "zh-tw": "Acrobat Pro & Creative", en: "Acrobat Pro & Creative", ja: "Acrobat Pro & Creative" },
+      sub: { zh: "企业 Admin Console 席位随时回收与重分配", "zh-tw": "企業 Admin Console 席位隨時回收與重分配", en: "Central Admin Console Seat Reassignment", ja: "管理コンソールでライセンスの自由な付け替え可能" },
+      chips: {
+        zh: ["PDF 编辑与电子签", "离职席位随时回收"],
+        "zh-tw": ["PDF 編輯與電子簽", "離職席位隨時回收"],
+        en: ["PDF & Adobe Sign", "Reassignable Seats"],
+        ja: ["PDF編集・電子サイン", "シート再割当自由"]
+      }
+    },
+    "okta-1password-iam": {
+      kind: "software",
+      bg: "linear-gradient(135deg, #0b132b 0%, #1e3a8a 58%, #2563eb 130%)",
+      glow: "rgba(96, 165, 250, 0.25)",
+      logos: ["./assets/logos/okta.svg", "./assets/logos/1password.svg"],
+      eyebrow: { zh: "统一单点登录与企业密码金库", "zh-tw": "統一單點登入與企業密碼金庫", en: "WORKFORCE SSO & VAULT", ja: "統合SSO認証＆法人パスワード管理" },
+      display: { zh: "Okta & 1Password 企业版", "zh-tw": "Okta & 1Password 企業版", en: "Okta & 1Password IAM", ja: "Okta & 1Password 法人版" },
+      sub: { zh: "7,000+ SaaS 应用 SAML/SCIM 自动入离职同步", "zh-tw": "7,000+ SaaS 應用 SAML/SCIM 自動入離職同步", en: "7,000+ Pre-Built SAML / OIDC / SCIM Integrations", ja: "7,000以上のSaaSとSAML/SCIMアカウント自動連携" },
+      chips: {
+        zh: ["入离职账号自动收回", "端到端零知识加密"],
+        "zh-tw": ["入離職賬號自動收回", "端到端零知識加密"],
+        en: ["Automated SCIM", "Zero-Knowledge Vault"],
+        ja: ["入退社ID自動連携", "ゼロ知識暗号化"]
+      }
+    },
+    "digicert-knowbe4-sec": {
+      kind: "software",
+      bg: "linear-gradient(135deg, #171717 0%, #431407 58%, #c2410c 130%)",
+      glow: "rgba(251, 146, 60, 0.25)",
+      logos: ["./assets/logos/digicert.svg", "./assets/logos/knowbe4.svg"],
+      eyebrow: { zh: "企业身份 SSL 证书与反钓鱼演练", "zh-tw": "企業身份 SSL 證書與反釣魚演練", en: "ENTERPRISE TLS & PHISHING DRILL", ja: "企業認証SSL＆標的型メール訓練" },
+      display: { zh: "DigiCert & KnowBe4", "zh-tw": "DigiCert & KnowBe4", en: "DigiCert & KnowBe4", ja: "DigiCert & KnowBe4" },
+      sub: { zh: "OV / EV / 通配符数字证书 · 多语种钓鱼模拟", "zh-tw": "OV / EV / 通配符數碼證書 · 多語種釣魚模擬", en: "CertCentral OV/EV TLS · Multilingual Phishing Sims", ja: "OV/EVサーバー証明書・多言語フィッシング訓練" },
+      chips: {
+        zh: ["组织实名认证签发", "合规安全意识考核"],
+        "zh-tw": ["組織實名認證簽發", "合規安全意識考核"],
+        en: ["Verified Org TLS", "Audit-Ready KMSAT"],
+        ja: ["企業実在証明TLS", "監査対応セキュリティ教育"]
+      }
+    },
+    "jamf-splashtop-bittitan": {
+      kind: "software",
+      bg: "linear-gradient(135deg, #151336 0%, #3730a3 58%, #6366f1 130%)",
+      glow: "rgba(129, 140, 248, 0.26)",
+      logos: ["./assets/logos/jamf.svg", "./assets/logos/splashtop.png"],
+      eyebrow: { zh: "Apple 零接触设备管理与远程支持", "zh-tw": "Apple 零接觸設備管理與遠程支援", en: "APPLE MDM & REMOTE SOS", ja: "Apple MDM管理＆高速リモート保守" },
+      display: { zh: "Jamf Pro & Splashtop", "zh-tw": "Jamf Pro & Splashtop", en: "Jamf Pro & Splashtop", ja: "Jamf Pro & Splashtop" },
+      sub: { zh: "Mac / iPad 开箱自动纳管 · 跨国低延迟远程桌面", "zh-tw": "Mac / iPad 開箱自動納管 · 跨國低延遲遠程桌面", en: "ABM Zero-Touch Mac MDM · High-FPS Remote Support", ja: "ABMゼロタッチMac管理・高画質リモートサポート" },
+      chips: {
+        zh: ["ABM 开箱自动配置", "BitTitan 邮箱迁移"],
+        "zh-tw": ["ABM 開箱自動配置", "BitTitan 電郵遷移"],
+        en: ["Apple Zero-Touch", "Enterprise SOS"],
+        ja: ["Mac自動キッティング", "法人リモートSOS"]
+      }
+    },
+    "windows-server-sql-rhel": {
+      kind: "software",
+      bg: "linear-gradient(135deg, #0f172a 0%, #1f2937 55%, #7f1d1d 130%)",
+      glow: "rgba(248, 113, 113, 0.22)",
+      logos: ["./assets/logos/microsoft.svg", "./assets/logos/redhat.svg"],
+      eyebrow: { zh: "数据中心操作系统与数据库商用许可", "zh-tw": "數據中心作業系統與資料庫商用許可", en: "DATACENTER OS & DB LICENSING", ja: "サーバーOS・データベース商用ライセンス" },
+      display: { zh: "Win Server · SQL · RHEL", "zh-tw": "Win Server · SQL · RHEL", en: "Win Server · SQL · RHEL", ja: "Win Server · SQL · RHEL" },
+      sub: { zh: "Standard / Datacenter 核心包 · Red Hat 官方订阅", "zh-tw": "Standard / Datacenter 核心包 · Red Hat 官方訂閱", en: "2-Core / 16-Core Packs · SQL CALs · Red Hat Linux", ja: "コアライセンス・SQL Server・Red Hat 公式保守付" },
+      chips: {
+        zh: ["合规商业审计授权", "支持买断或年度订阅"],
+        "zh-tw": ["合規商業審計授權", "支援買斷或年度訂閱"],
+        en: ["Audit-Compliant", "Per-Core / Subscription"],
+        ja: ["ライセンス監査準拠", "コア単位・年間契約"]
+      }
+    },
+
+    /* ---- 1 THIRD-PARTY OEM CARE PACK ---- */
+    "oem-prosupport-forticare": {
+      kind: "oem_service",
+      bg: "linear-gradient(135deg, #0b1324 0%, #163256 58%, #0284c7 135%)",
+      glow: "rgba(56, 189, 248, 0.26)",
+      logos: ["./assets/logos/dell.svg", "./assets/logos/fortinet.svg", "./assets/logos/cisco.svg"],
+      eyebrow: { zh: "原厂电子维保与序列号直绑延保", "zh-tw": "原廠電子保養與序列號直綁延保", en: "OFFICIAL OEM WARRANTY & CARE", ja: "メーカー公式保守・S/N電子登録" },
+      display: { zh: "ProSupport · FortiCare", "zh-tw": "ProSupport · FortiCare", en: "ProSupport · FortiCare", ja: "ProSupport · FortiCare" },
+      sub: { zh: "Cisco Smart Net · 7×24×4h 备件上门与多机统一对齐到期日", "zh-tw": "Cisco Smart Net · 7×24×4h 備件上門與統一對齊到期日", en: "Cisco Smart Net · 24×7×4h Parts & Onsite · Fleet Co-Terming", ja: "Cisco Smart Net・24時間4h駆けつけ・満了日一括調整" },
+      chips: {
+        zh: ["直绑设备 S/N 序列号", "7×24×4h 备件上门"],
+        "zh-tw": ["直綁設備 S/N 序列號", "7×24×4h 備件上門"],
+        en: ["Direct S/N Binding", "24×7×4h Onsite SLA"],
+        ja: ["シリアル番号直接登録", "24×7×4h 現地保守"]
+      }
+    },
+
+    /* ---- 7 BROCENT DIRECT ENGINEERING, MANAGED IT & SECURITY SERVICES ---- */
+    "managed-it-plan": {
+      kind: "service",
+      photo: "./assets/turnkey-build/brocent-office-day1-dual-monitors.webp",
+      accent: "#14b8a6",
+      eyebrow: { zh: "博迅自营 · 14 国多语种企业 IT 包月托管", "zh-tw": "博迅自營 · 14 國多語種企業 IT 包月託管", en: "BROCENT DIRECT · 14 APAC MARKETS", ja: "博迅直営 · アジア14拠点マネージドIT" },
+      display: { zh: "企业 IT 全面托管外包", "zh-tw": "企業 IT 全面託管外包", en: "Managed IT Support Plan", ja: "法人ITフルマネージド保守" },
+      metric: { zh: "15 分钟 P1 响应", "zh-tw": "15 分鐘 P1 響應", en: "15-Min P1 SLA", ja: "P1障害 15分応答" },
+      chips: {
+        zh: ["无限次远程服务台", "含补丁管理与定期驻场"],
+        "zh-tw": ["無限次遠程服務台", "含修補程式與定期駐場"],
+        en: ["Unlimited Helpdesk", "RMM & Onsite Visits"],
+        ja: ["無制限ヘルプデスク", "端末管理＋オンサイト"]
+      }
+    },
+    "prepaid-token-card": {
+      kind: "service",
+      photo: "./assets/turnkey-build/real-cisco-aruba-rack.webp",
+      accent: "#38bdf8",
+      eyebrow: { zh: "博迅自营 · 全球 142 国通用工程师工时池", "zh-tw": "博迅自營 · 全球 142 國通用工程師工時池", en: "BROCENT DIRECT · 142 COUNTRIES", ja: "博迅直営 · 世界142カ国エンジニア派遣" },
+      display: { zh: "全球预付技术工时令牌包", "zh-tw": "全球預付技術工時令牌包", en: "Global Engineer Token Pack", ja: "グローバル技術時間パック" },
+      metric: { zh: "20h / 30h / 50h 通用", "zh-tw": "20h / 30h / 50h 通用", en: "20h · 30h · 50h Pool", ja: "20h・30h・50h 共通枠" },
+      chips: {
+        zh: ["跨国分支共享核销", "远程排障 + 现场上门"],
+        "zh-tw": ["跨國分支共享核銷", "遠程排障 + 現場上門"],
+        en: ["Multi-Branch Shared", "Remote & Onsite Dispatch"],
+        ja: ["海外拠点で共通利用", "リモート＋現地駆けつけ"]
+      }
+    },
+    "m365-cis-audit": {
+      kind: "service",
+      photo: "./assets/oem/svc-cis-audit-report.webp",
+      accent: "#10b981",
+      eyebrow: { zh: "博迅自营 · 只读零中断云安全深度核查", "zh-tw": "博迅自營 · 唯讀零中斷雲保安深度核查", en: "BROCENT SECURITY · CIS v3.1 AUDIT", ja: "博迅セキュリティ · CIS v3.1 基準監査" },
+      display: { zh: "M365 CIS 安全基准审计", "zh-tw": "M365 CIS 保安基準審計", en: "M365 CIS Security Audit", ja: "M365 CISセキュリティ監査" },
+      metric: { zh: "85+ 项基线核查", "zh-tw": "85+ 項基線核查", en: "85+ CIS Controls", ja: "85項目以上の基準診断" },
+      chips: {
+        zh: ["排查隐藏转发与MFA盲区", "5–7 工作日双语报告"],
+        "zh-tw": ["排查隱藏轉發與MFA盲區", "5–7 工作日雙語報告"],
+        en: ["BEC & MFA Gap Check", "5–7d Executive Report"],
+        ja: ["不正転送・MFA不備検出", "5〜7営業日で報告書納品"]
+      }
+    },
+    "penetration-testing": {
+      kind: "service",
+      photo: "./assets/turnkey-build/drive-access-control-server.webp",
+      accent: "#f43f5e",
+      eyebrow: { zh: "博迅自营 · 资深顾问人工实战攻防评估", "zh-tw": "博迅自營 · 資深顧問人工實戰攻防評估", en: "BROCENT RED TEAM · OSCP / CREST", ja: "博迅レッドチーム · 手動脆弱性診断" },
+      display: { zh: "红队人工渗透与安全评估", "zh-tw": "紅隊人工滲透與安全評估", en: "Manual Penetration Testing", ja: "手動ペネトレーションテスト" },
+      metric: { zh: "保密 NDA + 免费复测", "zh-tw": "保密 NDA + 免費複測", en: "Mutual NDA + Retest", ja: "NDA締結＋修正後再診断" },
+      chips: {
+        zh: ["Web / API / 内网域控", "满足监管与客户审计"],
+        "zh-tw": ["Web / API / 內網域控", "滿足監管與客戶審計"],
+        en: ["Web · API · Cloud · AD", "Compliance Attestation"],
+        ja: ["Web・API・クラウド・AD", "監査提出用診断証明書"]
+      }
+    },
+    "network-server-ops": {
+      kind: "service",
+      photo: "./assets/oem/svc-netops-cabling.webp",
+      accent: "#38bdf8",
+      eyebrow: { zh: "博迅自营 · 7×24 核心网络与服务器托管监控", "zh-tw": "博迅自營 · 7×24 核心網絡與伺服器託管監控", en: "BROCENT 24×7 NOC & INFRA OPS", ja: "博迅直営 · 24時間365日NW・サーバー監視" },
+      display: { zh: "7×24 网络与服务器代维", "zh-tw": "7×24 網絡與伺服器代維", en: "24×7 Network & Server Ops", ja: "24×7 NW・サーバー運用保守" },
+      metric: { zh: "7×24 实时告警值守", "zh-tw": "7×24 即時告警值守", en: "24×7 NOC Coverage", ja: "24時間NOC有人監視" },
+      chips: {
+        zh: ["防火墙/交换机配置日备", "安全补丁窗口升级"],
+        "zh-tw": ["防火牆/交換機配置日備", "安全修補程式升級"],
+        en: ["Daily Config Backup", "Managed Patch Windows"],
+        ja: ["構成日次バックアップ", "計画パッチ適用"]
+      }
+    },
+    "office-turnkey-setup": {
+      kind: "service",
+      photo: "./assets/turnkey-build/real-structured-cabling-rack.webp",
+      accent: "#2dd4bf",
+      eyebrow: { zh: "博迅自营 · 新办公室弱电综合布线与机房交付", "zh-tw": "博迅自營 · 新辦公室弱電綜合佈線與機房交付", en: "BROCENT TURNKEY OFFICE IT BUILD", ja: "博迅直営 · 新オフィス弱電・サーバラック構築" },
+      display: { zh: "新办公室弱电与机房建设", "zh-tw": "新辦公室弱電與機房建設", en: "Office IT Fit-Out & Cabling", ja: "新オフィスIT・弱電一括構築" },
+      metric: { zh: "Cat6A + Fluke 认证", "zh-tw": "Cat6A + Fluke 認證", en: "Cat6A & Ekahau Wi-Fi", ja: "Cat6A配線＋Wi-Fi設計" },
+      chips: {
+        zh: ["机柜理线与门禁考勤", "Ekahau 无线覆盖调优"],
+        "zh-tw": ["機櫃理線與門禁考勤", "Ekahau 無線覆蓋調優"],
+        en: ["Rack & Access Control", "Turnkey Day-1 Ready"],
+        ja: ["ラック整線・入退室管理", "竣工図書一式納品"]
+      }
+    },
+    "office-relocation-itad": {
+      kind: "service",
+      photo: "./assets/turnkey-build/brocent-new-server-room-apc-commissioning.webp",
+      accent: "#fbbf24",
+      eyebrow: { zh: "博迅自营 · 机房搬迁、设备预装与合规销毁", "zh-tw": "博迅自營 · 機房搬遷、設備預裝與合規銷毀", en: "BROCENT RELOCATION & CERTIFIED ITAD", ja: "博迅直営 · サーバー移設＆データ消去証明" },
+      display: { zh: "机房搬迁与资产数据销毁", "zh-tw": "機房搬遷與資產數據銷毀", en: "Server Move & NIST ITAD", ja: "機器移設・NIST準拠データ消去" },
+      metric: { zh: "NIST 800-88 销毁证书", "zh-tw": "NIST 800-88 銷毀證書", en: "NIST 800-88 Certified", ja: "NIST 800-88 消去証明書" },
+      chips: {
+        zh: ["周末零停机机房搬迁", "逐盘序列号销毁证明"],
+        "zh-tw": ["週末零停機機房搬遷", "逐盤序列號銷毀證明"],
+        en: ["Weekend Zero-Downtime", "Serialized Audit Cert"],
+        ja: ["週末無停止オフィス移転", "シリアル記載消去証明"]
+      }
+    }
+  };
+
+  function escAttr(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function pickLoc(obj, l) {
+    if (!obj) return "";
+    if (typeof obj === "string") return obj;
+    return obj[l] || obj.en || obj.zh || "";
+  }
+
+  function renderThematicPlateInnerHtml(product, theme, bmeta, l, isHeroStage) {
+    var logos = (theme.logos && theme.logos.length) ? theme.logos : (bmeta && bmeta.logo ? [bmeta.logo] : []);
+    var eyebrow = pickLoc(theme.eyebrow, l);
+    var display = pickLoc(theme.display, l);
+    var sub = pickLoc(theme.sub, l);
+    var chips = (theme.chips && (theme.chips[l] || theme.chips.en || theme.chips.zh)) || [];
+    var padCls = isHeroStage ? "p-6 sm:p-8" : "p-4 sm:p-5";
+    var titleCls = isHeroStage ? "text-xl sm:text-3xl" : "text-[17px] sm:text-[19px]";
+
+    if (theme.kind === "service") {
+      var metric = pickLoc(theme.metric, l);
+      return (
+        '<div class="relative w-full h-full overflow-hidden select-none bg-[#07131c]">' +
+          (theme.photo
+            ? '<img src="' + escAttr(theme.photo) + '" alt="' + escAttr(display) + '" class="absolute inset-0 w-full h-full object-cover object-center opacity-55 group-hover:scale-[1.05] transition-transform duration-700" loading="lazy" />'
+            : '') +
+          '<div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(6,16,26,0.38) 0%, rgba(6,18,29,0.78) 54%, rgba(5,14,23,0.96) 100%);"></div>' +
+          '<div class="relative z-10 w-full h-full ' + padCls + ' flex flex-col justify-between text-left">' +
+            '<div class="flex items-center justify-between gap-2 pr-20">' +
+              '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 text-[#0f172a] shadow-sm text-[10px] font-bold tracking-tight">' +
+                '<span class="w-4 h-4 rounded bg-[#0f172a] text-white inline-flex items-center justify-center font-extrabold text-[10px]">B</span>' +
+                '<span>BROCENT</span>' +
+              '</span>' +
+            '</div>' +
+            '<div class="space-y-2">' +
+              '<div class="flex flex-wrap items-center gap-1.5">' +
+                '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider text-white border border-white/20" style="background:rgba(20,184,166,0.28);">' + escAttr(metric) + '</span>' +
+              '</div>' +
+              '<div class="text-[10px] font-medium text-white/75 tracking-wide truncate">' + escAttr(eyebrow) + '</div>' +
+              '<div class="' + titleCls + ' font-bold text-white tracking-tight leading-tight line-clamp-1">' + escAttr(display) + '</div>' +
+              '<div class="flex flex-wrap items-center gap-1.5 pt-0.5">' +
+                chips.map(function (c) {
+                  return '<span class="px-2 py-0.5 rounded-md bg-white/12 border border-white/15 backdrop-blur-sm text-[10px] font-medium text-white/90 truncate">' + escAttr(c) + '</span>';
+                }).join("") +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    /* Software & OEM Care Architectural Chromatic Plate */
+    return (
+      '<div class="relative w-full h-full overflow-hidden select-none" style="background:' + theme.bg + ';">' +
+        '<div class="absolute inset-0 opacity-[0.08]" style="background-image:linear-gradient(to right,#ffffff 1px,transparent 1px),linear-gradient(to bottom,#ffffff 1px,transparent 1px);background-size:28px 28px;"></div>' +
+        '<div class="absolute -top-12 -right-12 w-44 h-44 rounded-full blur-2xl pointer-events-none" style="background:' + (theme.glow || 'rgba(255,255,255,0.2)') + ';"></div>' +
+        '<div class="relative z-10 w-full h-full ' + padCls + ' flex flex-col justify-between text-left">' +
+          '<div class="flex items-center gap-1.5 pr-20 flex-wrap">' +
+            logos.map(function (lg) {
+              return (
+                '<span class="inline-flex items-center justify-center h-7 px-2.5 rounded-lg bg-white/95 border border-white/40 shadow-sm">' +
+                  '<img src="' + escAttr(lg) + '" alt="' + escAttr(product.brand) + '" class="h-4 w-auto max-w-[78px] object-contain" loading="lazy" />' +
+                '</span>'
+              );
+            }).join("") +
+          '</div>' +
+          '<div class="space-y-1.5">' +
+            '<div class="text-[10px] font-semibold uppercase tracking-wider text-white/75 truncate">' + escAttr(eyebrow) + '</div>' +
+            '<div class="' + titleCls + ' font-extrabold text-white tracking-tight leading-tight line-clamp-1">' + escAttr(display) + '</div>' +
+            (sub ? '<div class="text-[11px] text-white/80 line-clamp-1 leading-snug">' + escAttr(sub) + '</div>' : '') +
+            '<div class="flex flex-wrap items-center gap-1.5 pt-1">' +
+              chips.map(function (c) {
+                return '<span class="px-2 py-0.5 rounded-md bg-white/14 border border-white/18 backdrop-blur-sm text-[10px] font-medium text-white/95 truncate">' + escAttr(c) + '</span>';
+              }).join("") +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
   function renderUnifiedCardVisualHtml(product, lang) {
     var l = lang || "zh";
     var g = getGalleryDefinition(product, l);
     var st = getListingStatus(product, product.variants ? product.variants[0] : null);
     var isOff = st.code === "off_shelf";
+    var bmeta = g.brandMeta || BRAND_META[product.brand] || BRAND_META.Brocent;
+    var theme = CARD_VISUAL_THEMES[product.id];
 
-    /* Clean Apple/Dell studio visual: only show a single compact status pill top-right */
+    var isDarkStage = Boolean(theme) || g.visualType !== "hardware";
+    var statusPillStyle = isDarkStage
+      ? "bg-black/55 text-white border-white/25 backdrop-blur-md"
+      : "bg-white/92 dark:bg-black/75 " + st.pillCls;
+
     var statusBadge =
-      '<div class="absolute top-3 right-3 z-10 pointer-events-none">' +
-        '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border backdrop-blur-md text-[10px] font-semibold bg-white/90 dark:bg-black/70 ' + st.pillCls + '">' +
+      '<div class="absolute top-3 right-3 z-20 pointer-events-none">' +
+        '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10px] font-semibold shadow-2xs ' + statusPillStyle + '">' +
           '<span class="w-1.5 h-1.5 rounded-full ' + st.dotCls + '"></span>' +
-          '<span>' + (st.label[l] || st.label.en) + '</span>' +
+          '<span>' + escAttr(st.label[l] || st.label.en) + '</span>' +
         '</span>' +
       '</div>';
 
+    if (theme) {
+      return (
+        '<div class="relative aspect-[16/11] w-full overflow-hidden rounded-t-[19px] border-b border-black/[0.06] dark:border-white/[0.08] ' + (isOff ? 'grayscale opacity-75' : '') + '">' +
+          statusBadge +
+          renderThematicPlateInnerHtml(product, theme, bmeta, l, false) +
+        '</div>'
+      );
+    }
+
+    /* Category 1: Enterprise Hardware — High-Fill Sculpted Studio Stage + OEM Brand Badge + Model Chip */
+    var scaleCls = HARDWARE_SCALE_BOOST[product.id] || "scale-[1.07] group-hover:scale-[1.13]";
     return (
-      '<div class="relative aspect-[4/3] w-full overflow-hidden rounded-t-[19px] bg-[#f5f5f7] dark:bg-[#1c1c1e] border-b border-black/[0.05] dark:border-white/[0.07] ' + (isOff ? 'grayscale opacity-70' : '') + '">' +
+      '<div class="relative aspect-[16/11] w-full overflow-hidden rounded-t-[19px] hw-studio-well border-b border-black/[0.06] dark:border-white/[0.08] ' + (isOff ? 'grayscale opacity-70' : '') + '">' +
         statusBadge +
-        '<img src="' + g.slides[0].src + '" alt="' + (product.title[l] || product.title.en) + '" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500" loading="lazy" />' +
+        (bmeta && bmeta.logo
+          ? '<div class="absolute top-3 left-3 z-20 pointer-events-none">' +
+              '<span class="inline-flex items-center justify-center h-6 px-2 rounded-lg bg-white/95 border border-black/[0.07] shadow-2xs">' +
+                '<img src="' + escAttr(bmeta.logo) + '" alt="' + escAttr(product.brand) + '" class="h-3.5 w-auto max-w-[68px] object-contain" loading="lazy" />' +
+              '</span>' +
+            '</div>'
+          : '') +
+        '<div class="w-full h-full p-3 sm:p-4 flex items-center justify-center">' +
+          '<img src="' + escAttr(g.slides[0].src) + '" alt="' + escAttr(product.title[l] || product.title.en) + '" class="w-full h-full object-contain transition-transform duration-500 hw-cutout-shadow ' + scaleCls + '" loading="lazy" />' +
+        '</div>' +
+        (g.modelCode
+          ? '<div class="absolute bottom-2.5 left-3 z-20 pointer-events-none">' +
+              '<span class="inline-block max-w-[210px] truncate px-2 py-0.5 rounded-md bg-black/[0.055] dark:bg-white/[0.1] backdrop-blur-xs font-mono text-[10px] font-semibold text-[#1d1d1f]/80 dark:text-white/85">' + escAttr(g.modelCode) + '</span>' +
+            '</div>'
+          : '') +
       '</div>'
     );
   }
@@ -964,12 +1420,23 @@
   function renderPdpGallerySlideHtml(product, slideIdx, countryObj, lang) {
     var l = lang || "zh";
     var g = getGalleryDefinition(product, l);
-    var slide = g.slides[slideIdx] || g.slides[0];
+    var idx = slideIdx || 0;
+    var slide = g.slides[idx] || g.slides[0];
     var st = getListingStatus(product, product.variants ? product.variants[0] : null);
+    var theme = CARD_VISUAL_THEMES[product.id];
+    var isLegacySvgPlate = slide && /\/(sw-card-|svc-plate-|oem-care-support)/.test(slide.src || "");
+
+    if (idx === 0 && theme && isLegacySvgPlate) {
+      return (
+        '<div class="w-full h-full relative flex items-center justify-center ' + (st.code === "off_shelf" ? "grayscale opacity-80" : "") + '">' +
+          renderThematicPlateInnerHtml(product, theme, g.brandMeta, l, true) +
+        '</div>'
+      );
+    }
 
     return (
-      '<div class="w-full h-full bg-[#f5f5f7] dark:bg-[#1c1c1e] relative flex items-center justify-center ' + (st.code === "off_shelf" ? "grayscale opacity-80" : "") + '">' +
-        '<img src="' + slide.src + '" alt="' + slide.tag + '" class="w-full h-full object-contain" />' +
+      '<div class="w-full h-full hw-studio-well relative flex items-center justify-center p-4 ' + (st.code === "off_shelf" ? "grayscale opacity-80" : "") + '">' +
+        '<img src="' + escAttr(slide.src) + '" alt="' + escAttr(slide.tag) + '" class="w-full h-full object-contain hw-cutout-shadow" />' +
       '</div>'
     );
   }
@@ -991,6 +1458,7 @@
     TODAY_ISO: TODAY_ISO,
     BRAND_META: BRAND_META,
     PRODUCT_GALLERIES: PRODUCT_GALLERIES,
+    CARD_VISUAL_THEMES: CARD_VISUAL_THEMES,
     LISTING_STATUS_META: LISTING_STATUS_META,
     getListingStatus: getListingStatus,
     getPriceValidityMeta: getPriceValidityMeta,

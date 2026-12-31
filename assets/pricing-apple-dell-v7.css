@@ -6,43 +6,43 @@
  * ========================================================================== */
 
 :root {
-  --ads-canvas: #f5f5f7;
+  --ads-canvas: #eff2f6;
   --ads-surface: #ffffff;
-  --ads-stage: #f5f5f7;
-  --ads-ink: #1d1d1f;
-  --ads-secondary: #6e6e73;
-  --ads-tertiary: #86868b;
-  --ads-border: rgba(0, 0, 0, 0.08);
-  --ads-border-strong: #d2d2d7;
+  --ads-stage: #eef2f7;
+  --ads-ink: #0f172a;
+  --ads-secondary: #475569;
+  --ads-tertiary: #64748b;
+  --ads-border: rgba(15, 23, 42, 0.085);
+  --ads-border-strong: rgba(0, 113, 227, 0.42);
   --ads-accent: #0071e3;
   --ads-accent-hover: #0077ed;
   --ads-accent-soft: rgba(0, 113, 227, 0.08);
   --ads-emerald: #006e4f;
-  --mall-bg: #f5f5f7;
+  --mall-bg: #eff2f6;
   --mall-surface: #ffffff;
-  --mall-border: rgba(0, 0, 0, 0.08);
-  --mall-ink: #1d1d1f;
-  --mall-price: #1d1d1f;
+  --mall-border: rgba(15, 23, 42, 0.085);
+  --mall-ink: #0f172a;
+  --mall-price: #0f172a;
 }
 
 html.dark {
-  --ads-canvas: #000000;
-  --ads-surface: #161617;
-  --ads-stage: #1d1d1f;
-  --ads-ink: #f5f5f7;
-  --ads-secondary: #a1a1a6;
-  --ads-tertiary: #98989d;
+  --ads-canvas: #090b10;
+  --ads-surface: #14171f;
+  --ads-stage: #1d212b;
+  --ads-ink: #f8fafc;
+  --ads-secondary: #94a3b8;
+  --ads-tertiary: #94a3b8;
   --ads-border: rgba(255, 255, 255, 0.12);
-  --ads-border-strong: #424245;
+  --ads-border-strong: rgba(41, 151, 255, 0.5);
   --ads-accent: #2997ff;
   --ads-accent-hover: #40a2ff;
   --ads-accent-soft: rgba(41, 151, 255, 0.14);
   --ads-emerald: #30d158;
-  --mall-bg: #000000;
-  --mall-surface: #161617;
+  --mall-bg: #090b10;
+  --mall-surface: #14171f;
   --mall-border: rgba(255, 255, 255, 0.12);
-  --mall-ink: #f5f5f7;
-  --mall-price: #f5f5f7;
+  --mall-ink: #f8fafc;
+  --mall-price: #f8fafc;
 }
 
 html.dark select option {
@@ -65,14 +65,14 @@ h1, h2, .ads-display {
 
 /* Apple Frosted Glass Sticky Navigation */
 .ads-glass-nav {
-  background-color: rgba(255, 255, 255, 0.82) !important;
+  background-color: rgba(255, 255, 255, 0.88) !important;
   backdrop-filter: saturate(180%) blur(20px) !important;
   -webkit-backdrop-filter: saturate(180%) blur(20px) !important;
   border-bottom: 1px solid var(--ads-border) !important;
 }
 
 html.dark .ads-glass-nav {
-  background-color: rgba(22, 22, 23, 0.82) !important;
+  background-color: rgba(15, 18, 25, 0.86) !important;
 }
 
 /* Apple Store Gallery Card + Dell DDS Precision Elevation */
@@ -81,7 +81,7 @@ html.dark .ads-glass-nav {
   background-color: var(--ads-surface) !important;
   border: 1px solid var(--ads-border) !important;
   border-radius: 20px !important;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.028), 0 1px 2px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.045), 0 1px 3px rgba(15, 23, 42, 0.03);
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.2s ease !important;
@@ -89,23 +89,40 @@ html.dark .ads-glass-nav {
 
 .mall-card:hover,
 .ads-card-interactive:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: var(--ads-border-strong) !important;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.075), 0 2px 6px rgba(0, 0, 0, 0.03) !important;
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.1), 0 4px 10px rgba(0, 113, 227, 0.06) !important;
 }
 
 html.dark .mall-card:hover,
 html.dark .ads-card-interactive:hover {
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.6) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68) !important;
+}
+
+/* Sculpted Studio Lighting Well for Authentic OEM Hardware Cutouts */
+.hw-studio-well {
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #eef2f8 66%, #e1e7f0 100%);
+}
+
+html.dark .hw-studio-well {
+  background: radial-gradient(circle at 50% 42%, #2a303d 0%, #1a1e27 72%, #13161d 100%);
+}
+
+.hw-cutout-shadow {
+  filter: drop-shadow(0 14px 18px rgba(15, 23, 42, 0.15)) drop-shadow(0 3px 6px rgba(15, 23, 42, 0.08));
+}
+
+html.dark .hw-cutout-shadow {
+  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.55));
 }
 
 /* Studio Visual Stage inside Product Cards & PDP */
 .studio-stage {
-  background: linear-gradient(180deg, #fbfbfd 0%, #f2f2f5 100%) !important;
+  background: linear-gradient(180deg, #fbfbfd 0%, #eef2f7 100%) !important;
 }
 
 html.dark .studio-stage {
-  background: linear-gradient(180deg, #222225 0%, #19191b 100%) !important;
+  background: linear-gradient(180deg, #222631 0%, #171a22 100%) !important;
 }
 
 /* Apple Tactile Configurator Option Ring (2px Cobalt #0071E3) */
