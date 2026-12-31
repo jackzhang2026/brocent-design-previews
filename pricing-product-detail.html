@@ -101,32 +101,33 @@
   <div id="pdp-root" class="min-h-screen flex flex-col">
     <!-- 1. GLOBAL UTILITY RIBBON -->
     <div class="bg-[#0b1120] text-[#cbd5e1] text-xs border-b border-white/10 no-print">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-2">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-8 sm:h-9 flex items-center justify-between gap-1.5 sm:gap-2">
         <div class="hidden sm:flex items-center gap-3.5 truncate">
           <a id="utl-back-store" href="./pricing-marketplace-redesign.html" class="font-medium text-white hover:text-[#2997ff] transition truncate">← 返回企业商城</a>
           <span class="text-white/20">|</span>
           <span id="utl-pdp-sub" class="text-[11px] text-[#94a3b8]">覆盖全球 142 个国家与地区 · 原厂正品与官方授权</span>
         </div>
 
-        <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-2 shrink-0">
-          <button type="button" onclick="openCountryModal(true)" class="sm:hidden h-6 px-2.5 rounded-full bg-white/10 text-[11px] font-medium text-white inline-flex items-center gap-1.5 truncate max-w-[160px]">
+        <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 min-w-0">
+          <button type="button" onclick="openCountryModal(true)" class="sm:hidden h-6 px-2 rounded-full bg-white/10 text-[11px] font-medium text-white inline-flex items-center gap-1 min-w-0 shrink">
+            <svg class="w-3 h-3 shrink-0 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 010 18M12 3a14.5 14.5 0 000 18"/></svg>
             <span id="mob-country-lbl" class="truncate">中国香港</span>
-            <span class="opacity-70 text-[10px]">▾</span>
+            <span class="opacity-70 text-[9px] shrink-0">▾</span>
           </button>
 
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <label for="top-cur-sel" class="sr-only">Currency</label>
-            <select id="top-cur-sel" onchange="changeCurrency(this.value)" class="h-6 px-2 rounded-md bg-white/10 text-white border border-white/15 font-mono text-[11px] font-medium focus:outline-none"></select>
+            <select id="top-cur-sel" onchange="changeCurrency(this.value)" class="h-6 px-1.5 sm:px-2 max-w-[74px] sm:max-w-none rounded-md bg-white/10 text-white border border-white/15 font-mono text-[11px] font-medium focus:outline-none"></select>
 
             <label for="top-lang-sel" class="sr-only">Language</label>
-            <select id="top-lang-sel" onchange="changeLang(this.value)" class="h-6 px-2 rounded-md bg-white/10 text-white border border-white/15 text-[11px] focus:outline-none">
+            <select id="top-lang-sel" onchange="changeLang(this.value)" class="h-6 px-1.5 sm:px-2 max-w-[78px] sm:max-w-none rounded-md bg-white/10 text-white border border-white/15 text-[11px] focus:outline-none">
               <option value="zh">简体中文</option>
               <option value="zh-tw">繁體中文</option>
               <option value="en">English</option>
               <option value="ja">日本語</option>
             </select>
 
-            <button type="button" id="theme-toggle-btn" onclick="toggleDarkTheme()" aria-label="Toggle Theme" class="w-6 h-6 rounded-md bg-white/10 border border-white/15 text-white/80 hover:text-white inline-flex items-center justify-center text-[11px]">◐</button>
+            <button type="button" id="theme-toggle-btn" onclick="toggleDarkTheme()" aria-label="Toggle Theme" class="w-6 h-6 shrink-0 rounded-md bg-white/10 border border-white/15 text-white/85 hover:text-white inline-flex items-center justify-center text-[11px]">◐</button>
           </div>
         </div>
       </div>
@@ -134,17 +135,18 @@
 
     <!-- 2. STICKY STORE HEADER -->
     <header class="sticky top-0 z-40 ads-glass-nav no-print">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3">
-        <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-y-2 gap-x-3 sm:gap-x-5">
-          <div class="order-1 flex items-center gap-2.5 sm:gap-3.5 shrink-0">
-            <a href="./pricing-marketplace-redesign.html" class="flex items-center gap-2.5 text-left group">
-              <span class="w-8 h-8 rounded-lg bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] font-bold text-sm inline-flex items-center justify-center">B</span>
-              <div class="leading-none">
-                <div class="flex items-center gap-1.5">
-                  <span class="font-bold tracking-tight text-sm sm:text-[15px] text-[#1d1d1f] dark:text-white">Brocent</span>
-                  <span id="hdr-store-badge" class="text-xs font-medium text-[#6e6e73] dark:text-[#a1a1a6]">企业商城</span>
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-3">
+        <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-y-2 gap-x-2.5 sm:gap-x-5">
+          <div class="order-1 flex items-center gap-2 sm:gap-3.5 min-w-0 shrink-0">
+            <a href="./pricing-marketplace-redesign.html" aria-label="Back to Store" class="sm:hidden w-8 h-8 rounded-lg bg-[#0f172a]/[0.06] dark:bg-white/[0.09] text-[#0f172a] dark:text-white inline-flex items-center justify-center shrink-0 text-sm font-bold">←</a>
+            <a href="./pricing-marketplace-redesign.html" class="flex items-center gap-2 text-left group min-w-0">
+              <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#0f172a] dark:bg-white text-white dark:text-[#0f172a] font-extrabold text-xs sm:text-sm inline-flex items-center justify-center shrink-0">B</span>
+              <div class="leading-none truncate">
+                <div class="flex items-center gap-1 sm:gap-1.5">
+                  <span class="font-bold tracking-tight text-sm sm:text-[15px] text-[#0f172a] dark:text-white">Brocent</span>
+                  <span id="hdr-store-badge" class="text-[11px] sm:text-xs font-semibold text-[#475569] dark:text-[#94a3b8]">企业商城</span>
                 </div>
-                <div id="hdr-store-sub" class="hidden xl:block text-[10px] text-[#86868b] mt-0.5">商品详情与规格选配</div>
+                <div id="hdr-store-sub" class="hidden xl:block text-[10px] text-[#64748b] mt-0.5">商品详情与规格选配</div>
               </div>
             </a>
 
@@ -166,21 +168,21 @@
 
           <div class="order-3 w-full md:order-2 md:w-auto md:flex-1 max-w-2xl relative" id="search-box-wrap">
             <form onsubmit="submitHeaderSearch(event)" class="relative flex items-center">
-              <svg class="w-4 h-4 text-[#86868b] absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"/></svg>
-              <input id="pdp-search-input" type="search" autocomplete="off" oninput="onPdpSearchInput(this.value)" placeholder="搜索商品名称、品牌或型号（如 M365、ThinkPad、C9200L、FortiGate）..." class="w-full h-9 pl-9 pr-16 rounded-full border border-black/[0.1] dark:border-white/[0.14] bg-black/[0.03] dark:bg-white/[0.06] text-xs sm:text-[13px] text-[#1d1d1f] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-black focus:border-[#0071e3]" />
-              <button id="hdr-search-btn" type="submit" class="absolute right-1 top-1 bottom-1 px-3.5 rounded-full bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] text-[11px] font-semibold transition">搜索</button>
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#64748b] absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"/></svg>
+              <input id="pdp-search-input" type="search" autocomplete="off" oninput="onPdpSearchInput(this.value)" placeholder="搜索商品、品牌或型号 (如 ThinkPad)" class="w-full h-8.5 sm:h-9 py-1.5 pl-9 pr-14 sm:pr-16 rounded-full border border-black/[0.12] dark:border-white/[0.14] bg-white dark:bg-white/[0.06] text-xs sm:text-[13px] text-[#0f172a] dark:text-white focus:outline-none focus:border-[#0071e3]" />
+              <button id="hdr-search-btn" type="submit" class="absolute right-1 top-1 bottom-1 px-3 sm:px-3.5 rounded-full bg-[#0f172a] dark:bg-white text-white dark:text-[#0f172a] text-[11px] font-semibold transition">搜索</button>
             </form>
-            <div id="pdp-search-suggest" class="hidden absolute left-0 right-0 top-11 bg-white dark:bg-[#161617] rounded-[18px] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl z-50 overflow-hidden"></div>
+            <div id="pdp-search-suggest" class="hidden absolute left-0 right-0 top-10 sm:top-11 bg-white dark:bg-[#14171f] rounded-[18px] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl z-50 overflow-hidden"></div>
           </div>
 
-          <div class="order-2 md:order-3 flex items-center gap-2 shrink-0">
+          <div class="order-2 md:order-3 flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button type="button" onclick="sharePdpBag()" class="hidden sm:inline-flex h-9 px-3 rounded-full border border-black/[0.1] dark:border-white/[0.14] hover:border-[#0071e3] text-xs font-medium text-[#1d1d1f] dark:text-white items-center gap-1.5 transition">
               <span id="hdr-share-lbl">分享清单</span>
             </button>
-            <button type="button" onclick="openCartDrawer(true)" class="h-9 px-3.5 rounded-full ads-btn-primary text-xs font-semibold inline-flex items-center gap-2 shadow-2xs transition">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a3 3 0 016 0v2"/></svg>
-              <span id="hdr-cart-lbl">购物车</span>
-              <span id="hdr-cart-badge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-white/20 text-white font-mono text-[11px] font-bold inline-flex items-center justify-center tabular-nums">0</span>
+            <button type="button" onclick="openCartDrawer(true)" class="h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-full ads-btn-primary text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1.5 sm:gap-2 shadow-2xs transition">
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a3 3 0 016 0v2"/></svg>
+              <span id="hdr-cart-lbl" class="hidden sm:inline">购物车</span>
+              <span id="hdr-cart-badge" class="min-w-[17px] h-[17px] px-1 rounded-full bg-white/25 text-white font-mono text-[10.5px] font-bold inline-flex items-center justify-center tabular-nums">0</span>
             </button>
           </div>
         </div>
@@ -518,7 +520,8 @@
         else url.searchParams.delete("lang");
         try { window.history.replaceState({}, "", url.toString()); } catch (e) {}
 
-        document.title = `${loc(prod.title)} (${variant.sku}) — 博迅企业商城`;
+        const titleBrand = { zh: "博迅企业商城", "zh-tw": "博迅企業商城", en: "Brocent Store", ja: "博迅法人ストア" }[state.lang] || "Brocent Store";
+        document.title = `${loc(prod.title)} (${variant.sku}) — ${titleBrand}`;
         const metaDesc = document.getElementById("meta-desc");
         if (metaDesc) metaDesc.setAttribute("content", `${loc(prod.title)}（型号 ${variant.sku}）：${loc(prod.oneLiner)}。`);
         const canLink = document.getElementById("canonical-link");
@@ -672,7 +675,14 @@
         document.getElementById("hdr-store-sub").textContent = hdrCopy.sub;
         document.getElementById("hdr-deliver-lbl").textContent = hdrCopy.deliver;
         document.getElementById("hdr-all-cats-link").textContent = hdrCopy.allCats;
-        document.getElementById("pdp-search-input").placeholder = hdrCopy.searchPh;
+        const isMobPdp = Boolean(window.innerWidth && window.innerWidth < 640);
+        const mobPdpSearchPh = {
+          zh: "搜索商品、品牌或型号 (如 ThinkPad)",
+          "zh-tw": "搜尋商品、品牌或型號 (如 ThinkPad)",
+          en: "Search products, brands, MPN...",
+          ja: "商品名・ブランド・型番を検索"
+        }[state.lang] || hdrCopy.searchPh;
+        document.getElementById("pdp-search-input").placeholder = isMobPdp ? mobPdpSearchPh : hdrCopy.searchPh;
         document.getElementById("hdr-search-btn").textContent = hdrCopy.searchBtn;
         document.getElementById("hdr-share-lbl").textContent = hdrCopy.share;
         document.getElementById("hdr-cart-lbl").textContent = hdrCopy.cart;
@@ -681,11 +691,12 @@
 
         document.getElementById("hdr-country-name").textContent = loc(cty.name);
         document.getElementById("hdr-country-iso").textContent = `${cty.id} · ${cty.currency}`;
-        document.getElementById("mob-country-lbl").textContent = `${loc(cty.name)} (${cty.currency})`;
+        document.getElementById("mob-country-lbl").textContent = loc(cty.name);
         document.getElementById("top-lang-sel").value = state.lang;
 
         const curOrder = ["HKD", "SGD", "CNY", "USD", "EUR", "GBP", "JPY", "TWD", "MYR", "THB", "VND", "IDR", "INR", "KRW", "AUD", "AED", "MOP", "BRL", "MXN"];
         document.getElementById("top-cur-sel").innerHTML = curOrder.filter(k => BASE.currencies[k]).map(k => {
+          if (isMobPdp) return `<option value="${k}" ${state.currency === k ? "selected" : ""}>${k}</option>`;
           const m = BASE.currencies[k];
           const lbl = (loc(m.label) || "").replace(new RegExp("^" + k + "\\s*", "i"), "").trim(); const disp = lbl || `(${m.symbol.trim()})`; return `<option value="${k}" ${state.currency === k ? "selected" : ""}>${k} ${esc(disp)}</option>`;
         }).join("");
@@ -1225,30 +1236,32 @@
             </div>
 
             <!-- B. PRODUCT GALLERY & BUY-BOX CONFIGURATOR -->
-            <section class="ads-card p-5 sm:p-8 lg:p-9">
-              <div class="grid lg:grid-cols-12 gap-8 sm:gap-10 items-start">
+            <section class="ads-card p-3.5 sm:p-8 lg:p-9 overflow-hidden">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-start">
 
                 <!-- LEFT 5 COLS: PRODUCT GALLERY & BRAND AUTHORIZATION -->
-                <div class="lg:col-span-5 lg:sticky lg:top-20 space-y-3.5">
-                  <div class="aspect-[4/3] w-full rounded-[20px] bg-[#f5f5f7] dark:bg-[#1c1c1e] border border-black/[0.08] dark:border-white/[0.1] overflow-hidden relative group">
+                <div class="lg:col-span-5 min-w-0 lg:sticky lg:top-20 space-y-3.5">
+                  <div class="aspect-[4/3] w-full rounded-[16px] sm:rounded-[20px] bg-[#f5f5f7] dark:bg-[#1c1c1e] border border-black/[0.08] dark:border-white/[0.1] overflow-hidden relative group">
                     <div ${isSlideZoomable ? 'onclick="openLightbox(true)" class="w-full h-full cursor-zoom-in"' : 'class="w-full h-full"'}>
                       ${V8.renderPdpGallerySlideHtml(p, safeGalIdx, cty, state.lang)}
                     </div>
 
-                    <div class="absolute top-3 left-3 z-10 max-w-[calc(100%-6.75rem)] truncate px-2.5 py-1 rounded-full bg-black/70 text-white backdrop-blur-md text-[10px] font-medium pointer-events-none">
-                      ${gal.slides.length > 1 ? `${safeGalIdx + 1} / ${gal.slides.length} · ${curSlide.tag}` : curSlide.tag}
-                    </div>
+                    ${!(safeGalIdx === 0 && V8 && V8.CARD_VISUAL_THEMES && V8.CARD_VISUAL_THEMES[p.id] && /\/(sw-card-|svc-plate-|oem-care-support)/.test(curSlide.src || "")) ? `
+                      <div class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 z-10 max-w-[calc(100%-6.75rem)] truncate px-2.5 py-1 rounded-full bg-black/70 text-white backdrop-blur-md text-[10px] font-medium pointer-events-none">
+                        ${gal.slides.length > 1 ? `${safeGalIdx + 1} / ${gal.slides.length} · ${curSlide.tag}` : curSlide.tag}
+                      </div>
+                    ` : ""}
 
                     ${isSlideZoomable ? `
-                      <button type="button" onclick="openLightbox(true)" class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-white/90 hover:bg-[#0071e3] text-[#1d1d1f] hover:text-white dark:bg-black/75 dark:text-white border border-black/[0.08] dark:border-white/[0.15] text-[10px] font-semibold inline-flex items-center gap-1 shadow-xs transition">
+                      <button type="button" onclick="openLightbox(true)" class="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-10 px-2.5 py-1 rounded-full bg-white/90 hover:bg-[#0071e3] text-[#1d1d1f] hover:text-white dark:bg-black/75 dark:text-white border border-black/[0.08] dark:border-white/[0.15] text-[10px] font-semibold inline-flex items-center gap-1 shadow-xs transition">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14zM11 8v6M8 11h6"/></svg>
                         <span>${C.zoomBtn}</span>
                       </button>
                     ` : ""}
 
                     ${gal.slides.length > 1 ? `
-                      <button type="button" onclick="stepGalleryIdx(-1)" aria-label="Previous image" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/85 hover:bg-white dark:bg-black/70 text-[#1d1d1f] dark:text-white border border-black/[0.08] inline-flex items-center justify-center shadow-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition">‹</button>
-                      <button type="button" onclick="stepGalleryIdx(1)" aria-label="Next image" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/85 hover:bg-white dark:bg-black/70 text-[#1d1d1f] dark:text-white border border-black/[0.08] inline-flex items-center justify-center shadow-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition">›</button>
+                      <button type="button" onclick="stepGalleryIdx(-1)" aria-label="Previous image" class="absolute left-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/85 hover:bg-white dark:bg-black/70 text-[#1d1d1f] dark:text-white border border-black/[0.08] inline-flex items-center justify-center shadow-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition">‹</button>
+                      <button type="button" onclick="stepGalleryIdx(1)" aria-label="Next image" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-white/85 hover:bg-white dark:bg-black/70 text-[#1d1d1f] dark:text-white border border-black/[0.08] inline-flex items-center justify-center shadow-sm opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition">›</button>
                     ` : ""}
                   </div>
 
@@ -1259,9 +1272,9 @@
                   ${gal.slides.length > 1 ? `
                     <div class="grid ${thumbGridCls} gap-2">
                       ${gal.slides.map((sl, idx) => `
-                        <button type="button" onclick="setGalleryIdx(${idx})" class="rounded-xl border overflow-hidden text-left bg-[#f5f5f7] dark:bg-[#1c1c1e] transition ${safeGalIdx === idx ? 'sku-pill-active' : 'border-black/[0.08] dark:border-white/[0.1] opacity-80 hover:opacity-100 hover:border-black/25'}">
-                          <div class="aspect-[4/3] w-full overflow-hidden bg-[#f5f5f7] dark:bg-[#1c1c1e]">
-                            <img src="${sl.src}" alt="${sl.tag}" class="w-full h-full object-contain" loading="lazy" />
+                        <button type="button" onclick="setGalleryIdx(${idx})" class="min-w-0 rounded-xl border overflow-hidden text-left bg-[#f5f5f7] dark:bg-[#1c1c1e] transition ${safeGalIdx === idx ? 'sku-pill-active' : 'border-black/[0.08] dark:border-white/[0.1] opacity-80 hover:opacity-100 hover:border-black/25'}">
+                          <div class="aspect-[4/3] w-full overflow-hidden hw-studio-well p-1">
+                            <img src="${sl.src}" alt="${sl.tag}" class="w-full h-full object-contain hw-cutout-shadow" decoding="async" />
                           </div>
                           <div class="px-1.5 py-1 bg-white dark:bg-[#161617] border-t border-black/[0.05] dark:border-white/[0.07] text-[10px] font-semibold truncate ${safeGalIdx === idx ? 'text-[#0071e3] dark:text-[#2997ff]' : 'text-[#6e6e73] dark:text-[#a1a1a6]'}">${sl.tag}</div>
                         </button>
@@ -1269,9 +1282,9 @@
                     </div>
                   ` : ""}
 
-                  <div class="p-4 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.08] space-y-2.5 text-xs">
-                    <div class="flex items-center justify-between gap-2 border-b border-black/[0.06] dark:border-white/[0.08] pb-2.5">
-                      <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="p-3.5 sm:p-4 rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.08] space-y-2.5 text-xs">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.06] dark:border-white/[0.08] pb-2.5">
+                      <div class="flex items-center gap-2 min-w-0">
                         <span class="inline-flex items-center justify-center rounded-md bg-white dark:bg-white/95 px-2 py-0.5 border border-black/[0.06] shrink-0"><img src="${gal.brandMeta.logo}" alt="${esc(p.brand)}" class="h-4 w-auto max-w-[82px] object-contain" /></span>
                         <span class="text-[11px] font-semibold text-[#1d1d1f] dark:text-white truncate">${gal.brandMeta.partnerTier}</span>
                       </div>
@@ -1284,7 +1297,7 @@
                 </div>
 
                 <!-- RIGHT 7 COLS: COMMERCIAL BUY-BOX -->
-                <div class="lg:col-span-7 space-y-5">
+                <div class="lg:col-span-7 min-w-0 space-y-5">
                   <div class="space-y-2">
                     <div class="flex flex-wrap items-center gap-2">
                       <span class="text-xs font-semibold uppercase tracking-wider text-[#0066cc] dark:text-[#2997ff]">${p.brand}</span>
