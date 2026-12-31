@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>港·星·中合规治理与首页留资转化升级（四季模块化邮件模板 + 10 页 16:9 主模板方案胶片 PDF/PPTX）| 博迅 BROCENT</title>
+  <title>标准化固定价在线成交漏斗、多附件与二维码动态邮件系统及港·星合规升级 | 博迅 BROCENT</title>
   <script>
     (function () {
       try {
@@ -124,9 +124,36 @@
     .btn-ghost:hover { background: var(--surface-alt); border-color: var(--ink-3); }
 
     /* Surface Cards */
-    .ledger-card { background: var(--surface); border: 1px solid var(--line); padding: 24px; }
-    .ledger-card-strong { background: var(--surface); border: 1.5px solid #10203A; padding: 24px; }
+    .ledger-card { background: var(--surface); border: 1px solid var(--line); padding: 22px; }
+    .ledger-card-strong { background: var(--surface); border: 1.5px solid #10203A; padding: 22px; }
     html.dark .ledger-card-strong { border-color: #60A5FA; }
+
+    /* Stackable Fixed-Price Package Cards */
+    .pkg-card {
+      text-align: left; padding: 13px 14px; border: 1px solid var(--line-2);
+      background: var(--surface); color: var(--ink); cursor: pointer;
+      transition: all 0.14s ease; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+      position: relative;
+    }
+    .pkg-card:hover { border-color: var(--blue); }
+    .pkg-card.active {
+      border: 1.5px solid #10203A; background: #F4F7FB;
+      box-shadow: 0 2px 10px rgba(16, 32, 58, 0.06);
+    }
+    html.dark .pkg-card.active {
+      border-color: #60A5FA; background: rgba(96, 165, 250, 0.11);
+    }
+    .pkg-check {
+      width: 17px; height: 17px; border: 1.5px solid var(--ink-3);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 900; flex-shrink: 0; background: var(--surface);
+    }
+    .pkg-card.active .pkg-check {
+      background: #10203A; border-color: #10203A; color: #FFFFFF;
+    }
+    html.dark .pkg-card.active .pkg-check {
+      background: #60A5FA; border-color: #60A5FA; color: #0A0E17;
+    }
 
     /* Control Pills */
     .ctrl-pill {
@@ -140,9 +167,9 @@
 
     /* Priority Diagnostic Selector inside #lg-sent */
     .focus-opt {
-      text-align: left; padding: 11px 13px; border: 1px solid #D8D3C6;
-      background: #FFFFFF; color: #0F172A; font-size: 12.5px; cursor: pointer;
-      transition: all 0.14s ease; display: flex; align-items: flex-start; gap: 10px;
+      text-align: left; padding: 10px 12px; border: 1px solid #D8D3C6;
+      background: #FFFFFF; color: #0F172A; font-size: 12px; cursor: pointer;
+      transition: all 0.14s ease; display: flex; align-items: flex-start; gap: 9px;
     }
     html.dark .focus-opt { background: #0F172A; border-color: #28364E; color: #E2E8F0; }
     .focus-opt:hover { border-color: #10203A; }
@@ -154,7 +181,7 @@
     }
     html.dark .focus-idx { color: #60A5FA; }
 
-    /* Enterprise Outlook / M365 Email Container (Always True Paper White Inside Body for Realistic Mail Client Preview) */
+    /* Enterprise Outlook / M365 Email Container (True Paper White Inside Body for Realistic Mail Client Preview) */
     .outlook-frame {
       background: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1;
       box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.12);
@@ -170,7 +197,7 @@
       font-size: 12.5px; color: #0F172A;
     }
     .att-bar {
-      margin-top: 10px; padding: 8px 12px; background: #FFFFFF; border: 1px solid #CBD5E1;
+      margin-top: 8px; padding: 7px 11px; background: #FFFFFF; border: 1px solid #CBD5E1;
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     }
 
@@ -206,9 +233,9 @@
             <span class="mono text-[10.5px] px-1.5 py-0.5 border border-[var(--line-2)] text-[var(--ink-3)]">ISO/IEC 27001</span>
           </div>
           <div class="text-[11px] text-[var(--ink-3)] hidden sm:block">
-            <span data-i18n="zh">官网留资转化闭环、季度邮件配置系统与港·星监管合规升级审阅台</span>
-            <span data-i18n="zh-tw" hidden>官網留資轉化閉環、季度郵件配置系統與港·星監管合規升級審閱台</span>
-            <span data-i18n="en" hidden>Lead Conversion Architecture, Seasonal Advisory Mail Engine &amp; APAC Regulatory Hub</span>
+            <span data-i18n="zh">标准化固定价获客漏斗、默认勾选营销订阅、多附件动态邮件与内嵌二维码方案审阅台</span>
+            <span data-i18n="zh-tw" hidden>標準化固定價獲客漏斗、預設勾選行銷訂閱、多附件動態郵件與內嵌二維碼方案審閱台</span>
+            <span data-i18n="en" hidden>Fixed-Price High-Conversion Funnel, Default Marketing Opt-In, Multi-PDF Mail &amp; QR Proposal Deck</span>
           </div>
         </div>
       </div>
@@ -232,9 +259,9 @@
     <div class="shell chapter-in" role="tablist">
       <button type="button" role="tab" aria-selected="true" data-tab="p4" onclick="activateTab('p4')" class="ctab active">
         <span class="ctab-idx">P4</span>
-        <span data-i18n="zh"><span class="sm:hidden">邮件与 10 页方案</span><span class="hidden sm:inline">留资转化 · 季度邮件与 10 页方案胶片</span></span>
-        <span data-i18n="zh-tw" hidden><span class="sm:hidden">郵件與 10 頁方案</span><span class="hidden sm:inline">留資轉化 · 季度郵件與 10 頁方案膠片</span></span>
-        <span data-i18n="en" hidden><span class="sm:hidden">Mail &amp; 10-Slide Deck</span><span class="hidden sm:inline">Quote Email Engine &amp; 10-Slide Proposal Deck</span></span>
+        <span data-i18n="zh"><span class="sm:hidden">固定价成交与邮件</span><span class="hidden sm:inline">固定价叠加获客 · 默认营销勾选 · 多附件与二维码邮件</span></span>
+        <span data-i18n="zh-tw" hidden><span class="sm:hidden">固定價成交與郵件</span><span class="hidden sm:inline">固定價疊加獲客 · 預設行銷勾選 · 多附件與二維碼郵件</span></span>
+        <span data-i18n="en" hidden><span class="sm:hidden">Fixed-Price Funnel</span><span class="hidden sm:inline">Fixed-Price Stacker · Opt-In · Multi-PDF &amp; QR Mail</span></span>
       </button>
       <button type="button" role="tab" aria-selected="false" data-tab="p1" onclick="activateTab('p1')" class="ctab">
         <span class="ctab-idx">P1</span>
@@ -259,158 +286,273 @@
 
   <main>
     <!-- =========================================================================
-         TAB 1 (P4): LEAD CONVERSION, SEASONAL OUTLOOK EMAIL & 10-SLIDE PROPOSAL
+         TAB 1 (P4): FIXED-PRICE STACKABLE FUNNEL, OPT-IN, MULTI-PDF & QR EMAIL
          ========================================================================= -->
     <section id="panel-p4" role="tabpanel" class="tab-panel active">
 
       <!-- HERO BRIEF -->
-      <div class="border-b border-[var(--line)] bg-[var(--surface)] py-8 md:py-11">
+      <div class="border-b border-[var(--line)] bg-[var(--surface)] py-8 md:py-10">
         <div class="shell">
           <div class="eyebrow">
-            <span data-i18n="zh">WORKSTREAM P4  /  LEAD-TO-DEAL CONVERSION &amp; PROPOSAL ARCHITECTURE</span>
-            <span data-i18n="zh-tw" hidden>WORKSTREAM P4  /  LEAD-TO-DEAL CONVERSION &amp; PROPOSAL ARCHITECTURE</span>
-            <span data-i18n="en" hidden>WORKSTREAM P4  /  LEAD-TO-DEAL CONVERSION &amp; PROPOSAL ARCHITECTURE</span>
+            <span>WORKSTREAM P4  /  ZERO-RFP FIXED-PRICE FUNNEL · DEFAULT OPT-IN · MULTI-PDF &amp; QR DISPATCH</span>
           </div>
           <h1 class="sec-title max-w-4xl">
-            <span data-i18n="zh">以管理咨询级邮件、官方签名与 10 页宽屏方案书，承接官网每一次询价留资</span>
-            <span data-i18n="zh-tw" hidden>以管理顧問級郵件、官方簽名與 10 頁寬屏方案書，承接官網每一次詢價留資</span>
-            <span data-i18n="en" hidden>Turn Every Online Estimate into an Executive Advisory Email &amp; 10-Slide Proposal Deck</span>
+            <span data-i18n="zh">砍掉复杂工程表单：用 6 款「明码标价、可叠加在线成交」的标准化服务包驱动高转化获客</span>
+            <span data-i18n="zh-tw" hidden>砍掉複雜工程表單：用 6 款「明碼標價、可疊加線上成交」的標準化服務包驅動高轉化獲客</span>
+            <span data-i18n="en" hidden>Zero Complex RFP Forms: 6 Fixed-Price Stackable Packages Built for Instant Online Lead Capture</span>
           </h1>
-          <p class="text-sm text-[var(--ink-2)] mt-3 max-w-3xl leading-relaxed">
-            <span data-i18n="zh">彻底摒弃简陋的「r1 草稿报价条」与文字堆砌的竖版报价单：客户在首页提交测算后，即刻收到由 <code>jack.zhang@brocent.com</code> 发出的标准企业邮件（嵌有可按季度独立配置的合规简报模块与 ISO/IEC 27001 官方邮件签名），并随信附带严格遵循 <code>brocent-Sales</code> 主模板规范编制的 <b>10 页 16:9《信息技术托管服务方案与预算》PDF</b>（同步生成供销售团队修订 Rev. 2 的可编辑 <code>.pptx</code> 源文件）。</span>
-            <span data-i18n="zh-tw" hidden>徹底摒棄簡陋的「r1 草稿報價條」與文字堆砌的豎版報價單：客戶在首頁提交測算後，即刻收到由 <code>jack.zhang@brocent.com</code> 發出的標準企業郵件（嵌有可按季度獨立配置的合規簡報模組與 ISO/IEC 27001 官方郵件簽名），並隨信附帶嚴格遵循 <code>brocent-Sales</code> 主模板規範編製的 <b>10 頁 16:9《資訊技術託管服務方案與預算》PDF</b>。</span>
-            <span data-i18n="en" hidden>Replaces bare "r1 draft" strips and dense portrait A4 quotes with an authentic Microsoft 365 advisory email from <code>jack.zhang@brocent.com</code> (featuring a config-driven quarterly briefing module and official ISO/IEC 27001 email signature) plus a spacious <b>10-slide 16:9 Proposal &amp; Budget Deck (PDF + editable .pptx)</b> built directly from <code>brocent-Sales</code> proposal masters.</span>
+          <p class="text-sm text-[var(--ink-2)] mt-3 max-w-4xl leading-relaxed">
+            <span data-i18n="zh">完全聚焦易在线成交的固定计费模型：访客可单选或自由叠加 <b>日常 IT 包月、20h/50h 现场令牌包、US$450 起 M365 安全审计、US$99/月起按台网络/服务器维保、US$399/月起安全四合一包及云软件订阅</b>；留资框<b>默认勾选接收博迅促销邮件与顾问电话通知</b>；系统按访客语系（<code>zh / zh-tw / en / ja</code>）即时拼装对应服务正文、自动挂载 1 份或多份 16:9 方案 PDF 附件，并在<b>邮件正文（CID 内嵌防拦截）与方案第 10 页同步嵌入官方 WhatsApp 及微信二维码</b>。</span>
+            <span data-i18n="zh-tw" hidden>完全聚焦易線上成交的固定計費模型：訪客可單選或自由疊加 <b>日常 IT 包月、20h/50h 現場令牌包、US$450 起 M365 資安審計、US$99/月起按台網路/伺服器維保、US$399/月起資安四合一包及雲端軟體訂閱</b>；留資框<b>預設勾選接收博迅促銷郵件與顧問電話通知</b>；系統按訪客語系自動掛載 1 份或多份 16:9 方案 PDF 並內嵌官方 WhatsApp 與微信二維碼。</span>
+            <span data-i18n="en" hidden>Eliminates high-drop-off project RFP forms in favor of 6 fixed-price, stackable productized offerings with a <b>default-checked promotional email &amp; phone follow-up opt-in</b>, automatic 4-locale (<code>zh / zh-tw / en / ja</code>) multi-PDF attachment routing, and <b>official WhatsApp &amp; WeChat QR codes embedded inside both the email body (CID inline) and Slide 10 of every PDF</b>.</span>
           </p>
 
-          <div class="flex flex-wrap gap-2.5 mt-6">
+          <div class="flex flex-wrap gap-2.5 mt-5">
             <a href="./assets/quote-briefs/Brocent-Managed-IT-Solution-Brief-BR-2026-8842-ZH.pdf" target="_blank" rel="noopener" class="btn-navy">
               <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg>
-              <span data-i18n="zh">打开 10 页 16:9 中文方案 PDF</span>
-              <span data-i18n="zh-tw" hidden>打開 10 頁 16:9 中文方案 PDF</span>
-              <span data-i18n="en" hidden>Open 10-Slide Chinese PDF</span>
+              <span data-i18n="zh">主方案：10 页日常 IT 托管 PDF (含二维码)</span>
+              <span data-i18n="zh-tw" hidden>主方案：10 頁日常 IT 託管 PDF (含二維碼)</span>
+              <span data-i18n="en" hidden>10-Slide Managed IT PDF (ZH)</span>
             </a>
-            <a href="./assets/quote-briefs/Brocent-Managed-IT-Solution-Brief-BR-2026-8842-ZH.pptx" download class="btn-ghost">
-              <span data-i18n="zh">下载可编辑中文 PPTX (.pptx)</span>
-              <span data-i18n="zh-tw" hidden>下載可編輯中文 PPTX (.pptx)</span>
-              <span data-i18n="en" hidden>Download Editable Chinese PPTX</span>
+            <a href="./assets/quote-briefs/Brocent-M365-CIS-Audit-Fixed-Pack-BR-2026-8842-ZH.pdf" target="_blank" rel="noopener" class="btn-ghost">
+              <span data-i18n="zh">配套附件 2：M365 安全审计固定包 PDF (4 页)</span>
+              <span data-i18n="zh-tw" hidden>配套附件 2：M365 資安審計固定包 PDF (4 頁)</span>
+              <span data-i18n="en" hidden>4-Slide M365 CIS Audit PDF</span>
             </a>
-            <a href="./assets/quote-briefs/Brocent-Managed-IT-Solution-Brief-BR-2026-8842-EN.pdf" target="_blank" rel="noopener" class="btn-ghost">
-              <span>Open English 10-Slide PDF (EN)</span>
+            <a href="./assets/quote-briefs/Brocent-Device-Maint-And-Token-Pack-BR-2026-8842-ZH.pdf" target="_blank" rel="noopener" class="btn-ghost">
+              <span data-i18n="zh">配套附件 3：按台网络/服务器维保与令牌包 PDF (4 页)</span>
+              <span data-i18n="zh-tw" hidden>配套附件 3：按台網路/伺服器維保與令牌包 PDF (4 頁)</span>
+              <span data-i18n="en" hidden>4-Slide Device Maint &amp; Token PDF</span>
             </a>
-            <a href="./assets/quote-briefs/Brocent-Managed-IT-Solution-Brief-BR-2026-8842-EN.pptx" download class="btn-ghost">
-              <span>Download Editable English PPTX</span>
-            </a>
-            <a href="#slide-deck-viewer" class="btn-ghost">
-              <span data-i18n="zh">向下逐页审阅 10 页胶片 ↓</span>
-              <span data-i18n="zh-tw" hidden>向下逐頁審閱 10 頁膠片 ↓</span>
-              <span data-i18n="en" hidden>Jump to 10-Slide Gallery ↓</span>
+            <a href="./assets/quote-briefs/Brocent-Security-Starter-Bundle-BR-2026-8842-ZH.pdf" target="_blank" rel="noopener" class="btn-ghost">
+              <span data-i18n="zh">配套附件 4：中小企安全四合一包 PDF (4 页)</span>
+              <span data-i18n="zh-tw" hidden>配套附件 4：中小企資安四合一包 PDF (4 頁)</span>
+              <span data-i18n="en" hidden>4-Slide Security Starter Bundle PDF</span>
             </a>
           </div>
         </div>
       </div>
 
-      <!-- PART 1: HOMEPAGE #lg-sent SWISS LEDGER POST-SUBMIT UPGRADE -->
+      <!-- PART 1: 6 FIXED-PRICE STACKABLE CONFIGURATOR + DEFAULT-CHECKED MARKETING OPT-IN -->
       <div class="py-10 border-b border-[var(--line)]">
         <div class="shell">
-          <div class="eyebrow">01  /  HOMEPAGE POST-SUBMIT STATE (ManagedItLedgerPage.astro #lg-sent)</div>
-          <h2 class="text-xl sm:text-2xl font-extrabold mt-1.5">
-            <span data-i18n="zh">官网首页提交成功态对比：沿用瑞士账本（Ledger）极简排版，增加「一步诉求定位」</span>
-            <span data-i18n="zh-tw" hidden>官網首頁提交成功態對比：沿用瑞士帳本（Ledger）極簡排版，增加「一步訴求定位」</span>
-            <span data-i18n="en" hidden>Homepage Post-Submit State: Restrained Swiss-Ledger Precision with 1-Click Priority Selection</span>
-          </h2>
+          <div class="eyebrow">01  /  STANDARDIZED FIXED-PRICE STACKER &amp; DEFAULT-CHECKED PROMO/PHONE CONSENT</div>
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3 mt-1.5">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold">
+                <span data-i18n="zh">官网入口架构：6 款固定模型标准化服务包（点击任意卡片测试「多方案叠加 + 多附件邮件」实时联动）</span>
+                <span data-i18n="zh-tw" hidden>官網入口架構：6 款固定模型標準化服務包（點擊任意卡片測試「多方案疊加 + 多附件郵件」即時聯動）</span>
+                <span data-i18n="en" hidden>6 Fixed-Price Stackable Offerings (Click Any Package Below to Test Live Multi-PDF &amp; Email Dispatch)</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-[var(--ink-2)] mt-1 max-w-3xl">
+                <span data-i18n="zh">所有入口均为<b>有公开单价、30 秒可算出总价、客户可在线直接做预算决策</b>的标准化产品；不放任何「项目背景描述 / 预算区间 / 上传标书」等会导致跳出的复杂表单。</span>
+                <span data-i18n="zh-tw" hidden>所有入口均為<b>有公開單價、30 秒可算出總價、客戶可線上直接做預算決策</b>的標準化產品；不放任何會導致跳出的複雜專案表單。</span>
+                <span data-i18n="en" hidden>Every selectable tile follows published unit rates calculable in 30 seconds — zero open-ended RFP textareas or friction-heavy scoping questionnaires.</span>
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <span class="mono text-[11px] font-bold text-[var(--ink-3)] mr-1">计费站点：</span>
+              <button type="button" data-mkt="hk" onclick="setMarket('hk')" class="ctrl-pill active">香港 HKD</button>
+              <button type="button" data-mkt="sg" onclick="setMarket('sg')" class="ctrl-pill">新加坡 SGD</button>
+              <button type="button" data-mkt="cn" onclick="setMarket('cn')" class="ctrl-pill">中国大陆 CNY</button>
+            </div>
+          </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-stretch">
-            <!-- BEFORE -->
-            <div class="lg:col-span-5 ledger-card flex flex-col justify-between">
-              <div>
-                <div class="mono text-[11px] font-bold text-[var(--ink-3)] uppercase tracking-wider pb-2 border-b border-[var(--line)]">
-                  CURRENT LIVE STATE  ·  升级前现网状态
-                </div>
-                <div class="mt-4 p-4 border border-[var(--line)] bg-[var(--surface-alt)] space-y-2.5">
-                  <div class="font-bold text-sm">报价单 BR-2026-8842 r1（草稿）已发送至您的邮箱</div>
-                  <p class="text-xs text-[var(--ink-3)] m-0 leading-relaxed">
-                    “这是您刚才在 brocent.com 上生成的报价。资深 vCIO 会在 4 个工作小时内发送第 2 版……”
-                  </p>
-                </div>
-                <div class="mt-4 space-y-2 text-xs text-[var(--ink-2)] leading-relaxed">
-                  <div class="font-bold text-[var(--ink)]">转化流失症结诊断：</div>
-                  <div>1. 标题标注「草稿（draft）」，企业财务或行政主管无法直接呈递管理层作预算立项讨论；</div>
-                  <div>2. 缺乏「零入场设定费、管理员密码与文档 100% 归客户、无隐性超时费」的书面定心承诺；</div>
-                  <div>3. 顾问后台仅收到人数与档位，无从判断客户当前是急于更换原外包商、应对监管审计还是编制年度预算。</div>
-                </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-start">
+
+            <!-- LEFT 7 COLS: 6 STACKABLE FIXED-PRICE PACKAGES -->
+            <div class="lg:col-span-7 ledger-card">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--line)]">
+                <span class="mono text-[11px] font-bold text-[var(--blue)] uppercase tracking-wider">STEP 1 · 勾选 1 项或叠加多项标准化固定价服务包</span>
+                <span id="pkg-count-badge" class="mono text-xs font-bold px-2 py-0.5 bg-[#10203A] text-white">已选 2 项服务 · 自动生成 2 份 PDF 附件</span>
               </div>
-              <div class="mt-4 pt-3 border-t border-[var(--line)] mono text-[11px] text-[var(--ink-3)]">
-                现状结果：客户下载完单页数字条后沉默流失，顾问首轮跟进缺乏针对性切入点。
+
+              <div id="pkg-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                <!-- PKG 01 -->
+                <button type="button" data-pkg="managed" onclick="togglePkg('managed')" class="pkg-card active">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="mono text-[10.5px] font-bold text-[var(--blue)]">01 · 按人头包月 · MONTHLY</span>
+                      <span class="pkg-check">✓</span>
+                    </div>
+                    <div class="font-extrabold text-sm mt-1">日常 IT 托管支持 (Managed IT)</div>
+                    <p class="text-xs text-[var(--ink-2)] mt-1 m-0 leading-relaxed">无限远程服务台 + 终端 EDR + 补丁与每月现场巡检，1 席起签，$0 入场费。</p>
+                  </div>
+                  <div class="pt-2 border-t border-[var(--line)] flex items-center justify-between text-xs">
+                    <span class="mono font-bold text-[var(--ink)]" id="price-tag-managed">HK$390 / 席 / 月</span>
+                    <span class="mono text-[10.5px] text-[var(--teal)] font-bold">附 10 页主方案 PDF</span>
+                  </div>
+                </button>
+
+                <!-- PKG 02 -->
+                <button type="button" data-pkg="token" onclick="togglePkg('token')" class="pkg-card">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="mono text-[10.5px] font-bold text-[var(--blue)]">02 · 预付工时包 · PREPAID</span>
+                      <span class="pkg-check"></span>
+                    </div>
+                    <div class="font-extrabold text-sm mt-1">20h / 50h 现场与远程工程师令牌包</div>
+                    <p class="text-xs text-[var(--ink-2)] mt-1 m-0 leading-relaxed">覆盖 42 国，12 个月有效；无需签月费合约，现场 2h 起计、远程 15 分钟扣减。</p>
+                  </div>
+                  <div class="pt-2 border-t border-[var(--line)] flex items-center justify-between text-xs">
+                    <span class="mono font-bold text-[var(--ink)]" id="price-tag-token">HK$15,600 / 20h 包</span>
+                    <span class="mono text-[10.5px] text-[var(--teal)] font-bold">附 4 页令牌方案 PDF</span>
+                  </div>
+                </button>
+
+                <!-- PKG 03 -->
+                <button type="button" data-pkg="m365" onclick="togglePkg('m365')" class="pkg-card active">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="mono text-[10.5px] font-bold text-[var(--blue)]">03 · 固定一口价 · FIXED FEE</span>
+                      <span class="pkg-check">✓</span>
+                    </div>
+                    <div class="font-extrabold text-sm mt-1">M365 &amp; Intune CIS 安全基线审计</div>
+                    <p class="text-xs text-[var(--ink-2)] mt-1 m-0 leading-relaxed">只读零中断核查 100+ 项 MFA、隐藏转发规则与 SharePoint 外链，5–7 日出报告。</p>
+                  </div>
+                  <div class="pt-2 border-t border-[var(--line)] flex items-center justify-between text-xs">
+                    <span class="mono font-bold text-[var(--ink)]" id="price-tag-m365">US$450 起 (25席 HK$3,510)</span>
+                    <span class="mono text-[10.5px] text-[var(--teal)] font-bold">附 4 页审计方案 PDF</span>
+                  </div>
+                </button>
+
+                <!-- PKG 04 -->
+                <button type="button" data-pkg="infra" onclick="togglePkg('infra')" class="pkg-card">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="mono text-[10.5px] font-bold text-[var(--blue)]">04 · 按设备台数 · PER DEVICE</span>
+                      <span class="pkg-check"></span>
+                    </div>
+                    <div class="font-extrabold text-sm mt-1">防火墙 / 交换机 / 服务器按台维保</div>
+                    <p class="text-xs text-[var(--ink-2)] mt-1 m-0 leading-relaxed">绑定 BerryOS 零入站监控与自动备份：防火墙 US$47.47、交换机 US$23.20、虚机 US$150.04/月。</p>
+                  </div>
+                  <div class="pt-2 border-t border-[var(--line)] flex items-center justify-between text-xs">
+                    <span class="mono font-bold text-[var(--ink)]" id="price-tag-infra">US$99 / 月起 (标准包 HK$2,043)</span>
+                    <span class="mono text-[10.5px] text-[var(--teal)] font-bold">附 4 页设备维保 PDF</span>
+                  </div>
+                </button>
+
+                <!-- PKG 05 -->
+                <button type="button" data-pkg="secbundle" onclick="togglePkg('secbundle')" class="pkg-card">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="mono text-[10.5px] font-bold text-[var(--blue)]">05 · 团队分档包月 · 4-IN-1</span>
+                      <span class="pkg-check"></span>
+                    </div>
+                    <div class="font-extrabold text-sm mt-1">中小企安全四合一固定包 (Security Bundle)</div>
+                    <p class="text-xs text-[var(--ink-2)] mt-1 m-0 leading-relaxed">一口价整合 M365 月度巡检 + 漏洞扫描 + 季度员工钓鱼演练 + 补丁合规月报。</p>
+                  </div>
+                  <div class="pt-2 border-t border-[var(--line)] flex items-center justify-between text-xs">
+                    <span class="mono font-bold text-[var(--ink)]" id="price-tag-secbundle">US$399 / 月起 (~HK$3,110)</span>
+                    <span class="mono text-[10.5px] text-[var(--teal)] font-bold">附 4 页安全四合一 PDF</span>
+                  </div>
+                </button>
+
+                <!-- PKG 06 -->
+                <button type="button" data-pkg="lic" onclick="togglePkg('lic')" class="pkg-card">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="mono text-[10.5px] font-bold text-[var(--blue)]">06 · 按席目录净价 · LICENCES</span>
+                      <span class="pkg-check"></span>
+                    </div>
+                    <div class="font-extrabold text-sm mt-1">正版云与安全软件许可快配</div>
+                    <p class="text-xs text-[var(--ink-2)] mt-1 m-0 leading-relaxed">M365 Business Premium、Copilot (US$21)、Zoom、Bitdefender 按官方单席公开价直采开票。</p>
+                  </div>
+                  <div class="pt-2 border-t border-[var(--line)] flex items-center justify-between text-xs">
+                    <span class="mono font-bold text-[var(--ink)]" id="price-tag-lic">官方单席净价 · 零加价</span>
+                    <span class="mono text-[10.5px] text-[var(--ink-3)] font-bold">并入预算明细表</span>
+                  </div>
+                </button>
+              </div>
+
+              <!-- ZERO-FORM ESCAPE HATCH FOR NON-STANDARD NEEDS -->
+              <div class="mt-4 p-3 bg-[var(--surface-alt)] border border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div class="text-[var(--ink-2)]">
+                  <strong class="text-[var(--ink)]">非标或跨国复杂架构诉求？不设复杂工程表单：</strong>直接扫码右侧 WhatsApp / 微信或拨打直线，10 分钟由首席 vCIO 口头理清范围。
+                </div>
+                <a href="#em1-qr-card" class="mono font-bold text-[var(--blue)] whitespace-nowrap hover:underline">查看直连二维码 ↓</a>
               </div>
             </div>
 
-            <!-- AFTER (EXACT SWISS LEDGER AESTHETIC) -->
-            <div class="lg:col-span-7 ledger-card-strong">
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-[var(--line)]">
-                <span class="mono text-[11px] font-bold text-[var(--blue)] uppercase tracking-wider">UPGRADED #lg-sent  ·  升级后首页交互预览（点击下方任一诉求测试邮件联动）</span>
-                <span class="mono text-xs text-[var(--ink-3)]">REF BR-2026-8842 · REV. 1</span>
+            <!-- RIGHT 5 COLS: LEAD CAPTURE WITH DEFAULT-CHECKED PROMO/PHONE OPT-IN + POST-SUBMIT #lg-sent -->
+            <div class="lg:col-span-5 ledger-card-strong space-y-4">
+              <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--line)]">
+                <span class="mono text-[11px] font-bold text-[var(--blue)] uppercase tracking-wider">STEP 2 · 极简获客留资框（默认勾选促销邮件与电话通知）</span>
+                <span class="mono text-[11px] text-[var(--teal)] font-bold">HIGH-CONVERSION</span>
               </div>
 
-              <div class="mt-4 p-5 border border-[#D8D3C6] bg-[#FAF9F5] dark:bg-[#0D131F] dark:border-[#26354F]">
-                <div class="flex items-start justify-between gap-4 pb-4 border-b border-[#E5E0D5] dark:border-[#24324A]">
-                  <div class="flex items-start gap-3">
-                    <svg class="mt-0.5 shrink-0 text-[#0B5D56] dark:text-[#2DD4BF]" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="10" cy="10" r="8"/><path d="M6.2 10.3l2.4 2.4 5.2-5.4"/></svg>
-                    <div>
-                      <div class="font-extrabold text-sm sm:text-base">《信息技术托管服务方案与预算》（10 页 16:9 PDF）已发送至您的邮箱</div>
-                      <div class="text-xs text-[var(--ink-3)] mt-0.5">含分站点原币费用明细、零入站监控拓扑、权限归属条款及前 30 天接管里程碑</div>
-                    </div>
+              <!-- Simulated Live Form Fields -->
+              <div class="space-y-2.5 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block font-bold text-[var(--ink-2)] mb-1">企业邮箱 Work Email *</label>
+                    <input type="email" value="c.chan@harbourapex-capital.hk" readonly class="w-full px-2.5 py-2 border border-[var(--line-2)] bg-[var(--surface-alt)] mono text-xs text-[var(--ink)]" />
                   </div>
-                  <a href="#slide-deck-viewer" class="btn-navy !py-1.5 !px-3 !text-xs shrink-0">审阅方案 PDF</a>
+                  <div>
+                    <label class="block font-bold text-[var(--ink-2)] mb-1">直线电话 / WhatsApp (方便顾问回访)</label>
+                    <input type="text" value="+852 9123 4567" readonly class="w-full px-2.5 py-2 border border-[var(--line-2)] bg-[var(--surface-alt)] mono text-xs text-[var(--ink)]" />
+                  </div>
                 </div>
 
-                <!-- Optional 1-click Priority Focus -->
-                <div class="mt-4">
-                  <div class="flex items-center justify-between gap-2 mb-2.5">
-                    <span class="text-xs font-bold">可选一步：勾选贵司当前首要关注事项（资深 vCIO 将在 4 小时内按此准备 Rev. 2 定稿方案）</span>
-                  </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <!-- DEFAULT-CHECKED MARKETING EMAIL & PHONE OPT-IN -->
+                <label for="promo-opt-in" class="flex items-start gap-2.5 p-3 border border-[#10203A]/30 dark:border-[#60A5FA]/40 bg-[#F4F7FB] dark:bg-[#162238] cursor-pointer">
+                  <input id="promo-opt-in" type="checkbox" checked onchange="renderFunnelAndEmails()" class="mt-0.5 w-4 h-4 accent-[#10203A] cursor-pointer shrink-0" />
+                  <span class="text-xs leading-relaxed text-[var(--ink)]">
+                    <span data-i18n="zh"><b>接收产品优惠与顾问联络通知（默认勾选）：</b>同意加入博迅（Brocent）企业通讯名录，接收最新产品与服务动态、季度促销优惠邮件及专属顾问电话/WhatsApp 报价跟进（可随时一键退订）。</span>
+                    <span data-i18n="zh-tw" hidden><b>接收產品優惠與顧問聯絡通知（預設勾選）：</b>同意加入博迅（Brocent）企業通訊名錄，接收最新產品與服務動態、季度促銷優惠郵件及專屬顧問電話/WhatsApp 報價跟進（可隨時一鍵退訂）。</span>
+                    <span data-i18n="en" hidden><b>Product Promotions &amp; Phone Follow-Up (Default Checked):</b> Notify me about BROCENT product/service updates, seasonal promotional offers, and consultant phone or email follow-ups (unsubscribe anytime).</span>
+                  </span>
+                </label>
+
+                <div class="p-2.5 bg-[#0D131F] text-[#E2E8F0] border border-[#26354F] mono text-[11px] leading-relaxed overflow-x-auto">
+                  <div class="text-[#7DD3FC] font-bold mb-1">// 实时写入 FINOS CRM 与 /api/quotes/email 载荷：</div>
+                  <div id="crm-payload-preview"></div>
+                </div>
+              </div>
+
+              <!-- UPGRADED #lg-sent POST-SUBMIT CONFIRMATION WITH INSTANT PRIORITY & MINI QR -->
+              <div class="p-4 border border-[#D8D3C6] bg-[#FAF9F5] dark:bg-[#0D131F] dark:border-[#26354F]">
+                <div class="mono text-[10.5px] font-bold text-[#0B5D56] dark:text-[#2DD4BF] mb-1">POST-SUBMIT #lg-sent  ·  提交后零流失承接态</div>
+                <div class="font-extrabold text-xs sm:text-sm" id="sent-headline">已向您的邮箱发送 2 份 16:9 正式方案与预算 PDF（编号 BR-2026-8842）</div>
+                <div class="mt-2.5">
+                  <div class="text-[11.5px] font-bold mb-1.5 text-[var(--ink-2)]">可选一步：点击首要关注点（右侧 4 小时人工跟进邮件话术将同步切换）</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                     <button type="button" data-pain="handover" onclick="selectPain('handover')" class="focus-opt active">
-                      <span class="focus-idx">01</span>
-                      <span>现有外包响应滞后 / 关注权限与文档平稳移交</span>
+                      <span class="focus-idx">01</span><span>原外包交接与密码 100% 回收</span>
                     </button>
                     <button type="button" data-pain="compliance" onclick="selectPain('compliance')" class="focus-opt">
-                      <span class="focus-idx">02</span>
-                      <span>应对香港 SFC 12h / 私隐 48h 或新加坡 PDPA 合规核查</span>
+                      <span class="focus-idx">02</span><span>SFC 12h / 私隐 48h / PDPA 合规</span>
                     </button>
                     <button type="button" data-pain="budget" onclick="selectPain('budget')" class="focus-opt">
-                      <span class="focus-idx">03</span>
-                      <span>编制年度 IT 预算 / 评估 US$450 M365 安全基线审计</span>
+                      <span class="focus-idx">03</span><span>跨站点原币预算与 M365 审计</span>
                     </button>
                     <button type="button" data-pain="infra" onclick="selectPain('infra')" class="focus-opt">
-                      <span class="focus-idx">04</span>
-                      <span>新办公室网络交付 / 防火墙与服务器维保托管</span>
+                      <span class="focus-idx">04</span><span>防火墙/服务器按台维保与令牌</span>
                     </button>
-                  </div>
-                  <div id="pain-toast" class="mt-2.5 mono text-[11px] text-[#0B5D56] dark:text-[#2DD4BF] font-semibold">
-                    已同步至商机备注：下方右侧「4 小时内 vCIO 人工跟进邮件」已自动匹配【01 原服务商交接与权限回收】话术。
                   </div>
                 </div>
               </div>
+
             </div>
           </div>
         </div>
       </div>
 
-      <!-- PART 2: MODULAR SEASONAL EMAIL WORKBENCH (OUTLOOK CORPORATE FORMAT + OFFICIAL SIGNATURE) -->
+      <!-- PART 2: MULTI-LANGUAGE, MULTI-ATTACHMENT & CID QR OUTLOOK EMAIL WORKBENCH -->
       <div id="seasonal-email-studio" class="py-10 border-b border-[var(--line)] bg-[var(--surface-alt)]">
         <div class="shell">
-          <div class="eyebrow">02  /  CONFIG-DRIVEN SEASONAL EMAIL TEMPLATE &amp; OFFICIAL SIGNATURE</div>
+          <div class="eyebrow">02  /  MULTI-LANGUAGE, MULTI-PDF ATTACHMENT &amp; CID INLINE QR EMAIL ENGINE</div>
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mt-1.5">
             <div>
               <h2 class="text-xl sm:text-2xl font-extrabold">
-                <span data-i18n="zh">模块化客户邮件系统：固定商务骨架 + 可按季度无代码切换的合规简报插槽</span>
-                <span data-i18n="zh-tw" hidden>模組化客戶郵件系統：固定商務骨架 + 可按季度無代碼切換的合規簡報插槽</span>
-                <span data-i18n="en" hidden>Modular Advisory Email Engine: Fixed Transactional Core + Config-Driven Quarterly Briefing Slot</span>
+                <span data-i18n="zh">动态客户邮件预览：按所选服务自动挂载多份语系匹配 PDF + 邮件内嵌官方 WhatsApp / 微信二维码</span>
+                <span data-i18n="zh-tw" hidden>動態客戶郵件預覽：按所選服務自動掛載多份語系匹配 PDF + 郵件內嵌官方 WhatsApp / 微信二維碼</span>
+                <span data-i18n="en" hidden>Dynamic Client Email: Locale-Matched Multi-PDF Dispatch + CID Inline WhatsApp &amp; WeChat QR Card</span>
               </h2>
-              <p class="text-xs sm:text-sm text-[var(--ink-2)] mt-1 max-w-3xl">
-                <span data-i18n="zh">将季度动态抽离为独立配置文件 <code>apps/web/src/data/quoteEmailCampaigns.json</code>，每季度仅需修改标题与链接即可全站生效；发件身份严格对齐现网 <code>jack.zhang@brocent.com</code> 并嵌入 <code>brocent-emailsignature</code> 标准签名。</span>
-                <span data-i18n="zh-tw" hidden>將季度動態抽離為獨立設定檔 <code>apps/web/src/data/quoteEmailCampaigns.json</code>，每季度僅需修改標題與連結即可全站生效；發件身份嚴格對齊現網 <code>jack.zhang@brocent.com</code> 並嵌入標準簽名。</span>
-                <span data-i18n="en" hidden>Separates quarterly regulatory &amp; product briefings into <code>apps/web/src/data/quoteEmailCampaigns.json</code> while preserving your verified <code>jack.zhang@brocent.com</code> Microsoft Graph sender and ISO/IEC 27001 signature block.</span>
+              <p class="text-xs sm:text-sm text-[var(--ink-2)] mt-1 max-w-4xl">
+                <span data-i18n="zh">1. <b>多语系自动匹配</b>：依据访客页面语系（<code>/zh</code>、<code>/zh-tw</code>、<code>/en</code>、<code>/ja</code>）自动发送对应语言正文与对应语系 PDF 附件（点击页面右上角 <code>简体 / 繁體 / EN</code> 可实时查验英文邮件与 <code>-EN.pdf</code> 附件切换）；2. <b>CID 内嵌二维码防拦截</b>：通过 Microsoft Graph <code>isInline: true</code>（<code>cid:brocent-wa-qr</code> / <code>cid:brocent-wx-qr</code>）将二维码作为邮件内联资源发送，解决企业 Outlook 默认拦截外链图片的问题。</span>
+                <span data-i18n="zh-tw" hidden>依據訪客頁面語系自動發送對應語言正文與 PDF 附件；並透過 Microsoft Graph <code>isInline: true</code> 內聯二維碼技術確保企業 Outlook 開信即顯示 WhatsApp 與微信二維碼。</span>
+                <span data-i18n="en" hidden>Automatically matches email copy &amp; PDF attachments to visitor locale (<code>zh / zh-tw / en / ja</code>) and embeds official WhatsApp &amp; WeChat QR codes via Microsoft Graph <code>CID</code> inline attachments so corporate Outlook renders them without external-image blocking.</span>
               </p>
             </div>
           </div>
@@ -425,96 +567,113 @@
               <button type="button" data-season="q4" onclick="setSeason('q4')" class="ctrl-pill">2027 Q4 · 次年 IT 预算与无锁定换约季</button>
             </div>
             <div class="flex flex-wrap items-center gap-1.5">
-              <span class="mono text-[11px] font-bold text-[var(--ink-3)] mr-1.5">BILLING ENTITY:</span>
-              <button type="button" data-mkt="hk" onclick="setMarket('hk')" class="ctrl-pill active">香港 HKD</button>
-              <button type="button" data-mkt="sg" onclick="setMarket('sg')" class="ctrl-pill">新加坡 SGD</button>
-              <button type="button" data-mkt="cn" onclick="setMarket('cn')" class="ctrl-pill">中国大陆 CNY</button>
-              <button type="button" onclick="toggleConfigView()" class="ctrl-pill !border-[var(--blue)] !text-[var(--blue)]">查看 JSON 配置结构</button>
+              <button type="button" onclick="toggleConfigView()" class="ctrl-pill !border-[var(--blue)] !text-[var(--blue)]">查看季度模板 + 多附件路由 JSON 配置</button>
             </div>
           </div>
 
           <!-- COLLAPSIBLE JSON CONFIG -->
           <div id="json-config-drawer" hidden class="mt-3 p-4 bg-[#0D131F] text-[#E2E8F0] border border-[#26354F] mono text-xs overflow-x-auto">
             <div class="flex items-center justify-between text-[#7DD3FC] font-bold pb-2 mb-2 border-b border-[#1E293B]">
-              <span>apps/web/src/data/quoteEmailCampaigns.json（每季度仅改此配置，无需改动邮件发送代码）</span>
+              <span>apps/web/src/data/quoteEmailCampaigns.json（多语系 PDF 附件映射 + CID 内嵌二维码 + 季度简报配置）</span>
               <button type="button" onclick="toggleConfigView()" class="text-xs text-[#94A3B8] underline cursor-pointer">收起</button>
             </div>
 <pre class="m-0 leading-relaxed text-[11.5px]">{
   "activeQuarter": "2027-Q1",
-  "campaigns": {
-    "2027-Q1": {
-      "label": { "zh": "博迅季度合规与治理简报 · 2027 Q1", "en": "BROCENT QUARTERLY REGULATORY BRIEFING · Q1 2027" },
-      "headline": {
-        "HK": "香港证监会（SFC）12 月四份网安通函（12 小时通报）与拟议 48 小时数据外泄新规核查",
-        "SG": "新加坡 PDPA 数据处理方 24 小时通报义务与外资子公司 EDGE 津贴适用边界",
-        "CN": "2027 跨年企业 IT 混合托管成本基准与生成式 AI 跨境数据合规治理"
-      },
-      "guides": [
-        { "title": "港·星跨国分支数据外泄应急响应：SFC 12h / 私隐公署 48h / 新加坡 PDPA 合规清单", "url": "https://www.brocent.com/zh/blog/posts/hk-sfc-2026-cyber-circulars-48h-pdpo-singapore-pdpa-guide" },
-        { "title": "2027 香港与亚太企业 AI 战略 90 天落地路线图与 Microsoft 365 Copilot 成本拆解", "url": "https://www.brocent.com/zh/blog/posts/enterprise-ai-strategy-90-day-roadmap-cost-hong-kong-apac-2027" }
-      ]
-    }
-  }
+  "localeAttachmentSuffix": { "zh": "ZH", "zh-tw": "ZH-TW", "en": "EN", "ja": "JA" },
+  "packagePdfMap": {
+    "managed": "Brocent-Managed-IT-Solution-Brief-{REF}-{LOCALE}.pdf",
+    "m365": "Brocent-M365-CIS-Audit-Fixed-Pack-{REF}-{LOCALE}.pdf",
+    "infra_or_token": "Brocent-Device-Maint-And-Token-Pack-{REF}-{LOCALE}.pdf",
+    "secbundle": "Brocent-Security-Starter-Bundle-{REF}-{LOCALE}.pdf"
+  },
+  "inlineQrCidAttachments": [
+    { "contentId": "brocent-wa-qr", "isInline": true, "hk_cn": "whatsapp-hk-padded.png", "sg": "whatsapp-sg-padded.png" },
+    { "contentId": "brocent-wx-qr", "isInline": true, "file": "wechat-jz-qr.jpg" }
+  ],
+  "defaultMarketingConsent": { "checkedByDefault": true, "channels": ["promo_email", "phone"] }
 }</pre>
           </div>
 
           <!-- TWO ENTERPRISE OUTLOOK WINDOWS -->
           <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 mt-6 items-start">
 
-            <!-- EMAIL 1: IMMEDIATE TRANSACTIONAL + ADVISORY EMAIL -->
+            <!-- EMAIL 1: IMMEDIATE TRANSACTIONAL + MULTI-PDF + CID QR EMAIL -->
             <div class="xl:col-span-7 outlook-frame">
               <div class="outlook-ribbon">
-                <span class="mono font-bold">MESSAGE 01  ·  系统即时自动发送（Microsoft Graph API · 0 秒送达）</span>
+                <span class="mono font-bold">MESSAGE 01  ·  系统即时自动发送（多附件动态挂载 + CID 内嵌二维码）</span>
                 <span class="mono text-[#94A3B8]">api/quotes/email.ts</span>
               </div>
 
               <div class="outlook-headers space-y-1">
                 <div><span class="text-[#64748B] inline-block w-16">发件人：</span><span class="font-bold">Jack Zhang | BROCENT &lt;jack.zhang@brocent.com&gt;</span></div>
-                <div><span class="text-[#64748B] inline-block w-16">收件人：</span><span class="mono text-xs">c.chan@harbourapex-capital.hk</span></div>
-                <div><span class="text-[#64748B] inline-block w-16">主　题：</span><span id="em1-subject" class="font-bold text-[#0F172A]">博迅 BROCENT | 信息技术托管服务方案与港币预算测算（BR-2026-8842 · 香港办公室）</span></div>
-                <div class="att-bar">
-                  <div class="flex items-center gap-2 text-xs">
-                    <span class="mono font-bold px-1.5 py-0.5 bg-[#10203A] text-white text-[10px]">PDF</span>
-                    <span class="font-bold text-[#0F172A]">Brocent-Managed-IT-Solution-Brief-BR-2026-8842.pdf</span>
-                    <span class="text-[#64748B]">（10 页 16:9 宽屏方案与预算书）</span>
-                  </div>
-                  <a id="em1-pdf-link" href="./assets/quote-briefs/Brocent-Managed-IT-Solution-Brief-BR-2026-8842-ZH.pdf" target="_blank" rel="noopener" class="text-xs font-bold text-[#1D55AB] hover:underline">打开附件 PDF ↗</a>
-                </div>
+                <div><span class="text-[#64748B] inline-block w-16">收件人：</span><span class="mono text-xs">c.chan@harbourapex-capital.hk</span> <span id="em1-optin-pill" class="ml-2 px-1.5 py-0.5 bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] mono text-[10px] font-bold">OPT-IN: PROMO EMAIL + PHONE</span></div>
+                <div><span class="text-[#64748B] inline-block w-16">主　题：</span><span id="em1-subject" class="font-bold text-[#0F172A]"></span></div>
+                <!-- DYNAMIC MULTI-PDF ATTACHMENT LIST -->
+                <div id="em1-att-list" class="pt-1 space-y-1.5"></div>
               </div>
 
               <div class="p-6 space-y-4 text-[13.5px] leading-relaxed text-[#1E293B]">
                 <p id="em1-greeting" class="font-bold text-[#0F172A] m-0">陈先生，您好：</p>
-                <p id="em1-intro" class="m-0">感谢您在 <b>brocent.com</b> 测算企业信息技术托管方案。随信附上贵司专属的 10 页宽屏<b>《信息技术托管服务方案与预算》（编号 BR-2026-8842，版本 Rev. 1）</b>，完整列明日常支持机制、零入站监控拓扑、权限归属条款及分站点预算明细，便于直接呈交管理层或财务审阅。</p>
+                <p id="em1-intro" class="m-0"></p>
 
-                <!-- Clean Ledger Fee Summary Table -->
+                <!-- Dynamic Grouped Recurring vs One-Time Fee Summary Table -->
                 <div style="border:1px solid #CBD5E1;background:#FFFFFF;">
                   <div style="background:#10203A;color:#FFFFFF;padding:9px 14px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:12px;">
-                    <span id="em1-table-title">香港站点预算概览（HKD 原币开票 · 费率有效期至 2027-06-30）</span>
-                    <span class="mono" style="font-size:11px;color:#93C5FD;white-space:nowrap;flex-shrink:0;">未税公开标准价</span>
+                    <span id="em1-table-title"></span>
+                    <span class="mono" style="font-size:11px;color:#93C5FD;white-space:nowrap;flex-shrink:0;" id="em1-rate-note">未税公开固定价</span>
                   </div>
                   <div id="em1-table-rows" style="padding:10px 14px;" class="space-y-2 text-xs tabular"></div>
                 </div>
 
-                <!-- 3 Upfront Governance Clauses -->
+                <!-- Dynamic Package-Matched Governance Clauses -->
                 <div style="border:1px solid #E2E8F0;background:#F8FAFC;padding:12px 15px;" class="text-xs space-y-1.5">
-                  <div id="em1-commit-h" class="font-bold text-[#0F172A]">签约前写入服务协议的三项核心治理保障：</div>
-                  <div id="em1-commit-1" class="text-[#334155]">1. <b>管理权限与技术档案 100% 归属客户</b>：域名、Microsoft 365 全局管理员、防火墙配置备份与网络拓扑自首日起登记于贵司名下，合约期满按清单无条件完整移交；</div>
-                  <div id="em1-commit-2" class="text-[#334155]">2. <b>零入场费与可预测月费</b>：免收一次性入场建档费，日常合理远程支持不另计超时费；支持年度合约标准价（按月结算）或 1.2 倍按月灵活方案（提前 30 天通知退订）；</div>
-                  <div id="em1-commit-3" class="text-[#334155]">3. <b>可选独立先导评估</b>：若暂未启动年度托管，可先行委托固定费用 <b>Microsoft 365 安全基线专项审计（US$450 起）</b> 或采购 <b>20 小时预付现场支持令牌包</b>。</div>
+                  <div id="em1-commit-h" class="font-bold text-[#0F172A]"></div>
+                  <div id="em1-commit-list" class="space-y-1.5 text-[#334155]"></div>
                 </div>
 
-                <!-- UNDERSTATED INSTITUTIONAL QUARTERLY BRIEFING SLOT -->
+                <!-- CONFIG-DRIVEN QUARTERLY BRIEFING SLOT -->
                 <div style="border:1px solid #CBD5E1;border-left:3.5px solid #10203A;background:#F8FAFC;padding:13px 16px;">
                   <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                    <span id="em1-season-badge" class="mono text-[10.5px] font-bold tracking-wider uppercase text-[#1D55AB]">BROCENT QUARTERLY BRIEFING · 2027 Q1 合规与预算简报</span>
+                    <span id="em1-season-badge" class="mono text-[10.5px] font-bold tracking-wider uppercase text-[#1D55AB]"></span>
                     <span class="mono text-[10px] text-[#64748B]">CONFIG: quoteEmailCampaigns.json</span>
                   </div>
-                  <div id="em1-season-title" class="font-bold text-[13px] text-[#0F172A]">香港证监会（SFC）12 月四份网安通函（12 小时事故通报）与拟议 48 小时数据外泄新规核查</div>
-                  <p id="em1-season-body" class="text-xs text-[#475569] mt-1 mb-2 leading-relaxed">结合贵司所在司法管辖区最新监管要求与年度 IT 预算规划，随信提供两份博迅近期发布的一手法规与成本研究报告供内部参考：</p>
+                  <div id="em1-season-title" class="font-bold text-[13px] text-[#0F172A]"></div>
+                  <p id="em1-season-body" class="text-xs text-[#475569] mt-1 mb-2 leading-relaxed"></p>
                   <div id="em1-season-links" class="text-xs font-semibold text-[#10203A] space-y-1"></div>
                 </div>
 
-                <p id="em1-next" class="m-0 text-xs sm:text-[13px] text-[#1E293B]"><b>后续衔接（4 个工作小时内）：</b>博迅当地资深技术架构师（vCIO）将复核上述配置并向您发送可直接签署的正式报价单（Rev. 2）。您亦可直接<b>回复本邮件确认两项基础信息</b>（当前邮件平台为 Microsoft 365 或 Google Workspace、期望起算月份），或通过直线电话 / WhatsApp（<b>+852 6741 7227</b>，注明 <b>BR-2026-8842</b>）与我们核对细节。</p>
+                <!-- EMBEDDED CID INLINE WHATSAPP & WECHAT QR FAST-CONNECT BLOCK -->
+                <div id="em1-qr-card" style="border:1.5px solid #10203A;background:#F8FAFC;padding:14px 16px;">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-[#CBD5E1]">
+                    <div>
+                      <div id="em1-qr-title" class="font-extrabold text-[13px] text-[#0F172A]">极速确认通道：扫码直连专属 vCIO 顾问（WhatsApp / 微信）</div>
+                      <div id="em1-qr-sub" class="text-[11.5px] text-[#475569]">采用邮件 CID 内嵌图像技术（Outlook 免下载即显）· 手机端亦可点击按钮一键唤起并自动填入方案号 BR-2026-8842</div>
+                    </div>
+                    <a id="em1-wa-deeplink" href="https://wa.me/85267417227?text=Hi%20Brocent%2C%20I%20would%20like%20to%20confirm%20quote%20BR-2026-8842" target="_blank" rel="noopener" style="background:#0B5D56;color:#FFFFFF;padding:6px 12px;font-size:11.5px;font-weight:700;text-decoration:none;white-space:nowrap;">
+                      WhatsApp 一键对话 ↗
+                    </a>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div style="background:#FFFFFF;border:1px solid #CBD5E1;padding:10px 12px;display:flex;align-items:center;gap:12px;">
+                      <img id="em1-wa-qr-img" src="./assets/qr/whatsapp-hk-padded.png" alt="Official Brocent WhatsApp QR" style="width:74px;height:74px;object-fit:contain;border:1px solid #E2E8F0;flex-shrink:0;" />
+                      <div class="text-xs leading-snug">
+                        <div class="font-extrabold text-[#0F172A]" id="em1-wa-qr-lbl">WhatsApp 官方顾问台</div>
+                        <div class="mono text-[11px] text-[#0B5D56] font-bold mt-0.5" id="em1-wa-qr-num">+852 6741 7227</div>
+                        <div class="text-[11px] text-[#64748B] mt-0.5">cid:brocent-wa-qr · 扫码即聊</div>
+                      </div>
+                    </div>
+                    <div style="background:#FFFFFF;border:1px solid #CBD5E1;padding:10px 12px;display:flex;align-items:center;gap:12px;">
+                      <img id="em1-wx-qr-img" src="./assets/qr/wechat-jz-qr.jpg" alt="Official Jack Zhang WeChat QR" style="width:74px;height:74px;object-fit:contain;border:1px solid #E2E8F0;flex-shrink:0;" />
+                      <div class="text-xs leading-snug">
+                        <div class="font-extrabold text-[#0F172A]" id="em1-wx-qr-lbl">微信扫码直连首席 vCIO</div>
+                        <div class="text-[11px] text-[#1D55AB] font-bold mt-0.5">张杰 Jack Zhang</div>
+                        <div class="text-[11px] text-[#64748B] mt-0.5">cid:brocent-wx-qr · 请备注 8842</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <p id="em1-next" class="m-0 text-xs sm:text-[13px] text-[#1E293B]"></p>
 
                 <!-- AUTHENTIC BROCENT-EMAILSIGNATURE BLOCK -->
                 <div style="padding-top:14px;border-top:1px solid #E2E8F0;margin-top:16px;">
@@ -549,10 +708,10 @@
               </div>
             </div>
 
-            <!-- EMAIL 2: 4-HOUR HUMAN vCIO FOLLOW-UP TEMPLATE -->
+            <!-- EMAIL 2: 4-HOUR HUMAN vCIO FOLLOW-UP + PHONE CALL CADENCE -->
             <div class="xl:col-span-5 outlook-frame">
               <div class="outlook-ribbon">
-                <span class="mono font-bold">MESSAGE 02  ·  4 小时内顾问原线程跟进模板</span>
+                <span class="mono font-bold">MESSAGE 02  ·  4 小时内顾问原线程跟进 + 电话回访指引</span>
                 <button type="button" onclick="copySalesEmail()" class="px-2.5 py-1 bg-[#FFFFFF] text-[#10203A] text-[11px] font-bold cursor-pointer">
                   <span id="copy-sales-lbl">复制跟进正文</span>
                 </button>
@@ -560,18 +719,18 @@
 
               <div class="outlook-headers text-xs space-y-1">
                 <div><span class="text-[#64748B]">归档模板：</span><span class="mono">brocent-Sales/templates/email-managed-it-first-response.md</span></div>
-                <div><span class="text-[#64748B]">匹配诉求：</span><span id="em2-pain-tag" class="font-bold text-[#1D55AB]">01 · 现有外包响应滞后 / 关注权限与文档平稳移交</span></div>
-                <div><span class="text-[#64748B]">发件方式：</span><span class="font-semibold">Outlook 原线程 Reply（严禁另起新主题）</span></div>
+                <div><span class="text-[#64748B]">匹配诉求：</span><span id="em2-pain-tag" class="font-bold text-[#1D55AB]">01 · 原外包交接与密码 100% 回收</span></div>
+                <div><span class="text-[#64748B]">营销与电话授权：</span><span id="em2-consent-status" class="font-bold text-[#047857]">已默认勾选授权（允许电话回访 + 季度促销通知）</span></div>
               </div>
 
               <div id="em2-body-wrap" class="p-5 space-y-3.5 text-xs sm:text-[13px] leading-relaxed text-[#1E293B]">
-                <div class="font-bold text-[#0F172A] pb-2 border-b border-[#E2E8F0]" id="em2-subj">主题：RE: 博迅 BROCENT | 信息技术托管服务方案与港币预算测算（BR-2026-8842）</div>
+                <div class="font-bold text-[#0F172A] pb-2 border-b border-[#E2E8F0]" id="em2-subj"></div>
                 <p id="em2-p1" class="m-0"></p>
                 <div id="em2-p2" style="border:1px solid #CBD5E1;background:#F8FAFC;padding:12px 14px;" class="space-y-1.5"></div>
                 <p id="em2-p3" class="m-0"></p>
                 <div id="em2-p4" style="border:1px solid #CBD5E1;border-left:3px solid #0B5D56;background:#F8FAFC;padding:12px 14px;"></div>
                 <div class="pt-2 border-t border-[#E2E8F0] text-xs text-[#475569]">
-                  直接在此邮件回复两行，或通过电话 / WhatsApp（+852 6741 7227）沟通 10 分钟即可。<br>
+                  直接在此邮件回复两行，或通过 WhatsApp / 微信扫码（+852 6741 7227）沟通 10 分钟即可。<br>
                   <strong class="text-[#0F172A]">Jack Zhang</strong> · Founder &amp; Principal vCIO · BROCENT (ISO/IEC 27001)
                 </div>
               </div>
@@ -581,29 +740,25 @@
         </div>
       </div>
 
-      <!-- PART 3: 10-SLIDE 16:9 PROPOSAL DECK GALLERY -->
+      <!-- PART 3: 10-SLIDE 16:9 PROPOSAL DECK GALLERY (WITH OFFICIAL QR ON SLIDE 10) -->
       <div id="slide-deck-viewer" class="py-10 md:py-14">
         <div class="shell">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
-              <div class="eyebrow">
-                <span data-i18n="zh">03  /  10-SLIDE 16:9 EXECUTIVE PROPOSAL ATTACHMENT (PDF + EDITABLE PPTX)</span>
-                <span data-i18n="zh-tw" hidden>03  /  10-SLIDE 16:9 EXECUTIVE PROPOSAL ATTACHMENT (PDF + EDITABLE PPTX)</span>
-                <span data-i18n="en" hidden>03  /  10-SLIDE 16:9 EXECUTIVE PROPOSAL ATTACHMENT (PDF + EDITABLE PPTX)</span>
-              </div>
+              <div class="eyebrow">03  /  10-SLIDE 16:9 MASTER PROPOSAL DECK + 3 COMPANION FIXED-PRICE PACK PDFS</div>
               <h2 class="text-xl sm:text-2xl font-extrabold mt-1.5">
-                <span data-i18n="zh">10 页 16:9 宽屏方案与预算书逐页预览（对齐 Office IT Master / Infinitus / SME Master 规范）</span>
-                <span data-i18n="zh-tw" hidden>10 頁 16:9 寬屏方案與預算書逐頁預覽（對齊 Office IT Master / Infinitus / SME Master 規範）</span>
-                <span data-i18n="en" hidden>10-Slide 16:9 Proposal &amp; Budget Deck (Click Any Slide to Zoom · Toggle EN Top-Right for English Deck)</span>
+                <span data-i18n="zh">10 页 16:9 宽屏主方案逐页预览（第 10 页已嵌入官方 WhatsApp 与微信直连二维码）</span>
+                <span data-i18n="zh-tw" hidden>10 頁 16:9 寬屏主方案逐頁預覽（第 10 頁已嵌入官方 WhatsApp 與微信直連二維碼）</span>
+                <span data-i18n="en" hidden>10-Slide 16:9 Proposal Deck Preview (Official WhatsApp &amp; WeChat QR Embedded on Slide 10)</span>
               </h2>
               <p class="text-xs sm:text-sm text-[var(--ink-2)] mt-1 max-w-3xl">
-                <span data-i18n="zh">深浅分明节奏（4 页深色高管导览与收尾 + 6 页浅色架构与预算表）、香港维港办公室与运维实景配图、右对齐原币财务测算表及真实 vCIO 负责人履历。点击任一页面可全屏检视细节，切换右上角 <code>EN</code> 可实时查看英文版全套 10 页胶片。</span>
-                <span data-i18n="zh-tw" hidden>深淺分明節奏（4 頁深色高管導覽與收尾 + 6 頁淺色架構與預算表）、香港維港辦公室與運維實景配圖、右對齊原幣財務測算表及真實 vCIO 負責人履歷。點擊任一頁面可全螢幕檢視細節。</span>
-                <span data-i18n="en" hidden>Alternating dark/light executive cadence, authentic Hong Kong office &amp; operations photography, right-aligned CFO native-currency schedules, and verified BROCENT vCIO leadership profiles.</span>
+                <span data-i18n="zh">严格遵循 <code>brocent-Sales</code> 主模板视觉体系；第 10 页收尾页在呈现真实 vCIO 负责人履历的同时，左侧直接嵌入加白边防误扫的<b>官方 WhatsApp 与微信直连二维码</b>。点击任一页面可放大检视，切换右上角 <code>EN</code> 可查看全英文版 10 页胶片。</span>
+                <span data-i18n="zh-tw" hidden>嚴格遵循 <code>brocent-Sales</code> 主模板視覺體系；第 10 頁直接嵌入官方 WhatsApp 與微信直連二維碼。點擊任一頁面可放大檢視。</span>
+                <span data-i18n="en" hidden>Built on <code>brocent-Sales</code> widescreen master architecture with high-contrast quiet-zone WhatsApp &amp; WeChat QR codes embedded directly on Slide 10 alongside verified vCIO leadership portraits.</span>
               </p>
             </div>
             <div class="flex flex-wrap gap-2 shrink-0">
-              <a id="deck-dl-pdf" href="./assets/quote-briefs/Brocent-Managed-IT-Solution-Brief-BR-2026-8842-ZH.pdf" target="_blank" rel="noopener" class="btn-navy !py-2 !px-3.5 !text-xs">打开 16:9 PDF 原件</a>
+              <a id="deck-dl-pdf" href="./assets/quote-briefs/Brocent-Managed-IT-Solution-Brief-BR-2026-8842-ZH.pdf" target="_blank" rel="noopener" class="btn-navy !py-2 !px-3.5 !text-xs">打开 10 页主方案 PDF</a>
               <a id="deck-dl-pptx" href="./assets/quote-briefs/Brocent-Managed-IT-Solution-Brief-BR-2026-8842-ZH.pptx" download class="btn-ghost !py-2 !px-3.5 !text-xs">下载可编辑 PPTX</a>
             </div>
           </div>
@@ -645,9 +800,9 @@
               <div class="flex justify-between items-start gap-3 text-xs font-bold text-[var(--ink-2)] px-1 pb-2"><span>09 · 签约后前 30 天无中断接管里程碑（01–04 阶段门禁）</span><span class="shrink-0 whitespace-nowrap mono text-[11px] text-[var(--blue)]">SLIDE 09</span></div>
               <img data-deck-slide="09" onclick="openSlideZoom(this.src, 'Slide 09 · 前 30 天无中断接管')" src="./assets/quote-briefs/slides-zh/slide-09.png" alt="Slide 09" class="w-full h-auto border border-[var(--line-2)] cursor-zoom-in" />
             </div>
-            <div class="ledger-card !p-3">
-              <div class="flex justify-between items-start gap-3 text-xs font-bold text-[var(--ink-2)] px-1 pb-2"><span>10 · 项目技术负责人履历（真实 vCIO 肖像）与 Rev. 2 定稿确认</span><span class="shrink-0 whitespace-nowrap mono text-[11px] text-[var(--blue)]">SLIDE 10</span></div>
-              <img data-deck-slide="10" onclick="openSlideZoom(this.src, 'Slide 10 · 交付团队与定稿确认')" src="./assets/quote-briefs/slides-zh/slide-10.png" alt="Slide 10" class="w-full h-auto border border-[var(--line-2)] cursor-zoom-in" />
+            <div class="ledger-card-strong !p-3">
+              <div class="flex justify-between items-start gap-3 text-xs font-bold text-[var(--ink)] px-1 pb-2"><span>10 · 官方 WhatsApp / 微信扫码直连 + 真实 vCIO 履历与 Rev. 2 确认</span><span class="shrink-0 whitespace-nowrap mono text-[11px] text-[var(--blue)]">SLIDE 10 · QR</span></div>
+              <img data-deck-slide="10" onclick="openSlideZoom(this.src, 'Slide 10 · 官方 WhatsApp/微信扫码直连与交付团队')" src="./assets/quote-briefs/slides-zh/slide-10.png" alt="Slide 10" class="w-full h-auto border border-[var(--line-2)] cursor-zoom-in" />
             </div>
           </div>
         </div>
@@ -814,9 +969,9 @@
                 </thead>
                 <tbody class="divide-y divide-[var(--line)]">
                   <tr>
-                    <td class="py-3 px-4 font-bold">P4 首页转化、季度邮件与 10 页方案</td>
+                    <td class="py-3 px-4 font-bold">P4 固定价叠加漏斗、营销默认勾选与多附件二维码邮件</td>
                     <td class="py-3 px-4 mono">ManagedItLedgerPage.astro<br>data/quoteEmailCampaigns.json<br>pages/api/quotes/email.ts<br>scripts/ledgerQuotePdf.ts</td>
-                    <td class="py-3 px-4"><code>#lg-sent</code> 一步诉求定位 + 可按季度无代码更新的合规简报插槽 + <code>brocent-emailsignature</code> 官方签名 + 10 页 16:9 宽屏方案 PDF 附件生成</td>
+                    <td class="py-3 px-4">6 款固定价可叠加配置器（砍掉复杂工程表单）+ 默认勾选促销邮件与电话通知 + 四语多附件 PDF 路由 + 邮件 CID 与第 10 页双端嵌入官方 WhatsApp/微信二维码</td>
                   </tr>
                   <tr>
                     <td class="py-3 px-4 font-bold">P1 港·星跨国数据外泄合规指南</td>
@@ -830,8 +985,8 @@
                   </tr>
                   <tr>
                     <td class="py-3 px-4 font-bold">P3 六项透明承诺与费率有效期延续</td>
-                    <td class="py-3 px-4 mono">lib/transparentFitAndTools.ts<br>lib/managedItPricing.ts</td>
-                    <td class="py-3 px-4">新增「权限与文档 100% 归客户」承诺、新加坡外资 EDGE 津贴说明、挂载至 <code>/services/managed-services</code>，并将公开费率有效期延至 <code>2027-06-30</code></td>
+                    <td class="py-3 px-4 mono">lib/transparentFitAndTools.ts<br>lib/managedItPricing.ts<br>data/infraOpsPricing.ts</td>
+                    <td class="py-3 px-4">新增「权限与文档 100% 归客户」承诺、新加坡外资 EDGE 津贴说明，并将全站公开费率有效期由 <code>2026-12-31</code> 延续至 <code>2027-06-30</code></td>
                   </tr>
                 </tbody>
               </table>
@@ -847,6 +1002,101 @@
     let currentSeason = 'q1';
     let currentMarket = 'hk';
     let currentPain = 'handover';
+    // Default selected fixed-price stack: 01 Managed IT + 03 M365 CIS Audit (demonstrating multi-package + multi-PDF out of the box)
+    let selectedPkgs = new Set(['managed', 'm365']);
+
+    const MARKET_META = {
+      hk: {
+        cur: 'HK$',
+        code: 'HKD',
+        users: 25,
+        entityZh: 'BROCENT CLOUD SERVICE CO., LTD（港币原币开票 · 香港免征增值税）',
+        entityTw: 'BROCENT CLOUD SERVICE CO., LTD（港幣原幣開票 · 香港免徵增值稅）',
+        entityEn: 'BROCENT CLOUD SERVICE CO., LTD (Invoiced in HKD · 0% VAT/GST)',
+        officeZh: '香港办公室',
+        officeTw: '香港辦公室',
+        officeEn: 'Hong Kong Office',
+        waPhone: '+852 6741 7227',
+        waLink: 'https://wa.me/85267417227?text=Hi%20Brocent%2C%20confirming%20fixed-price%20quote%20BR-2026-8842',
+        waQr: './assets/qr/whatsapp-hk-padded.png',
+        prices: {
+          managedUnit: 390, managedMo: 9750,
+          tokenOnce: 15600,
+          m365Once: 3510,
+          infraMo: 2043,
+          secMo: 3110,
+          licMo: 4290
+        },
+        tags: {
+          managed: 'HK$390 / 席 / 月',
+          token: 'HK$15,600 / 20h 包',
+          m365: 'HK$3,510 (US$450 一口价)',
+          infra: 'HK$2,043 / 月 (1墙2交4AP1虚机)',
+          secbundle: 'HK$3,110 / 月 (US$399 档)',
+          lic: 'HK$171.6 / 席 / 月 (M365 BP)'
+        }
+      },
+      sg: {
+        cur: 'S$',
+        code: 'SGD',
+        users: 15,
+        entityZh: 'BROCENT PTE. LTD.（新币原币开票 · 另加 9% GST）',
+        entityTw: 'BROCENT PTE. LTD.（新幣原幣開票 · 另加 9% GST）',
+        entityEn: 'BROCENT PTE. LTD. (Invoiced in SGD · excl. 9% GST)',
+        officeZh: '新加坡办公室',
+        officeTw: '新加坡辦公室',
+        officeEn: 'Singapore Office',
+        waPhone: '+65 9855 0061 / +852 6741 7227',
+        waLink: 'https://wa.me/85267417227?text=Hi%20Brocent%20SG%2C%20confirming%20fixed-price%20quote%20BR-2026-8842',
+        waQr: './assets/qr/whatsapp-sg-padded.png',
+        prices: {
+          managedUnit: 199, managedMo: 2985,
+          tokenOnce: 2700,
+          m365Once: 610,
+          infraMo: 354,
+          secMo: 540,
+          licMo: 445
+        },
+        tags: {
+          managed: 'S$199 / 席 / 月',
+          token: 'S$2,700 / 20h 包',
+          m365: 'S$610 (US$450 一口价)',
+          infra: 'S$354 / 月 (1墙2交4AP1虚机)',
+          secbundle: 'S$540 / 月 (US$399 档)',
+          lic: 'S$29.7 / 席 / 月 (M365 BP)'
+        }
+      },
+      cn: {
+        cur: '¥',
+        code: 'CNY',
+        users: 40,
+        entityZh: '博迅大陆直属法人实体（人民币开票 · 另加 6% 增值税）',
+        entityTw: '博迅大陸直屬法人實體（人民幣開票 · 另加 6% 增值稅）',
+        entityEn: 'BROCENT Mainland China Entity (Invoiced in CNY · excl. 6% VAT)',
+        officeZh: '上海办公室',
+        officeTw: '上海辦公室',
+        officeEn: 'Shanghai Office',
+        waPhone: '+852 6741 7227 / 400-820-XXXX',
+        waLink: 'https://wa.me/85267417227?text=Hi%20Brocent%2C%20confirming%20fixed-price%20quote%20BR-2026-8842',
+        waQr: './assets/qr/whatsapp-hk-padded.png',
+        prices: {
+          managedUnit: 330, managedMo: 13200,
+          tokenOnce: 9600,
+          m365Once: 5400,
+          infraMo: 1890,
+          secMo: 4680,
+          licMo: 6320
+        },
+        tags: {
+          managed: '¥330 / 席 / 月',
+          token: '¥9,600 / 20h 包',
+          m365: '¥5,400 (31-100席 US$750档)',
+          infra: '¥1,890 / 月 (1墙2交4AP1虚机)',
+          secbundle: '¥4,680 / 月 (26-50人 US$649档)',
+          lic: '¥158 / 席 / 月 (M365 BP)'
+        }
+      }
+    };
 
     const SEASON_DATA = {
       q1: {
@@ -1015,131 +1265,89 @@
       }
     };
 
-    const MARKET_DATA = {
-      hk: {
-        zh: {
-          subj: '博迅 BROCENT | 信息技术托管服务方案与港币预算测算（BR-2026-8842 · 香港办公室）',
-          tableTitle: '香港站点预算概览（BROCENT CLOUD SERVICE CO., LTD 港币开票 · 有效期至 2027-06-30）',
-          rows: [
-            ['香港中环办公室 · Business 标准版（25 席 × HK$390，含 EDR 与每月 1 次上门）', 'HK$9,750 / 月  （首年 HK$117,000）'],
-            ['初期环境清点、网络建档与原外包服务商权限交接（5 小时专项工时）', 'HK$0 （标准合约包含）'],
-            ['vBerry 零入站虚拟监控平台、操作系统补丁编排与防火墙配置自动备份', 'HK$0 （标准合约包含）']
-          ],
-          salesLoc: '香港办公室 25 席 Business 标准版方案（月度未税 HK$9,750，首年 HK$117,000，港币原币开票）'
-        },
-        'zh-tw': {
-          subj: '博迅 BROCENT | 資訊技術託管服務方案與港幣預算測算（BR-2026-8842 · 香港辦公室）',
-          tableTitle: '香港站點預算概覽（BROCENT CLOUD SERVICE CO., LTD 港幣開票 · 有效期至 2027-06-30）',
-          rows: [
-            ['香港中環辦公室 · Business 標準版（25 席 × HK$390，含 EDR 與每月 1 次上門）', 'HK$9,750 / 月  （首年 HK$117,000）'],
-            ['初期環境清點、網路建檔與原外包服務商權限交接（5 小時專項工時）', 'HK$0 （標準合約包含）'],
-            ['vBerry 零入站虛擬監控平台、作業系統修補編排與防火牆配置自動備份', 'HK$0 （標準合約包含）']
-          ],
-          salesLoc: '香港辦公室 25 席 Business 標準版方案（月度未稅 HK$9,750，港幣原幣開票）'
-        },
-        en: {
-          subj: 'BROCENT | Managed IT Services Proposal & HKD Budget Schedule (Ref BR-2026-8842 · Hong Kong)',
-          tableTitle: 'Hong Kong Budget Summary (Invoiced in HKD by BROCENT CLOUD SERVICE CO., LTD · Valid to 2027-06-30)',
-          rows: [
-            ['Hong Kong Central · Business Plan (25 users × HK$390, incl. EDR & 1 monthly visit)', 'HK$9,750 / mo  (HK$117,000 / yr)'],
-            ['Asset discovery, documentation setup & incumbent credential handover (5 hrs)', 'HK$0 (Included)'],
-            ['vBerry zero-inbound virtual collector, OS patch orchestration & config backup', 'HK$0 (Included)']
-          ],
-          salesLoc: 'Hong Kong 25-user Business Plan (HK$9,750/month, HK$117,000/year)'
-        }
-      },
-      sg: {
-        zh: {
-          subj: '博迅 BROCENT | 信息技术托管服务方案与新币预算测算（BR-2026-8842 · 新加坡办公室）',
-          tableTitle: '新加坡站点预算概览（BROCENT PTE. LTD. 新币开票，另加 9% GST · 有效期至 2027-06-30）',
-          rows: [
-            ['新加坡办公室 · Business 标准版（15 席 × S$199，含 EDR 与每月 1 次上门）', 'S$2,985 / 月  （首年 S$35,820）'],
-            ['初期环境清点、网络建档与原外包服务商权限交接（5 小时专项工时）', 'S$0 （标准合约包含）'],
-            ['新加坡 PDPA 数据处理方 24 小时异常通报衔接与 vBerry 零入站监控平台', 'S$0 （标准合约包含）']
-          ],
-          salesLoc: '新加坡办公室 15 席 Business 标准版方案（月度未税 S$2,985，由新加坡主体 BROCENT PTE. LTD. 开票）'
-        },
-        'zh-tw': {
-          subj: '博迅 BROCENT | 資訊技術託管服務方案與新幣預算測算（BR-2026-8842 · 新加坡辦公室）',
-          tableTitle: '新加坡站點預算概覽（BROCENT PTE. LTD. 新幣開票，另加 9% GST · 有效期至 2027-06-30）',
-          rows: [
-            ['新加坡辦公室 · Business 標準版（15 席 × S$199，含 EDR 與每月 1 次上門）', 'S$2,985 / 月  （首年 S$35,820）'],
-            ['初期環境清點、網路建檔與原外包服務商權限交接（5 小時專項工時）', 'S$0 （標準合約包含）'],
-            ['新加坡 PDPA 資料處理方 24 小時異常通報銜接與 vBerry 零入站監控平台', 'S$0 （標準合約包含）']
-          ],
-          salesLoc: '新加坡辦公室 15 席 Business 標準版方案（月度未稅 S$2,985，新幣開票）'
-        },
-        en: {
-          subj: 'BROCENT | Managed IT Services Proposal & SGD Budget Schedule (Ref BR-2026-8842 · Singapore)',
-          tableTitle: 'Singapore Budget Summary (Invoiced in SGD by BROCENT PTE. LTD., excl. 9% GST · Valid to 2027-06-30)',
-          rows: [
-            ['Singapore Office · Business Plan (15 users × S$199, incl. EDR & 1 monthly visit)', 'S$2,985 / mo  (S$35,820 / yr)'],
-            ['Asset discovery, documentation setup & incumbent credential handover (5 hrs)', 'S$0 (Included)'],
-            ['PDPA 24-hr processor breach-notification alignment & vBerry virtual collector', 'S$0 (Included)']
-          ],
-          salesLoc: 'Singapore 15-user Business Plan (S$2,985/month ex-GST)'
-        }
-      },
-      cn: {
-        zh: {
-          subj: '博迅 BROCENT | 信息技术托管服务方案与人民币预算测算（BR-2026-8842 · 中国大陆办公室）',
-          tableTitle: '中国大陆站点预算概览（博迅北京/上海/深圳实体人民币开票，另加 6% 增值税 · 有效期至 2027-06-30）',
-          rows: [
-            ['上海办公室 · Business 标准版（40 席 × ¥330，含商业 EDR 与每月现场巡检）', '¥13,200 / 月  （首年 ¥158,400）'],
-            ['初期环境清点、网络建档与原外包服务商权限交接（5 小时专项工时）', '¥0 （标准合约包含）'],
-            ['vBerry 零入站虚拟监控平台、终端补丁编排与跨国总部双语月度报告', '¥0 （标准合约包含）']
-          ],
-          salesLoc: '上海办公室 40 席 Business 标准版方案（月度未税 ¥13,200，人民币增值税专用发票结算）'
-        },
-        'zh-tw': {
-          subj: '博迅 BROCENT | 資訊技術託管服務方案與人民幣預算測算（BR-2026-8842 · 中國大陸辦公室）',
-          tableTitle: '中國大陸站點預算概覽（博迅大陸實體人民幣開票，另加 6% 增值稅 · 有效期至 2027-06-30）',
-          rows: [
-            ['上海辦公室 · Business 標準版（40 席 × ¥330，含商業 EDR 與每月現場巡檢）', '¥13,200 / 月  （首年 ¥158,400）'],
-            ['初期環境清點、網路建檔與原外包服務商權限交接（5 小時專項工時）', '¥0 （標準合約包含）'],
-            ['vBerry 零入站虛擬監控平台、終端修補編排與跨國總部雙語月度報告', '¥0 （標準合約包含）']
-          ],
-          salesLoc: '上海辦公室 40 席 Business 標準版方案（月度未稅 ¥13,200）'
-        },
-        en: {
-          subj: 'BROCENT | Managed IT Services Proposal & CNY Budget Schedule (Ref BR-2026-8842 · Mainland China)',
-          tableTitle: 'Mainland China Budget Summary (Invoiced in CNY, excl. 6% VAT · Valid to 2027-06-30)',
-          rows: [
-            ['Shanghai Office · Business Plan (40 users × ¥330, incl. EDR & monthly onsite visit)', '¥13,200 / mo  (¥158,400 / yr)'],
-            ['Asset discovery, documentation setup & incumbent credential handover (5 hrs)', '¥0 (Included)'],
-            ['vBerry zero-inbound collector, patch orchestration & bilingual HQ reporting', '¥0 (Included)']
-          ],
-          salesLoc: 'Shanghai 40-user Business Plan (¥13,200/month ex-VAT)'
-        }
-      }
-    };
-
     const PAIN_FOLLOWUP = {
       handover: {
-        tag: '01 · 现有外包响应滞后 / 关注权限与文档平稳移交',
+        tag: '01 · 原外包交接与密码 100% 回收',
         focusLabel: '「原外包服务商交接与管理员权限归属」',
-        boxHtml: '<b>针对原服务商交接与权限回收，博迅标准执行规程如下：</b><br>1. <b>第 1–5 日按清单统筹权限回收</b>：由我方项目经理出具标准移交核对表（涵盖域名注册商、Microsoft 365 全局管理员、边界防火墙、无线控制器与备份密钥），协助贵司逐项核验接管，全程不影响日常办公；<br>2. <b>密码库与配置档案 100% 归属贵司</b>：所有管理员凭证及每日自动备份的防火墙配置实时存入贵司自有账户，服务协议明确载明「期满无条件完整移交、零退场费」。',
+        boxHtml: '<b>针对原服务商交接与权限回收，博迅标准执行规程如下：</b><br>1. <b>第 1–5 日按清单统筹权限回收</b>：由我方项目经理出具标准移交核对表（涵盖域名注册商、Microsoft 365 全局管理员、边界防火墙、无线控制器与备份密钥），协助贵司逐项核验接管；<br>2. <b>密码库与配置档案 100% 归属贵司</b>：所有管理员凭证及每日自动备份的防火墙配置实时存入贵司自有账户，协议载明「期满无条件完整移交、零退场费」。',
         q2: '2. 贵司现有 IT 外包合约预计哪个月份到期（是否需要我方先行发送一份《IT 供应商标准移交核对清单》供内部备查）？'
       },
       compliance: {
-        tag: '02 · 应对香港 SFC 12h / 私隐 48h 或新加坡 PDPA 合规核查',
+        tag: '02 · SFC 12h / 私隐 48h / PDPA 合规',
         focusLabel: '「香港 SFC / 私隐公署与新加坡 PDPA 监管合规及漏洞加固」',
-        boxHtml: '<b>针对持牌机构与跨国分支近期监管审查重点，我们提供以下闭环支持：</b><br>1. <b>满足紧急通报时效与日志留存</b>：香港证监会 12 月新通函（26EC87 / 26EC89）要求重大事故 12 小时内通报并严查未修补边缘服务，新加坡 PDPA 要求外包处理方 24 小时内上报；我方通过 BerryOS 实行补丁闭环与加密审计留痕；<br>2. <b>灵活分层配置</b>：常规岗位可采用 Business 标准版，关键岗位或核心服务器可按需混搭 7×24 Premium 全天候方案（15 分钟紧急响应）。',
-        q2: '2. 贵司是否属于香港 SFC 持牌机构或受新加坡 MAS / PDPA 重点监管主体（以便我们在 Rev. 2 报价中准确配置日志留存与 7×24 值守范围）？'
+        boxHtml: '<b>针对持牌机构与跨国分支近期监管审查重点，我们提供以下标准化闭环：</b><br>1. <b>满足紧急通报时效与日志留存</b>：香港证监会 12 月新通函（26EC87 / 26EC89）要求重大事故 12 小时通报并严查未修补边缘服务，新加坡 PDPA 要求外包处理方 24 小时上报；我方通过 BerryOS 实行四轨补丁闭环与审计留痕；<br>2. <b>标准化安全包即买即用</b>：可直接叠加 US$450 起的 M365 CIS 安全基线审计或 US$399/月起的安全四合一包。',
+        q2: '2. 贵司是否属于香港 SFC 持牌机构或受新加坡 MAS / PDPA 重点监管主体（以便在 Rev. 2 报价中锁定日志留存与 7×24 覆盖等级）？'
       },
       budget: {
-        tag: '03 · 编制年度 IT 预算 / 评估 US$450 M365 安全基线审计',
-        focusLabel: '「年度 IT 预算立项与先导安全基线评估」',
-        boxHtml: '<b>为便于财务预算审批或分步验证交付质量，支持两种启动路径：</b><br>1. <b>多站点分币种年度固定预算</b>：刚发送的 10 页方案书第 8 页已按各站点当地原币（HKD / SGD / CNY）列明月度与 12 个月总预算，无入场设定费与超时附加费；<br>2. <b>独立先导项目先行验证</b>：如年度预算尚在审批周期，可先委托一口价 <b>Microsoft 365 安全基线专项审计（US$450 起，3–5 个工作日交付 CIS 核查报告）</b> 或 <b>20 小时预付现场令牌包</b>。',
-        q2: '2. 本次测算主要用于年度预算立项对比，还是希望近期先行安排一次 US$450 的 Microsoft 365 安全基线审计？'
+        tag: '03 · 跨站点原币预算与 M365 审计',
+        focusLabel: '「跨站点原币预算锁定与先导安全基线评估」',
+        boxHtml: '<b>所有已选标准化服务包均支持即刻锁价启动：</b><br>1. <b>月度经常性与单次固定包分列</b>：系统刚发送的邮件与方案 PDF 已将「月度经常性费用」与「一次性 / 预付令牌费用」按当地原币清晰分列，无任何入场建档费；<br>2. <b>可分步采购</b>：若年度包月预算尚在会签，可今日先行单独确认 <b>M365 安全基线专项审计（US$450 起）</b> 或 <b>20h 预付令牌包</b>。',
+        q2: '2. 贵司期望一次性合并签署上述组合方案，还是先行启动单次固定价审计 / 令牌包？'
       },
       infra: {
-        tag: '04 · 新办公室网络交付 / 防火墙与服务器维保托管',
-        focusLabel: '「办公室网络建设与防火墙、服务器基础设施维保」',
-        boxHtml: '<b>针对办公室网络架构与机房设备维保，博迅采用「人员支持 + 设备监控」一体化模式：</b><br>1. <b>130+ 主流网络与虚拟化品牌原生纳管</b>：无需在防火墙开放公网入站端口，vBerry 即可自动巡检 Fortinet、Cisco、Aruba、Ubiquiti、群晖 NAS 及 VMware / Proxmox 并每日自动备份配置；<br>2. <b>交钥匙建网与常态运维衔接</b>：涵盖新办公室综合布线验收、机柜上架、双线防火墙割接及上线后按席位/按设备透明维保。',
-        q2: '2. 贵司现场大约有多少台核心防火墙、交换机、无线 AP 或物理服务器需要一并纳入预防性维保（以便在 Rev. 2 中精确核定范围）？'
+        tag: '04 · 防火墙/服务器按台维保与令牌',
+        focusLabel: '「防火墙、交换机、服务器按台固定维保与现场令牌调度」',
+        boxHtml: '<b>针对核心网络设备与服务器维保，博迅采用公开按台单价模型（无需复杂标书）：</b><br>1. <b>130+ 网络与虚拟化品牌零入站纳管</b>：无需开放任何防火墙公网入站端口，vBerry 即可自动备份 Fortinet、Cisco、Huawei、群晖 NAS 与 VMware 配置并收敛高危固件漏洞；<br>2. <b>透明按台计价</b>：防火墙 US$47.47/月、交换机 US$23.20/月、AP US$4.50/月、虚机 US$150.04/月，清点台数即可直接出单。',
+        q2: '2. 贵司现场防火墙、交换机、无线 AP 与服务器台数如与默认示例不同，直接回复实际台数，我方 15 分钟内为您刷新精确总额。'
       }
     };
+
+    function fmtNum(n) {
+      return n.toLocaleString('en-US');
+    }
+
+    function togglePkg(key) {
+      if (selectedPkgs.has(key)) {
+        if (selectedPkgs.size === 1) return; // Always keep at least 1 standardized package selected
+        selectedPkgs.delete(key);
+      } else {
+        selectedPkgs.add(key);
+      }
+      document.querySelectorAll('.pkg-card').forEach(card => {
+        const k = card.getAttribute('data-pkg');
+        const on = selectedPkgs.has(k);
+        card.classList.toggle('active', on);
+        card.querySelector('.pkg-check').textContent = on ? '✓' : '';
+      });
+      renderFunnelAndEmails();
+    }
+
+    function computeAttachments(fileSuffix) {
+      const list = [];
+      if (selectedPkgs.has('managed') || (!selectedPkgs.has('m365') && !selectedPkgs.has('infra') && !selectedPkgs.has('token') && !selectedPkgs.has('secbundle'))) {
+        list.push({
+          file: 'Brocent-Managed-IT-Solution-Brief-BR-2026-8842-' + fileSuffix + '.pdf',
+          descZh: '10 页 16:9 主方案与预算书 · 含二维码',
+          descTw: '10 頁 16:9 主方案與預算書 · 含二維碼',
+          descEn: '10-Slide 16:9 Master Proposal & Budget · w/ QR'
+        });
+      }
+      if (selectedPkgs.has('m365')) {
+        list.push({
+          file: 'Brocent-M365-CIS-Audit-Fixed-Pack-BR-2026-8842-' + fileSuffix + '.pdf',
+          descZh: '4 页 16:9 M365 CIS 安全审计固定包',
+          descTw: '4 頁 16:9 M365 CIS 資安審計固定包',
+          descEn: '4-Slide 16:9 M365 CIS Audit Fixed-Fee Pack'
+        });
+      }
+      if (selectedPkgs.has('infra') || selectedPkgs.has('token')) {
+        list.push({
+          file: 'Brocent-Device-Maint-And-Token-Pack-BR-2026-8842-' + fileSuffix + '.pdf',
+          descZh: '4 页 16:9 按台设备维保与预付令牌包',
+          descTw: '4 頁 16:9 按台設備維保與預付令牌包',
+          descEn: '4-Slide 16:9 Device Maintenance & Token Pack'
+        });
+      }
+      if (selectedPkgs.has('secbundle')) {
+        list.push({
+          file: 'Brocent-Security-Starter-Bundle-BR-2026-8842-' + fileSuffix + '.pdf',
+          descZh: '4 页 16:9 中小企安全四合一固定包',
+          descTw: '4 頁 16:9 中小企資安四合一固定包',
+          descEn: '4-Slide 16:9 Security Starter 4-in-1 Bundle'
+        });
+      }
+      return list;
+    }
 
     function toggleTheme() {
       const root = document.documentElement;
@@ -1169,9 +1377,7 @@
       document.querySelectorAll('.focus-opt').forEach(b => {
         b.classList.toggle('active', b.getAttribute('data-pain') === painKey);
       });
-      document.getElementById('pain-toast').textContent =
-        '已同步至商机备注：下方右侧「4 小时内 vCIO 人工跟进邮件」已自动匹配【' + PAIN_FOLLOWUP[painKey].tag + '】话术。';
-      renderEmails();
+      renderFunnelAndEmails();
     }
 
     function setSeason(sKey) {
@@ -1179,7 +1385,7 @@
       document.querySelectorAll('[data-season]').forEach(b => {
         b.classList.toggle('active', b.getAttribute('data-season') === sKey);
       });
-      renderEmails();
+      renderFunnelAndEmails();
     }
 
     function setMarket(mKey) {
@@ -1187,7 +1393,7 @@
       document.querySelectorAll('[data-mkt]').forEach(b => {
         b.classList.toggle('active', b.getAttribute('data-mkt') === mKey);
       });
-      renderEmails();
+      renderFunnelAndEmails();
     }
 
     function openSlideZoom(src, title) {
@@ -1221,71 +1427,288 @@
       document.querySelectorAll('[data-deck-slide]').forEach(img => {
         img.src = './assets/quote-briefs/' + deckDir + '/slide-' + img.getAttribute('data-deck-slide') + '.png';
       });
-      ['em1-pdf-link', 'deck-dl-pdf'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.href = './assets/quote-briefs/Brocent-Managed-IT-Solution-Brief-BR-2026-8842-' + fileSuffix + '.pdf';
-      });
+      const dlPdf = document.getElementById('deck-dl-pdf');
+      if (dlPdf) dlPdf.href = './assets/quote-briefs/Brocent-Managed-IT-Solution-Brief-BR-2026-8842-' + fileSuffix + '.pdf';
       const pptxEl = document.getElementById('deck-dl-pptx');
       if (pptxEl) pptxEl.href = './assets/quote-briefs/Brocent-Managed-IT-Solution-Brief-BR-2026-8842-' + fileSuffix + '.pptx';
-      renderEmails();
+      renderFunnelAndEmails();
     }
 
-    function renderEmails() {
-      const mObj = MARKET_DATA[currentMarket][currentLang] || MARKET_DATA[currentMarket].zh;
-      const sObj = SEASON_DATA[currentSeason][currentLang] || SEASON_DATA[currentSeason].zh;
-      const pObj = PAIN_FOLLOWUP[currentPain];
+    function renderFunnelAndEmails() {
+      const m = MARKET_META[currentMarket];
+      const fileSuffix = currentLang === 'en' ? 'EN' : 'ZH';
+      const atts = computeAttachments(fileSuffix);
+      const promoChecked = document.getElementById('promo-opt-in').checked;
 
-      document.getElementById('em1-subject').textContent = mObj.subj;
-      document.getElementById('em1-table-title').textContent = mObj.tableTitle;
+      // Update package price tags for active market
+      Object.keys(m.tags).forEach(k => {
+        const el = document.getElementById('price-tag-' + k);
+        if (el) el.textContent = m.tags[k];
+      });
 
-      const rowsEl = document.getElementById('em1-table-rows');
-      rowsEl.innerHTML = mObj.rows.map((r, idx) => {
-        const bdr = idx < mObj.rows.length - 1 ? 'border-bottom:1px dashed #CBD5E1;padding-bottom:7px;' : '';
-        const amtCol = idx === 0 ? 'color:#0F172A;font-weight:700;' : 'color:#0B5D56;font-weight:700;';
-        return '<div style="display:flex;justify-content:space-between;gap:12px;' + bdr + '"><span style="color:#334155;">' + r[0] + '</span><span class="mono" style="white-space:nowrap;' + amtCol + '">' + r[1] + '</span></div>';
+      // Update badge & post-submit headline
+      const pkgArr = Array.from(selectedPkgs);
+      if (currentLang === 'en') {
+        document.getElementById('pkg-count-badge').textContent = pkgArr.length + ' package(s) selected · ' + atts.length + ' PDF(s) attached';
+        document.getElementById('sent-headline').textContent = atts.length + ' widescreen 16:9 Proposal PDF(s) dispatched to your inbox (Ref BR-2026-8842)';
+      } else if (currentLang === 'zh-tw') {
+        document.getElementById('pkg-count-badge').textContent = '已選 ' + pkgArr.length + ' 項服務 · 自動掛載 ' + atts.length + ' 份 PDF 附件';
+        document.getElementById('sent-headline').textContent = '已向您的信箱發送 ' + atts.length + ' 份 16:9 正式方案與預算 PDF（編號 BR-2026-8842）';
+      } else {
+        document.getElementById('pkg-count-badge').textContent = '已选 ' + pkgArr.length + ' 项服务 · 自动挂载 ' + atts.length + ' 份 PDF 附件';
+        document.getElementById('sent-headline').textContent = '已向您的邮箱发送 ' + atts.length + ' 份 16:9 正式方案与预算 PDF（编号 BR-2026-8842）';
+      }
+
+      // Update live CRM JSON payload inspector
+      const payloadObj = {
+        ref: 'BR-2026-8842',
+        locale: currentLang,
+        currency: m.code,
+        selected_packages: pkgArr,
+        pdf_attachments: atts.map(a => a.file),
+        marketing_opt_in: promoChecked,
+        opt_in_channels: promoChecked ? ['promo_email', 'phone_call'] : ['transactional_only']
+      };
+      document.getElementById('crm-payload-preview').textContent = JSON.stringify(payloadObj);
+
+      // Update opt-in badges in Email 1 & Email 2 headers
+      const optPill = document.getElementById('em1-optin-pill');
+      const em2Consent = document.getElementById('em2-consent-status');
+      if (promoChecked) {
+        optPill.textContent = 'OPT-IN: PROMO EMAIL + PHONE';
+        optPill.className = 'ml-2 px-1.5 py-0.5 bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] mono text-[10px] font-bold';
+        em2Consent.textContent = '已默认勾选授权（允许顾问电话回访 + 季度产品促销通知）';
+        em2Consent.className = 'font-bold text-[#047857]';
+      } else {
+        optPill.textContent = 'TRANSACTIONAL QUOTE ONLY';
+        optPill.className = 'ml-2 px-1.5 py-0.5 bg-[#F1F5F9] text-[#475569] border border-[#CBD5E1] mono text-[10px] font-bold';
+        em2Consent.textContent = '仅本次报价邮件跟进（客户已取消勾选促销与电话回访）';
+        em2Consent.className = 'font-bold text-[#64748B]';
+      }
+
+      // Render Dynamic Attachment Bars in Email 1
+      const attHtml = atts.map((a, idx) => {
+        const desc = currentLang === 'en' ? a.descEn : (currentLang === 'zh-tw' ? a.descTw : a.descZh);
+        const openLbl = currentLang === 'en' ? 'Open PDF ↗' : (currentLang === 'zh-tw' ? '打開附件 PDF ↗' : '打开附件 PDF ↗');
+        return '<div class="att-bar">' +
+          '<div class="flex items-center gap-2 text-xs">' +
+            '<span class="mono font-bold px-1.5 py-0.5 bg-[#10203A] text-white text-[10px]">PDF 0' + (idx + 1) + '</span>' +
+            '<span class="font-bold text-[#0F172A]">' + a.file + '</span>' +
+            '<span class="text-[#64748B]">（' + desc + '）</span>' +
+          '</div>' +
+          '<a href="./assets/quote-briefs/' + a.file + '" target="_blank" rel="noopener" class="text-xs font-bold text-[#1D55AB] hover:underline whitespace-nowrap">' + openLbl + '</a>' +
+        '</div>';
       }).join('');
+      document.getElementById('em1-att-list').innerHTML = attHtml;
 
+      // Build Grouped Recurring vs One-Time Line Items
+      let recurringMo = 0;
+      let oneTimeTot = 0;
+      const recLines = [];
+      const onceLines = [];
+      const pkgNamesZh = [];
+      const pkgNamesEn = [];
+
+      if (selectedPkgs.has('managed')) {
+        recurringMo += m.prices.managedMo;
+        pkgNamesZh.push('日常 IT 托管');
+        pkgNamesEn.push('Managed IT');
+        if (currentLang === 'en') {
+          recLines.push([m.officeEn + ' · Managed IT Business Plan (' + m.users + ' users × ' + m.cur + m.prices.managedUnit + ')', m.cur + fmtNum(m.prices.managedMo) + ' / mo']);
+          recLines.push(['Onboarding, documentation setup & BerryOS virtual collector', m.cur + '0 (Included)']);
+        } else if (currentLang === 'zh-tw') {
+          recLines.push([m.officeTw + ' · 日常 IT 託管 Business 標準版（' + m.users + ' 席 × ' + m.cur + m.prices.managedUnit + '）', m.cur + fmtNum(m.prices.managedMo) + ' / 月']);
+          recLines.push(['初期環境建檔、原外包商交接（5h）與 vBerry 零入站監控平台', m.cur + '0（標準包含）']);
+        } else {
+          recLines.push([m.officeZh + ' · 日常 IT 托管 Business 标准版（' + m.users + ' 席 × ' + m.cur + m.prices.managedUnit + '）', m.cur + fmtNum(m.prices.managedMo) + ' / 月']);
+          recLines.push(['初期环境建档、原外包商交接（5h）与 vBerry 零入站监控平台', m.cur + '0（标准包含）']);
+        }
+      }
+      if (selectedPkgs.has('infra')) {
+        recurringMo += m.prices.infraMo;
+        pkgNamesZh.push('网络与服务器按台维保');
+        pkgNamesEn.push('Device Maintenance');
+        if (currentLang === 'en') {
+          recLines.push(['Per-Device Network & Server Maintenance (1 FW + 2 SW + 4 AP + 1 VM)', m.cur + fmtNum(m.prices.infraMo) + ' / mo']);
+        } else if (currentLang === 'zh-tw') {
+          recLines.push(['網路與伺服器按台固定維保（1 防火牆 + 2 交換機 + 4 AP + 1 虛機）', m.cur + fmtNum(m.prices.infraMo) + ' / 月']);
+        } else {
+          recLines.push(['网络与服务器按台固定维保（1 防火墙 + 2 交换机 + 4 AP + 1 虚机）', m.cur + fmtNum(m.prices.infraMo) + ' / 月']);
+        }
+      }
+      if (selectedPkgs.has('secbundle')) {
+        recurringMo += m.prices.secMo;
+        pkgNamesZh.push('中小企安全四合一包');
+        pkgNamesEn.push('Security 4-in-1 Bundle');
+        if (currentLang === 'en') {
+          recLines.push(['Security Starter 4-in-1 Bundle (M365 Drift + Vuln Scan + Phishing + Patch)', m.cur + fmtNum(m.prices.secMo) + ' / mo']);
+        } else if (currentLang === 'zh-tw') {
+          recLines.push(['中小企資安四合一固定包（M365 巡檢 + 漏掃 + 釣魚演練 + 修補）', m.cur + fmtNum(m.prices.secMo) + ' / 月']);
+        } else {
+          recLines.push(['中小企安全四合一固定包（M365 巡检 + 漏扫 + 钓鱼演练 + 补丁）', m.cur + fmtNum(m.prices.secMo) + ' / 月']);
+        }
+      }
+      if (selectedPkgs.has('lic')) {
+        recurringMo += m.prices.licMo;
+        pkgNamesZh.push('正版云与安全订阅');
+        pkgNamesEn.push('Cloud Licences');
+        if (currentLang === 'en') {
+          recLines.push(['Microsoft 365 Business Premium Licences (' + m.users + ' seats · published MSRP)', m.cur + fmtNum(m.prices.licMo) + ' / mo']);
+        } else if (currentLang === 'zh-tw') {
+          recLines.push(['Microsoft 365 Business Premium 正版訂閱（' + m.users + ' 席 · 官方公開淨價）', m.cur + fmtNum(m.prices.licMo) + ' / 月']);
+        } else {
+          recLines.push(['Microsoft 365 Business Premium 正版订阅（' + m.users + ' 席 · 官方公开净价）', m.cur + fmtNum(m.prices.licMo) + ' / 月']);
+        }
+      }
+      if (selectedPkgs.has('m365')) {
+        oneTimeTot += m.prices.m365Once;
+        pkgNamesZh.push('M365 CIS 安全基线审计');
+        pkgNamesEn.push('M365 CIS Audit');
+        if (currentLang === 'en') {
+          onceLines.push(['Microsoft 365 & Intune CIS Security Baseline Audit (100+ controls, 5–7 days)', m.cur + fmtNum(m.prices.m365Once) + ' (One-Time)']);
+        } else if (currentLang === 'zh-tw') {
+          onceLines.push(['Microsoft 365 & Intune CIS 資安基線專項審計（只讀 100+ 項，5–7 日交付）', m.cur + fmtNum(m.prices.m365Once) + '（單次一口價）']);
+        } else {
+          onceLines.push(['Microsoft 365 & Intune CIS 安全基线专项审计（只读 100+ 项，5–7 日交付）', m.cur + fmtNum(m.prices.m365Once) + '（单次一口价）']);
+        }
+      }
+      if (selectedPkgs.has('token')) {
+        oneTimeTot += m.prices.tokenOnce;
+        pkgNamesZh.push('20h 预付工程师令牌包');
+        pkgNamesEn.push('20h Field Token Pack');
+        if (currentLang === 'en') {
+          onceLines.push(['20-Hour Prepaid Onsite & Remote Engineer Token Pack (12-mo validity)', m.cur + fmtNum(m.prices.tokenOnce) + ' (Prepaid)']);
+        } else if (currentLang === 'zh-tw') {
+          onceLines.push(['20 小時預付現場與遠端工程師令牌包（12 個月有效 · 42 國通用）', m.cur + fmtNum(m.prices.tokenOnce) + '（預付一口價）']);
+        } else {
+          onceLines.push(['20 小时预付现场与远程工程师令牌包（12 个月有效 · 42 国通用）', m.cur + fmtNum(m.prices.tokenOnce) + '（预付一口价）']);
+        }
+      }
+
+      // Subject & Table Title
+      const joinedZh = pkgNamesZh.join(' + ');
+      const joinedEn = pkgNamesEn.join(' + ');
+      if (currentLang === 'en') {
+        document.getElementById('em1-subject').textContent = 'BROCENT | Fixed-Price Proposal (' + joinedEn + ') & ' + m.code + ' Schedule (Ref BR-2026-8842)';
+        document.getElementById('em1-table-title').textContent = m.entityEn + ' · Valid to 2027-06-30';
+        document.getElementById('em1-rate-note').textContent = 'Published Fixed Rates';
+      } else if (currentLang === 'zh-tw') {
+        document.getElementById('em1-subject').textContent = '博迅 BROCENT | 標準化固定價方案（' + joinedZh + '）與原幣預算（BR-2026-8842）';
+        document.getElementById('em1-table-title').textContent = m.entityTw + ' · 費率有效期至 2027-06-30';
+        document.getElementById('em1-rate-note').textContent = '未稅公開固定價';
+      } else {
+        document.getElementById('em1-subject').textContent = '博迅 BROCENT | 标准化固定价方案（' + joinedZh + '）与原币预算（BR-2026-8842）';
+        document.getElementById('em1-table-title').textContent = m.entityZh + ' · 费率有效期至 2027-06-30';
+        document.getElementById('em1-rate-note').textContent = '未税公开固定价';
+      }
+
+      // Render Table Rows + Totals
+      let rowsMarkup = '';
+      recLines.forEach(r => {
+        rowsMarkup += '<div style="display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #E2E8F0;padding-bottom:6px;"><span style="color:#334155;">' + r[0] + '</span><span class="mono" style="white-space:nowrap;font-weight:700;color:#0F172A;">' + r[1] + '</span></div>';
+      });
+      onceLines.forEach(r => {
+        rowsMarkup += '<div style="display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #E2E8F0;padding-bottom:6px;"><span style="color:#334155;">' + r[0] + '</span><span class="mono" style="white-space:nowrap;font-weight:700;color:#1D55AB;">' + r[1] + '</span></div>';
+      });
+      const sumParts = [];
+      if (recurringMo > 0) {
+        sumParts.push(currentLang === 'en'
+          ? ('Monthly Recurring: ' + m.cur + fmtNum(recurringMo) + '/mo')
+          : ('月度固定合计：' + m.cur + fmtNum(recurringMo) + ' / 月'));
+      }
+      if (oneTimeTot > 0) {
+        sumParts.push(currentLang === 'en'
+          ? ('One-Time / Prepaid: ' + m.cur + fmtNum(oneTimeTot))
+          : ('单次/预付合计：' + m.cur + fmtNum(oneTimeTot)));
+      }
+      rowsMarkup += '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:4px;font-weight:800;color:#0F172A;">' +
+        '<span>' + (currentLang === 'en' ? 'Combined Fixed-Price Summary' : '所选标准化服务包费用汇总') + '</span>' +
+        '<span class="mono text-[#0B5D56]">' + sumParts.join('  +  ') + '</span>' +
+      '</div>';
+      document.getElementById('em1-table-rows').innerHTML = rowsMarkup;
+
+      // Dynamic Intro, Clauses & QR Section Localization
+      document.getElementById('em1-wa-qr-img').src = m.waQr;
+      document.getElementById('em1-wa-qr-num').textContent = m.waPhone;
+      document.getElementById('em1-wa-deeplink').href = m.waLink;
+
+      const clauses = [];
       if (currentLang === 'en') {
         document.getElementById('em1-greeting').textContent = 'Dear Daniel,';
-        document.getElementById('em1-intro').innerHTML = 'Thank you for configuring your Managed IT scope on <b>brocent.com</b>. Attached is your 10-slide widescreen <b>Managed IT Services Proposal &amp; Budget (Ref BR-2026-8842, Rev. 1)</b> covering service workflows, outbound-only BerryOS topology, credential ownership terms and native-currency schedules for leadership or finance review.';
-        document.getElementById('em1-commit-h').textContent = 'Three upfront governance guarantees stated in our published MSA:';
-        document.getElementById('em1-commit-1').innerHTML = '1. <b>100% Client Ownership of Credentials &amp; Runbooks</b>: Domain, Microsoft 365 Global Admin, firewall backups and topology documentation stay in your own vault from Day 1, with clean agent removal on exit;';
-        document.getElementById('em1-commit-2').innerHTML = '2. <b>Zero Setup Fee &amp; Predictable Billing</b>: $0 onboarding fee and zero fair-use overage charges, available on standard annual terms (billed monthly) or 1.2× month-to-month terms (30-day notice);';
-        document.getElementById('em1-commit-3').innerHTML = '3. <b>Optional Standalone Pilot</b>: Prefer to start smaller? Commission a fixed-fee <b>Microsoft 365 CIS Security Audit (from US$450)</b> or a <b>20-Hour Prepaid Field Token Pack</b>.';
-        document.getElementById('em1-next').innerHTML = '<b>Next step (within 4 business hours):</b> An assigned regional Senior vCIO will review your scope and issue a signable Quotation (Rev. 2). Simply reply to this email confirming two items (your mail platform—Microsoft 365 or Google Workspace—and target start month), or reach our desk directly via WhatsApp / Tel at <b>+852 6741 7227</b> quoting <b>BR-2026-8842</b>.';
+        document.getElementById('em1-intro').innerHTML = 'Thank you for selecting <b>' + joinedEn + '</b> on <b>brocent.com</b>. Attached are <b>' + atts.length + ' widescreen 16:9 Proposal &amp; Fixed-Price Brief PDF(s) (Ref BR-2026-8842, matched to your language)</b> ready for direct finance or leadership sign-off.';
+        document.getElementById('em1-commit-h').textContent = 'Service-specific governance guarantees for your selected package(s):';
+        clauses.push('1. <b>100% Client Ownership of Credentials &amp; Configs</b>: Domain, M365 Global Admin, firewall backups and audit reports stay in your vault from Day 1 with zero exit lock-in;');
+        if (selectedPkgs.has('managed') || selectedPkgs.has('infra') || selectedPkgs.has('secbundle')) {
+          clauses.push('2. <b>Zero Setup Fee &amp; Outbound-Only BerryOS</b>: $0 onboarding charge; zero inbound firewall ports opened at your offices (outbound TLS 1.3 TCP 443 only);');
+        }
+        if (selectedPkgs.has('m365') || selectedPkgs.has('token')) {
+          clauses.push((clauses.length + 1) + '. <b>Standalone Fixed-Price Delivery</b>: M365 CIS Audits (Global Reader read-only, 5–7 business days) and 20h Token Packs (12-month validity) carry zero mandatory monthly retainer.');
+        }
+        document.getElementById('em1-qr-title').textContent = 'Fast-Track Confirmation: Scan Official WhatsApp or WeChat QR (Ref BR-2026-8842)';
+        document.getElementById('em1-qr-sub').textContent = 'Embedded via CID inline attachments (renders automatically in corporate Outlook without external image blocking)';
+        document.getElementById('em1-wa-deeplink').textContent = '1-Click WhatsApp Chat ↗';
+        document.getElementById('em1-wa-qr-lbl').textContent = 'Official WhatsApp Desk';
+        document.getElementById('em1-wx-qr-lbl').textContent = 'WeChat Direct (Principal vCIO)';
+        document.getElementById('em1-next').innerHTML = '<b>Next step (within 4 business hours):</b> A regional Senior vCIO will issue your signable Order Form (Rev. 2) — simply reply to this email or scan either QR code above.';
         document.getElementById('sig-role').textContent = 'Founder & Principal vCIO';
       } else if (currentLang === 'zh-tw') {
         document.getElementById('em1-greeting').textContent = '陳先生，您好：';
-        document.getElementById('em1-intro').innerHTML = '感謝您在 <b>brocent.com</b> 測算企業資訊技術託管方案。隨信附上貴司專屬的 10 頁寬屏<b>《資訊技術託管服務方案與預算》（編號 BR-2026-8842，版本 Rev. 1）</b>，完整列明日常支援機制、零入站監控拓撲、權限歸屬條款及分站點預算明細，便於直接呈交管理層或財務審閱。';
-        document.getElementById('em1-commit-h').textContent = '簽約前寫入服務協議的三項核心治理保障：';
-        document.getElementById('em1-commit-1').innerHTML = '1. <b>管理權限與技術檔案 100% 歸屬客戶</b>：網域、Microsoft 365 全域管理員、防火牆配置備份與網路拓撲自首日起登記於貴司名下，合約期滿按清單無條件完整移交；';
-        document.getElementById('em1-commit-2').innerHTML = '2. <b>零入場費與可預測月費</b>：免收一次性入場建檔費，日常合理遠端支援不另計超時費；支援年度合約標準價（按月結算）或 1.2 倍按月靈活方案（提前 30 天通知退訂）；';
-        document.getElementById('em1-commit-3').innerHTML = '3. <b>可選獨立先導評估</b>：若暫未啟動年度託管，可先行委託固定費用 <b>Microsoft 365 資安基線專項審計（US$450 起）</b> 或採購 <b>20 小時預付現場支援令牌包</b>。';
-        document.getElementById('em1-next').innerHTML = '<b>後續銜接（4 個工作小時內）：</b>博迅當地資深技術架構師（vCIO）將覆核上述配置並向您發送可直接簽署的正式報價單（Rev. 2）。您亦可直接<b>回覆本郵件確認兩項基礎資訊</b>（目前郵件平台為 Microsoft 365 或 Google Workspace、期望起算月份），或透過直線電話 / WhatsApp（<b>+852 6741 7227</b>，註明 <b>BR-2026-8842</b>）與我們核對細節。';
+        document.getElementById('em1-intro').innerHTML = '感謝您在 <b>brocent.com</b> 選配標準化固定價方案（<b>' + joinedZh + '</b>）。系統已按您當前瀏覽語系自動隨信附上 <b>' + atts.length + ' 份 16:9 寬屏方案與預算 PDF（編號 BR-2026-8842）</b>，便於直接呈交管理層或財務核批。';
+        document.getElementById('em1-commit-h').textContent = '針對您所選服務包的標準化交付與權限保障：';
+        clauses.push('1. <b>管理權限與技術檔案 100% 歸屬客戶</b>：網域、M365 全域管理員、防火牆備份與審計報告全程歸貴司所有，無綁定退場費；');
+        if (selectedPkgs.has('managed') || selectedPkgs.has('infra') || selectedPkgs.has('secbundle')) {
+          clauses.push('2. <b>零入場設定費與零入站埠安全架構</b>：免收一次性建檔費，底層 BerryOS 僅透過單向出站 TLS 1.3 (TCP 443) 通訊，防火牆零公網開孔；');
+        }
+        if (selectedPkgs.has('m365') || selectedPkgs.has('token')) {
+          clauses.push((clauses.length + 1) + '. <b>獨立一口價即買即用</b>：M365 資安基線審計（全程只讀零中斷，5–7 個工作日交付）與 20h 預付令牌包（12 個月有效）均可獨立簽署，無需綁定包月合約。');
+        }
+        document.getElementById('em1-qr-title').textContent = '極速確認通道：掃碼直連專屬 vCIO 顧問（WhatsApp / 微信）';
+        document.getElementById('em1-qr-sub').textContent = '採用郵件 CID 內嵌圖像技術（企業 Outlook 免下載即顯）· 手機端可點擊右側按鈕一鍵喚起對話';
+        document.getElementById('em1-wa-deeplink').textContent = 'WhatsApp 一鍵對話 ↗';
+        document.getElementById('em1-wa-qr-lbl').textContent = 'WhatsApp 官方顧問台';
+        document.getElementById('em1-wx-qr-lbl').textContent = '微信掃碼直連首席 vCIO';
+        document.getElementById('em1-next').innerHTML = '<b>後續銜接（4 個工作小時內）：</b>博迅當地資深 vCIO 將為您出具可直接簽署的正式訂單（Rev. 2），您可直接回覆本郵件或掃描上方任一二維碼快速確認。';
         document.getElementById('sig-role').textContent = '創辦人兼首席 vCIO 架構師 · Founder & Principal vCIO';
       } else {
         document.getElementById('em1-greeting').textContent = '陈先生，您好：';
-        document.getElementById('em1-intro').innerHTML = '感谢您在 <b>brocent.com</b> 测算企业信息技术托管方案。随信附上贵司专属的 10 页宽屏<b>《信息技术托管服务方案与预算》（编号 BR-2026-8842，版本 Rev. 1）</b>，完整列明日常支持机制、零入站监控拓扑、权限归属条款及分站点预算明细，便于直接呈交管理层或财务审阅。';
-        document.getElementById('em1-commit-h').textContent = '签约前写入服务协议的三项核心治理保障：';
-        document.getElementById('em1-commit-1').innerHTML = '1. <b>管理权限与技术档案 100% 归属客户</b>：域名、Microsoft 365 全局管理员、防火墙配置备份与网络拓扑自首日起登记于贵司名下，合约期满按清单无条件完整移交；';
-        document.getElementById('em1-commit-2').innerHTML = '2. <b>零入场费与可预测月费</b>：免收一次性入场建档费，日常合理远程支持不另计超时费；支持年度合约标准价（按月结算）或 1.2 倍按月灵活方案（提前 30 天通知退订）；';
-        document.getElementById('em1-commit-3').innerHTML = '3. <b>可选独立先导评估</b>：若暂未启动年度托管，可先行委托固定费用 <b>Microsoft 365 安全基线专项审计（US$450 起）</b> 或采购 <b>20 小时预付现场支持令牌包</b>。';
-        document.getElementById('em1-next').innerHTML = '<b>后续衔接（4 个工作小时内）：</b>博迅当地资深技术架构师（vCIO）将复核上述配置并向您发送可直接签署的正式报价单（Rev. 2）。您亦可直接<b>回复本邮件确认两项基础信息</b>（当前邮件平台为 Microsoft 365 或 Google Workspace、期望起算月份），或通过直线电话 / WhatsApp（<b>+852 6741 7227</b>，注明 <b>BR-2026-8842</b>）与我们核对细节。';
+        document.getElementById('em1-intro').innerHTML = '感谢您在 <b>brocent.com</b> 选配标准化固定价方案（<b>' + joinedZh + '</b>）。系统已按您当前浏览语系自动随信附上 <b>' + atts.length + ' 份 16:9 宽屏方案与预算 PDF（编号 BR-2026-8842）</b>，便于直接呈交管理层或财务核批。';
+        document.getElementById('em1-commit-h').textContent = '针对您所选服务包的标准化交付与权限保障：';
+        clauses.push('1. <b>管理权限与技术档案 100% 归属客户</b>：域名、M365 全局管理员、防火墙备份与审计报告自首日起登记于贵司名下，无锁定陷阱与退场费；');
+        if (selectedPkgs.has('managed') || selectedPkgs.has('infra') || selectedPkgs.has('secbundle')) {
+          clauses.push('2. <b>零入场设定费与零入站端口监控</b>：免收一次性入场建档费，底层 BerryOS 仅通过单向出站 TLS 1.3 (TCP 443) 通信，办公室防火墙零公网开孔；');
+        }
+        if (selectedPkgs.has('m365') || selectedPkgs.has('token')) {
+          clauses.push((clauses.length + 1) + '. <b>独立一口价即买即用</b>：M365 安全基线专项审计（全程只读零中断，5–7 个工作日出评分卡）与 20h 预付令牌包（12 个月有效）均可单独签约，无需绑定年度包月。');
+        }
+        document.getElementById('em1-qr-title').textContent = '极速确认通道：扫码直连专属 vCIO 顾问（WhatsApp / 微信）';
+        document.getElementById('em1-qr-sub').textContent = '采用邮件 CID 内嵌图像技术（企业 Outlook 免下载外链即显）· 手机端亦可点击按钮一键唤起并带入方案号 BR-2026-8842';
+        document.getElementById('em1-wa-deeplink').textContent = 'WhatsApp 一键对话 ↗';
+        document.getElementById('em1-wa-qr-lbl').textContent = 'WhatsApp 官方顾问台';
+        document.getElementById('em1-wx-qr-lbl').textContent = '微信扫码直连首席 vCIO';
+        document.getElementById('em1-next').innerHTML = '<b>后续衔接（4 个工作小时内）：</b>博迅当地资深 vCIO 将复核配置并向您发送可直接签署的正式订单报价（Rev. 2），您可直接回复本邮件或扫描上方任一二维码极速锁定。';
         document.getElementById('sig-role').textContent = '创始人兼首席 vCIO 架构师 · Founder & Principal vCIO';
       }
+      document.getElementById('em1-commit-list').innerHTML = clauses.map(c => '<div>' + c + '</div>').join('');
 
+      // Quarterly Briefing Slot
+      const sObj = SEASON_DATA[currentSeason][currentLang] || SEASON_DATA[currentSeason].zh;
       document.getElementById('em1-season-badge').textContent = sObj.badge;
       const sTitle = currentMarket === 'sg' ? sObj.sgTitle : (currentMarket === 'cn' ? sObj.cnTitle : sObj.hkTitle);
       document.getElementById('em1-season-title').textContent = sTitle;
       document.getElementById('em1-season-body').textContent = sObj.body;
       document.getElementById('em1-season-links').innerHTML = sObj.links.map(l => '<div>' + l + '</div>').join('');
 
+      // Email 2 (4-Hour Consultant Reply + Phone Call Follow-up Alignment)
+      const pObj = PAIN_FOLLOWUP[currentPain];
       document.getElementById('em2-pain-tag').textContent = pObj.tag;
-      document.getElementById('em2-subj').textContent = '主题：RE: ' + MARKET_DATA[currentMarket].zh.subj;
-      document.getElementById('em2-p1').innerHTML = '陈先生，您好：我是博迅负责亚太跨区交付的张杰（Jack）。看到您刚在官网生成了 <b>' + MARKET_DATA[currentMarket].zh.salesLoc + '</b>，并标注关注<b>' + pObj.focusLabel + '</b>。';
+      document.getElementById('em2-subj').textContent = '主题：RE: 博迅 BROCENT | 标准化固定价方案（' + joinedZh + '）与原币预算（BR-2026-8842）';
+      const callNote = promoChecked
+        ? '（看到您已授权电话联络，我方顾问稍后亦会致电 +852 9123 4567 与您快速核对 3 分钟）'
+        : '（我方将严格按您偏好仅通过本邮件线程跟进，不作电话打扰）';
+      document.getElementById('em2-p1').innerHTML = '陈先生，您好：我是博迅负责亚太跨区交付的张杰（Jack）。看到您刚在官网选配了 <b>' + joinedZh + '（' + sumParts.join(' + ') + '）</b>，并关注<b>' + pObj.focusLabel + '</b>' + callNote + '。';
       document.getElementById('em2-p2').innerHTML = pObj.boxHtml;
       document.getElementById('em2-p3').innerHTML = '<b>当季配套核查（' + SEASON_DATA[currentSeason].zh.inlineName + '）：</b>' + SEASON_DATA[currentSeason].zh.salesHook;
-      document.getElementById('em2-p4').innerHTML = '<b>确认以下两项基础参数后，我们即可在今日出具正式定稿报价单（Rev. 2）：</b><br>1. 贵司目前办公邮箱与身份平台使用的是 <b>Microsoft 365</b> 还是 <b>Google Workspace</b>？<br>' + pObj.q2;
+      document.getElementById('em2-p4').innerHTML = '<b>确认以下两项基础参数后，我们今日即可出具正式定稿订单（Rev. 2）：</b><br>1. 贵司开票法定名称及期望服务起算日期？<br>' + pObj.q2;
     }
 
     function copySalesEmail() {
@@ -1297,7 +1720,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      renderEmails();
+      renderFunnelAndEmails();
     });
   </script>
 </body>
