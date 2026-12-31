@@ -99,14 +99,14 @@
       #mall-root { display: none !important; }
     }
   </style>
-  <link rel="stylesheet" href="./assets/pricing-apple-dell-v7.css?v=13" />
+  <link rel="stylesheet" href="./assets/pricing-apple-dell-v7.css?v=14" />
 </head>
 <body class="overflow-x-hidden selection:bg-[#0071e3]/20">
 
   <div id="mall-root" class="min-h-screen flex flex-col">
     <!-- 1. GLOBAL UTILITY RIBBON -->
     <div class="bg-[#0b1120] text-[#cbd5e1] text-xs border-b border-white/10 no-print">
-      <div class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-2">
+      <div class="max-w-[1480px] mx-auto px-3 sm:px-6 lg:px-8 h-8 sm:h-9 flex items-center justify-between gap-2">
         <div class="hidden sm:flex items-center gap-3.5 truncate">
           <span id="utl-official" class="font-semibold text-white tracking-tight truncate">博迅企业商城</span>
           <span class="text-white/20">|</span>
@@ -114,27 +114,27 @@
           <span id="utl-promise" class="hidden lg:inline text-[#94a3b8]">公开目录报价 · 支持企业合同与对公结算</span>
         </div>
 
-        <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-2 shrink-0">
-          <!-- Mobile Country Trigger -->
-          <button type="button" onclick="openCountryModal(true)" class="sm:hidden h-6 px-2.5 rounded-full bg-white/10 text-[11px] font-medium text-white inline-flex items-center gap-1.5 truncate max-w-[165px]">
-            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 010 18M12 3a14.5 14.5 0 000 18"/></svg>
+        <div class="w-full sm:w-auto flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 min-w-0">
+          <!-- Mobile Country Trigger (Full Country Name Without Redundant Currency Suffix) -->
+          <button type="button" onclick="openCountryModal(true)" class="sm:hidden h-6 px-2 rounded-full bg-white/10 text-[11px] font-medium text-white inline-flex items-center gap-1 min-w-0 shrink">
+            <svg class="w-3 h-3 shrink-0 text-sky-400" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 010 18M12 3a14.5 14.5 0 000 18"/></svg>
             <span id="mob-country-lbl" class="truncate">中国香港</span>
-            <span class="opacity-70 text-[10px]">▾</span>
+            <span class="opacity-70 text-[9px] shrink-0">▾</span>
           </button>
 
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <label for="top-cur-sel" class="sr-only">Currency</label>
-            <select id="top-cur-sel" onchange="changeCurrency(this.value)" class="h-6 px-2 rounded-md bg-white/10 text-white border border-white/15 font-mono text-[11px] font-medium focus:outline-none focus:border-[#2997ff]"></select>
+            <select id="top-cur-sel" onchange="changeCurrency(this.value)" class="h-6 px-1.5 sm:px-2 max-w-[74px] sm:max-w-none rounded-md bg-white/10 text-white border border-white/15 font-mono text-[11px] font-medium focus:outline-none focus:border-[#2997ff]"></select>
 
             <label for="top-lang-sel" class="sr-only">Language</label>
-            <select id="top-lang-sel" onchange="changeLang(this.value)" class="h-6 px-2 rounded-md bg-white/10 text-white border border-white/15 text-[11px] focus:outline-none focus:border-[#2997ff]">
+            <select id="top-lang-sel" onchange="changeLang(this.value)" class="h-6 px-1.5 sm:px-2 max-w-[78px] sm:max-w-none rounded-md bg-white/10 text-white border border-white/15 text-[11px] focus:outline-none focus:border-[#2997ff]">
               <option value="zh">简体中文</option>
               <option value="zh-tw">繁體中文</option>
               <option value="en">English</option>
               <option value="ja">日本語</option>
             </select>
 
-            <button type="button" id="theme-toggle-btn" onclick="toggleDarkTheme()" aria-label="Toggle Theme" class="w-6 h-6 rounded-md bg-white/10 border border-white/15 text-white/80 hover:text-white inline-flex items-center justify-center text-[11px]">◐</button>
+            <button type="button" id="theme-toggle-btn" onclick="toggleDarkTheme()" aria-label="Toggle Theme" class="w-6 h-6 shrink-0 rounded-md bg-white/10 border border-white/15 text-white/85 hover:text-white inline-flex items-center justify-center text-[11px]">◐</button>
           </div>
         </div>
       </div>
@@ -142,22 +142,26 @@
 
     <!-- 2. STICKY STORE HEADER -->
     <header class="sticky top-0 z-40 ads-glass-nav no-print">
-      <div class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3">
-        <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-y-2 gap-x-3 sm:gap-x-5">
-          <!-- Left: Brand Lockup + Country Pill + All Categories -->
-          <div class="order-1 flex items-center gap-2.5 sm:gap-3.5 shrink-0">
-            <button type="button" onclick="goMallHome()" class="flex items-center gap-2.5 text-left group">
-              <span class="w-8 h-8 rounded-lg bg-[#0f172a] dark:bg-white text-white dark:text-[#0f172a] font-extrabold text-sm inline-flex items-center justify-center tracking-tight shadow-xs">B</span>
-              <div class="leading-none">
-                <div class="flex items-center gap-1.5">
+      <div class="max-w-[1480px] mx-auto px-3 sm:px-6 lg:px-8 py-2 sm:py-3">
+        <div class="flex flex-wrap md:flex-nowrap items-center justify-between gap-y-2 gap-x-2.5 sm:gap-x-5">
+          <!-- Left: Mobile Category Drawer Trigger + Brand Lockup + Desktop Country & Mega-Menu -->
+          <div class="order-1 flex items-center gap-2 sm:gap-3.5 min-w-0 shrink-0">
+            <button type="button" onclick="toggleMobileFacetDrawer(true)" aria-label="Categories & Filters" class="lg:hidden w-8 h-8 rounded-lg bg-[#0f172a]/[0.06] hover:bg-[#0f172a]/[0.1] dark:bg-white/[0.09] text-[#0f172a] dark:text-white inline-flex items-center justify-center shrink-0 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+
+            <button type="button" onclick="goMallHome()" class="flex items-center gap-2 text-left group min-w-0">
+              <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#0f172a] dark:bg-white text-white dark:text-[#0f172a] font-extrabold text-xs sm:text-sm inline-flex items-center justify-center tracking-tight shadow-xs shrink-0">B</span>
+              <div class="leading-none truncate">
+                <div class="flex items-center gap-1 sm:gap-1.5">
                   <span class="font-bold tracking-tight text-sm sm:text-[15px] text-[#0f172a] dark:text-white">Brocent</span>
-                  <span id="hdr-mall-badge" class="text-xs font-semibold text-[#475569] dark:text-[#94a3b8]">企业商城</span>
+                  <span id="hdr-mall-badge" class="text-[11px] sm:text-xs font-semibold text-[#475569] dark:text-[#94a3b8]">企业商城</span>
                 </div>
                 <div id="hdr-mall-sub" class="hidden xl:block text-[10px] text-[#64748b] mt-0.5">企业 IT 直采平台</div>
               </div>
             </button>
 
-            <!-- Delivery Country Pill -->
+            <!-- Delivery Country Pill (Tablet & Desktop) -->
             <button type="button" id="hdr-country-btn" onclick="openCountryModal(true)" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full border border-black/[0.09] dark:border-white/[0.14] hover:border-[#0071e3] bg-black/[0.03] dark:bg-white/[0.06] text-left transition">
               <svg class="w-3.5 h-3.5 text-[#0f172a] dark:text-white shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 010 18M12 3a14.5 14.5 0 000 18"/></svg>
               <div class="leading-tight">
@@ -169,7 +173,7 @@
               </div>
             </button>
 
-            <!-- All-Categories Mega-Menu Trigger -->
+            <!-- All-Categories Mega-Menu Trigger (Desktop) -->
             <div class="relative hidden lg:block" id="mega-cat-wrap">
               <button type="button" onclick="toggleHeaderMega(event)" class="h-9 px-3.5 rounded-full bg-[#0f172a]/[0.05] hover:bg-[#0f172a]/[0.09] dark:bg-white/[0.08] dark:hover:bg-white/[0.14] text-xs font-semibold text-[#0f172a] dark:text-white inline-flex items-center gap-1.5 transition">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -179,34 +183,38 @@
             </div>
           </div>
 
-          <!-- Center: Product & Part-Number Search + Bulk Order -->
+          <!-- Center: Full-Width Mobile Search + Desktop Bulk Order -->
           <div class="order-3 w-full md:order-2 md:w-auto md:flex-1 max-w-2xl relative" id="search-box-wrap">
             <div class="flex items-center gap-2">
               <form onsubmit="submitSearchForm(event)" class="relative flex-1 flex items-center">
-                <svg class="w-4 h-4 text-[#64748b] absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"/></svg>
-                <input id="mall-search-input" type="search" autocomplete="off" onfocus="onSearchFocus()" oninput="onSearchInput(this.value)" placeholder="搜索商品名称、品牌或产品型号..." class="w-full h-9 pl-9 pr-16 rounded-full border border-black/[0.12] dark:border-white/[0.14] bg-white dark:bg-white/[0.06] text-xs sm:text-[13px] text-[#0f172a] dark:text-white focus:outline-none focus:border-[#0071e3] shadow-2xs transition" />
-                <button type="submit" id="hdr-search-btn" class="absolute right-1 top-1 bottom-1 px-3.5 rounded-full bg-[#0f172a] dark:bg-white text-white dark:text-[#0f172a] text-[11px] font-semibold transition">搜索</button>
+                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#64748b] absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 18a7 7 0 100-14 7 7 0 000 14z"/></svg>
+                <input id="mall-search-input" type="search" autocomplete="off" onfocus="onSearchFocus()" oninput="onSearchInput(this.value)" placeholder="搜索商品、品牌或产品型号..." class="w-full h-8.5 sm:h-9 py-1.5 pl-9 pr-14 sm:pr-16 rounded-full border border-black/[0.12] dark:border-white/[0.14] bg-white dark:bg-white/[0.06] text-xs sm:text-[13px] text-[#0f172a] dark:text-white focus:outline-none focus:border-[#0071e3] shadow-2xs transition" />
+                <button type="submit" id="hdr-search-btn" class="absolute right-1 top-1 bottom-1 px-3 sm:px-3.5 rounded-full bg-[#0f172a] dark:bg-white text-white dark:text-[#0f172a] text-[11px] font-semibold transition">搜索</button>
               </form>
 
-              <button type="button" onclick="openBomModal(true)" id="hdr-bom-btn" class="h-9 px-3.5 rounded-full border border-black/[0.12] dark:border-white/[0.14] hover:border-[#0071e3] bg-white dark:bg-white/[0.06] text-xs font-semibold text-[#0f172a] dark:text-white shrink-0 inline-flex items-center gap-1.5 shadow-2xs transition">
+              <button type="button" onclick="openBomModal(true)" id="hdr-bom-btn" class="hidden md:inline-flex h-9 px-3.5 rounded-full border border-black/[0.12] dark:border-white/[0.14] hover:border-[#0071e3] bg-white dark:bg-white/[0.06] text-xs font-semibold text-[#0f172a] dark:text-white shrink-0 items-center gap-1.5 shadow-2xs transition">
                 <svg class="w-3.5 h-3.5 text-[#0071e3] dark:text-[#2997ff]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                 <span id="hdr-bom-lbl">批量配单</span>
               </button>
             </div>
 
-            <div id="search-suggest-panel" class="hidden absolute left-0 right-0 top-11 bg-white dark:bg-[#14171f] rounded-[18px] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl z-50 overflow-hidden"></div>
+            <div id="search-suggest-panel" class="hidden absolute left-0 right-0 top-10 sm:top-11 bg-white dark:bg-[#14171f] rounded-[18px] border border-black/[0.08] dark:border-white/[0.12] shadow-2xl z-50 overflow-hidden"></div>
           </div>
 
-          <!-- Right: Share List + Cart -->
-          <div class="order-2 md:order-3 flex items-center gap-2 shrink-0">
+          <!-- Right: Mobile Compact BOM + Share List + Cart -->
+          <div class="order-2 md:order-3 flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button type="button" onclick="openBomModal(true)" class="md:hidden h-8 px-2.5 rounded-full border border-black/[0.12] dark:border-white/[0.14] bg-white dark:bg-white/[0.06] text-[11px] font-semibold text-[#0f172a] dark:text-white inline-flex items-center gap-1 shadow-2xs">
+              <svg class="w-3 h-3 text-[#0071e3] dark:text-[#2997ff]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/></svg>
+              <span id="hdr-mob-bom-lbl">配单</span>
+            </button>
             <button type="button" onclick="shareCurrentBag()" class="hidden sm:inline-flex h-9 px-3 rounded-full border border-black/[0.12] dark:border-white/[0.14] bg-white dark:bg-white/[0.05] hover:border-[#0071e3] text-xs font-semibold text-[#0f172a] dark:text-white items-center gap-1.5 shadow-2xs transition">
               <svg class="w-3.5 h-3.5 text-[#0071e3] dark:text-[#2997ff]" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
               <span id="hdr-share-lbl" class="hidden lg:inline">分享清单</span>
             </button>
-            <button type="button" id="hdr-cart-trigger" onclick="openCartDrawer(true)" class="h-9 px-4 rounded-full ads-btn-primary text-xs font-semibold inline-flex items-center gap-2 shadow-sm transition">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a3 3 0 016 0v2"/></svg>
-              <span id="hdr-cart-txt">购物车</span>
-              <span id="hdr-cart-badge" class="min-w-[18px] h-[18px] px-1 rounded-full bg-white/25 text-white font-mono text-[11px] font-bold inline-flex items-center justify-center tabular-nums">0</span>
+            <button type="button" id="hdr-cart-trigger" onclick="openCartDrawer(true)" class="h-8 sm:h-9 px-2.5 sm:px-4 rounded-full ads-btn-primary text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1.5 sm:gap-2 shadow-sm transition">
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a3 3 0 016 0v2"/></svg>
+              <span id="hdr-cart-txt" class="hidden sm:inline">购物车</span>
+              <span id="hdr-cart-badge" class="min-w-[17px] h-[17px] px-1 rounded-full bg-white/25 text-white font-mono text-[10.5px] font-bold inline-flex items-center justify-center tabular-nums">0</span>
             </button>
           </div>
         </div>
@@ -218,7 +226,7 @@
 
     <!-- 4. SERVICE ASSURANCE & FOOTER -->
     <footer class="bg-[#0b1120] text-[#cbd5e1] border-t border-white/10 mt-auto no-print">
-      <div id="mall-footer-inner" class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-28 sm:pb-10"></div>
+      <div id="mall-footer-inner" class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-12 sm:pb-10"></div>
     </footer>
   </div>
 
@@ -250,13 +258,13 @@
   <section id="print-bom-sheet" class="hidden p-8 max-w-4xl mx-auto"></section>
 
   <!-- 8. DATA MODULES + STOREFRONT ENGINE -->
-  <script src="./assets/pricing-marketplace-data.js?v=13"></script>
-  <script src="./assets/pricing-catalog-expansion.js?v=13"></script>
-  <script src="./assets/pricing-mall-v3-catalog.js?v=13"></script>
-  <script src="./assets/pricing-mall-v4-scale.js?v=13"></script>
-  <script src="./assets/pricing-pdp-standard.js?v=13"></script>
-  <script src="./assets/pricing-apple-dell-v7.js?v=13"></script>
-  <script src="./assets/pricing-oem-merchandising-v8.js?v=13"></script>
+  <script src="./assets/pricing-marketplace-data.js?v=14"></script>
+  <script src="./assets/pricing-catalog-expansion.js?v=14"></script>
+  <script src="./assets/pricing-mall-v3-catalog.js?v=14"></script>
+  <script src="./assets/pricing-mall-v4-scale.js?v=14"></script>
+  <script src="./assets/pricing-pdp-standard.js?v=14"></script>
+  <script src="./assets/pricing-apple-dell-v7.js?v=14"></script>
+  <script src="./assets/pricing-oem-merchandising-v8.js?v=14"></script>
   <script>
     (function () {
       const BASE = window.BROCENT_STORE_DATA;
@@ -649,34 +657,9 @@
         companyName: sharedInit.companyName || "",
         workEmail: sharedInit.workEmail || "",
         quoteId: null,
-        cart: Array.isArray(sharedInit.cart) ? sharedInit.cart : [
-          {
-            uid: "seed-mit-hk-biz",
-            sku: "BCS-MIT-BIZ",
-            productId: "managed-it-plan",
-            recurring: true,
-            isRfq: false,
-            qty: 20,
-            unitUsd: 295 / 7.84,
-            nativeCur: "HKD",
-            nativeUnit: 295,
-            title: { zh: "企业 IT 全面托管外包 — Business 商业全包版 (中国香港)", "zh-tw": "企業 IT 全面託管外包 — Business 商業全包版 (中國香港)", en: "Managed IT Support — Business (Hong Kong)", ja: "マネージドIT保守 — Business (香港)" },
-            unitText: { zh: "席/月", "zh-tw": "席/月", en: "user/mo", ja: "席/月" }
-          },
-          {
-            uid: "seed-audit-25",
-            sku: "BCS-AUD-25",
-            productId: "m365-cis-audit",
-            recurring: false,
-            isRfq: false,
-            qty: 1,
-            unitUsd: 841.50,
-            nativeCur: "USD",
-            nativeUnit: 841.50,
-            title: { zh: "Microsoft 365 CIS 安全基准深度审计 (11–25 用户 · 85折)", "zh-tw": "Microsoft 365 CIS 保安基準深度審計 (11–25 用戶 · 85折)", en: "M365 CIS Security Audit (11–25 Users · 15% Off)", ja: "M365 CISセキュリティ監査 (11〜25名・15%OFF)" },
-            unitText: { zh: "次", "zh-tw": "次", en: "audit", ja: "回" }
-          }
-        ]
+        cart: Array.isArray(sharedInit.cart)
+          ? sharedInit.cart.filter(x => x && !/^seed-/.test(String(x.uid || "")))
+          : []
       };
 
       function persistSharedStore() {
@@ -1056,7 +1039,8 @@
         return { zh: "支持预付 / 里程碑分期 / 月结账期", "zh-tw": "支援預付 / 里程碑分期 / 月結賬期", en: "Upfront · Milestone · Net 30", ja: "一括・検収分割・Net30対応" }[state.lang];
       }
 
-      function renderMallProductCard(p) {
+      function renderMallProductCard(p, extraCls) {
+        const clsExtra = typeof extraCls === "string" ? extraCls : "";
         const t = ui();
         const sp = getCardStartingPrice(p);
         const deliv = getCountryDeliveryBadge(p);
@@ -1072,44 +1056,51 @@
         const ctaOff = { zh: "替代型号", "zh-tw": "替代型號", en: "Replacement", ja: "後継モデル" }[state.lang];
         const ctaRen = { zh: "立即续期", "zh-tw": "立即續期", en: "Renew", ja: "更新する" }[state.lang];
         const ctaBuy = { zh: "选购配置", "zh-tw": "選購配置", en: "Configure", ja: "仕様選択" }[state.lang];
+        const ctaMob = isOff
+          ? ({ zh: "替代", "zh-tw": "替代", en: "Alt", ja: "後継" }[state.lang])
+          : isRen
+            ? ({ zh: "续期", "zh-tw": "續期", en: "Renew", ja: "更新" }[state.lang])
+            : ({ zh: "选购", "zh-tw": "選購", en: "Select", ja: "選択" }[state.lang]);
 
         return `
-          <a href="${href}" onclick="recordCardClick('${p.id}')" class="mall-card group cursor-pointer flex flex-col justify-between overflow-hidden ${isOff ? 'border-dashed opacity-90' : ''}">
+          <a href="${href}" onclick="recordCardClick('${p.id}')" class="mall-card group cursor-pointer flex flex-col justify-between overflow-hidden ${isOff ? 'border-dashed opacity-90' : ''} ${clsExtra}">
             <div>
               ${renderProductThumb(p)}
-              <div class="p-4 sm:p-5 pb-3.5 space-y-2">
-                <div class="flex items-center justify-between gap-2 text-[11px]">
+              <div class="p-2.5 sm:p-5 pb-2 sm:pb-3.5 space-y-1 sm:space-y-2">
+                <div class="flex items-center justify-between gap-1.5 text-[10px] sm:text-[11px]">
                   <span class="font-bold uppercase tracking-wider text-[#475569] dark:text-[#94a3b8] truncate">${esc(p.brand)}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold truncate ${deliv.cls}">${deliv.text}</span>
+                  <span class="hidden sm:inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold truncate ${deliv.cls}">${deliv.text}</span>
                 </div>
-                <h3 class="text-[15px] sm:text-[15.5px] font-bold text-[#0f172a] dark:text-white leading-snug line-clamp-2 min-h-[2.65rem] group-hover:text-[#0071e3] dark:group-hover:text-[#2997ff] transition-colors">${esc(loc(p.title))}</h3>
-                <p class="text-xs text-[#475569] dark:text-[#94a3b8] line-clamp-2 leading-relaxed">${esc(loc(p.oneLiner))}</p>
+                <h3 class="text-[13px] sm:text-[15.5px] font-bold text-[#0f172a] dark:text-white leading-snug line-clamp-2 min-h-[2.2rem] sm:min-h-[2.65rem] group-hover:text-[#0071e3] dark:group-hover:text-[#2997ff] transition-colors">${esc(loc(p.title))}</h3>
+                <div class="sm:hidden text-[10px] font-medium text-[#64748b] dark:text-[#94a3b8] truncate">${esc(deliv.text)}</div>
+                <p class="hidden sm:block text-xs text-[#475569] dark:text-[#94a3b8] line-clamp-2 leading-relaxed">${esc(loc(p.oneLiner))}</p>
 
-                <div class="pt-1 flex flex-wrap items-center gap-1.5 text-[10.5px]">
+                <div class="hidden sm:flex pt-1 flex-wrap items-center gap-1.5 text-[10.5px]">
                   <span class="px-2 py-0.5 rounded-md ${isOff ? 'bg-slate-100 text-slate-500 dark:bg-white/[0.06] dark:text-slate-400' : 'bg-[#0071e3]/[0.08] text-[#005bb5] dark:bg-[#2997ff]/15 dark:text-[#5cb3ff]'} font-semibold truncate max-w-full">${esc(valMeta.shortBadge)}</span>
                 </div>
-                <div class="text-[11px] text-[#64748b] dark:text-[#94a3b8] truncate">${esc(isOff ? offNote : paySummary)}</div>
+                <div class="hidden sm:block text-[11px] text-[#64748b] dark:text-[#94a3b8] truncate">${esc(isOff ? offNote : paySummary)}</div>
               </div>
             </div>
 
-            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3.5 border-t border-slate-900/[0.06] dark:border-white/[0.08] bg-slate-50/50 dark:bg-white/[0.015] flex items-center justify-between gap-2">
+            <div class="px-2.5 sm:px-5 pb-2.5 sm:pb-5 pt-2 sm:pt-3.5 border-t border-slate-900/[0.06] dark:border-white/[0.08] bg-slate-50/50 dark:bg-white/[0.015] flex items-center justify-between gap-1.5 sm:gap-2">
               <div class="min-w-0">
                 ${isOff ? `
-                  <div class="text-xs font-bold text-[#64748b] dark:text-[#94a3b8] truncate">${offTitle}</div>
-                  <div class="text-[11px] font-mono text-[#94a3b8] line-through truncate">${sp.main}</div>
+                  <div class="text-[11px] sm:text-xs font-bold text-[#64748b] dark:text-[#94a3b8] truncate">${offTitle}</div>
+                  <div class="text-[10px] sm:text-[11px] font-mono text-[#94a3b8] line-through truncate">${sp.main}</div>
                 ` : sp.isRfq ? `
-                  <div class="text-[15px] font-extrabold text-[#0f172a] dark:text-white truncate">${sp.main}</div>
-                  <div class="text-[11px] text-[#64748b] dark:text-[#94a3b8] truncate">${esc(loc(p.unitLabel))}</div>
+                  <div class="sm:hidden text-[12.5px] font-extrabold text-[#0f172a] dark:text-white truncate">${state.lang === "en" ? "Quote" : sp.main}</div>
+                  <div class="hidden sm:block text-[15px] font-extrabold text-[#0f172a] dark:text-white truncate">${sp.main}</div>
+                  <div class="text-[10px] sm:text-[11px] text-[#64748b] dark:text-[#94a3b8] truncate">${esc(loc(p.unitLabel))}</div>
                 ` : `
-                  <div class="text-[10.5px] font-medium text-[#64748b] dark:text-[#94a3b8] leading-none mb-1">${isRen ? renLbl : t.fromLabel}</div>
-                  <div class="flex items-baseline gap-1 flex-wrap">
-                    <span class="text-[19px] sm:text-[21px] font-extrabold text-[#0f172a] dark:text-white tabular-nums tracking-tight leading-none">${sp.main}</span>
-                    <span class="text-[11px] font-medium text-[#64748b] dark:text-[#94a3b8]">/ ${esc(loc(p.unitLabel))}</span>
+                  <div class="hidden sm:block text-[10.5px] font-medium text-[#64748b] dark:text-[#94a3b8] leading-none mb-1">${isRen ? renLbl : t.fromLabel}</div>
+                  <div class="flex items-baseline gap-0.5 sm:gap-1 flex-wrap">
+                    <span class="text-[14.5px] sm:text-[21px] font-extrabold text-[#0f172a] dark:text-white tabular-nums tracking-tight leading-none">${sp.main}</span>
+                    <span class="text-[9.5px] sm:text-[11px] font-medium text-[#64748b] dark:text-[#94a3b8] truncate">/ ${esc(loc(p.unitLabel))}</span>
                   </div>
                 `}
               </div>
-              <span class="h-9 px-3.5 rounded-full ${isOff ? 'bg-slate-200/80 text-slate-700 dark:bg-white/[0.1] dark:text-white' : 'bg-[#0f172a] group-hover:bg-[#0071e3] text-white dark:bg-white dark:text-[#0f172a] dark:group-hover:bg-[#2997ff] dark:group-hover:text-white shadow-xs'} text-xs font-semibold shrink-0 inline-flex items-center gap-1 transition-colors">
-                <span>${isOff ? ctaOff : isRen ? ctaRen : ctaBuy}</span><span>›</span>
+              <span class="h-7 sm:h-9 px-2 sm:px-3.5 rounded-full ${isOff ? 'bg-slate-200/80 text-slate-700 dark:bg-white/[0.1] dark:text-white' : 'bg-[#0f172a] group-hover:bg-[#0071e3] text-white dark:bg-white dark:text-[#0f172a] dark:group-hover:bg-[#2997ff] dark:group-hover:text-white shadow-xs'} text-[10.5px] sm:text-xs font-semibold shrink-0 inline-flex items-center gap-0.5 sm:gap-1 transition-colors">
+                <span class="sm:hidden">${ctaMob}</span><span class="hidden sm:inline">${isOff ? ctaOff : isRen ? ctaRen : ctaBuy}</span><span>›</span>
               </span>
             </div>
           </a>
@@ -1136,11 +1127,11 @@
           { id: "off_shelf", label: { zh: `已停产 (${cnt.off_shelf})`, "zh-tw": `已停產 (${cnt.off_shelf})`, en: `Discontinued (${cnt.off_shelf})`, ja: `販売終了 (${cnt.off_shelf})` } }
         ];
         return `
-          <div class="flex flex-wrap items-center gap-1.5">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar flex-nowrap sm:flex-wrap max-w-full pb-0.5">
             ${pills.map(pl => {
               const active = state.mode === "catalog" && state.statusFilter === pl.id;
               return `
-                <button type="button" onclick="setFacet('statusFilter', '${pl.id}')" class="px-3 py-1.5 rounded-full border text-[11px] font-semibold transition whitespace-nowrap ${active ? 'bg-[#0f172a] text-white border-[#0f172a] dark:bg-white dark:text-[#0f172a]' : 'bg-white dark:bg-[#14171f] border-black/[0.09] dark:border-white/[0.12] text-[#0f172a] dark:text-[#e2e8f0] hover:border-[#0071e3]'}">${loc(pl.label)}</button>
+                <button type="button" onclick="setFacet('statusFilter', '${pl.id}')" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border text-[11px] font-semibold transition whitespace-nowrap shrink-0 ${active ? 'bg-[#0f172a] text-white border-[#0f172a] dark:bg-white dark:text-[#0f172a]' : 'bg-white dark:bg-[#14171f] border-black/[0.09] dark:border-white/[0.12] text-[#0f172a] dark:text-[#e2e8f0] hover:border-[#0071e3]'}">${loc(pl.label)}</button>
               `;
             }).join("")}
           </div>
@@ -1148,53 +1139,54 @@
       }
 
       const CATEGORY_TILE_VISUALS = {
-        "pc-office": { kind: "hw", img: "./assets/oem/thinkpad-1-hero.webp", tag: "ThinkPad · Mac" },
-        "peripherals-av": { kind: "hw", img: "./assets/oem/yealink-1-hero.webp", tag: "4K Rooms · Dock" },
-        "server-power": { kind: "hw", img: "./assets/oem/poweredge-1-hero.webp", tag: "PowerEdge · UPS" },
-        "network-nas": { kind: "hw", img: "./assets/oem/fortigate-1-hero.webp", tag: "FortiGate · UniFi" },
-        "cloud-suite": { kind: "sw", bg: "linear-gradient(135deg,#0b224a,#0284c7)", logo: "./assets/logos/microsoft.svg", tag: "M365 · Gemini" },
-        "cyber-sec": { kind: "sw", bg: "linear-gradient(135deg,#3b0815,#be123c)", logo: "./assets/logos/bitdefender-mark.svg", tag: "EDR · Zero-Trust" },
-        "backup-migr": { kind: "sw", bg: "linear-gradient(135deg,#052c1b,#059669)", logo: "./assets/logos/veeam.svg", tag: "Veeam · AvePoint" },
-        "os-db-infra": { kind: "sw", bg: "linear-gradient(135deg,#111827,#7f1d1d)", logo: "./assets/logos/redhat.svg", tag: "WinServer · RHEL" },
-        "managed-ops": { kind: "svc", img: "./assets/turnkey-build/brocent-office-day1-dual-monitors.webp", badge: "15m SLA", tag: "142-Country Ops" },
-        "audit-project": { kind: "svc", img: "./assets/turnkey-build/real-structured-cabling-rack.webp", badge: "Turnkey", tag: "CIS · Fit-Out" }
+        "pc-office": { kind: "hw", img: "./assets/oem/thinkpad-1-hero.webp", tag: "ThinkPad · Mac", mob: { zh: "商用电脑", "zh-tw": "商用電腦", en: "Laptops", ja: "法人PC" } },
+        "peripherals-av": { kind: "hw", img: "./assets/oem/yealink-1-hero.webp", tag: "4K Rooms · Dock", mob: { zh: "显示会议", "zh-tw": "顯示會議", en: "Monitors", ja: "会議AV" } },
+        "server-power": { kind: "hw", img: "./assets/oem/poweredge-1-hero.webp", tag: "PowerEdge · UPS", mob: { zh: "服务器", "zh-tw": "伺服器", en: "Servers", ja: "サーバー" } },
+        "network-nas": { kind: "hw", img: "./assets/oem/fortigate-1-hero.webp", tag: "FortiGate · UniFi", mob: { zh: "网络存储", "zh-tw": "網絡儲存", en: "Network", ja: "NW・NAS" } },
+        "cloud-suite": { kind: "sw", bg: "linear-gradient(135deg,#0b224a,#0284c7)", logo: "./assets/logos/microsoft.svg", tag: "M365 · Gemini", mob: { zh: "办公云", "zh-tw": "辦公雲", en: "Cloud", ja: "クラウド" } },
+        "cyber-sec": { kind: "sw", bg: "linear-gradient(135deg,#3b0815,#be123c)", logo: "./assets/logos/bitdefender-mark.svg", tag: "EDR · Zero-Trust", mob: { zh: "安全防护", "zh-tw": "保安防護", en: "Security", ja: "EDR防御" } },
+        "backup-migr": { kind: "sw", bg: "linear-gradient(135deg,#052c1b,#059669)", logo: "./assets/logos/veeam.svg", tag: "Veeam · AvePoint", mob: { zh: "数据灾备", "zh-tw": "數據災備", en: "Backup", ja: "BCP保護" } },
+        "os-db-infra": { kind: "sw", bg: "linear-gradient(135deg,#111827,#7f1d1d)", logo: "./assets/logos/redhat.svg", tag: "WinServer · RHEL", mob: { zh: "系统软件", "zh-tw": "系統軟件", en: "OS & DB", ja: "OS・DB" } },
+        "managed-ops": { kind: "svc", img: "./assets/turnkey-build/brocent-office-day1-dual-monitors.webp", badge: "15m SLA", tag: "142-Country Ops", mob: { zh: "IT托管", "zh-tw": "IT託管", en: "Managed", ja: "IT保守" } },
+        "audit-project": { kind: "svc", img: "./assets/turnkey-build/real-structured-cabling-rack.webp", badge: "Turnkey", tag: "CIS · Fit-Out", mob: { zh: "审计工程", "zh-tw": "審計工程", en: "Fit-Out", ja: "構築監査" } }
       };
 
       function renderCategoryVisualTileHtml(d) {
-        const cv = CATEGORY_TILE_VISUALS[d.id] || { kind: "hw", img: "./assets/oem/thinkpad-1-hero.webp", tag: "" };
+        const cv = CATEGORY_TILE_VISUALS[d.id] || { kind: "hw", img: "./assets/oem/thinkpad-1-hero.webp", tag: "", mob: d.short };
         let wellHtml = "";
         if (cv.kind === "hw") {
           wellHtml = `
-            <div class="w-full h-14 rounded-xl hw-studio-well border border-slate-900/[0.05] dark:border-white/[0.08] p-1.5 flex items-center justify-center overflow-hidden">
+            <div class="w-full h-10 sm:h-14 rounded-lg sm:rounded-xl hw-studio-well border border-slate-900/[0.05] dark:border-white/[0.08] p-1 sm:p-1.5 flex items-center justify-center overflow-hidden">
               <img src="${cv.img}" alt="${esc(loc(d.short))}" class="h-full w-auto object-contain group-hover:scale-110 transition-transform duration-300 hw-cutout-shadow" decoding="async" />
             </div>
           `;
         } else if (cv.kind === "sw") {
           wellHtml = `
-            <div class="w-full h-14 rounded-xl p-2 flex items-center justify-center relative overflow-hidden" style="background:${cv.bg};">
-              <span class="inline-flex items-center justify-center h-8 px-2.5 rounded-lg bg-white/95 shadow-sm">
-                <img src="${cv.logo}" alt="${esc(loc(d.short))}" class="h-[18px] w-auto max-w-[64px] object-contain group-hover:scale-105 transition-transform" decoding="async" />
+            <div class="w-full h-10 sm:h-14 rounded-lg sm:rounded-xl p-1 sm:p-2 flex items-center justify-center relative overflow-hidden" style="background:${cv.bg};">
+              <span class="inline-flex items-center justify-center h-6 sm:h-8 px-1.5 sm:px-2.5 rounded-md sm:rounded-lg bg-white/95 shadow-sm">
+                <img src="${cv.logo}" alt="${esc(loc(d.short))}" class="h-3.5 sm:h-[18px] w-auto max-w-[44px] sm:max-w-[64px] object-contain group-hover:scale-105 transition-transform" decoding="async" />
               </span>
             </div>
           `;
         } else {
           wellHtml = `
-            <div class="w-full h-14 rounded-xl relative overflow-hidden bg-[#071521]">
+            <div class="w-full h-10 sm:h-14 rounded-lg sm:rounded-xl relative overflow-hidden bg-[#071521]">
               <img src="${cv.img}" alt="${esc(loc(d.short))}" class="absolute inset-0 w-full h-full object-cover opacity-65 group-hover:scale-110 transition-transform duration-500" decoding="async" />
               <div class="absolute inset-0 bg-gradient-to-t from-[#06131f]/90 via-[#06131f]/35 to-transparent"></div>
-              <span class="relative z-10 h-full w-full flex items-end justify-center pb-1.5">
-                <span class="px-2 py-0.5 rounded bg-teal-400/25 border border-teal-300/35 text-[9.5px] font-mono font-bold text-teal-100">${cv.badge}</span>
+              <span class="relative z-10 h-full w-full flex items-end justify-center pb-1 sm:pb-1.5">
+                <span class="px-1 sm:px-2 py-0.5 rounded bg-teal-400/25 border border-teal-300/35 text-[8px] sm:text-[9.5px] font-mono font-bold text-teal-100 leading-none">${cv.badge}</span>
               </span>
             </div>
           `;
         }
 
         return `
-          <button type="button" onclick="filterByDeptAndL2('${d.id}', 'all')" class="ads-card ads-card-interactive p-2.5 flex flex-col items-center text-center gap-2 group min-w-0">
+          <button type="button" onclick="filterByDeptAndL2('${d.id}', 'all')" class="ads-card ads-card-interactive p-1.5 sm:p-2.5 flex flex-col items-center text-center gap-1 sm:gap-2 group min-w-0">
             ${wellHtml}
             <div class="w-full min-w-0 space-y-0.5">
-              <div class="text-xs font-bold text-[#0f172a] dark:text-white group-hover:text-[#0071e3] dark:group-hover:text-[#2997ff] leading-tight truncate">${esc(loc(d.short))}</div>
-              <div class="text-[10px] font-mono text-[#64748b] dark:text-[#94a3b8] truncate">${esc(cv.tag)}</div>
+              <div class="sm:hidden text-[10.5px] font-semibold text-[#0f172a] dark:text-white leading-tight truncate">${esc(loc(cv.mob || d.short))}</div>
+              <div class="hidden sm:block text-xs font-bold text-[#0f172a] dark:text-white group-hover:text-[#0071e3] dark:group-hover:text-[#2997ff] leading-tight truncate">${esc(loc(d.short))}</div>
+              <div class="hidden sm:block text-[10px] font-mono text-[#64748b] dark:text-[#94a3b8] truncate">${esc(cv.tag)}</div>
             </div>
           </button>
         `;
@@ -1203,9 +1195,10 @@
       function renderEnterpriseScenarioBandHtml() {
         const copy = {
           zh: {
-            eyebrow: "ENTERPRISE DEPLOYMENT ARCHITECTURES · 跨国企业高频标准化场景组合",
+            eyebrow: "ENTERPRISE ARCHITECTURES · 跨国企业标准场景",
             heading: "不止单品直采，更支持跨国办公室与核心机房一站式配齐交付",
             sub: "硬件本地保修供货 + 正版云授权直发 + 全球 142 国博迅现场工程师上门实施，一套合同统一结算。",
+            swipeHint: "左右滑动查看 3 大场景 →",
             cards: [
               {
                 badge: "场景 01 · 新办公室开荒",
@@ -1230,16 +1223,17 @@
                 title: "零信任云办公 + 终端 EDR + 14 国包月 IT 托管",
                 desc: "Microsoft 365 官方 CSP + Bitdefender 终端防护 + 15 分钟响应多语种远程服务台与驻场支持。",
                 photo: "./assets/turnkey-build/brocent-office-day1-dual-monitors.webp",
-                hwImg: "./assets/oem/macbook-1-hero.webp",
+                hwImg: "./assets/oem/dell-laptop-1-hero.webp",
                 cta: "查看云办公与托管方案",
                 targetId: "managed-it-plan"
               }
             ]
           },
           "zh-tw": {
-            eyebrow: "ENTERPRISE DEPLOYMENT ARCHITECTURES · 跨國企業高頻標準化場景組合",
+            eyebrow: "ENTERPRISE DEPLOYMENT ARCHITECTURES · 跨國企業標準化場景組合",
             heading: "不止單品直採，更支援跨國辦公室與核心機房一站式配齊交付",
             sub: "硬件當地保養供貨 + 正版雲授權直發 + 全球 142 國博迅現場工程師上門實施，一套合約統一結算。",
+            swipeHint: "左右滑動查看 3 大場景 →",
             cards: [
               {
                 badge: "場景 01 · 新辦公室開荒",
@@ -1264,7 +1258,7 @@
                 title: "零信任雲辦公 + 終端 EDR + 14 國包月 IT 託管",
                 desc: "Microsoft 365 官方 CSP + Bitdefender 終端防護 + 15 分鐘響應多語種服務台與駐場支援。",
                 photo: "./assets/turnkey-build/brocent-office-day1-dual-monitors.webp",
-                hwImg: "./assets/oem/macbook-1-hero.webp",
+                hwImg: "./assets/oem/dell-laptop-1-hero.webp",
                 cta: "查看雲辦公與託管方案",
                 targetId: "managed-it-plan"
               }
@@ -1272,8 +1266,9 @@
           },
           en: {
             eyebrow: "TURNKEY ENTERPRISE ARCHITECTURES · HARDWARE + CLOUD + FIELD ENGINEERING",
-            heading: "Complete Office, Server Room & Multi-Country IT Bundles — Delivered Under One Contract",
+            heading: "Complete Office, Server Room & Multi-Country IT Bundles — Under One Contract",
             sub: "Combine local-warranty OEM hardware, 1–4h CSP cloud licenses, and Brocent onsite engineers across 142 countries.",
+            swipeHint: "Swipe 3 architectures →",
             cards: [
               {
                 badge: "BUNDLE 01 · NEW OFFICE FIT-OUT",
@@ -1298,7 +1293,7 @@
                 title: "Microsoft 365 + Endpoint EDR + Managed IT",
                 desc: "Official Microsoft CSP licensing, Bitdefender GravityZone MDR, and 15-min P1 multilingual helpdesk & onsite SLA.",
                 photo: "./assets/turnkey-build/brocent-office-day1-dual-monitors.webp",
-                hwImg: "./assets/oem/macbook-1-hero.webp",
+                hwImg: "./assets/oem/dell-laptop-1-hero.webp",
                 cta: "Explore Managed IT Plans",
                 targetId: "managed-it-plan"
               }
@@ -1308,6 +1303,7 @@
             eyebrow: "TURNKEY ENTERPRISE ARCHITECTURES · 法人向け標準インフラパッケージ",
             heading: "単品調達から新オフィス構築・サーバー室設計までワンストップ提供",
             sub: "現地メーカー保証付きハードウェア、公式CSPクラウド、世界142カ国の現地エンジニア構築を一括契約で提供します。",
+            swipeHint: "左右スワイプで3プランを見る →",
             cards: [
               {
                 badge: "プラン 01 · 新オフィスIT一括構築",
@@ -1332,7 +1328,7 @@
                 title: "Microsoft 365 + EDR防御 + 月額マネージドIT",
                 desc: "公式CSPライセンス、Bitdefender EDR、P1障害15分応答の多言語ヘルプデスク＆現地駆けつけ保守。",
                 photo: "./assets/turnkey-build/brocent-office-day1-dual-monitors.webp",
-                hwImg: "./assets/oem/macbook-1-hero.webp",
+                hwImg: "./assets/oem/dell-laptop-1-hero.webp",
                 cta: "マネージドIT詳細を見る",
                 targetId: "managed-it-plan"
               }
@@ -1341,36 +1337,39 @@
         }[state.lang] || {};
 
         return `
-          <section class="rounded-[28px] overflow-hidden border border-white/10 shadow-xl text-white p-6 sm:p-8 lg:p-10 relative" style="background:linear-gradient(135deg, #070d19 0%, #0d1d35 55%, #092635 100%);">
+          <section class="rounded-[20px] sm:rounded-[28px] overflow-hidden border border-white/10 shadow-xl text-white p-4 sm:p-8 lg:p-10 relative" style="background:linear-gradient(135deg, #070d19 0%, #0d1d35 55%, #092635 100%);">
             <div class="absolute inset-0 opacity-[0.06] pointer-events-none" style="background-image:linear-gradient(to right,#ffffff 1px,transparent 1px),linear-gradient(to bottom,#ffffff 1px,transparent 1px);background-size:36px 36px;"></div>
-            <div class="relative z-10 space-y-6">
-              <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
-                <div class="space-y-1.5 max-w-3xl">
-                  <div class="font-mono text-[11px] font-bold tracking-widest text-sky-400 uppercase">${copy.eyebrow}</div>
-                  <h2 class="text-xl sm:text-[28px] font-extrabold tracking-tight text-white leading-snug">${copy.heading}</h2>
-                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${copy.sub}</p>
+            <div class="relative z-10 space-y-4 sm:space-y-6">
+              <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-2.5 sm:gap-3">
+                <div class="space-y-1 sm:space-y-1.5 max-w-3xl">
+                  <div class="font-mono text-[10px] sm:text-[11px] font-bold tracking-wider sm:tracking-widest text-sky-400 uppercase truncate">${copy.eyebrow}</div>
+                  <h2 class="text-lg sm:text-[28px] font-extrabold tracking-tight text-white leading-snug">${copy.heading}</h2>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2 sm:line-clamp-none">${copy.sub}</p>
                 </div>
-                <button type="button" onclick="openBomModal(true)" class="self-start lg:self-auto h-10 px-5 rounded-full bg-white text-[#0f172a] hover:bg-sky-400 hover:text-[#0f172a] text-xs font-bold shrink-0 transition">${ui().bomLbl} →</button>
+                <div class="flex items-center justify-between lg:justify-end gap-2">
+                  <span class="lg:hidden text-[11px] text-sky-300 font-medium">${copy.swipeHint || ""}</span>
+                  <button type="button" onclick="openBomModal(true)" class="hidden sm:inline-flex h-10 px-5 rounded-full bg-white text-[#0f172a] hover:bg-sky-400 hover:text-[#0f172a] text-xs font-bold shrink-0 items-center transition">${ui().bomLbl} →</button>
+                </div>
               </div>
 
-              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+              <div class="flex lg:grid lg:grid-cols-3 gap-3.5 sm:gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-1 px-1 pb-1">
                 ${(copy.cards || []).map(c => `
-                  <a href="${getIndependentPdpHref(c.targetId)}" onclick="recordCardClick('${c.targetId}')" class="group rounded-2xl border border-white/12 bg-white/[0.05] hover:bg-white/[0.09] hover:border-sky-400/50 overflow-hidden flex flex-col justify-between transition-all">
+                  <a href="${getIndependentPdpHref(c.targetId)}" onclick="recordCardClick('${c.targetId}')" class="w-[82vw] max-w-[300px] shrink-0 snap-center lg:w-auto lg:max-w-none lg:shrink group rounded-2xl border border-white/12 bg-white/[0.05] hover:bg-white/[0.09] hover:border-sky-400/50 overflow-hidden flex flex-col justify-between transition-all">
                     <div>
-                      <div class="relative h-36 w-full overflow-hidden bg-[#060c17]">
+                      <div class="relative h-28 sm:h-36 w-full overflow-hidden bg-[#060c17]">
                         <img src="${c.photo}" alt="${esc(c.title)}" class="w-full h-full object-cover opacity-55 group-hover:scale-105 transition-transform duration-700" decoding="async" />
                         <div class="absolute inset-0 bg-gradient-to-r from-[#070f1d]/90 via-[#070f1d]/55 to-transparent"></div>
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-sky-500/25 border border-sky-300/30 backdrop-blur-sm font-mono text-[10px] font-bold text-sky-200">${esc(c.badge)}</span>
-                        <div class="absolute right-3 bottom-2 w-24 h-20 rounded-xl bg-white/95 p-1.5 shadow-lg flex items-center justify-center">
-                          <img src="${c.hwImg}" alt="" class="w-full h-full object-contain group-hover:scale-105 transition-transform" decoding="async" />
+                        <span class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md bg-sky-500/25 border border-sky-300/30 backdrop-blur-sm font-mono text-[9.5px] sm:text-[10px] font-bold text-sky-200">${esc(c.badge)}</span>
+                        <div class="absolute right-2.5 bottom-2 sm:right-3 sm:bottom-2 w-20 h-16 sm:w-24 sm:h-20 rounded-xl hw-studio-well p-1.5 shadow-lg flex items-center justify-center">
+                          <img src="${c.hwImg}" alt="" class="w-full h-full object-contain hw-cutout-shadow group-hover:scale-105 transition-transform" decoding="async" />
                         </div>
                       </div>
-                      <div class="p-5 pb-3 space-y-2">
-                        <h3 class="text-base font-bold text-white group-hover:text-sky-300 leading-snug transition-colors">${esc(c.title)}</h3>
-                        <p class="text-xs text-slate-300 leading-relaxed">${esc(c.desc)}</p>
+                      <div class="p-3.5 sm:p-5 pb-2 sm:pb-3 space-y-1.5 sm:space-y-2">
+                        <h3 class="text-sm sm:text-base font-bold text-white group-hover:text-sky-300 leading-snug transition-colors line-clamp-2">${esc(c.title)}</h3>
+                        <p class="text-[11.5px] sm:text-xs text-slate-300 leading-relaxed line-clamp-2 sm:line-clamp-3">${esc(c.desc)}</p>
                       </div>
                     </div>
-                    <div class="px-5 pb-5 pt-2 flex items-center justify-between text-xs font-semibold text-sky-300 group-hover:text-sky-200">
+                    <div class="px-3.5 sm:px-5 pb-3.5 sm:pb-5 pt-1.5 sm:pt-2 flex items-center justify-between text-xs font-semibold text-sky-300 group-hover:text-sky-200">
                       <span>${esc(c.cta)}</span>
                       <span class="group-hover:translate-x-1 transition-transform">→</span>
                     </div>
@@ -1405,11 +1404,20 @@
           "ubiquiti-unifi-network",
           "prepaid-token-card"
         ];
+        const featuredSet = new Set(featuredIds);
         const deals = featuredIds
           .map(fid => activeCatalog.find(p => p.id === fid))
           .filter(Boolean);
 
-        /* 3 Hero Hardware Pedestal Quick-Cards inside the Dark Flagship Stage */
+        /* Prioritize non-duplicate products in category shelves so mobile & desktop users discover fresh items */
+        const pickCategoryShelf = (cats) => {
+          const pool = activeCatalog.filter(p => cats.includes(p.cat));
+          const fresh = pool.filter(p => !featuredSet.has(p.id));
+          const rest = pool.filter(p => featuredSet.has(p.id));
+          return [...fresh, ...rest].slice(0, 8);
+        };
+
+        /* 3 Hero Hardware Pedestal Quick-Cards inside the Desktop Flagship Stage */
         const heroPedestalProducts = [
           "lenovo-thinkpad-enterprise",
           "fortinet-fortigate",
@@ -1418,123 +1426,143 @@
 
         const heroCopy = {
           zh: {
-            eyebrow: "BROCENT ENTERPRISE STORE · 全球企业 IT 直采商城",
+            eyebrow: "BROCENT ENTERPRISE STORE · 全球企业 IT 直采",
             lead: "企业级硬件、正版云授权与全球现场工程师，一站直采。",
             sub: "覆盖 142 个国家与地区本地化交付，支持 11 国博迅直属法人本币含税开票或香港、新加坡、欧盟 0% 跨境结算。",
             ctaAll: "浏览全部商品",
             ctaBom: "批量型号配单",
-            ctaCheckout: "订单结算与正式报价",
+            ctaCheckout: "订单结算与报价",
             metrics: [
-              ["142 国", "原厂保修硬件与工程师上门"],
-              ["1–4 小时", "正版云端订阅直发企业租户"],
-              ["11 家主体", "本币专票 / GST 或跨境结算"]
+              ["142 国", "原厂保修硬件与工程师上门", "本地保修与上门"],
+              ["1–4 小时", "正版云端订阅直发企业租户", "云授权直发租户"],
+              ["11 家主体", "本币专票 / GST 或跨境结算", "本币税票或跨境"]
             ],
-            cardCloudBadge: "OFFICIAL CSP & CYBERSECURITY",
+            cardCloudBadge: "OFFICIAL CSP",
             cardCloudTitle: "Microsoft 365 · Bitdefender · Google 云授权直发",
+            cardCloudMobTitle: "正版云与安全直发",
             cardCloudSub: "官方商业渠道阶梯价，保留企业完整管理员权限，支持随时按比例增购席位。",
             cardCloudCta: "进入云软件与安全专区 →",
-            cardEngBadge: "142-COUNTRY FIELD ENGINEERING",
+            cardCloudMobCta: "云软件专区 →",
+            cardEngBadge: "142-COUNTRY OPS",
             cardEngTitle: "全球现场工程师、包月运维与新办公室弱电建设",
+            cardEngMobTitle: "142 国运维与弱电",
             cardEngSub: "P1 故障 15 分钟响应，20h 通用预付工时令牌支持跨国分支机构共享核销。",
             cardEngCta: "查看运维与工程服务 →",
+            cardEngMobCta: "工程与运维 →",
             catSectionTitle: "按品类快速选购",
             filterLabel: "供应状态快筛：",
+            brandSwipeHint: "左右滑动浏览 24 大品牌 →",
             shelves: [
               { id: "featured", lead: "企业旗舰热销精选", sub: "硬件现货、核心云订阅与跨国运维高频主力型号", items: deals, cat: "all" },
-              { id: "devices", lead: "商用电脑与智能会议室", sub: "ThinkPad、商用 MacBook Pro、Dell 工作站与 4K 视频会议终端", items: activeCatalog.filter(p => ["pc-office", "peripherals-av"].includes(p.cat)).slice(0, 8), cat: "pc-office" },
-              { id: "infra", lead: "服务器、防火墙与企业组网存储", sub: "PowerEdge 机架服务器、FortiGate 下一代防火墙、UniFi Wi-Fi 7 与群晖 NAS", items: activeCatalog.filter(p => ["server-power", "network-nas"].includes(p.cat)).slice(0, 8), cat: "network-nas", afterScenarioBand: true },
-              { id: "cloud", lead: "正版云软件与信息安全订阅", sub: "Microsoft 365、Bitdefender EDR、CrowdStrike、Cisco Duo 与企业云灾备", items: activeCatalog.filter(p => ["cloud-suite", "cyber-sec", "backup-migr", "os-db-infra"].includes(p.cat)).slice(0, 8), cat: "cloud-suite" },
-              { id: "services", lead: "全球 IT 托管运维与安全工程服务", sub: "包月 IT 托管、142 国工程师工时令牌、M365 CIS 安全审计与办公室弱电交付", items: activeCatalog.filter(p => ["managed-ops", "audit-project"].includes(p.cat)).slice(0, 8), cat: "managed-ops" }
+              { id: "devices", lead: "商用电脑与智能会议室", sub: "Dell 商用本、4K 视频会议终端、商用台式机与扩展坞", items: pickCategoryShelf(["pc-office", "peripherals-av"]), cat: "pc-office" },
+              { id: "infra", lead: "服务器、防火墙与企业组网存储", sub: "Cisco 交换机、群晖企业 NAS、APC 在线式 UPS 与服务器内存配件", items: pickCategoryShelf(["server-power", "network-nas"]), cat: "network-nas", afterScenarioBand: true },
+              { id: "cloud", lead: "正版云软件与信息安全订阅", sub: "Cisco Duo、CrowdStrike、Google Workspace、AvePoint 与 Veeam 灾备", items: pickCategoryShelf(["cloud-suite", "cyber-sec", "backup-migr", "os-db-infra"]), cat: "cloud-suite" },
+              { id: "services", lead: "全球 IT 托管运维与安全工程服务", sub: "M365 CIS 安全审计、包月 IT 托管、新办公室弱电交付与机房搬迁销毁", items: pickCategoryShelf(["managed-ops", "audit-project"]), cat: "managed-ops" }
             ]
           },
           "zh-tw": {
-            eyebrow: "BROCENT ENTERPRISE STORE · 全球企業 IT 直採商城",
+            eyebrow: "BROCENT ENTERPRISE STORE · 全球企業 IT 直採",
             lead: "企業級硬件、正版雲授權與全球現場工程師，一站直採。",
             sub: "覆蓋 142 個國家與地區本地化交付，支援 11 國博迅直屬法人本幣含稅開票或香港、新加坡、歐盟 0% 跨境結算。",
             ctaAll: "瀏覽全部商品",
             ctaBom: "批量型號配單",
-            ctaCheckout: "訂單結算與正式報價",
+            ctaCheckout: "訂單結算與報價",
             metrics: [
-              ["142 國", "原廠保養硬件與工程師上門"],
-              ["1–4 小時", "正版雲端訂閱直發企業租戶"],
-              ["11 家主體", "當地稅票 / 統編或跨境結算"]
+              ["142 國", "原廠保養硬件與工程師上門", "當地保養與上門"],
+              ["1–4 小時", "正版雲端訂閱直發企業租戶", "雲授權直發租戶"],
+              ["11 家主體", "當地稅票 / 統編或跨境結算", "當地稅票或跨境"]
             ],
-            cardCloudBadge: "OFFICIAL CSP & CYBERSECURITY",
+            cardCloudBadge: "OFFICIAL CSP",
             cardCloudTitle: "Microsoft 365 · Bitdefender · Google 雲授權直發",
+            cardCloudMobTitle: "正版雲與保安直發",
             cardCloudSub: "官方商業授權階梯價，保留企業完整管理員權限，支援隨時按比例增購席位。",
             cardCloudCta: "進入雲軟件與保安專區 →",
-            cardEngBadge: "142-COUNTRY FIELD ENGINEERING",
+            cardCloudMobCta: "雲軟件專區 →",
+            cardEngBadge: "142-COUNTRY OPS",
             cardEngTitle: "全球現場工程師、包月運維與新辦公室弱電建設",
+            cardEngMobTitle: "142 國運維與弱電",
             cardEngSub: "P1 事故 15 分鐘響應，20h 通用預付工時令牌支援跨國分支機構共享核銷。",
             cardEngCta: "查看運維與工程服務 →",
+            cardEngMobCta: "工程與運維 →",
             catSectionTitle: "按品類快速選購",
             filterLabel: "供應狀態快篩：",
+            brandSwipeHint: "左右滑動瀏覽 24 大品牌 →",
             shelves: [
               { id: "featured", lead: "企業旗艦熱銷精選", sub: "硬件現貨、核心雲訂閱與跨國運維高頻主力型號", items: deals, cat: "all" },
-              { id: "devices", lead: "商用電腦與智能會議室", sub: "ThinkPad、商用 MacBook Pro、Dell 工作站與 4K 視訊會議終端", items: activeCatalog.filter(p => ["pc-office", "peripherals-av"].includes(p.cat)).slice(0, 8), cat: "pc-office" },
-              { id: "infra", lead: "伺服器、防火牆與企業組網儲存", sub: "PowerEdge 機架伺服器、FortiGate 防火牆、UniFi Wi-Fi 7 與 Synology NAS", items: activeCatalog.filter(p => ["server-power", "network-nas"].includes(p.cat)).slice(0, 8), cat: "network-nas", afterScenarioBand: true },
-              { id: "cloud", lead: "正版雲軟件與資訊保安訂閱", sub: "Microsoft 365、Bitdefender EDR、CrowdStrike、Cisco Duo 與企業雲災備", items: activeCatalog.filter(p => ["cloud-suite", "cyber-sec", "backup-migr", "os-db-infra"].includes(p.cat)).slice(0, 8), cat: "cloud-suite" },
-              { id: "services", lead: "全球 IT 託管運維與保安工程服務", sub: "包月 IT 託管、142 國工程師工時令牌、M365 CIS 審計與辦公室弱電交付", items: activeCatalog.filter(p => ["managed-ops", "audit-project"].includes(p.cat)).slice(0, 8), cat: "managed-ops" }
+              { id: "devices", lead: "商用電腦與智能會議室", sub: "Dell 商用本、4K 視訊會議終端、商用桌機與擴充座", items: pickCategoryShelf(["pc-office", "peripherals-av"]), cat: "pc-office" },
+              { id: "infra", lead: "伺服器、防火牆與企業組網儲存", sub: "Cisco 交換機、Synology NAS、APC 在線式 UPS 與伺服器配件", items: pickCategoryShelf(["server-power", "network-nas"]), cat: "network-nas", afterScenarioBand: true },
+              { id: "cloud", lead: "正版雲軟件與資訊保安訂閱", sub: "Cisco Duo、CrowdStrike、Google Workspace、AvePoint 與 Veeam 災備", items: pickCategoryShelf(["cloud-suite", "cyber-sec", "backup-migr", "os-db-infra"]), cat: "cloud-suite" },
+              { id: "services", lead: "全球 IT 託管運維與保安工程服務", sub: "M365 CIS 審計、包月 IT 託管、辦公室弱電交付與機房搬遷銷毀", items: pickCategoryShelf(["managed-ops", "audit-project"]), cat: "managed-ops" }
             ]
           },
           en: {
-            eyebrow: "BROCENT ENTERPRISE STORE · GLOBAL IT PROCUREMENT",
+            eyebrow: "BROCENT ENTERPRISE STORE · GLOBAL IT",
             lead: "Enterprise Hardware, Official Cloud Licenses & Global Field Engineers.",
             sub: "Local fulfillment across 142 countries with domestic tax invoicing via 11 direct Brocent legal entities or 0% HK / SG / EU cross-border billing.",
             ctaAll: "Browse All Products",
             ctaBom: "Bulk Part-Number Order",
-            ctaCheckout: "Instant Quote & Checkout",
+            ctaCheckout: "Quote & Checkout",
             metrics: [
-              ["142 Countries", "Local OEM warranty & onsite dispatch"],
-              ["1–4 Hours", "Direct-to-tenant cloud provisioning"],
-              ["11 Entities", "Local tax invoice or 0% cross-border"]
+              ["142 Countries", "Local OEM warranty & onsite dispatch", "Local OEM & onsite"],
+              ["1–4 Hours", "Direct-to-tenant cloud provisioning", "Direct CSP licenses"],
+              ["11 Entities", "Local tax invoice or 0% cross-border", "Local or 0% billing"]
             ],
-            cardCloudBadge: "OFFICIAL CSP & CYBERSECURITY",
+            cardCloudBadge: "OFFICIAL CSP",
             cardCloudTitle: "Microsoft 365, Bitdefender & Google Cloud Direct",
+            cardCloudMobTitle: "Cloud & EDR Licenses",
             cardCloudSub: "Transparent volume-tiered commercial licensing provisioned directly to your corporate tenant.",
             cardCloudCta: "Shop Cloud & Security →",
-            cardEngBadge: "142-COUNTRY FIELD ENGINEERING",
+            cardCloudMobCta: "Shop Cloud →",
+            cardEngBadge: "142-COUNTRY OPS",
             cardEngTitle: "Managed IT, Prepaid Engineer Hours & Office Fit-Outs",
+            cardEngMobTitle: "Managed IT & Fit-Out",
             cardEngSub: "15-minute P1 response SLA, multi-country shared engineer token pools, and structured Cat6A cabling.",
             cardEngCta: "Explore Engineering & Ops →",
+            cardEngMobCta: "Explore Ops →",
             catSectionTitle: "Shop by Department",
             filterLabel: "Availability:",
+            brandSwipeHint: "Swipe →",
             shelves: [
               { id: "featured", lead: "Flagship Enterprise Selections", sub: "Best-selling commercial hardware, CSP licenses, and global support packs", items: deals, cat: "all" },
-              { id: "devices", lead: "Client Devices & Conference Rooms", sub: "ThinkPad, Space Black MacBook Pro ABM, Dell workstations, and 4K Rooms AV", items: activeCatalog.filter(p => ["pc-office", "peripherals-av"].includes(p.cat)).slice(0, 8), cat: "pc-office" },
-              { id: "infra", lead: "Servers, Firewalls, Networking & NAS", sub: "Dell PowerEdge rack servers, FortiGate NGFW, UniFi Wi-Fi 7, and Synology NAS", items: activeCatalog.filter(p => ["server-power", "network-nas"].includes(p.cat)).slice(0, 8), cat: "network-nas", afterScenarioBand: true },
-              { id: "cloud", lead: "Cloud Suites & Cybersecurity Licensing", sub: "Microsoft 365, Bitdefender EDR, CrowdStrike Falcon, Cisco Duo, and Veeam DR", items: activeCatalog.filter(p => ["cloud-suite", "cyber-sec", "backup-migr", "os-db-infra"].includes(p.cat)).slice(0, 8), cat: "cloud-suite" },
-              { id: "services", lead: "Managed IT, Security Audits & Turnkey Build", sub: "Monthly managed IT, 142-country engineer tokens, CIS audits, and office cabling", items: activeCatalog.filter(p => ["managed-ops", "audit-project"].includes(p.cat)).slice(0, 8), cat: "managed-ops" }
+              { id: "devices", lead: "Client Devices & Conference Rooms", sub: "Dell commercial notebooks, 4K Rooms AV, desktops, and Thunderbolt docks", items: pickCategoryShelf(["pc-office", "peripherals-av"]), cat: "pc-office" },
+              { id: "infra", lead: "Servers, Firewalls, Networking & NAS", sub: "Cisco Catalyst switches, Synology NAS, APC Online UPS, and ECC server upgrades", items: pickCategoryShelf(["server-power", "network-nas"]), cat: "network-nas", afterScenarioBand: true },
+              { id: "cloud", lead: "Cloud Suites & Cybersecurity Licensing", sub: "Cisco Duo, CrowdStrike Falcon, Google Workspace, AvePoint, and Veeam DR", items: pickCategoryShelf(["cloud-suite", "cyber-sec", "backup-migr", "os-db-infra"]), cat: "cloud-suite" },
+              { id: "services", lead: "Managed IT, Security Audits & Turnkey Build", sub: "M365 CIS audits, monthly managed IT, structured cabling, and NIST ITAD", items: pickCategoryShelf(["managed-ops", "audit-project"]), cat: "managed-ops" }
             ]
           },
           ja: {
-            eyebrow: "BROCENT ENTERPRISE STORE · グローバル法人ITストア",
+            eyebrow: "BROCENT ENTERPRISE STORE · 法人ITストア",
             lead: "法人向けIT機器、正規クラウド、世界142カ国の現地保守を一括調達。",
             sub: "博迅日本株式会社（適格請求書対応）を含む世界11拠点の直営法人による現地通貨決済、または香港・SG・EUクロスボーダー決済に対応。",
             ctaAll: "全商品を見る",
             ctaBom: "型番で一括注文",
             ctaCheckout: "正式見積・決済へ",
             metrics: [
-              ["142カ国・地域", "現地メーカー保証機器＆オンサイト派遣"],
-              ["1〜4時間", "公式CSPクラウドライセンス即時発行"],
-              ["世界11法人", "適格請求書またはクロスボーダー決済"]
+              ["142カ国", "現地メーカー保証機器＆オンサイト派遣", "現地保証＆派遣"],
+              ["1〜4時間", "公式CSPクラウドライセンス即時発行", "公式CSP即時発行"],
+              ["世界11法人", "適格請求書またはクロスボーダー決済", "現地請求・免税対応"]
             ],
-            cardCloudBadge: "OFFICIAL CSP & CYBERSECURITY",
+            cardCloudBadge: "OFFICIAL CSP",
             cardCloudTitle: "Microsoft 365・Bitdefender・Google 公式ライセンス",
+            cardCloudMobTitle: "公式クラウド＆EDR",
             cardCloudSub: "数量階層割引と管理者権限を完全保持した法人テナントへの直接発行に対応。",
             cardCloudCta: "クラウド＆セキュリティを見る →",
-            cardEngBadge: "142-COUNTRY FIELD ENGINEERING",
+            cardCloudMobCta: "クラウド一覧 →",
+            cardEngBadge: "142-COUNTRY OPS",
             cardEngTitle: "月額マネージドIT・技術時間パック・新オフィス構築",
+            cardEngMobTitle: "142カ国保守・構築",
             cardEngSub: "P1重大障害15分応答、海外拠点で共通利用できるプリペイド時間パックを提供。",
             cardEngCta: "保守・構築サービスを見る →",
+            cardEngMobCta: "保守・構築 →",
             catSectionTitle: "カテゴリーから探す",
             filterLabel: "販売ステータス：",
+            brandSwipeHint: "左右スワイプで24ブランド →",
             shelves: [
               { id: "featured", lead: "法人フラッグシップ定番モデル", sub: "グローバル拠点の標準ハードウェア、CSPライセンス、保守パック", items: deals, cat: "all" },
-              { id: "devices", lead: "法人PC・Web会議システム", sub: "ThinkPad、法人向けMacBook Pro、ワークステーション、4K会議室AV", items: activeCatalog.filter(p => ["pc-office", "peripherals-av"].includes(p.cat)).slice(0, 8), cat: "pc-office" },
-              { id: "infra", lead: "サーバー・次世代FW・ネットワーク・NAS", sub: "PowerEdgeサーバー、FortiGate、UniFi Wi-Fi 7、Synology法人NAS", items: activeCatalog.filter(p => ["server-power", "network-nas"].includes(p.cat)).slice(0, 8), cat: "network-nas", afterScenarioBand: true },
-              { id: "cloud", lead: "クラウドスイート＆セキュリティライセンス", sub: "Microsoft 365、Bitdefender EDR、CrowdStrike、Cisco Duo、Veeam", items: activeCatalog.filter(p => ["cloud-suite", "cyber-sec", "backup-migr", "os-db-infra"].includes(p.cat)).slice(0, 8), cat: "cloud-suite" },
-              { id: "services", lead: "マネージドIT保守・セキュリティ監査・オフィス構築", sub: "月額IT保守、142カ国技術時間パック、M365監査、オフィス弱電工事", items: activeCatalog.filter(p => ["managed-ops", "audit-project"].includes(p.cat)).slice(0, 8), cat: "managed-ops" }
+              { id: "devices", lead: "法人PC・Web会議システム", sub: "Dell法人ノート、4K会議室AV、小型デスクトップ、ドック", items: pickCategoryShelf(["pc-office", "peripherals-av"]), cat: "pc-office" },
+              { id: "infra", lead: "サーバー・次世代FW・ネットワーク・NAS", sub: "Ciscoスイッチ、Synology法人NAS、APC UPS、ECC増設メモリ", items: pickCategoryShelf(["server-power", "network-nas"]), cat: "network-nas", afterScenarioBand: true },
+              { id: "cloud", lead: "クラウドスイート＆セキュリティライセンス", sub: "Cisco Duo、CrowdStrike、Google Workspace、AvePoint、Veeam", items: pickCategoryShelf(["cloud-suite", "cyber-sec", "backup-migr", "os-db-infra"]), cat: "cloud-suite" },
+              { id: "services", lead: "マネージドIT保守・セキュリティ監査・オフィス構築", sub: "M365 CIS監査、月額IT保守、新オフィス弱電工事、NISTデータ消去", items: pickCategoryShelf(["managed-ops", "audit-project"]), cat: "managed-ops" }
             ]
           }
         }[state.lang] || {};
@@ -1551,60 +1579,61 @@
           : "";
 
         return `
-          <div class="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 space-y-8 sm:space-y-11 fade-in">
+          <div class="max-w-[1480px] mx-auto px-3 sm:px-6 lg:px-8 pt-3.5 sm:pt-7 space-y-5 sm:space-y-11 fade-in">
 
-            <!-- 1. FLAGSHIP BENTO HERO SHOWCASE (HIGH-CONTRAST DARK STAGE + DUAL SPOTLIGHTS) -->
-            <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
+            <!-- 1. FLAGSHIP BENTO HERO SHOWCASE (COMPACT MOBILE + 8/4 WIDE-SCREEN DESKTOP) -->
+            <section class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-5 items-stretch">
               <!-- Main 8-Col Obsidian-Navy Flagship Stage -->
-              <div class="lg:col-span-8 rounded-[26px] p-6 sm:p-8 lg:p-9 text-white relative overflow-hidden border border-white/10 shadow-xl flex flex-col justify-between gap-6" style="background:linear-gradient(135deg, #070d19 0%, #0d1e3a 55%, #0a2c4a 100%);">
+              <div class="lg:col-span-8 rounded-[20px] sm:rounded-[26px] p-4 sm:p-8 lg:p-9 text-white relative overflow-hidden border border-white/10 shadow-xl flex flex-col justify-between gap-4 sm:gap-6" style="background:linear-gradient(135deg, #070d19 0%, #0d1e3a 55%, #0a2c4a 100%);">
                 <div class="absolute inset-0 opacity-[0.06] pointer-events-none" style="background-image:linear-gradient(to right,#ffffff 1px,transparent 1px),linear-gradient(to bottom,#ffffff 1px,transparent 1px);background-size:32px 32px;"></div>
                 <div class="absolute -top-24 -right-20 w-96 h-96 rounded-full blur-3xl pointer-events-none" style="background:radial-gradient(circle, rgba(14,165,233,0.28) 0%, transparent 70%);"></div>
 
-                <div class="relative z-10 space-y-4">
+                <div class="relative z-10 space-y-2.5 sm:space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="font-mono text-[11px] font-bold tracking-wider text-sky-400 uppercase">${heroCopy.eyebrow}</span>
-                    <button type="button" onclick="openCountryModal(true)" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/18 border border-white/15 text-[11px] font-medium text-sky-100 inline-flex items-center gap-1.5 transition">
+                    <span class="font-mono text-[10px] sm:text-[11px] font-bold tracking-wider text-sky-400 uppercase truncate">${heroCopy.eyebrow}</span>
+                    <button type="button" onclick="openCountryModal(true)" class="hidden sm:inline-flex px-3 py-1 rounded-full bg-white/10 hover:bg-white/18 border border-white/15 text-[11px] font-medium text-sky-100 items-center gap-1.5 transition">
                       <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                       <span>${esc(deliverChipTxt)}</span>
                     </button>
                   </div>
 
-                  <h1 class="text-2xl sm:text-[36px] xl:text-[40px] font-extrabold leading-[1.15] tracking-[-0.025em] text-white max-w-3xl">
+                  <h1 class="text-[20px] sm:text-[36px] xl:text-[40px] font-extrabold leading-[1.2] sm:leading-[1.15] tracking-[-0.025em] text-white max-w-3xl">
                     ${heroCopy.lead}
                   </h1>
-                  <p class="text-xs sm:text-[14.5px] text-slate-300 leading-relaxed max-w-2xl">
+                  <p class="text-xs sm:text-[14.5px] text-slate-300 leading-relaxed max-w-2xl line-clamp-2 sm:line-clamp-none">
                     ${heroCopy.sub}
                   </p>
 
-                  <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                    <button type="button" onclick="filterByDeptAndL2('all', 'all')" class="h-10 px-5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-semibold text-xs sm:text-[13px] shadow-md transition">${heroCopy.ctaAll}</button>
-                    <button type="button" onclick="openBomModal(true)" class="h-10 px-4 rounded-full bg-white/10 hover:bg-white/18 border border-white/20 text-xs sm:text-[13px] font-semibold text-white transition">${heroCopy.ctaBom}</button>
-                    <a href="./pricing-checkout.html?country=${encodeURIComponent(cty.id)}" onclick="persistSharedStore()" class="h-10 px-4 rounded-full bg-emerald-400/15 hover:bg-emerald-400/25 border border-emerald-300/30 text-xs sm:text-[13px] font-semibold text-emerald-200 inline-flex items-center gap-1 transition">
+                  <div class="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-0.5 sm:pt-1">
+                    <button type="button" onclick="filterByDeptAndL2('all', 'all')" class="h-9 sm:h-10 px-4 sm:px-5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-semibold text-xs sm:text-[13px] shadow-md transition">${heroCopy.ctaAll}</button>
+                    <button type="button" onclick="openBomModal(true)" class="hidden sm:inline-flex h-10 px-4 rounded-full bg-white/10 hover:bg-white/18 border border-white/20 text-xs sm:text-[13px] font-semibold text-white items-center transition">${heroCopy.ctaBom}</button>
+                    <a href="./pricing-checkout.html?country=${encodeURIComponent(cty.id)}" onclick="persistSharedStore()" class="h-9 sm:h-10 px-3.5 sm:px-4 rounded-full bg-emerald-400/15 hover:bg-emerald-400/25 border border-emerald-300/30 text-xs sm:text-[13px] font-semibold text-emerald-200 inline-flex items-center gap-1 transition">
                       <span>${heroCopy.ctaCheckout}</span><span>›</span>
                     </a>
                   </div>
                 </div>
 
-                <!-- Live Metrics + 3 Interactive Flagship Hardware Pedestals -->
-                <div class="relative z-10 space-y-4 pt-2 border-t border-white/10">
-                  <div class="grid grid-cols-3 gap-3">
+                <!-- Live Metrics + Desktop 3 Interactive Flagship Hardware Pedestals -->
+                <div class="relative z-10 space-y-4 pt-2.5 sm:pt-3 border-t border-white/10">
+                  <div class="grid grid-cols-3 gap-2 sm:gap-3">
                     ${(heroCopy.metrics || []).map(m => `
-                      <div>
-                        <div class="text-sm sm:text-lg font-extrabold text-white tracking-tight">${m[0]}</div>
-                        <div class="text-[11px] text-slate-300 leading-snug line-clamp-1">${m[1]}</div>
+                      <div class="min-w-0">
+                        <div class="text-[13px] sm:text-lg font-extrabold text-white tracking-tight truncate">${m[0]}</div>
+                        <div class="sm:hidden text-[10px] text-slate-300 leading-tight">${m[2] || m[1]}</div>
+                        <div class="hidden sm:block text-[11px] text-slate-300 leading-snug line-clamp-1">${m[1]}</div>
                       </div>
                     `).join("")}
                   </div>
 
-                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div class="hidden sm:grid sm:grid-cols-3 gap-2.5">
                     ${heroPedestalProducts.map(hp => {
                       const hsp = getCardStartingPrice(hp);
                       const hg = V8 ? V8.getGalleryDefinition(hp, state.lang) : null;
                       const hImg = hg && hg.slides[0] ? hg.slides[0].src : "";
                       return `
                         <a href="${getIndependentPdpHref(hp.id)}" onclick="recordCardClick('${hp.id}')" class="group rounded-2xl bg-white/[0.07] hover:bg-white/[0.13] border border-white/12 hover:border-sky-400/50 p-2.5 flex items-center gap-3 transition-all">
-                          <div class="w-14 h-12 rounded-xl bg-white/95 p-1 shrink-0 flex items-center justify-center shadow-sm">
-                            <img src="${hImg}" alt="${esc(hp.brand)}" class="w-full h-full object-contain group-hover:scale-105 transition-transform" decoding="async" />
+                          <div class="w-14 h-12 rounded-xl hw-studio-well p-1 shrink-0 flex items-center justify-center shadow-sm">
+                            <img src="${hImg}" alt="${esc(hp.brand)}" class="w-full h-full object-contain hw-cutout-shadow group-hover:scale-105 transition-transform" decoding="async" />
                           </div>
                           <div class="min-w-0 flex-1">
                             <div class="text-[10px] font-mono font-bold uppercase text-sky-300 truncate">${esc(hp.brand)}</div>
@@ -1618,78 +1647,89 @@
                 </div>
               </div>
 
-              <!-- Right 4-Col Dual Spotlight Stack -->
-              <div class="lg:col-span-4 flex flex-col gap-4 sm:gap-5">
-                <!-- Top Spotlight: Cloud & Cybersecurity CSP Direct -->
-                <button type="button" onclick="filterByDeptAndL2('cloud-suite', 'all')" class="flex-1 rounded-[24px] p-6 text-left text-white relative overflow-hidden border border-white/12 shadow-lg group flex flex-col justify-between gap-4 transition-transform hover:-translate-y-1" style="background:linear-gradient(135deg, #0b224c 0%, #16438c 58%, #0284c7 135%);">
-                  <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full blur-2xl bg-sky-400/25 pointer-events-none"></div>
-                  <div class="relative z-10 flex items-center justify-between gap-2 flex-wrap">
-                    <div class="flex items-center gap-1.5">
-                      <span class="h-7 px-2 rounded-lg bg-white/95 inline-flex items-center shadow-xs"><img src="./assets/logos/microsoft.svg" alt="Microsoft" class="h-4 w-auto object-contain" /></span>
-                      <span class="h-7 px-2 rounded-lg bg-white/95 inline-flex items-center shadow-xs"><img src="./assets/logos/bitdefender-mark.svg" alt="Bitdefender" class="h-4 w-auto object-contain" /></span>
-                      <span class="h-7 px-2 rounded-lg bg-white/95 inline-flex items-center shadow-xs"><img src="./assets/logos/google-workspace.svg" alt="Google" class="h-3.5 w-auto object-contain" /></span>
+              <!-- Dual Spotlights: Side-by-Side 2-Col on Mobile, Stacked 4-Col on Desktop -->
+              <div class="lg:col-span-4 grid grid-cols-2 lg:flex lg:flex-col gap-2.5 sm:gap-5">
+                <!-- Spotlight 1: Cloud & Cybersecurity CSP Direct -->
+                <button type="button" onclick="filterByDeptAndL2('cloud-suite', 'all')" class="lg:flex-1 rounded-[16px] sm:rounded-[24px] p-3.5 sm:p-6 text-left text-white relative overflow-hidden border border-white/12 shadow-lg group flex flex-col justify-between gap-2.5 sm:gap-4 transition-transform hover:-translate-y-1" style="background:linear-gradient(135deg, #0b224c 0%, #16438c 58%, #0284c7 135%);">
+                  <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full blur-2xl bg-sky-400/25 pointer-events-none"></div>
+                  <div class="relative z-10 flex items-center justify-between gap-1.5 flex-wrap">
+                    <div class="flex items-center gap-1 sm:gap-1.5">
+                      <span class="h-5.5 sm:h-7 px-1.5 sm:px-2 py-0.5 rounded-md sm:rounded-lg bg-white/95 inline-flex items-center shadow-xs"><img src="./assets/logos/microsoft.svg" alt="Microsoft" class="h-3 sm:h-4 w-auto object-contain" /></span>
+                      <span class="h-5.5 sm:h-7 px-1.5 sm:px-2 py-0.5 rounded-md sm:rounded-lg bg-white/95 inline-flex items-center shadow-xs"><img src="./assets/logos/bitdefender-mark.svg" alt="Bitdefender" class="h-3 sm:h-4 w-auto object-contain" /></span>
+                      <span class="hidden sm:inline-flex h-7 px-2 rounded-lg bg-white/95 items-center shadow-xs"><img src="./assets/logos/google-workspace.svg" alt="Google" class="h-3.5 w-auto object-contain" /></span>
                     </div>
-                    <span class="px-2 py-0.5 rounded-md bg-white/15 border border-white/20 font-mono text-[10px] font-bold text-sky-100">1–4H CSP</span>
+                    <span class="px-1.5 sm:px-2 py-0.5 rounded bg-white/15 border border-white/20 font-mono text-[9px] sm:text-[10px] font-bold text-sky-100">1–4H</span>
                   </div>
-                  <div class="relative z-10 space-y-1.5">
-                    <div class="font-mono text-[10px] font-bold tracking-wider text-sky-200 uppercase">${heroCopy.cardCloudBadge}</div>
-                    <h2 class="text-lg font-extrabold text-white leading-snug group-hover:text-sky-200 transition-colors">${heroCopy.cardCloudTitle}</h2>
-                    <p class="text-xs text-sky-100/85 leading-relaxed line-clamp-2">${heroCopy.cardCloudSub}</p>
-                    <div class="pt-1 text-xs font-bold text-white inline-flex items-center gap-1">${heroCopy.cardCloudCta}</div>
+                  <div class="relative z-10 space-y-1 sm:space-y-1.5">
+                    <div class="hidden sm:block font-mono text-[10px] font-bold tracking-wider text-sky-200 uppercase">${heroCopy.cardCloudBadge}</div>
+                    <h2 class="sm:hidden text-[13px] font-extrabold text-white leading-snug line-clamp-2">${heroCopy.cardCloudMobTitle}</h2>
+                    <h2 class="hidden sm:block text-lg font-extrabold text-white leading-snug group-hover:text-sky-200 transition-colors">${heroCopy.cardCloudTitle}</h2>
+                    <p class="hidden sm:block text-xs text-sky-100/85 leading-relaxed line-clamp-2">${heroCopy.cardCloudSub}</p>
+                    <div class="pt-0.5 text-[11px] sm:text-xs font-bold text-sky-100 sm:text-white inline-flex items-center gap-1">
+                      <span class="sm:hidden">${heroCopy.cardCloudMobCta}</span>
+                      <span class="hidden sm:inline">${heroCopy.cardCloudCta}</span>
+                    </div>
                   </div>
                 </button>
 
-                <!-- Bottom Spotlight: 142-Country Field Engineering & Turnkey Build -->
-                <button type="button" onclick="filterByDeptAndL2('managed-ops', 'all')" class="flex-1 rounded-[24px] p-6 text-left text-white relative overflow-hidden border border-white/12 shadow-lg group flex flex-col justify-between gap-4 bg-[#071520] transition-transform hover:-translate-y-1">
+                <!-- Spotlight 2: 142-Country Field Engineering & Turnkey Build -->
+                <button type="button" onclick="filterByDeptAndL2('managed-ops', 'all')" class="lg:flex-1 rounded-[16px] sm:rounded-[24px] p-3.5 sm:p-6 text-left text-white relative overflow-hidden border border-white/12 shadow-lg group flex flex-col justify-between gap-2.5 sm:gap-4 bg-[#071520] transition-transform hover:-translate-y-1">
                   <img src="./assets/turnkey-build/real-structured-cabling-rack.webp" alt="Brocent Engineering" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-700" decoding="async" />
                   <div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(6,19,29,0.45) 0%, rgba(6,19,29,0.88) 65%, rgba(5,15,24,0.97) 100%);"></div>
-                  <div class="relative z-10 flex items-center justify-between gap-2">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 text-[#0f172a] text-[10px] font-extrabold shadow-xs">
-                      <span class="w-4 h-4 rounded bg-[#0f172a] text-white inline-flex items-center justify-center text-[10px]">B</span>
-                      <span>BROCENT SLA</span>
+                  <div class="relative z-10 flex items-center justify-between gap-1.5">
+                    <span class="inline-flex items-center gap-1 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-white/95 text-[#0f172a] text-[9px] sm:text-[10px] font-extrabold shadow-xs">
+                      <span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded bg-[#0f172a] text-white inline-flex items-center justify-center text-[9px] sm:text-[10px]">B</span>
+                      <span>SLA</span>
                     </span>
-                    <span class="px-2 py-0.5 rounded-md bg-teal-400/25 border border-teal-300/35 font-mono text-[10px] font-bold text-teal-100">15-MIN P1</span>
+                    <span class="px-1.5 sm:px-2 py-0.5 rounded bg-teal-400/25 border border-teal-300/35 font-mono text-[9px] sm:text-[10px] font-bold text-teal-100">15M P1</span>
                   </div>
-                  <div class="relative z-10 space-y-1.5">
-                    <div class="font-mono text-[10px] font-bold tracking-wider text-teal-300 uppercase">${heroCopy.cardEngBadge}</div>
-                    <h2 class="text-lg font-extrabold text-white leading-snug group-hover:text-teal-200 transition-colors">${heroCopy.cardEngTitle}</h2>
-                    <p class="text-xs text-slate-200/90 leading-relaxed line-clamp-2">${heroCopy.cardEngSub}</p>
-                    <div class="pt-1 text-xs font-bold text-teal-300 inline-flex items-center gap-1">${heroCopy.cardEngCta}</div>
+                  <div class="relative z-10 space-y-1 sm:space-y-1.5">
+                    <div class="hidden sm:block font-mono text-[10px] font-bold tracking-wider text-teal-300 uppercase">${heroCopy.cardEngBadge}</div>
+                    <h2 class="sm:hidden text-[13px] font-extrabold text-white leading-snug line-clamp-2">${heroCopy.cardEngMobTitle}</h2>
+                    <h2 class="hidden sm:block text-lg font-extrabold text-white leading-snug group-hover:text-teal-200 transition-colors">${heroCopy.cardEngTitle}</h2>
+                    <p class="hidden sm:block text-xs text-slate-200/90 leading-relaxed line-clamp-2">${heroCopy.cardEngSub}</p>
+                    <div class="pt-0.5 text-[11px] sm:text-xs font-bold text-teal-300 inline-flex items-center gap-1">
+                      <span class="sm:hidden">${heroCopy.cardEngMobCta}</span>
+                      <span class="hidden sm:inline">${heroCopy.cardEngCta}</span>
+                    </div>
                   </div>
                 </button>
               </div>
             </section>
 
-            <!-- 2. VISUALIZED 10-DEPARTMENT MERCHANDISING TILES -->
-            <section aria-label="Product Categories" class="space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h2 class="text-sm font-bold text-[#0f172a] dark:text-white tracking-tight">${heroCopy.catSectionTitle}</h2>
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-medium text-[#64748b] dark:text-[#94a3b8] hidden sm:inline">${heroCopy.filterLabel}</span>
+            <!-- 2. VISUALIZED 10-DEPARTMENT KING-KONG GRID (5x2 MOBILE / 10x1 DESKTOP) -->
+            <section aria-label="Product Categories" class="space-y-2.5 sm:space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <h2 class="text-[13px] sm:text-sm font-bold text-[#0f172a] dark:text-white tracking-tight">${heroCopy.catSectionTitle}</h2>
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-xs font-medium text-[#64748b] dark:text-[#94a3b8] hidden sm:inline shrink-0">${heroCopy.filterLabel}</span>
                   ${renderLifecycleGovernanceBarHtml()}
                 </div>
               </div>
-              <div class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5 sm:gap-3">
+              <div class="grid grid-cols-5 lg:grid-cols-10 gap-1.5 sm:gap-3">
                 ${MALL.megaDepartments.map(renderCategoryVisualTileHtml).join("")}
               </div>
             </section>
 
-            <!-- 3. AUTHORIZED OFFICIAL COLOR BRAND LOGO STRIP -->
-            <section class="rounded-2xl bg-white dark:bg-[#14171f] border border-slate-900/[0.08] dark:border-white/[0.1] p-4 sm:p-5 shadow-2xs space-y-3">
+            <!-- 3. AUTHORIZED 24-BRAND STRIP (2-ROW HORIZONTAL SWIPE ON MOBILE / 3x8 WALL ON DESKTOP) -->
+            <section class="rounded-2xl bg-white dark:bg-[#14171f] border border-slate-900/[0.08] dark:border-white/[0.1] p-3 sm:p-5 shadow-2xs space-y-2.5 sm:space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <h2 class="text-xs sm:text-sm font-bold text-[#0f172a] dark:text-white">${t.brandWallTitle}</h2>
-                <button type="button" onclick="filterByDeptAndL2('all', 'all')" class="text-xs font-semibold text-[#0071e3] dark:text-[#2997ff] hover:underline">${t.browseAllBtn}</button>
+                <div class="flex items-center gap-2 min-w-0">
+                  <h2 class="text-xs sm:text-sm font-bold text-[#0f172a] dark:text-white shrink-0">${t.brandWallTitle}</h2>
+                  <span class="lg:hidden text-[10.5px] text-[#64748b] dark:text-[#94a3b8] truncate">${heroCopy.brandSwipeHint || ""}</span>
+                </div>
+                <button type="button" onclick="filterByDeptAndL2('all', 'all')" class="text-xs font-semibold text-[#0071e3] dark:text-[#2997ff] hover:underline shrink-0">${t.browseAllBtn}</button>
               </div>
-              <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-8 gap-2 sm:gap-2.5">
+              <div class="grid grid-rows-2 grid-flow-col auto-cols-[152px] sm:auto-cols-[172px] lg:grid-rows-none lg:grid-flow-row lg:auto-cols-auto lg:grid-cols-8 overflow-x-auto no-scrollbar gap-2 sm:gap-2.5 pb-0.5">
                 ${MALL.brands.filter(b => b.id !== "all").map(b => `
-                  <button type="button" onclick="filterByBrand('${b.id}')" class="px-3 py-2 rounded-xl bg-[#f8fafc] hover:bg-white dark:bg-white/[0.04] dark:hover:bg-white/[0.09] border border-slate-900/[0.07] dark:border-white/[0.1] hover:border-[#0071e3] hover:shadow-sm flex items-center gap-2.5 text-left transition group min-w-0">
+                  <button type="button" onclick="filterByBrand('${b.id}')" class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#f8fafc] hover:bg-white dark:bg-white/[0.04] dark:hover:bg-white/[0.09] border border-slate-900/[0.07] dark:border-white/[0.1] hover:border-[#0071e3] hover:shadow-sm flex items-center gap-2 sm:gap-2.5 text-left transition group min-w-0">
                     ${b.logo ? `
-                      <span class="w-7 h-7 rounded-lg bg-white border border-black/[0.06] shadow-2xs shrink-0 inline-flex items-center justify-center p-1">
+                      <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-white border border-black/[0.06] shadow-2xs shrink-0 inline-flex items-center justify-center p-1">
                         <img src="${b.logo}" alt="${esc(loc(b.name))}" class="w-full h-full object-contain" decoding="async" />
                       </span>
                     ` : ""}
                     <div class="min-w-0 flex-1">
-                      <div class="text-xs font-bold text-[#0f172a] dark:text-white group-hover:text-[#0071e3] dark:group-hover:text-[#2997ff] truncate">${esc(loc(b.name))}</div>
+                      <div class="text-[11.5px] sm:text-xs font-bold text-[#0f172a] dark:text-white group-hover:text-[#0071e3] dark:group-hover:text-[#2997ff] truncate">${esc(loc(b.name))}</div>
                       ${b.badge ? `<div class="text-[10px] text-[#64748b] dark:text-[#94a3b8] truncate">${esc(loc(b.badge))}</div>` : ""}
                     </div>
                   </button>
@@ -1700,20 +1740,20 @@
             <!-- 4. RECENTLY VIEWED -->
             ${recentShelfHtml}
 
-            <!-- 5. EDITORIAL PRODUCT SHELVES + MID-PAGE DARK SCENARIO SOLUTION BAND -->
+            <!-- 5. EDITORIAL PRODUCT SHELVES (2-COL MOBILE / 4-COL DESKTOP) + SCENARIO CAROUSEL -->
             ${(heroCopy.shelves || []).map(sh => `
-              <section class="space-y-4 sm:space-y-5">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-900/[0.07] dark:border-white/[0.08] pb-3">
-                  <div>
-                    <h2 class="text-xl sm:text-[26px] font-extrabold tracking-[-0.022em] text-[#0f172a] dark:text-white leading-tight">
+              <section class="space-y-3 sm:space-y-5">
+                <div class="flex items-end justify-between gap-2 border-b border-slate-900/[0.07] dark:border-white/[0.08] pb-2.5 sm:pb-3">
+                  <div class="min-w-0">
+                    <h2 class="text-[17px] sm:text-[26px] font-extrabold tracking-[-0.022em] text-[#0f172a] dark:text-white leading-snug">
                       ${sh.lead}
                     </h2>
-                    <p class="text-xs sm:text-sm text-[#475569] dark:text-[#94a3b8] mt-1">${sh.sub}</p>
+                    <p class="text-[11.5px] sm:text-sm text-[#475569] dark:text-[#94a3b8] mt-0.5 sm:mt-1 line-clamp-1">${sh.sub}</p>
                   </div>
-                  <button type="button" onclick="filterByDeptAndL2('${sh.cat}', 'all')" class="self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-white dark:bg-[#14171f] border border-slate-900/[0.1] dark:border-white/[0.14] hover:border-[#0071e3] text-xs font-semibold text-[#0071e3] dark:text-[#2997ff] shrink-0 transition">${t.moreInFloor}</button>
+                  <button type="button" onclick="filterByDeptAndL2('${sh.cat}', 'all')" class="px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-white dark:bg-[#14171f] border border-slate-900/[0.1] dark:border-white/[0.14] hover:border-[#0071e3] text-[11px] sm:text-xs font-semibold text-[#0071e3] dark:text-[#2997ff] shrink-0 transition">${t.moreInFloor}</button>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-                  ${sh.items.map(renderMallProductCard).join("")}
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-5">
+                  ${sh.items.map((prod, idx) => renderMallProductCard(prod, sh.id !== "featured" && idx >= 4 ? "hidden sm:flex" : "")).join("")}
                 </div>
               </section>
               ${sh.afterScenarioBand ? renderEnterpriseScenarioBandHtml() : ""}
@@ -1981,8 +2021,8 @@
                     <button type="button" onclick="resetShelfFilters()" class="px-4 py-2 rounded-full ads-btn-primary text-xs font-semibold">${t.clearFilters}</button>
                   </div>
                 ` : state.viewMode === "grid" ? `
-                  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-4">
-                    ${pageSlice.map(renderMallProductCard).join("")}
+                  <div class="grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-4">
+                    ${pageSlice.map(p => renderMallProductCard(p)).join("")}
                   </div>
                 ` : `
                   <!-- MOBILE MPN LIST -->
@@ -2696,16 +2736,34 @@
         document.getElementById("hdr-deliver-lbl").textContent = t.deliverLbl;
         document.getElementById("hdr-country-name").textContent = loc(cty.name);
         document.getElementById("hdr-country-iso").textContent = `${cty.id} · ${cty.currency}`;
-        document.getElementById("mob-country-lbl").textContent = `${loc(cty.name)} (${cty.currency})`;
+        document.getElementById("mob-country-lbl").textContent = loc(cty.name);
         document.getElementById("hdr-all-cats-btn").textContent = t.allCats;
-        document.getElementById("mall-search-input").placeholder = t.searchPh;
+        const mobSearchPh = {
+          zh: "搜索商品、品牌或型号 (如 ThinkPad)",
+          "zh-tw": "搜尋商品、品牌或型號 (如 ThinkPad)",
+          en: "Search products, brands, MPN...",
+          ja: "商品名・ブランド・型番を検索"
+        }[state.lang] || t.searchPh;
+        document.getElementById("mall-search-input").placeholder = (window.innerWidth && window.innerWidth < 640) ? mobSearchPh : t.searchPh;
         document.getElementById("hdr-search-btn").textContent = t.searchBtn;
         document.getElementById("hdr-bom-lbl").textContent = t.bomLbl;
+        const mobBomEl = document.getElementById("hdr-mob-bom-lbl");
+        if (mobBomEl) {
+          mobBomEl.textContent = { zh: "配单", "zh-tw": "配單", en: "BOM", ja: "一括" }[state.lang] || t.bomLbl;
+        }
         document.getElementById("hdr-cart-txt").textContent = t.cartTxt;
 
         const curSel = document.getElementById("top-cur-sel");
+        const isMobCur = Boolean(window.innerWidth && window.innerWidth < 640);
         curSel.innerHTML = Object.values(BASE.currencies).map(c =>
-          (() => { const lbl = (loc(c.label) || "").replace(new RegExp("^" + c.code + "\\s*", "i"), "").trim(); const disp = lbl || `(${c.symbol.trim()})`; return `<option value="${c.code}" ${c.code === state.currency ? "selected" : ""}>${c.code} ${esc(disp)}</option>`; })()
+          (() => {
+            if (isMobCur) {
+              return `<option value="${c.code}" ${c.code === state.currency ? "selected" : ""}>${c.code}</option>`;
+            }
+            const lbl = (loc(c.label) || "").replace(new RegExp("^" + c.code + "\\s*", "i"), "").trim();
+            const disp = lbl || `(${c.symbol.trim()})`;
+            return `<option value="${c.code}" ${c.code === state.currency ? "selected" : ""}>${c.code} ${esc(disp)}</option>`;
+          })()
         ).join("");
         document.getElementById("top-lang-sel").value = state.lang;
 
@@ -2819,7 +2877,7 @@
               <button type="button" onclick="commitPdpToCart(true)" class="flex-1 h-10 rounded-full ads-btn-primary text-xs whitespace-nowrap">${mobQuoteShort}</button>
             </div>
           `;
-        } else if (itemCount === 0) {
+        } else if (itemCount === 0 || state.mode === "home") {
           mobBar.classList.add("hidden");
           mobBar.innerHTML = "";
         } else {

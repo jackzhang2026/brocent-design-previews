@@ -1298,65 +1298,74 @@
     var display = pickLoc(theme.display, l);
     var sub = pickLoc(theme.sub, l);
     var chips = (theme.chips && (theme.chips[l] || theme.chips.en || theme.chips.zh)) || [];
-    var padCls = isHeroStage ? "p-6 sm:p-8" : "p-4 sm:p-5";
-    var titleCls = isHeroStage ? "text-xl sm:text-3xl" : "text-[17px] sm:text-[19px]";
+    var padCls = isHeroStage ? "p-6 sm:p-8" : "p-2.5 sm:p-4";
+    var titleCls = isHeroStage ? "text-xl sm:text-3xl" : "text-[13px] sm:text-[17.5px]";
 
     if (theme.kind === "service") {
       var metric = pickLoc(theme.metric, l);
       return (
         '<div class="relative w-full h-full overflow-hidden select-none bg-[#07131c]">' +
           (theme.photo
-            ? '<img src="' + escAttr(theme.photo) + '" alt="' + escAttr(display) + '" class="absolute inset-0 w-full h-full object-cover object-center opacity-55 group-hover:scale-[1.05] transition-transform duration-700" decoding="async" />'
+            ? '<img src="' + escAttr(theme.photo) + '" alt="' + escAttr(display) + '" class="absolute inset-0 w-full h-full object-cover object-center opacity-65 group-hover:scale-[1.05] transition-transform duration-700" decoding="async" />'
             : '') +
-          '<div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(6,16,26,0.38) 0%, rgba(6,18,29,0.78) 54%, rgba(5,14,23,0.96) 100%);"></div>' +
+          '<div class="absolute inset-0" style="background:linear-gradient(180deg, rgba(6,16,26,0.22) 0%, rgba(6,18,29,0.62) 56%, rgba(5,14,23,0.93) 100%);"></div>' +
           '<div class="relative z-10 w-full h-full ' + padCls + ' flex flex-col justify-between text-left">' +
-            '<div class="flex items-center justify-between gap-2 pr-20">' +
-              '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 text-[#0f172a] shadow-sm text-[10px] font-bold tracking-tight">' +
-                '<span class="w-4 h-4 rounded bg-[#0f172a] text-white inline-flex items-center justify-center font-extrabold text-[10px]">B</span>' +
+            '<div class="flex items-center justify-between gap-2 pr-14 sm:pr-20">' +
+              '<span class="inline-flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-md sm:rounded-lg bg-white/95 text-[#0f172a] shadow-sm text-[9px] sm:text-[10px] font-bold tracking-tight">' +
+                '<span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded bg-[#0f172a] text-white inline-flex items-center justify-center font-extrabold text-[9px] sm:text-[10px]">B</span>' +
                 '<span>BROCENT</span>' +
               '</span>' +
             '</div>' +
-            '<div class="space-y-2">' +
-              '<div class="flex flex-wrap items-center gap-1.5">' +
-                '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider text-white border border-white/20" style="background:rgba(20,184,166,0.28);">' + escAttr(metric) + '</span>' +
+            '<div class="space-y-1 sm:space-y-1.5">' +
+              '<div class="flex flex-wrap items-center gap-1">' +
+                '<span class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded text-[9px] sm:text-[10px] font-bold tracking-wide text-white border border-white/25" style="background:rgba(20,184,166,0.34);">' + escAttr(metric) + '</span>' +
               '</div>' +
-              '<div class="text-[10px] font-medium text-white/75 tracking-wide truncate">' + escAttr(eyebrow) + '</div>' +
+              (isHeroStage ? '<div class="text-[11px] font-medium text-white/80 tracking-wide truncate">' + escAttr(eyebrow) + '</div>' : '') +
               '<div class="' + titleCls + ' font-bold text-white tracking-tight leading-tight line-clamp-1">' + escAttr(display) + '</div>' +
-              '<div class="flex flex-wrap items-center gap-1.5 pt-0.5">' +
-                chips.map(function (c) {
-                  return '<span class="px-2 py-0.5 rounded-md bg-white/12 border border-white/15 backdrop-blur-sm text-[10px] font-medium text-white/90 truncate">' + escAttr(c) + '</span>';
-                }).join("") +
-              '</div>' +
+              (isHeroStage
+                ? '<div class="flex flex-wrap items-center gap-1.5 pt-0.5">' +
+                    chips.map(function (c) {
+                      return '<span class="px-2 py-0.5 rounded-md bg-white/14 border border-white/18 backdrop-blur-sm text-[10px] font-medium text-white/90 truncate">' + escAttr(c) + '</span>';
+                    }).join("") +
+                  '</div>'
+                : '') +
             '</div>' +
           '</div>' +
         '</div>'
       );
     }
 
-    /* Software & OEM Care Architectural Chromatic Plate */
+    /* Software & OEM Care Architectural Chromatic Stage (Clean Iconic Brand Plate — Zero Copy Duplication) */
+    var primaryChip = chips.length ? chips[0] : "";
     return (
       '<div class="relative w-full h-full overflow-hidden select-none" style="background:' + theme.bg + ';">' +
-        '<div class="absolute inset-0 opacity-[0.08]" style="background-image:linear-gradient(to right,#ffffff 1px,transparent 1px),linear-gradient(to bottom,#ffffff 1px,transparent 1px);background-size:28px 28px;"></div>' +
-        '<div class="absolute -top-12 -right-12 w-44 h-44 rounded-full blur-2xl pointer-events-none" style="background:' + (theme.glow || 'rgba(255,255,255,0.2)') + ';"></div>' +
+        '<div class="absolute inset-0 opacity-[0.07]" style="background-image:linear-gradient(to right,#ffffff 1px,transparent 1px),linear-gradient(to bottom,#ffffff 1px,transparent 1px);background-size:26px 26px;"></div>' +
+        '<div class="absolute -top-10 -right-10 w-36 sm:w-44 h-36 sm:h-44 rounded-full blur-2xl pointer-events-none" style="background:' + (theme.glow || 'rgba(255,255,255,0.2)') + ';"></div>' +
         '<div class="relative z-10 w-full h-full ' + padCls + ' flex flex-col justify-between text-left">' +
-          '<div class="flex items-center gap-1.5 pr-20 flex-wrap">' +
-            logos.map(function (lg) {
+          '<div class="flex items-center gap-1 sm:gap-1.5 pr-14 sm:pr-20 flex-wrap">' +
+            (isHeroStage ? logos : logos.slice(0, 2)).map(function (lg) {
               return (
-                '<span class="inline-flex items-center justify-center h-7 px-2.5 rounded-lg bg-white/95 border border-white/40 shadow-sm">' +
-                  '<img src="' + escAttr(lg) + '" alt="' + escAttr(product.brand) + '" class="h-4 w-auto max-w-[78px] object-contain" decoding="async" />' +
+                '<span class="inline-flex items-center justify-center h-5 sm:h-7 px-1.5 sm:px-2.5 rounded-md sm:rounded-lg bg-white/95 border border-white/40 shadow-sm">' +
+                  '<img src="' + escAttr(lg) + '" alt="' + escAttr(product.brand) + '" class="h-3 sm:h-4 w-auto max-w-[54px] sm:max-w-[78px] object-contain" decoding="async" />' +
                 '</span>'
               );
             }).join("") +
           '</div>' +
-          '<div class="space-y-1.5">' +
-            '<div class="text-[10px] font-semibold uppercase tracking-wider text-white/75 truncate">' + escAttr(eyebrow) + '</div>' +
-            '<div class="' + titleCls + ' font-extrabold text-white tracking-tight leading-tight line-clamp-1">' + escAttr(display) + '</div>' +
-            (sub ? '<div class="text-[11px] text-white/80 line-clamp-1 leading-snug">' + escAttr(sub) + '</div>' : '') +
-            '<div class="flex flex-wrap items-center gap-1.5 pt-1">' +
-              chips.map(function (c) {
-                return '<span class="px-2 py-0.5 rounded-md bg-white/14 border border-white/18 backdrop-blur-sm text-[10px] font-medium text-white/95 truncate">' + escAttr(c) + '</span>';
-              }).join("") +
-            '</div>' +
+          '<div class="space-y-1">' +
+            (isHeroStage
+              ? '<div class="text-[11px] font-semibold uppercase tracking-wider text-white/75 truncate">' + escAttr(eyebrow) + '</div>'
+              : '') +
+            '<div class="' + (isHeroStage ? titleCls + ' line-clamp-1' : 'text-[12.5px] sm:text-[17.5px] line-clamp-2 sm:line-clamp-1') + ' font-extrabold text-white tracking-tight leading-tight">' + escAttr(display) + '</div>' +
+            (isHeroStage && sub ? '<div class="text-xs text-white/80 line-clamp-1 leading-snug">' + escAttr(sub) + '</div>' : '') +
+            (isHeroStage
+              ? '<div class="flex flex-wrap items-center gap-1.5 pt-1">' +
+                  chips.map(function (c) {
+                    return '<span class="px-2 py-0.5 rounded-md bg-white/15 border border-white/20 backdrop-blur-sm text-[10px] font-medium text-white/95 truncate">' + escAttr(c) + '</span>';
+                  }).join("") +
+                '</div>'
+              : (primaryChip
+                  ? '<div class="pt-0.5"><span class="inline-block max-w-full px-1.5 sm:px-2 py-0.5 rounded bg-white/15 border border-white/20 text-[9px] sm:text-[10px] font-medium text-white/95 truncate">' + escAttr(primaryChip) + '</span></div>'
+                  : '')) +
           '</div>' +
         '</div>' +
       '</div>'
@@ -1374,43 +1383,49 @@
     var isDarkStage = Boolean(theme) || g.visualType !== "hardware";
     var statusPillStyle = isDarkStage
       ? "bg-black/55 text-white border-white/25 backdrop-blur-md"
-      : "bg-white/92 dark:bg-black/75 " + st.pillCls;
+      : "bg-white/92 dark:bg-slate-900/80 " + st.pillCls;
+
+    var fullStText = st.label[l] || st.label.en;
+    var mobStText = (st.code === "channel_lock" && l === "en") ? "On Request" : fullStText;
 
     var statusBadge =
-      '<div class="absolute top-3 right-3 z-20 pointer-events-none">' +
-        '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[10px] font-semibold shadow-2xs ' + statusPillStyle + '">' +
-          '<span class="w-1.5 h-1.5 rounded-full ' + st.dotCls + '"></span>' +
-          '<span>' + escAttr(st.label[l] || st.label.en) + '</span>' +
+      '<div class="absolute top-2 right-2 sm:top-3 sm:right-3 z-20 pointer-events-none">' +
+        '<span class="inline-flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2.5 py-0.5 sm:py-1 rounded-full border text-[9px] sm:text-[10px] font-semibold shadow-2xs ' + statusPillStyle + '">' +
+          '<span class="w-1.5 h-1.5 rounded-full shrink-0 ' + st.dotCls + '"></span>' +
+          '<span class="sm:hidden whitespace-nowrap">' + escAttr(mobStText) + '</span>' +
+          '<span class="hidden sm:inline whitespace-nowrap">' + escAttr(fullStText) + '</span>' +
         '</span>' +
       '</div>';
 
     if (theme) {
       return (
-        '<div class="relative aspect-[16/11] w-full overflow-hidden rounded-t-[19px] border-b border-black/[0.06] dark:border-white/[0.08] ' + (isOff ? 'grayscale opacity-75' : '') + '">' +
+        '<div class="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-t-[14px] sm:rounded-t-[19px] border-b border-black/[0.06] dark:border-white/[0.08] ' + (isOff ? 'grayscale opacity-75' : '') + '">' +
           statusBadge +
           renderThematicPlateInnerHtml(product, theme, bmeta, l, false) +
         '</div>'
       );
     }
 
-    /* Category 1: Enterprise Hardware — High-Fill Sculpted Studio Stage + OEM Brand Badge + Model Chip */
-    var scaleCls = HARDWARE_SCALE_BOOST[product.id] || "scale-[1.07] group-hover:scale-[1.13]";
+    /* Category 1: Enterprise Hardware — Seamless Multiply Studio Well + Top Badge Clearance */
+    var scaleCls = product.id === "lenovo-thinkpad-enterprise"
+      ? "scale-[0.94] sm:scale-[1.03] group-hover:scale-[1.08]"
+      : (HARDWARE_SCALE_BOOST[product.id] || "scale-[1.04] sm:scale-[1.07] group-hover:scale-[1.13]");
     return (
-      '<div class="relative aspect-[16/11] w-full overflow-hidden rounded-t-[19px] hw-studio-well border-b border-black/[0.06] dark:border-white/[0.08] ' + (isOff ? 'grayscale opacity-70' : '') + '">' +
+      '<div class="relative aspect-[4/3] sm:aspect-[16/11] w-full overflow-hidden rounded-t-[14px] sm:rounded-t-[19px] hw-studio-well border-b border-black/[0.06] dark:border-white/[0.08] ' + (isOff ? 'grayscale opacity-70' : '') + '">' +
         statusBadge +
         (bmeta && bmeta.logo
-          ? '<div class="absolute top-3 left-3 z-20 pointer-events-none">' +
-              '<span class="inline-flex items-center justify-center h-6 px-2 rounded-lg bg-white/95 border border-black/[0.07] shadow-2xs">' +
-                '<img src="' + escAttr(bmeta.logo) + '" alt="' + escAttr(product.brand) + '" class="h-3.5 w-auto max-w-[68px] object-contain" decoding="async" />' +
+          ? '<div class="absolute top-2 left-2 sm:top-3 sm:left-3 z-20 pointer-events-none">' +
+              '<span class="inline-flex items-center justify-center h-5 sm:h-6 px-1.5 sm:px-2 rounded-md sm:rounded-lg bg-white/95 border border-black/[0.07] shadow-2xs">' +
+                '<img src="' + escAttr(bmeta.logo) + '" alt="' + escAttr(product.brand) + '" class="h-2.5 sm:h-3.5 w-auto max-w-[52px] sm:max-w-[68px] object-contain" decoding="async" />' +
               '</span>' +
             '</div>'
           : '') +
-        '<div class="w-full h-full p-3 sm:p-4 flex items-center justify-center">' +
+        '<div class="w-full h-full pt-6 pb-1.5 px-2.5 sm:pt-6 sm:pb-3 sm:px-4 flex items-center justify-center">' +
           '<img src="' + escAttr(g.slides[0].src) + '" alt="' + escAttr(product.title[l] || product.title.en) + '" class="w-full h-full object-contain transition-transform duration-500 hw-cutout-shadow ' + scaleCls + '" decoding="async" />' +
         '</div>' +
         (g.modelCode
-          ? '<div class="absolute bottom-2.5 left-3 z-20 pointer-events-none">' +
-              '<span class="inline-block max-w-[210px] truncate px-2 py-0.5 rounded-md bg-black/[0.055] dark:bg-white/[0.1] backdrop-blur-xs font-mono text-[10px] font-semibold text-[#1d1d1f]/80 dark:text-white/85">' + escAttr(g.modelCode) + '</span>' +
+          ? '<div class="hidden sm:block absolute bottom-2.5 left-3 z-20 pointer-events-none">' +
+              '<span class="inline-block max-w-[210px] truncate px-2 py-0.5 rounded-md bg-black/[0.055] backdrop-blur-xs font-mono text-[10px] font-semibold text-[#1d1d1f]/80">' + escAttr(g.modelCode) + '</span>' +
             '</div>'
           : '') +
       '</div>'

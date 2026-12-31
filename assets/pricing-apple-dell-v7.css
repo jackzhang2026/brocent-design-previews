@@ -87,6 +87,13 @@ html.dark .ads-glass-nav {
               border-color 0.2s ease !important;
 }
 
+@media (max-width: 639px) {
+  .mall-card,
+  .ads-card {
+    border-radius: 15px !important;
+  }
+}
+
 .mall-card:hover,
 .ads-card-interactive:hover {
   transform: translateY(-4px);
@@ -101,19 +108,21 @@ html.dark .ads-card-interactive:hover {
 
 /* Sculpted Studio Lighting Well for Authentic OEM Hardware Cutouts */
 .hw-studio-well {
-  background: radial-gradient(circle at 50% 42%, #ffffff 0%, #eef2f8 66%, #e1e7f0 100%);
+  background: radial-gradient(circle at 50% 46%, #ffffff 0%, #f5f7fb 64%, #eaeff7 100%);
 }
 
 html.dark .hw-studio-well {
-  background: radial-gradient(circle at 50% 42%, #2a303d 0%, #1a1e27 72%, #13161d 100%);
+  background: radial-gradient(circle at 50% 46%, #f8fafc 0%, #eef2f7 70%, #e2e8f0 100%);
 }
 
 .hw-cutout-shadow {
-  filter: drop-shadow(0 14px 18px rgba(15, 23, 42, 0.15)) drop-shadow(0 3px 6px rgba(15, 23, 42, 0.08));
+  filter: brightness(1.048) contrast(1.03);
+  mix-blend-mode: multiply;
 }
 
 html.dark .hw-cutout-shadow {
-  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.55));
+  filter: brightness(1.048) contrast(1.03);
+  mix-blend-mode: multiply;
 }
 
 /* Studio Visual Stage inside Product Cards & PDP */
