@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>博迅托管安全运营中心（Managed SOC）与零信任 SIEM｜30分钟上线 · 7×24 智能协同响应</title>
-  <meta name="description" content="30 分钟标准化上线商业级 7×24 托管安全运营中心与零信任 SIEM。50+ 检测规则、14.6 万+ 实时威胁情报、五级自动降噪、UEBA 与 DNS 隧道检测、受控 SOAR 阻断及 ISO 27001 / SOC 2 / 香港 SFC 自动化合规映射，按资产透明公开定价（$450/月起）。" />
-  <meta name="keywords" content="托管安全运营中心,Managed SOC,零信任 SIEM,MDR 托管检测响应,ISO 27001 合规安全,香港证监会 SFC 网络安全,FortiGate 托管安全,微软 365 威胁检测,跨国企业安全运维" />
+  <title>博迅托管安全运营中心（Managed SOC）与零信任 SIEM｜人·系统·设备·合规一体化 - Brocent</title>
+  <meta name="description" content="30 分钟标准化上线商业级 7×24 托管安全运营中心与零信任 SIEM。围绕人（UEBA/不可能旅行/人机协同）、系统（五级降噪/DNS隧道/CISA KEV）、设备（vBerry单向出站/Watchdog/5分钟防火墙联动）与合规（ISO 27001/SOC 2/香港SFC 12项控制），按资产透明公开定价（$450/月起）。" />
+  <meta name="keywords" content="博迅托管安全运营中心,Brocent Managed SOC,零信任 SIEM,MDR 托管检测响应,UEBA 不可能旅行,DNS 隧道检测,CISA KEV 漏洞碰撞,FortiGate 托管安全,微软 365 威胁检测,ISO 27001 SOC 2 香港 SFC 合规" />
   <link rel="canonical" href="https://www.brocent.com/zh/services/security-operations-center-soc" />
   <link rel="alternate" hreflang="en" href="https://www.brocent.com/services/security-operations-center-soc" />
   <link rel="alternate" hreflang="zh-Hans" href="https://www.brocent.com/zh/services/security-operations-center-soc" />
@@ -13,1126 +13,1250 @@
   <link rel="alternate" hreflang="ja" href="https://www.brocent.com/ja/services/security-operations-center-soc" />
   <link rel="alternate" hreflang="x-default" href="https://www.brocent.com/services/security-operations-center-soc" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="博迅托管安全运营中心（Managed SOC）与零信任 SIEM｜30分钟上线 · 7×24 智能协同响应" />
-  <meta property="og:description" content="告别按日志 GB 计费的隐性账单。30 分钟上线 7×24 托管 SOC + 零信任 SIEM，覆盖防火墙、微软 365、终端 EDR 与 CISA KEV 漏洞，按资产透明公开定价。" />
+  <meta property="og:title" content="博迅托管安全运营中心（Managed SOC）与零信任 SIEM｜30 分钟标准化上线" />
+  <meta property="og:description" content="围绕人、系统、设备与合规四大维度，融合五级降噪、UEBA、DNS 隧道检测、vBerry 零信任探针、受控 SOAR 与三框架自动合规映射。" />
   <meta property="og:url" content="https://www.brocent.com/zh/services/security-operations-center-soc" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- 99+ SEO / GEO Structured Data Graph: Service + OfferCatalog + HowTo + FAQPage + BreadcrumbList -->
-  <script type="application/ld+json">
+  <!-- 99+ SEO / GEO 5-Graph Structured Data -->
+  <script type="application/ld+json" id="soc-jsonld">
   {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://www.brocent.com/#organization",
+        "name": "博迅 Brocent (Brocent Cloud Services)",
+        "url": "https://www.brocent.com",
+        "foundingDate": "2007"
+      },
       {
         "@type": "BreadcrumbList",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.brocent.com/zh" },
           { "@type": "ListItem", "position": 2, "name": "服务", "item": "https://www.brocent.com/zh/services" },
           { "@type": "ListItem", "position": 3, "name": "网络安全", "item": "https://www.brocent.com/zh/services/cybersecurity" },
-          { "@type": "ListItem", "position": 4, "name": "托管安全运营中心（SOC）与零信任 SIEM", "item": "https://www.brocent.com/zh/services/security-operations-center-soc" }
+          { "@type": "ListItem", "position": 4, "name": "托管安全运营中心（Managed SOC）与零信任 SIEM", "item": "https://www.brocent.com/zh/services/security-operations-center-soc" }
         ]
       },
       {
         "@type": "Service",
+        "@id": "https://www.brocent.com/services/security-operations-center-soc#service",
         "name": "博迅托管安全运营中心（Brocent Managed SOC & Zero-Trust SIEM）",
         "serviceType": "Managed Security Operations Center (SOC), Zero-Trust SIEM & MDR",
-        "provider": {
-          "@type": "Organization",
-          "name": "博迅 Brocent (Brocent Cloud Services)",
-          "url": "https://www.brocent.com"
-        },
+        "provider": { "@id": "https://www.brocent.com/#organization" },
         "areaServed": ["Hong Kong", "Singapore", "China", "Japan", "Southeast Asia", "Europe", "Americas"],
         "availableLanguage": ["zh-Hans", "zh-Hant", "en", "ja"],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
-          "name": "Brocent Managed SOC Commercial Tiers (USD, Excl. Tax, 2027)",
+          "name": "Brocent Managed SOC Commercial Plans (2027, USD Excl. Tax)",
           "itemListElement": [
-            {
-              "@type": "Offer",
-              "name": "基础护航版（Essential SOC）",
-              "price": "450",
-              "priceCurrency": "USD",
-              "description": "平台基础月费 $450/月（含1个M365租户+2站点）+ $8/资产/月，30天日志热留存"
-            },
-            {
-              "@type": "Offer",
-              "name": "托管响应版（Managed MDR）",
-              "price": "950",
-              "priceCurrency": "USD",
-              "description": "平台基础月费 $950/月（含1个M365租户+4站点）+ $14/资产/月，含UEBA、DNS隧道、动态黑名单SOAR与月度高管PDF报告"
-            },
-            {
-              "@type": "Offer",
-              "name": "企业合规旗舰版（Enterprise Compliance SOC）",
-              "price": "1800",
-              "priceCurrency": "USD",
-              "description": "平台基础月费 $1,800/月（含1个M365租户+8站点）+ $22/资产/月，含12项持续合规控制映射、审计证据包与180-365天归档"
-            }
+            { "@type": "Offer", "name": "基础护航版（Essential SOC）", "price": "450", "priceCurrency": "USD", "description": "平台基础月费 $450/月（含1个M365租户+2站点）+ $8/资产/月，30天日志热留存" },
+            { "@type": "Offer", "name": "托管响应版（Managed MDR）", "price": "950", "priceCurrency": "USD", "description": "平台基础月费 $950/月（含1个M365租户+4站点）+ $14/资产/月，含UEBA、DNS隧道、受控SOAR与月度高管PDF报告" },
+            { "@type": "Offer", "name": "企业合规旗舰版（Enterprise Compliance SOC）", "price": "1800", "priceCurrency": "USD", "description": "平台基础月费 $1,800/月（含1个M365租户+8站点）+ $22/资产/月，含12项持续合规映射与180-365天合规归档" }
           ]
         }
       },
       {
         "@type": "HowTo",
-        "name": "30 分钟标准化上线博迅托管安全运营中心（SOC + 零信任 SIEM）",
+        "name": "30 分钟标准化上线博迅托管 SOC 与零信任 SIEM",
         "totalTime": "PT30M",
         "step": [
           { "@type": "HowToStep", "position": 1, "name": "零信任租户开户（0–5分钟）", "text": "幂等创建租户隔离空间、签发专属采集令牌、建档加密凭据并核验威胁情报源。" },
           { "@type": "HowToStep", "position": 2, "name": "防火墙与 DNS 接入（5–12分钟）", "text": "下发标准化 FortiGate / SonicWall 配置，开启日志、DNS 审计、SNMPv3 及 5 分钟联动黑名单。" },
-          { "@type": "HowToStep", "position": 3, "name": "边缘探针与主机接入（12–18分钟）", "text": "部署经校验的 vBerry + Vector 边缘采集配置与 Linux/Windows 主机日志转发脚本。" },
-          { "@type": "HowToStep", "position": 4, "name": "云身份与终端绑定（18–24分钟）", "text": "配置微软 Entra ID 最小权限只读应用，完成 Bitdefender EDR / MDE 与漏洞扫描客户映射。" },
-          { "@type": "HowToStep", "position": 5, "name": "8 项自动化上线验收（24–30分钟）", "text": "一键跑通日志、云接口、终端、自监控哨兵、实体风险评分与合规基线 8 项真机验收并交付签收。" }
+          { "@type": "HowToStep", "position": 3, "name": "边缘探针与主机接入（12–18分钟）", "text": "部署经校验的 vBerry + Vector 单向出站探针与 Linux/Windows 主机日志转发脚本。" },
+          { "@type": "HowToStep", "position": 4, "name": "云身份与终端绑定（18–24分钟）", "text": "配置微软 Entra ID 最小权限只读应用，完成 Bitdefender EDR / MDE 与 Action1 漏洞扫描映射。" },
+          { "@type": "HowToStep", "position": 5, "name": "8 项自动化上线验收（24–30分钟）", "text": "一键跑通日志、云接口、终端、自监控哨兵、实体风险评分与合规基线 8 项真机验收并签收。" }
         ]
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           { "@type": "Question", "name": "接入博迅托管 SOC 是否需要更换现有的防火墙或终端杀毒软件？", "acceptedAnswer": { "@type": "Answer", "text": "不需要。博迅采用开放式扩展检测架构，可直接接入现有的 Fortinet FortiGate、SonicWall、Ubiquiti UniFi、Cisco、微软 365 / Defender、Bitdefender GravityZone、Wazuh 与 Action1 等系统；如尚未部署 EDR 或漏洞扫描，也可直接打包纳入订阅方案。" } },
-          { "@type": "Question", "name": "如果某个月防火墙日志激增，会产生高额超量账单吗？", "acceptedAnswer": { "@type": "Answer", "text": "不会。不同于传统 SIEM 按每日日志 GB 计费、流量暴涨即产生不可控账单的模式，博迅采用以平台基础月费（$450 / $950 / $1,800）加受保护资产单价（$8 / $14 / $22）为核心的清晰计费结构，并在边缘侧内置智能降噪机制，预算高度可控。" } },
-          { "@type": "Question", "name": "受控自动响应（SOAR）会不会误封正常高管或业务服务器？", "acceptedAnswer": { "@type": "Answer", "text": "绝不会盲目自动执行。每一项高影响遏制动作（如隔离终端、禁用微软 365 账号、推送外部阻断 IP）均强制执行实时预演检查、人工明确二次确认，并全程写入不可篡改审计轨迹。" } },
-          { "@type": "Question", "name": "博迅能否支持分布在香港、新加坡、中国大陆、东南亚、欧美与拉美的跨国分支？", "acceptedAnswer": { "@type": "Answer", "text": "完全支持。博迅单向加密出站边缘探针（vBerry + Vector）无需暴露公网入站端口，内置 256 MB 断网本地 gzip 缓存，已稳定服务跨国多分支工厂、持牌金融机构与区域总部，并提供纯中文与纯英文双语运营与高管报告。" } },
-          { "@type": "Question", "name": "博迅如何协助企业应对 ISO 27001、SOC 2 或香港证监会（SFC）审计？", "acceptedAnswer": { "@type": "Answer", "text": "平台持续以真实遥测数据核验 12 项核心控制项（涵盖多因素认证、条件访问、CISA KEV 漏洞修补、终端防护在线率、日志连续性、证书有效期与事件响应），自动沉淀证据链并一键导出可供审计师查阅的月度/季度 PDF 报告。" } },
-          { "@type": "Question", "name": "已经部署了 Microsoft Sentinel、Splunk 或 IBM QRadar，博迅能否接管或平滑替代？", "acceptedAnswer": { "@type": "Answer", "text": "两种路径均可支持。若客户希望淘汰按 GB 计费的高昂传统 SIEM，可 30 分钟切换至博迅零信任托管 SOC + SIEM 一体化平台；若集团合规要求保留现有 Microsoft Sentinel、Splunk 或 IBM QRadar，博迅 SOC 同样支持接管规则调优与 7×24 告警分流响应。" } }
+          { "@type": "Question", "name": "如果某个月防火墙日志激增，会产生高额超量账单吗？", "acceptedAnswer": { "@type": "Answer", "text": "不会。博迅告别按每日日志 GB 计费模式，采用平台基础月费（$450 / $950 / $1,800）加受保护资产单价（$8 / $14 / $22）的清晰计费结构，并在边缘侧内置智能降噪机制，预算高度可控。" } },
+          { "@type": "Question", "name": "受控自动响应（SOAR）会不会误封正常高管或业务服务器？", "acceptedAnswer": { "@type": "Answer", "text": "绝不会盲目自动执行。每一项高影响遏制动作（隔离终端、禁用 Entra ID 账号、推送外部阻断 IP）均强制执行实时预演检查、人工明确二次确认，并全程写入不可篡改审计轨迹。" } },
+          { "@type": "Question", "name": "博迅能否支持分布在香港、新加坡、中国大陆、东南亚、欧美与拉美的跨国分支？", "acceptedAnswer": { "@type": "Answer", "text": "完全支持。单向加密出站边缘探针（vBerry + Vector）无需开放任何入站端口，内置 256 MB 断网本地 gzip 缓存，支持跨国多分支稳定回传并提供纯中文与纯英文双语运营与高管报告。" } },
+          { "@type": "Question", "name": "博迅如何协助企业应对 ISO 27001、SOC 2 或香港证监会（SFC）审计？", "acceptedAnswer": { "@type": "Answer", "text": "平台持续以真实遥测数据核验 12 项核心控制项（MFA、条件访问、CISA KEV 修补、EDR 在线率、日志连续性、SSL 证书与事件响应），自动沉淀证据链并一键导出月度/季度董事会级 PDF 报告。" } },
+          { "@type": "Question", "name": "已经部署了 Microsoft Sentinel、Splunk 或 IBM QRadar，博迅能否接管或平滑替代？", "acceptedAnswer": { "@type": "Answer", "text": "两种路径均可：既可 30 分钟平滑切换至博迅按资产计费的零信任 SOC + SIEM 平台，也可保留现有 Sentinel / Splunk / QRadar 实例，由博迅 7×24 SOC 认证分析师团队接管规则调优与告警闭环。" } }
         ]
       }
     ]
   }
   </script>
 
+  <!-- Automatic + Manual Light/Dark Mode Init (Same Engine as BerryOS V4.1) -->
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var qTheme = params.get('theme');
+        var saved = localStorage.getItem('brocent-soc-theme');
+        var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = qTheme ? qTheme === 'dark' : (saved ? saved === 'dark' : sysDark);
+        if (isDark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+
   <style>
-    body {
-      font-family: "Inter", "PingFang SC", "PingFang TC", "Hiragino Sans", "Noto Sans SC", system-ui, sans-serif;
-      font-feature-settings: "liga" 1, "calt" 1, "zero" 1, "tnum" 1;
+    :root {
+      color-scheme: light;
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --stone: #F5F4F0;
+      --stone-2: #EAE7DF;
+      --ink: #0B0C0F;
+      --ink-2: #1C1E26;
+      --ink-3: #4B5060;
+      --line: #DFDCD3;
+      --accent: #D94E1F;
+      --accent-hover: #BD3E13;
+      --teal: #0D5C63;
+      --teal-soft: #E8F3F3;
+      --green: #0A7B52;
+      --sans: "Inter", "PingFang SC", "PingFang HK", "Noto Sans SC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    .tabular-nums { font-variant-numeric: tabular-nums; }
-    .tab-active { background-color: #09090b; color: #ffffff; border-color: #09090b; }
+    html.dark {
+      color-scheme: dark;
+      --bg: #090B10;
+      --surface: #121722;
+      --stone: #101520;
+      --stone-2: #1B2333;
+      --ink: #F8FAFC;
+      --ink-2: #DCE4F0;
+      --ink-3: #9FB0C8;
+      --line: #253045;
+      --accent: #F05A28;
+      --accent-hover: #FF6E3D;
+      --teal: #2DD4BF;
+      --teal-soft: rgba(45, 212, 191, 0.14);
+      --green: #34D399;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      margin: 0; font-family: var(--sans); color: var(--ink); background: var(--bg);
+      -webkit-font-smoothing: antialiased; font-feature-settings: "tnum" 1; line-height: 1.65;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .mono { font-family: var(--mono); }
+    .nb { white-space: nowrap; }
+    .shell { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+    @media (min-width: 768px) { .shell { padding: 0 36px; } }
+    [hidden] { display: none !important; }
+
+    /* Header */
+    .top-header { background: var(--surface); border-bottom: 1px solid var(--line); }
+    html.dark .top-header { background: #0B0E15; }
+    .top-header-in { min-height: 58px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; }
+    .logo-mark { background: #0B0C0F; color: #FFFFFF; border: 1px solid transparent; }
+    html.dark .logo-mark { background: #172030; border-color: #33425B; color: #F8FAFC; }
+
+    /* Theme & Lang Controls */
+    .lang-switch { display: inline-flex; background: var(--stone); border: 1px solid var(--line); border-radius: 8px; padding: 2px; gap: 2px; }
+    .lang-opt { padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; color: var(--ink-3); cursor: pointer; border: none; background: transparent; transition: all 0.15s; }
+    .lang-opt.active { background: var(--ink); color: var(--bg); }
+    .theme-btn { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: var(--stone); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+    .theme-btn:hover { background: var(--stone-2); }
+    .icon-sun { display: none; }
+    html.dark .icon-moon { display: none; }
+    html.dark .icon-sun { display: block; }
+
+    /* Buttons */
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 10px; background: var(--accent); color: #FFFFFF; font-weight: 700; font-size: 14px; border: none; cursor: pointer; text-decoration: none; transition: all 0.15s; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 10px; background: var(--surface); color: var(--ink); font-weight: 700; font-size: 14px; border: 1px solid var(--line); cursor: pointer; text-decoration: none; transition: all 0.15s; }
+    .btn-outline:hover { border-color: var(--ink); background: var(--stone); }
+
+    /* Sticky 5-Tab Chapter Bar (BerryOS V4.1 Signature — Wraps Cleanly on Mobile) */
+    .chapter-bar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid #C8C4B8; box-shadow: 0 6px 20px rgba(11, 12, 15, 0.04);
+    }
+    html.dark .chapter-bar { background: rgba(11, 14, 21, 0.94); border-bottom-color: #253045; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48); }
+    .chapter-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+    .tab-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; }
+    @media (min-width: 1024px) { .tab-group { width: auto; gap: 8px; } }
+    .ctab {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 8px;
+      font-size: 13.5px; font-weight: 700; color: var(--ink-2); background: var(--stone);
+      border: 1px solid transparent; cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
+    }
+    html.dark .ctab { background: #161D2B; border-color: #253147; color: #DCE4F0; }
+    @media (max-width: 639px) { .ctab { font-size: 12.5px; padding: 6px 10px; flex: 1 1 auto; justify-content: center; } }
+    .ctab:hover { background: var(--stone-2); }
+    .ctab.active { background: #0B0C0F; color: #FFFFFF; box-shadow: 0 2px 8px rgba(11, 12, 15, 0.18); }
+    html.dark .ctab.active { background: #F8FAFC; color: #090B10; border-color: #F8FAFC; }
+    .ctab-badge { font-family: var(--mono); font-size: 10px; padding: 1px 6px; border-radius: 4px; background: rgba(13, 92, 99, 0.14); color: #0D5C63; font-weight: 800; }
+    html.dark .ctab-badge { background: rgba(45, 212, 191, 0.18); color: #5EEAD4; }
+    .ctab.active .ctab-badge { background: #2DD4BF; color: #041311; }
+    html.dark .ctab.active .ctab-badge { background: #0D5C63; color: #CCFBF1; }
+
+    /* SSR Tab Panels (All 5 Panels Stay in DOM for 100% Googlebot & LLM Crawlability) */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    @media print { .tab-panel { display: block !important; } }
+
+    /* Surfaces & Bands */
+    .hero-band { background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 55%, #F5F4F0 100%); border-bottom: 1px solid var(--line); }
+    html.dark .hero-band { background: radial-gradient(ellipse at 25% 0%, rgba(45, 212, 191, 0.09) 0%, transparent 58%), linear-gradient(180deg, #090B10 0%, #0D121B 100%); }
+    .band-stone { background: var(--stone); border-bottom: 1px solid var(--line); }
+    .band-white { background: var(--bg); border-bottom: 1px solid var(--line); }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+    .card-stone { background: var(--stone); border: 1px solid var(--line); border-radius: 14px; }
+
+    /* Typography */
+    .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); font-family: var(--mono); }
+    .hero-title { font-size: clamp(1.9rem, 3.6vw, 3.15rem); font-weight: 900; line-height: 1.15; letter-spacing: -0.025em; color: var(--ink); margin-top: 10px; }
+    .hero-desc { font-size: clamp(0.98rem, 1.25vw, 1.1rem); color: var(--ink-3); max-width: 760px; line-height: 1.75; }
+    .sec-h2 { font-size: clamp(1.35rem, 2.3vw, 2rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.22; color: var(--ink); }
+
+    /* BerryOS Anodized Studio Console Frame */
+    .studio-window {
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid #263145; background: #0C111B; color: #E2E8F0;
+      box-shadow: 0 24px 60px rgba(9, 11, 16, 0.18), 0 4px 16px rgba(9, 11, 16, 0.08);
+    }
+    html.dark .studio-window { box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55); border-color: #303E57; }
+    .studio-chrome {
+      padding: 10px 16px; background: #121926; border-bottom: 1px solid #222D40;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .url-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 3px 10px; border-radius: 6px;
+      background: #0A0F18; border: 1px solid #243045; font-family: var(--mono); font-size: 11px; color: #94A3B8;
+    }
+
+    /* Tables */
+    .geo-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    .geo-table thead th { padding: 12px 14px; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); background: var(--stone); }
+    .geo-table tbody td { padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-2); }
+    .geo-table tbody tr:hover td { background: var(--stone); }
+    .geo-highlight { background: var(--teal-soft) !important; color: var(--ink) !important; font-weight: 600; }
+
+    /* Accordion */
     details summary::-webkit-details-marker { display: none; }
-    details summary::after { content: '+'; font-family: ui-monospace, monospace; font-size: 1rem; line-height: 1; color: #71717a; flex-shrink: 0; }
-    details[open] summary::after { content: '−'; color: #09090b; }
-    input[type="range"] { accent-color: #0f766e; }
+    details summary::after { content: '+'; font-family: var(--mono); font-size: 1.1rem; color: var(--ink-3); flex-shrink: 0; }
+    details[open] summary::after { content: '−'; color: var(--accent); }
+    input[type="range"] { accent-color: var(--teal); }
   </style>
 </head>
-<body class="bg-white text-zinc-900 antialiased m-0 p-0 text-sm leading-relaxed">
+<body>
 
-  <!-- Top Preview, SEO/GEO Gate & 4-Locale Bar -->
-  <header class="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+  <!-- 1. TOP PRODUCT HEADER (Light/Dark + 3-Locale + SEO/GEO 99+ Gate + CTA) -->
+  <header class="top-header">
+    <div class="shell top-header-in">
       <div class="flex items-center gap-3 min-w-0">
-        <a href="./index.html" class="inline-flex items-center justify-center w-7 h-7 bg-black text-white font-bold text-xs shrink-0 hover:bg-zinc-800" title="Back to Preview Hub">B</a>
-        <div class="min-w-0">
-          <div class="font-semibold text-xs sm:text-sm truncate" data-i18n="hdrT"></div>
-          <div class="text-xs text-zinc-500 truncate" data-i18n="hdrS"></div>
+        <a href="./index.html" class="logo-mark w-8 h-8 rounded-lg inline-flex items-center justify-center font-black text-sm shrink-0" title="返回设计预览中心">B</a>
+        <div class="flex items-center gap-2.5 flex-wrap min-w-0">
+          <span class="font-black text-base sm:text-lg tracking-tight">Brocent Managed SOC</span>
+          <span class="hidden sm:inline-block text-xs font-bold px-2.5 py-0.5 rounded-md" style="background:var(--teal-soft);color:var(--teal);">
+            <span data-i18n="zh">托管安全运营中心 · 零信任 SIEM 一体化</span>
+            <span data-i18n="zh-tw" hidden>託管安全運營中心 · 零信任 SIEM 一體化</span>
+            <span data-i18n="en" hidden>24×7 Managed SOC &amp; Zero-Trust SIEM</span>
+          </span>
         </div>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button onclick="toggleSeoDrawer()" class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-teal-50 border border-teal-300 text-teal-900 font-mono text-xs font-semibold hover:bg-teal-100 transition-colors">
-          <span>SEO/GEO 99+</span>
-          <span id="seo-drawer-arrow">▾</span>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="toggleSeoDrawer()" class="px-2.5 py-1.5 rounded-lg text-xs mono font-bold border cursor-pointer" style="background:var(--teal-soft);color:var(--teal);border-color:var(--line);">
+          SEO/GEO 99+ <span id="seo-arrow">▾</span>
         </button>
-        <div class="inline-flex border border-zinc-300 bg-white p-0.5 text-xs">
-          <button onclick="setLang('zh')" id="lang-zh" class="px-2.5 py-1 font-medium tab-active">简</button>
-          <button onclick="setLang('en')" id="lang-en" class="px-2.5 py-1 font-medium text-zinc-500">EN</button>
-          <button onclick="setLang('zh-tw')" id="lang-zh-tw" class="px-2.5 py-1 font-medium text-zinc-500">繁</button>
-          <button onclick="setLang('ja')" id="lang-ja" class="px-2.5 py-1 font-medium text-zinc-500">日</button>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-opt active" data-lang-btn="zh" onclick="switchLang('zh')">简体</button>
+          <button type="button" class="lang-opt" data-lang-btn="zh-tw" onclick="switchLang('zh-tw')">繁體</button>
+          <button type="button" class="lang-opt" data-lang-btn="en" onclick="switchLang('en')">EN</button>
         </div>
+        <button type="button" id="themeToggle" onclick="toggleTheme()" class="theme-btn" aria-label="Toggle Light/Dark Mode" title="切换浅色 / 深色模式">
+          <svg class="icon-moon w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" /></svg>
+          <svg class="icon-sun w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z" /></svg>
+        </button>
+        <a href="https://www.brocent.com/zh/contact" target="_blank" class="hidden md:inline-flex btn-primary !py-2 !px-4 !text-xs">
+          <span data-i18n="zh">预约实景演示</span>
+          <span data-i18n="zh-tw" hidden>預約實景演示</span>
+          <span data-i18n="en" hidden>Book Live Demo</span>
+        </a>
       </div>
     </div>
 
-    <!-- Collapsible SEO / GEO 99+ Audit Verification Drawer (Preview Review Aid Only) -->
-    <div id="seo-drawer" class="hidden border-t border-zinc-200 bg-zinc-950 text-zinc-100">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 grid md:grid-cols-4 gap-4 text-xs">
-        <div class="p-3 bg-zinc-900 border border-zinc-800 space-y-1">
-          <div class="font-mono text-teal-400 font-semibold">① 结构化数据（5-Graph）</div>
-          <p class="text-zinc-300">已内嵌 `Service` + `OfferCatalog`（3套餐真实USD公开价）+ `HowTo`（30分钟5步）+ `FAQPage` + `BreadcrumbList`。</p>
+    <!-- Collapsible 99+ SEO/GEO Verification Drawer -->
+    <div id="seo-drawer" hidden class="border-t border-[#253045] bg-[#0B0F19] text-[#DCE4F0]">
+      <div class="shell py-4 grid md:grid-cols-4 gap-3 text-xs">
+        <div class="p-3 rounded-lg bg-[#121928] border border-[#253045]">
+          <div class="mono text-[#2DD4BF] font-bold mb-1">① 100% SSR 全量 5-Tab DOM</div>
+          <p class="text-[#9FB0C8] m-0">全部 5 个章节（概览/人/系统/设备/合规）均在初始静态 HTML 中完整输出，Googlebot 与 LLM 100% 抓取。</p>
         </div>
-        <div class="p-3 bg-zinc-900 border border-zinc-800 space-y-1">
-          <div class="font-mono text-teal-400 font-semibold">② GEO 答案优先与表格</div>
-          <p class="text-zinc-300">6 张语义化 HTML `table`（痛点解法、生态清单、30分钟上线、公开价对比、P1–P4 SLA、SIEM 对比）供 AI 引擎精准摘录。</p>
+        <div class="p-3 rounded-lg bg-[#121928] border border-[#253045]">
+          <div class="mono text-[#2DD4BF] font-bold mb-1">② 5-Graph Schema JSON-LD</div>
+          <p class="text-[#9FB0C8] m-0">内嵌 Organization + BreadcrumbList + Service/OfferCatalog（3套餐真实价）+ HowTo（30分钟5步）+ FAQPage。</p>
         </div>
-        <div class="p-3 bg-zinc-900 border border-zinc-800 space-y-1">
-          <div class="font-mono text-teal-400 font-semibold">③ 纯净单语 + Hreflang</div>
-          <p class="text-zinc-300">严格遵循文档红线：简/英/繁/日四语完全隔离无混排；完整 `canonical` 与 4 语 `hreflang` 映射。</p>
+        <div class="p-3 rounded-lg bg-[#121928] border border-[#253045]">
+          <div class="mono text-[#2DD4BF] font-bold mb-1">③ 纯净单语 + Hreflang 闭环</div>
+          <p class="text-[#9FB0C8] m-0">严格遵循文档红线无混排；完整 canonical 与 en / zh-Hans / zh-Hant / ja / x-default 映射。</p>
         </div>
-        <div class="p-3 bg-zinc-900 border border-zinc-800 space-y-1">
-          <div class="font-mono text-teal-400 font-semibold">④ SOC + SIEM 内容簇</div>
-          <p class="text-zinc-300">以 `security-operations-center-soc` 为母页，与 `siem-solutions`、`cybersecurity`、`report-central` 双向内链闭环。</p>
+        <div class="p-3 rounded-lg bg-[#121928] border border-[#253045]">
+          <div class="mono text-[#2DD4BF] font-bold mb-1">④ SOC × SIEM 统一内容簇</div>
+          <p class="text-[#9FB0C8] m-0">以 security-operations-center-soc 为母页，与 siem-solutions、cybersecurity、report-central 强互联。</p>
         </div>
       </div>
     </div>
   </header>
 
+  <!-- 2. STICKY 5-TAB CHAPTER BAR (Overview · People · Systems · Devices · Compliance) -->
+  <nav class="chapter-bar" aria-label="Managed SOC Chapters">
+    <div class="shell chapter-in">
+      <div class="tab-group" role="tablist">
+        <button type="button" role="tab" id="tabbtn-overview" aria-selected="true" aria-controls="panel-overview" class="ctab active" onclick="activateTab('overview')">
+          <span data-i18n="zh">产品概览</span>
+          <span data-i18n="zh-tw" hidden>產品概覽</span>
+          <span data-i18n="en" hidden>Overview</span>
+          <span class="ctab-badge">30m</span>
+        </button>
+        <button type="button" role="tab" id="tabbtn-people" aria-selected="false" aria-controls="panel-people" class="ctab" onclick="activateTab('people')">
+          <span data-i18n="zh">人 · 身份与协同</span>
+          <span data-i18n="zh-tw" hidden>人 · 身份與協同</span>
+          <span data-i18n="en" hidden>People &amp; Identity</span>
+          <span class="ctab-badge">UEBA</span>
+        </button>
+        <button type="button" role="tab" id="tabbtn-systems" aria-selected="false" aria-controls="panel-systems" class="ctab" onclick="activateTab('systems')">
+          <span data-i18n="zh">系统 · 零信任 SIEM</span>
+          <span data-i18n="zh-tw" hidden>系統 · 零信任 SIEM</span>
+          <span data-i18n="en" hidden>Systems &amp; SIEM</span>
+          <span class="ctab-badge">50+</span>
+        </button>
+        <button type="button" role="tab" id="tabbtn-devices" aria-selected="false" aria-controls="panel-devices" class="ctab" onclick="activateTab('devices')">
+          <span data-i18n="zh">设备 · 探针与边界</span>
+          <span data-i18n="zh-tw" hidden>設備 · 探針與邊界</span>
+          <span data-i18n="en" hidden>Devices &amp; Edge</span>
+          <span class="ctab-badge">vBerry</span>
+        </button>
+        <button type="button" role="tab" id="tabbtn-compliance" aria-selected="false" aria-controls="panel-compliance" class="ctab" onclick="activateTab('compliance')">
+          <span data-i18n="zh">合规与透明定价</span>
+          <span data-i18n="zh-tw" hidden>合規與透明定價</span>
+          <span data-i18n="en" hidden>Compliance &amp; Pricing</span>
+          <span class="ctab-badge">$450+</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
   <main>
-    <!-- 1. Hero Section + Live 5-Stage Noise Funnel & Telemetry Watchdog Console -->
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-12">
-      <div class="grid lg:grid-cols-12 gap-8 items-start">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="font-mono uppercase tracking-widest text-xs text-zinc-500" data-i18n="eyebrow"></span>
-          </div>
-          <h1 class="text-2xl sm:text-4xl font-bold tracking-tight leading-tight text-zinc-950" data-i18n="h1"></h1>
-          <p class="text-base text-zinc-600 leading-relaxed" data-i18n="desc"></p>
-          <div class="flex flex-wrap gap-3 pt-1">
-            <a href="#pricing-calc" class="px-6 py-3 bg-black text-white text-sm font-medium hover:bg-zinc-800 transition-colors" data-i18n="cta1"></a>
-            <a href="#report-sample" class="px-6 py-3 border border-zinc-300 text-zinc-800 text-sm font-medium hover:border-black transition-colors" data-i18n="cta2"></a>
-          </div>
-          <div class="pt-2 border-t border-zinc-200 text-xs text-zinc-500" data-i18n="trustNote"></div>
-        </div>
 
-        <!-- Swiss-Editorial Operational Console Visual (Replacing AI Slop; Production Slot for brocent-soc-v05.webm) -->
-        <div class="lg:col-span-5 border border-zinc-300 bg-white">
-          <div class="px-4 py-2.5 bg-zinc-950 text-white flex items-center justify-between text-xs font-mono">
-            <span class="flex items-center gap-2">
-              <span class="w-2 h-2 bg-teal-400 inline-block"></span>
-              <span data-i18n="conTitle"></span>
-            </span>
-            <span class="text-teal-400">WATCHDOG: 100%</span>
+    <!-- =========================================================================
+         TAB 1: EXECUTIVE OVERVIEW (Hero + Studio SOC Console + 4-Pillar Guide + 30-Min Go-Live + Pain Points)
+         ========================================================================= -->
+    <section id="panel-overview" role="tabpanel" aria-labelledby="tabbtn-overview" class="tab-panel active">
+      <div class="hero-band pt-10 pb-14 md:pt-14 md:pb-16">
+        <div class="shell">
+          <div class="eyebrow">
+            <span data-i18n="zh">博迅托管安全运营中心 · 7×24 人机协同安全运营</span>
+            <span data-i18n="zh-tw" hidden>博迅託管安全運營中心 · 7×24 人機協同安全運營</span>
+            <span data-i18n="en" hidden>BROCENT MANAGED SOC · 24×7 AI-AUGMENTED SECURITY OPERATIONS</span>
           </div>
 
-          <div class="p-4 space-y-3 bg-zinc-50/70">
-            <!-- 5-Stage Noise Reduction Funnel Bars -->
-            <div class="bg-white border border-zinc-200 p-3 space-y-2">
-              <div class="flex items-center justify-between text-[11px] font-mono">
-                <span class="font-semibold text-zinc-900" data-i18n="fnTitle"></span>
-                <span class="text-teal-700 font-semibold">99.98% NOISE CUT</span>
+          <h1 class="hero-title">
+            <span data-i18n="zh">企业级 7×24 托管安全运营中心，<br /><span class="nb">30 分钟标准化上线。</span></span>
+            <span data-i18n="zh-tw" hidden>企業級 7×24 託管安全運營中心，<br /><span class="nb">30 分鐘標準化上線。</span></span>
+            <span data-i18n="en" hidden>Enterprise-Grade 24×7 Managed SOC.<br /><span class="nb">Deployed in 30 Minutes.</span></span>
+          </h1>
+
+          <p class="hero-desc mt-4">
+            <span data-i18n="zh">告别海量告警疲劳与不可控的按流量 SIEM 账单。博迅围绕<strong>人（云身份与专家研判）</strong>、<strong>系统（零信任 SIEM 与漏洞碰撞）</strong>、<strong>设备（单向出站边缘探针与防火墙联动）</strong>与<strong>合规（三大框架 12 项控制自动映射）</strong>，将碎片化安全工具统一为一套按保护资产透明定价的商业级托管 SOC。</span>
+            <span data-i18n="zh-tw" hidden>告別海量警示疲勞與不可控的按流量 SIEM 帳單。博迅圍繞<strong>人（雲端身份與專家研判）</strong>、<strong>系統（零信任 SIEM 與漏洞碰撞）</strong>、<strong>設備（單向出站邊緣探針與防火牆聯動）</strong>與<strong>合規（三大框架 12 項控制自動映射）</strong>，將碎片化安全工具統一為按受保護資產透明定價的商業級託管 SOC。</span>
+            <span data-i18n="en" hidden>Stop drowning in alert fatigue and unpredictable per-gigabyte SIEM bills. Brocent unifies <strong>People</strong> (Entra ID UEBA &amp; human+AI triage), <strong>Systems</strong> (Zero-Trust SIEM &amp; CISA KEV collision), <strong>Devices</strong> (outbound-only vBerry probes &amp; 5-min firewall blocking), and <strong>Compliance</strong> (ISO 27001, SOC 2 &amp; HK SFC) under predictable asset-based pricing.</span>
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 mt-7">
+            <a href="https://www.brocent.com/zh/contact" target="_blank" class="btn-primary">
+              <span data-i18n="zh">预约 20 分钟实景演示 →</span>
+              <span data-i18n="zh-tw" hidden>預約 20 分鐘實景演示 →</span>
+              <span data-i18n="en" hidden>Request a Live SOC Demo →</span>
+            </a>
+            <button type="button" onclick="activateTab('compliance'); setTimeout(()=>document.getElementById('pricing-calc')?.scrollIntoView({behavior:'smooth'}),80);" class="btn-outline">
+              <span data-i18n="zh">透明定价试算（$450/月起）</span>
+              <span data-i18n="zh-tw" hidden>透明定價試算（$450/月起）</span>
+              <span data-i18n="en" hidden>Calculate Pricing ($450/mo+)</span>
+            </button>
+            <a href="https://www.brocent.com/zh/services/report-central/soc-log-management" target="_blank" class="btn-outline">
+              <span data-i18n="zh">获取高管月报样本</span>
+              <span data-i18n="zh-tw" hidden>獲取高管月報樣本</span>
+              <span data-i18n="en" hidden>Sample Executive PDF</span>
+            </a>
+          </div>
+
+          <!-- BERRYOS-GRADE STUDIO COMMAND CONSOLE (Synthetic Anonymized Multi-Panel Telemetry) -->
+          <div class="studio-window mt-10">
+            <div class="studio-chrome">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="w-3 h-3 rounded-full bg-[#F87171]"></span>
+                <span class="w-3 h-3 rounded-full bg-[#FBBF24]"></span>
+                <span class="w-3 h-3 rounded-full bg-[#34D399]"></span>
+                <div class="url-pill ml-1">
+                  <span class="text-[#34D399]">🔒</span>
+                  <span>soc.brocent.com/tenant/hk-sg-group</span>
+                  <span class="hidden md:inline text-[#5EEAD4] border-l border-[#2B3547] pl-2">TLS 1.3 · Zero Inbound Ports</span>
+                </div>
               </div>
-              <div class="space-y-1.5 text-[11px] font-mono tabular-nums">
-                <div class="flex items-center gap-2">
-                  <span class="w-24 text-zinc-500 truncate" data-i18n="fn1"></span>
-                  <div class="flex-1 bg-zinc-100 h-2"><div class="bg-zinc-400 h-2 w-full"></div></div>
-                  <span class="w-12 text-right text-zinc-600">48,200</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span class="w-24 text-zinc-500 truncate" data-i18n="fn2"></span>
-                  <div class="flex-1 bg-zinc-100 h-2"><div class="bg-zinc-600 h-2 w-[28%]"></div></div>
-                  <span class="w-12 text-right text-zinc-700">1,240</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span class="w-24 text-zinc-500 truncate" data-i18n="fn3"></span>
-                  <div class="flex-1 bg-zinc-100 h-2"><div class="bg-zinc-800 h-2 w-[10%]"></div></div>
-                  <span class="w-12 text-right text-zinc-800">38</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span class="w-24 text-zinc-900 font-semibold truncate" data-i18n="fn4"></span>
-                  <div class="flex-1 bg-zinc-100 h-2"><div class="bg-teal-700 h-2 w-[4%]"></div></div>
-                  <span class="w-12 text-right text-teal-700 font-bold">4</span>
-                </div>
-                <div class="flex items-center gap-2">
-                  <span class="w-24 text-red-700 font-semibold truncate" data-i18n="fn5"></span>
-                  <div class="flex-1 bg-zinc-100 h-2"><div class="bg-red-600 h-2 w-[2%]"></div></div>
-                  <span class="w-12 text-right text-red-700 font-bold">1 P1</span>
-                </div>
+              <div class="flex items-center gap-2 text-[11px] mono font-bold">
+                <span class="px-2 py-0.5 rounded bg-[#0D2E2B] text-[#5EEAD4] border border-[#14B8A6]/40">WATCHDOG: 16/16 ONLINE</span>
+                <span class="px-2 py-0.5 rounded bg-[#2A1712] text-[#FCA5A5] border border-[#EF4444]/40">P1 CONTAINED: 11m</span>
               </div>
             </div>
 
-            <!-- Governed SOAR Dry-Run & Containment Status -->
-            <div class="bg-white border border-zinc-200 p-3 space-y-1.5 text-[11px] font-mono">
-              <div class="flex items-center justify-between">
-                <span class="text-zinc-500" data-i18n="soarHdr"></span>
-                <span class="px-1.5 py-0.5 bg-teal-50 text-teal-800 border border-teal-200 font-semibold">DRY-RUN PASS</span>
+            <div class="p-5 md:p-6 grid lg:grid-cols-12 gap-5">
+              <!-- Left 7 cols: 5-Stage Noise Reduction + Live Threat Map Summary -->
+              <div class="lg:col-span-7 space-y-4">
+                <div class="p-4 rounded-xl bg-[#111827] border border-[#223047]">
+                  <div class="flex items-center justify-between text-xs mono mb-3">
+                    <span class="text-[#F8FAFC] font-bold">
+                      <span data-i18n="zh">五级自动降噪漏斗 · 实时收敛率 99.98%</span>
+                      <span data-i18n="zh-tw" hidden>五級自動降噪漏斗 · 即時收斂率 99.98%</span>
+                      <span data-i18n="en" hidden>5-Stage Automated Noise-Reduction Funnel · 99.98% Noise Cut</span>
+                    </span>
+                    <span class="text-[#2DD4BF]">24h Tenant Window</span>
+                  </div>
+                  <div class="space-y-2 text-[11px] mono">
+                    <div class="flex items-center gap-3"><span class="w-28 text-[#94A3B8]">L1 Raw Telemetry</span><div class="flex-1 bg-[#1E293B] h-2.5 rounded-sm overflow-hidden"><div class="bg-[#64748B] h-full w-full"></div></div><span class="w-14 text-right text-[#CBD5E1]">48,200</span></div>
+                    <div class="flex items-center gap-3"><span class="w-28 text-[#94A3B8]">L2 TI + 146k IOC</span><div class="flex-1 bg-[#1E293B] h-2.5 rounded-sm overflow-hidden"><div class="bg-[#38BDF8] h-full w-[32%]"></div></div><span class="w-14 text-right text-[#CBD5E1]">1,240</span></div>
+                    <div class="flex items-center gap-3"><span class="w-28 text-[#94A3B8]">L3 Entity RBA</span><div class="flex-1 bg-[#1E293B] h-2.5 rounded-sm overflow-hidden"><div class="bg-[#F59E0B] h-full w-[12%]"></div></div><span class="w-14 text-right text-[#FDE68A]">38</span></div>
+                    <div class="flex items-center gap-3"><span class="w-28 text-[#E2E8F0] font-bold">L4 Stitched Cases</span><div class="flex-1 bg-[#1E293B] h-2.5 rounded-sm overflow-hidden"><div class="bg-[#2DD4BF] h-full w-[5%]"></div></div><span class="w-14 text-right text-[#5EEAD4] font-bold">4</span></div>
+                    <div class="flex items-center gap-3"><span class="w-28 text-[#FCA5A5] font-bold">L5 P1 Escalated</span><div class="flex-1 bg-[#1E293B] h-2.5 rounded-sm overflow-hidden"><div class="bg-[#EF4444] h-full w-[2.5%]"></div></div><span class="w-14 text-right text-[#FCA5A5] font-bold">1 P1</span></div>
+                  </div>
+                </div>
+
+                <!-- 4-Dimension Live Posture Tiles -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                  <div class="p-3 rounded-lg bg-[#111827] border border-[#223047]">
+                    <div class="mono text-[10px] text-[#5EEAD4]">PEOPLE · UEBA</div>
+                    <div class="font-bold text-white mt-1">VIP 2× Guard</div>
+                    <div class="text-[11px] text-[#94A3B8] mt-0.5">Entra ID + MFA</div>
+                  </div>
+                  <div class="p-3 rounded-lg bg-[#111827] border border-[#223047]">
+                    <div class="mono text-[10px] text-[#5EEAD4]">SYSTEMS · SIEM</div>
+                    <div class="font-bold text-white mt-1">50+ Rules</div>
+                    <div class="text-[11px] text-[#94A3B8] mt-0.5">DNS + CISA KEV</div>
+                  </div>
+                  <div class="p-3 rounded-lg bg-[#111827] border border-[#223047]">
+                    <div class="mono text-[10px] text-[#5EEAD4]">DEVICES · EDGE</div>
+                    <div class="font-bold text-white mt-1">vBerry + Vector</div>
+                    <div class="text-[11px] text-[#94A3B8] mt-0.5">256MB Offline Buf</div>
+                  </div>
+                  <div class="p-3 rounded-lg bg-[#111827] border border-[#223047]">
+                    <div class="mono text-[10px] text-[#5EEAD4]">COMPLIANCE</div>
+                    <div class="font-bold text-white mt-1">12 / 12 Mapped</div>
+                    <div class="text-[11px] text-[#94A3B8] mt-0.5">ISO · SOC2 · SFC</div>
+                  </div>
+                </div>
               </div>
-              <div class="text-zinc-800" data-i18n="soarL1"></div>
-              <div class="text-zinc-600" data-i18n="soarL2"></div>
+
+              <!-- Right 5 cols: Active Cross-Entity Stitched Case & Governed SOAR -->
+              <div class="lg:col-span-5 p-4 rounded-xl bg-[#111827] border border-[#223047] flex flex-col justify-between space-y-3">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between text-[11px] mono">
+                    <span class="px-2 py-0.5 rounded bg-[#451212] text-[#FCA5A5] font-bold">CASE #8412 · RBA SCORE 94</span>
+                    <span class="text-[#34D399] font-bold">CONTAINED</span>
+                  </div>
+                  <div class="text-sm font-bold text-white">
+                    <span data-i18n="zh">跨实体自动串联案件：高管异常跨洲登录 + CISA KEV 主机外联</span>
+                    <span data-i18n="zh-tw" hidden>跨實體自動串聯案件：高管異常跨洲登入 + CISA KEV 主機外聯</span>
+                    <span data-i18n="en" hidden>Stitched Case: VIP Impossible Travel + CISA KEV Host Beaconing</span>
+                  </div>
+                  <div class="space-y-1.5 text-[11px] mono text-[#CBD5E1] border-t border-[#1F2C40] pt-2.5">
+                    <div><span class="text-[#64748B]">02:14:08</span> Entra ID: HK → Frankfurt (14 min) · <span class="text-[#FBBF24]">VIP ×2</span></div>
+                    <div><span class="text-[#64748B]">02:14:19</span> AI Pre-Triage: MITRE T1078 + T1071.004 DNS Tunnel</div>
+                    <div><span class="text-[#2DD4BF]">02:18:42</span> SOAR Dry-Run Pass → Session Revoked + EDR Isolated</div>
+                    <div><span class="text-[#2DD4BF]">02:20:00</span> FortiGate 5-Min Blocklist Feed Updated (ETag Sync)</div>
+                  </div>
+                </div>
+                <div class="pt-2.5 border-t border-[#1F2C40] flex items-center justify-between text-[11px] mono text-[#94A3B8]">
+                  <span>Audited by L2 Analyst · HK Desk</span>
+                  <span class="text-[#5EEAD4]">Zero Data Exfiltration</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="p-3.5 border-t border-zinc-200 bg-white flex items-center justify-between gap-4 text-xs">
-            <div>
-              <p class="font-semibold text-zinc-900" data-i18n="heroCT"></p>
-              <p class="text-zinc-500 mt-0.5 text-[11px]" data-i18n="heroCS"></p>
+          <!-- 4-KPI PROOF STRIP (Directly from Drive Spec) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mt-6">
+            <div class="card p-5">
+              <div class="text-2xl font-black mono" style="color:var(--teal);">30 min</div>
+              <div class="font-bold text-sm mt-1">
+                <span data-i18n="zh">标准化快速上线</span><span data-i18n="zh-tw" hidden>標準化快速上線</span><span data-i18n="en" hidden>Standardized Onboarding</span>
+              </div>
+              <p class="text-xs mt-1 m-0" style="color:var(--ink-3);">
+                <span data-i18n="zh">覆盖防火墙、云身份与终端的 8 项自动化真机验收</span><span data-i18n="zh-tw" hidden>涵蓋防火牆、雲端身份與終端的 8 項自動化真機驗收</span><span data-i18n="en" hidden>Automated 8-point Go-Live verification across firewall, cloud &amp; endpoints</span>
+              </p>
             </div>
-            <span class="px-2.5 py-1 bg-zinc-100 border border-zinc-300 font-mono text-teal-700 font-semibold shrink-0">30 MIN GO-LIVE</span>
+            <div class="card p-5">
+              <div class="text-2xl font-black mono" style="color:var(--teal);">50+</div>
+              <div class="font-bold text-sm mt-1">
+                <span data-i18n="zh">精选威胁检测规则</span><span data-i18n="zh-tw" hidden>精選威脅偵測規則</span><span data-i18n="en" hidden>Calibrated Detection Rules</span>
+              </div>
+              <p class="text-xs mt-1 m-0" style="color:var(--ink-3);">
+                <span data-i18n="zh">映射 MITRE ATT&amp;CK、Sigma、UEBA、DNS 隧道与在野漏洞</span><span data-i18n="zh-tw" hidden>映射 MITRE ATT&amp;CK、Sigma、UEBA、DNS 隧道與在野漏洞</span><span data-i18n="en" hidden>Mapped to MITRE ATT&amp;CK, Sigma, UEBA, DNS Tunneling &amp; CISA KEV</span>
+              </p>
+            </div>
+            <div class="card p-5">
+              <div class="text-2xl font-black mono" style="color:var(--teal);">146,000+</div>
+              <div class="font-bold text-sm mt-1">
+                <span data-i18n="zh">实时威胁情报规则</span><span data-i18n="zh-tw" hidden>即時威脅情資規則</span><span data-i18n="en" hidden>Live Threat Intel IOCs</span>
+              </div>
+              <p class="text-xs mt-1 m-0" style="color:var(--ink-3);">
+                <span data-i18n="zh">持续同步恶意 IP 与钓鱼/恶意域名情报自动碰撞</span><span data-i18n="zh-tw" hidden>持續同步惡意 IP 與釣魚/惡意網域情資自動碰撞</span><span data-i18n="en" hidden>Continuous malicious IP &amp; phishing domain matching refreshed automatically</span>
+              </p>
+            </div>
+            <div class="card p-5">
+              <div class="text-2xl font-black mono" style="color:var(--teal);">3 Frameworks</div>
+              <div class="font-bold text-sm mt-1">
+                <span data-i18n="zh">自动化合规映射</span><span data-i18n="zh-tw" hidden>自動化合規映射</span><span data-i18n="en" hidden>Automated Compliance</span>
+              </div>
+              <p class="text-xs mt-1 m-0" style="color:var(--ink-3);">
+                <span data-i18n="zh">持续核验 ISO/IEC 27001:2022、SOC 2 与香港 SFC 基线</span><span data-i18n="zh-tw" hidden>持續核驗 ISO/IEC 27001:2022、SOC 2 與香港 SFC 基線</span><span data-i18n="en" hidden>Real-time scoring for ISO/IEC 27001:2022, SOC 2 TSC &amp; HK SFC</span>
+              </p>
+            </div>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- 2. High-Contrast Black 4-KPI Proof-Point Strip (Directly from Drive Spec) -->
-    <section class="bg-black text-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-        <div id="kpi-strip" class="grid grid-cols-2 lg:grid-cols-4 gap-px bg-zinc-800 border border-zinc-800"></div>
-      </div>
-    </section>
-
-    <!-- 3. Section 2: Four Failure Modes of Legacy SIEM/MSSP vs Brocent Managed SOC -->
-    <section class="border-b border-zinc-200 bg-zinc-50">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-6">
-        <div class="max-w-3xl">
-          <p class="font-mono uppercase tracking-widest text-xs text-zinc-400 mb-2" data-i18n="painEyebrow"></p>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight" data-i18n="painH2"></h2>
-          <p class="text-sm text-zinc-600 mt-2" data-i18n="painSub"></p>
-        </div>
-        <div class="overflow-x-auto border-y border-zinc-200 bg-white">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead><tr id="pain-thead" class="border-t-2 border-b border-zinc-950 text-[11px] font-mono uppercase tracking-wider text-zinc-500"></tr></thead>
-            <tbody id="pain-tbody" class="divide-y divide-zinc-200"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Section 3: 8 Core Commercial SOC + Zero-Trust SIEM Pillars + 4-Stage Attack Flow SVG Sankey -->
-    <section class="border-b border-zinc-200 bg-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-8">
-        <div class="max-w-3xl">
-          <p class="font-mono uppercase tracking-widest text-xs text-zinc-400 mb-2" data-i18n="capEyebrow"></p>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight" data-i18n="capH2"></h2>
-          <p class="text-sm text-zinc-500 mt-2" data-i18n="capSub"></p>
-        </div>
-
-        <!-- Crisp Vector 4-Stage Attack Flow Sankey (Spec Section 10 Recommendation) -->
-        <div class="border border-zinc-300 bg-zinc-50 p-5 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-            <span class="font-semibold text-zinc-900" data-i18n="sankeyTitle"></span>
-            <span class="text-teal-700" data-i18n="sankeySub"></span>
-          </div>
-          <div class="overflow-x-auto bg-white border border-zinc-200 p-4">
-            <svg viewBox="0 0 920 210" class="w-full min-w-[680px] h-auto" role="img" aria-label="4-Stage Attack Flow Sankey Diagram">
-              <!-- Stage Headers -->
-              <text x="10" y="18" font-size="10" font-family="ui-monospace, monospace" fill="#71717a" font-weight="600">01 · THREAT VECTOR</text>
-              <text x="250" y="18" font-size="10" font-family="ui-monospace, monospace" fill="#71717a" font-weight="600">02 · MITRE ATT&amp;CK</text>
-              <text x="495" y="18" font-size="10" font-family="ui-monospace, monospace" fill="#71717a" font-weight="600">03 · CUSTOMER ASSET</text>
-              <text x="735" y="18" font-size="10" font-family="ui-monospace, monospace" fill="#0f766e" font-weight="600">04 · GOVERNED OUTCOME</text>
-
-              <!-- Flow Ribbons -->
-              <path d="M 190 52 C 220 52, 220 52, 250 52" stroke="#0f766e" stroke-width="14" fill="none" opacity="0.22"/>
-              <path d="M 190 108 C 220 108, 220 108, 250 108" stroke="#dc2626" stroke-width="12" fill="none" opacity="0.20"/>
-              <path d="M 190 164 C 220 164, 220 164, 250 164" stroke="#52525b" stroke-width="10" fill="none" opacity="0.18"/>
-
-              <path d="M 435 52 C 465 52, 465 52, 495 52" stroke="#0f766e" stroke-width="14" fill="none" opacity="0.22"/>
-              <path d="M 435 108 C 465 108, 465 108, 495 108" stroke="#dc2626" stroke-width="12" fill="none" opacity="0.20"/>
-              <path d="M 435 164 C 465 164, 465 164, 495 164" stroke="#52525b" stroke-width="10" fill="none" opacity="0.18"/>
-
-              <path d="M 675 52 C 705 52, 705 52, 735 52" stroke="#0f766e" stroke-width="14" fill="none" opacity="0.28"/>
-              <path d="M 675 108 C 705 108, 705 108, 735 108" stroke="#0f766e" stroke-width="12" fill="none" opacity="0.28"/>
-              <path d="M 675 164 C 705 164, 705 164, 735 164" stroke="#0f766e" stroke-width="10" fill="none" opacity="0.28"/>
-
-              <!-- Col 1 Nodes -->
-              <rect x="10" y="34" width="180" height="36" fill="#fafafa" stroke="#d4d4d8"/>
-              <text x="20" y="50" font-size="11" font-weight="700" fill="#09090b">Entra ID Impossible Travel</text>
-              <text x="20" y="63" font-size="9.5" font-family="ui-monospace, monospace" fill="#71717a">VIP Account · 2 Continents</text>
-
-              <rect x="10" y="90" width="180" height="36" fill="#fef2f2" stroke="#fecaca"/>
-              <text x="20" y="106" font-size="11" font-weight="700" fill="#991b1b">DNS Tunnel / C2 Beacon</text>
-              <text x="20" y="119" font-size="9.5" font-family="ui-monospace, monospace" fill="#b91c1c">High Entropy + 146k IOC Hit</text>
-
-              <rect x="10" y="146" width="180" height="36" fill="#fafafa" stroke="#d4d4d8"/>
-              <text x="20" y="162" font-size="11" font-weight="700" fill="#09090b">Perimeter Brute-Force</text>
-              <text x="20" y="175" font-size="9.5" font-family="ui-monospace, monospace" fill="#71717a">FortiGate / SonicWall VPN</text>
-
-              <!-- Col 2 Nodes -->
-              <rect x="250" y="34" width="185" height="36" fill="#ffffff" stroke="#09090b"/>
-              <text x="260" y="50" font-size="11" font-weight="700" fill="#09090b">TA0001 · Initial Access</text>
-              <text x="260" y="63" font-size="9.5" font-family="ui-monospace, monospace" fill="#52525b">T1078 Valid Accounts</text>
-
-              <rect x="250" y="90" width="185" height="36" fill="#ffffff" stroke="#09090b"/>
-              <text x="260" y="106" font-size="11" font-weight="700" fill="#09090b">TA0011 · Command &amp; Control</text>
-              <text x="260" y="119" font-size="9.5" font-family="ui-monospace, monospace" fill="#52525b">T1071.004 DNS + CISA KEV</text>
-
-              <rect x="250" y="146" width="185" height="36" fill="#ffffff" stroke="#09090b"/>
-              <text x="260" y="162" font-size="11" font-weight="700" fill="#09090b">TA0006 · Credential Access</text>
-              <text x="260" y="175" font-size="9.5" font-family="ui-monospace, monospace" fill="#52525b">T1110 Password Spraying</text>
-
-              <!-- Col 3 Nodes -->
-              <rect x="495" y="34" width="180" height="36" fill="#fafafa" stroke="#d4d4d8"/>
-              <text x="505" y="50" font-size="11" font-weight="700" fill="#09090b">CFO M365 Identity</text>
-              <text x="505" y="63" font-size="9.5" font-family="ui-monospace, monospace" fill="#0f766e">RBA Score: 92 (VIP 2×)</text>
-
-              <rect x="495" y="90" width="180" height="36" fill="#fafafa" stroke="#d4d4d8"/>
-              <text x="505" y="106" font-size="11" font-weight="700" fill="#09090b">FIN-WKS-04 (Unpatched)</text>
-              <text x="505" y="119" font-size="9.5" font-family="ui-monospace, monospace" fill="#b91c1c">KEV Collision · CVSS 9.8</text>
-
-              <rect x="495" y="146" width="180" height="36" fill="#fafafa" stroke="#d4d4d8"/>
-              <text x="505" y="162" font-size="11" font-weight="700" fill="#09090b">HK-HQ-FG200F</text>
-              <text x="505" y="175" font-size="9.5" font-family="ui-monospace, monospace" fill="#52525b">SSL-VPN Edge Gateway</text>
-
-              <!-- Col 4 Nodes -->
-              <rect x="735" y="34" width="175" height="36" fill="#f0fdfa" stroke="#0f766e"/>
-              <text x="745" y="50" font-size="11" font-weight="700" fill="#0f766e">Session Revoked</text>
-              <text x="745" y="63" font-size="9.5" font-family="ui-monospace, monospace" fill="#115e59">Entra ID SOAR · Audited</text>
-
-              <rect x="735" y="90" width="175" height="36" fill="#f0fdfa" stroke="#0f766e"/>
-              <text x="745" y="106" font-size="11" font-weight="700" fill="#0f766e">Host Isolated (EDR)</text>
-              <text x="745" y="119" font-size="9.5" font-family="ui-monospace, monospace" fill="#115e59">Bitdefender + Patch Ticket</text>
-
-              <rect x="735" y="146" width="175" height="36" fill="#f0fdfa" stroke="#0f766e"/>
-              <text x="745" y="162" font-size="11" font-weight="700" fill="#0f766e">5-Min Dynamic Block</text>
-              <text x="745" y="175" font-size="9.5" font-family="ui-monospace, monospace" fill="#115e59">HTTPS Feed + ETag Sync</text>
-            </svg>
-          </div>
-        </div>
-
-        <!-- 8 Core Pillars Grid -->
-        <div id="pillars-grid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-zinc-200 border border-zinc-200"></div>
-      </div>
-    </section>
-
-    <!-- 5. Section 4: Filterable 8-Category Third-Party Integration Ecosystem + Legacy SIEM Compatibility -->
-    <section id="ecosystem" class="border-b border-zinc-200 bg-zinc-50">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-6">
-        <div class="flex flex-wrap items-end justify-between gap-4">
+      <!-- 4-PILLAR INTERACTIVE GUIDE (People · Systems · Devices · Compliance -> Jump Into Deep Tabs!) -->
+      <div class="band-white py-14">
+        <div class="shell space-y-6">
           <div class="max-w-3xl">
-            <p class="font-mono uppercase tracking-widest text-xs text-zinc-400 mb-2" data-i18n="ecoEyebrow"></p>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight" data-i18n="ecoH2"></h2>
-            <p class="text-sm text-zinc-600 mt-2" data-i18n="ecoSub"></p>
-          </div>
-        </div>
-
-        <!-- Category Filter Pills -->
-        <div id="eco-filters" class="flex flex-wrap gap-2"></div>
-
-        <!-- Ecosystem Matrix Table -->
-        <div class="overflow-x-auto border-y border-zinc-200 bg-white">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead><tr id="eco-thead" class="border-t-2 border-b border-zinc-950 text-[11px] font-mono uppercase tracking-wider text-zinc-500"></tr></thead>
-            <tbody id="eco-tbody" class="divide-y divide-zinc-200"></tbody>
-          </table>
-        </div>
-
-        <!-- Bridge Box: Unified SOC + SIEM Cluster (Zero-Trust SIEM vs Existing Sentinel/Splunk/QRadar) -->
-        <div class="p-5 bg-white border border-zinc-300 grid md:grid-cols-12 gap-5 items-center">
-          <div class="md:col-span-8 space-y-1.5">
-            <span class="text-[11px] font-mono text-teal-700 font-semibold uppercase" data-i18n="siemBridgeTag"></span>
-            <h3 class="font-bold text-base text-zinc-950" data-i18n="siemBridgeH3"></h3>
-            <p class="text-xs text-zinc-600 leading-relaxed" data-i18n="siemBridgeDesc"></p>
-          </div>
-          <div class="md:col-span-4 flex flex-wrap md:justify-end gap-2 text-xs font-mono">
-            <span class="px-2.5 py-1 bg-zinc-100 border border-zinc-300">Zero-Trust SIEM</span>
-            <span class="px-2.5 py-1 bg-zinc-100 border border-zinc-300">Microsoft Sentinel</span>
-            <span class="px-2.5 py-1 bg-zinc-100 border border-zinc-300">Splunk</span>
-            <span class="px-2.5 py-1 bg-zinc-100 border border-zinc-300">IBM QRadar</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Section 5: Supported Log Formats, Protocols & Zero-Trust Edge Architecture -->
-    <section class="border-b border-zinc-200 bg-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-8">
-        <div class="max-w-3xl">
-          <p class="font-mono uppercase tracking-widest text-xs text-zinc-400 mb-2" data-i18n="ztEyebrow"></p>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight" data-i18n="ztH2"></h2>
-        </div>
-
-        <div class="grid lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-5 border border-zinc-200 bg-zinc-50 p-6 space-y-4">
-            <h3 class="font-bold text-sm border-b border-zinc-200 pb-2" data-i18n="protoH3"></h3>
-            <div id="proto-list" class="space-y-3 text-xs"></div>
-          </div>
-          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-px bg-zinc-200 border border-zinc-200" id="zt-rules"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. Section 6: 30-Minute Standardized Onboarding Horizontal 5-Node Timeline -->
-    <section class="border-b border-zinc-200 bg-zinc-50">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-6">
-        <div class="max-w-3xl">
-          <p class="font-mono uppercase tracking-widest text-xs text-zinc-400 mb-2" data-i18n="obEyebrow"></p>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight" data-i18n="obH2"></h2>
-          <p class="text-sm text-zinc-600 mt-1" data-i18n="obSub"></p>
-        </div>
-        <div id="ob-timeline" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-zinc-300 border border-zinc-300"></div>
-      </div>
-    </section>
-
-    <!-- 8. Section 7: Transparent Public Pricing + Interactive Asset/Site Calculator -->
-    <section id="pricing-calc" class="border-b border-zinc-200 bg-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-8">
-        <div class="max-w-3xl">
-          <p class="font-mono uppercase tracking-widest text-xs text-zinc-400 mb-2" data-i18n="prEyebrow"></p>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight" data-i18n="prH2"></h2>
-          <p class="text-sm text-zinc-600 mt-1" data-i18n="prSub"></p>
-        </div>
-
-        <!-- Interactive Live Pricing Estimator -->
-        <div class="p-6 border border-zinc-300 bg-zinc-50 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 pb-3">
-            <div>
-              <h3 class="font-bold text-sm" data-i18n="calcH3"></h3>
-              <p class="text-xs text-zinc-500" data-i18n="calcSub"></p>
+            <div class="eyebrow">
+              <span data-i18n="zh">四大安全运营支柱 · 点击进入专题深读</span>
+              <span data-i18n="zh-tw" hidden>四大安全運營支柱 · 點擊進入專題深讀</span>
+              <span data-i18n="en" hidden>FOUR PILLARS OF SECURITY OPERATIONS · EXPLORE BY CHAPTER</span>
             </div>
-            <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer bg-white px-3 py-1.5 border border-zinc-300">
-              <input type="checkbox" id="calc-annual" checked onchange="renderPricing()" class="accent-black" />
-              <span data-i18n="calcAnnual"></span>
-            </label>
+            <h2 class="sec-h2 mt-2">
+              <span data-i18n="zh">围绕「人、系统、设备、合规」构建零死角闭环</span>
+              <span data-i18n="zh-tw" hidden>圍繞「人、系統、設備、合規」構建零死角閉環</span>
+              <span data-i18n="en" hidden>Zero-Blind-Spot Defense Across People, Systems, Devices &amp; Compliance</span>
+            </h2>
           </div>
 
-          <div class="grid md:grid-cols-2 gap-6">
-            <div class="space-y-2">
-              <div class="flex justify-between text-xs font-medium">
-                <span data-i18n="calcAssetsL"></span>
-                <span class="font-mono font-bold text-teal-700 tabular-nums"><span id="calc-assets-val">50</span> <span data-i18n="calcAssetsU"></span></span>
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <button type="button" onclick="activateTab('people')" class="card p-6 text-left hover:border-[#0D5C63] transition cursor-pointer flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <span class="mono text-xs font-bold px-2 py-0.5 rounded" style="background:var(--teal-soft);color:var(--teal);">01 · PEOPLE</span>
+                <h3 class="font-black text-lg m-0"><span data-i18n="zh">人 · 身份与人机协同</span><span data-i18n="zh-tw" hidden>人 · 身份與人機協同</span><span data-i18n="en" hidden>People &amp; Identity</span></h3>
+                <p class="text-xs m-0" style="color:var(--ink-3);"><span data-i18n="zh">Entra ID 不可能旅行、UEBA 个体基线、高管双倍加权、数字人秒级初筛 + 7×24 专家复核与 GoPhish 防钓鱼演练。</span><span data-i18n="zh-tw" hidden>Entra ID 不可能旅行、UEBA 個體基線、高管雙倍加權、數位人秒級初篩 + 7×24 專家複核與 GoPhish 防釣魚演練。</span><span data-i18n="en" hidden>Entra ID Impossible Travel, UEBA rolling baselines, VIP weighting, AI+human 24×7 triage &amp; GoPhish simulations.</span></p>
               </div>
-              <input type="range" id="calc-assets" min="20" max="500" step="10" value="50" oninput="renderPricing()" class="w-full" />
-              <div class="flex justify-between text-[10px] font-mono text-zinc-400"><span>20</span><span>50</span><span>150</span><span>300</span><span>500+</span></div>
-            </div>
-            <div class="space-y-2">
-              <div class="flex justify-between text-xs font-medium">
-                <span data-i18n="calcSitesL"></span>
-                <span class="font-mono font-bold text-teal-700 tabular-nums"><span id="calc-sites-val">2</span> <span data-i18n="calcSitesU"></span></span>
+              <span class="text-xs font-bold" style="color:var(--accent);"><span data-i18n="zh">进入「人」专题页 →</span><span data-i18n="zh-tw" hidden>進入「人」專題頁 →</span><span data-i18n="en" hidden>Explore People Tab →</span></span>
+            </button>
+
+            <button type="button" onclick="activateTab('systems')" class="card p-6 text-left hover:border-[#0D5C63] transition cursor-pointer flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <span class="mono text-xs font-bold px-2 py-0.5 rounded" style="background:var(--teal-soft);color:var(--teal);">02 · SYSTEMS</span>
+                <h3 class="font-black text-lg m-0"><span data-i18n="zh">系统 · 零信任 SIEM</span><span data-i18n="zh-tw" hidden>系統 · 零信任 SIEM</span><span data-i18n="en" hidden>Systems &amp; SIEM</span></h3>
+                <p class="text-xs m-0" style="color:var(--ink-3);"><span data-i18n="zh">五级自动降噪、四阶段攻击流桑基图、DNS 隧道/DGA 检测、CISA KEV 漏洞碰撞，并兼容 Sentinel / Splunk / QRadar。</span><span data-i18n="zh-tw" hidden>五級自動降噪、四階段攻擊流桑基圖、DNS 隧道/DGA 偵測、CISA KEV 漏洞碰撞，並相容 Sentinel / Splunk / QRadar。</span><span data-i18n="en" hidden>5-Stage Funnel, 4-Stage Attack Flow Sankey, DNS Tunneling/DGA, CISA KEV collision &amp; Sentinel/Splunk/QRadar support.</span></p>
               </div>
-              <input type="range" id="calc-sites" min="1" max="12" step="1" value="2" oninput="renderPricing()" class="w-full" />
-              <div class="flex justify-between text-[10px] font-mono text-zinc-400"><span>1</span><span>2</span><span>4</span><span>8</span><span>12</span></div>
-            </div>
+              <span class="text-xs font-bold" style="color:var(--accent);"><span data-i18n="zh">进入「系统」专题页 →</span><span data-i18n="zh-tw" hidden>進入「系統」專題頁 →</span><span data-i18n="en" hidden>Explore Systems Tab →</span></span>
+            </button>
+
+            <button type="button" onclick="activateTab('devices')" class="card p-6 text-left hover:border-[#0D5C63] transition cursor-pointer flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <span class="mono text-xs font-bold px-2 py-0.5 rounded" style="background:var(--teal-soft);color:var(--teal);">03 · DEVICES</span>
+                <h3 class="font-black text-lg m-0"><span data-i18n="zh">设备 · 探针与边界</span><span data-i18n="zh-tw" hidden>設備 · 探針與邊界</span><span data-i18n="en" hidden>Devices &amp; Edge</span></h3>
+                <p class="text-xs m-0" style="color:var(--ink-3);"><span data-i18n="zh">vBerry + Vector 单向出站探针（0 入站端口 + 256MB 断网缓存）、7×24 自监控哨兵、5 分钟防火墙黑名单与 8 大类生态。</span><span data-i18n="zh-tw" hidden>vBerry + Vector 單向出站探針（0 入站埠 + 256MB 斷網快取）、7×24 自監控哨兵、5 分鐘防火牆黑名單與 8 大類生態。</span><span data-i18n="en" hidden>Outbound-only vBerry + Vector probes (256MB offline buffer), 24×7 Telemetry Watchdog, 5-min firewall blocklist &amp; 8 vendor groups.</span></p>
+              </div>
+              <span class="text-xs font-bold" style="color:var(--accent);"><span data-i18n="zh">进入「设备」专题页 →</span><span data-i18n="zh-tw" hidden>進入「設備」專題頁 →</span><span data-i18n="en" hidden>Explore Devices Tab →</span></span>
+            </button>
+
+            <button type="button" onclick="activateTab('compliance')" class="card p-6 text-left hover:border-[#0D5C63] transition cursor-pointer flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <span class="mono text-xs font-bold px-2 py-0.5 rounded" style="background:var(--teal-soft);color:var(--teal);">04 · COMPLIANCE</span>
+                <h3 class="font-black text-lg m-0"><span data-i18n="zh">合规与透明定价</span><span data-i18n="zh-tw" hidden>合規與透明定價</span><span data-i18n="en" hidden>Compliance &amp; Pricing</span></h3>
+                <p class="text-xs m-0" style="color:var(--ink-3);"><span data-i18n="zh">ISO 27001:2022 / SOC 2 / 香港 SFC 12 项控制实时映射、董事会双语 PDF 月报，及 $450/$950/$1,800 透明资产定价试算。</span><span data-i18n="zh-tw" hidden>ISO 27001:2022 / SOC 2 / 香港 SFC 12 項控制即時映射、董事會雙語 PDF 月報，及 $450/$950/$1,800 透明資產定價試算。</span><span data-i18n="en" hidden>Continuous 12-control ISO 27001 / SOC 2 / HK SFC mapping, boardroom PDF reports &amp; transparent $450/$950/$1,800 pricing calculator.</span></p>
+              </div>
+              <span class="text-xs font-bold" style="color:var(--accent);"><span data-i18n="zh">进入「合规与定价」→</span><span data-i18n="zh-tw" hidden>進入「合規與定價」→</span><span data-i18n="en" hidden>Explore Compliance Tab →</span></span>
+            </button>
           </div>
-
-          <div id="calc-cards" class="grid md:grid-cols-3 gap-4"></div>
-        </div>
-
-        <!-- Full 3-Tier Feature Comparison Matrix -->
-        <div class="overflow-x-auto border-y border-zinc-200 bg-white">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead><tr id="pr-thead" class="border-t-2 border-b border-zinc-950 text-[11px] font-mono uppercase tracking-wider text-zinc-500"></tr></thead>
-            <tbody id="pr-tbody" class="divide-y divide-zinc-200 tabular-nums"></tbody>
-          </table>
-        </div>
-
-        <!-- Optional Add-ons -->
-        <div class="space-y-3">
-          <h3 class="font-bold text-base" data-i18n="addonH3"></h3>
-          <div id="addon-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-zinc-200 border border-zinc-200"></div>
-          <p class="text-[11px] text-zinc-500" data-i18n="prLegal"></p>
         </div>
       </div>
-    </section>
 
-    <!-- 9. P1-P4 SLA Matrix + Monthly Report Sample (Report Central Linkage) -->
-    <section id="report-sample" class="border-b border-zinc-200 bg-zinc-50">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-12">
-        <div class="space-y-4">
-          <div>
-            <p class="font-mono uppercase tracking-widest text-xs text-zinc-400 mb-1" data-i18n="slaEyebrow"></p>
-            <h2 class="text-xl sm:text-2xl font-bold" data-i18n="slaH2"></h2>
+      <!-- FOUR FAILURE MODES VS BROCENT (GEO Table) -->
+      <div class="band-stone py-14">
+        <div class="shell space-y-6">
+          <div class="max-w-3xl">
+            <div class="eyebrow"><span data-i18n="zh">终结传统 SIEM 与外包安全运维的四大顽疾</span><span data-i18n="zh-tw" hidden>終結傳統 SIEM 與外包安全維運的四大頑疾</span><span data-i18n="en" hidden>ELIMINATING THE FOUR FAILURE MODES OF LEGACY SIEM &amp; MSSP</span></div>
+            <h2 class="sec-h2 mt-2"><span data-i18n="zh">为什么传统按 GB 计费 SIEM 总是「买了没人看、账单不可控」？</span><span data-i18n="zh-tw" hidden>為何傳統按 GB 計費 SIEM 總是「買了沒人看、帳單不可控」？</span><span data-i18n="en" hidden>Why Legacy Per-GB SIEMs Fail — And How Brocent Solves It</span></h2>
           </div>
-          <div class="overflow-x-auto border-y border-zinc-200 bg-white">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead><tr id="sla-thead" class="border-t-2 border-b border-zinc-950 text-[11px] font-mono uppercase tracking-wider text-zinc-500"></tr></thead>
-              <tbody id="sla-tbody" class="divide-y divide-zinc-200 tabular-nums"></tbody>
+          <div class="card overflow-x-auto">
+            <table class="geo-table">
+              <thead>
+                <tr>
+                  <th><span data-i18n="zh">企业痛点</span><span data-i18n="zh-tw" hidden>企業痛點</span><span data-i18n="en" hidden>Challenge</span></th>
+                  <th><span data-i18n="zh">传统 SIEM / 外包困局</span><span data-i18n="zh-tw" hidden>傳統 SIEM / 外包困局</span><span data-i18n="en" hidden>What Fails with Legacy Tools</span></th>
+                  <th class="geo-highlight"><span data-i18n="zh">博迅托管 SOC + 零信任 SIEM 解法</span><span data-i18n="zh-tw" hidden>博迅託管 SOC + 零信任 SIEM 解法</span><span data-i18n="en" hidden>How Brocent Managed SOC Solves It</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold whitespace-nowrap"><span data-i18n="zh">告警洪流与研判滞后</span><span data-i18n="zh-tw" hidden>警示洪流與研判滯後</span><span data-i18n="en" hidden>Alert Fatigue &amp; Slow Triage</span></td>
+                  <td><span data-i18n="zh">原始日志每天制造数千条误报，真正的入侵隐藏在海量待办中。</span><span data-i18n="zh-tw" hidden>原始日誌每天製造數千條誤報，真正的入侵隱藏在海量待辦中。</span><span data-i18n="en" hidden>Raw logs generate thousands of noisy alerts daily; real attacks hide in the backlog.</span></td>
+                  <td class="geo-highlight"><span data-i18n="zh">五级自动降噪漏斗 + 实体风险评分（RBA），将噪音收敛为按主机/账号优先级排序的高危案件档案。</span><span data-i18n="zh-tw" hidden>五級自動降噪漏斗 + 實體風險評分（RBA），將雜訊收斂為按主機/帳號優先級排序的高危案件檔案。</span><span data-i18n="en" hidden>5-Stage Automated Noise-Reduction Funnel collapses noisy telemetry into prioritized RBA entity dossiers.</span></td>
+                </tr>
+                <tr>
+                  <td class="font-bold whitespace-nowrap"><span data-i18n="zh">采集断流与静默盲区</span><span data-i18n="zh-tw" hidden>採集斷流與靜默盲區</span><span data-i18n="en" hidden>Silent Collector Blind Spots</span></td>
+                  <td><span data-i18n="zh">防火墙日志中断或云接口令牌过期数天无人察觉，安全监控形同虚设。</span><span data-i18n="zh-tw" hidden>防火牆日誌中斷或雲端介面權杖過期數天無人察覺，安全監控形同虛設。</span><span data-i18n="en" hidden>Firewalls or cloud APIs stop shipping logs for days—and nobody notices until a breach.</span></td>
+                  <td class="geo-highlight"><span data-i18n="zh">7×24 遥测自监控哨兵（Watchdog）持续巡检每一路日志、云接口与终端采集器，静默盲区即时告警。</span><span data-i18n="zh-tw" hidden>7×24 遙測自監控哨兵（Watchdog）持續巡檢每一路日誌、雲端介面與終端採集器，靜默盲區即時警示。</span><span data-i18n="en" hidden>24×7 Telemetry Watchdog continuously monitors every log pipeline, cloud API, and EDR sync, immediately flagging blind spots.</span></td>
+                </tr>
+                <tr>
+                  <td class="font-bold whitespace-nowrap"><span data-i18n="zh">安全工具各自为战</span><span data-i18n="zh-tw" hidden>安全工具各自為戰</span><span data-i18n="en" hidden>Disconnected Tool Silos</span></td>
+                  <td><span data-i18n="zh">终端杀毒、云端登录、漏洞扫描与边界防火墙数据割裂，无法还原完整攻击链。</span><span data-i18n="zh-tw" hidden>終端防毒、雲端登入、漏洞掃描與邊界防火牆資料割裂，無法還原完整攻擊鏈。</span><span data-i18n="en" hidden>Endpoint alerts, cloud sign-ins, CVEs, and firewall blocks live in separate consoles.</span></td>
+                  <td class="geo-highlight"><span data-i18n="zh">跨实体自动案件串联，将外部攻击源、受影响账号、终端主机与在野高危漏洞（CISA KEV）自动缝合为单一案件。</span><span data-i18n="zh-tw" hidden>跨實體自動案件串聯，將外部攻擊源、受影響帳號、終端主機與在野高危漏洞（CISA KEV）自動縫合為單一案件。</span><span data-i18n="en" hidden>Cross-Entity Incident Stitching automatically correlates attacker IPs, accounts, hosts, and CISA KEV vulnerabilities into unified cases.</span></td>
+                </tr>
+                <tr>
+                  <td class="font-bold whitespace-nowrap"><span data-i18n="zh">审计耗时与隐性账单</span><span data-i18n="zh-tw" hidden>審計耗時與隱性帳單</span><span data-i18n="en" hidden>Painful Audits &amp; Unpredictable Costs</span></td>
+                  <td><span data-i18n="zh">按每日日志 GB 计费导致预算失控，每次合规审计手工截图整理耗时数周。</span><span data-i18n="zh-tw" hidden>按每日日誌 GB 計費導致預算失控，每次合規審計手工截圖整理耗時數週。</span><span data-i18n="en" hidden>Per-GB ingestion overages punish growth, while compliance evidence takes weeks to assemble manually.</span></td>
+                  <td class="geo-highlight"><span data-i18n="zh">按保护资产清晰计费（$450/月起），内置 12 项自动化合规控制映射，一键生成董事会级中英文月度/季度 PDF 报告。</span><span data-i18n="zh-tw" hidden>按受保護資產清晰計費（$450/月起），內建 12 項自動化合規控制映射，一鍵產生董事會級中英文月度/季度 PDF 報告。</span><span data-i18n="en" hidden>Predictable Asset-Based Packaging (from $450/mo) with continuous 12-control compliance mapping and automated executive PDF reports.</span></td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </div>
-
-        <div class="bg-white border border-zinc-300 p-6 space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 pb-4">
-            <div>
-              <p class="font-mono uppercase tracking-widest text-xs text-teal-700 font-semibold" data-i18n="repEyebrow"></p>
-              <h3 class="text-lg font-bold mt-0.5" data-i18n="repH2"></h3>
-            </div>
-            <a href="https://www.brocent.com/zh/services/report-central/soc-log-management" target="_blank" class="px-4 py-2 bg-black text-white text-xs font-medium hover:bg-zinc-800 transition-colors" data-i18n="repBtn"></a>
-          </div>
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-            <div class="p-3.5 bg-zinc-50 border border-zinc-200"><div class="text-[10px] font-mono text-zinc-400" data-i18n="rk1L"></div><div class="text-base font-bold tabular-nums mt-0.5">14 / 16</div><div class="text-[11px] text-zinc-500" data-i18n="rk1S"></div></div>
-            <div class="p-3.5 bg-zinc-50 border border-zinc-200"><div class="text-[10px] font-mono text-zinc-400" data-i18n="rk2L"></div><div class="text-base font-bold tabular-nums mt-0.5">41.2 GB</div><div class="text-[11px] text-zinc-500" data-i18n="rk2S"></div></div>
-            <div class="p-3.5 bg-zinc-50 border border-zinc-200"><div class="text-[10px] font-mono text-zinc-400" data-i18n="rk3L"></div><div class="text-base font-bold tabular-nums text-teal-700 mt-0.5">7m / 34m</div><div class="text-[11px] text-zinc-500" data-i18n="rk3S"></div></div>
-            <div class="p-3.5 bg-zinc-50 border border-zinc-200"><div class="text-[10px] font-mono text-zinc-400" data-i18n="rk4L"></div><div class="text-base font-bold tabular-nums mt-0.5">12 Controls</div><div class="text-[11px] text-zinc-500" data-i18n="rk4S"></div></div>
-          </div>
-          <p class="text-xs text-zinc-600 leading-relaxed" data-i18n="repDesc"></p>
-        </div>
       </div>
-    </section>
 
-    <!-- 10. Unified Content Cluster Links + FAQ Accordion -->
-    <section class="border-b border-zinc-200 bg-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-12">
-        <div class="space-y-4">
+      <!-- 30-MINUTE STANDARDIZED ONBOARDING HORIZONTAL TIMELINE -->
+      <div class="band-white py-14">
+        <div class="shell space-y-6">
           <div class="max-w-3xl">
-            <p class="font-mono uppercase tracking-widest text-xs text-zinc-400 mb-1" data-i18n="clEyebrow"></p>
-            <h2 class="text-xl font-bold" data-i18n="clH2"></h2>
+            <div class="eyebrow"><span data-i18n="zh">30 分钟标准化上线 · 8 项真机验收</span><span data-i18n="zh-tw" hidden>30 分鐘標準化上線 · 8 項真機驗收</span><span data-i18n="en" hidden>30-MINUTE STANDARDIZED ONBOARDING</span></div>
+            <h2 class="sec-h2 mt-2"><span data-i18n="zh">从签约到 7×24 全天候护航，只需 30 分钟</span><span data-i18n="zh-tw" hidden>從簽約到 7×24 全天候護航，只需 30 分鐘</span><span data-i18n="en" hidden>From Contract Signature to Live 24×7 Protection in 30 Minutes</span></h2>
           </div>
-          <div id="cluster-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            <div class="card-stone p-5 space-y-2"><span class="mono text-xs font-bold px-2 py-0.5 rounded bg-[#0B0C0F] text-white">0 – 5 min</span><h3 class="font-bold text-sm m-0"><span data-i18n="zh">1. 零信任租户开户</span><span data-i18n="zh-tw" hidden>1. 零信任租戶開戶</span><span data-i18n="en" hidden>1. Zero-Trust Provisioning</span></h3><p class="text-xs m-0" style="color:var(--ink-3);"><span data-i18n="zh">幂等创建隔离空间、签发专属采集令牌、建档加密凭据并核验情报源。</span><span data-i18n="zh-tw" hidden>冪等建立隔離空間、簽發專屬採集權杖、建檔加密憑據並核驗情資源。</span><span data-i18n="en" hidden>Idempotent tenant creation, isolated ingest tokens, encrypted vault &amp; threat feed check.</span></p></div>
+            <div class="card-stone p-5 space-y-2"><span class="mono text-xs font-bold px-2 py-0.5 rounded bg-[#0B0C0F] text-white">5 – 12 min</span><h3 class="font-bold text-sm m-0"><span data-i18n="zh">2. 防火墙与 DNS 接入</span><span data-i18n="zh-tw" hidden>2. 防火牆與 DNS 接入</span><span data-i18n="en" hidden>2. Perimeter &amp; DNS Setup</span></h3><p class="text-xs m-0" style="color:var(--ink-3);"><span data-i18n="zh">下发标准化 FortiGate / SonicWall 配置，开启日志、DNS 审计、SNMPv3 及 5 分钟黑名单。</span><span data-i18n="zh-tw" hidden>下發標準化 FortiGate / SonicWall 設定，開啟日誌、DNS 審計、SNMPv3 及 5 分鐘黑名單。</span><span data-i18n="en" hidden>Apply hardened FortiGate/SonicWall config for Syslog, DNS logging, SNMPv3 &amp; 5-min blocklist.</span></p></div>
+            <div class="card-stone p-5 space-y-2"><span class="mono text-xs font-bold px-2 py-0.5 rounded bg-[#0B0C0F] text-white">12 – 18 min</span><h3 class="font-bold text-sm m-0"><span data-i18n="zh">3. 边缘探针与主机接入</span><span data-i18n="zh-tw" hidden>3. 邊緣探針與主機接入</span><span data-i18n="en" hidden>3. Edge Probe &amp; Servers</span></h3><p class="text-xs m-0" style="color:var(--ink-3);"><span data-i18n="zh">部署经校验的 vBerry + Vector 边缘配置与 Linux/Windows 主机日志转发脚本。</span><span data-i18n="zh-tw" hidden>部署經校驗的 vBerry + Vector 邊緣設定與 Linux/Windows 主機日誌轉寄腳本。</span><span data-i18n="en" hidden>Deploy pre-validated Vector edge config and Linux/Windows forwarding with dry-run check.</span></p></div>
+            <div class="card-stone p-5 space-y-2"><span class="mono text-xs font-bold px-2 py-0.5 rounded bg-[#0B0C0F] text-white">18 – 24 min</span><h3 class="font-bold text-sm m-0"><span data-i18n="zh">4. 云身份与终端绑定</span><span data-i18n="zh-tw" hidden>4. 雲端身份與終端綁定</span><span data-i18n="en" hidden>4. Cloud Identity &amp; EDR</span></h3><p class="text-xs m-0" style="color:var(--ink-3);"><span data-i18n="zh">配置微软 Entra ID 最小权限只读应用，完成 Bitdefender EDR 与漏洞扫描客户映射。</span><span data-i18n="zh-tw" hidden>設定微軟 Entra ID 最小權限唯讀應用，完成 Bitdefender EDR 與漏洞掃描客戶映射。</span><span data-i18n="en" hidden>Connect least-privilege Entra ID read-only app, Bitdefender EDR &amp; vulnerability scanners.</span></p></div>
+            <div class="card p-5 space-y-2" style="border-color:var(--teal);"><span class="mono text-xs font-bold px-2 py-0.5 rounded text-white" style="background:var(--teal);">24 – 30 min</span><h3 class="font-bold text-sm m-0"><span data-i18n="zh">5. 8 项自动化上线验收</span><span data-i18n="zh-tw" hidden>5. 8 項自動化上線驗收</span><span data-i18n="en" hidden>5. 8-Point Go-Live Check</span></h3><p class="text-xs m-0" style="color:var(--ink-3);"><span data-i18n="zh">一键跑通日志、云接口、终端、自监控哨兵、风险评分与合规基线 8 项真机验收并签收。</span><span data-i18n="zh-tw" hidden>一鍵跑通日誌、雲端介面、終端、自監控哨兵、風險評分與合規基線 8 項真機驗收並簽收。</span><span data-i18n="en" hidden>Execute automated 8-point acceptance across logs, APIs, Watchdog, RBA &amp; compliance baseline.</span></p></div>
+          </div>
         </div>
+      </div>
 
-        <div class="space-y-4 pt-6 border-t border-zinc-200">
+      <!-- FAQ ACCORDION ON OVERVIEW -->
+      <div class="band-stone py-14">
+        <div class="shell space-y-6">
           <div>
-            <p class="font-mono uppercase tracking-widest text-xs text-zinc-400 mb-1" data-i18n="faqEyebrow"></p>
-            <h2 class="text-xl font-bold" data-i18n="faqH2"></h2>
+            <div class="eyebrow">FAQ · <span data-i18n="zh">常见问答</span><span data-i18n="zh-tw" hidden>常見問答</span><span data-i18n="en" hidden>FREQUENTLY ASKED QUESTIONS</span></div>
+            <h2 class="sec-h2 mt-2"><span data-i18n="zh">关于博迅托管 SOC 与零信任 SIEM 的 6 个核心问题</span><span data-i18n="zh-tw" hidden>關於博迅託管 SOC 與零信任 SIEM 的 6 個核心問題</span><span data-i18n="en" hidden>6 Key Questions on Brocent Managed SOC &amp; Zero-Trust SIEM</span></h2>
           </div>
-          <div id="faq-list" class="divide-y divide-zinc-200 border-y border-zinc-200"></div>
+          <div class="card divide-y" style="border-color:var(--line);">
+            <details class="p-5" open><summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm"><span data-i18n="zh">问 1：接入博迅托管 SOC 是否需要更换现有的防火墙或终端杀毒软件？</span><span data-i18n="zh-tw" hidden>問 1：接入博迅託管 SOC 是否需要更換現有的防火牆或終端防毒軟件？</span><span data-i18n="en" hidden>Q1: Do we need to replace our existing firewall or antivirus?</span></summary><p class="mt-2.5 text-xs m-0" style="color:var(--ink-3);"><span data-i18n="zh">不需要。博迅采用开放式检测架构，可直接接入您现有的 Fortinet FortiGate、SonicWall、微软 365 / Defender、Bitdefender GravityZone、Wazuh 与 Action1 等系统；如尚未部署 EDR 或漏洞扫描，也可直接打包纳入订阅方案。</span><span data-i18n="zh-tw" hidden>不需要。博迅採用開放式偵測架構，可直接接入您現有的 Fortinet FortiGate、SonicWall、微軟 365 / Defender、Bitdefender GravityZone、Wazuh 與 Action1 等系統；如尚未部署 EDR 或漏洞掃描，也可直接打包納入訂閱方案。</span><span data-i18n="en" hidden>No. Brocent operates on an Open XDR architecture, integrating directly with Fortinet FortiGate, SonicWall, Microsoft 365 / Defender, Bitdefender GravityZone, Wazuh, and Action1. If you lack EDR or vulnerability scanning, we can bundle them cleanly.</span></p></details>
+            <details class="p-5"><summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm"><span data-i18n="zh">问 2：如果某个月防火墙日志激增，会产生高额超量账单吗？</span><span data-i18n="zh-tw" hidden>問 2：如果某個月防火牆日誌激增，會產生高額超量帳單嗎？</span><span data-i18n="en" hidden>Q2: Will unexpected log spikes cause surprise overage invoices?</span></summary><p class="mt-2.5 text-xs m-0" style="color:var(--ink-3);"><span data-i18n="zh">不会。不同于传统 SIEM 按每日日志 GB 计费的模式，博迅采用以受保护资产与站点数为核心的清晰计费结构，并在边缘侧内置智能降噪机制，预算高度可控。</span><span data-i18n="zh-tw" hidden>不會。不同於傳統 SIEM 按每日日誌 GB 計費的模式，博迅採用以受保護資產與站點數為核心的清晰計費結構，並在邊緣側內建智能降噪機制，預算高度可控。</span><span data-i18n="en" hidden>No. Unlike legacy SIEMs that penalize you per gigabyte of noisy firewall traffic, our pricing is anchored on predictable protected assets and monitored sites with smart edge filtering built in.</span></p></details>
+            <details class="p-5"><summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm"><span data-i18n="zh">问 3：受控自动响应（SOAR）会不会误封正常高管或业务服务器？</span><span data-i18n="zh-tw" hidden>問 3：受控自動應變（SOAR）會不會誤封正常高管或業務伺服器？</span><span data-i18n="en" hidden>Q3: How does Governed SOAR protect us from accidental disruptions?</span></summary><p class="mt-2.5 text-xs m-0" style="color:var(--ink-3);"><span data-i18n="zh">绝不会盲目自动执行。每一项高影响遏制动作（隔离终端、禁用微软 365 账号、推送外部阻断 IP）均强制执行实时预演检查、人工明确二次确认，并全程写入不可篡改审计轨迹。</span><span data-i18n="zh-tw" hidden>絕不會盲目自動執行。每一項高影響圍堵動作（隔離終端、停用微軟 365 帳號、推送外部阻斷 IP）均強制執行即時預演檢查、人工明確二次確認，並全程寫入不可篡改審計軌跡。</span><span data-i18n="en" hidden>Every high-impact containment action—isolating a host, disabling an Entra ID account, or pushing an external IP block—requires a mandatory live dry-run pre-flight check, explicit human confirmation, and immutable audit logging.</span></p></details>
+            <details class="p-5"><summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm"><span data-i18n="zh">问 4：博迅能否支持分布在香港、新加坡、中国大陆、东南亚与欧美的跨国分支？</span><span data-i18n="zh-tw" hidden>問 4：博迅能否支援分佈在香港、新加坡、中國大陸、東南亞與歐美的跨國分支？</span><span data-i18n="en" hidden>Q4: Can Brocent support cross-border offices across APAC, Europe &amp; Americas?</span></summary><p class="mt-2.5 text-xs m-0" style="color:var(--ink-3);"><span data-i18n="zh">完全支持。单向加密出站边缘探针无需暴露公网端口，已稳定服务跨国多分支工厂、持牌金融机构与区域总部，并提供纯中文与纯英文双语运营与高管报告。</span><span data-i18n="zh-tw" hidden>完全支援。單向加密出站邊緣探針無需暴露公網連接埠，已穩定服務跨國多分支工廠、持牌金融機構與區域總部，並提供純中文與純英文雙語運營與高管報告。</span><span data-i18n="en" hidden>Yes. Our outbound-only zero-trust edge probe works seamlessly across distributed offices and factories in Hong Kong, Singapore, Mainland China, Southeast Asia, Europe, and the Americas with bilingual EN/ZH operations.</span></p></details>
+            <details class="p-5"><summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm"><span data-i18n="zh">问 5：博迅如何协助企业应对 ISO 27001、SOC 2 或香港证监会（SFC）审计？</span><span data-i18n="zh-tw" hidden>問 5：博迅如何協助企業應對 ISO 27001、SOC 2 或香港證監會（SFC）審計？</span><span data-i18n="en" hidden>Q5: How does Brocent help with ISO 27001, SOC 2, or Hong Kong SFC audits?</span></summary><p class="mt-2.5 text-xs m-0" style="color:var(--ink-3);"><span data-i18n="zh">平台持续以真实遥测数据核验 12 项核心控制项（MFA、条件访问、CISA KEV 修补、终端防护在线率、日志连续性、证书有效期与事件响应），自动沉淀证据链并一键导出月度/季度 PDF 报告。</span><span data-i18n="zh-tw" hidden>平台持續以真實遙測資料核驗 12 項核心控制項（MFA、條件式存取、CISA KEV 修補、終端防護在線率、日誌連續性、憑證有效期與事件應變），自動沉澱證據鏈並一鍵匯出月度/季度 PDF 報告。</span><span data-i18n="en" hidden>Our platform continuously evaluates 12 core security controls against live telemetry—MFA, Conditional Access, CISA KEV patching, EDR health, log continuity, SSL expiry, and incident response—and exports audit-ready PDF reports.</span></p></details>
+            <details class="p-5"><summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm"><span data-i18n="zh">问 6：已经部署了 Microsoft Sentinel、Splunk 或 IBM QRadar，博迅能否接管或平滑替代？</span><span data-i18n="zh-tw" hidden>問 6：已經部署了 Microsoft Sentinel、Splunk 或 IBM QRadar，博迅能否接管或平滑替代？</span><span data-i18n="en" hidden>Q6: What if we already run Microsoft Sentinel, Splunk, or IBM QRadar?</span></summary><p class="mt-2.5 text-xs m-0" style="color:var(--ink-3);"><span data-i18n="zh">两种路径均可支持：您既可以 30 分钟平滑迁移至博迅按资产计费的零信任 SOC + SIEM 平台大幅压降成本，也可保留现有 Sentinel / Splunk / QRadar 实例，由博迅 7×24 SOC 团队接管规则调优与告警闭环。</span><span data-i18n="zh-tw" hidden>兩種路徑均可支援：您既可以 30 分鐘平滑遷移至博迅按資產計費的零信任 SOC + SIEM 平台大幅壓降成本，也可保留現有 Sentinel / Splunk / QRadar 實例，由博迅 7×24 SOC 團隊接管規則調優與警示閉環。</span><span data-i18n="en" hidden>Both paths are supported: migrate in 30 minutes to Brocent's asset-priced zero-trust SOC + SIEM, or keep your existing Sentinel/Splunk/QRadar tenant under Brocent's 24×7 analyst management.</span></p></details>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 11. Closing Dark CTA Banner (Directly from Drive Spec Section 9) -->
-    <section class="bg-black text-white">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+    <!-- =========================================================================
+         TAB 2: PEOPLE & IDENTITY (围绕「人」：UEBA、不可能旅行、高管加权、人机协同、GoPhish、SLA)
+         ========================================================================= -->
+    <section id="panel-people" role="tabpanel" aria-labelledby="tabbtn-people" class="tab-panel">
+      <!-- Intro Band -->
+      <div class="hero-band py-12">
+        <div class="shell">
+          <div class="eyebrow">CHAPTER 01 · PEOPLE &amp; IDENTITY</div>
+          <h2 class="sec-h2 mt-2"><span data-i18n="zh">围绕「人」的纵深防御：守住高管身份、员工操作与 7×24 专家响应</span><span data-i18n="zh-tw" hidden>圍繞「人」的縱深防禦：守住高管身份、員工操作與 7×24 專家應變</span><span data-i18n="en" hidden>Human-Centric Defense: Protecting VIP Identities, User Behavior &amp; 24×7 Expert Triage</span></h2>
+          <p class="hero-desc mt-3"><span data-i18n="zh">80% 以上的现代入侵始于被窃取的身份凭据与钓鱼邮件。博迅通过个体 UEBA 行为基线、高管与财务自动权重加权、数字人秒级初筛与人类安全专家把关，在攻击者冒充高管发起汇款或窃取邮箱前完成阻断。</span><span data-i18n="zh-tw" hidden>80% 以上的現代入侵始於被竊取的身份憑據與釣魚郵件。博迅透過個體 UEBA 行為基線、高管與財務自動權重加權、數位人秒級初篩與人類資訊保安專家把關，在攻擊者冒充高管前完成阻斷。</span><span data-i18n="en" hidden>Over 80% of modern breaches begin with compromised identities or phishing. Brocent combines per-user UEBA baselines, automatic VIP weighting, AI pre-triage, and 24×7 human analysts to stop account takeovers before business damage occurs.</span></p>
+        </div>
+      </div>
+
+      <!-- Visual-Text Block 1: Left Text / Right Entra ID Impossible Travel & VIP Weighting Mockup -->
+      <div class="band-white py-14">
+        <div class="shell grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5 space-y-4">
+            <span class="mono text-xs font-bold px-2.5 py-1 rounded" style="background:var(--teal-soft);color:var(--teal);">UEBA · IMPOSSIBLE TRAVEL · VIP 2×</span>
+            <h3 class="text-xl font-black m-0"><span data-i18n="zh">用户行为基线（UEBA）、跨洲不可能旅行与高管权重加权</span><span data-i18n="zh-tw" hidden>用戶行為基線（UEBA）、跨洲不可能旅行與高管權重加權</span><span data-i18n="en" hidden>UEBA Rolling Baselines, Impossible Travel &amp; VIP Weighting</span></h3>
+            <ul class="space-y-3 text-sm m-0 pl-0 list-none" style="color:var(--ink-2);">
+              <li class="flex gap-2.5"><span style="color:var(--teal);" class="font-bold">■</span><span><strong><span data-i18n="zh">跨国不可能旅行检测</span><span data-i18n="zh-tw" hidden>跨國不可能旅行偵測</span><span data-i18n="en" hidden>Geo-Velocity Impossible Travel</span></strong>：<span data-i18n="zh">自动计算同一账号相邻登录的地理距离与时间速度，精准识别几分钟内跨洲异常登录。</span><span data-i18n="zh-tw" hidden>自動計算同一帳號相鄰登入的地理距離與時間速度，精準識別數分鐘內跨洲異常登入。</span><span data-i18n="en" hidden>Calculates physical travel velocity between consecutive logins to flag cross-continent takeovers.</span></span></li>
+              <li class="flex gap-2.5"><span style="color:var(--teal);" class="font-bold">■</span><span><strong><span data-i18n="zh">个体滚动行为基线</span><span data-i18n="zh-tw" hidden>個體滾動行為基線</span><span data-i18n="en" hidden>Per-Account Rolling Baselines</span></strong>：<span data-i18n="zh">捕捉首次罕见国家登录、24 小时多国扩散、非工作时段特权命令行/云管理与隐藏邮箱转发规则。</span><span data-i18n="zh-tw" hidden>捕捉首次罕見國家登入、24 小時多國擴散、非工作時段特權操作與隱藏信箱轉寄規則。</span><span data-i18n="en" hidden>Catches first-time rare countries, 24h multi-country spread, off-hours admin CLI &amp; hidden inbox rules.</span></span></li>
+              <li class="flex gap-2.5"><span style="color:var(--teal);" class="font-bold">■</span><span><strong><span data-i18n="zh">高管与财务自动加权</span><span data-i18n="zh-tw" hidden>高管與財務自動加權</span><span data-i18n="en" hidden>Automatic VIP Weighting</span></strong>：<span data-i18n="zh">针对 C-Level 高管、财务核心人员及全局管理员自动提升风险权重，优先升级处置。</span><span data-i18n="zh-tw" hidden>針對 C-Level 高管、財務核心人員及全域管理員自動提升風險權重，優先升級處置。</span><span data-i18n="en" hidden>Automatically elevates risk scores whenever executives, finance leads, or Global Admins are targeted.</span></span></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-7 studio-window">
+            <div class="studio-chrome">
+              <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#F87171]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#34D399]"></span><span class="url-pill">Entra ID UEBA · Identity Risk Dossier</span></div>
+              <span class="mono text-[11px] px-2 py-0.5 rounded bg-[#451212] text-[#FCA5A5] font-bold">RBA SCORE: 92 / 100 (VIP 2×)</span>
+            </div>
+            <div class="p-5 space-y-4">
+              <!-- Impossible Travel Visual Arc -->
+              <div class="p-4 rounded-xl bg-[#111827] border border-[#223047]">
+                <svg viewBox="0 0 600 120" class="w-full h-auto" role="img" aria-label="Impossible Travel Geo-Velocity Detection">
+                  <rect x="0" y="0" width="600" height="120" fill="#0E1525" rx="8"/>
+                  <path d="M 110 74 Q 300 5 490 74" stroke="#F05A28" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/>
+                  <circle cx="110" cy="74" r="7" fill="#2DD4BF"/>
+                  <circle cx="490" cy="74" r="7" fill="#EF4444"/>
+                  <text x="110" y="98" text-anchor="middle" font-size="11" font-family="JetBrains Mono" fill="#E2E8F0" font-weight="700">Hong Kong (HKG)</text>
+                  <text x="110" y="112" text-anchor="middle" font-size="9.5" font-family="JetBrains Mono" fill="#94A3B8">09:12 HKT · Known Office IP</text>
+                  <text x="490" y="98" text-anchor="middle" font-size="11" font-family="JetBrains Mono" fill="#FCA5A5" font-weight="700">Frankfurt (FRA)</text>
+                  <text x="490" y="112" text-anchor="middle" font-size="9.5" font-family="JetBrains Mono" fill="#FCA5A5">09:26 HKT · Tor / Hosting ASN</text>
+                  <rect x="208" y="22" width="184" height="24" rx="5" fill="#2A1712" stroke="#F05A28"/>
+                  <text x="300" y="38" text-anchor="middle" font-size="10.5" font-family="JetBrains Mono" fill="#FF9C7D" font-weight="700">9,160 km in 14 min · IMPOSSIBLE</text>
+                </svg>
+              </div>
+              <!-- Governed SOAR Action Bar -->
+              <div class="grid sm:grid-cols-3 gap-2.5 text-xs mono">
+                <div class="p-3 rounded-lg bg-[#111827] border border-[#223047]"><div class="text-[#94A3B8] text-[10px]">TARGET IDENTITY</div><div class="text-white font-bold mt-0.5">cfo@client-demo.hk</div></div>
+                <div class="p-3 rounded-lg bg-[#111827] border border-[#223047]"><div class="text-[#94A3B8] text-[10px]">ANOMALY DETECTED</div><div class="text-[#FCA5A5] font-bold mt-0.5">Hidden Inbox Rule</div></div>
+                <div class="p-3 rounded-lg bg-[#0D2E2B] border border-[#14B8A6]/40"><div class="text-[#5EEAD4] text-[10px]">GOVERNED SOAR</div><div class="text-white font-bold mt-0.5">✓ Session Revoked</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual-Text Block 2: Left Human+AI Triage Workflow / Right Text -->
+      <div class="band-stone py-14">
+        <div class="shell grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 order-2 lg:order-1 studio-window">
+            <div class="studio-chrome">
+              <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#F87171]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#34D399]"></span><span class="url-pill">Human + AI Collaborative Triage &amp; SOAR Audit</span></div>
+              <span class="mono text-[11px] text-[#5EEAD4]">DRY-RUN + DUAL CONFIRM</span>
+            </div>
+            <div class="p-5 grid sm:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 rounded-xl bg-[#111827] border border-[#223047] space-y-2">
+                <div class="mono text-[10px] text-[#38BDF8] font-bold">STEP 1 · AI DIGITAL-HUMAN PRE-TRIAGE (4 sec)</div>
+                <div class="font-bold text-white"><span data-i18n="zh">秒级多源情报富化与研判摘要</span><span data-i18n="zh-tw" hidden>秒級多源情資富化與研判摘要</span><span data-i18n="en" hidden>Seconds-Fast Multi-Source Enrichment</span></div>
+                <p class="text-[#94A3B8] text-[11px] m-0 leading-relaxed"><span data-i18n="zh">自动碰撞 14.6 万+ 恶意情报、提取 MITRE 战术、关联高管标签与终端 CVE，并生成纯中/英文处置建议。</span><span data-i18n="zh-tw" hidden>自動碰撞 14.6 萬+ 惡意情資、提取 MITRE 戰術、關聯高管標籤與終端 CVE，並產生純中/英文處置建議。</span><span data-i18n="en" hidden>Correlates 146k+ IOCs, extracts MITRE tactics, tags VIPs &amp; CVEs, and drafts bilingual containment guidance.</span></p>
+              </div>
+              <div class="p-4 rounded-xl bg-[#111827] border border-[#14B8A6]/40 space-y-2">
+                <div class="mono text-[10px] text-[#2DD4BF] font-bold">STEP 2 · HUMAN EXPERT &amp; GOVERNED SOAR (&lt;15 min)</div>
+                <div class="font-bold text-white"><span data-i18n="zh">安全专家复核 + 预演确认阻断</span><span data-i18n="zh-tw" hidden>資訊保安專家複核 + 預演確認阻斷</span><span data-i18n="en" hidden>Human Verification + Audited Containment</span></div>
+                <p class="text-[#94A3B8] text-[11px] m-0 leading-relaxed"><span data-i18n="zh">执行强制预演检查与人工二次确认，杜绝误封正常高管或业务服务器；同步写入 ServiceNow / Jira 与审计轨迹。</span><span data-i18n="zh-tw" hidden>執行強制預演檢查與人工二次確認，杜絕誤封正常高管或業務伺服器；同步寫入 ServiceNow / Jira 與審計軌跡。</span><span data-i18n="en" hidden>Mandatory live dry-run &amp; explicit human sign-off prevents false lockouts; synced to ServiceNow / Jira &amp; immutable audit logs.</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 order-1 lg:order-2 space-y-4">
+            <span class="mono text-xs font-bold px-2.5 py-1 rounded" style="background:var(--teal-soft);color:var(--teal);">HUMAN + AI · GOVERNED SOAR</span>
+            <h3 class="text-xl font-black m-0"><span data-i18n="zh">数字人秒级初筛，人类专家把关，绝不盲目误杀业务</span><span data-i18n="zh-tw" hidden>數位人秒級初篩，人類專家把關，絕不盲目誤殺業務</span><span data-i18n="en" hidden>AI Speed Meets Human Judgment — Zero Blind Lockouts</span></h3>
+            <p class="text-sm m-0" style="color:var(--ink-3);"><span data-i18n="zh">AI 负责在几秒内啃完海量日志与情报碰撞，而高影响动作（吊销 Entra ID 会话、Bitdefender 隔离失陷主机、推送 5 分钟防火墙黑名单）始终由 7×24 认证安全专家复核授权，确保极速遏制与业务连续性兼得。</span><span data-i18n="zh-tw" hidden>AI 負責在數秒內完成海量日誌與情資碰撞，而高影響動作（撤銷 Entra ID 工作階段、Bitdefender 隔離失陷主機、推送 5 分鐘防火牆黑名單）始終由 7×24 認證專家複核授權。</span><span data-i18n="en" hidden>AI finishes heavy correlation in seconds while certified 24×7 analysts govern every high-impact action—Entra ID revocation, Bitdefender host isolation, and 5-minute perimeter IP blocking.</span></p>
+            <div class="p-3.5 rounded-xl card text-xs">
+              <strong><span data-i18n="zh">员工防钓鱼演练闭环（GoPhish）</span><span data-i18n="zh-tw" hidden>員工防釣魚演練閉環（GoPhish）</span><span data-i18n="en" hidden>Managed Phishing Defense (GoPhish)</span></strong>：<span data-i18n="zh">原生集成模拟钓鱼演练、点击率部门统计与高风险员工定向复训，从源头降低人为失误。</span><span data-i18n="zh-tw" hidden>原生整合模擬釣魚演練、點擊率部門統計與高風險員工定向複訓，從源頭降低人為失誤。</span><span data-i18n="en" hidden>Native phishing simulations, click-rate analytics, and targeted remediation reduce human error at the source.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- P1-P4 SLA Matrix -->
+      <div class="band-white py-14">
+        <div class="shell space-y-5">
+          <div>
+            <div class="eyebrow">CONTRACTUAL SLA · P1–P4</div>
+            <h3 class="sec-h2 mt-1"><span data-i18n="zh">7×24 人工响应时效与升级矩阵（英语 · 普通话 · 粤语 · 日语）</span><span data-i18n="zh-tw" hidden>7×24 人工應變時效與升級矩陣（英語 · 廣東話 · 普通話 · 日語）</span><span data-i18n="en" hidden>24×7 Human Response &amp; Escalation Matrix (EN · ZH · YUE · JA)</span></h3>
+          </div>
+          <div class="card overflow-x-auto">
+            <table class="geo-table">
+              <thead><tr><th>Priority</th><th><span data-i18n="zh">典型场景</span><span data-i18n="zh-tw" hidden>典型場景</span><span data-i18n="en" hidden>Typical Scenarios</span></th><th><span data-i18n="zh">人工响应 SLA</span><span data-i18n="zh-tw" hidden>人工應變 SLA</span><span data-i18n="en" hidden>Human Response SLA</span></th><th><span data-i18n="zh">受控遏制与升级机制</span><span data-i18n="zh-tw" hidden>受控圍堵與升級機制</span><span data-i18n="en" hidden>Governed Containment &amp; Escalation</span></th></tr></thead>
+              <tbody>
+                <tr><td class="mono font-bold">P1 Critical</td><td><span data-i18n="zh">勒索加密、Entra 全局管理员沦陷、CISA KEV 在野利用</span><span data-i18n="zh-tw" hidden>勒索加密、Entra 全域管理員淪陷、CISA KEV 在野利用</span><span data-i18n="en" hidden>Active ransomware, Global Admin compromise, CISA KEV active exploit</span></td><td class="mono font-bold geo-highlight">&lt; 15 min</td><td><span data-i18n="zh">预演确认后隔离主机/吊销会话 + 5 分钟防火墙黑名单 + 电话/IM 升级</span><span data-i18n="zh-tw" hidden>預演確認後隔離主機/撤銷工作階段 + 5 分鐘防火牆黑名單 + 電話/IM 升級</span><span data-i18n="en" hidden>Dry-run host isolation / session revoke + 5-min firewall block + phone/IM escalation</span></td></tr>
+                <tr><td class="mono font-bold">P2 High</td><td><span data-i18n="zh">高管不可能旅行 + 隐藏邮箱规则、DNS 隧道或 C2 心跳</span><span data-i18n="zh-tw" hidden>高管不可能旅行 + 隱藏信箱規則、DNS 隧道或 C2 心跳</span><span data-i18n="en" hidden>VIP impossible travel + hidden inbox rule, DNS tunneling or C2 beacon</span></td><td class="mono font-bold">&lt; 30 min</td><td><span data-i18n="zh">专家深度取证 + 风险账号锁定 + ServiceNow / Jira 高优工单</span><span data-i18n="zh-tw" hidden>專家深度鑑識 + 風險帳號鎖定 + ServiceNow / Jira 高優工單</span><span data-i18n="en" hidden>Deep triage + account lock + high-priority ServiceNow / Jira ticket</span></td></tr>
+                <tr><td class="mono font-bold">P3 Medium</td><td><span data-i18n="zh">内网绕行公网 DNS（53/853）、重复暴力破解、EDR 离线盲区</span><span data-i18n="zh-tw" hidden>內網繞行公網 DNS（53/853）、重複暴力破解、EDR 離線盲區</span><span data-i18n="en" hidden>Shadow public DNS (53/853), brute-force attempts, EDR coverage gap</span></td><td class="mono font-bold">&lt; 2 hrs</td><td><span data-i18n="zh">Watchdog 追踪 + 加固建议工单 + 纳入月度风险清单</span><span data-i18n="zh-tw" hidden>Watchdog 追蹤 + 加固建議工單 + 納入月度風險清單</span><span data-i18n="en" hidden>Watchdog tracking + remediation ticket + monthly risk backlog</span></td></tr>
+                <tr><td class="mono font-bold">P4 Low</td><td><span data-i18n="zh">常规基线漂移、信息类审计事件与误报规则调优</span><span data-i18n="zh-tw" hidden>常規基線漂移、資訊類審計事件與誤報規則調優</span><span data-i18n="en" hidden>Baseline drift, informational audit events &amp; rule tuning</span></td><td class="mono font-bold">&lt; 8 hrs</td><td><span data-i18n="zh">写入不可篡改审计轨迹 + 优化 RBA 阈值</span><span data-i18n="zh-tw" hidden>寫入不可篡改審計軌跡 + 最佳化 RBA 閾值</span><span data-i18n="en" hidden>Immutable audit log + RBA threshold refinement</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 3: SYSTEMS & ZERO-TRUST SIEM (围绕「系统」：四阶段桑基图、DNS隧道/DGA、CISA KEV爆炸半径、SIEM双轨)
+         ========================================================================= -->
+    <section id="panel-systems" role="tabpanel" aria-labelledby="tabbtn-systems" class="tab-panel">
+      <div class="hero-band py-12">
+        <div class="shell">
+          <div class="eyebrow">CHAPTER 02 · SYSTEMS &amp; ZERO-TRUST SIEM</div>
+          <h2 class="sec-h2 mt-2"><span data-i18n="zh">围绕「系统」的全链路智能检测：把 SIEM 升级为会还原攻击链的作战中枢</span><span data-i18n="zh-tw" hidden>圍繞「系統」的全鏈路智能偵測：把 SIEM 升級為會還原攻擊鏈的作戰中樞</span><span data-i18n="en" hidden>System-Wide Intelligence: Turning Raw SIEM Logs Into Attack-Chain Clarity</span></h2>
+          <p class="hero-desc mt-3"><span data-i18n="zh">把原本割裂的 `/services/siem-solutions` 与 `/services/security-operations-center-soc` 彻底打通：内置 50+ 精选检测规则、14.6 万+ 实时情报源、DNS 隧道熵值分析与 CISA KEV 漏洞碰撞，既可 30 分钟替代昂贵按 GB 计费的传统 SIEM，也可接管现有 Microsoft Sentinel / Splunk / IBM QRadar。</span><span data-i18n="zh-tw" hidden>把原本割裂的 SIEM 與 SOC 徹底打通：內建 50+ 精選偵測規則、14.6 萬+ 即時情資源、DNS 隧道熵值分析與 CISA KEV 漏洞碰撞，既可 30 分鐘替代昂貴按 GB 計費的傳統 SIEM，亦可接管現有 Sentinel / Splunk / QRadar。</span><span data-i18n="en" hidden>Unifying SIEM and SOC into one engine: 50+ calibrated rules, 146,000+ live IOCs, DNS entropy analytics, and CISA KEV collision—replace costly per-GB SIEMs in 30 minutes or let Brocent co-manage your existing Microsoft Sentinel, Splunk, or IBM QRadar.</span></p>
+        </div>
+      </div>
+
+      <!-- Full-Width Vector 4-Stage Attack Flow Sankey -->
+      <div class="band-white py-14">
+        <div class="shell space-y-5">
+          <div>
+            <span class="mono text-xs font-bold px-2.5 py-1 rounded" style="background:var(--teal-soft);color:var(--teal);">4-STAGE ATTACK FLOW SANKEY</span>
+            <h3 class="text-xl font-black mt-2 m-0"><span data-i18n="zh">交互式四阶段攻击流桑基图：一眼看穿从入侵源头到遏制闭环</span><span data-i18n="zh-tw" hidden>互動式四階段攻擊流桑基圖：一眼看穿從入侵源頭到圍堵閉環</span><span data-i18n="en" hidden>4-Stage Attack Flow Sankey: From Threat Vector to Governed Containment</span></h3>
+          </div>
+          <div class="card-stone p-4 md:p-6 overflow-x-auto">
+            <svg viewBox="0 0 920 215" class="w-full min-w-[680px] h-auto" role="img" aria-label="4-Stage Attack Flow Sankey Diagram">
+              <text x="10" y="18" font-size="10.5" font-family="JetBrains Mono" fill="#0D5C63" font-weight="700">01 · THREAT VECTOR</text>
+              <text x="250" y="18" font-size="10.5" font-family="JetBrains Mono" fill="#0D5C63" font-weight="700">02 · MITRE ATT&amp;CK</text>
+              <text x="495" y="18" font-size="10.5" font-family="JetBrains Mono" fill="#0D5C63" font-weight="700">03 · IMPACTED ASSET</text>
+              <text x="735" y="18" font-size="10.5" font-family="JetBrains Mono" fill="#D94E1F" font-weight="700">04 · GOVERNED OUTCOME</text>
+
+              <path d="M 190 54 C 220 54, 220 54, 250 54" stroke="#0D5C63" stroke-width="14" fill="none" opacity="0.25"/>
+              <path d="M 190 112 C 220 112, 220 112, 250 112" stroke="#D94E1F" stroke-width="14" fill="none" opacity="0.25"/>
+              <path d="M 190 170 C 220 170, 220 170, 250 170" stroke="#64748B" stroke-width="10" fill="none" opacity="0.22"/>
+              <path d="M 435 54 C 465 54, 465 54, 495 54" stroke="#0D5C63" stroke-width="14" fill="none" opacity="0.25"/>
+              <path d="M 435 112 C 465 112, 465 112, 495 112" stroke="#D94E1F" stroke-width="14" fill="none" opacity="0.25"/>
+              <path d="M 435 170 C 465 170, 465 170, 495 170" stroke="#64748B" stroke-width="10" fill="none" opacity="0.22"/>
+              <path d="M 675 54 C 705 54, 705 54, 735 54" stroke="#0A7B52" stroke-width="14" fill="none" opacity="0.30"/>
+              <path d="M 675 112 C 705 112, 705 112, 735 112" stroke="#0A7B52" stroke-width="14" fill="none" opacity="0.30"/>
+              <path d="M 675 170 C 705 170, 705 170, 735 170" stroke="#0A7B52" stroke-width="10" fill="none" opacity="0.30"/>
+
+              <rect x="10" y="34" width="180" height="40" rx="6" fill="#0C111B" stroke="#253045"/><text x="20" y="51" font-size="11" font-weight="700" fill="#F8FAFC">Entra ID Impossible Travel</text><text x="20" y="65" font-size="9.5" font-family="JetBrains Mono" fill="#5EEAD4">VIP Account · 2 Continents</text>
+              <rect x="10" y="92" width="180" height="40" rx="6" fill="#2A1215" stroke="#EF4444"/><text x="20" y="109" font-size="11" font-weight="700" fill="#FCA5A5">DNS Tunnel / C2 Beacon</text><text x="20" y="123" font-size="9.5" font-family="JetBrains Mono" fill="#F87171">High Entropy + 146k IOC Hit</text>
+              <rect x="10" y="150" width="180" height="40" rx="6" fill="#0C111B" stroke="#253045"/><text x="20" y="167" font-size="11" font-weight="700" fill="#F8FAFC">VPN Brute-Force Spray</text><text x="20" y="181" font-size="9.5" font-family="JetBrains Mono" fill="#94A3B8">FortiGate / SonicWall Edge</text>
+
+              <rect x="250" y="34" width="185" height="40" rx="6" fill="#121926" stroke="#334155"/><text x="260" y="51" font-size="11" font-weight="700" fill="#F8FAFC">TA0001 · Initial Access</text><text x="260" y="65" font-size="9.5" font-family="JetBrains Mono" fill="#94A3B8">T1078 Valid Accounts</text>
+              <rect x="250" y="92" width="185" height="40" rx="6" fill="#121926" stroke="#334155"/><text x="260" y="109" font-size="11" font-weight="700" fill="#F8FAFC">TA0011 · Command &amp; Control</text><text x="260" y="123" font-size="9.5" font-family="JetBrains Mono" fill="#94A3B8">T1071.004 DNS + CISA KEV</text>
+              <rect x="250" y="150" width="185" height="40" rx="6" fill="#121926" stroke="#334155"/><text x="260" y="167" font-size="11" font-weight="700" fill="#F8FAFC">TA0006 · Credential Access</text><text x="260" y="181" font-size="9.5" font-family="JetBrains Mono" fill="#94A3B8">T1110 Password Spraying</text>
+
+              <rect x="495" y="34" width="180" height="40" rx="6" fill="#121926" stroke="#334155"/><text x="505" y="51" font-size="11" font-weight="700" fill="#F8FAFC">CFO M365 Identity</text><text x="505" y="65" font-size="9.5" font-family="JetBrains Mono" fill="#5EEAD4">RBA Score: 92 (VIP 2×)</text>
+              <rect x="495" y="92" width="180" height="40" rx="6" fill="#121926" stroke="#F05A28"/><text x="505" y="109" font-size="11" font-weight="700" fill="#F8FAFC">FIN-WKS-04 (Unpatched)</text><text x="505" y="123" font-size="9.5" font-family="JetBrains Mono" fill="#FCA5A5">CISA KEV · CVSS 9.8</text>
+              <rect x="495" y="150" width="180" height="40" rx="6" fill="#121926" stroke="#334155"/><text x="505" y="167" font-size="11" font-weight="700" fill="#F8FAFC">HK-HQ-FG200F</text><text x="505" y="181" font-size="9.5" font-family="JetBrains Mono" fill="#94A3B8">SSL-VPN Perimeter</text>
+
+              <rect x="735" y="34" width="175" height="40" rx="6" fill="#0D2E2B" stroke="#14B8A6"/><text x="745" y="51" font-size="11" font-weight="700" fill="#5EEAD4">✓ Session Revoked</text><text x="745" y="65" font-size="9.5" font-family="JetBrains Mono" fill="#CCFBF1">Entra ID SOAR · Audited</text>
+              <rect x="735" y="92" width="175" height="40" rx="6" fill="#0D2E2B" stroke="#14B8A6"/><text x="745" y="109" font-size="11" font-weight="700" fill="#5EEAD4">✓ Host Isolated (EDR)</text><text x="745" y="123" font-size="9.5" font-family="JetBrains Mono" fill="#CCFBF1">Bitdefender + Patch Ticket</text>
+              <rect x="735" y="150" width="175" height="40" rx="6" fill="#0D2E2B" stroke="#14B8A6"/><text x="745" y="167" font-size="11" font-weight="700" fill="#5EEAD4">✓ 5-Min Dynamic Block</text><text x="745" y="181" font-size="9.5" font-family="JetBrains Mono" fill="#CCFBF1">HTTPS Feed + ETag Sync</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual-Text Block: DNS Tunneling / DGA + CTEM CISA KEV Collision -->
+      <div class="band-stone py-14">
+        <div class="shell grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6 card p-6 space-y-4">
+            <span class="mono text-xs font-bold px-2.5 py-1 rounded" style="background:var(--teal-soft);color:var(--teal);">DNS TUNNELING · DGA · SHADOW DNS</span>
+            <h3 class="text-lg font-black m-0"><span data-i18n="zh">隐蔽 DNS 隧道、DGA 恶意域名与绕行公网 DNS 检测</span><span data-i18n="zh-tw" hidden>隱蔽 DNS 隧道、DGA 惡意網域與繞行公網 DNS 偵測</span><span data-i18n="en" hidden>DNS Tunneling, DGA &amp; Shadow Public DNS Defense</span></h3>
+            <p class="text-xs m-0" style="color:var(--ink-3);"><span data-i18n="zh">通过 Shannon 信息熵、超长子域及十六进制/Base32 编码识别隐蔽 DNS 数据外泄隧道与 DGA 随机域名；碰撞 14.6 万+ 恶意域名库，并实时捕捉绕过企业 DNS 直连 53 / 853 端口的内网终端。</span><span data-i18n="zh-tw" hidden>透過 Shannon 資訊熵、超長子網域及 Base32 編碼識別隱蔽 DNS 外洩隧道與 DGA 隨機網域；碰撞 14.6 萬+ 惡意網域庫，並捕捉繞過企業 DNS 直連 53 / 853 連接埠的內網終端。</span><span data-i18n="en" hidden>Detects hex/Base32 DNS data exfiltration tunnels and DGA domains via Shannon entropy while allowlisting major cloud/CDNs; screens 146k+ malicious domains and flags port 53/853 shadow DNS bypasses.</span></p>
+            <div class="p-3.5 rounded-xl bg-[#0C111B] text-[#E2E8F0] mono text-[11px] space-y-1.5">
+              <div class="text-[#FCA5A5]">ALERT: High-Entropy Subdomain (H = 4.62 &gt; 3.8)</div>
+              <div class="text-[#94A3B8] truncate">q=7a9f2c8b4e11d0a6f3b9c2e8a4d1.exfil-c2[.]xyz</div>
+              <div class="text-[#5EEAD4]">Action: Flagged C2 Beacon (Jitter &lt; 4%) + Blocklist Pushed</div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 card p-6 space-y-4">
+            <span class="mono text-xs font-bold px-2.5 py-1 rounded" style="background:rgba(217,78,31,0.14);color:var(--accent);">CTEM · CISA KEV + CVSS ≥ 9.0 COLLISION</span>
+            <h3 class="text-lg font-black m-0"><span data-i18n="zh">终端漏洞暴露碰撞：精准锁定「正在挨打 + 有在野漏洞」的极高危资产</span><span data-i18n="zh-tw" hidden>終端漏洞暴露碰撞：精準鎖定「正在挨打 + 有在野漏洞」的極高危資產</span><span data-i18n="en" hidden>CTEM Vulnerability Collision: Attack + Actively Exploited CVE</span></h3>
+            <p class="text-xs m-0" style="color:var(--ink-3);"><span data-i18n="zh">将实时攻击告警与 CISA KEV 在野利用目录、CVSS ≥ 9.0 严重漏洞、缺失补丁数及 Bitdefender EDR 覆盖盲区自动碰撞，瞬间识别必须第一时间隔离与打补丁的高危主机。</span><span data-i18n="zh-tw" hidden>將即時攻擊警示與 CISA KEV 在野利用目錄、CVSS ≥ 9.0 嚴重漏洞、缺失補丁數及 Bitdefender EDR 覆蓋盲區自動碰撞，瞬間識別必須第一時間隔離與修補的高危主機。</span><span data-i18n="en" hidden>Fuses live attack signals with CISA KEV status, CVSS ≥ 9.0 CVEs, missing patch counts, and Bitdefender EDR gaps to auto-escalate exposed assets.</span></p>
+            <div class="p-3.5 rounded-xl bg-[#0C111B] text-[#E2E8F0] mono text-[11px] space-y-1.5">
+              <div class="flex justify-between"><span class="text-[#FBBF24]">HOST: FIN-WKS-04 (Windows 11)</span><span class="text-[#FCA5A5]">KEV MATCH</span></div>
+              <div class="text-[#94A3B8]">CVE-2026-XXXX (CVSS 9.8) · Missing 4 Patches · EDR Sync: Active</div>
+              <div class="text-[#5EEAD4]">Priority Escalated: P3 → P1 Critical · Action1 Patch Queued</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual SIEM Compatibility + Log Formats -->
+      <div class="band-white py-14">
+        <div class="shell grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-6 card-stone p-6 space-y-3">
+            <div class="eyebrow">UNIFIED SOC × SIEM CLUSTER</div>
+            <h3 class="text-lg font-black m-0"><span data-i18n="zh">零信任 SIEM 与现有 Sentinel / Splunk / QRadar 双轨兼容</span><span data-i18n="zh-tw" hidden>零信任 SIEM 與現有 Sentinel / Splunk / QRadar 雙軌相容</span><span data-i18n="en" hidden>Zero-Trust SIEM + Existing Sentinel / Splunk / QRadar Support</span></h3>
+            <p class="text-xs m-0 leading-relaxed" style="color:var(--ink-3);"><span data-i18n="zh">想摆脱按日志 GB 计费？30 分钟切换至博迅内置零信任 SIEM + SOC 一体化平台。若集团合规已强制使用 Microsoft Sentinel、Splunk 或 IBM QRadar，博迅同样提供 30+ 日志源接入、MITRE 规则调优与 7×24 分析师接管服务。</span><span data-i18n="zh-tw" hidden>想擺脫按日誌 GB 計費？30 分鐘切換至博迅內建零信任 SIEM + SOC 一體化平台。若集團合規已強制使用 Microsoft Sentinel、Splunk 或 IBM QRadar，博迅同樣提供 30+ 日誌源接入與 7×24 分析師接管。</span><span data-i18n="en" hidden>Want predictable asset-based billing? Deploy Brocent's built-in zero-trust SIEM in 30 minutes. Mandated to keep Microsoft Sentinel, Splunk, or IBM QRadar? Our 24×7 analysts co-manage rules, connectors, and triage on your existing tenant.</span></p>
+          </div>
+          <div class="lg:col-span-6 card p-6 space-y-3 text-xs">
+            <div class="eyebrow">SUPPORTED LOG FORMATS &amp; PROTOCOLS</div>
+            <div class="space-y-2" style="color:var(--ink-2);">
+              <div><strong><span data-i18n="zh">网络与防火墙</span><span data-i18n="zh-tw" hidden>網絡與防火牆</span><span data-i18n="en" hidden>Network &amp; Firewall</span></strong>：Syslog (<code class="mono">RFC 3164 / 5424</code>), FortiOS <code class="mono">KV</code>, SonicOS Enhanced Syslog, <code class="mono">CEF</code>, <code class="mono">LEEF</code>.</div>
+              <div><strong><span data-i18n="zh">云端、应用与主机</span><span data-i18n="zh-tw" hidden>雲端、應用與主機</span><span data-i18n="en" hidden>Cloud, App &amp; Host</span></strong>：<code class="mono">JSON / NDJSON</code>, Microsoft Graph REST JSON, Linux <code class="mono">auth.log / secure</code>, Nginx/Apache, Windows Event Logs.</div>
+              <div><strong><span data-i18n="zh">基础设施与联动</span><span data-i18n="zh-tw" hidden>基礎設施與聯動</span><span data-i18n="en" hidden>Infra &amp; Active Sync</span></strong>：<code class="mono">SNMPv3</code> (SHA-256 + AES-256), <code class="mono">Zabbix 7.0</code> Active TLS-PSK, HTTPS REST API, Dynamic Blocklist (<code class="mono">HTTPS GET/HEAD + ETag</code>).</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 4: DEVICES & PERIMETER (围绕「设备」：vBerry+Vector 零信任架构图、Watchdog 哨兵、8大类可筛选生态)
+         ========================================================================= -->
+    <section id="panel-devices" role="tabpanel" aria-labelledby="tabbtn-devices" class="tab-panel">
+      <div class="hero-band py-12">
+        <div class="shell">
+          <div class="eyebrow">CHAPTER 03 · DEVICES, PROBES &amp; PERIMETER</div>
+          <h2 class="sec-h2 mt-2"><span data-i18n="zh">围绕「设备」的零信任接入：防火墙 0 入站端口、断网零丢数、5 分钟自动拉黑</span><span data-i18n="zh-tw" hidden>圍繞「設備」的零信任接入：防火牆 0 入站埠、斷網零丟數、5 分鐘自動拉黑</span><span data-i18n="en" hidden>Zero-Trust Device &amp; Perimeter Security: Zero Inbound Ports, 256MB Offline Buffer &amp; 5-Min Blocklist</span></h2>
+          <p class="hero-desc mt-3"><span data-i18n="zh">跨国多分支办公室、门店与工厂机房无需暴露任何入站端口。通过 vBerry + Vector 单向出站边缘探针、7×24 遥测自监控哨兵（Watchdog）及动态外部威胁黑名单源，全面覆盖防火墙、终端、服务器、NAS 与语音网关。</span><span data-i18n="zh-tw" hidden>跨國多分支辦公室、門市與工廠機房無需暴露任何入站連接埠。透過 vBerry + Vector 單向出站邊緣探針、7×24 遙測自監控哨兵（Watchdog）及動態黑名單源，全面覆蓋防火牆、終端、伺服器、NAS 與語音閘道。</span><span data-i18n="en" hidden>Distributed branches and factories open zero inbound firewall ports. Outbound-only vBerry + Vector edge probes, 24×7 Telemetry Watchdog, and dynamic 5-minute blocklists protect firewalls, endpoints, servers, NAS, and VoIP gateways.</span></p>
+        </div>
+      </div>
+
+      <!-- Visual-Text Block: Zero-Trust Edge Probe Topology SVG + 4 Ironclad Rules -->
+      <div class="band-white py-14">
+        <div class="shell grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 studio-window">
+            <div class="studio-chrome">
+              <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#F87171]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#34D399]"></span><span class="url-pill">vBerry + Vector Zero-Trust Telemetry Pipeline</span></div>
+              <span class="mono text-[11px] text-[#5EEAD4]">0 INBOUND PORTS</span>
+            </div>
+            <div class="p-5">
+              <svg viewBox="0 0 640 200" class="w-full h-auto" role="img" aria-label="Zero-Trust Outbound Edge Collector Architecture">
+                <rect x="8" y="16" width="170" height="168" rx="8" fill="#111827" stroke="#253045"/>
+                <text x="20" y="36" font-size="10" font-family="JetBrains Mono" fill="#5EEAD4" font-weight="700">CLIENT LAN / BRANCH</text>
+                <text x="20" y="58" font-size="11" fill="#F8FAFC" font-weight="600">• FortiGate / SonicWall</text>
+                <text x="20" y="78" font-size="11" fill="#CBD5E1">• Linux / Win Servers</text>
+                <text x="20" y="98" font-size="11" fill="#CBD5E1">• Switches / UniFi AP</text>
+                <text x="20" y="118" font-size="11" fill="#CBD5E1">• Synology NAS (DSM)</text>
+                <text x="20" y="138" font-size="11" fill="#CBD5E1">• AudioCodes SBC</text>
+                <text x="20" y="166" font-size="9.5" font-family="JetBrains Mono" fill="#94A3B8">Syslog 514 / SNMPv3</text>
+
+                <path d="M 178 100 L 222 100" stroke="#2DD4BF" stroke-width="2.5" marker-end="url(#arr)"/>
+                <rect x="224" y="34" width="176" height="132" rx="8" fill="#0D2E2B" stroke="#14B8A6"/>
+                <text x="236" y="56" font-size="10.5" font-family="JetBrains Mono" fill="#5EEAD4" font-weight="700">vBerry + Vector PROBE</text>
+                <text x="236" y="78" font-size="11" fill="#FFFFFF" font-weight="700">Outbound-Only TLS 1.3</text>
+                <text x="236" y="98" font-size="10" font-family="JetBrains Mono" fill="#CCFBF1">✓ 256 MB Disk gzip Queue</text>
+                <text x="236" y="116" font-size="10" font-family="JetBrains Mono" fill="#CCFBF1">✓ Per-Tenant Bearer Token</text>
+                <text x="236" y="134" font-size="10" font-family="JetBrains Mono" fill="#CCFBF1">✓ Zero Plaintext Secrets</text>
+                <text x="236" y="152" font-size="9.5" font-family="JetBrains Mono" fill="#5EEAD4">WAN Outage → Auto Replay</text>
+
+                <path d="M 400 84 L 454 84" stroke="#2DD4BF" stroke-width="2.5"/>
+                <path d="M 454 122 L 400 122" stroke="#F05A28" stroke-width="2" stroke-dasharray="4 3"/>
+                <text x="427" y="76" text-anchor="middle" font-size="9" font-family="JetBrains Mono" fill="#5EEAD4">443 →</text>
+                <text x="427" y="136" text-anchor="middle" font-size="9" font-family="JetBrains Mono" fill="#FF9C7D">← 5m Block</text>
+
+                <rect x="456" y="16" width="176" height="168" rx="8" fill="#111827" stroke="#334155"/>
+                <text x="468" y="36" font-size="10" font-family="JetBrains Mono" fill="#F05A28" font-weight="700">BROCENT ZERO-TRUST SOC</text>
+                <text x="468" y="60" font-size="11" fill="#F8FAFC" font-weight="700">Server-Bound Isolation</text>
+                <text x="468" y="80" font-size="10" fill="#CBD5E1">• Never trusts client header</text>
+                <text x="468" y="100" font-size="10" fill="#CBD5E1">• 24×7 Watchdog Heartbeat</text>
+                <text x="468" y="120" font-size="10" fill="#CBD5E1">• HTTPS External Threat Feed</text>
+                <text x="468" y="140" font-size="10" fill="#CBD5E1">• ETag 5-Min Firewall Sync</text>
+                <text x="468" y="166" font-size="9.5" font-family="JetBrains Mono" fill="#34D399">● Watchdog Status: Healthy</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3.5">
+            <div class="card-stone p-4"><div class="mono text-xs font-bold" style="color:var(--teal);">01 · OUTBOUND-ONLY</div><div class="font-bold text-sm mt-0.5"><span data-i18n="zh">单向出站边缘探针，0 入站端口</span><span data-i18n="zh-tw" hidden>單向出站邊緣探針，0 入站埠</span><span data-i18n="en" hidden>Outbound-Only Probe, Zero Inbound Ports</span></div><p class="text-xs mt-1 m-0" style="color:var(--ink-3);"><span data-i18n="zh">无需公网端口映射，外部扫描器看不到任何暴露面。</span><span data-i18n="zh-tw" hidden>無需公網連接埠映射，外部掃描器看不到任何暴露面。</span><span data-i18n="en" hidden>No NAT or inbound rules required; invisible to external port scanners.</span></p></div>
+            <div class="card-stone p-4"><div class="mono text-xs font-bold" style="color:var(--teal);">02 · SERVER-ENFORCED ISOLATION</div><div class="font-bold text-sm mt-0.5"><span data-i18n="zh">服务端强制租户隔离（TLS 1.3）</span><span data-i18n="zh-tw" hidden>服務端強制租戶隔離（TLS 1.3）</span><span data-i18n="en" hidden>Server-Enforced Multi-Tenant Isolation</span></div><p class="text-xs mt-1 m-0" style="color:var(--ink-3);"><span data-i18n="zh">严禁客户端伪造租户标识，所有隔离由中心网关服务端强制绑定。</span><span data-i18n="zh-tw" hidden>嚴禁客戶端偽造租戶標識，所有隔離由中心閘道服務端強制綁定。</span><span data-i18n="en" hidden>Probes authenticate via unique Bearer tokens; tenant ID is bound strictly server-side.</span></p></div>
+            <div class="card-stone p-4"><div class="mono text-xs font-bold" style="color:var(--teal);">03 · 256 MB OFFLINE BUFFER</div><div class="font-bold text-sm mt-0.5"><span data-i18n="zh">断网本地缓冲零丢数 + 零明文凭据</span><span data-i18n="zh-tw" hidden>斷網本地緩衝零丟數 + 零明文憑據</span><span data-i18n="en" hidden>256 MB Local Disk Buffer &amp; Zero Plaintext</span></div><p class="text-xs mt-1 m-0" style="color:var(--ink-3);"><span data-i18n="zh">外网中断自动落盘 gzip 缓存并断点续传；上线配置包不含任何明文密码。</span><span data-i18n="zh-tw" hidden>外網中斷自動落盤 gzip 快取並斷點續傳；上線設定包不含任何明文密碼。</span><span data-i18n="en" hidden>Absorbs WAN outages in local gzip queues and replays automatically; zero plaintext secrets.</span></p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable 8-Category Integration Ecosystem -->
+      <div class="band-stone py-14">
+        <div class="shell space-y-6">
+          <div class="max-w-3xl">
+            <div class="eyebrow">8-CATEGORY OPEN XDR ECOSYSTEM</div>
+            <h3 class="sec-h2 mt-1"><span data-i18n="zh">无缝对接 8 大类现有设备与安全生态，无需推倒重来</span><span data-i18n="zh-tw" hidden>無縫對接 8 大類現有設備與安全生態，無需推倒重來</span><span data-i18n="en" hidden>Plug Into 8 Categories of Existing Infrastructure — No Rip-and-Replace</span></h3>
+          </div>
+          <div id="eco-filters" class="flex flex-wrap gap-2"></div>
+          <div class="card overflow-x-auto">
+            <table class="geo-table">
+              <thead><tr><th><span data-i18n="zh">分类</span><span data-i18n="zh-tw" hidden>分類</span><span data-i18n="en" hidden>Category</span></th><th><span data-i18n="zh">支持的第三方厂商与系统</span><span data-i18n="zh-tw" hidden>支援的第三方廠商與系統</span><span data-i18n="en" hidden>Supported Vendors &amp; Systems</span></th><th><span data-i18n="zh">对接方式</span><span data-i18n="zh-tw" hidden>對接方式</span><span data-i18n="en" hidden>Integration</span></th><th><span data-i18n="zh">监测与响应覆盖范围</span><span data-i18n="zh-tw" hidden>監測與應變覆蓋範圍</span><span data-i18n="en" hidden>Telemetry &amp; Response Scope</span></th></tr></thead>
+              <tbody id="eco-tbody">
+                <tr data-ecocat="fw"><td class="font-bold whitespace-nowrap">边界防火墙与网络安全</td><td class="font-semibold">Fortinet FortiGate (7.x), SonicWall (7.x), Ubiquiti UniFi, Cisco / Juniper / H3C / 华为 / 锐捷</td><td class="mono text-xs">Syslog 514, SNMPv3, HTTPS Feed</td><td>流量拦截、入侵检测、VPN 认证、DNS 审计、绕行 DNS 与 C2 心跳、5 分钟联动黑名单阻断、Oxidized 配置备份</td></tr>
+                <tr data-ecocat="cloud"><td class="font-bold whitespace-nowrap">云身份、邮件与办公套件</td><td class="font-semibold">Microsoft 365, Entra ID, Exchange Online, SharePoint, Teams, Intune, Purview</td><td class="mono text-xs">Microsoft Graph API</td><td>登录与目录审计、不可能旅行、MFA 与条件访问基线、特权角色、SPF/DKIM/DMARC、受控会话吊销与账号禁用</td></tr>
+                <tr data-ecocat="edr"><td class="font-bold whitespace-nowrap">终端防护与主机审计</td><td class="font-semibold">Bitdefender GravityZone EDR, Microsoft Defender for Endpoint (MDE), Wazuh HIDS</td><td class="mono text-xs">REST API / Agent</td><td>恶意软件与勒索告警、主机完整性监测、终端防护盲区识别、受控一键远程隔离失陷主机</td></tr>
+                <tr data-ecocat="vuln"><td class="font-bold whitespace-nowrap">漏洞扫描与补丁管理</td><td class="font-semibold">Action1, Fleet / osquery</td><td class="mono text-xs">REST API / Asset Sync</td><td>跨平台统一资产台账、CISA KEV 在野漏洞追踪、CVSS ≥ 9.0 严重漏洞关联、缺失补丁盘点</td></tr>
+                <tr data-ecocat="srv"><td class="font-bold whitespace-nowrap">服务器、容器与存储</td><td class="font-semibold">Linux (Ubuntu/Debian/RHEL/Rocky/Alma), Windows Server, Docker, 群晖 Synology NAS (DSM)</td><td class="mono text-xs">Vector / Zabbix 7.0 PSK</td><td>SSH/PAM 暴力破解、Nginx/Apache 访问异常、宿主机性能与安全状态、存储安全与备份审计</td></tr>
+                <tr data-ecocat="net"><td class="font-bold whitespace-nowrap">语音网关与基础网络</td><td class="font-semibold">AudioCodes SBC, 企业级交换机与无线 AP, SSL/TLS 证书与域名监测</td><td class="mono text-xs">API / SNMPv3 / TLS Probe</td><td>VoIP/SIP 安全监测、二三层网络拓扑、SSL 证书到期与域名劫持预警</td></tr>
+                <tr data-ecocat="phish"><td class="font-bold whitespace-nowrap">钓鱼演练与应急远控</td><td class="font-semibold">GoPhish, MeshCentral, RustDesk (私有中继)</td><td class="mono text-xs">Native Integration</td><td>托管式防钓鱼演练与整改追踪、全程审计录像的应急远程处置通道</td></tr>
+                <tr data-ecocat="ti"><td class="font-bold whitespace-nowrap">多源威胁情报引擎</td><td class="font-semibold">Abuse.ch (Feodo/SSLBL), Emerging Threats, CINS Army, Blocklist.de, Phishing Army, OpenPhish, CISA KEV, DB-IP</td><td class="mono text-xs">Automated Sync Engine</td><td>实时恶意 IP 与 14.6 万+ 恶意域名碰撞、城市级地理溯源、在野利用漏洞优先排序</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TAB 5: COMPLIANCE & TRANSPARENT PRICING (围绕「合规」：三框架12项控制、A4月报预览、实时价格计算器)
+         ========================================================================= -->
+    <section id="panel-compliance" role="tabpanel" aria-labelledby="tabbtn-compliance" class="tab-panel">
+      <div class="hero-band py-12">
+        <div class="shell">
+          <div class="eyebrow">CHAPTER 04 · COMPLIANCE &amp; TRANSPARENT PRICING</div>
+          <h2 class="sec-h2 mt-2"><span data-i18n="zh">围绕「合规」的自动化审计交付 + 透明公开的资产定价体系</span><span data-i18n="zh-tw" hidden>圍繞「合規」的自動化審計交付 + 透明公開的資產定價體系</span><span data-i18n="en" hidden>Automated 3-Framework Compliance &amp; Transparent Asset-Based Pricing</span></h2>
+          <p class="hero-desc mt-3"><span data-i18n="zh">不再为每次审计手工截屏整理数周。平台以真实遥测数据持续核验 ISO/IEC 27001:2022、SOC 2 与香港证监会（SFC）12 项核心控制项，每月自动输出纯中文或纯英文董事会级 PDF 报告，并以清晰公开的资产单价告别隐性 SIEM 账单。</span><span data-i18n="zh-tw" hidden>不再為每次審計手工截圖整理數週。平台以真實遙測資料持續核驗 ISO/IEC 27001:2022、SOC 2 與香港證監會（SFC）12 項核心控制項，每月自動輸出純中文或純英文董事會級 PDF 報告。</span><span data-i18n="en" hidden>Stop spending weeks assembling audit screenshots manually. Brocent continuously maps live telemetry to 12 controls across ISO/IEC 27001:2022, SOC 2 TSC, and HK SFC—paired with boardroom monthly PDF reports and transparent asset-based pricing.</span></p>
+        </div>
+      </div>
+
+      <!-- Visual-Text Block: 3-Framework 12-Control Scorecard + Executive PDF Report Sample -->
+      <div class="band-white py-14">
+        <div class="shell grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Left 7 cols: Live 12-Control Compliance Matrix Mockup -->
+          <div class="lg:col-span-7 studio-window">
+            <div class="studio-chrome">
+              <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#F87171]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#34D399]"></span><span class="url-pill">Continuous 12-Control Compliance Mapping</span></div>
+              <span class="mono text-[11px] text-[#34D399] font-bold">ISO 27001 · SOC 2 · HK SFC</span>
+            </div>
+            <div class="p-5 space-y-3 text-xs">
+              <div class="grid grid-cols-3 gap-2.5 mono">
+                <div class="p-3 rounded-lg bg-[#111827] border border-[#223047]"><div class="text-[10px] text-[#94A3B8]">ISO/IEC 27001:2022</div><div class="text-lg font-black text-[#34D399] mt-0.5">94%</div></div>
+                <div class="p-3 rounded-lg bg-[#111827] border border-[#223047]"><div class="text-[10px] text-[#94A3B8]">SOC 2 TSC</div><div class="text-lg font-black text-[#5EEAD4] mt-0.5">92%</div></div>
+                <div class="p-3 rounded-lg bg-[#111827] border border-[#223047]"><div class="text-[10px] text-[#94A3B8]">HK SFC / MAS</div><div class="text-lg font-black text-[#FBBF24] mt-0.5">11 / 12</div></div>
+              </div>
+              <div class="divide-y divide-[#1E293B] border border-[#223047] rounded-lg overflow-hidden bg-[#0F1624] mono text-[11px]">
+                <div class="px-3.5 py-2 flex justify-between"><span>C01 · MFA &amp; Conditional Access Enforcement</span><span class="text-[#34D399]">PASS · 100%</span></div>
+                <div class="px-3.5 py-2 flex justify-between"><span>C04 · CISA KEV Critical Patch SLA (≤ 7d)</span><span class="text-[#FBBF24]">1 HOST DUE</span></div>
+                <div class="px-3.5 py-2 flex justify-between"><span>C07 · EDR Online Coverage &amp; Tamper Guard</span><span class="text-[#34D399]">PASS · 99.4%</span></div>
+                <div class="px-3.5 py-2 flex justify-between"><span>C09 · 24×7 Log Continuity (Watchdog)</span><span class="text-[#34D399]">PASS · 100%</span></div>
+                <div class="px-3.5 py-2 flex justify-between"><span>C12 · P1 Incident Response &amp; Immutable Trail</span><span class="text-[#34D399]">PASS · 11m</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 cols: Boardroom A4 PDF Report Card -->
+          <div class="lg:col-span-5 card-stone p-6 space-y-4">
+            <span class="mono text-xs font-bold px-2.5 py-1 rounded" style="background:var(--teal-soft);color:var(--teal);">EXECUTIVE A4 PDF DELIVERABLE</span>
+            <h3 class="text-lg font-black m-0"><span data-i18n="zh">董事会级纯中文 / 纯英文月度与季度 PDF 评估报告</span><span data-i18n="zh-tw" hidden>董事會級純中文 / 純英文月度與季度 PDF 評估報告</span><span data-i18n="en" hidden>Boardroom Monthly &amp; Quarterly Executive PDF Reports</span></h3>
+            <p class="text-xs m-0 leading-relaxed" style="color:var(--ink-3);"><span data-i18n="zh">每月准时交付可供董事会、监管审计师与网络保险承保方直接审阅的标准 A4 报告：内嵌矢量五级降噪漏斗、四阶段攻击流桑基图、CISA KEV 待补清单、日志覆盖率盲区追踪与未来 30 天整改路线图。</span><span data-i18n="zh-tw" hidden>每月準時交付可供董事會、監管審計師與網絡保險承保方直接審閱的標準 A4 報告：內嵌五級降噪漏斗、四階段攻擊流桑基圖、CISA KEV 待補清單與 30 天整改路線圖。</span><span data-i18n="en" hidden>Delivered monthly in pure English or Simplified Chinese with vector 5-stage funnels, 4-stage Attack Flow Sankey charts, CISA KEV backlogs, blind-spot closure tracking, and a 30-day roadmap.</span></p>
+            <div class="p-3.5 rounded-xl card text-xs mono space-y-1">
+              <div class="font-bold" style="color:var(--teal);">REPORT CENTRAL SAMPLE · SOC-2026-08</div>
+              <div style="color:var(--ink-3);">41.2 GB ingested · 14/16 sources · MTTD 7m · 0 Incidents</div>
+            </div>
+            <a href="https://www.brocent.com/zh/services/report-central/soc-log-management" target="_blank" class="btn-primary w-full !text-xs">
+              <span data-i18n="zh">打开 Report Central 完整月报样板 →</span>
+              <span data-i18n="zh-tw" hidden>開啟 Report Central 完整月報樣本 →</span>
+              <span data-i18n="en" hidden>Open Full Sample in Report Central →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE TRANSPARENT PRICING CALCULATOR + 3-TIER MATRIX -->
+      <div id="pricing-calc" class="band-stone py-14">
+        <div class="shell space-y-8">
+          <div class="max-w-3xl">
+            <div class="eyebrow">TRANSPARENT 2027 PUBLIC PRICING · USD EXCL. TAX</div>
+            <h2 class="sec-h2 mt-2"><span data-i18n="zh">透明公开定价，告别按日志流量计费的隐性账单</span><span data-i18n="zh-tw" hidden>透明公開定價，告別按日誌流量計費的隱性帳單</span><span data-i18n="en" hidden>Transparent, Predictable Pricing — Zero Per-GB SIEM Surprises</span></h2>
+            <p class="text-sm mt-2 m-0" style="color:var(--ink-3);"><span data-i18n="zh">采用「平台基础月费 + 受保护资产单价」清晰结构，支持 USD / HKD / SGD / EUR / CNY 结算；年付享上线费全免/半价优惠，250 资产以上享阶梯折扣。</span><span data-i18n="zh-tw" hidden>採用「平台基礎月費 + 受保護資產單價」清晰結構，支援 USD / HKD / SGD / EUR / CNY 結算；年付享上線費全免/半價優惠。</span><span data-i18n="en" hidden>Flat platform base + predictable per-asset pricing (USD, excl. tax; USD / HKD / SGD / EUR / CNY invoicing). Annual plans unlock onboarding waivers and volume discounts.</span></p>
+          </div>
+
+          <!-- Interactive Estimator -->
+          <div class="card p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b pb-4" style="border-color:var(--line);">
+              <div>
+                <h3 class="font-black text-base m-0"><span data-i18n="zh">实时预算试算器（按资产数与防火墙站点数）</span><span data-i18n="zh-tw" hidden>即時預算試算器（按資產數與防火牆站點數）</span><span data-i18n="en" hidden>Interactive Monthly &amp; Annual Cost Estimator</span></h3>
+              </div>
+              <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer px-3 py-1.5 rounded-lg" style="background:var(--stone);border:1px solid var(--line);">
+                <input type="checkbox" id="calc-annual" checked onchange="renderPricing()" />
+                <span data-i18n="zh">按年签约（上线费全免/减半）</span>
+                <span data-i18n="zh-tw" hidden>按年簽約（上線費全免/減半）</span>
+                <span data-i18n="en" hidden>Annual Plan (Onboarding Discount)</span>
+              </label>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-2">
+                <div class="flex justify-between text-xs font-bold">
+                  <span><span data-i18n="zh">受保护终端 / 用户资产数</span><span data-i18n="zh-tw" hidden>受保護終端 / 用戶資產數</span><span data-i18n="en" hidden>Protected Endpoints / Users</span></span>
+                  <span class="mono" style="color:var(--teal);"><span id="calc-assets-val">50</span> assets</span>
+                </div>
+                <input type="range" id="calc-assets" min="20" max="500" step="10" value="50" oninput="renderPricing()" class="w-full" />
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-between text-xs font-bold">
+                  <span><span data-i18n="zh">防火墙站点 / 边缘探针数</span><span data-i18n="zh-tw" hidden>防火牆站點 / 邊緣探針數</span><span data-i18n="en" hidden>Firewall Sites / Edge Probes</span></span>
+                  <span class="mono" style="color:var(--teal);"><span id="calc-sites-val">2</span> sites</span>
+                </div>
+                <input type="range" id="calc-sites" min="1" max="12" step="1" value="2" oninput="renderPricing()" class="w-full" />
+              </div>
+            </div>
+            <div id="calc-cards" class="grid md:grid-cols-3 gap-4"></div>
+          </div>
+
+          <!-- Full 3-Tier GEO Pricing Table -->
+          <div class="card overflow-x-auto">
+            <table class="geo-table">
+              <thead>
+                <tr>
+                  <th>套餐与官网公开价（美元未税）</th>
+                  <th>基础护航版（Essential）</th>
+                  <th class="geo-highlight">托管响应版（Managed MDR · 推荐）</th>
+                  <th>企业合规旗舰版（Enterprise）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="font-bold">平台基础月费</td><td><strong>$450 / 月</strong>（1 M365 + 2 站点）</td><td class="geo-highlight"><strong>$950 / 月</strong>（1 M365 + 4 站点）</td><td><strong>$1,800 / 月</strong>（1 M365 + 8 站点）</td></tr>
+                <tr><td class="font-bold">受保护终端 / 用户单价</td><td><strong>$8 / 资产 / 月</strong></td><td class="geo-highlight"><strong>$14 / 资产 / 月</strong></td><td><strong>$22 / 资产 / 月</strong></td></tr>
+                <tr><td class="font-bold">额外站点 / 边缘探针</td><td>$120 / 站点 / 月</td><td class="geo-highlight">$150 / 站点 / 月</td><td>$180 / 站点 / 月</td></tr>
+                <tr><td class="font-bold">30 分钟标准化上线费</td><td>$1,000（签年约全免）</td><td class="geo-highlight">$2,000（签年约减免 50%）</td><td>$3,500（含多站点基线调优）</td></tr>
+                <tr><td class="font-bold">参考总价（50 资产规模）</td><td>$850 / 月（$10,200 / 年）</td><td class="geo-highlight">$1,650 / 月（$19,800 / 年）</td><td>$2,900 / 月（$34,800 / 年）</td></tr>
+                <tr><td class="font-bold">参考总价（150 资产规模）</td><td>$1,650 / 月（$19,800 / 年）</td><td class="geo-highlight">$3,050 / 月（$36,600 / 年）</td><td>$5,100 / 月（$61,200 / 年）</td></tr>
+                <tr><td class="font-bold">UEBA 基线、高管加权与 C2 心跳</td><td>—</td><td class="geo-highlight">包含</td><td>包含</td></tr>
+                <tr><td class="font-bold">DNS 隧道 / DGA 与四阶段桑基图</td><td>—</td><td class="geo-highlight">包含</td><td>包含</td></tr>
+                <tr><td class="font-bold">受控 SOAR 与 5 分钟防火墙黑名单</td><td>初筛通知</td><td class="geo-highlight">包含（专家指导遏制 + SOAR）</td><td>包含（P1 极速响应 + 专属复盘）</td></tr>
+                <tr><td class="font-bold">ISO 27001 / SOC 2 / 香港 SFC</td><td>基础合规快照</td><td class="geo-highlight">季度合规评分卡</td><td>持续 12 项控制映射 + 审计证据包</td></tr>
+                <tr><td class="font-bold">高管 PDF 报告与日志热留存</td><td>季度摘要 · 30 天热存</td><td class="geo-highlight">月度高管 PDF · 90 天热存</td><td>月度 PDF + 季度 QBR · 180–365 天</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Optional Add-Ons -->
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+            <div class="card p-4 space-y-1"><div class="font-bold">托管 EDR + 补丁打包</div><div class="mono font-bold" style="color:var(--teal);">+$5 – $8 / 终端 / 月</div><p class="m-0" style="color:var(--ink-3);">Bitdefender GravityZone EDR + Action1 补丁管理。</p></div>
+            <div class="card p-4 space-y-1"><div class="font-bold">托管钓鱼演练（GoPhish）</div><div class="mono font-bold" style="color:var(--teal);">$3 / 用户 / 月（最低 $300）</div><p class="m-0" style="color:var(--ink-3);">定期模拟钓鱼演练、点击率分析与整改闭环。</p></div>
+            <div class="card p-4 space-y-1"><div class="font-bold">长期合规冷归档（1–3 年）</div><div class="mono font-bold" style="color:var(--teal);">$250 / 月 / 100GB</div><p class="m-0" style="color:var(--ink-3);">满足香港 SFC / 新加坡 MAS / ISO 27001 留存。</p></div>
+            <div class="card p-4 space-y-1"><div class="font-bold">多币种与阶梯折扣</div><div class="mono font-bold" style="color:var(--teal);">USD/HKD/SGD/EUR/CNY</div><p class="m-0" style="color:var(--ink-3);">250 资产以上及多年期合约享阶梯优惠。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING CTA BANNER (Always Visible Below Active Tab) -->
+    <section class="bg-[#0B0C0F] text-white py-14">
+      <div class="shell flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div class="max-w-2xl space-y-2">
-          <p class="font-mono uppercase tracking-widest text-xs text-teal-400" data-i18n="ctaEyebrow"></p>
-          <h2 class="text-xl sm:text-2xl font-bold" data-i18n="ctaH2"></h2>
-          <p class="text-sm text-zinc-400" data-i18n="ctaSub"></p>
+          <div class="mono text-xs font-bold text-[#2DD4BF]">30-MINUTE ZERO-DISRUPTION PILOT</div>
+          <h2 class="text-2xl font-black m-0">
+            <span data-i18n="zh">想立即查看您企业的实时威胁态势与合规得分？</span>
+            <span data-i18n="zh-tw" hidden>想立即查看您企業的即時威脅態勢與合規得分？</span>
+            <span data-i18n="en" hidden>Ready to See Your Live Threat Map and Compliance Score?</span>
+          </h2>
+          <p class="text-sm text-[#94A3B8] m-0">
+            <span data-i18n="zh">预约 20 分钟实景平台演示，或启动 30 分钟零业务中断试点接入。</span>
+            <span data-i18n="zh-tw" hidden>預約 20 分鐘實景平台演示，或啟動 30 分鐘零業務中斷試點接入。</span>
+            <span data-i18n="en" hidden>Book a 20-minute live walkthrough of Brocent Managed SOC or schedule a 30-minute zero-disruption pilot deployment.</span>
+          </p>
         </div>
         <div class="flex flex-wrap gap-3 shrink-0">
-          <a href="https://www.brocent.com/zh/contact" target="_blank" class="px-6 py-3 bg-white text-black text-sm font-semibold hover:bg-zinc-200 transition-colors" data-i18n="ctaBtn1"></a>
-          <a href="#pricing-calc" class="px-6 py-3 border border-zinc-700 text-white text-sm font-medium hover:border-white transition-colors" data-i18n="ctaBtn2"></a>
+          <a href="https://www.brocent.com/zh/contact" target="_blank" class="btn-primary">
+            <span data-i18n="zh">预约实景演示</span><span data-i18n="zh-tw" hidden>預約實景演示</span><span data-i18n="en" hidden>Schedule Live Walkthrough</span>
+          </a>
+          <a href="https://www.brocent.com/zh/services/cybersecurity" target="_blank" class="btn-outline !bg-transparent !text-white !border-[#334155]">
+            <span data-i18n="zh">返回网络安全总览</span><span data-i18n="zh-tw" hidden>返回網絡安全總覽</span><span data-i18n="en" hidden>Cybersecurity Hub</span>
+          </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-zinc-200 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500">
-      <span>© 2027 Brocent Cloud Services · Managed SOC &amp; Zero-Trust SIEM Preview</span>
-      <span class="font-mono">Unified Cluster: /services/security-operations-center-soc ←→ /services/siem-solutions</span>
+  <footer class="band-white py-6">
+    <div class="shell flex flex-wrap items-center justify-between gap-3 text-xs" style="color:var(--ink-3);">
+      <span>© 2027 Brocent Cloud Services · Managed SOC &amp; Zero-Trust SIEM (BerryOS-Grade 5-Tab Preview)</span>
+      <span class="mono">Unified Content Cluster: /services/security-operations-center-soc ←→ /services/siem-solutions</span>
     </div>
   </footer>
 
   <script>
-    const state = { lang: 'zh', ecoCat: 'all' };
+    const TAB_IDS = ['overview', 'people', 'systems', 'devices', 'compliance'];
+    let currentLang = 'zh';
+    let currentEco = 'all';
 
-    const I18N = {
-      zh: {
-        hdrT: "博迅托管安全运营中心（Managed SOC）与零信任 SIEM",
-        hdrS: "2027 商业化新版设计预览 · 严格遵循 Drive 文案 + SOC/SIEM 统一内容簇",
-        eyebrow: "博迅托管安全运营中心 · 7×24 人机协同安全运营",
-        h1: "企业级 7×24 托管安全运营中心，30 分钟标准化上线。",
-        desc: "告别海量告警疲劳与不可控的按流量 SIEM 账单。博迅将防火墙、微软 365 云身份、终端防护与漏洞管理统一纳入零信任托管 SOC——融合数字人秒级初筛、安全专家研判、受控联动阻断与自动化合规审计，守护跨国分支与核心业务。",
-        cta1: "预约实景演示 / 试算价格",
-        cta2: "获取高管月报样本",
-        trustNote: "持续映射 ISO/IEC 27001:2022 · SOC 2 · 香港证监会 SFC 网络安全指引 ｜ 支持 USD / HKD / SGD / EUR / CNY 结算",
-        conTitle: "博迅托管 SOC · 五级降噪与哨兵控制台",
-        fnTitle: "五级自动降噪漏斗（单租户日均示例）",
-        fn1: "原始日志流", fn2: "情报碰撞富化", fn3: "实体风险 RBA", fn4: "高危串联案件", fn5: "P1 受控遏制",
-        soarHdr: "受控 SOAR 响应剧本（二次确认 + 审计轨迹）",
-        soarL1: "1. 吊销 Entra ID 会话  2. Bitdefender 隔离主机",
-        soarL2: "3. 动态威胁源 5 分钟同步 FortiGate / SonicWall 阻断",
-        heroCT: "零信任多租户隔离 · 无按 GB 超量账单",
-        heroCS: "正式上线右侧可无缝切换播放 Drive 动画 brocent-soc-zh-hans-v05.webm",
-
-        kpis: [
-          { v: "30 分钟", t: "标准化快速上线", s: "覆盖防火墙、云身份与终端的 8 项自动化上线验收" },
-          { v: "50+", t: "精选威胁检测规则", s: "映射 MITRE ATT&CK、Sigma、UEBA、DNS 隧道与在野漏洞" },
-          { v: "14.6 万+", t: "实时威胁情报规则", s: "持续同步恶意 IP 与钓鱼/恶意域名情报自动碰撞" },
-          { v: "三大框架", t: "自动化合规映射", s: "持续核验 ISO/IEC 27001:2022、SOC 2 与香港 SFC 基线" }
-        ],
-
-        painEyebrow: "行业痛点与解法 · 告别传统按流量 SIEM",
-        painH2: "终结传统 SIEM 与外包安全运维的四大顽疾",
-        painSub: "将传统割裂的 SIEM 采集与 SOC 人工运营整合为单一零信任平台，从架构底层消除噪音、盲区与隐性超量账单。",
-        painHead: ["企业痛点", "传统方案的困局", "博迅托管 SOC + 零信任 SIEM 解法"],
-        painRows: [
-          ["告警洪流与研判滞后", "原始日志每天制造数千条误报，真正的入侵隐藏在海量待办中。", "五级自动降噪漏斗 + 实体风险评分（RBA），将噪音收敛为按主机/账号优先级排序的高危案件档案。"],
-          ["采集断流与静默盲区", "防火墙日志中断或云接口令牌过期数天无人察觉，安全监控形同虚设。", "7×24 遥测自监控哨兵（Watchdog）持续巡检每一路日志、云接口与终端采集器，静默盲区即时告警。"],
-          ["安全工具各自为战", "终端杀毒、云端登录、漏洞扫描与边界防火墙数据割裂，无法还原完整攻击链。", "跨实体自动案件串联，将外部攻击源、受影响账号、终端主机与在野高危漏洞（CISA KEV）自动缝合为单一案件。"],
-          ["审计耗时与隐性账单", "按每日日志 GB 计费导致预算失控，每次合规审计手工截图整理耗时数周。", "按保护资产清晰计费（$450/月起），内置 12 项自动化合规控制映射，一键生成董事会级中英文月度/季度 PDF 报告。"]
-        ],
-
-        capEyebrow: "八大核心商业能力 · 全链路安全运营",
-        capH2: "覆盖检测、研判、响应与合规的全链路商业安全运营",
-        capSub: "每一项能力均直连真实遥测、可追溯审计轨迹与董事会级可视化报告。",
-        sankeyTitle: "交互式四阶段攻击流桑基图（矢量示意）",
-        sankeySub: "威胁来源 → MITRE ATT&CK 战术 → 受影响资产 → 受控响应结果",
-        pillars: [
-          { n: "01", t: "五级自动降噪与实体风险评分（RBA）", d: "以用户账号、终端主机与网络设备为核心聚合风险分，跨多战术阶段自动复合加权，全程透明追踪 MTTD、MTTA 与误报率。" },
-          { n: "02", t: "全球态势地图与实体爆炸半径图谱", d: "城市级地理威胁地图叠加四阶段攻击流桑基图与爆炸半径拓扑，一眼定位攻击 IP、目标账号、EDR 盲区与未修补漏洞。" },
-          { n: "03", t: "UEBA 基线、不可能旅行与高管加权", d: "精准识别跨洲不可能旅行、罕见国家首次登录、非工作时段特权操作、周期性 C2 心跳，并对高管/财务/全局管理员自动加权。" },
-          { n: "04", t: "DNS 隧道、DGA 与绕行公网 DNS 防护", d: "通过 Shannon 信息熵与超长子域检测识别隐蔽 DNS 外泄隧道与 DGA，碰撞 14.6 万+ 恶意域名库并监测 53/853 绕行解析。" },
-          { n: "05", t: "终端漏洞暴露碰撞（CISA KEV）", d: "将实时告警与 CISA KEV 在野利用目录、CVSS ≥ 9.0 严重漏洞、缺失补丁数与终端防护状态自动碰撞，锁定极高危资产。" },
-          { n: "06", t: "7×24 采集自监控哨兵（零盲区）", d: "持续核验每台防火墙、微软 365 接口、Bitdefender、Wazuh 与漏洞扫描器的心跳与日志新鲜度，杜绝静默断流。" },
-          { n: "07", t: "数字人秒级初筛与受控响应剧本（SOAR）", d: "数秒完成多源情报富化与中文研判摘要，再由专家复核；高影响阻断（吊销 Entra 会话、隔离主机、5 分钟防火墙黑名单）强制预演与二次确认。" },
-          { n: "08", t: "三框架自动合规映射与高管 PDF 报告", d: "持续自动核验 ISO 27001:2022、SOC 2 与香港 SFC 12 项控制项，每月/每季生成纯中文或纯英文 A4 董事会评估报告。" }
-        ],
-
-        ecoEyebrow: "开放式扩展检测生态 · 无需推倒重来",
-        ecoH2: "无缝对接 8 大类现有安全与 IT 基础设施",
-        ecoSub: "点击下方类别筛选查看支持的第三方厂商、对接协议与监测响应覆盖范围。",
-        ecoAll: "全部 8 类",
-        ecoHead: ["分类", "支持的第三方厂商与系统", "对接方式", "监测与响应覆盖范围"],
-        ecoRows: [
-          { cat: "fw", label: "边界防火墙与网络安全", vendors: "Fortinet FortiGate（FortiOS 7.x）、SonicWall（SonicOS 7.x）、Ubiquiti UniFi、Cisco / Juniper / H3C / 华为 / 锐捷", method: "Syslog（514）、SNMPv3（SHA-256/AES-256）、HTTPS 外部威胁源", scope: "流量拦截、入侵检测、VPN 认证、DNS 审计、绕行 DNS 与 C2 心跳、每 5 分钟联动黑名单阻断、配置自动备份" },
-          { cat: "cloud", label: "云身份、邮件与办公套件", vendors: "微软 365、Entra ID、Exchange Online、SharePoint、Teams、Intune、Purview", method: "微软 Graph API（最小权限应用注册）", scope: "登录与目录审计、不可能旅行、MFA 与条件访问基线、特权角色、SPF/DKIM/DMARC、受控会话吊销与账号禁用" },
-          { cat: "edr", label: "终端防护与主机审计", vendors: "Bitdefender GravityZone EDR、Microsoft Defender for Endpoint（MDE）、Wazuh 主机入侵检测代理", method: "REST API、轻量代理 / 日志流水线", scope: "恶意软件与勒索告警、主机完整性监测、终端防护盲区识别、受控一键远程隔离主机" },
-          { cat: "vuln", label: "漏洞扫描与补丁管理", vendors: "Action1、Fleet / osquery", method: "REST API、统一资产同步", scope: "跨平台统一资产台账、CISA KEV 在野漏洞追踪、CVSS ≥ 9.0 关联、系统与第三方软件缺失补丁盘点" },
-          { cat: "srv", label: "服务器、容器与存储", vendors: "Linux（Ubuntu/Debian/RHEL/Rocky/AlmaLinux）、Windows Server、Docker 宿主机、群晖 NAS（DSM）", method: "Rsyslog / Vector 边缘探针、Zabbix 7.0 主动加密代理", scope: "SSH/PAM 暴力破解、Nginx/Apache 访问异常、宿主机性能与安全状态、存储安全与备份审计" },
-          { cat: "net", label: "语音网关与基础网络", vendors: "AudioCodes SBC、企业级交换机与无线接入点、SSL/TLS 证书与域名监测", method: "API、SNMPv3、主动证书/域名探测", scope: "VoIP/SIP 安全监测、二三层网络拓扑、SSL 证书到期与域名安全预警" },
-          { cat: "phish", label: "钓鱼演练与应急远程协作", vendors: "GoPhish、MeshCentral、RustDesk（私有中继）", method: "平台原生集成", scope: "托管式防钓鱼演练与整改追踪、全程审计录像的应急远程处置通道" },
-          { cat: "ti", label: "多源威胁情报引擎", vendors: "Abuse.ch（Feodo/SSLBL）、Emerging Threats、CINS Army、Blocklist.de、Phishing Army、OpenPhish、CISA KEV、DB-IP GeoIP", method: "自动化多源情报同步引擎", scope: "实时恶意 IP 与 14.6 万+ 恶意域名碰撞、城市级地理溯源、在野利用漏洞优先排序" }
-        ],
-        siemBridgeTag: "SOC × SIEM 统一内容簇 · 双向兼容路线",
-        siemBridgeH3: "既可 30 分钟替代昂贵的按 GB 计费 SIEM，也可接管现有 Sentinel / Splunk / QRadar",
-        siemBridgeDesc: "无论您正在寻找一套按资产计费的零信任 SIEM + 7×24 SOC 一体化服务，还是集团合规要求保留现有的 Microsoft Sentinel、Splunk 或 IBM QRadar 实例，博迅均提供同一批认证安全分析师、统一 MITRE 规则工程与月度合规报告。",
-
-        ztEyebrow: "零信任采集与隔离架构 · 跨国多分支适用",
-        ztH2: "支持的日志格式、协议标准与零信任安全铁律",
-        protoH3: "支持的日志格式与传输协议",
-        protos: [
-          { t: "网络与防火墙日志", d: "标准 Syslog（RFC 3164 / RFC 5424）、FortiOS 键值对（KV）、SonicOS 增强型 Syslog、CEF、LEEF。" },
-          { t: "云端、应用与主机日志", d: "结构化 JSON / NDJSON、微软 Graph REST JSON、Linux auth.log / secure、Nginx/Apache 日志、Windows 事件日志。" },
-          { t: "基础设施与联动协议", d: "SNMPv3（SHA-256 + AES-256）、Zabbix 7.0 强制 TLS-PSK 加密代理、HTTPS REST API、外部威胁黑名单源（HTTPS + ETag）。" }
-        ],
-        ztRules: [
-          { n: "01", t: "单向出站边缘探针（vBerry + Vector）", d: "客户侧无需向公网开放任何入站端口，仅通过加密出站隧道回传安全遥测。" },
-          { n: "02", t: "服务端强制租户隔离（TLS 1.3）", d: "边缘探针仅携带专属租户令牌，严禁客户端自行声明租户标识，隔离由中心网关服务端强制绑定。" },
-          { n: "03", t: "断网本地 256 MB 压缩队列零丢数", d: "内置 256 MB 本地磁盘 gzip JSON 队列，外网抖动或中断期间自动落盘缓存，链路恢复后自动续传。" },
-          { n: "04", t: "零明文凭据交付", d: "标准化上线配置包不含任何明文密码，全部密钥与令牌托管于加密凭据库。" }
-        ],
-
-        obEyebrow: "30 分钟标准化上线 · 8 项真机验收",
-        obH2: "从签约到 7×24 全天候护航，只需 30 分钟",
-        obSub: "告别动辄数月的传统 SIEM 实施周期——5 个标准化阶段全部具备预演校验与自动化签收。",
-        obSteps: [
-          { t: "0 – 5 分钟", h: "1. 零信任租户开户", d: "幂等创建租户隔离空间、签发专属采集令牌、建档加密凭据并核验威胁情报源。" },
-          { t: "5 – 12 分钟", h: "2. 防火墙与 DNS 接入", d: "下发标准化 FortiGate / SonicWall 配置，开启日志、DNS 审计、SNMPv3 及 5 分钟联动黑名单。" },
-          { t: "12 – 18 分钟", h: "3. 边缘探针与主机接入", d: "部署经校验的边缘采集配置与 Linux/Windows 主机日志转发脚本（内置语法核验）。" },
-          { t: "18 – 24 分钟", h: "4. 云身份与终端绑定", d: "配置微软 Entra ID 最小权限只读应用，完成 Bitdefender EDR 与漏洞扫描客户映射。" },
-          { t: "24 – 30 分钟", h: "5. 8 项自动化上线验收", d: "一键跑通日志、云接口、终端、自监控、风险评分与合规基线 8 项真机验收并签收。" }
-        ],
-
-        prEyebrow: "透明公开定价 · 2027 商业化标准价目",
-        prH2: "透明公开定价，告别按日志流量计费的隐性账单",
-        prSub: "采用「平台基础月费 + 受保护资产单价」清晰结构，无隐藏按 GB 超量罚款；美元未税，支持 USD / HKD / SGD / EUR / CNY 结算。",
-        calcH3: "实时预算试算器（按受保护资产与站点数）",
-        calcSub: "拖动滑块即时查看三个套餐的月度总价、年度总价及年付上线费减免。",
-        calcAnnual: "按年签约（享上线费全免/半价优惠）",
-        calcAssetsL: "受保护终端 / 用户资产数", calcAssetsU: "资产",
-        calcSitesL: "防火墙站点 / 边缘探针数", calcSitesU: "站点",
-        prTiers: [
-          { name: "基础护航版", code: "Essential", base: 450, perAsset: 8, incSites: 2, extraSite: 120, onboard: 1000, annualOnboard: 0, badge: "精简 IT 团队", rec: false },
-          { name: "托管响应版", code: "Managed MDR", base: 950, perAsset: 14, incSites: 4, extraSite: 150, onboard: 2000, annualOnboard: 1000, badge: "推荐 · 多分支主力", rec: true },
-          { name: "企业合规旗舰版", code: "Enterprise Compliance", base: 1800, perAsset: 22, incSites: 8, extraSite: 180, onboard: 3500, annualOnboard: 3500, badge: "SFC / MAS / ISO 合规", rec: false }
-        ],
-        prHead: ["套餐与能力项（美元未税）", "基础护航版（Essential）", "托管响应版（Managed MDR · 推荐）", "企业合规旗舰版（Enterprise）"],
-        prRows: [
-          ["平台基础月费", "$450 / 月（含1 M365 + 2站点）", "$950 / 月（含1 M365 + 4站点）", "$1,800 / 月（含1 M365 + 8站点）"],
-          ["受保护资产单价", "$8 / 资产 / 月", "$14 / 资产 / 月", "$22 / 资产 / 月"],
-          ["额外站点 / 边缘探针", "$120 / 站点 / 月", "$150 / 站点 / 月", "$180 / 站点 / 月"],
-          ["30 分钟标准化上线费", "$1,000（签年约全免）", "$2,000（签年约减免 50%）", "$3,500（含多站点基线调优）"],
-          ["参考总价（50 资产）", "$850 / 月（$10,200 / 年）", "$1,650 / 月（$19,800 / 年）", "$2,900 / 月（$34,800 / 年）"],
-          ["参考总价（150 资产）", "$1,650 / 月（$19,800 / 年）", "$3,050 / 月（$36,600 / 年）", "$5,100 / 月（$61,200 / 年）"],
-          ["7×24 监测、五级降噪与自监控哨兵", "包含", "包含", "包含"],
-          ["UEBA 行为基线、高管加权与 C2 心跳", "—", "包含", "包含"],
-          ["DNS 隧道 / DGA 与四阶段攻击流桑基图", "—", "包含", "包含"],
-          ["受控 SOAR 剧本与 5 分钟防火墙黑名单", "初筛与通知", "包含（专家指导遏制 + SOAR）", "包含（P1 极速响应 + 专属复盘）"],
-          ["ISO 27001 / SOC 2 / 香港 SFC 合规", "基础合规快照", "季度合规评分卡", "持续 12 项控制映射 + 审计证据包"],
-          ["高管 PDF 报告与日志热留存", "季度摘要 · 30 天热存", "月度高管 PDF · 90 天热存", "月度 PDF + 季度 QBR · 180–365 天"]
-        ],
-        addonH3: "可选增值服务模块（公开参考价 · 美元未税）",
-        addons: [
-          { t: "托管 EDR + 漏洞补丁打包", p: "+$5 – $8 / 终端 / 月", d: "打包 Bitdefender GravityZone EDR 与 Action1 补丁管理。" },
-          { t: "托管钓鱼演练与安全意识", p: "$3 / 用户 / 月（最低 $300）", d: "定期 GoPhish 模拟钓鱼演练、点击率分析与整改闭环。" },
-          { t: "长期合规冷日志归档", p: "$250 / 月 / 100GB", d: "满足香港 SFC / 新加坡 MAS / ISO 27001 1–3 年不可变归档。" },
-          { t: "多币种结算与阶梯折扣", p: "USD / HKD / SGD / EUR / CNY", d: "250 资产以上及多年期合约享阶梯优惠。" }
-        ],
-        prLegal: "注：以上为 2027 年官网公开参考价（美元未税），可按实际需求开具多币种本地合规发票；250 资产以上享阶梯折扣。",
-
-        slaEyebrow: "CONTRACTUAL SLA · 响应时效与交付证据",
-        slaH2: "SOC 事件优先级与人工响应 SLA（P1–P4）",
-        slaHead: ["级别", "典型高危场景", "人工响应目标", "受控遏制与升级机制"],
-        slaRows: [
-          ["P1 严重", "勒索软件加密、Entra 全局管理员沦陷、CISA KEV 在野利用命中", "< 15 分钟", "预演校验后一键隔离终端/吊销会话 + 5 分钟防火墙拉黑 + 电话与 IM 升级"],
-          ["P2 高危", "高管账号不可能旅行 + 隐藏邮箱规则、DNS 隧道或 C2 心跳告警", "< 30 分钟", "专家研判 + 风险账号锁定 + ITSM 高优工单与修复指引"],
-          ["P3 中危", "内网绕行公网 DNS、重复暴力破解、终端防护离线盲区", "< 2 小时", "Watchdog 追踪 + 加固建议工单 + 纳入月度风险清单"],
-          ["P4 低危", "常规基线漂移、信息类审计事件与误报规则调优", "< 8 小时", "写入不可篡改审计日志 + 持续优化 RBA 阈值"]
-        ],
-        repEyebrow: "PROOF OF DELIVERY · 报告中心真实样板",
-        repH2: "每月自动交付董事会级《SOC 日志管理与合规评估报告》",
-        repBtn: "打开 Report Central 完整样板 →",
-        rk1L: "日志源覆盖率", rk1S: "明确标出未接入盲区",
-        rk2L: "月度摄取与告警", rk2S: "63 告警 · 11 人工升级",
-        rk3L: "MTTD / 分流时效", rk3S: "全部处于 SLA 目标以内",
-        rk4L: "自动化合规映射", rk4S: "ISO 27001 / SOC 2 / SFC",
-        repDesc: "告别黑盒外包：每月准时交付纯简体中文或纯英文 A4 高管报告，涵盖五级降噪漏斗、四阶段攻击流桑基图、CISA KEV 未修补清单、日志盲区整改追踪及未来 30 天优先路线图。",
-
-        clEyebrow: "安全内容簇 · 模块化协同",
-        clH2: "与博迅全栈安全服务无缝衔接",
-        clusterCards: [
-          { tag: "安全母页", t: "网络安全服务总览", d: "全面了解博迅防御加固、7×24 监控与合规治理体系。", href: "https://www.brocent.com/zh/services/cybersecurity", cta: "进入总览 →" },
-          { tag: "固定价起步", t: "Microsoft 365 安全审计", d: "先用 5–7 个工作日查清 Entra ID、MFA 与邮箱盲区。", href: "https://www.brocent.com/zh/pricing/microsoft-365-security-audit", cta: "查看固定价 →" },
-          { tag: "安全价目表", t: "安全服务价格目录", d: "漏洞扫描、渗透测试、EDR 与安全意识培训一站对比。", href: "https://www.brocent.com/zh/pricing/security-services", cta: "查看目录 →" },
-          { tag: "月报样板", t: "SOC 日志管理月报", d: "预览每月交付给 IT 负责人与审计师的标准月报。", href: "https://www.brocent.com/zh/services/report-central/soc-log-management", cta: "查阅样板 →" }
-        ],
-
-        faqEyebrow: "常见问题 · FAQ",
-        faqH2: "关于博迅托管 SOC 与零信任 SIEM 的常见问答",
-        faqs: [
-          { q: "接入博迅托管 SOC 是否需要更换现有的防火墙或终端杀毒软件？", a: "不需要。博迅采用开放式检测架构，可直接接入您现有的 Fortinet FortiGate、SonicWall、微软 365 / Defender、Bitdefender GravityZone、Wazuh 与 Action1 等系统；如尚未部署 EDR 或漏洞扫描，也可直接打包纳入订阅方案。" },
-          { q: "如果某个月防火墙日志激增，会产生高额超量账单吗？", a: "不会。不同于传统 SIEM 按每日日志 GB 计费、流量暴涨即产生天价账单的模式，博迅采用以受保护资产与站点数为核心的清晰计费结构，并在边缘侧内置智能降噪机制，预算高度可控。" },
-          { q: "受控自动响应（SOAR）会不会误封正常高管或业务服务器？", a: "绝不会盲目自动执行。每一项高影响遏制动作（如隔离终端、禁用微软 365 账号、推送外部阻断 IP）均强制执行实时预演检查、人工明确二次确认，并全程写入不可篡改审计轨迹。" },
-          { q: "博迅能否支持分布在香港、新加坡、中国大陆、东南亚、欧美与拉美的跨国分支？", a: "完全支持。博迅单向加密出站边缘探针无需暴露公网端口，已稳定服务跨国多分支工厂、持牌金融机构与区域总部，并提供纯中文与纯英文双语运营支持与高管报告。" },
-          { q: "博迅如何协助企业应对 ISO 27001、SOC 2 或香港证监会（SFC）审计？", a: "平台持续以真实遥测数据核验 12 项核心控制项（涵盖多因素认证、条件访问、CISA KEV 漏洞修补、终端防护在线率、日志连续性、证书有效期与事件响应），自动沉淀证据链并一键导出可供审计师查阅的月度/季度 PDF 报告。" },
-          { q: "我们已经部署了 Microsoft Sentinel、Splunk 或 IBM QRadar，博迅如何对接？", a: "两种路径均可：您既可以 30 分钟平滑迁移至博迅按资产计费的零信任 SOC + SIEM 平台以大幅降低日志账单，也可保留现有 Sentinel / Splunk / QRadar 实例，由博迅 SOC 分析师接管规则调优与 7×24 告警处置。" }
-        ],
-
-        ctaEyebrow: "30 分钟零业务中断试点接入",
-        ctaH2: "想立即查看您企业的实时威胁态势与合规得分？",
-        ctaSub: "预约 20 分钟实景平台演示，或启动 30 分钟零业务中断试点接入。",
-        ctaBtn1: "预约实景演示",
-        ctaBtn2: "获取定制报价"
-      },
-
-      en: {
-        hdrT: "Brocent Managed SOC & Zero-Trust SIEM",
-        hdrS: "2027 Commercial Service Page Preview · Aligned with Drive Spec & Unified SOC/SIEM Cluster",
-        eyebrow: "BROCENT MANAGED SOC · 24×7 AI-AUGMENTED SECURITY OPERATIONS",
-        h1: "Enterprise-Grade 24×7 Managed SOC. Deployed in 30 Minutes.",
-        desc: "Stop drowning in security alert fatigue and opaque per-gigabyte SIEM bills. Brocent unifies firewalls, Microsoft 365, endpoints, and vulnerabilities into one zero-trust Managed SOC—combining AI pre-triage, human security experts, governed SOAR containment, and automated regulatory compliance.",
-        cta1: "Request a Live SOC Demo",
-        cta2: "Download Sample Executive Report",
-        trustNote: "Continuous mapping for ISO/IEC 27001:2022 · SOC 2 TSC · HK SFC Cybersecurity Guidelines | Multi-currency billing: USD / HKD / SGD / EUR / CNY",
-        conTitle: "BROCENT MANAGED SOC · LIVE FUNNEL & WATCHDOG",
-        fnTitle: "5-Stage Noise-Reduction Funnel (Illustrative Daily Tenant)",
-        fn1: "Raw Telemetry", fn2: "TI Enriched", fn3: "RBA Entities", fn4: "Stitched Cases", fn5: "P1 Contained",
-        soarHdr: "GOVERNED SOAR PLAYBOOK (DRY-RUN + IMMUTABLE AUDIT)",
-        soarL1: "1. Revoke Entra ID Session  2. Bitdefender Host Isolation",
-        soarL2: "3. Dynamic Blocklist Feed synced to FortiGate/SonicWall every 5 min",
-        heroCT: "Zero-Trust Multi-Tenant Isolation · Zero Per-GB Overages",
-        heroCS: "Production right-hand slot supports auto-playing brocent-soc-en-v05.webm",
-
-        kpis: [
-          { v: "30 Min", t: "Standardized Onboarding", s: "Automated 8-point Go-Live verification across firewall, cloud & endpoints" },
-          { v: "50+", t: "Calibrated Detection Rules", s: "Mapped to MITRE ATT&CK, Sigma, UEBA, DNS Tunneling & CISA KEV" },
-          { v: "146,000+", t: "Live Threat Intel IOCs", s: "Continuous malicious IP & phishing domain matching refreshed automatically" },
-          { v: "3 Frameworks", t: "Automated Compliance", s: "Real-time scoring for ISO/IEC 27001:2022, SOC 2 TSC & HK SFC" }
-        ],
-
-        painEyebrow: "WHY LEGACY SIEM & MSSP FAIL",
-        painH2: "Built to Eliminate the Four Failure Modes of Legacy SIEM & MSSP",
-        painSub: "We unify zero-trust SIEM telemetry and 24×7 analyst operations into one accountable platform—ending alert fatigue, silent blind spots, and per-GB billing shocks.",
-        painHead: ["Challenge", "What Fails with Legacy Tools", "How Brocent Managed SOC Solves It"],
-        painRows: [
-          ["Alert Fatigue & Slow Triage", "Raw logs generate thousands of noisy alerts daily; real attacks hide in the backlog.", "5-Stage Automated Noise-Reduction Funnel collapses noisy telemetry into prioritized Risk-Based Alerting (RBA) entity dossiers."],
-          ["Silent Collector Blind Spots", "Firewalls or cloud APIs stop shipping logs for days—and nobody notices until a breach.", "24×7 Telemetry Watchdog continuously monitors every log pipeline, cloud API, and EDR sync, immediately flagging silent blind spots."],
-          ["Disconnected Tool Silos", "Endpoint alerts, cloud sign-ins, CVEs, and firewall blocks live in separate consoles.", "Cross-Entity Incident Stitching automatically correlates attacker IPs, accounts, hosts, and CISA KEV vulnerabilities into unified cases."],
-          ["Painful Audits & Unpredictable Costs", "Per-GB ingestion overages punish growth, while compliance evidence takes weeks to assemble manually.", "Predictable Asset-Based Packaging (from $450/mo) with continuous 12-control compliance mapping and automated executive PDF reports."]
-        ],
-
-        capEyebrow: "8 CORE PLATFORM CAPABILITIES",
-        capH2: "Full-Spectrum Detection, Investigation, Response & Compliance",
-        capSub: "Every capability ties directly to live telemetry, audited containment, and boardroom deliverables.",
-        sankeyTitle: "Interactive 4-Stage Attack Flow Sankey (Vector Architecture)",
-        sankeySub: "Threat Vector → MITRE ATT&CK Tactic → Impacted Asset → Governed Outcome",
-        pillars: [
-          { n: "01", t: "5-Stage Noise Reduction & Entity RBA", d: "Scores risk at the entity level (account, host, device), compounds multi-tactic MITRE ATT&CK chains, and tracks MTTD/MTTA transparently." },
-          { n: "02", t: "Global Threat Map & Blast-Radius Graph", d: "City-level GeoIP threat map, 4-stage Attack Flow Sankey, and entity blast-radius graph linking attacker IPs to EDR blind spots and CVEs." },
-          { n: "03", t: "UEBA, Impossible Travel & VIP Weighting", d: "Geo-velocity impossible travel, rolling per-account baselines, off-hours admin alerts, C2 periodic beaconing, and automatic VIP/C-level weighting." },
-          { n: "04", t: "DNS Tunneling, DGA & Shadow DNS", d: "Shannon entropy & Base32/hex payload inspection, 146,000+ live malicious domain IOCs, and port 53/853 shadow public DNS bypass detection." },
-          { n: "05", t: "CTEM Vulnerability Collision (CISA KEV)", d: "Fuses live attack signals with CISA KEV actively exploited catalog, CVSS >= 9.0 CVEs, missing patches, and EDR gaps for immediate triage." },
-          { n: "06", t: "24×7 Telemetry Watchdog", d: "Continuously health-checks every firewall syslog, M365 Graph token, Bitdefender sync, Wazuh agent, and scanner so blind spots never go unnoticed." },
-          { n: "07", t: "Human + AI Triage & Governed SOAR", d: "Seconds-fast AI enrichment reviewed by human experts; dry-run-checked SOAR for Entra ID revocation, EDR host isolation, and 5-min firewall IP blocks." },
-          { n: "08", t: "3-Framework Compliance & Executive PDF", d: "Continuous 12-control mapping to ISO/IEC 27001:2022, SOC 2 TSC, and HK SFC with pure English or Chinese monthly/quarterly boardroom PDF reports." }
-        ],
-
-        ecoEyebrow: "OPEN XDR INTEGRATION ECOSYSTEM",
-        ecoH2: "Plug Into Your Existing Security Stack—No Rip-and-Replace",
-        ecoSub: "Filter by category to inspect supported vendors, integration protocols, and telemetry/response coverage.",
-        ecoAll: "All 8 Categories",
-        ecoHead: ["Category", "Supported Vendors & Platforms", "Integration Method", "Telemetry & Response Scope"],
-        ecoRows: [
-          { cat: "fw", label: "Firewalls & Perimeter", vendors: "Fortinet FortiGate (FortiOS 7.x), SonicWall (SonicOS 7.x), Ubiquiti UniFi, Cisco / Juniper / H3C / Huawei / Ruijie", method: "Syslog (514), SNMPv3 (SHA-256/AES-256), HTTPS Threat Feed", scope: "Traffic, intrusion, VPN, DNS queries, Shadow DNS, C2 beaconing, dynamic 5-min IP blocklist enforcement, Oxidized config backup" },
-          { cat: "cloud", label: "Cloud Identity & SaaS", vendors: "Microsoft 365, Entra ID, Exchange Online, SharePoint, Teams, Intune, Purview", method: "Microsoft Graph API (Least-Privilege App)", scope: "Sign-in & audit logs, Impossible Travel, MFA & Conditional Access posture, Privileged Roles, SPF/DKIM/DMARC, governed session revocation" },
-          { cat: "edr", label: "Endpoint EDR & HIDS", vendors: "Bitdefender GravityZone EDR, Microsoft Defender for Endpoint (MDE), Wazuh HIDS Agent", method: "REST API, Lightweight Agent / Pipeline", scope: "Malware/ransomware alerts, host integrity monitoring, EDR coverage gap detection, governed remote host isolation" },
-          { cat: "vuln", label: "Vulnerability & Patch", vendors: "Action1, Fleet / osquery", method: "REST API, Continuous Asset Sync", scope: "Unified endpoint inventory, CISA KEV tracking, CVSS >= 9.0 mapping, missing OS & third-party patch monitoring" },
-          { cat: "srv", label: "Servers, Containers & NAS", vendors: "Linux (Ubuntu/Debian/RHEL/Rocky/AlmaLinux), Windows Server, Docker Hosts, Synology NAS (DSM)", method: "Rsyslog / Vector Edge Probe, Zabbix 7.0 Active PSK", scope: "SSH/PAM brute-force, Nginx/Apache anomalies, host health, storage security & backup posture" },
-          { cat: "net", label: "UC & Core Network", vendors: "AudioCodes SBC, Enterprise Switches & APs, SSL/TLS & Domain Monitors", method: "API, SNMPv3, Active TLS/DNS Probes", scope: "VoIP/SIP security posture, L2/L3 topology, expiring certificates & domain hijacking checks" },
-          { cat: "phish", label: "Phishing & Remote IR", vendors: "GoPhish, MeshCentral, RustDesk (Private Relay)", method: "Native Platform Integration", scope: "Managed phishing simulations, audited remote incident response sessions" },
-          { cat: "ti", label: "Threat Intelligence Feeds", vendors: "Abuse.ch (Feodo/SSLBL), Emerging Threats, CINS Army, Blocklist.de, Phishing Army, OpenPhish, CISA KEV, DB-IP GeoIP", method: "Automated Multi-Feed Enrichment Engine", scope: "Real-time IP & 146k+ malicious domain matching, GeoIP city attribution, KEV prioritization" }
-        ],
-        siemBridgeTag: "UNIFIED SOC × SIEM CLUSTER · DUAL COMPATIBILITY",
-        siemBridgeH3: "Replace Per-GB Legacy SIEM in 30 Minutes — Or Co-Manage Existing Sentinel / Splunk / QRadar",
-        siemBridgeDesc: "Whether you want predictable asset-based pricing with Brocent's zero-trust SOC + SIEM platform or need our 24×7 analysts to operate your existing Microsoft Sentinel, Splunk, or IBM QRadar tenant, you get one team, unified MITRE rules, and board-ready compliance reporting.",
-
-        ztEyebrow: "ZERO-TRUST TELEMETRY ARCHITECTURE",
-        ztH2: "Supported Log Formats, Protocols & Multi-Tenant Isolation Guarantees",
-        protoH3: "Supported Log Formats & Protocols",
-        protos: [
-          { t: "Network & Firewall Logs", d: "Syslog RFC 3164 / RFC 5424, FortiOS Key-Value (KV), SonicWall Enhanced Syslog, CEF, LEEF." },
-          { t: "Cloud, App & Host Logs", d: "Structured JSON / NDJSON, Microsoft Graph REST JSON, Linux auth.log / secure, Nginx/Apache logs, Windows Event Logs." },
-          { t: "Infrastructure & Active Probes", d: "SNMPv3 (SHA-256 + AES-256), Zabbix 7.0 Active Proxy with TLS-PSK, HTTPS REST APIs, External Threat Feed (HTTPS + ETag)." }
-        ],
-        ztRules: [
-          { n: "01", t: "Outbound-Only Edge Probe (vBerry + Vector)", d: "Deployed on-premises in minutes with zero inbound firewall ports opened to the internet." },
-          { n: "02", t: "Server-Enforced Tenant Isolation (TLS 1.3)", d: "Unique per-tenant Bearer tokens; probes can never spoof tenant headers—bound strictly server-side." },
-          { n: "03", t: "Offline 256 MB Disk Buffer (Zero Loss)", d: "Local disk-backed gzip JSON queue absorbs WAN outages and replays queued events automatically." },
-          { n: "04", t: "Zero-Secret Onboarding Delivery", d: "Standardized onboarding bundles contain zero plaintext passwords; all keys stay in encrypted vaults." }
-        ],
-
-        obEyebrow: "30-MINUTE STANDARDIZED ONBOARDING",
-        obH2: "From Contract Signature to Live 24×7 Protection in 30 Minutes",
-        obSub: "Five repeatable milestones ending with an automated 8-point Go-Live acceptance sign-off.",
-        obSteps: [
-          { t: "0 – 5 min", h: "1. Zero-Trust Provisioning", d: "Idempotent tenant creation, isolated ingest tokens, encrypted vault setup & threat feed check." },
-          { t: "5 – 12 min", h: "2. Perimeter & DNS Setup", d: "Apply hardened FortiGate/SonicWall config for Syslog, DNS logging, SNMPv3 & 5-min blocklist." },
-          { t: "12 – 18 min", h: "3. Edge Probe & Servers", d: "Deploy pre-validated Vector edge config and Linux/Windows forwarding with dry-run syntax check." },
-          { t: "18 – 24 min", h: "4. Cloud Identity & EDR", d: "Connect least-privilege Entra ID read-only app, Bitdefender EDR, and vulnerability scanners." },
-          { t: "24 – 30 min", h: "5. 8-Point Go-Live Check", d: "Run automated 8-point acceptance across logs, APIs, Watchdog, RBA & compliance baseline." }
-        ],
-
-        prEyebrow: "TRANSPARENT COMMERCIAL PRICING · 2027 LIST RATES",
-        prH2: "Transparent, Predictable Pricing—Zero Per-GB SIEM Surprises",
-        prSub: "Simple hybrid pricing combining a flat platform base with per-asset protection (USD, excl. tax; USD / HKD / SGD / EUR / CNY billing available).",
-        calcH3: "Interactive Monthly & Annual Cost Estimator",
-        calcSub: "Adjust protected assets and firewall sites to preview exact Essential, Managed MDR, and Enterprise Compliance totals.",
-        calcAnnual: "Annual Commitment (Unlock Onboarding Fee Waiver / 50% Off)",
-        calcAssetsL: "Protected Endpoints / Users", calcAssetsU: "assets",
-        calcSitesL: "Firewall Sites / Edge Probes", calcSitesU: "sites",
-        prTiers: [
-          { name: "Essential SOC", code: "Essential", base: 450, perAsset: 8, incSites: 2, extraSite: 120, onboard: 1000, annualOnboard: 0, badge: "Lean IT Teams", rec: false },
-          { name: "Managed MDR", code: "Most Popular", base: 950, perAsset: 14, incSites: 4, extraSite: 150, onboard: 2000, annualOnboard: 1000, badge: "Most Popular · Multi-Site", rec: true },
-          { name: "Enterprise Compliance SOC", code: "Enterprise", base: 1800, perAsset: 22, incSites: 8, extraSite: 180, onboard: 3500, annualOnboard: 3500, badge: "HK SFC / MAS / ISO 27001", rec: false }
-        ],
-        prHead: ["Plan & Public Pricing (USD, Excl. Tax)", "Essential SOC", "Managed MDR (Most Popular)", "Enterprise Compliance SOC"],
-        prRows: [
-          ["Platform Base Fee (Monthly)", "$450 / mo (1 M365 + 2 sites)", "$950 / mo (1 M365 + 4 sites)", "$1,800 / mo (1 M365 + 8 sites)"],
-          ["Protected Asset Add-On", "$8 / asset / mo", "$14 / asset / mo", "$22 / asset / mo"],
-          ["Extra Firewall Site / Probe", "$120 / site / mo", "$150 / site / mo", "$180 / site / mo"],
-          ["One-Time 30-Min Onboarding", "$1,000 (Waived on annual)", "$2,000 (50% off on annual)", "$3,500 (Multi-site tuning)"],
-          ["Illustrative Total (50 Assets)", "$850 / mo ($10,200 / yr)", "$1,650 / mo ($19,800 / yr)", "$2,900 / mo ($34,800 / yr)"],
-          ["Illustrative Total (150 Assets)", "$1,650 / mo ($19,800 / yr)", "$3,050 / mo ($36,600 / yr)", "$5,100 / mo ($61,200 / yr)"],
-          ["24×7 Monitoring, 5-Stage Funnel & Watchdog", "Included", "Included", "Included"],
-          ["UEBA Baselines, VIP Weighting & C2 Beacons", "—", "Included", "Included"],
-          ["DNS Tunneling / DGA & 4-Stage Sankey", "—", "Included", "Included"],
-          ["Governed SOAR & 5-Min Firewall Blocklist", "Triage & Notify", "Included (Guided + SOAR)", "Included (Priority P1 + Review)"],
-          ["ISO 27001 / SOC 2 / HK SFC Compliance", "Basic Snapshot", "Quarterly Scorecard", "Continuous 12-Control + Pack"],
-          ["Executive PDF Reports & Hot Retention", "Quarterly · 30d Hot", "Monthly PDF · 90d Hot", "Monthly + QBR · 180–365d"]
-        ],
-        addonH3: "Optional Commercial Add-Ons (Public List Rates, USD Excl. Tax)",
-        addons: [
-          { t: "Managed EDR + Patch Bundle", p: "+$5 – $8 / endpoint / mo", d: "Bundles Bitdefender GravityZone EDR and Action1 patch management." },
-          { t: "Managed Phishing Simulation", p: "$3 / user / mo (Min $300)", d: "Recurring GoPhish campaigns, click-rate analytics & remediation." },
-          { t: "Extended Cold Log Archive", p: "$250 / mo per 100 GB", d: "1- to 3-year immutable retention for HK SFC / MAS / ISO 27001." },
-          { t: "Multi-Currency & Volume Tiers", p: "USD / HKD / SGD / EUR / CNY", d: "Volume discounts for 250+ assets and multi-year agreements." }
-        ],
-        prLegal: "Note: Public 2027 reference rates in USD excluding local tax. Multi-currency regional invoicing and 250+ asset volume discounts available.",
-
-        slaEyebrow: "CONTRACTUAL SLA & PROOF OF DELIVERY",
-        slaH2: "SOC Incident Priority & Human Response SLA (P1–P4)",
-        slaHead: ["Priority", "Typical High-Risk Scenarios", "Human Response", "Governed Containment & Escalation"],
-        slaRows: [
-          ["P1 Critical", "Active ransomware encryption, Global Admin compromise, CISA KEV active exploit", "< 15 min", "Dry-run verified host isolation / session revoke + 5-min firewall block + phone/IM escalation"],
-          ["P2 High", "VIP impossible travel + hidden inbox rules, DNS tunneling or C2 beaconing", "< 30 min", "Analyst investigation + account lock + high-priority ITSM ticket"],
-          ["P3 Medium", "Shadow public DNS bypass, repeated brute-force, EDR coverage gap", "< 2 hrs", "Watchdog tracking + hardening ticket + monthly risk log"],
-          ["P4 Low", "Routine baseline drift, informational audit events & rule tuning", "< 8 hrs", "Immutable audit log + RBA threshold refinement"]
-        ],
-        repEyebrow: "REPORT CENTRAL · LIVE SAMPLE",
-        repH2: "Boardroom-Ready Monthly SOC Log Management & Compliance Report",
-        repBtn: "Open Full Sample in Report Central →",
-        rk1L: "Log Source Coverage", rk1S: "Flags unintegrated blind spots",
-        rk2L: "Monthly Ingestion", rk2S: "63 alerts · 11 escalations",
-        rk3L: "MTTD / Mean Triage", rk3S: "Well inside SLA targets",
-        rk4L: "Compliance Mapping", rk4S: "ISO 27001 / SOC 2 / SFC",
-        repDesc: "Delivered monthly in pure English or Simplified Chinese—featuring vector 5-stage funnel charts, 4-stage Attack Flow Sankey diagrams, CISA KEV backlogs, blind-spot closure tracking, and a 30-day remediation roadmap.",
-
-        clEyebrow: "UNIFIED SECURITY CONTENT CLUSTER",
-        clH2: "Connected Across Brocent's Security Ecosystem",
-        clusterCards: [
-          { tag: "PILLAR HUB", t: "Cybersecurity Overview", d: "Explore Brocent's complete defense, 24×7 monitoring & governance stack.", href: "https://www.brocent.com/services/cybersecurity", cta: "Explore Hub →" },
-          { tag: "FIXED-FEE ENTRY", t: "Microsoft 365 Security Audit", d: "Benchmark Entra ID, MFA & mailbox rules in 5–7 days first.", href: "https://www.brocent.com/pricing/microsoft-365-security-audit", cta: "View Audit →" },
-          { tag: "PRICE CATALOG", t: "Security Services Pricing", d: "Compare vulnerability scanning, pen testing, EDR & awareness.", href: "https://www.brocent.com/pricing/security-services", cta: "View Catalog →" },
-          { tag: "SAMPLE REPORT", t: "SOC Log Management Report", d: "Inspect the exact monthly report delivered to IT leaders & auditors.", href: "https://www.brocent.com/services/report-central/soc-log-management", cta: "Read Sample →" }
-        ],
-
-        faqEyebrow: "FREQUENTLY ASKED QUESTIONS",
-        faqH2: "Key Questions on Brocent Managed SOC & Zero-Trust SIEM",
-        faqs: [
-          { q: "Do we need to replace our existing firewall or antivirus to use Brocent Managed SOC?", a: "No. Brocent operates on an Open XDR architecture, integrating directly with Fortinet FortiGate, SonicWall, Microsoft 365 / Defender, Bitdefender GravityZone, Wazuh, and Action1. If you lack EDR or vulnerability scanning, we can bundle them cleanly." },
-          { q: "Will unexpected log spikes cause surprise overage invoices?", a: "No. Unlike legacy SIEMs that charge per gigabyte of noisy firewall traffic, our pricing is anchored on predictable protected assets and monitored sites with smart edge filtering built in." },
-          { q: "How does Governed SOAR protect us from accidental automated disruptions?", a: "Every high-impact containment action—isolating a host, disabling an Entra ID account, or pushing an external IP block—requires a mandatory live dry-run pre-flight check, explicit human confirmation, and immutable audit logging." },
-          { q: "Can Brocent support cross-border offices across Asia, Europe, and the Americas?", a: "Yes. Our outbound-only zero-trust edge probe works seamlessly across distributed offices and factories in Hong Kong, Singapore, Mainland China, Southeast Asia, Europe, and the Americas with bilingual EN/ZH operations." },
-          { q: "How does Brocent help with ISO 27001, SOC 2, or Hong Kong SFC audits?", a: "Our platform continuously evaluates 12 core security controls against live telemetry—covering MFA, Conditional Access, CISA KEV patching, EDR health, log continuity, SSL expiry, and incident response—and exports audit-ready PDF reports." },
-          { q: "What if we already run Microsoft Sentinel, Splunk, or IBM QRadar?", a: "Both paths are supported: migrate in 30 minutes to Brocent's predictable asset-priced zero-trust SOC + SIEM, or keep your existing Sentinel/Splunk/QRadar tenant under Brocent's 24×7 analyst management." }
-        ],
-
-        ctaEyebrow: "30-MINUTE ZERO-DISRUPTION PILOT",
-        ctaH2: "Ready to See Your Live Threat Map and Compliance Score?",
-        ctaSub: "Book a 20-minute live walkthrough of Brocent Managed SOC or schedule a 30-minute zero-disruption pilot deployment.",
-        ctaBtn1: "Schedule a Live Walkthrough",
-        ctaBtn2: "Request Custom Quote"
-      }
-    };
-
-    // Reuse clean zh-tw & ja mappings derived from zh / en for 4-locale switcher parity
-    I18N['zh-tw'] = JSON.parse(JSON.stringify(I18N.zh));
-    I18N['zh-tw'].hdrT = "博迅託管安全運營中心（Managed SOC）與零信任 SIEM";
-    I18N['zh-tw'].hdrS = "2027 商業化新版設計預覽 · SOC + SIEM 統一內容簇（繁體中文）";
-    I18N['zh-tw'].eyebrow = "博迅託管安全運營中心 · 7×24 人機協同安全運營";
-    I18N['zh-tw'].h1 = "企業級 7×24 託管安全運營中心，30 分鐘標準化上線。";
-    I18N['zh-tw'].desc = "告別海量警示疲勞與不可控的按流量 SIEM 帳單。博迅將防火牆、微軟 365 雲端身份、終端防護與漏洞管理統一納入零信任託管 SOC——融合數位人秒級初篩、資訊保安專家研判、受控聯動阻斷與自動化合規審計。";
-    I18N['zh-tw'].cta1 = "預約實景演示 / 試算價格";
-    I18N['zh-tw'].cta2 = "獲取高管月報樣本";
-
-    I18N['ja'] = JSON.parse(JSON.stringify(I18N.en));
-    I18N['ja'].hdrT = "Brocent マネージド SOC ＆ ゼロトラスト SIEM";
-    I18N['ja'].hdrS = "2027 商用版デザインプレビュー · SOC + SIEM 統合クラスター（日本語）";
-    I18N['ja'].eyebrow = "BROCENT MANAGED SOC · 24×7 AI協調セキュリティ運用";
-    I18N['ja'].h1 = "エンタープライズ級 24×7 マネージド SOC を、わずか30分で標準導入。";
-    I18N['ja'].desc = "アラート疲れと予測不能なGB従量課金SIEMから脱却。ファイアウォール・Microsoft 365・EDR・脆弱性管理をゼロトラスト統合SOCへ集約し、AI一次トリアージ、専門家分析、統制SOAR封じ込め、ISO 27001 / SOC 2 / 香港SFC自動コンプライアンスを一貫提供します。";
-    I18N['ja'].cta1 = "ライブデモ予約・料金試算";
-    I18N['ja'].cta2 = "月次レポートサンプルを見る";
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('brocent-soc-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
 
     function toggleSeoDrawer() {
       const el = document.getElementById('seo-drawer');
-      const arr = document.getElementById('seo-drawer-arrow');
-      el.classList.toggle('hidden');
-      arr.textContent = el.classList.contains('hidden') ? '▾' : '▴';
+      const arr = document.getElementById('seo-arrow');
+      el.hidden = !el.hidden;
+      arr.textContent = el.hidden ? '▾' : '▴';
+    }
+
+    function activateTab(tabId, pushHash = true) {
+      if (!TAB_IDS.includes(tabId)) tabId = 'overview';
+      TAB_IDS.forEach(id => {
+        const panel = document.getElementById('panel-' + id);
+        const btn = document.getElementById('tabbtn-' + id);
+        const active = id === tabId;
+        if (panel) panel.classList.toggle('active', active);
+        if (btn) {
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        }
+      });
+      if (pushHash) {
+        try { history.replaceState(null, '', '#' + tabId); } catch (e) {}
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchLang(lang) {
+      currentLang = lang;
+      document.querySelectorAll('[data-lang-btn]').forEach(b => b.classList.toggle('active', b.getAttribute('data-lang-btn') === lang));
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.hidden = el.getAttribute('data-i18n') !== lang;
+      });
+      renderPricing();
+      renderEcoFilters();
+    }
+
+    const ECO_CATS = [
+      { id: 'all', zh: '全部 8 类', 'zh-tw': '全部 8 類', en: 'All 8 Categories' },
+      { id: 'fw', zh: '防火墙与边界', 'zh-tw': '防火牆與邊界', en: 'Firewalls' },
+      { id: 'cloud', zh: 'M365 与云身份', 'zh-tw': 'M365 與雲端身份', en: 'M365 & Cloud' },
+      { id: 'edr', zh: '终端 EDR/HIDS', 'zh-tw': '終端 EDR/HIDS', en: 'EDR & HIDS' },
+      { id: 'vuln', zh: '漏洞与补丁', 'zh-tw': '漏洞與補丁', en: 'Vuln & Patch' },
+      { id: 'srv', zh: '服务器与 NAS', 'zh-tw': '伺服器與 NAS', en: 'Servers & NAS' },
+      { id: 'net', zh: '语音与网络', 'zh-tw': '語音與網絡', en: 'UC & Network' },
+      { id: 'phish', zh: '钓鱼与远控', 'zh-tw': '釣魚與遠控', en: 'Phishing & IR' },
+      { id: 'ti', zh: '威胁情报源', 'zh-tw': '威脅情資源', en: 'Threat Intel' }
+    ];
+
+    function renderEcoFilters() {
+      const box = document.getElementById('eco-filters');
+      if (!box) return;
+      box.innerHTML = ECO_CATS.map(c => `
+        <button type="button" onclick="filterEco('${c.id}')" class="ctab ${currentEco === c.id ? 'active' : ''}">${c[currentLang]}</button>
+      `).join('');
     }
 
     function filterEco(cat) {
-      state.ecoCat = cat;
-      renderEco();
+      currentEco = cat;
+      renderEcoFilters();
+      document.querySelectorAll('#eco-tbody tr').forEach(tr => {
+        tr.hidden = cat !== 'all' && tr.getAttribute('data-ecocat') !== cat;
+      });
     }
 
-    function renderEco() {
-      const d = I18N[state.lang];
-      const cats = [{ id: 'all', label: d.ecoAll }, ...d.ecoRows.map(r => ({ id: r.cat, label: r.label }))];
-      document.getElementById('eco-filters').innerHTML = cats.map(c => `
-        <button onclick="filterEco('${c.id}')" class="px-3 py-1.5 text-xs font-medium border transition-colors ${state.ecoCat === c.id ? 'bg-black text-white border-black' : 'bg-white text-zinc-700 border-zinc-300 hover:border-black'}">${c.label}</button>
-      `).join('');
-
-      const rows = state.ecoCat === 'all' ? d.ecoRows : d.ecoRows.filter(r => r.cat === state.ecoCat);
-      document.getElementById('eco-thead').innerHTML = d.ecoHead.map(h => `<th class="py-3 px-4 font-semibold">${h}</th>`).join('');
-      document.getElementById('eco-tbody').innerHTML = rows.map(r => `
-        <tr>
-          <td class="py-3 px-4 font-semibold text-zinc-950 whitespace-nowrap">${r.label}</td>
-          <td class="py-3 px-4 text-zinc-800 font-medium">${r.vendors}</td>
-          <td class="py-3 px-4 font-mono text-[11px] text-teal-800">${r.method}</td>
-          <td class="py-3 px-4 text-zinc-600">${r.scope}</td>
-        </tr>
-      `).join('');
-    }
+    const TIERS = [
+      { nameZh: '基础护航版', nameTw: '基礎護航版', nameEn: 'Essential SOC', badgeZh: '精简 IT 团队', badgeEn: 'Lean IT Teams', base: 450, perAsset: 8, incSites: 2, extraSite: 120, onboard: 1000, annualOnboard: 0, rec: false },
+      { nameZh: '托管响应版', nameTw: '託管應變版', nameEn: 'Managed MDR', badgeZh: '推荐 · 多分支主力', badgeEn: 'Most Popular', base: 950, perAsset: 14, incSites: 4, extraSite: 150, onboard: 2000, annualOnboard: 1000, rec: true },
+      { nameZh: '企业合规旗舰版', nameTw: '企業合規旗艦版', nameEn: 'Enterprise Compliance', badgeZh: 'SFC / MAS / ISO', badgeEn: 'HK SFC / MAS / ISO', base: 1800, perAsset: 22, incSites: 8, extraSite: 180, onboard: 3500, annualOnboard: 3500, rec: false }
+    ];
 
     function renderPricing() {
-      const d = I18N[state.lang];
-      const assets = parseInt(document.getElementById('calc-assets').value, 10);
-      const sites = parseInt(document.getElementById('calc-sites').value, 10);
+      const assetsEl = document.getElementById('calc-assets');
+      const sitesEl = document.getElementById('calc-sites');
+      if (!assetsEl || !sitesEl) return;
+      const assets = parseInt(assetsEl.value, 10);
+      const sites = parseInt(sitesEl.value, 10);
       const isAnnual = document.getElementById('calc-annual').checked;
       document.getElementById('calc-assets-val').textContent = assets;
       document.getElementById('calc-sites-val').textContent = sites;
+      const isEn = currentLang === 'en';
+      const isTw = currentLang === 'zh-tw';
 
-      document.getElementById('calc-cards').innerHTML = d.prTiers.map(t => {
-        const extraSites = Math.max(0, sites - t.incSites);
-        const monthly = t.base + assets * t.perAsset + extraSites * t.extraSite;
+      document.getElementById('calc-cards').innerHTML = TIERS.map(t => {
+        const extra = Math.max(0, sites - t.incSites);
+        const monthly = t.base + assets * t.perAsset + extra * t.extraSite;
         const yearly = monthly * 12;
-        const onboardFee = isAnnual ? t.annualOnboard : t.onboard;
-        const isZh = state.lang === 'zh' || state.lang === 'zh-tw';
+        const ob = isAnnual ? t.annualOnboard : t.onboard;
+        const title = isEn ? t.nameEn : (isTw ? t.nameTw : t.nameZh);
+        const badge = isEn ? t.badgeEn : t.badgeZh;
         return `
-          <div class="p-5 bg-white border ${t.rec ? 'border-2 border-black' : 'border-zinc-200'} flex flex-col justify-between space-y-4">
-            <div class="space-y-1.5">
+          <div class="p-5 rounded-xl flex flex-col justify-between space-y-3" style="background:var(--stone);border:${t.rec ? '2px solid var(--accent)' : '1px solid var(--line)'};">
+            <div>
               <div class="flex items-center justify-between gap-2">
-                <span class="font-bold text-sm text-zinc-950">${t.name}</span>
-                <span class="text-[10px] font-mono px-2 py-0.5 ${t.rec ? 'bg-black text-white' : 'bg-zinc-100 text-zinc-700 border border-zinc-200'}">${t.badge}</span>
+                <span class="font-black text-sm">${title}</span>
+                <span class="mono text-[10px] font-bold px-2 py-0.5 rounded" style="${t.rec ? 'background:var(--accent);color:#fff;' : 'background:var(--teal-soft);color:var(--teal);'}">${badge}</span>
               </div>
-              <div class="pt-2">
-                <span class="text-2xl font-bold tabular-nums text-zinc-950">$${monthly.toLocaleString()}</span>
-                <span class="text-xs text-zinc-500"> / ${isZh ? '月' : 'mo'}</span>
-              </div>
-              <div class="text-xs font-mono text-teal-700 tabular-nums">$${yearly.toLocaleString()} / ${isZh ? '年（未税）' : 'yr (excl. tax)'}</div>
+              <div class="mt-3"><span class="text-2xl font-black mono">$${monthly.toLocaleString()}</span> <span class="text-xs" style="color:var(--ink-3);">/ ${isEn ? 'mo' : '月'}</span></div>
+              <div class="mono text-xs font-bold mt-0.5" style="color:var(--teal);">$${yearly.toLocaleString()} / ${isEn ? 'yr (excl. tax)' : '年（未税）'}</div>
             </div>
-            <div class="text-[11px] text-zinc-600 border-t border-zinc-100 pt-3 space-y-1 tabular-nums">
-              <div>${isZh ? '基础月费' : 'Base'}: $${t.base} + ${assets}×$${t.perAsset}${extraSites > 0 ? ` + ${extraSites}×$${t.extraSite}` : ''}</div>
-              <div>${isZh ? '一次性 30 分钟上线费' : '30-Min Onboarding'}: <strong class="${onboardFee < t.onboard ? 'text-teal-700' : 'text-zinc-900'}">${onboardFee === 0 ? (isZh ? '$0（年约全免）' : '$0 (Waived)') : '$' + onboardFee.toLocaleString()}</strong></div>
+            <div class="text-[11px] pt-2.5 border-t space-y-1 mono" style="border-color:var(--line);color:var(--ink-3);">
+              <div>Base $${t.base} + ${assets}×$${t.perAsset}${extra > 0 ? ` + ${extra}×$${t.extraSite}` : ''}</div>
+              <div>${isEn ? '30-Min Onboarding' : '30 分钟上线费'}: <strong style="color:var(--ink);">${ob === 0 ? '$0 (Waived)' : '$' + ob.toLocaleString()}</strong></div>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function setLang(lang) {
-      state.lang = lang;
-      ['zh', 'en', 'zh-tw', 'ja'].forEach(l => {
-        document.getElementById('lang-' + l).className = l === lang ? 'px-2.5 py-1 font-medium tab-active' : 'px-2.5 py-1 font-medium text-zinc-500';
-      });
-      const d = I18N[lang];
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const k = el.getAttribute('data-i18n');
-        if (d[k] !== undefined) el.textContent = d[k];
-      });
-
-      document.getElementById('kpi-strip').innerHTML = d.kpis.map(k => `
-        <div class="p-6 bg-black text-center space-y-1">
-          <p class="text-2xl font-bold tabular-nums text-white">${k.v}</p>
-          <p class="text-xs font-semibold text-teal-400">${k.t}</p>
-          <p class="text-[11px] text-zinc-400 leading-snug">${k.s}</p>
-        </div>
-      `).join('');
-
-      document.getElementById('pain-thead').innerHTML = d.painHead.map((h, i) => `<th class="py-3 px-4 font-semibold ${i === 2 ? 'bg-zinc-950 text-white' : ''}">${h}</th>`).join('');
-      document.getElementById('pain-tbody').innerHTML = d.painRows.map(r => `
-        <tr>
-          <td class="py-3.5 px-4 font-bold text-zinc-950 whitespace-nowrap">${r[0]}</td>
-          <td class="py-3.5 px-4 text-zinc-500">${r[1]}</td>
-          <td class="py-3.5 px-4 font-medium text-zinc-950 bg-teal-50/40">${r[2]}</td>
-        </tr>
-      `).join('');
-
-      document.getElementById('pillars-grid').innerHTML = d.pillars.map(p => `
-        <div class="p-5 bg-white space-y-2">
-          <span class="text-xs font-mono text-teal-700 font-semibold">${p.n}</span>
-          <h3 class="font-bold text-sm text-zinc-950 leading-snug">${p.t}</h3>
-          <p class="text-xs text-zinc-600 leading-relaxed">${p.d}</p>
-        </div>
-      `).join('');
-
-      renderEco();
-
-      document.getElementById('proto-list').innerHTML = d.protos.map(p => `
-        <div class="space-y-0.5"><div class="font-semibold text-zinc-900">${p.t}</div><p class="text-zinc-600">${p.d}</p></div>
-      `).join('');
-      document.getElementById('zt-rules').innerHTML = d.ztRules.map(z => `
-        <div class="p-5 bg-white space-y-1.5">
-          <span class="text-xs font-mono text-teal-700 font-semibold">${z.n}</span>
-          <h3 class="font-bold text-sm text-zinc-950">${z.t}</h3>
-          <p class="text-xs text-zinc-600 leading-relaxed">${z.d}</p>
-        </div>
-      `).join('');
-
-      document.getElementById('ob-timeline').innerHTML = d.obSteps.map(s => `
-        <div class="p-5 bg-white space-y-2">
-          <span class="inline-block text-[11px] font-mono px-2 py-0.5 bg-zinc-950 text-white font-semibold">${s.t}</span>
-          <h3 class="font-bold text-sm text-zinc-950">${s.h}</h3>
-          <p class="text-xs text-zinc-600 leading-relaxed">${s.d}</p>
-        </div>
-      `).join('');
-
-      document.getElementById('pr-thead').innerHTML = d.prHead.map((h, i) => `<th class="py-3 px-4 font-semibold ${i === 2 ? 'bg-zinc-950 text-white' : ''}">${h}</th>`).join('');
-      document.getElementById('pr-tbody').innerHTML = d.prRows.map(r => `
-        <tr>
-          <td class="py-3 px-4 font-semibold text-zinc-950">${r[0]}</td>
-          <td class="py-3 px-4 text-zinc-600">${r[1]}</td>
-          <td class="py-3 px-4 font-semibold text-zinc-950 bg-teal-50/40">${r[2]}</td>
-          <td class="py-3 px-4 text-zinc-700">${r[3]}</td>
-        </tr>
-      `).join('');
-
-      document.getElementById('addon-grid').innerHTML = d.addons.map(a => `
-        <div class="p-4 bg-white space-y-1.5">
-          <div class="font-bold text-xs text-zinc-950">${a.t}</div>
-          <div class="font-mono text-xs text-teal-700 font-semibold">${a.p}</div>
-          <p class="text-[11px] text-zinc-600">${a.d}</p>
-        </div>
-      `).join('');
-
-      document.getElementById('sla-thead').innerHTML = d.slaHead.map(h => `<th class="py-3 px-4 font-semibold">${h}</th>`).join('');
-      document.getElementById('sla-tbody').innerHTML = d.slaRows.map((r, i) => `
-        <tr class="${i === 0 ? 'bg-teal-50/40' : ''}">
-          <td class="py-3 px-4 font-mono font-semibold text-zinc-950 whitespace-nowrap">${r[0]}</td>
-          <td class="py-3 px-4 text-zinc-600">${r[1]}</td>
-          <td class="py-3 px-4 font-mono font-bold text-teal-700 whitespace-nowrap">${r[2]}</td>
-          <td class="py-3 px-4 text-zinc-700">${r[3]}</td>
-        </tr>
-      `).join('');
-
-      document.getElementById('cluster-grid').innerHTML = d.clusterCards.map(c => `
-        <a href="${c.href}" target="_blank" class="p-5 bg-zinc-50 border border-zinc-200 hover:border-black transition-colors flex flex-col justify-between space-y-3">
-          <div class="space-y-1.5">
-            <span class="text-[10px] font-mono uppercase tracking-wider text-teal-700 font-semibold">${c.tag}</span>
-            <h3 class="font-bold text-sm text-zinc-950">${c.t}</h3>
-            <p class="text-xs text-zinc-600 leading-relaxed">${c.d}</p>
-          </div>
-          <span class="text-xs font-semibold text-zinc-900 pt-2 border-t border-zinc-200">${c.cta}</span>
-        </a>
-      `).join('');
-
-      document.getElementById('faq-list').innerHTML = d.faqs.map((f, idx) => `
-        <details class="group py-3.5" ${idx === 0 ? 'open' : ''}>
-          <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-xs sm:text-sm text-zinc-950">
-            <span>${f.q}</span>
-          </summary>
-          <p class="mt-2.5 text-xs text-zinc-600 leading-relaxed pr-6">${f.a}</p>
-        </details>
-      `).join('');
-
-      renderPricing();
-    }
-
-    setLang('zh');
+    renderEcoFilters();
+    renderPricing();
+    const initialHash = (window.location.hash || '').replace('#', '');
+    if (TAB_IDS.includes(initialHash)) activateTab(initialHash, false);
   </script>
 </body>
 </html>
