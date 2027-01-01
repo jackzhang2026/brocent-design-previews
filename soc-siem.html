@@ -473,7 +473,7 @@
         </div>
       </div>
 
-      <!-- 4-DIMENSION VISUAL CHAPTER GUIDE (Clean Photos + Plain Language) -->
+      <!-- 4-DIMENSION CHAPTER GUIDE (Clean Editorial Metric Cards — Zero Duplicate Photos Across Tabs!) -->
       <div class="band-white py-16">
         <div class="shell space-y-8">
           <div class="max-w-3xl">
@@ -482,65 +482,59 @@
           </div>
 
           <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-            <button type="button" onclick="activateTab('people')" class="card overflow-hidden text-left hover:border-[#0D5C63] transition cursor-pointer flex flex-col group p-0">
-              <div class="aspect-[16/10] w-full overflow-hidden bg-[#0C111B]">
-                <img src="./assets/soc-siem/people-analysts-sg.webp" alt="博迅安全工程师团队协作排查安全事件" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-                <div class="space-y-1.5">
-                  <span class="mono text-[10.5px] font-bold" style="color:var(--teal);">01 · 人与身份</span>
-                  <h3 class="font-black text-base m-0">护住高管和财务账号</h3>
-                  <p class="text-xs m-0" style="color:var(--ink-3);">账号异常跨国登录、被偷偷加了邮箱转发规则，15 分钟内由真人专家介入处理。</p>
+            <button type="button" onclick="activateTab('people')" class="card p-6 text-left hover:border-[#0D5C63] transition cursor-pointer flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="mono text-[11px] font-bold px-2.5 py-1 rounded-md" style="background:var(--teal-soft);color:var(--teal);">01 · 人与身份</span>
+                  <span class="mono text-xs font-black" style="color:var(--ink-3);">&lt; 15 min</span>
                 </div>
-                <span class="text-xs font-bold" style="color:var(--accent);">查看「人」专题 →</span>
+                <h3 class="font-black text-base m-0">护住高管和财务账号</h3>
+                <p class="text-xs m-0 leading-relaxed" style="color:var(--ink-3);">账号异常跨国登录、被偷偷加了邮箱转发规则，15 分钟内由真人专家介入处理。</p>
+              </div>
+              <div class="pt-3 border-t flex items-center justify-between text-xs font-bold" style="border-color:var(--line);color:var(--accent);">
+                <span>查看「人」专题</span><span>→</span>
               </div>
             </button>
 
-            <button type="button" onclick="activateTab('systems')" class="card overflow-hidden text-left hover:border-[#0D5C63] transition cursor-pointer flex flex-col group p-0">
-              <div class="aspect-[16/10] w-full overflow-hidden bg-[#0C111B] p-4 flex flex-col justify-center">
-                <div class="mono text-[10px] text-[#5EEAD4] mb-2">ZERO-TRUST SIEM · 降噪实况</div>
-                <div class="space-y-1.5 text-[10px] mono">
-                  <div class="flex items-center gap-2"><span class="w-12 text-[#94A3B8]">48,200</span><div class="flex-1 h-2 bg-[#1E293B] rounded"><div class="h-2 bg-[#64748B] rounded w-full"></div></div></div>
-                  <div class="flex items-center gap-2"><span class="w-12 text-[#94A3B8]">1,240</span><div class="flex-1 h-2 bg-[#1E293B] rounded"><div class="h-2 bg-[#38BDF8] rounded w-[34%]"></div></div></div>
-                  <div class="flex items-center gap-2"><span class="w-12 text-[#5EEAD4]">4 案件</span><div class="flex-1 h-2 bg-[#1E293B] rounded"><div class="h-2 bg-[#2DD4BF] rounded w-[12%]"></div></div></div>
-                  <div class="flex items-center gap-2"><span class="w-12 text-[#FCA5A5] font-bold">1 P1</span><div class="flex-1 h-2 bg-[#1E293B] rounded"><div class="h-2 bg-[#EF4444] rounded w-[6%]"></div></div></div>
+            <button type="button" onclick="activateTab('systems')" class="card p-6 text-left hover:border-[#0D5C63] transition cursor-pointer flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="mono text-[11px] font-bold px-2.5 py-1 rounded-md" style="background:var(--teal-soft);color:var(--teal);">02 · 零信任 SIEM</span>
+                  <span class="mono text-xs font-black" style="color:var(--ink-3);">99.98% 降噪</span>
                 </div>
+                <h3 class="font-black text-base m-0">把几万条日志理成一张图</h3>
+                <p class="text-xs m-0 leading-relaxed" style="color:var(--ink-3);">查出隐蔽 DNS 外传和高危未打补丁主机，也能直接接管现有的 Sentinel 或 Splunk。</p>
               </div>
-              <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-                <div class="space-y-1.5">
-                  <span class="mono text-[10.5px] font-bold" style="color:var(--teal);">02 · 系统与 SIEM</span>
-                  <h3 class="font-black text-base m-0">把几万条日志理成一张图</h3>
-                  <p class="text-xs m-0" style="color:var(--ink-3);">查出隐蔽 DNS 外传和高危未打补丁主机，也能直接接管现有的 Sentinel 或 Splunk。</p>
-                </div>
-                <span class="text-xs font-bold" style="color:var(--accent);">查看「系统」专题 →</span>
+              <div class="pt-3 border-t flex items-center justify-between text-xs font-bold" style="border-color:var(--line);color:var(--accent);">
+                <span>查看「系统与 SIEM」专题</span><span>→</span>
               </div>
             </button>
 
-            <button type="button" onclick="activateTab('devices')" class="card overflow-hidden text-left hover:border-[#0D5C63] transition cursor-pointer flex flex-col group p-0">
-              <div class="aspect-[16/10] w-full overflow-hidden bg-[#0C111B]">
-                <img src="./assets/soc-siem/devices-edge-rack.webp" alt="现代化机房与零信任边缘安全探针" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-                <div class="space-y-1.5">
-                  <span class="mono text-[10.5px] font-bold" style="color:var(--teal);">03 · 设备与探针</span>
-                  <h3 class="font-black text-base m-0">不用开入站端口，断网不丢数</h3>
-                  <p class="text-xs m-0" style="color:var(--ink-3);">沿用 BerryOS 同款单向出站探针，防火墙每 5 分钟自动同步恶意 IP 黑名单。</p>
+            <button type="button" onclick="activateTab('devices')" class="card p-6 text-left hover:border-[#0D5C63] transition cursor-pointer flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="mono text-[11px] font-bold px-2.5 py-1 rounded-md" style="background:var(--teal-soft);color:var(--teal);">03 · 设备与探针</span>
+                  <span class="mono text-xs font-black" style="color:var(--ink-3);">0 入站端口</span>
                 </div>
-                <span class="text-xs font-bold" style="color:var(--accent);">查看「设备」专题 →</span>
+                <h3 class="font-black text-base m-0">不用开入站端口，断网不丢数</h3>
+                <p class="text-xs m-0 leading-relaxed" style="color:var(--ink-3);">沿用 BerryOS 同款单向出站探针，防火墙每 5 分钟自动同步恶意 IP 黑名单。</p>
+              </div>
+              <div class="pt-3 border-t flex items-center justify-between text-xs font-bold" style="border-color:var(--line);color:var(--accent);">
+                <span>查看「设备」专题</span><span>→</span>
               </div>
             </button>
 
-            <button type="button" onclick="activateTab('compliance')" class="card overflow-hidden text-left hover:border-[#0D5C63] transition cursor-pointer flex flex-col group p-0">
-              <div class="aspect-[16/10] w-full overflow-hidden bg-[#0C111B]">
-                <img src="./assets/soc-siem/compliance-boardroom-hk.webp" alt="香港董事会安全合规月报" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
-              </div>
-              <div class="p-5 flex-1 flex flex-col justify-between space-y-3">
-                <div class="space-y-1.5">
-                  <span class="mono text-[10.5px] font-bold" style="color:var(--teal);">04 · 合规与定价</span>
-                  <h3 class="font-black text-base m-0">每月交一份审计师认的报告</h3>
-                  <p class="text-xs m-0" style="color:var(--ink-3);">持续核对 ISO 27001、SOC 2 与香港 SFC 12 项要求，在线滑块直接算出全年预算。</p>
+            <button type="button" onclick="activateTab('compliance')" class="card p-6 text-left hover:border-[#0D5C63] transition cursor-pointer flex flex-col justify-between space-y-5">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="mono text-[11px] font-bold px-2.5 py-1 rounded-md" style="background:var(--teal-soft);color:var(--teal);">04 · 合规与定价</span>
+                  <span class="mono text-xs font-black" style="color:var(--ink-3);">$450/月起</span>
                 </div>
-                <span class="text-xs font-bold" style="color:var(--accent);">查看「合规与定价」→</span>
+                <h3 class="font-black text-base m-0">每月交一份审计师认的报告</h3>
+                <p class="text-xs m-0 leading-relaxed" style="color:var(--ink-3);">持续核对 ISO 27001、SOC 2 与香港 SFC 12 项要求，在线滑块直接算出全年预算。</p>
+              </div>
+              <div class="pt-3 border-t flex items-center justify-between text-xs font-bold" style="border-color:var(--line);color:var(--accent);">
+                <span>查看「合规与定价」</span><span>→</span>
               </div>
             </button>
           </div>
@@ -803,12 +797,71 @@
          TAB 3: SYSTEMS & ZERO-TRUST SIEM
          ========================================================================= -->
     <section id="panel-systems" role="tabpanel" aria-labelledby="tabbtn-systems" class="tab-panel">
+      <!-- SIEM Hero Split: Plain Human Copy Left + Unique Editorial Photo Right -->
       <div class="hero-band py-12">
-        <div class="shell space-y-6">
-          <div class="max-w-3xl">
+        <div class="shell grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 space-y-4">
             <div class="eyebrow">02 · 系统与零信任 SIEM</div>
-            <h2 class="sec-h2 mt-2">把每天几万条看不懂的日志，整理成一张清楚的攻击路径图</h2>
-            <p class="hero-desc mt-3 m-0">传统 SIEM 只管收日志、按流量收钱，最后留给公司 IT 一堆看不完的告警。博迅把零信任 SIEM 和 7×24 SOC 合在一起：先自动过滤掉 99.98% 的噪音，再把攻击来源、手法、中招电脑和处置结果连成一条线，谁看都明白。</p>
+            <h2 class="sec-h2">把每天几万条看不懂的日志，整理成一张清楚的攻击路径图</h2>
+            <p class="hero-desc m-0">传统 SIEM 最大的痛点是「只管收日志、按流量收钱，出事还是没人看」。博迅把零信任 SIEM 和 7×24 SOC 合在一起：防火墙、微软 365、电脑和服务器的日志自动汇入后，先过滤掉 99.98% 的噪音，再把真正相关的线索串成完整案件，交给工程师处理。</p>
+            <div class="grid grid-cols-3 gap-3 pt-2 text-xs">
+              <div class="card p-3.5"><div class="mono font-black text-base" style="color:var(--teal);">99.98%</div><div style="color:var(--ink-3);">五级自动降噪</div></div>
+              <div class="card p-3.5"><div class="mono font-black text-base" style="color:var(--teal);">50+</div><div style="color:var(--ink-3);">精选检测规则</div></div>
+              <div class="card p-3.5"><div class="mono font-black text-base" style="color:var(--teal);">0 元/GB</div><div style="color:var(--ink-3);">不按日志量加价</div></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="photo-card">
+              <div class="photo-img-wrap">
+                <img src="./assets/soc-siem/siem-architect-console.webp" alt="博迅资深安全架构师在 SIEM 日志关联与拓扑分析台前工作" width="1280" height="720" loading="lazy" />
+              </div>
+              <div class="photo-caption-bar">
+                <div class="text-xs">
+                  <strong class="block">统一 SIEM 关联分析与规则调优</strong>
+                  <span style="color:var(--ink-3);">覆盖 30+ 日志源，内置 MITRE ATT&amp;CK 规则并持续压降误报</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alternating Block 2: Left Live 5-Stage Noise Funnel Console / Right Plain Explanation -->
+      <div class="band-white py-16">
+        <div class="shell grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 studio-window">
+            <div class="studio-chrome">
+              <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#F87171]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24]"></span><span class="w-2.5 h-2.5 rounded-full bg-[#34D399]"></span><span class="url-pill">五级自动降噪漏斗（单客户 24 小时实况）</span></div>
+              <span class="mono text-[11px] text-[#5EEAD4] font-bold">48,200 → 1 P1</span>
+            </div>
+            <div class="p-5 space-y-3 text-xs mono">
+              <div class="flex items-center gap-3"><span class="w-28 text-[#94A3B8]">1. 原始日志流</span><div class="flex-1 bg-[#1E293B] h-3 rounded-sm overflow-hidden"><div class="bg-[#64748B] h-full w-full"></div></div><span class="w-16 text-right text-[#CBD5E1]">48,200 条</span></div>
+              <div class="flex items-center gap-3"><span class="w-28 text-[#94A3B8]">2. 情报库碰撞</span><div class="flex-1 bg-[#1E293B] h-3 rounded-sm overflow-hidden"><div class="bg-[#38BDF8] h-full w-[32%]"></div></div><span class="w-16 text-right text-[#CBD5E1]">1,240 条</span></div>
+              <div class="flex items-center gap-3"><span class="w-28 text-[#94A3B8]">3. 实体风险分</span><div class="flex-1 bg-[#1E293B] h-3 rounded-sm overflow-hidden"><div class="bg-[#F59E0B] h-full w-[12%]"></div></div><span class="w-16 text-right text-[#FDE68A]">38 个实体</span></div>
+              <div class="flex items-center gap-3"><span class="w-28 text-[#E2E8F0] font-bold">4. 跨源串联案件</span><div class="flex-1 bg-[#1E293B] h-3 rounded-sm overflow-hidden"><div class="bg-[#2DD4BF] h-full w-[5%]"></div></div><span class="w-16 text-right text-[#5EEAD4] font-bold">4 个案件</span></div>
+              <div class="flex items-center gap-3"><span class="w-28 text-[#FCA5A5] font-bold">5. 需立刻处置</span><div class="flex-1 bg-[#1E293B] h-3 rounded-sm overflow-hidden"><div class="bg-[#EF4444] h-full w-[2.5%]"></div></div><span class="w-16 text-right text-[#FCA5A5] font-bold">1 条 P1</span></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <span class="mono text-xs font-bold px-2.5 py-1 rounded" style="background:var(--teal-soft);color:var(--teal);">先降噪，再按人/按电脑算风险分</span>
+            <h3 class="text-xl font-black m-0">为什么你再也不用每天翻几千条误报？</h3>
+            <p class="text-sm m-0" style="color:var(--ink-3);">单看一条“密码输错”或“境外访问”往往说明不了什么。我们的 SIEM 按<strong>具体员工账号和电脑主机（实体 RBA）</strong>累计风险分：同一台电脑如果先后出现异常登录、可疑命令行和外联恶意域名，风险分会自动叠加并立刻升级为高危案件。</p>
+            <div class="p-4 rounded-xl card-stone text-xs space-y-1.5 leading-relaxed">
+              <div><strong>• 误报持续压降</strong>：每月由安全工程师复盘白名单和业务变化，越用越准。</div>
+              <div><strong>• 全程透明指标</strong>：平均检测时间（MTTD）、人工介入时间与误报率都会写进月报。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Block 3: 4-Stage Attack Flow Sankey + DNS Tunnel / CISA KEV Forensic Cards -->
+      <div class="band-stone py-16">
+        <div class="shell space-y-8">
+          <div class="max-w-3xl">
+            <div class="eyebrow">四阶段攻击路径图 + 隐蔽威胁取证</div>
+            <h3 class="sec-h2 mt-1">从黑客进门到被拦住，每一步都在一张图里</h3>
           </div>
 
           <div class="card p-5 md:p-6 overflow-x-auto">
@@ -849,41 +902,89 @@
               <rect x="735" y="150" width="175" height="40" rx="6" fill="#0D2E2B" stroke="#14B8A6"/><text x="745" y="167" font-size="11" font-weight="700" fill="#5EEAD4">✓ 5 分钟拉黑来源 IP</text><text x="745" y="181" font-size="9.5" font-family="JetBrains Mono" fill="#CCFBF1">防火墙自动同步</text>
             </svg>
           </div>
-        </div>
-      </div>
 
-      <div class="band-white py-16">
-        <div class="shell space-y-8">
           <div class="grid lg:grid-cols-2 gap-6">
             <div class="card p-6 space-y-3">
               <span class="mono text-xs font-bold px-2.5 py-1 rounded" style="background:var(--teal-soft);color:var(--teal);">隐蔽外泄检测 · DNS 隧道与 DGA</span>
-              <h3 class="text-lg font-black m-0">查出悄悄借 DNS 通道偷传数据的木马</h3>
+              <h4 class="text-lg font-black m-0">查出悄悄借 DNS 通道偷传数据的木马</h4>
               <p class="text-sm m-0" style="color:var(--ink-3);">有些恶意软件不走常规网页流量，而是把窃取的数据藏在 DNS 查询里传出去。我们通过信息熵分析、14.6 万+ 恶意域名库以及 53/853 绕行监测，把这类隐蔽外联揪出来。</p>
+              <div class="p-3.5 rounded-xl bg-[#0C111B] text-[#E2E8F0] mono text-[11px] space-y-1">
+                <div class="text-[#FCA5A5]">捕获高熵子域名（H = 4.62 &gt; 3.8 · Base32 编码）</div>
+                <div class="text-[#5EEAD4]">处置：标记为 C2 心跳 + 5 分钟推送至防火墙黑名单</div>
+              </div>
             </div>
+
             <div class="card p-6 space-y-3">
               <span class="mono text-xs font-bold px-2.5 py-1 rounded" style="background:rgba(217,78,31,0.14);color:var(--accent);">漏洞暴露碰撞 · CISA KEV</span>
-              <h3 class="text-lg font-black m-0">先处理「正在挨打、又还没打补丁」的那几台电脑</h3>
+              <h4 class="text-lg font-black m-0">先处理「正在挨打、又还没打补丁」的那几台电脑</h4>
               <p class="text-sm m-0" style="color:var(--ink-3);">把实时告警和 CISA KEV 在野利用清单、CVSS ≥ 9.0 严重漏洞自动核对，不再把几百条普通漏洞清单甩给 IT 同事自己猜先补哪一个。</p>
+              <div class="p-3.5 rounded-xl bg-[#0C111B] text-[#E2E8F0] mono text-[11px] space-y-1">
+                <div class="text-[#FBBF24]">主机 FIN-WKS-04 命中在野漏洞（CVSS 9.8 · 缺 4 个补丁）</div>
+                <div class="text-[#5EEAD4]">处置：自动提级为 P1 严重 + 派发 Action1 紧急补丁单</div>
+              </div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Block 4: 3-Way SIEM Comparison Table (Mobile Cards!) + Existing Sentinel/Splunk/QRadar + Protocol Drawer -->
+      <div class="band-white py-16">
+        <div class="shell space-y-8">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="max-w-3xl">
+              <div class="eyebrow">SOC × SIEM 两种落地方式</div>
+              <h3 class="sec-h2 mt-1">换掉昂贵的传统 SIEM，或继续保留现有的 Sentinel / Splunk / QRadar</h3>
+            </div>
+            <a href="https://www.brocent.com/zh/services/siem-solutions" target="_blank" class="btn-outline !py-2 !px-4 !text-xs">查看 SIEM 详细方案页 →</a>
           </div>
 
-          <div class="card-stone p-6 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <div class="eyebrow">既有 SIEM 兼容说明</div>
-                <h3 class="text-lg font-black mt-1 m-0">既能 30 分钟替掉昂贵的旧 SIEM，也能继续接管您现有的 Sentinel / Splunk / QRadar</h3>
-              </div>
-              <a href="https://www.brocent.com/zh/services/siem-solutions" target="_blank" class="btn-outline !py-2 !px-4 !text-xs">查看 SIEM 详细方案 →</a>
-            </div>
-            <details class="card p-4">
-              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-xs mono" style="color:var(--teal);">展开查看支持的日志格式与传输协议（供 IT 工程师核对）</summary>
-              <div class="mt-3 pt-3 border-t text-xs space-y-2 leading-relaxed" style="border-color:var(--line);color:var(--ink-2);">
-                <div><strong>网络与防火墙</strong>：Syslog（RFC 3164 / RFC 5424）、FortiOS KV、SonicOS 增强型 Syslog、CEF、LEEF。</div>
-                <div><strong>云端与服务器</strong>：JSON / NDJSON、Microsoft Graph REST JSON、Linux auth.log / secure、Nginx/Apache、Windows 事件日志。</div>
-                <div><strong>基础协议</strong>：SNMPv3（SHA-256 + AES-256）、Zabbix 7.0 强制 TLS-PSK 代理、HTTPS REST API、外部威胁源（HTTPS GET/HEAD + ETag）。</div>
-              </div>
-            </details>
+          <div class="card overflow-hidden">
+            <table class="geo-table mobile-cards">
+              <thead>
+                <tr>
+                  <th>对比项</th>
+                  <th>传统按 GB 收费 SIEM</th>
+                  <th class="geo-highlight">博迅零信任 SIEM（随 SOC 内置）</th>
+                  <th>接管现有 Sentinel / Splunk / QRadar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="对比项" class="font-bold">怎么收费</td>
+                  <td data-label="传统按 GB SIEM">按每天日志 GB 收费，遇扫描或业务增长账单飙升</td>
+                  <td data-label="博迅零信任 SIEM" class="geo-highlight">按受保护资产与站点明码标价（$450/月起），无流量超支</td>
+                  <td data-label="接管现有 SIEM">沿用您现有的软件许可，仅按范围收取托管运维费</td>
+                </tr>
+                <tr>
+                  <td data-label="对比项" class="font-bold">上线要多久</td>
+                  <td data-label="传统按 GB SIEM">通常要 2–4 个月做部署、写规则和调接口</td>
+                  <td data-label="博迅零信任 SIEM" class="geo-highlight">30 分钟标准化上线，预置 50+ 规则与 8 项验收</td>
+                  <td data-label="接管现有 SIEM">2–4 周完成日志源梳理、规则接管与基线学习</td>
+                </tr>
+                <tr>
+                  <td data-label="对比项" class="font-bold">谁来盯告警</td>
+                  <td data-label="传统按 GB SIEM">靠企业内部 IT 兼职看，半夜和周末基本没人管</td>
+                  <td data-label="博迅零信任 SIEM" class="geo-highlight">博迅亚太 7×24 安全工程师全天候值守，P1 15 分钟内响应</td>
+                  <td data-label="博迅接管现有 SIEM">同一批博迅 7×24 认证安全工程师接管分流与应急</td>
+                </tr>
+                <tr>
+                  <td data-label="对比项" class="font-bold">最适合谁</td>
+                  <td data-label="传统按 GB SIEM">拥有专职大型内部安全团队的超大型机构</td>
+                  <td data-label="博迅零信任 SIEM" class="geo-highlight">追求预算可控、快速上线的港星及跨国分支企业</td>
+                  <td data-label="接管现有 SIEM">集团总部已统一采购 Sentinel / Splunk / QRadar 的企业</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
+
+          <details class="card-stone p-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-xs mono" style="color:var(--teal);">展开查看支持的日志格式与传输协议（供 IT 工程师核对）</summary>
+            <div class="mt-3 pt-3 border-t text-xs space-y-2 leading-relaxed" style="border-color:var(--line);color:var(--ink-2);">
+              <div><strong>网络与防火墙</strong>：Syslog（RFC 3164 / RFC 5424）、FortiOS KV、SonicOS 增强型 Syslog、CEF、LEEF。</div>
+              <div><strong>云端与服务器</strong>：JSON / NDJSON、Microsoft Graph REST JSON、Linux auth.log / secure、Nginx/Apache、Windows 事件日志。</div>
+              <div><strong>基础协议</strong>：SNMPv3（SHA-256 + AES-256）、Zabbix 7.0 强制 TLS-PSK 代理、HTTPS REST API、外部威胁源（HTTPS GET/HEAD + ETag）。</div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
