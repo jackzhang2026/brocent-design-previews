@@ -411,6 +411,50 @@
               </div>
             </div>
 
+            <!-- SERVICE 5: 7x24 MANAGED SOC & ZERO-TRUST SIEM (SYNCED FROM PR #73 ManagedSocPage.astro) -->
+            <div class="cpq-card p-5 md:col-span-2 flex flex-col justify-between gap-4 border-l-4 border-l-[#0B5D56] dark:border-l-[#2DD4BF]">
+              <div class="space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-[10.5px] font-bold text-[var(--teal)]">05 · 7×24 MANAGED SOC &amp; ZERO-TRUST SIEM（同步已合并 PR #73 公开定价）</span>
+                  <span class="font-mono text-[10.5px] text-[var(--ink-3)]">按资产明码标价 · 零日志流量超支 · P1 &lt; 15 分钟</span>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <h3 class="text-base font-extrabold m-0">7×24 托管安全运营中心（Managed SOC）与零信任 SIEM</h3>
+                    <p class="text-xs text-[var(--ink-2)] mt-0.5 m-0">内置 30+ 日志源、MITRE 规则与 ISO 27001 / SOC 2 / 香港 SFC 12 项控制月报；30 分钟零中断上线，与日常 IT 托管同车计费。</p>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs">
+                  <button type="button" data-soc-tier="essential" onclick="setSocTier('essential')" class="opt-tile !p-2.5">
+                    <div class="font-bold">Essential SOC</div>
+                    <div class="font-mono text-[11px] text-[var(--ink-3)] mt-0.5">基础 US$450/月 + US$8/资产</div>
+                    <div class="text-[10.5px] text-[var(--ink-3)] mt-0.5">含 1 M365 + 2 站点 · 基础合规快照</div>
+                  </button>
+                  <button type="button" data-soc-tier="mdr" onclick="setSocTier('mdr')" class="opt-tile active !p-2.5">
+                    <div class="font-bold">Managed MDR ★（推荐）</div>
+                    <div class="font-mono text-[11px] text-[var(--blue)] mt-0.5">基础 US$950/月 + US$14/资产</div>
+                    <div class="text-[10.5px] text-[var(--ink-3)] mt-0.5">含 UEBA / DNS 隧道检测 · 季度 SFC/ISO 评分卡</div>
+                  </button>
+                  <button type="button" data-soc-tier="enterprise" onclick="setSocTier('enterprise')" class="opt-tile !p-2.5">
+                    <div class="font-bold">Enterprise Compliance</div>
+                    <div class="font-mono text-[11px] text-[var(--ink-3)] mt-0.5">基础 US$1,800/月 + US$22/资产</div>
+                    <div class="text-[10.5px] text-[var(--ink-3)] mt-0.5">含 8 站点 · 持续 12 项控制映射 + 审计证据包</div>
+                  </button>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-1 text-xs">
+                  <div class="flex items-center gap-3">
+                    <label class="font-bold text-[var(--ink-2)]">受保护终端 / 用户资产数：<span id="soc-assets-lbl" class="font-mono text-[var(--teal)]">50</span> 台</label>
+                    <input id="soc-assets-range" type="range" min="20" max="500" step="10" value="50" oninput="renderServiceCards()" class="w-44 accent-[#0B5D56]" />
+                  </div>
+                  <div class="font-mono text-[11px] text-[var(--ink-3)]" id="soc-formula-lbl"></div>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-3">
+                <div class="font-mono text-sm font-extrabold tabular text-[var(--teal)]" id="soc-est-price"></div>
+                <button type="button" onclick="addServiceSoc()" class="btn-primary !py-2 !px-4 !text-xs">+ 将 7×24 SOC / SIEM 加入统一报价篮</button>
+              </div>
+            </div>
+
           </div>
         </section>
 
@@ -675,7 +719,8 @@
         ],
         attaches: [
           { group: '安装与现场交付（一次性）', id: 'svc-fw-inst', sku: 'BR-FW-INSTALL', name: '博迅资深网络工程师上门安装、双线策略割接与基线加固', unitUsd: 380, recurring: false, isHardware: false, defaultOn: true },
-          { group: '持续监控与配置备份（月度订阅）', id: 'svc-fw-mnt', sku: 'BR-INFRA-FW', name: 'BerryOS 防火墙 7×24 按台维保（配置自动备份 + 高危 CVE 固件升级）', unitUsd: 47.47, recurring: true, isHardware: false, defaultOn: true }
+          { group: '持续监控与配置备份（月度订阅）', id: 'svc-fw-mnt', sku: 'BR-INFRA-FW', name: 'BerryOS 防火墙 7×24 按台维保（配置自动备份 + 高危 CVE 固件升级）', unitUsd: 47.47, recurring: true, isHardware: false, defaultOn: true },
+          { group: '持续监控与配置备份（月度订阅）', id: 'svc-fw-soc', sku: 'BR-SOC-ESS-BASE', name: '接入 7×24 Managed SOC & 零信任 SIEM（Essential 基础平台 · P1 < 15min）', unitUsd: 450, recurring: true, isHardware: false, defaultOn: false }
         ]
       }
     ];
@@ -687,6 +732,7 @@
     let ctoChoices = {};
     let ctoAttachState = {};
     let mitTier = 'business';
+    let socTier = 'mdr';
     let cart = [];
 
     function initCtoDefaults(modelId) {
@@ -932,6 +978,18 @@
       renderServiceCards();
     }
 
+    const SOC_TIERS = {
+      essential: { label: 'Essential SOC', baseUsd: 450, perAssetUsd: 8, sku: 'BR-SOC-ESSENTIAL' },
+      mdr: { label: 'Managed MDR ★', baseUsd: 950, perAssetUsd: 14, sku: 'BR-SOC-MDR' },
+      enterprise: { label: 'Enterprise Compliance SOC', baseUsd: 1800, perAssetUsd: 22, sku: 'BR-SOC-ENTERPRISE' }
+    };
+
+    function setSocTier(t) {
+      socTier = t;
+      document.querySelectorAll('[data-soc-tier]').forEach(b => b.classList.toggle('active', b.getAttribute('data-soc-tier') === t));
+      renderServiceCards();
+    }
+
     function renderServiceCards() {
       const mk = MARKETS[curMarket];
       document.getElementById('mit-p-ess').textContent = mk.sym + mk.mit.essentials + '/月';
@@ -957,9 +1015,37 @@
       const infUsd = rawUsd > 0 ? Math.max(99, Math.round(rawUsd * 100) / 100) : 0;
       document.getElementById('inf-est-price').textContent = fmtMoney(infUsd) + ' / 月';
 
+      // Managed SOC & Zero-Trust SIEM (PR #73 ManagedSocPage.astro exact formula)
+      const socAssets = parseInt(document.getElementById('soc-assets-range').value, 10) || 50;
+      const st = SOC_TIERS[socTier];
+      const socUsd = st.baseUsd + socAssets * st.perAssetUsd;
+      document.getElementById('soc-assets-lbl').textContent = socAssets;
+      document.getElementById('soc-formula-lbl').textContent = '公式：基础 US$' + st.baseUsd + ' + ' + socAssets + ' 资产 × US$' + st.perAssetUsd + ' = US$' + socUsd.toLocaleString('en-US') + ' / 月';
+      document.getElementById('soc-est-price').textContent = fmtMoney(socUsd) + ' / 月（参考美金 US$' + socUsd.toLocaleString('en-US') + '/月）';
+
       document.getElementById('qbtn-m365').textContent = '+ ' + fmtMoney(450);
       document.getElementById('qbtn-sec').textContent = '+ ' + fmtMoney(399) + '/月';
       document.getElementById('qbtn-tok').textContent = '+ ' + mk.sym + mk.tok20.toLocaleString('en-US');
+    }
+
+    function addServiceSoc() {
+      const socAssets = parseInt(document.getElementById('soc-assets-range').value, 10) || 50;
+      const st = SOC_TIERS[socTier];
+      const socUsd = st.baseUsd + socAssets * st.perAssetUsd;
+      cart.push({
+        id: 'svc-soc-' + Date.now(),
+        productId: 'managed-soc-' + socTier,
+        sku: st.sku + '-' + socAssets + 'A',
+        title: '7×24 Managed SOC & 零信任 SIEM · ' + st.label + '（' + socAssets + ' 资产）',
+        titleEn: '24x7 Managed SOC & Zero-Trust SIEM · ' + st.label + ' (' + socAssets + ' assets)',
+        qty: 1,
+        unitUsd: socUsd,
+        recurring: true,
+        isHardware: false,
+        unitText: '套/月',
+        pdfKey: 'secbundle'
+      });
+      renderCart();
     }
 
     function addServiceManaged() {
