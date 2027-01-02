@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>博迅商城手机版第 2 批效果图预览：首屏直露商品 + 分类图标统一 + 商品卡降噪与 44px 触控</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <style>
+    body { font-family: "Inter", "PingFang SC", "Noto Sans SC", system-ui, sans-serif; }
+    .phone-viewport {
+      width: 390px;
+      max-width: 100%;
+      height: 844px;
+      border-radius: 34px;
+      box-shadow: 0 24px 60px -15px rgba(15, 23, 42, 0.22);
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .fold-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 844px;
+      border-top: 2px dashed #e11d48;
+      pointer-events: none;
+      z-index: 30;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased">
+  <!-- Top Review Bar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <a href="./index.html" class="inline-flex items-center justify-center w-7 h-7 bg-black text-white font-bold text-xs rounded">B</a>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold leading-tight">商城手机版 · 第 2 批设计效果图（写代码前审阅版）</h1>
+          <p class="text-[11px] text-slate-500">390×844 iPhone 首屏真实高度框 · 支持在右屏内直接点分类、搜品牌、加购与切换深浅模式</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="inline-flex items-center gap-1.5 text-xs font-medium bg-slate-100 px-2.5 py-1.5 rounded-lg border border-slate-200">
+          <span>顶部币种:</span>
+          <select id="preview-cur" class="bg-transparent font-mono font-bold text-slate-900 focus:outline-none">
+            <option value="HKD" selected>HKD (HK$)</option>
+            <option value="CNY">CNY (¥)</option>
+            <option value="SGD">SGD (S$)</option>
+            <option value="USD">USD (US$)</option>
+          </select>
+        </label>
+        <button id="preview-dark-btn" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50">
+          切换夜间模式
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-10">
+    <!-- Summary of 4 Changes in Batch 2 -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">BATCH 2 · 首屏与卡片降噪四大改进</span>
+        <span class="text-xs text-slate-500">仅针对手机端（&lt;640px）紧凑优化，桌面端宽屏陈列保持不变</span>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="font-bold text-slate-900">1. 首屏直接露出 4 张商品</div>
+          <p class="text-slate-600 leading-relaxed">把原来 1,040px 的「大深色块 + 双宣传卡 + 双排分类 + 双排品牌 + 筛选大卡」浓缩为 330px 紧凑导购头，首屏 844px 内直接看到商品与价格。</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="font-bold text-slate-900">2. 10 大分类统一线性图标</div>
+          <p class="text-slate-600 leading-relaxed">不再混排暗色照片、Okta/Veeam 单一品牌色块与白底小图；统一为一套清爽双色工程图标胶囊，单排横向顺滑切换。</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="font-bold text-slate-900">3. 商品卡去重降噪</div>
+          <p class="text-slate-600 leading-relaxed">去掉重复 34 次的绿色「● 在售」（仅例外状态标「按单报价」）；云软件卡面不再把商品标题重复印两遍，统一干净浅底产品展台。</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="font-bold text-slate-900">4. 全系 44px 拇指触控标准</div>
+          <p class="text-slate-600 leading-relaxed">国家与搜索框升至 44px 高；卡片底部从拥挤的 28px 小丸升级为全宽 40px「+ 加入购物车」按钮，长价格不挤压、拇指不误触。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Side-by-side 390x844 First-Screen Comparison -->
+    <section class="grid lg:grid-cols-12 gap-8 items-start">
+      <!-- LEFT 5 COLS: BEFORE (Current 844px Screen 1 Map) -->
+      <div class="lg:col-span-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-full">现状首屏（0–844px）：0 张商品可见</span>
+          <span class="text-[11px] text-slate-500">要滑到 ~1,040px 才见第 1 个商品</span>
+        </div>
+
+        <div class="phone-viewport border-2 border-slate-300 bg-[#eff2f6] select-none">
+          <!-- Header A (from Batch 1) -->
+          <div class="h-11 bg-white border-b border-slate-200 flex items-center justify-between px-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 bg-black text-white flex items-center justify-center font-black text-sm">B</span>
+              <span class="font-mono text-xs font-bold tracking-widest">BROCENT</span>
+            </div>
+            <span class="ml-auto mr-2 h-8 px-3 rounded-lg bg-black text-white text-xs font-medium inline-flex items-center">免费获取报价</span>
+            <span class="w-8 h-8 inline-flex items-center justify-center text-slate-900">☰</span>
+          </div>
+
+          <div class="p-3 space-y-2.5">
+            <!-- Heavy Dark Hero (~255px) -->
+            <div class="rounded-2xl bg-[#0b1526] text-white p-4 space-y-3">
+              <div class="text-[10px] font-mono text-sky-300">BROCENT ENTERPRISE STORE · 全球企业 IT 直采</div>
+              <div class="text-base font-bold leading-snug">企业商城。一站采购企业 IT 硬件、正版云订阅与全球技术服务。</div>
+              <div class="flex gap-2">
+                <span class="h-8 px-3.5 rounded-full bg-[#0071e3] text-xs font-semibold inline-flex items-center">浏览在售商品 ↓</span>
+                <span class="h-8 px-3 rounded-full bg-white/10 border border-white/20 text-xs inline-flex items-center">查看购物车 0</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-[11px]">
+                <div><div class="font-bold">142 国</div><div class="text-slate-400 text-[10px]">本地保修与上门</div></div>
+                <div><div class="font-bold">1–4 小时</div><div class="text-slate-400 text-[10px]">云授权直发</div></div>
+                <div><div class="font-bold">11 家主体</div><div class="text-slate-400 text-[10px]">本币税票</div></div>
+              </div>
+            </div>
+
+            <!-- 2 Promo Banners (~120px) -->
+            <div class="grid grid-cols-2 gap-2">
+              <div class="rounded-2xl bg-gradient-to-br from-[#0b224c] to-[#0284c7] text-white p-3 h-28 flex flex-col justify-between">
+                <div class="flex justify-between text-[10px]"><span class="bg-white text-slate-900 px-1.5 rounded font-bold">M365</span><span class="bg-white/20 px-1.5 rounded">1-4H</span></div>
+                <div><div class="text-xs font-bold">正版云与安全直发</div><div class="text-[10px] text-sky-200">云软件专区 →</div></div>
+              </div>
+              <div class="rounded-2xl bg-[#071520] text-white p-3 h-28 flex flex-col justify-between">
+                <div class="flex justify-between text-[10px]"><span class="bg-white text-slate-900 px-1.5 rounded font-bold">B SLA</span><span class="bg-teal-500/30 px-1.5 rounded">15M P1</span></div>
+                <div><div class="text-xs font-bold">142 国运维与弱电</div><div class="text-[10px] text-teal-300">工程与运维 →</div></div>
+              </div>
+            </div>
+
+            <!-- 5x2 Mixed Visual Category Grid (~185px) -->
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs font-bold"><span>按品类快速选购</span><span class="text-[11px] text-blue-600">全部分类</span></div>
+              <div class="grid grid-cols-5 gap-1.5 text-center text-[10px]">
+                <div class="bg-white rounded-xl p-1.5 border"><div class="h-9 rounded bg-slate-800 text-teal-200 text-[8px] flex items-end justify-center pb-1">15m SLA</div><div class="mt-1 font-semibold">IT托管</div></div>
+                <div class="bg-white rounded-xl p-1.5 border"><div class="h-9 rounded bg-slate-700 text-teal-200 text-[8px] flex items-end justify-center pb-1">142 Ctry</div><div class="mt-1 font-semibold">现场工时</div></div>
+                <div class="bg-white rounded-xl p-1.5 border"><div class="h-9 rounded bg-sky-700 text-white font-bold flex items-center justify-center">⊞</div><div class="mt-1 font-semibold">办公云</div></div>
+                <div class="bg-white rounded-xl p-1.5 border"><div class="h-9 rounded bg-rose-800 text-white font-bold flex items-center justify-center">B</div><div class="mt-1 font-semibold">终端安全</div></div>
+                <div class="bg-white rounded-xl p-1.5 border"><div class="h-9 rounded bg-blue-600 text-white font-bold text-[9px] flex items-center justify-center">okta</div><div class="mt-1 font-semibold">零信任</div></div>
+                <div class="bg-white rounded-xl p-1.5 border"><div class="h-9 rounded bg-emerald-700 text-white font-bold text-[8px] flex items-center justify-center">VEEAM</div><div class="mt-1 font-semibold">数据灾备</div></div>
+                <div class="bg-white rounded-xl p-1.5 border"><div class="h-9 rounded bg-indigo-600 text-white font-bold text-[9px] flex items-center justify-center">jamf</div><div class="mt-1 font-semibold">终端管控</div></div>
+                <div class="bg-white rounded-xl p-1.5 border"><div class="h-9 rounded bg-slate-100 text-slate-500 text-[9px] flex items-center justify-center">交换机图</div><div class="mt-1 font-semibold">网络设施</div></div>
+                <div class="bg-white rounded-xl p-1.5 border"><div class="h-9 rounded bg-slate-100 text-slate-500 text-[9px] flex items-center justify-center">笔记本图</div><div class="mt-1 font-semibold">硬件设备</div></div>
+                <div class="bg-white rounded-xl p-1.5 border"><div class="h-9 rounded bg-slate-800 text-teal-200 text-[8px] flex items-end justify-center pb-1">CIS 85+</div><div class="mt-1 font-semibold">安全审计</div></div>
+              </div>
+            </div>
+
+            <!-- 2-Row Brand Wall (~145px) -->
+            <div class="rounded-2xl bg-white border p-3 space-y-2">
+              <div class="flex justify-between text-xs font-bold"><span>合作品牌专区</span><span class="text-blue-600 text-[11px]">全部分类 →</span></div>
+              <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+                <div class="p-2 rounded-lg bg-slate-50 border font-semibold">博迅自营</div>
+                <div class="p-2 rounded-lg bg-slate-50 border font-semibold">Dell 戴尔</div>
+                <div class="p-2 rounded-lg bg-slate-50 border font-semibold">Microsoft 微软</div>
+                <div class="p-2 rounded-lg bg-slate-50 border font-semibold">Fortinet 飞塔</div>
+              </div>
+            </div>
+
+            <!-- Bottom of 844px Screen 1 still in Filter Box! -->
+            <div class="rounded-2xl bg-white border p-3 space-y-2">
+              <div class="text-[11px] text-slate-500 font-semibold">交付国家 / 地区（首屏到此截断，商品还在更下方）</div>
+              <div class="h-8 rounded-lg bg-slate-100 border px-2 flex items-center text-xs">中国香港 (HK)</div>
+            </div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">↑ 左框高度严格锁定为 iPhone 一屏（844px）：首屏被 4 层导购块占满，没有露出一件可买商品。</p>
+      </div>
+
+      <!-- RIGHT 7 COLS: AFTER (Batch 2 Interactive 390x844 Phone) -->
+      <div class="lg:col-span-7 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">第 2 批新首屏（0–844px）：首屏直接露出 4 张商品卡（可交互点击）</span>
+          <span class="text-[11px] text-slate-500">点分类/品牌/加购可直接在框内体验</span>
+        </div>
+
+        <div class="flex justify-center lg:justify-start">
+          <div id="batch2-phone" class="phone-viewport border-2 border-[#0066cc] bg-[#f5f7fa] dark:bg-[#090b10] transition-colors">
+            <!-- 1. Option A Clean Top Header (44px) -->
+            <div class="sticky top-0 z-30 h-11 bg-white/95 dark:bg-zinc-900/95 backdrop-blur border-b border-slate-200/80 dark:border-zinc-800 flex items-center justify-between px-3">
+              <div class="flex items-center gap-2">
+                <span class="w-7 h-7 bg-black dark:bg-white text-white dark:text-black flex items-center justify-center font-black text-sm">B</span>
+                <span class="font-mono text-xs font-bold tracking-widest text-slate-900 dark:text-white">BROCENT</span>
+              </div>
+              <span class="ml-auto mr-1.5 h-8 px-3 rounded-lg bg-black dark:bg-white text-white dark:text-black text-xs font-medium inline-flex items-center">免费获取报价</span>
+              <span class="w-9 h-9 inline-flex items-center justify-center text-slate-900 dark:text-white text-base">☰</span>
+            </div>
+
+            <div class="p-3 space-y-3 pb-24">
+              <!-- 2. Compact Apple/JD Enterprise Store Header + 44px Country & Search -->
+              <div class="rounded-2xl bg-white dark:bg-[#131722] border border-slate-200/80 dark:border-white/10 p-3.5 shadow-xs space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <h2 class="text-[17px] font-bold tracking-tight text-slate-900 dark:text-white leading-snug">博迅企业商城</h2>
+                    <p class="text-[11.5px] text-slate-500 dark:text-slate-400 mt-0.5">IT 硬件 · 正版云订阅 · 142 国技术交付</p>
+                  </div>
+                  <button id="b2-cart-chip" type="button" class="h-9 px-3 rounded-full bg-slate-100 dark:bg-white/10 text-xs font-semibold text-slate-800 dark:text-white inline-flex items-center gap-1.5 shrink-0">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7zM9 7V5a3 3 0 016 0v2"/></svg>
+                    <span>清单</span>
+                    <span id="b2-cart-num" class="rounded-full bg-[#0066cc] text-white px-1.5 py-0.2 font-mono text-[10px] font-bold">0</span>
+                  </button>
+                </div>
+
+                <!-- 44px Unified Country Pill + Search Input -->
+                <div class="flex items-center gap-2">
+                  <label class="relative shrink-0">
+                    <span class="sr-only">交付国家或地区</span>
+                    <select id="b2-country" class="h-11 pl-3 pr-7 rounded-xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-white/[0.06] text-xs font-semibold text-slate-900 dark:text-white appearance-none focus:border-[#0066cc] focus:outline-none">
+                      <option value="HK" data-cur="HKD" data-entity="Brocent Hong Kong Limited" selected>交付: 香港</option>
+                      <option value="CN" data-cur="CNY" data-entity="博迅（中国）信息科技有限公司">交付: 中国大陆</option>
+                      <option value="SG" data-cur="SGD" data-entity="Brocent Singapore Pte. Ltd.">交付: 新加坡</option>
+                      <option value="US" data-cur="USD" data-entity="Brocent Inc.">交付: 美国</option>
+                    </select>
+                    <span class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400">▾</span>
+                  </label>
+
+                  <div class="relative flex-1 min-w-0">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+                    <input id="b2-search" type="search" placeholder="搜型号、品牌（如 M365、Dell）" class="h-11 w-full pl-9 pr-3 rounded-xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-white/[0.06] text-xs text-slate-900 dark:text-white placeholder:text-slate-400 focus:bg-white dark:focus:bg-zinc-900 focus:border-[#0066cc] focus:outline-none" />
+                  </div>
+                </div>
+
+                <!-- Micro Trust & Entity Bar -->
+                <div class="flex items-center justify-between text-[10.5px] text-slate-500 dark:text-slate-400 pt-0.5">
+                  <span class="truncate">签约主体：<strong id="b2-entity" class="text-slate-700 dark:text-slate-200 font-semibold">Brocent Hong Kong Limited</strong></span>
+                  <span class="shrink-0 text-[#0066cc] dark:text-sky-400 font-medium">11 国本币开票</span>
+                </div>
+              </div>
+
+              <!-- 3. Unified Monoline Icon Category Strip (Single-Row Horizontal Scroll, 44px+ Tap Target) -->
+              <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" id="b2-cats">
+                <button type="button" data-cat="all" class="b2-cat shrink-0 h-11 px-3.5 rounded-xl bg-[#0066cc] text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                  <span>全部商品</span>
+                </button>
+                <button type="button" data-cat="cloud" class="b2-cat shrink-0 h-11 px-3.5 rounded-xl bg-white dark:bg-[#131722] border border-slate-200/90 dark:border-white/10 text-slate-800 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-[#0066cc] dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.5 19a4.5 4.5 0 00.5-8.97A6 6 0 006.3 8.3 4 4 0 006 16.3"/><path stroke-linecap="round" d="M6 19h11.5"/></svg>
+                  <span>办公云订阅</span>
+                </button>
+                <button type="button" data-cat="hw" class="b2-cat shrink-0 h-11 px-3.5 rounded-xl bg-white dark:bg-[#131722] border border-slate-200/90 dark:border-white/10 text-slate-800 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-[#0066cc] dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><circle cx="7" cy="7" r="1"/><circle cx="7" cy="17" r="1"/></svg>
+                  <span>服务器与硬件</span>
+                </button>
+                <button type="button" data-cat="net" class="b2-cat shrink-0 h-11 px-3.5 rounded-xl bg-white dark:bg-[#131722] border border-slate-200/90 dark:border-white/10 text-slate-800 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-[#0066cc] dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" d="M5 12.55a11 11 0 0114 0M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+                  <span>网络与防火墙</span>
+                </button>
+                <button type="button" data-cat="sec" class="b2-cat shrink-0 h-11 px-3.5 rounded-xl bg-white dark:bg-[#131722] border border-slate-200/90 dark:border-white/10 text-slate-800 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-[#0066cc] dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v6c0 5-3.5 8.5-7 9.5-3.5-1-7-4.5-7-9.5V6l7-3z"/></svg>
+                  <span>终端安全与审计</span>
+                </button>
+                <button type="button" data-cat="svc" class="b2-cat shrink-0 h-11 px-3.5 rounded-xl bg-white dark:bg-[#131722] border border-slate-200/90 dark:border-white/10 text-slate-800 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-[#0066cc] dark:text-sky-400" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+                  <span>IT托管与工时</span>
+                </button>
+              </div>
+
+              <!-- 4. Clean De-Noised 2-Column Product Grid (Appears at y ≈ 290px inside Screen 1!) -->
+              <div id="b2-grid" class="grid grid-cols-2 gap-2.5">
+                <!-- Card 1: Cloud SaaS (Clean light studio stage, single title, no duplicate green badge, 40px full-width CTA) -->
+                <article data-cat="cloud" data-q="microsoft 365 微软 商业高级版" class="rounded-2xl bg-white dark:bg-[#131722] border border-slate-200/80 dark:border-white/10 overflow-hidden flex flex-col justify-between shadow-2xs">
+                  <div>
+                    <div class="relative h-28 bg-gradient-to-b from-sky-50 to-slate-50/60 dark:from-sky-950/40 dark:to-[#131722] border-b border-slate-100 dark:border-white/5 flex items-center justify-center p-3">
+                      <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-white/90 dark:bg-white/10 border border-slate-200/70 dark:border-white/10 text-[10px] font-semibold text-slate-600 dark:text-slate-300">CSP 直发</span>
+                      <div class="w-14 h-14 rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center">
+                        <svg viewBox="0 0 24 24" class="w-8 h-8"><rect x="2" y="2" width="9" height="9" fill="#F25022"/><rect x="13" y="2" width="9" height="9" fill="#7FBA00"/><rect x="2" y="13" width="9" height="9" fill="#00A4EF"/><rect x="13" y="13" width="9" height="9" fill="#FFB900"/></svg>
+                      </div>
+                    </div>
+                    <div class="p-3 pb-2 space-y-1">
+                      <div class="text-[10.5px] font-semibold text-slate-400">Microsoft</div>
+                      <h3 class="text-[13px] font-bold text-slate-900 dark:text-white leading-snug line-clamp-2">Microsoft 365 商业高级版（国际版 CSP）</h3>
+                    </div>
+                  </div>
+                  <div class="px-3 pb-3 space-y-2">
+                    <div class="flex items-baseline gap-1">
+                      <span class="text-base font-extrabold tabular-nums text-slate-900 dark:text-white" data-usd="21.5">HK$168</span>
+                      <span class="text-[10.5px] text-slate-500">/席/月</span>
+                    </div>
+                    <button type="button" data-add="M365 商业高级版" class="b2-add w-full h-10 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:bg-[#0066cc] dark:hover:bg-sky-400 dark:hover:text-slate-950 transition-colors">
+                      + 加入购物车
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Card 2: Hardware Firewall (Clean studio cutout, no redundant ● 在售) -->
+                <article data-cat="net" data-q="fortinet fortigate 60f 飞塔 防火墙" class="rounded-2xl bg-white dark:bg-[#131722] border border-slate-200/80 dark:border-white/10 overflow-hidden flex flex-col justify-between shadow-2xs">
+                  <div>
+                    <div class="relative h-28 bg-[#f6f8fb] dark:bg-white/[0.04] border-b border-slate-100 dark:border-white/5 flex items-center justify-center p-3">
+                      <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-white/90 dark:bg-white/10 border border-slate-200/70 dark:border-white/10 text-[10px] font-semibold text-slate-600 dark:text-slate-300">含 1 年 UTP</span>
+                      <!-- Clean hardware appliance vector silhouette -->
+                      <div class="w-28 h-11 rounded-lg bg-gradient-to-b from-slate-200 to-slate-300 border border-slate-400/50 shadow-md flex items-center justify-between px-2.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <div class="flex gap-1"><span class="w-2.5 h-2.5 bg-slate-700 rounded-xs"></span><span class="w-2.5 h-2.5 bg-slate-700 rounded-xs"></span><span class="w-2.5 h-2.5 bg-slate-700 rounded-xs"></span><span class="w-2.5 h-2.5 bg-slate-700 rounded-xs"></span></div>
+                        <span class="text-[8px] font-mono font-bold text-rose-700">60F</span>
+                      </div>
+                    </div>
+                    <div class="p-3 pb-2 space-y-1">
+                      <div class="text-[10.5px] font-semibold text-slate-400">Fortinet</div>
+                      <h3 class="text-[13px] font-bold text-slate-900 dark:text-white leading-snug line-clamp-2">FortiGate 60F 下一代企业防火墙套装</h3>
+                    </div>
+                  </div>
+                  <div class="px-3 pb-3 space-y-2">
+                    <div class="flex items-baseline gap-1">
+                      <span class="text-base font-extrabold tabular-nums text-slate-900 dark:text-white" data-usd="895">HK$6,981</span>
+                      <span class="text-[10.5px] text-slate-500">/台</span>
+                    </div>
+                    <button type="button" data-add="FortiGate 60F" class="b2-add w-full h-10 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:bg-[#0066cc] transition-colors">
+                      + 加入购物车
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Card 3: Brocent Managed Service -->
+                <article data-cat="svc" data-q="博迅 it托管 包月 sla" class="rounded-2xl bg-white dark:bg-[#131722] border border-slate-200/80 dark:border-white/10 overflow-hidden flex flex-col justify-between shadow-2xs">
+                  <div>
+                    <div class="relative h-28 bg-gradient-to-br from-slate-800 to-slate-900 border-b border-slate-100 dark:border-white/5 flex items-center justify-center p-3">
+                      <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-white/15 border border-white/20 text-[10px] font-semibold text-teal-200">15m P1 响应</span>
+                      <div class="w-12 h-12 rounded-2xl bg-white text-slate-950 font-black text-xl flex items-center justify-center shadow">B</div>
+                    </div>
+                    <div class="p-3 pb-2 space-y-1">
+                      <div class="text-[10.5px] font-semibold text-slate-400">博迅自营</div>
+                      <h3 class="text-[13px] font-bold text-slate-900 dark:text-white leading-snug line-clamp-2">企业 IT 包月管理服务 — 标准版</h3>
+                    </div>
+                  </div>
+                  <div class="px-3 pb-3 space-y-2">
+                    <div class="flex items-baseline gap-1">
+                      <span class="text-base font-extrabold tabular-nums text-slate-900 dark:text-white" data-usd="25">HK$195</span>
+                      <span class="text-[10.5px] text-slate-500">/席/月</span>
+                    </div>
+                    <button type="button" data-add="IT 包月标准版" class="b2-add w-full h-10 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:bg-[#0066cc] transition-colors">
+                      + 加入购物车
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Card 4: Hardware Server (Exception status badge example vs normal stock) -->
+                <article data-cat="hw" data-q="dell poweredge r660xs 戴尔 服务器" class="rounded-2xl bg-white dark:bg-[#131722] border border-slate-200/80 dark:border-white/10 overflow-hidden flex flex-col justify-between shadow-2xs">
+                  <div>
+                    <div class="relative h-28 bg-[#f6f8fb] dark:bg-white/[0.04] border-b border-slate-100 dark:border-white/5 flex items-center justify-center p-3">
+                      <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-white/90 dark:bg-white/10 border border-slate-200/70 dark:border-white/10 text-[10px] font-semibold text-slate-600 dark:text-slate-300">3年 ProSupport</span>
+                      <div class="w-32 h-9 rounded bg-gradient-to-r from-slate-700 via-slate-800 to-slate-700 border border-slate-500 shadow-md flex items-center justify-between px-2">
+                        <span class="text-[8px] font-mono text-sky-300">DELL 1U</span>
+                        <div class="grid grid-cols-4 gap-0.5"><span class="w-2.5 h-3 bg-slate-900 border border-slate-600"></span><span class="w-2.5 h-3 bg-slate-900 border border-slate-600"></span><span class="w-2.5 h-3 bg-slate-900 border border-slate-600"></span><span class="w-2.5 h-3 bg-slate-900 border border-slate-600"></span></div>
+                      </div>
+                    </div>
+                    <div class="p-3 pb-2 space-y-1">
+                      <div class="text-[10.5px] font-semibold text-slate-400">Dell</div>
+                      <h3 class="text-[13px] font-bold text-slate-900 dark:text-white leading-snug line-clamp-2">PowerEdge R660xs 1U 双路机架服务器</h3>
+                    </div>
+                  </div>
+                  <div class="px-3 pb-3 space-y-2">
+                    <div class="flex items-baseline gap-1">
+                      <span class="text-base font-extrabold tabular-nums text-slate-900 dark:text-white" data-usd="3480">HK$27,144</span>
+                      <span class="text-[10.5px] text-slate-500">/台</span>
+                    </div>
+                    <button type="button" data-add="Dell R660xs" class="b2-add w-full h-10 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:bg-[#0066cc] transition-colors">
+                      + 加入购物车
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Card 5: Endpoint Security -->
+                <article data-cat="sec" data-q="bitdefender gravityzone 终端安全 防毒" class="rounded-2xl bg-white dark:bg-[#131722] border border-slate-200/80 dark:border-white/10 overflow-hidden flex flex-col justify-between shadow-2xs">
+                  <div>
+                    <div class="relative h-28 bg-gradient-to-b from-rose-50/80 to-slate-50/50 dark:from-rose-950/30 dark:to-[#131722] border-b border-slate-100 dark:border-white/5 flex items-center justify-center p-3">
+                      <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-white/90 dark:bg-white/10 border border-slate-200/70 dark:border-white/10 text-[10px] font-semibold text-slate-600 dark:text-slate-300">云控制台</span>
+                      <div class="w-14 h-14 rounded-2xl bg-white shadow-sm border border-slate-100 flex items-center justify-center font-black text-2xl text-rose-600">B</div>
+                    </div>
+                    <div class="p-3 pb-2 space-y-1">
+                      <div class="text-[10.5px] font-semibold text-slate-400">Bitdefender</div>
+                      <h3 class="text-[13px] font-bold text-slate-900 dark:text-white leading-snug line-clamp-2">GravityZone 企业终端安全防护订阅</h3>
+                    </div>
+                  </div>
+                  <div class="px-3 pb-3 space-y-2">
+                    <div class="flex items-baseline gap-1">
+                      <span class="text-base font-extrabold tabular-nums text-slate-900 dark:text-white" data-usd="29.6">HK$231</span>
+                      <span class="text-[10.5px] text-slate-500">/终端/年</span>
+                    </div>
+                    <button type="button" data-add="Bitdefender" class="b2-add w-full h-10 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:bg-[#0066cc] transition-colors">
+                      + 加入购物车
+                    </button>
+                  </div>
+                </article>
+
+                <!-- Card 6: RFQ Exception Status Example (Only exceptions show a status pill!) -->
+                <article data-cat="hw" data-q="cisco 思科 核心交换机 定制" class="rounded-2xl bg-white dark:bg-[#131722] border border-slate-200/80 dark:border-white/10 overflow-hidden flex flex-col justify-between shadow-2xs">
+                  <div>
+                    <div class="relative h-28 bg-[#f6f8fb] dark:bg-white/[0.04] border-b border-slate-100 dark:border-white/5 flex items-center justify-center p-3">
+                      <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-semibold">● 按单核价</span>
+                      <div class="w-28 h-9 rounded bg-slate-300 border border-slate-400 flex items-center justify-center text-[10px] font-mono font-bold text-slate-700">CISCO C9300</div>
+                    </div>
+                    <div class="p-3 pb-2 space-y-1">
+                      <div class="text-[10.5px] font-semibold text-slate-400">Cisco</div>
+                      <h3 class="text-[13px] font-bold text-slate-900 dark:text-white leading-snug line-clamp-2">Catalyst 9300 企业核心堆叠交换机</h3>
+                    </div>
+                  </div>
+                  <div class="px-3 pb-3 space-y-2">
+                    <div class="flex items-baseline gap-1">
+                      <span class="text-sm font-bold text-amber-700 dark:text-amber-400">按配置锁价</span>
+                    </div>
+                    <button type="button" data-add="Cisco C9300 询价" class="b2-add w-full h-10 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-semibold hover:bg-slate-200 transition-colors">
+                      + 加入询价单
+                    </button>
+                  </div>
+                </article>
+              </div>
+
+              <!-- 5. 24-Brand Strip Moved Below First Fold of Products (No longer blocking products!) -->
+              <div class="rounded-2xl bg-white dark:bg-[#131722] border border-slate-200/80 dark:border-white/10 p-3.5 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-bold text-slate-900 dark:text-white">按授权品牌筛选（24 大品牌）</span>
+                  <button type="button" id="b2-reset-brand" class="text-[11px] font-semibold text-[#0066cc] dark:text-sky-400">重置</button>
+                </div>
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                  <button type="button" data-bq="microsoft" class="b2-brand shrink-0 h-9 px-3 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-800 dark:text-slate-200">Microsoft</button>
+                  <button type="button" data-bq="dell" class="b2-brand shrink-0 h-9 px-3 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-800 dark:text-slate-200">Dell</button>
+                  <button type="button" data-bq="fortinet" class="b2-brand shrink-0 h-9 px-3 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-800 dark:text-slate-200">Fortinet</button>
+                  <button type="button" data-bq="bitdefender" class="b2-brand shrink-0 h-9 px-3 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-800 dark:text-slate-200">Bitdefender</button>
+                  <button type="button" data-bq="cisco" class="b2-brand shrink-0 h-9 px-3 rounded-lg bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-semibold text-slate-800 dark:text-slate-200">Cisco</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Smart Floating Bottom Checkout Capsule (Hidden when cart == 0, glides up when item added!) -->
+            <div id="b2-dock" hidden class="sticky bottom-3 mx-3 rounded-2xl bg-slate-900/95 dark:bg-white/95 backdrop-blur text-white dark:text-slate-900 px-3.5 py-2.5 shadow-xl flex items-center justify-between gap-2 z-30">
+              <div class="text-xs font-semibold">
+                已选 <span id="b2-dock-count" class="font-mono font-bold">0</span> 项采购商品
+              </div>
+              <span class="h-9 px-4 rounded-xl bg-[#0066cc] text-white text-xs font-semibold inline-flex items-center">去结算 →</span>
+            </div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 leading-relaxed">↑ 右框同样严格锁定为 844px 一屏高度：打开页面第一眼即可直接浏览 4 款主打商品并一键加购；底部悬浮条在购物车为 0 时完全隐藏不挡视线，点击任意「+ 加入购物车」后平滑浮出。</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const RATES = {
+      HKD: { sym: "HK$", r: 7.8 },
+      CNY: { sym: "¥", r: 7.24 },
+      SGD: { sym: "S$", r: 1.34 },
+      USD: { sym: "US$", r: 1.0 },
+    };
+    const curSel = document.getElementById("preview-cur");
+    const countrySel = document.getElementById("b2-country");
+    const entityEl = document.getElementById("b2-entity");
+
+    const renderPrices = (code) => {
+      const m = RATES[code] || RATES.HKD;
+      document.querySelectorAll("[data-usd]").forEach((el) => {
+        const usd = parseFloat(el.dataset.usd || "0");
+        const val = code === "USD" ? (usd % 1 === 0 ? usd : usd.toFixed(2)) : Math.round(usd * m.r).toLocaleString("en-US");
+        el.textContent = `${m.sym}${val}`;
+      });
+    };
+
+    curSel.addEventListener("change", () => renderPrices(curSel.value));
+    countrySel.addEventListener("change", () => {
+      const opt = countrySel.selectedOptions[0];
+      if (opt) {
+        entityEl.textContent = opt.dataset.entity || "";
+        curSel.value = opt.dataset.cur || "HKD";
+        renderPrices(curSel.value);
+      }
+    });
+
+    // Category & search filtering
+    let activeCat = "all";
+    const searchIn = document.getElementById("b2-search");
+    const filterCards = () => {
+      const q = (searchIn.value || "").trim().toLowerCase();
+      document.querySelectorAll("#b2-grid article").forEach((card) => {
+        const catOk = activeCat === "all" || card.dataset.cat === activeCat;
+        const qOk = !q || (card.dataset.q || "").includes(q);
+        card.hidden = !(catOk && qOk);
+      });
+    };
+
+    document.querySelectorAll(".b2-cat").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.dataset.cat || "all";
+        document.querySelectorAll(".b2-cat").forEach((b) => {
+          const on = b === btn;
+          b.className = on
+            ? "b2-cat shrink-0 h-11 px-3.5 rounded-xl bg-[#0066cc] text-white text-xs font-semibold inline-flex items-center gap-1.5 shadow-xs"
+            : "b2-cat shrink-0 h-11 px-3.5 rounded-xl bg-white dark:bg-[#131722] border border-slate-200/90 dark:border-white/10 text-slate-800 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5";
+        });
+        filterCards();
+      });
+    });
+
+    searchIn.addEventListener("input", filterCards);
+    document.querySelectorAll(".b2-brand").forEach((b) => {
+      b.addEventListener("click", () => {
+        searchIn.value = b.dataset.bq || "";
+        activeCat = "all";
+        filterCards();
+      });
+    });
+    document.getElementById("b2-reset-brand").addEventListener("click", () => {
+      searchIn.value = "";
+      filterCards();
+    });
+
+    // Add to cart demo
+    let count = 0;
+    const numEl = document.getElementById("b2-cart-num");
+    const dockEl = document.getElementById("b2-dock");
+    const dockCountEl = document.getElementById("b2-dock-count");
+    document.querySelectorAll(".b2-add").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        count += 1;
+        numEl.textContent = String(count);
+        dockCountEl.textContent = String(count);
+        dockEl.hidden = false;
+        const orig = btn.textContent;
+        btn.textContent = "已加入 ✓";
+        setTimeout(() => { btn.textContent = orig; }, 900);
+      });
+    });
+
+    // Dark mode toggle
+    const darkBtn = document.getElementById("preview-dark-btn");
+    let isDark = false;
+    darkBtn.addEventListener("click", () => {
+      isDark = !isDark;
+      document.getElementById("batch2-phone").classList.toggle("dark", isDark);
+      darkBtn.textContent = isDark ? "切回白天模式" : "切换夜间模式";
+    });
+  </script>
+</body>
+</html>
