@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
-  <title>电脑大屏 (1920×1080) 实机渲染高清截图画廊 · 手机可直接双指放大查验 | BROCENT</title>
+  <title>第 2 屏 & 第 4 屏深度扩充（各 5 大板块）· 1920×1080 电脑大屏实拍画廊 | BROCENT</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
@@ -20,16 +20,16 @@
       <div class="flex items-center gap-2.5">
         <span class="w-7 h-7 bg-[#111827] text-white font-bold text-xs inline-flex items-center justify-center">B</span>
         <div>
-          <div class="font-bold text-sm leading-tight">1920×1080 电脑大屏实机渲染验收图集</div>
-          <div class="text-[11px] text-[#6B7280]">手机直接双指放大（或点「打开原图」）即可查验桌面大屏排版与正文字体精度</div>
+          <div class="font-bold text-sm leading-tight">托管 SOC 第 2 屏 & 第 4 屏深度扩充（各 5 大板块）· 1920×1080 实拍验收图集</div>
+          <div class="text-[11px] text-[#6B7280]">前 10 张逐板块完整呈现第 2 屏（5 板块）与第 4 屏（5 板块）的电脑大屏渲染效果，手机可直接双指放大查验</div>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <a href="soc-siem-v6-editorial.html?desktop=1" class="px-3 py-1.5 bg-[#0D5C63] text-white text-xs font-bold">
-          🖥️ 在手机上直接交互体验 1440px 电脑版 SOC →
+        <a href="soc-siem-v6-editorial.html?desktop=1&tab=people" class="px-3 py-1.5 bg-[#0D5C63] text-white text-xs font-bold">
+          🖥️ 1440px 交互看第 2 屏 →
         </a>
-        <a href="storefront-service-integration.html?desktop=1" class="px-3 py-1.5 border border-[#0D5C63] text-[#0D5C63] bg-white text-xs font-bold">
-          🛒 1440px 商城 2A 选配预览 →
+        <a href="soc-siem-v6-editorial.html?desktop=1&tab=devices" class="px-3 py-1.5 bg-[#C2410C] text-white text-xs font-bold">
+          🖥️ 1440px 交互看第 4 屏 →
         </a>
       </div>
     </div>
@@ -37,172 +37,215 @@
 
   <main class="max-w-6xl mx-auto px-4 pt-6 space-y-6">
     <section class="p-4 sm:p-5 bg-white border border-[#CFC7B8] space-y-2 text-xs sm:text-sm leading-relaxed">
-      <div class="font-bold text-[#0D5C63]">✅ 大屏正文字体异常根因与本次全站修复确认（已通过本地生产构建实测）：</div>
+      <div class="font-bold text-[#0D5C63]">✅ 第 2 屏（人 · 身份与值守专家）与第 4 屏（设备 · vBerry 零入站探针）本次深度升级清单：</div>
       <ul class="list-disc pl-5 space-y-1 text-[#374151]">
-        <li><strong>修复 1（全站 <code>global.css</code> 优先级覆盖缺陷）</strong>：此前线上 <code>@supports (font-variation-settings: normal) { :root { font-family: InterVariable, system-ui... } }</code> 写在 <code>:lang(zh)</code> 之后，在英文/新加坡桌面系统上覆盖了中文字体栈，导致同一段中文正文混杂日文字形与中文字形（字号高低不一）。现已调整顺序并将 <code>PingFang SC / Hiragino Sans GB / Noto Sans SC / Microsoft YaHei</code> 置于 <code>system-ui</code> 之前。</li>
-        <li><strong>修复 2（等宽字体 <code>font-mono</code> 中文回退新宋体缺陷）</strong>：此前眉标、表格表头与控制台容器使用纯西文 <code>monospace</code>，导致里面的中文字在电脑大屏上全部回退成粗糙的 <code>NSimSun（新宋体）</code>。现已在全站 <code>--font-mono</code> 与 <code>--soc-mono</code> 中加入中文无衬线黑体回退。</li>
-        <li><strong>修复 3（<code>850 / 900</code> 超粗字重桌面端伪粗体糊字）</strong>：官网仅自托管西文 <code>InterVariable</code>，大屏浏览器对 <code>850–900</code> 字重的苹方/雅黑会强行合成伪粗体导致笔画粘连。现已统一校准为原生最锐利的 <code>700</code> 字重与 <code>1.75</code> 正文行高。</li>
+        <li><strong>第 2 屏扩充为完整 5 大板块（对应下方图 1–5）</strong>：① 四格身份与专家团队量化指标带；② 6 维 UEBA 风险分值累加图 + 隐藏规则与恶意 OAuth 双轨取证工作台；③ <strong>六大高频身份与协同办公猎杀剧本（3×2 矩阵）</strong>；④ <strong>港深沪 · 新加坡 · 欧洲华沙三班 30 分钟重叠交接排班表与 L1–L3+顾问四级专家编制</strong>；⑤ P1–P4 合同 SLA + <strong>5 阶段客户 IT 与博迅 SOC 的 RACI 职责分工表</strong>。</li>
+        <li><strong>第 4 屏扩充为完整 5 大板块（对应下方图 6–10）</strong>：① 四格边缘采集工程量化指标带（0 入站端口 / 256 MB 环形缓存 / 14–20 MiB Rust 内存 / 5 分钟动态封禁）；② <strong>重绘三区多层零入站 CAD 工程拓扑大图</strong>（内网 4 路数据源汇聚 → vBerry 压缩脱敏核 → 防火墙零开孔 TLS 1.3 + 5 分钟封禁源回推 → 专享隔离租户）；③ <strong>三种探针交付形态技术规格卡</strong>（vBerry 零硬件虚拟机 / 无风扇防盗熔断门店工控盒 / 漫游笔记本 Rust 微内核）；④ <strong>四大生产防盲区防线</strong>（Watchdog 60 秒防停日志、NAS/打印机/工控无代理纳管、核心 ERP 白名单 Dry-Run 预演、联动 BerryOS 补丁闭环）；⑤ 升级版 8 大类 130+ 软硬件对接清单（新增分钟级标准接入耗时列）。</li>
       </ul>
     </section>
 
     <div class="space-y-8">
       
     <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
-      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-        <div>
-          <h2 class="font-bold text-sm sm:text-base text-[#111827]">01 · 托管 SOC 电脑大屏首屏（1920×1080 浅色账本模式）</h2>
-          <p class="text-xs text-[#4B5563] mt-0.5">顶栏 64px 完整留白不遮挡 · 底部手机悬浮条彻底隐藏 · 正文与标题统一现代黑体（700 字重无伪粗体发虚）· 四格量化指标带</p>
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="space-y-0.5">
+          <span class="inline-block font-mono text-[11px] font-bold px-2 py-0.5 bg-[#0D5C63]/10 text-[#0D5C63]">第 2 屏升级 · 板块 1/5（首屏与四维量化指标）</span>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">Tab 02：人与身份安全首屏 + 四格身份与专家团队量化账本带（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563]">新增 24+ 维行为基线、< 4 min 全端会话吊销、3 班×365 天日不落接力、4 语母语持证专家四大核心指标卡</p>
         </div>
-        <a href="shots-1920/01-soc-1920-hero-light.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
+        <a href="shots-1920/t2-01-hero-kpis-1920.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/t2-01-hero-kpis-1920.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/t2-01-hero-kpis-1920.webp" alt="Tab 02：人与身份安全首屏 + 四格身份与专家团队量化账本带（1920×1080）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="space-y-0.5">
+          <span class="inline-block font-mono text-[11px] font-bold px-2 py-0.5 bg-[#0D5C63]/10 text-[#0D5C63]">第 2 屏升级 · 板块 2/5（6 维 UEBA 沙盘 + 双持久化陷阱取证）</span>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">Tab 02：UEBA 风险累积分值解剖图 + 隐藏规则与恶意 OAuth 双轨取证工作台（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563]">完整呈现 AiTM 令牌重放评分构成（+35/+25/+25/+11 = 96 分）及隐藏收件箱规则 + 未认证 OAuth 应用双清除闭环</p>
+        </div>
+        <a href="shots-1920/t2-02-workbench-1920.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/t2-02-workbench-1920.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/t2-02-workbench-1920.webp" alt="Tab 02：UEBA 风险累积分值解剖图 + 隐藏规则与恶意 OAuth 双轨取证工作台（1920×1080）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="space-y-0.5">
+          <span class="inline-block font-mono text-[11px] font-bold px-2 py-0.5 bg-[#0D5C63]/10 text-[#0D5C63]">第 2 屏升级 · 板块 3/5（六大高频身份猎杀剧本）</span>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">Tab 02：3×2 瑞士账本矩阵拆解企业最易中招的 6 类身份与协同办公入侵路径（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563]">覆盖 AiTM 令牌重放、恶意 OAuth 持久化、BEC 隐藏改单规则、内网 AD 域控 Kerberoasting/DCSync、SharePoint 批量拖库、VPN 撞库与休眠账号唤醒</p>
+        </div>
+        <a href="shots-1920/t2-03-playbooks-1920.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/t2-03-playbooks-1920.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/t2-03-playbooks-1920.webp" alt="Tab 02：3×2 瑞士账本矩阵拆解企业最易中招的 6 类身份与协同办公入侵路径（1920×1080）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="space-y-0.5">
+          <span class="inline-block font-mono text-[11px] font-bold px-2 py-0.5 bg-[#0D5C63]/10 text-[#0D5C63]">第 2 屏升级 · 板块 4/5（亚欧三班接力排班 + 四级专家梯队）</span>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">Tab 02：港深沪 · 新加坡 · 欧洲华沙三班 30 分钟重叠交接表 + L1–L3+合规顾问四级专家编制（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563]">直击“半夜只发告警邮件没人看”痛点：亚太凌晨 2–5 点恰逢华沙白班主力精神充沛盯屏</p>
+        </div>
+        <a href="shots-1920/t2-04-roster-pod-1920.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/t2-04-roster-pod-1920.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/t2-04-roster-pod-1920.webp" alt="Tab 02：港深沪 · 新加坡 · 欧洲华沙三班 30 分钟重叠交接表 + L1–L3+合规顾问四级专家编制（1920×1080）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="space-y-0.5">
+          <span class="inline-block font-mono text-[11px] font-bold px-2 py-0.5 bg-[#0D5C63]/10 text-[#0D5C63]">第 2 屏升级 · 板块 5/5（合同 SLA + 5 阶段 RACI 权责边界表）</span>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">Tab 02：写入合同的 P1–P4 响应 SLA + 博迅 7×24 SOC 与客户内部 IT 的 RACI 协同分工表（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563]">清晰界定普通终端/被盗号即时止血与核心 ERP/数据库生产主机白名单联合拍板边界</p>
+        </div>
+        <a href="shots-1920/t2-05-sla-raci-1920.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/t2-05-sla-raci-1920.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/t2-05-sla-raci-1920.webp" alt="Tab 02：写入合同的 P1–P4 响应 SLA + 博迅 7×24 SOC 与客户内部 IT 的 RACI 协同分工表（1920×1080）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="space-y-0.5">
+          <span class="inline-block font-mono text-[11px] font-bold px-2 py-0.5 bg-[#0D5C63]/10 text-[#0D5C63]">第 4 屏升级 · 板块 1/5（零入站首屏与边缘工程指标）</span>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">Tab 04：vBerry 零入站探针首屏 + 四格边缘采集工程指标带（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563]">量化展示 0 入站端口、256 MB 断网环形压缩缓存、14–20 MiB 超轻量 Rust 内存占用与 5 分钟防火墙动态免疫</p>
+        </div>
+        <a href="shots-1920/t4-01-hero-kpis-1920.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/t4-01-hero-kpis-1920.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/t4-01-hero-kpis-1920.webp" alt="Tab 04：vBerry 零入站探针首屏 + 四格边缘采集工程指标带（1920×1080）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="space-y-0.5">
+          <span class="inline-block font-mono text-[11px] font-bold px-2 py-0.5 bg-[#0D5C63]/10 text-[#0D5C63]">第 4 屏升级 · 板块 2/5（三区多层零入站 CAD 工程拓扑大图）</span>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">Tab 04：内网四路数据源汇聚 → 防火墙零开孔 TLS 1.3 → 专享 SIEM 与 5 分钟封禁源回推架构图（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563]">重绘三区多层工程拓扑，并附站点独立写入凭证隔离、HTTPS 主动拉取封禁源、边缘本地 PII 字段脱敏三项架构详解</p>
+        </div>
+        <a href="shots-1920/t4-02-cad-topology-1920.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/t4-02-cad-topology-1920.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/t4-02-cad-topology-1920.webp" alt="Tab 04：内网四路数据源汇聚 → 防火墙零开孔 TLS 1.3 → 专享 SIEM 与 5 分钟封禁源回推架构图（1920×1080）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="space-y-0.5">
+          <span class="inline-block font-mono text-[11px] font-bold px-2 py-0.5 bg-[#0D5C63]/10 text-[#0D5C63]">第 4 屏升级 · 板块 3/5（三种探针部署形态与硬件规格表）</span>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">Tab 04：vBerry 零硬件虚拟机 / 门店静音无风扇工控盒 / 14 MiB 漫游微内核三形态规格对照卡（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563]">总部机房 15 分钟零硬件导入镜像、无服务器门店插电防盗熔断、出差笔记本免 VPN 直报云端</p>
+        </div>
+        <a href="shots-1920/t4-03-formfactors-1920.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/t4-03-formfactors-1920.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/t4-03-formfactors-1920.webp" alt="Tab 04：vBerry 零硬件虚拟机 / 门店静音无风扇工控盒 / 14 MiB 漫游微内核三形态规格对照卡（1920×1080）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="space-y-0.5">
+          <span class="inline-block font-mono text-[11px] font-bold px-2 py-0.5 bg-[#0D5C63]/10 text-[#0D5C63]">第 4 屏升级 · 板块 4/5（四大生产环境防盲区防线）</span>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">Tab 04：防停日志 60 秒哨兵 · 无代理纳管 NAS/打印机/工控 · 核心 ERP Dry-Run 保护 · BerryOS 补丁闭环（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563]">逐一解决传统日志采集最常见的“静默断流”、“哑设备成跳板”、“误封业务”与“光报警无人修补”四大顽疾</p>
+        </div>
+        <a href="shots-1920/t4-04-safeguards-1920.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/t4-04-safeguards-1920.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/t4-04-safeguards-1920.webp" alt="Tab 04：防停日志 60 秒哨兵 · 无代理纳管 NAS/打印机/工控 · 核心 ERP Dry-Run 保护 · BerryOS 补丁闭环（1920×1080）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="space-y-0.5">
+          <span class="inline-block font-mono text-[11px] font-bold px-2 py-0.5 bg-[#0D5C63]/10 text-[#0D5C63]">第 4 屏升级 · 板块 5/5（8 大类 130+ 原生对接清单与分钟级耗时）</span>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">Tab 04：8 大类 130+ 主流软硬件开箱即用兼容矩阵与标准接入耗时表（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563]">新增每类设备标准接入耗时列（3–10 分钟），并直通 BerryOS 130+ 品牌检索墙与按设备台数维保方案</p>
+        </div>
+        <a href="shots-1920/t4-05-ecosystem-matrix-1920.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/t4-05-ecosystem-matrix-1920.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/t4-05-ecosystem-matrix-1920.webp" alt="Tab 04：8 大类 130+ 主流软硬件开箱即用兼容矩阵与标准接入耗时表（1920×1080）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="space-y-0.5">
+          <span class="inline-block font-mono text-[11px] font-bold px-2 py-0.5 bg-[#0D5C63]/10 text-[#0D5C63]">参考 · 第 1 屏首屏</span>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">Tab 01：托管 SOC 电脑大屏首屏与四格核心指标带（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563]">顶栏完整留白、现代黑体 700 字重清晰锐利、底部无手机悬浮条</p>
+        </div>
+        <a href="shots-1920/01-soc-1920-hero-light.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#0D5C63] text-white text-xs font-bold">
           🔍 打开原图双指放大 (1920×1080)
         </a>
       </div>
       <a href="shots-1920/01-soc-1920-hero-light.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
-        <img src="shots-1920/01-soc-1920-hero-light.webp" alt="01 · 托管 SOC 电脑大屏首屏（1920×1080 浅色账本模式）" loading="lazy" class="w-full h-auto block" />
+        <img src="shots-1920/01-soc-1920-hero-light.webp" alt="Tab 01：托管 SOC 电脑大屏首屏与四格核心指标带（1920×1080）" loading="lazy" class="w-full h-auto block" />
       </a>
     </article>
     
 
     <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
-      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-        <div>
-          <h2 class="font-bold text-sm sm:text-base text-[#111827]">02 · 周日凌晨 02:14 真实拦截泳道 & 30 分钟五步标准化上线（1920×1080）</h2>
-          <p class="text-xs text-[#4B5563] mt-0.5">四列实战时间轴 + 五列上线里程碑宽屏铺满 1380px 版心，层次分明</p>
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="space-y-0.5">
+          <span class="inline-block font-mono text-[11px] font-bold px-2 py-0.5 bg-[#0D5C63]/10 text-[#0D5C63]">参考 · 第 5 屏货币联动与购物车</span>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">Tab 05：顶栏切换 HKD 全表实时联动 + 一键加入企业商城统一报价单（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563]">支持 7 种货币实时换算，点击按钮直接写入 /pricing/checkout 统一报价单</p>
         </div>
-        <a href="shots-1920/02-soc-1920-swimlane-rollout.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
-          🔍 打开原图双指放大 (1920×1080)
-        </a>
-      </div>
-      <a href="shots-1920/02-soc-1920-swimlane-rollout.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
-        <img src="shots-1920/02-soc-1920-swimlane-rollout.webp" alt="02 · 周日凌晨 02:14 真实拦截泳道 & 30 分钟五步标准化上线（1920×1080）" loading="lazy" class="w-full h-auto block" />
-      </a>
-    </article>
-    
-
-    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
-      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-        <div>
-          <h2 class="font-bold text-sm sm:text-base text-[#111827]">03 · 托管 SOC 电脑大屏首屏（1920×1080 深色作战室模式）</h2>
-          <p class="text-xs text-[#4B5563] mt-0.5">深色模式下对比度、青色高亮指标与实景值守画面完全适配</p>
-        </div>
-        <a href="shots-1920/03-soc-1920-hero-dark.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
-          🔍 打开原图双指放大 (1920×1080)
-        </a>
-      </div>
-      <a href="shots-1920/03-soc-1920-hero-dark.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
-        <img src="shots-1920/03-soc-1920-hero-dark.webp" alt="03 · 托管 SOC 电脑大屏首屏（1920×1080 深色作战室模式）" loading="lazy" class="w-full h-auto block" />
-      </a>
-    </article>
-    
-
-    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
-      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-        <div>
-          <h2 class="font-bold text-sm sm:text-base text-[#111827]">04 · Tab 02 账号与办公保护：Entra ID 异地令牌重放矢量图 + 隐藏转发规则取证台（1920×1080）</h2>
-          <p class="text-xs text-[#4B5563] mt-0.5">深色取证控制台内的中文说明已修复为清晰无衬线黑体（彻底消除 Windows/桌面端回退新宋体问题）</p>
-        </div>
-        <a href="shots-1920/04-soc-1920-tab2-identity.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
-          🔍 打开原图双指放大 (1920×1080)
-        </a>
-      </div>
-      <a href="shots-1920/04-soc-1920-tab2-identity.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
-        <img src="shots-1920/04-soc-1920-tab2-identity.webp" alt="04 · Tab 02 账号与办公保护：Entra ID 异地令牌重放矢量图 + 隐藏转发规则取证台（1920×1080）" loading="lazy" class="w-full h-auto block" />
-      </a>
-    </article>
-    
-
-    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
-      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-        <div>
-          <h2 class="font-bold text-sm sm:text-base text-[#111827]">05 · Tab 03 系统与零信任 SIEM：五级 99.98% 降噪漏斗 + MITRE 四段攻击链关联图（1920×1080）</h2>
-          <p class="text-xs text-[#4B5563] mt-0.5">48,200 原始日志收敛至 1–2 单真人核实告警 · 下接三种建站路线横向对比账本表</p>
-        </div>
-        <a href="shots-1920/05-soc-1920-tab3-siem-funnel.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
-          🔍 打开原图双指放大 (1920×1080)
-        </a>
-      </div>
-      <a href="shots-1920/05-soc-1920-tab3-siem-funnel.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
-        <img src="shots-1920/05-soc-1920-tab3-siem-funnel.webp" alt="05 · Tab 03 系统与零信任 SIEM：五级 99.98% 降噪漏斗 + MITRE 四段攻击链关联图（1920×1080）" loading="lazy" class="w-full h-auto block" />
-      </a>
-    </article>
-    
-
-    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
-      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-        <div>
-          <h2 class="font-bold text-sm sm:text-base text-[#111827]">06 · Tab 04 设备与零入站探针：vBerry 纯出站 TLS 1.3 架构图 + 八大类兼容生态表（1920×1080）</h2>
-          <p class="text-xs text-[#4B5563] mt-0.5">防火墙零入站开孔 + 5 分钟动态封禁回推 + 兼容主流防火墙 / EDR / M365 明细</p>
-        </div>
-        <a href="shots-1920/06-soc-1920-tab4-vberry.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
-          🔍 打开原图双指放大 (1920×1080)
-        </a>
-      </div>
-      <a href="shots-1920/06-soc-1920-tab4-vberry.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
-        <img src="shots-1920/06-soc-1920-tab4-vberry.webp" alt="06 · Tab 04 设备与零入站探针：vBerry 纯出站 TLS 1.3 架构图 + 八大类兼容生态表（1920×1080）" loading="lazy" class="w-full h-auto block" />
-      </a>
-    </article>
-    
-
-    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
-      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-        <div>
-          <h2 class="font-bold text-sm sm:text-base text-[#111827]">07 · Tab 05 合规月报与费用试算器：顶栏切换 HKD 全表实时联动 + 一键加入统一报价单（1920×1080）</h2>
-          <p class="text-xs text-[#4B5563] mt-0.5">顶栏货币切为 HKD 后，章节徽章、三档试算器与下方明细表全部同步换算为 HK$，并一键写入商城共享购物车</p>
-        </div>
-        <a href="shots-1920/07-soc-1920-tab5-pricing-cart.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
+        <a href="shots-1920/07-soc-1920-tab5-pricing-cart.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 bg-[#0D5C63] text-white text-xs font-bold">
           🔍 打开原图双指放大 (1920×1080)
         </a>
       </div>
       <a href="shots-1920/07-soc-1920-tab5-pricing-cart.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
-        <img src="shots-1920/07-soc-1920-tab5-pricing-cart.webp" alt="07 · Tab 05 合规月报与费用试算器：顶栏切换 HKD 全表实时联动 + 一键加入统一报价单（1920×1080）" loading="lazy" class="w-full h-auto block" />
-      </a>
-    </article>
-    
-
-    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
-      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-        <div>
-          <h2 class="font-bold text-sm sm:text-base text-[#111827]">08 · 阶段 2A 企业商城 (/zh/pricing)：自营服务卡片新增「选配参数 ›」入口与 7×24 托管 SOC 上架（1920×1080）</h2>
-          <p class="text-xs text-[#4B5563] mt-0.5">彻底取消独立 /configurator 页面；5 类博迅核心服务直接在商城原位点击「选配参数 ›」</p>
-        </div>
-        <a href="shots-1920/08-phase2a-1920-storefront-cards.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
-          🔍 打开原图双指放大 (1920×1080)
-        </a>
-      </div>
-      <a href="shots-1920/08-phase2a-1920-storefront-cards.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
-        <img src="shots-1920/08-phase2a-1920-storefront-cards.webp" alt="08 · 阶段 2A 企业商城 (/zh/pricing)：自营服务卡片新增「选配参数 ›」入口与 7×24 托管 SOC 上架（1920×1080）" loading="lazy" class="w-full h-auto block" />
-      </a>
-    </article>
-    
-
-    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
-      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-        <div>
-          <h2 class="font-bold text-sm sm:text-base text-[#111827]">09 · 阶段 2A 右侧滑出参数选配抽屉：在商城内按资产数与站点数实时配置托管 SOC（1920×1080）</h2>
-          <p class="text-xs text-[#4B5563] mt-0.5">同样支持企业日常 IT 托管（14 市场×3 档）、网络/服务器按台维保、全球工程师工时包、M365 CIS 审计参数选配</p>
-        </div>
-        <a href="shots-1920/09-phase2a-1920-service-drawer.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
-          🔍 打开原图双指放大 (1920×1080)
-        </a>
-      </div>
-      <a href="shots-1920/09-phase2a-1920-service-drawer.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
-        <img src="shots-1920/09-phase2a-1920-service-drawer.webp" alt="09 · 阶段 2A 右侧滑出参数选配抽屉：在商城内按资产数与站点数实时配置托管 SOC（1920×1080）" loading="lazy" class="w-full h-auto block" />
-      </a>
-    </article>
-    
-
-    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
-      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-        <div>
-          <h2 class="font-bold text-sm sm:text-base text-[#111827]">10 · 阶段 2A 统一报价单与结算台 (/zh/pricing/checkout)：选配服务真实单价直通在线支付与正式报价（1920×1080）</h2>
-          <p class="text-xs text-[#4B5563] mt-0.5">所有选配参数拆解为权威注册 SKU（BCS-SOC-MDR + 资产行等），绝不退化为 $0 / 按单报价</p>
-        </div>
-        <a href="shots-1920/10-phase2a-1920-checkout.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
-          🔍 打开原图双指放大 (1920×1080)
-        </a>
-      </div>
-      <a href="shots-1920/10-phase2a-1920-checkout.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
-        <img src="shots-1920/10-phase2a-1920-checkout.webp" alt="10 · 阶段 2A 统一报价单与结算台 (/zh/pricing/checkout)：选配服务真实单价直通在线支付与正式报价（1920×1080）" loading="lazy" class="w-full h-auto block" />
+        <img src="shots-1920/07-soc-1920-tab5-pricing-cart.webp" alt="Tab 05：顶栏切换 HKD 全表实时联动 + 一键加入企业商城统一报价单（1920×1080）" loading="lazy" class="w-full h-auto block" />
       </a>
     </article>
     
