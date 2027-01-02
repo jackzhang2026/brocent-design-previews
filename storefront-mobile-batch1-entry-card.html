@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>博迅商城手机版升级预览：白天顶栏方案 A + 旧价格区替换入口卡设计</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <style>
+    body { font-family: "Inter", "PingFang SC", "Noto Sans SC", system-ui, sans-serif; }
+    .phone-frame {
+      width: 390px;
+      max-width: 100%;
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -15px rgba(15, 23, 42, 0.18);
+    }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased">
+  <!-- Sticky Workbench Topbar -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <a href="./index.html" class="inline-flex items-center justify-center w-7 h-7 bg-black text-white font-bold text-xs rounded">B</a>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold leading-tight">商城手机版第 1 批进度与「服务入口卡」方案预览</h1>
+          <p class="text-[11px] text-slate-500">390px 手机真实比例 · 支持切换浅色/深色与顶部币种联动测试</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="inline-flex items-center gap-1.5 text-xs font-medium bg-slate-100 px-2.5 py-1.5 rounded-lg border border-slate-200">
+          <span>顶部币种:</span>
+          <select id="demo-currency" class="bg-transparent font-mono font-bold text-slate-900 focus:outline-none">
+            <option value="CNY">CNY (¥)</option>
+            <option value="HKD" selected>HKD (HK$)</option>
+            <option value="SGD">SGD (S$)</option>
+            <option value="USD">USD (US$)</option>
+          </select>
+        </label>
+        <button id="demo-theme" type="button" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50">
+          切换夜间模式
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-12">
+    <!-- Progress Banner -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">当前进度汇报 · 未触发任何生产部署</span>
+        <span class="text-xs text-slate-500">分支：feat/storefront-mobile-ux-batch1 &amp; PR #76</span>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-3 text-xs">
+        <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-1">
+          <div class="font-bold text-emerald-900">1. 已完成（PR #76 待批部署）</div>
+          <p class="text-emerald-800 leading-relaxed">全站统一仅保留顶部导航栏一个币种切换器；手机点击分类自动平滑滚动到商品网格。</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200 space-y-1">
+          <div class="font-bold text-emerald-900">2. 已写入分支（手机顶栏方案 A）</div>
+          <p class="text-emerald-800 leading-relaxed">去掉手机白天模式「三块黑砖夹白条」；仅保留一个实心报价按钮，并消除顶栏下方约 40px 空白带。</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 space-y-1">
+          <div class="font-bold text-sky-900">3. 待你确认样式后立即合入</div>
+          <p class="text-sky-800 leading-relaxed">① 下方「入口卡」选样式一还是样式二；② M365 大陆世纪互联版与国际版的定价确认。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 1: Mobile Header Option A Before / After -->
+    <section class="space-y-4">
+      <div>
+        <h2 class="text-lg sm:text-xl font-bold">一、手机顶栏（白天模式）修改前后对比（方案 A 已写入分支）</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">右上角可点击「切换夜间模式」查看深浅两套状态下的顶栏自动反色效果。</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 items-start">
+        <!-- Before -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-rose-700">修改前（线上现状）：三块黑底把白条切成碎片 + 顶栏下 40px 空带</div>
+          <div class="phone-frame border border-slate-300 bg-[#eff2f6] overflow-hidden">
+            <div class="h-11 bg-white border-b border-slate-200 flex items-center justify-between">
+              <div class="h-11 bg-black text-white flex items-center gap-2">
+                <span class="w-11 h-11 flex items-center justify-center font-black text-xl">B</span>
+                <span class="pr-3 font-mono text-sm font-bold tracking-widest">BROCENT</span>
+              </div>
+              <span class="ml-auto mr-2 h-9 px-3 bg-black text-white text-sm font-medium inline-flex items-center">免费获取报价</span>
+              <span class="w-11 h-11 bg-black text-white inline-flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+              </span>
+            </div>
+            <div class="h-10 flex items-center justify-center text-[11px] text-rose-600 font-mono border-b border-dashed border-rose-300 bg-rose-50/50">↕ 约 40px 多余空白（pt-22）</div>
+            <div class="p-3">
+              <div class="rounded-2xl bg-[#0b1526] text-white p-4 space-y-2">
+                <div class="text-[10px] font-mono text-sky-300">全球企业 IT 直采</div>
+                <div class="text-base font-bold leading-snug">企业商城。一站采购企业 IT 硬件、正版云订阅与全球技术服务。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- After (Option A) -->
+        <div class="space-y-2">
+          <div class="text-xs font-bold text-emerald-700">修改后（方案 A）：白底干净连贯、唯一黑色行动按钮、首屏上移 40px</div>
+          <div id="preview-phone-header" class="phone-frame border border-slate-300 bg-[#eff2f6] dark:bg-[#090b10] overflow-hidden transition-colors">
+            <div class="h-11 bg-white dark:bg-zinc-900 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between transition-colors">
+              <div class="h-11 pl-3 flex items-center gap-2.5">
+                <span class="w-7 h-7 bg-black dark:bg-white text-white dark:text-black flex items-center justify-center font-black text-base">B</span>
+                <span class="pr-2 font-mono text-sm font-bold tracking-widest text-slate-900 dark:text-white">BROCENT</span>
+              </div>
+              <span class="ml-auto mr-1 h-9 px-3.5 rounded-lg bg-black dark:bg-white text-white dark:text-black text-sm font-medium inline-flex items-center">免费获取报价</span>
+              <span class="w-11 h-11 text-slate-900 dark:text-white inline-flex items-center justify-center">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+              </span>
+            </div>
+            <div class="p-3 pt-3">
+              <div class="rounded-2xl bg-[#0b1526] text-white p-4 space-y-2">
+                <div class="text-[10px] font-mono text-sky-300">全球企业 IT 直采</div>
+                <div class="text-base font-bold leading-snug">企业商城。一站采购企业 IT 硬件、正版云订阅与全球技术服务。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Part 2: Architecture Map of What Moves Out -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 space-y-5">
+      <div>
+        <h2 class="text-lg sm:text-xl font-bold">二、旧「购买 IT 支持的三种方式」等 13 屏内容如何处置？</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">现在 `/zh/pricing` 全长 21 屏，其中第 1–8 屏是商城，第 9–21 屏（共 13 屏）是旧版价格总览页。每一块的去向与 SEO 锚点保护如下：</p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-50 border-y border-slate-200 text-left">
+              <th class="py-2.5 px-3 font-semibold">原页面区块（第 9–21 屏）</th>
+              <th class="py-2.5 px-3 font-semibold">为什么显得怪</th>
+              <th class="py-2.5 px-3 font-semibold">新处理方式（零断链、零 SEO 损失）</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            <tr>
+              <td class="py-3 px-3 font-medium">1. 购买 IT 支持的三种方式<br/><span class="text-xs text-slate-500">（含独立「市场：香港」下拉 + 3 张大白卡 + 6 条规则）</span></td>
+              <td class="py-3 px-3 text-slate-600">商城刚选完人民币，滑到这里突然跳回港币 `HK$195 / HK$543`；且「IT支持/令牌」与商城里的「IT托管/现场工时」重复。</td>
+              <td class="py-3 px-3 text-slate-800"><strong>浓缩进下方「定制服务与各国费率入口卡」</strong>：删除独立市场下拉，起价自动跟随顶部导航币种；保留 `#by-market` 与 `#managed-it` 锚点，点卡片直达首页套餐测算器与 `/pricing/dispatch-rates` 142 国费率表。</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-3 font-medium">2. 独立与附加服务定价<br/><span class="text-xs text-slate-500">（5 张青绿边框卡：M365 审计、网络维护、云备份、安全、第三方软硬件）</span></td>
+              <td class="py-3 px-3 text-slate-600">换成青绿色调，价格又跳成 `US$450 / US$99`；其中「第三方软硬件」点进去又绕回你刚滑过的商城。</td>
+              <td class="py-3 px-3 text-slate-800"><strong>从商城页移除重复卡片</strong>（这 5 类已在商城商品区直接售卖）；仅在入口卡底部保留「M365 安全审计」「新办公室弱电建设」等专项顾问快捷芯片，保留 `#standalone-services` 锚点。</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-3 font-medium">3. 3 张深色计算器工具卡<br/><span class="text-xs text-slate-500">（亚太 IT 成本计算器、SLA 计算器、价格假设）</span></td>
+              <td class="py-3 px-3 text-slate-600">白底页面中间突然插入一整屏黑底卡片，视觉再次跳变。</td>
+              <td class="py-3 px-3 text-slate-800">合并为入口卡内的一行<strong>「亚太 IT 成本与 SLA 测算工具 →」</strong>入口链接，不再单独占 2 屏黑底。</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-3 font-medium">4. 8 条平铺长文本 FAQ<br/><span class="text-xs text-slate-500">（占 4 屏纯文字）</span></td>
+              <td class="py-3 px-3 text-slate-600">全部展开导致页面极长，像文档不像商城。</td>
+              <td class="py-3 px-3 text-slate-800">改为<strong>默认收起的手风琴折叠行</strong>（手机仅占半屏，点击展开，搜索引擎仍可完整抓取全部问答文本）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Part 3: Two Visual Options for the Entry Card -->
+    <section class="space-y-5">
+      <div>
+        <h2 class="text-lg sm:text-xl font-bold">三、「入口卡」怎么设计？两种手机版真实尺寸对比（切换顶部币种可看实时换算）</h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">放在商城商品网格与场景包正下方，与商城完全同一套圆角、字体与蓝色体系（`#0066cc`），无独立币种下拉。</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-8 items-start">
+        <!-- Entry Card Design 1 (Recommended) -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-600 text-white">入口卡样式 1（推荐）：三行清单式服务分流卡 + 折叠 FAQ</span>
+            <span class="text-xs text-slate-500">仅占约 1.1 屏（替代原 13 屏）</span>
+          </div>
+          <div id="preview-card-1" class="phone-frame border border-slate-300 bg-[#eff2f6] dark:bg-[#090b10] p-3.5 space-y-3.5 transition-colors">
+            <!-- Mock tail of product grid -->
+            <div class="rounded-xl bg-white/70 dark:bg-white/5 border border-dashed border-slate-300 dark:border-white/10 py-2.5 px-3 text-center text-[11px] text-slate-500 dark:text-slate-400">
+              ↑ 上方为商城商品网格（38 款商品，可直接加购结算）
+            </div>
+
+            <!-- The Replacement Entry Card -->
+            <div id="by-market" class="rounded-2xl bg-white dark:bg-[#131722] border border-slate-200/90 dark:border-white/10 p-4 shadow-sm space-y-3.5">
+              <div class="space-y-1">
+                <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#0066cc] dark:text-sky-400">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#0066cc] dark:bg-sky-400"></span>
+                  企业合同服务与全球费率表
+                </div>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white leading-snug">需要按人数签年度 IT 托管，或查询 142 国上门费率？</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">所有客户统一目录价，起价已按顶部所选币种换算（不含税）。</p>
+              </div>
+
+              <!-- 3 tappable rows (>= 56px each) -->
+              <div class="divide-y divide-slate-100 dark:divide-white/10 border-y border-slate-100 dark:border-white/10">
+                <a href="#demo" class="py-3 flex items-center justify-between gap-3 group">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#0066cc]">包月 IT 支持（三档 SLA）</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Essentials / Business / Premium · 不设最少人数</div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-sm font-bold tabular-nums text-slate-900 dark:text-white"><span data-price-plans>HK$195</span><span class="text-[11px] font-normal text-slate-500"> 起/人/月</span></div>
+                    <div class="text-[11px] font-semibold text-[#0066cc] dark:text-sky-400">查看方案 →</div>
+                  </div>
+                </a>
+
+                <a href="#demo" class="py-3 flex items-center justify-between gap-3 group">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#0066cc]">预付工时令牌 &amp; 142 国上门费率</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">20/30/50 小时池远程与现场通用，或申请月结后付</div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-sm font-bold tabular-nums text-slate-900 dark:text-white"><span data-price-tokens>HK$543</span><span class="text-[11px] font-normal text-slate-500"> /小时起</span></div>
+                    <div class="text-[11px] font-semibold text-[#0066cc] dark:text-sky-400">各国费率表 →</div>
+                  </div>
+                </a>
+
+                <a href="#demo" class="py-3 flex items-center justify-between gap-3 group">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-slate-900 dark:text-white group-hover:text-[#0066cc]">亚太 IT 成本与响应时间测算器</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">对比自建团队 vs 博迅托管总账及计费规则说明</div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="text-[11px] font-semibold text-[#0066cc] dark:text-sky-400">打开工具 →</div>
+                  </div>
+                </a>
+              </div>
+
+              <!-- Quick chips for specialist audits -->
+              <div class="space-y-1.5">
+                <div class="text-[11px] text-slate-400">专项技术服务定价详情：</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <a href="#demo" class="h-8 px-3 rounded-full bg-slate-100 dark:bg-white/10 text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center">M365 安全审计 →</a>
+                  <a href="#demo" class="h-8 px-3 rounded-full bg-slate-100 dark:bg-white/10 text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center">网络与服务器代维 →</a>
+                  <a href="#demo" class="h-8 px-3 rounded-full bg-slate-100 dark:bg-white/10 text-xs font-medium text-slate-700 dark:text-slate-200 inline-flex items-center">价格规则说明 →</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collapsed FAQ Accordion -->
+            <div class="rounded-2xl bg-white dark:bg-[#131722] border border-slate-200/90 dark:border-white/10 px-4 py-3 space-y-1">
+              <div class="text-xs font-bold text-slate-400 uppercase tracking-wider pb-1">采购与计费常见问题</div>
+              <details class="border-t border-slate-100 dark:border-white/10 py-2.5 group">
+                <summary class="flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-100 cursor-pointer">
+                  <span>商城直接下单与签年度托管合同有什么区别？</span>
+                  <span class="text-slate-400 group-open:rotate-45 transition-transform text-base leading-none">+</span>
+                </summary>
+                <p class="pt-2 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">硬件、云软件订阅与标准工时包可在商城直接锁价下单；跨国多办公室 SLA 包月或月结账期可通过上方入口查看分级方案。</p>
+              </details>
+              <details class="border-t border-slate-100 dark:border-white/10 py-2.5 group">
+                <summary class="flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-100 cursor-pointer">
+                  <span>是否支持本地币种含税专票与跨境免税结算？</span>
+                  <span class="text-slate-400 group-open:rotate-45 transition-transform text-base leading-none">+</span>
+                </summary>
+                <p class="pt-2 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">结算页会根据交付国家自动匹配博迅在当地或区域中心的直属签约主体与税率规则。</p>
+              </details>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed"><strong>优点：</strong>既彻底消除了旧版拼接感和第二个市场下拉，又把「包月起价 / 工时起价 / 142 国费率表 / 成本计算器」保留在一张干净的白卡里，老客户找费率表一步直达。</p>
+        </div>
+
+        <!-- Entry Card Design 2 -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-800 text-white">入口卡样式 2（极简版）：单张横幅入口卡（不展示第二套起价）</span>
+            <span class="text-xs text-slate-500">仅占约 0.6 屏（最纯粹电商感）</span>
+          </div>
+          <div id="preview-card-2" class="phone-frame border border-slate-300 bg-[#eff2f6] dark:bg-[#090b10] p-3.5 space-y-3.5 transition-colors">
+            <div class="rounded-xl bg-white/70 dark:bg-white/5 border border-dashed border-slate-300 dark:border-white/10 py-2.5 px-3 text-center text-[11px] text-slate-500 dark:text-slate-400">
+              ↑ 上方为商城商品网格（包月托管与工时包均已在商品卡中明码标价）
+            </div>
+
+            <div class="rounded-2xl bg-white dark:bg-[#131722] border border-slate-200/90 dark:border-white/10 p-4 shadow-sm space-y-3">
+              <div class="space-y-1">
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">企业定制方案与 142 国服务费率手册</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">如需按国家查询驻场与上门工时矩阵、对比包月 SLA 细项，或预约架构顾问出具多地合并报价单：</p>
+              </div>
+              <div class="grid grid-cols-1 gap-2">
+                <a href="#demo" class="h-11 px-4 rounded-xl bg-[#0066cc] text-white text-xs font-semibold flex items-center justify-between">
+                  <span>查看包月 IT 支持三档方案对比</span>
+                  <span>→</span>
+                </a>
+                <a href="#demo" class="h-11 px-4 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-semibold flex items-center justify-between">
+                  <span>查询 142 国现场上门与令牌费率表</span>
+                  <span>→</span>
+                </a>
+                <a href="#demo" class="h-11 px-4 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white text-xs font-semibold flex items-center justify-between">
+                  <span>亚太 IT 成本计算器与计费规则</span>
+                  <span>→</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Collapsed FAQ Accordion -->
+            <div class="rounded-2xl bg-white dark:bg-[#131722] border border-slate-200/90 dark:border-white/10 px-4 py-3 space-y-1">
+              <div class="text-xs font-bold text-slate-400 uppercase tracking-wider pb-1">采购与计费常见问题（折叠）</div>
+              <div class="border-t border-slate-100 dark:border-white/10 py-2.5 flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-100">
+                <span>商城直接下单与签年度托管合同有什么区别？</span><span class="text-slate-400">+</span>
+              </div>
+              <div class="border-t border-slate-100 dark:border-white/10 py-2.5 flex items-center justify-between text-xs font-semibold text-slate-800 dark:text-slate-100">
+                <span>是否支持本地币种含税专票与跨境免税结算？</span><span class="text-slate-400">+</span>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed"><strong>优点：</strong>因为商城第 1–3 张商品卡本身就已经是「包月管理服务」和「全球工时包」，底部入口卡不再重复印一遍价格数字，彻底杜绝同一页两处价格微差。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const FX = {
+      HKD: { plans: "HK$195", tokens: "HK$543" },
+      CNY: { plans: "¥181", tokens: "¥502" },
+      SGD: { plans: "S$34", tokens: "S$94" },
+      USD: { plans: "US$25", tokens: "US$70" },
+    };
+    const sel = document.getElementById("demo-currency");
+    sel.addEventListener("change", () => {
+      const row = FX[sel.value] || FX.HKD;
+      document.querySelectorAll("[data-price-plans]").forEach((el) => (el.textContent = row.plans));
+      document.querySelectorAll("[data-price-tokens]").forEach((el) => (el.textContent = row.tokens));
+    });
+    const themeBtn = document.getElementById("demo-theme");
+    let dark = false;
+    themeBtn.addEventListener("click", () => {
+      dark = !dark;
+      ["preview-phone-header", "preview-card-1", "preview-card-2"].forEach((id) => {
+        document.getElementById(id).classList.toggle("dark", dark);
+      });
+      themeBtn.textContent = dark ? "切回白天模式" : "切换夜间模式";
+    });
+  </script>
+</body>
+</html>
