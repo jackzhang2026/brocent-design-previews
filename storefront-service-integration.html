@@ -2,8 +2,19 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta id="vp-meta" name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>博迅企业商城 × 多参数服务选配融合预览 | BROCENT</title>
+  <script>
+    (function () {
+      try {
+        var p = new URLSearchParams(window.location.search);
+        if (p.get("desktop") === "1") {
+          var m = document.getElementById("vp-meta");
+          if (m) m.setAttribute("content", "width=1440");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -144,7 +155,11 @@
       </div>
 
       <!-- Unified Global Market/Currency + Language + Theme + Cart Button -->
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button type="button" id="vp-toggle-btn" onclick="(function(){var m=document.getElementById('vp-meta'),b=document.getElementById('vp-toggle-btn');if(!m||!b)return;var isD=m.getAttribute('content')==='width=1440';m.setAttribute('content',isD?'width=device-width, initial-scale=1.0':'width=1440');b.textContent=isD?'🖥️ 电脑大屏':'📱 手机视图';})()" class="btn-outline h-9 px-2.5 text-xs font-bold whitespace-nowrap">🖥️ 电脑大屏</button>
+        <script>
+          (function(){var m=document.getElementById('vp-meta'),b=document.getElementById('vp-toggle-btn');if(m&&b&&m.getAttribute('content')==='width=1440')b.textContent='📱 手机视图';})();
+        </script>
         <select id="global-market" onchange="setMarket(this.value)" aria-label="Billing Region & Currency" class="field-input font-mono-num text-xs font-semibold h-9 pr-6">
           <option value="HK">HK · HKD</option>
           <option value="SG">SG · SGD</option>
@@ -162,7 +177,7 @@
 
         <button type="button" onclick="toggleDark()" class="btn-outline h-9 w-9 inline-flex items-center justify-center text-xs" title="Light / Dark">◐</button>
 
-        <button type="button" onclick="switchView('checkout')" class="btn-teal h-9 px-3.5 text-xs inline-flex items-center gap-2">
+        <button type="button" onclick="switchView('checkout')" class="btn-teal h-9 px-3 text-xs inline-flex items-center gap-1.5 whitespace-nowrap">
           <span data-t="cartBtn">统一报价单</span>
           <span id="nav-cart-count" class="font-mono-num px-1.5 py-0.5 text-[11px] bg-white/20">0</span>
         </button>

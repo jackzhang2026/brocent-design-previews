@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>电脑大屏 (1920×1080) 实机渲染高清截图画廊 · 手机可直接双指放大查验 | BROCENT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: #FAF8F4;
+      color: #111827;
+      font-family: "Inter", "PingFang SC", "PingFang HK", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#CFC7B8]">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="w-7 h-7 bg-[#111827] text-white font-bold text-xs inline-flex items-center justify-center">B</span>
+        <div>
+          <div class="font-bold text-sm leading-tight">1920×1080 电脑大屏实机渲染验收图集</div>
+          <div class="text-[11px] text-[#6B7280]">手机直接双指放大（或点「打开原图」）即可查验桌面大屏排版与正文字体精度</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="soc-siem-v6-editorial.html?desktop=1" class="px-3 py-1.5 bg-[#0D5C63] text-white text-xs font-bold">
+          🖥️ 在手机上直接交互体验 1440px 电脑版 SOC →
+        </a>
+        <a href="storefront-service-integration.html?desktop=1" class="px-3 py-1.5 border border-[#0D5C63] text-[#0D5C63] bg-white text-xs font-bold">
+          🛒 1440px 商城 2A 选配预览 →
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pt-6 space-y-6">
+    <section class="p-4 sm:p-5 bg-white border border-[#CFC7B8] space-y-2 text-xs sm:text-sm leading-relaxed">
+      <div class="font-bold text-[#0D5C63]">✅ 大屏正文字体异常根因与本次全站修复确认（已通过本地生产构建实测）：</div>
+      <ul class="list-disc pl-5 space-y-1 text-[#374151]">
+        <li><strong>修复 1（全站 <code>global.css</code> 优先级覆盖缺陷）</strong>：此前线上 <code>@supports (font-variation-settings: normal) { :root { font-family: InterVariable, system-ui... } }</code> 写在 <code>:lang(zh)</code> 之后，在英文/新加坡桌面系统上覆盖了中文字体栈，导致同一段中文正文混杂日文字形与中文字形（字号高低不一）。现已调整顺序并将 <code>PingFang SC / Hiragino Sans GB / Noto Sans SC / Microsoft YaHei</code> 置于 <code>system-ui</code> 之前。</li>
+        <li><strong>修复 2（等宽字体 <code>font-mono</code> 中文回退新宋体缺陷）</strong>：此前眉标、表格表头与控制台容器使用纯西文 <code>monospace</code>，导致里面的中文字在电脑大屏上全部回退成粗糙的 <code>NSimSun（新宋体）</code>。现已在全站 <code>--font-mono</code> 与 <code>--soc-mono</code> 中加入中文无衬线黑体回退。</li>
+        <li><strong>修复 3（<code>850 / 900</code> 超粗字重桌面端伪粗体糊字）</strong>：官网仅自托管西文 <code>InterVariable</code>，大屏浏览器对 <code>850–900</code> 字重的苹方/雅黑会强行合成伪粗体导致笔画粘连。现已统一校准为原生最锐利的 <code>700</code> 字重与 <code>1.75</code> 正文行高。</li>
+      </ul>
+    </section>
+
+    <div class="space-y-8">
+      
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <div>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">01 · 托管 SOC 电脑大屏首屏（1920×1080 浅色账本模式）</h2>
+          <p class="text-xs text-[#4B5563] mt-0.5">顶栏 64px 完整留白不遮挡 · 底部手机悬浮条彻底隐藏 · 正文与标题统一现代黑体（700 字重无伪粗体发虚）· 四格量化指标带</p>
+        </div>
+        <a href="shots-1920/01-soc-1920-hero-light.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/01-soc-1920-hero-light.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/01-soc-1920-hero-light.webp" alt="01 · 托管 SOC 电脑大屏首屏（1920×1080 浅色账本模式）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <div>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">02 · 周日凌晨 02:14 真实拦截泳道 & 30 分钟五步标准化上线（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563] mt-0.5">四列实战时间轴 + 五列上线里程碑宽屏铺满 1380px 版心，层次分明</p>
+        </div>
+        <a href="shots-1920/02-soc-1920-swimlane-rollout.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/02-soc-1920-swimlane-rollout.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/02-soc-1920-swimlane-rollout.webp" alt="02 · 周日凌晨 02:14 真实拦截泳道 & 30 分钟五步标准化上线（1920×1080）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <div>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">03 · 托管 SOC 电脑大屏首屏（1920×1080 深色作战室模式）</h2>
+          <p class="text-xs text-[#4B5563] mt-0.5">深色模式下对比度、青色高亮指标与实景值守画面完全适配</p>
+        </div>
+        <a href="shots-1920/03-soc-1920-hero-dark.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/03-soc-1920-hero-dark.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/03-soc-1920-hero-dark.webp" alt="03 · 托管 SOC 电脑大屏首屏（1920×1080 深色作战室模式）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <div>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">04 · Tab 02 账号与办公保护：Entra ID 异地令牌重放矢量图 + 隐藏转发规则取证台（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563] mt-0.5">深色取证控制台内的中文说明已修复为清晰无衬线黑体（彻底消除 Windows/桌面端回退新宋体问题）</p>
+        </div>
+        <a href="shots-1920/04-soc-1920-tab2-identity.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/04-soc-1920-tab2-identity.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/04-soc-1920-tab2-identity.webp" alt="04 · Tab 02 账号与办公保护：Entra ID 异地令牌重放矢量图 + 隐藏转发规则取证台（1920×1080）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <div>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">05 · Tab 03 系统与零信任 SIEM：五级 99.98% 降噪漏斗 + MITRE 四段攻击链关联图（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563] mt-0.5">48,200 原始日志收敛至 1–2 单真人核实告警 · 下接三种建站路线横向对比账本表</p>
+        </div>
+        <a href="shots-1920/05-soc-1920-tab3-siem-funnel.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/05-soc-1920-tab3-siem-funnel.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/05-soc-1920-tab3-siem-funnel.webp" alt="05 · Tab 03 系统与零信任 SIEM：五级 99.98% 降噪漏斗 + MITRE 四段攻击链关联图（1920×1080）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <div>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">06 · Tab 04 设备与零入站探针：vBerry 纯出站 TLS 1.3 架构图 + 八大类兼容生态表（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563] mt-0.5">防火墙零入站开孔 + 5 分钟动态封禁回推 + 兼容主流防火墙 / EDR / M365 明细</p>
+        </div>
+        <a href="shots-1920/06-soc-1920-tab4-vberry.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/06-soc-1920-tab4-vberry.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/06-soc-1920-tab4-vberry.webp" alt="06 · Tab 04 设备与零入站探针：vBerry 纯出站 TLS 1.3 架构图 + 八大类兼容生态表（1920×1080）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <div>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">07 · Tab 05 合规月报与费用试算器：顶栏切换 HKD 全表实时联动 + 一键加入统一报价单（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563] mt-0.5">顶栏货币切为 HKD 后，章节徽章、三档试算器与下方明细表全部同步换算为 HK$，并一键写入商城共享购物车</p>
+        </div>
+        <a href="shots-1920/07-soc-1920-tab5-pricing-cart.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/07-soc-1920-tab5-pricing-cart.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/07-soc-1920-tab5-pricing-cart.webp" alt="07 · Tab 05 合规月报与费用试算器：顶栏切换 HKD 全表实时联动 + 一键加入统一报价单（1920×1080）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <div>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">08 · 阶段 2A 企业商城 (/zh/pricing)：自营服务卡片新增「选配参数 ›」入口与 7×24 托管 SOC 上架（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563] mt-0.5">彻底取消独立 /configurator 页面；5 类博迅核心服务直接在商城原位点击「选配参数 ›」</p>
+        </div>
+        <a href="shots-1920/08-phase2a-1920-storefront-cards.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/08-phase2a-1920-storefront-cards.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/08-phase2a-1920-storefront-cards.webp" alt="08 · 阶段 2A 企业商城 (/zh/pricing)：自营服务卡片新增「选配参数 ›」入口与 7×24 托管 SOC 上架（1920×1080）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <div>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">09 · 阶段 2A 右侧滑出参数选配抽屉：在商城内按资产数与站点数实时配置托管 SOC（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563] mt-0.5">同样支持企业日常 IT 托管（14 市场×3 档）、网络/服务器按台维保、全球工程师工时包、M365 CIS 审计参数选配</p>
+        </div>
+        <a href="shots-1920/09-phase2a-1920-service-drawer.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/09-phase2a-1920-service-drawer.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/09-phase2a-1920-service-drawer.webp" alt="09 · 阶段 2A 右侧滑出参数选配抽屉：在商城内按资产数与站点数实时配置托管 SOC（1920×1080）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+
+    <article class="border border-[#CFC7B8] bg-white shadow-sm overflow-hidden">
+      <div class="px-4 py-3 bg-[#F2EFE9] border-b border-[#E4DFD4] flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+        <div>
+          <h2 class="font-bold text-sm sm:text-base text-[#111827]">10 · 阶段 2A 统一报价单与结算台 (/zh/pricing/checkout)：选配服务真实单价直通在线支付与正式报价（1920×1080）</h2>
+          <p class="text-xs text-[#4B5563] mt-0.5">所有选配参数拆解为权威注册 SKU（BCS-SOC-MDR + 资产行等），绝不退化为 $0 / 按单报价</p>
+        </div>
+        <a href="shots-1920/10-phase2a-1920-checkout.webp" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 bg-[#0D5C63] text-white text-xs font-bold">
+          🔍 打开原图双指放大 (1920×1080)
+        </a>
+      </div>
+      <a href="shots-1920/10-phase2a-1920-checkout.webp" target="_blank" rel="noopener" class="block bg-[#0B1018]">
+        <img src="shots-1920/10-phase2a-1920-checkout.webp" alt="10 · 阶段 2A 统一报价单与结算台 (/zh/pricing/checkout)：选配服务真实单价直通在线支付与正式报价（1920×1080）" loading="lazy" class="w-full h-auto block" />
+      </a>
+    </article>
+    
+    </div>
+  </main>
+</body>
+</html>
