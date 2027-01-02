@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CrowdStrike Falcon 2027 最新价格、五档横向对比与中国大陆/亚太合规选型 | 博迅 Brocent 预览版</title>
+  <meta name="description" content="核实 CrowdStrike 公开目录价（Go $59.99、Pro $99.99、Enterprise $184.99/台/年，含 Complete MDR 英国政府公开基准）、20 项模块横向对比、亚太 Deal-Reg 报备机制与中国大陆外资合规指南。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            paper: "#faf8f4",
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"PingFang SC"', '"PingFang HK"', '"Hiragino Sans"', '"Noto Sans SC"', '"Microsoft YaHei"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', '"SF Mono"', 'ui-monospace', 'Menlo', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-feature-settings: "tnum" 1, "zero" 1; }
+    details > summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body class="bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased transition-colors">
+
+  <!-- Top Preview Control Bar (4 Locales + 7 Currencies + Light/Dark + Live brocent.com Route Indicator) -->
+  <header class="sticky top-0 z-50 border-b border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-zinc-950/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="./index.html" class="inline-flex items-center justify-center w-8 h-8 bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 font-mono font-bold text-sm" title="返回博迅设计预览中心">B</a>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-bold text-sm tracking-tight">BROCENT · /pricing/crowdstrike</span>
+            <span class="font-mono text-[10px] font-semibold px-2 py-0.5 bg-rose-600 text-white">98+ SWISS-EDITORIAL UPGRADE</span>
+          </div>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400 font-mono" id="route-indicator">https://www.brocent.com/zh/pricing/crowdstrike</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- 4-Locale Switcher -->
+        <div class="inline-flex border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 p-0.5 text-xs font-semibold" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn px-2.5 py-1 bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 cursor-pointer" data-locale="zh">简体</button>
+          <button type="button" class="lang-btn px-2.5 py-1 text-zinc-600 dark:text-zinc-300 cursor-pointer" data-locale="zh-tw">繁體(HK)</button>
+          <button type="button" class="lang-btn px-2.5 py-1 text-zinc-600 dark:text-zinc-300 cursor-pointer" data-locale="en">EN</button>
+          <button type="button" class="lang-btn px-2.5 py-1 text-zinc-600 dark:text-zinc-300 cursor-pointer" data-locale="ja">日本語</button>
+        </div>
+
+        <!-- 7-Currency Switcher (matches brocent.com CurrencySwitcher) -->
+        <select id="currency-select" aria-label="Display currency" class="font-mono text-xs font-bold px-2.5 py-1.5 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white cursor-pointer">
+          <option value="USD" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">USD $</option>
+          <option value="CNY" selected class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">CNY CN¥</option>
+          <option value="HKD" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">HKD HK$</option>
+          <option value="SGD" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">SGD S$</option>
+          <option value="EUR" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">EUR €</option>
+          <option value="JPY" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">JPY ¥</option>
+          <option value="TWD" class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">TWD NT$</option>
+        </select>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" type="button" class="px-2.5 py-1.5 text-xs font-mono border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-zinc-900 dark:hover:border-white cursor-pointer">
+          ◐ Dark / Light
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic App Container (1:1 parity with CrowdStrikePricingPage.astro) -->
+  <div id="app"></div>
+
+  <script id="cs-payload" type="application/json">{"updated":"2027-01-02","products":[{"id":"falcon-go","group":"platform","name":"Falcon Go","tierBadge":{"en":"L1 · NGAV Essentials","zh":"L1 · 新一代杀毒基础版","zh-tw":"L1 · 新一代防毒基礎版","ja":"L1 · 次世代AVエッセンシャル"},"price":{"usd":59.99,"cents":true},"monthlyUsd":7.99,"annualEquivMonthlyUsd":5,"annualSavingsPct":37,"maxDevices":100,"unitKey":"perDeviceYear","devices":{"en":"Hard cap: 1–100 devices · SMB","zh":"硬性上限：1–100 台设备 · 中小企业","zh-tw":"硬性上限：1–100 台裝置 · 中小企業","ja":"上限 1〜100 台 · 中小企業向け"},"meta":{"en":"Annual list $59.99/yr ($5.00/mo eq.) · Monthly $7.99/mo","zh":"年付目录价 $59.99/年（折合 $5.00/月）· 月付 $7.99/月","zh-tw":"年繳定價 $59.99/年（折合 $5.00/月）· 月繳 $7.99/月","ja":"年払い定価 $59.99/年（月換算 $5.00）· 月払い $7.99/月"},"desc":{"en":"AI-powered next-gen antivirus (Falcon Prevent), removable media control (USB/SD/Thunderbolt), mobile protection (iOS/Android) and Express Support. Strict 100-device cap.","zh":"AI 驱动的新一代杀毒（Falcon Prevent）、外设介质管控（USB/SD/雷电接口）、移动端防护（iOS/Android）及 Express 快速支持。严格限制最多 100 台设备。","zh-tw":"AI 驅動的新一代防毒（Falcon Prevent）、外接媒體管控（USB/SD/Thunderbolt）、流動裝置防護（iOS/Android）及 Express 快速支援。嚴格限制最多 100 台裝置。","ja":"AI 次世代アンチウイルス（Falcon Prevent）、外部メディア制御（USB/SD/Thunderbolt）、モバイル保護（iOS/Android）、Express Support を同梱。最大 100 台まで。"},"includedHighlights":{"en":["Falcon Prevent NGAV (AI + behavioral IOA block)","Falcon Device Control (USB / SD / Thunderbolt policy)","Falcon for Mobile (Android & iOS threat defense)","Bundled Express Support & 30-day annual refund window"],"zh":["Falcon Prevent 新一代杀毒（AI + 行为攻击指标 IOA 阻断）","Falcon Device Control 外设管控（USB / SD / 雷电策略）","Falcon for Mobile 移动威胁防护（Android 与 iOS）","含 Express 快速支持及年付 30 天全额退款保障"],"zh-tw":["Falcon Prevent 新一代防毒（AI + 行為攻擊指標 IOA 阻斷）","Falcon Device Control 外接裝置管控（USB / SD / Thunderbolt）","Falcon for Mobile 行動威脅防護（Android 與 iOS）","含 Express 快速支援及年繳 30 天全額退款保障"],"ja":["Falcon Prevent 次世代AV（AI + 振る舞い IOA ブロック）","Falcon Device Control（USB / SD / Thunderbolt 制御）","Falcon for Mobile（Android・iOS モバイル防御）","Express Support 同梱・年払い30日間返金保証"]},"boundaryNote":{"en":"No host firewall, no EDR telemetry, and cannot scale past 100 endpoints.","zh":"不含主机防火墙与 EDR 遥测，且无法扩容至 100 台以上。","zh-tw":"不含主機防火牆與 EDR 遙測，且無法擴充超過 100 台裝置。","ja":"ホストFW・EDRテレメトリ非搭載。101台以上への拡張不可。"}},{"id":"falcon-pro","group":"platform","name":"Falcon Pro","tierBadge":{"en":"L2 · Firewall + Threat Intel","zh":"L2 · 防火墙与威胁情报版","zh-tw":"L2 · 防火牆與威脅情資版","ja":"L2 · FW管理＋脅威インテリジェンス"},"price":{"usd":99.99,"cents":true},"monthlyUsd":14.99,"annualEquivMonthlyUsd":8.33,"annualSavingsPct":44,"unitKey":"perDeviceYear","devices":{"en":"No device cap · Growing SMB & mid-market","zh":"无设备上限 · 成长型及中型企业","zh-tw":"無裝置上限 · 成長型及中型企業","ja":"台数上限なし · 成長企業〜中堅企業"},"meta":{"en":"Annual list $99.99/yr ($8.33/mo eq.) · Monthly $14.99/mo","zh":"年付目录价 $99.99/年（折合 $8.33/月）· 月付 $14.99/月","zh-tw":"年繳定價 $99.99/年（折合 $8.33/月）· 月繳 $14.99/月","ja":"年払い定価 $99.99/年（月換算 $8.33）· 月払い $14.99/月"},"desc":{"en":"Removes the 100-device ceiling and adds centralized Windows/macOS host firewall management, process-tree alert context (90-day detection view) and integrated threat intelligence.","zh":"解除 100 台设备上限，新增 Windows/macOS 集中式主机防火墙策略管理、进程树告警上下文（90 天检测视图）及内建威胁情报。","zh-tw":"解除 100 台裝置上限，新增 Windows/macOS 集中式主機防火牆策略管理、行程樹告警脈絡（90 天偵測檢視）及整合威脅情資。","ja":"100台上限を撤廃し、Windows/macOS ホストファイアウォール一元管理、プロセスツリー可視化（90日間検知履歴）、統合脅威インテリジェンスを追加。"},"includedHighlights":{"en":["Everything in Falcon Go — with unlimited fleet scaling","Falcon Firewall Management (central Windows & macOS rules)","Process-tree attack visuals & 90-day detection history","Integrated CrowdStrike adversary threat intelligence context"],"zh":["包含 Falcon Go 全部能力——解除终端数量上限","Falcon Firewall Management（Windows/macOS 主机防火墙统管）","攻击进程树可视化与 90 天告警检测上下文留存","内建 CrowdStrike 攻击者威胁情报关联上下文"],"zh-tw":["包含 Falcon Go 全部能力——解除終端數量上限","Falcon Firewall Management（Windows/macOS 主機防火牆統管）","攻擊行程樹視覺化與 90 天告警偵測脈絡留存","內建 CrowdStrike 攻擊者威脅情資關聯脈絡"],"ja":["Falcon Go の全機能（台数上限なしに拡張）","Falcon Firewall Management（Win/macOS ホストFW集中管理）","攻撃プロセスツリー可視化・90日間の検知詳細保持","CrowdStrike 脅威インテリジェンス文脈の自動付与"]},"boundaryNote":{"en":"Still EPP-only: lacks Falcon Insight EDR/XDR continuous hunting & cyber-insurance EDR compliance.","zh":"仍属 EPP 防护层：不含 Falcon Insight 全量 EDR/XDR 遥测，通常不满足网络安全险的 EDR 强制要求。","zh-tw":"仍屬 EPP 防護層：不含 Falcon Insight 全量 EDR/XDR 遙測，通常不滿足網絡保安保險的 EDR 強制要求。","ja":"EPP層のみ：Falcon Insight EDR/XDR 非搭載のため、サイバー保険のEDR要件には非対応。"}},{"id":"falcon-enterprise","group":"platform","name":"Falcon Enterprise","tierBadge":{"en":"L3 · Full EDR / XDR + 24/7 Hunting","zh":"L3 · 全量 EDR / XDR + 7×24 狩猎","zh-tw":"L3 · 全量 EDR / XDR + 7×24 獵捕","ja":"L3 · フル EDR / XDR ＋ 24/7 ハンティング"},"price":{"usd":184.99,"cents":true},"monthlyUsd":19.99,"annualEquivMonthlyUsd":15.42,"annualSavingsPct":23,"unitKey":"perDeviceYear","highlight":true,"devices":{"en":"Mid-to-large enterprise · Cyber-insurance baseline","zh":"中大型企业首选 · 网络安全险与合规基线","zh-tw":"中大型企業首選 · 網絡保安保險與合規基線","ja":"中堅〜大企業標準 · サイバー保険・監査基準"},"meta":{"en":"Annual list $184.99/yr ($15.42/mo eq.) · Monthly $19.99/mo · Volume bands 250+","zh":"年付目录价 $184.99/年（折合 $15.42/月）· 月付 $19.99/月 · 250 台起享阶梯折扣","zh-tw":"年繳定價 $184.99/年（折合 $15.42/月）· 月繳 $19.99/月 · 250 台起享階梯折扣","ja":"年払い定価 $184.99/年（月換算 $15.42）· 月払い $19.99/月 · 250台〜数量割引"},"desc":{"en":"The true EDR/XDR tier: adds Falcon Insight XDR continuous flight-recorder telemetry, Real-Time Response remote containment shell, Falcon Fusion SOAR, Charlotte AI credits, and 24/7 Falcon Adversary OverWatch human threat hunting.","zh":"真正的 EDR/XDR 核心版本：新增 Falcon Insight XDR 全量黑匣子遥测、Real-Time Response 远程隔离命令行、Falcon Fusion SOAR 编排、Charlotte AI 额度，以及 7×24 Falcon OverWatch 专家威胁狩猎。","zh-tw":"真正的 EDR/XDR 核心版本：新增 Falcon Insight XDR 全量黑盒子遙測、Real-Time Response 遙距隔離命令列、Falcon Fusion SOAR 編排、Charlotte AI 額度，以及 7×24 Falcon OverWatch 專家威脅獵捕。","ja":"本格 EDR/XDR ティア：Falcon Insight XDR 連続テレメトリ、Real-Time Response 遠隔隔離シェル、Falcon Fusion SOAR、Charlotte AI クレジット、24/7 Falcon OverWatch 有人脅威ハンティングを搭載。"},"includedHighlights":{"en":["Falcon Insight XDR (continuous EDR telemetry + network isolation)","Real-Time Response (RTR) remote forensic shell & Falcon Fusion SOAR","Falcon Adversary OverWatch (24/7 human-led proactive threat hunting)","Charlotte AI Analyst role (50 monthly credits) + Express Support"],"zh":["Falcon Insight XDR（持续终端黑匣子遥测 + 一键断网隔离）","Real-Time Response 远程取证处置终端 & Falcon Fusion SOAR 自动化","Falcon Adversary OverWatch（7×24 人类专家主动威胁狩猎）","Charlotte AI 智能分析师权限（每月 50 点免费额度）+ Express 支持"],"zh-tw":["Falcon Insight XDR（持續終端黑盒子遙測 + 一鍵斷網隔離）","Real-Time Response 遙距鑑識處置終端 & Falcon Fusion SOAR 自動化","Falcon Adversary OverWatch（7×24 人類專家主動威脅獵捕）","Charlotte AI 智能分析師權限（每月 50 點免費額度）+ Express 支援"],"ja":["Falcon Insight XDR（連続EDRテレメトリ＋ネットワーク即時隔離）","Real-Time Response 遠隔調査シェル ＆ Falcon Fusion SOAR 自動化","Falcon Adversary OverWatch（24時間365日の有人プロアクティブ脅威ハンティング）","Charlotte AI アナリスト権限（月50クレジット付与）＋ Express Support"]},"boundaryNote":{"en":"OverWatch hunts and escalates, but your team (or Brocent SOC) still owns 24/7 alert triage & remediation.","zh":"OverWatch 负责狩猎预警，但凌晨告警研判与终端恢复仍需贵司团队（或博迅托管团队）执行。","zh-tw":"OverWatch 負責獵捕預警，但凌晨告警研判與終端復原仍需貴司團隊（或博迅託管團隊）執行。","ja":"OverWatch はハンティング通知まで。深夜アラート対応と復旧作業は自社（または Brocent）が担います。"}},{"id":"falcon-elite","group":"platform","name":"Falcon Elite / Falcon Flex","tierBadge":{"en":"L4 · Identity + Hygiene Bundle","zh":"L4 · 身份防护与资产卫生包","zh-tw":"L4 · 身分防護與資產衛生包","ja":"L4 · ID保護＋ITハイジーン統合"},"price":"Custom","unitKey":"custom","devices":{"en":"250–5,000+ devices · Channel / Falcon Flex quote","zh":"250–5,000+ 台设备 · 渠道定制 / Falcon Flex 协议","zh-tw":"250–5,000+ 台裝置 · 通路客製 / Falcon Flex 合約","ja":"250〜5,000台超 · チャネル見積 / Falcon Flex 契約"},"meta":{"en":"Off public web checkout · Channel benchmark ~$220–$260/yr","zh":"官网已转为线下报价 · 渠道参考区间约 $220–$260/台/年","zh-tw":"官網已轉為線下報價 · 通路參考區間約 $220–$260/台/年","ja":"Web直販終了・営業見積制 · チャネル目安 ~$220–$260/台/年"},"desc":{"en":"Removed from self-service checkout in favor of tailored channel bundles and Falcon Flex modular pools. Combines Falcon Enterprise with Falcon Discover (IT hygiene & rogue asset visibility) and Next-Gen Identity Security (AD / Entra ID lateral-movement block).","zh":"官网自助页已下架该固定卡，现通过授权渠道定制包或 Falcon Flex 年度模块池交付。在 Enterprise 基础上整合 Falcon Discover（IT 资产卫生与影子设备发现）与 Next-Gen Identity Security（AD / Entra ID 身份横向移动阻断）。","zh-tw":"官網自助頁已下架該固定卡，現透過授權通路客製包或 Falcon Flex 年度模組池交付。在 Enterprise 基礎上整合 Falcon Discover（IT 資產衛生與影子裝置發現）與 Next-Gen Identity Security（AD / Entra ID 身分橫向移動阻斷）。","ja":"Webセルフ購入からは除外され、現在は認定パートナー見積または Falcon Flex 年間モジュール枠で提供。Enterprise に Falcon Discover（IT資産衛生・未管理端末検知）と Next-Gen Identity Security（AD / Entra ID 横展開防御）を統合。"},"includedHighlights":{"en":["All Falcon Enterprise EDR / XDR & OverWatch capabilities","Falcon Discover IT Hygiene (unmanaged assets, app & account audit)","Falcon Next-Gen Identity Security (AD & Entra ID ITDR protection)","Falcon Flex option: swap cloud, SIEM & exposure modules annually"],"zh":["包含 Falcon Enterprise 全部 EDR / XDR 与 OverWatch 狩猎能力","Falcon Discover 资产卫生（未纳管终端、软件台账与账号审计）","Falcon Next-Gen Identity Security（AD 与 Entra ID 实时身份威胁阻断）","可选 Falcon Flex 弹性池：按年按需切换云安全、SIEM 与暴露面模块"],"zh-tw":["包含 Falcon Enterprise 全部 EDR / XDR 與 OverWatch 獵捕能力","Falcon Discover 資產衛生（未納管終端、軟件清冊與帳號審計）","Falcon Next-Gen Identity Security（AD 與 Entra ID 即時身分威脅阻斷）","可選 Falcon Flex 彈性池：按年依需切換雲安全、SIEM 與曝險模組"],"ja":["Falcon Enterprise の全 EDR / XDR・OverWatch 機能を包含","Falcon Discover（未管理資産・ソフト棚卸・アカウント衛生監査）","Falcon Next-Gen Identity Security（AD / Entra ID リアルタイムID防御）","Falcon Flex 対応：クラウド・SIEM・脆弱性モジュールを年次入替可能"]},"boundaryNote":{"en":"Software-only bundle — still requires internal SecOps or an MDR partner to run 24/7 response.","zh":"仍为纯软件授权组合——需配备内部安全运营人员或委托 MDR 团队承接 7×24 处置。","zh-tw":"仍為純軟件授權組合——需配備內部網絡保安運維人員或委託 MDR 團隊承接 7×24 處置。","ja":"ソフトウェアライセンスのみ。24/7 監視・封じ込め実務は自社SOCまたはMDR契約が必要。"}},{"id":"falcon-complete","group":"managed","name":"Falcon Complete (Agentic MDR)","tierBadge":{"en":"L5 · 24/7 Turnkey CrowdStrike SOC + Warranty","zh":"L5 · 原厂 7×24 全托管 MDR + 赔付担保","zh-tw":"L5 · 原廠 7×24 全託管 MDR + 賠付擔保","ja":"L5 · CrowdStrike直轄 24/7 フルMDR＋保証"},"price":{"usd":25,"usdHigh":45},"unitKey":"perDeviceMonthRange","devices":{"en":"Turnkey 24/7 SOC · Any fleet (50 to 10,000+ endpoints)","zh":"原厂 7×24 闭环代运营 · 50 至 10,000+ 台终端皆可","zh-tw":"原廠 7×24 閉環代運維 · 50 至 10,000+ 台終端皆可","ja":"24/7 フルマネージドSOC · 50〜10,000台超まで対応"},"meta":{"en":"Market MDR range · UK G-Cloud 15 public benchmark: £240/device/yr (~$25/mo)","zh":"市场综合交付区间 · 英国 G-Cloud 15 政府公开目录基准：£240/台/年（约 $25/月）","zh-tw":"市場綜合交付區間 · 英國 G-Cloud 15 政府公開目錄基準：£240/台/年（約 $25/月）","ja":"市場実勢レンジ · 英政府 G-Cloud 15 公開価格表基準：£240/台/年（約 $25/月）"},"desc":{"en":"CrowdStrike's own 24/7 analysts operate the Falcon platform end-to-end: deterministic automation, adaptive AI agents and human responders triage, contain (1-minute median containment) and surgically remediate compromised hosts—backed by up to a $1M–$2M Breach Prevention Warranty.","zh":"由 CrowdStrike 自有 7×24 安全专家端到端代管平台：结合确定性自动化、自适应 AI 智能体与人类响应专家完成告警研判、1 分钟中位隔离及远程手术级清理恢复——附带最高 $1M–$2M 入侵防护赔付担保。","zh-tw":"由 CrowdStrike 自有 7×24 網絡保安專家端到端代管平台：結合確定性自動化、自適應 AI 智能體與人類應變專家完成告警研判、1 分鐘中位隔離及遙距手術級清理還原——附帶最高 $1M–$2M 入侵防護賠付擔保。","ja":"CrowdStrike 専任アナリストが 24 時間 365 日体制で運用を完全代行。決定論的自動化＋AIエージェント＋有人アナリストがトリアージ・封じ込め（中央値1分）・遠隔復旧まで完結し、最大 $1M〜$2M の侵害防止保証が付帯します。"},"includedHighlights":{"en":["24/7/365 CrowdStrike-staffed triage, investigation & full-cycle surgical remediation","Median 1-minute time-to-contain without waking your internal IT staff at 2:00 AM","Breach Prevention Warranty: up to US$1M (EDR) or US$2M (with Identity Security)","Optional managed scope upgrades for Next-Gen Identity, Cloud Workloads & Next-Gen SIEM"],"zh":["CrowdStrike 原厂 7×24×365 告警分诊、深度溯源与全周期远程手术级清理恢复","中位响应遏制时间仅 1 分钟，无需贵司 IT 人员凌晨 2 点起床处理告警","入侵防护赔付担保（Breach Warranty）：最高 100 万美元（叠加身份安全可达 200 万美元）","支持按需扩展托管边界至 Next-Gen Identity 身份、云工作负载与 Next-Gen SIEM 日志"],"zh-tw":["CrowdStrike 原廠 7×24×365 告警分診、深度溯源與全週期遙距手術級清理還原","中位應變遏制時間僅 1 分鐘，無需貴司 IT 人員凌晨 2 點起床處理告警","入侵防護賠付擔保（Breach Warranty）：最高 100 萬美元（疊加身分安全可達 200 萬美元）","支援依需擴展託管邊界至 Next-Gen Identity 身分、雲端工作負載與 Next-Gen SIEM 日誌"],"ja":["CrowdStrike 直轄 SOC による 24/7/365 トリアージ・調査・完全遠隔復旧（外科的修復）","封じ込め所要時間中央値 1 分——深夜 2 時に自社 IT 担当者を起こす必要なし","侵害防止保証（Breach Prevention Warranty）：最大 100 万米ドル（ID保護併用時 200 万米ドル）","Next-Gen Identity・クラウドワークロード・Next-Gen SIEM へのマネージド拡張に対応"]},"boundaryNote":{"en":"Express Support (+12% on UK G-Cloud card), >7-day log retention, and cloud/SIEM ingestion are quoted as separate line items.","zh":"Express 支持（公开目录约按订阅额 12% 另计）、超 7 天日志留存及云/SIEM 流量按独立行项报价。","zh-tw":"Express 支援（公開目錄約按訂閱額 12% 另計）、超 7 天日誌留存及雲端/SIEM 流量依獨立品項報價。","ja":"Express Support（公開価格表では契約額の12%別枠）、8日以上の長期ログ保持、クラウド/SIEM取込は別途見積。"}}],"rows":[{"id":"ngav","category":"prevention","moduleCode":"Falcon Prevent","feature":{"en":"AI-Powered Next-Gen Antivirus & Ransomware Block","zh":"AI 驱动新一代杀毒与勒索软件阻断","zh-tw":"AI 驅動新一代防毒與勒索軟件阻斷","ja":"AI 次世代アンチウイルス＆ランサムウェア阻止"},"tooltip":{"en":"On-sensor ML, exploit blocking and behavioral Indicators of Attack (IOAs) — 100% SE Labs ransomware prevention.","zh":"端侧机器学习、漏洞利用拦截与行为攻击指标（IOA），SE Labs 勒索拦截率 100%。","zh-tw":"端側機器學習、漏洞利用攔截與行為攻擊指標（IOA），SE Labs 勒索攔截率 100%。","ja":"センサー内ML・エクスプロイト防御・振る舞い検知（IOA）による既知/未知マルウェア防御。"},"go":{"status":"included"},"pro":{"status":"included"},"enterprise":{"status":"included"},"elite":{"status":"included"},"complete":{"status":"included"}},{"id":"device-control","category":"prevention","moduleCode":"Falcon Device Control","feature":{"en":"USB, SD Card & Thunderbolt Media Control","zh":"USB、SD 卡与雷电外设读写精细管控","zh-tw":"USB、SD 卡與 Thunderbolt 外接媒體讀寫管控","ja":"USB・SD・Thunderbolt 外部メディア精密制御"},"tooltip":{"en":"Granular allow/block/read-only policies and file-transfer metadata visibility across removable media.","zh":"按供应商/序列号执行放行、只读或封禁策略，记录外设文件外发元数据。","zh-tw":"依供應商/序號執行放行、唯讀或封鎖策略，記錄外接裝置檔案外傳元數據。","ja":"ベンダー/シリアル単位での許可・読取専用・遮断ポリシーと持出しファイル履歴可視化。"},"go":{"status":"included"},"pro":{"status":"included"},"enterprise":{"status":"included"},"elite":{"status":"included"},"complete":{"status":"included"}},{"id":"mobile","category":"prevention","moduleCode":"Falcon for Mobile","feature":{"en":"iOS & Android Mobile Threat Defense","zh":"iOS 与 Android 移动设备威胁防护","zh-tw":"iOS 與 Android 流動裝置威脅防護","ja":"iOS / Android モバイル脅威防御"},"tooltip":{"en":"Detects mobile phishing, malicious apps, OS tampering and unauthorized enterprise access on iOS and Android.","zh":"检测移动端钓鱼链接、恶意应用、越狱/Root 篡改及未授权访问。","zh-tw":"偵測流動端釣魚連結、惡意應用程式、越獄/Root 竄改及未授權存取。","ja":"モバイルフィッシング、不正アプリ、OS改ざん、不正アクセスを検知・防御。"},"go":{"status":"included"},"pro":{"status":"included"},"enterprise":{"status":"included"},"elite":{"status":"included"},"complete":{"status":"included"}},{"id":"firewall","category":"prevention","moduleCode":"Falcon Firewall Mgmt","feature":{"en":"Centralized Host Firewall Policy Management","zh":"Windows / macOS 主机防火墙集中策略统管","zh-tw":"Windows / macOS 主機防火牆集中策略統管","ja":"Windows / macOS ホストファイアウォール一元管理"},"tooltip":{"en":"Cloud-enforced host firewall rules, location-aware profiles and network containment policies without GPO sprawl.","zh":"云端统一编排与下发主机防火墙规则，告别繁琐的本地组策略（GPO）维护。","zh-tw":"雲端統一編排與派送主機防火牆規則，告別繁瑣的本機群組策略（GPO）維護。","ja":"GPO不要でクラウドからホストFWポリシーを一元配布・強制適用。"},"go":{"status":"none"},"pro":{"status":"included"},"enterprise":{"status":"included"},"elite":{"status":"included"},"complete":{"status":"included"}},{"id":"threat-intel","category":"prevention","moduleCode":"Threat Graph Intel","feature":{"en":"Integrated Threat Intelligence & Process-Tree Context","zh":"内建威胁情报关联与攻击进程树溯源","zh-tw":"內建威脅情資關聯與攻擊行程樹溯源","ja":"統合脅威インテリジェンス＆攻撃プロセスツリー"},"tooltip":{"en":"Unravels parent/child process chains with adversary attribution and 90-day detection context.","zh":"展开父子进程调用链，自动匹配攻击组织画像并保留 90 天告警详情。","zh-tw":"展開父子行程呼叫鏈，自動比對攻擊組織畫像並保留 90 天告警詳情。","ja":"親子プロセス連鎖を可視化し、攻撃グループ属性と90日間の検知文脈を付与。"},"go":{"status":"partial","note":{"en":"Basic alert view","zh":"仅基础拦截告警","zh-tw":"僅基礎攔截告警","ja":"基本アラートのみ"}},"pro":{"status":"included","note":{"en":"90-day alert tree","zh":"90 天进程树视图","zh-tw":"90 天行程樹檢視","ja":"90日プロセスツリー"}},"enterprise":{"status":"included","note":{"en":"Full adversary intel","zh":"全量攻击者情报","zh-tw":"全量攻擊者情資","ja":"フル脅威インテル"}},"elite":{"status":"included","note":{"en":"Full + custom IOCs","zh":"全量 + 定制情报","zh-tw":"全量 + 客製情資","ja":"フル＋カスタムIOC"}},"complete":{"status":"included","note":{"en":"Analyst-curated","zh":"原厂专家研判赋能","zh-tw":"原廠專家研判賦能","ja":"SOCアナリスト活用"}}},{"id":"edr-xdr","category":"edr_hunting","moduleCode":"Falcon Insight XDR","feature":{"en":"Continuous EDR / XDR Flight-Recorder Telemetry","zh":"持续性 EDR / XDR 终端黑匣子全量遥测","zh-tw":"持續性 EDR / XDR 終端黑盒子全量遙測","ja":"連続 EDR / XDR フライトレコーダー・テレメトリ"},"tooltip":{"en":"Records raw process, registry, DNS, network and command-line telemetry continuously for retrospective hunting and cyber-insurance compliance.","zh":"持续记录进程、注册表、DNS、网络连接与命令行原始遥测，支持事后回溯狩猎，满足网络安全险硬性要求。","zh-tw":"持續記錄行程、登錄檔、DNS、網絡連線與命令列原始遙測，支援事後回溯獵捕，滿足網絡保安保險硬性要求。","ja":"プロセス・レジストリ・DNS・通信・コマンドラインを常時記録。サイバー保険の必須EDR要件を充足。"},"go":{"status":"none"},"pro":{"status":"none"},"enterprise":{"status":"included","note":{"en":"Core EDR/XDR tier","zh":"EDR/XDR 起始版本","zh-tw":"EDR/XDR 起始版本","ja":"EDR/XDR 標準搭載"}},"elite":{"status":"included"},"complete":{"status":"included"}},{"id":"rtr","category":"edr_hunting","moduleCode":"Real-Time Response","feature":{"en":"Remote Host Isolation & Live Forensic Shell (RTR)","zh":"一键断网隔离与远程实时取证终端（RTR）","zh-tw":"一鍵斷網隔離與遙距即時鑑識終端（RTR）","ja":"ワンクリック端末隔離＆遠隔ライブ調査シェル (RTR)"},"tooltip":{"en":"Contain a compromised laptop anywhere in the world in seconds and kill malicious processes, registry keys or persistence remotely.","zh":"秒级远程切断受感染电脑的所有外部通信（仅保留 Falcon 管理通道），远程查杀进程与持久化项。","zh-tw":"秒級遙距切斷受感染電腦的所有外部通訊（僅保留 Falcon 管理通道），遙距查殺行程與持久化項目。","ja":"世界中の感染端末を数秒でネットワーク隔離し、リモートシェルで不正プロセスや永続化設定を除去。"},"go":{"status":"none"},"pro":{"status":"partial","note":{"en":"Basic contain only","zh":"仅基础主机隔离","zh-tw":"僅基礎主機隔離","ja":"基本隔離のみ"}},"enterprise":{"status":"included","note":{"en":"Full interactive RTR","zh":"完整交互式 RTR","zh-tw":"完整互動式 RTR","ja":"フル対話型 RTR"}},"elite":{"status":"included"},"complete":{"status":"included","note":{"en":"Executed by CS SOC","zh":"由原厂专家代执行","zh-tw":"由原廠專家代執行","ja":"CS SOCが代行実行"}}},{"id":"overwatch","category":"edr_hunting","moduleCode":"Falcon OverWatch","feature":{"en":"24/7 Human-Led Managed Threat Hunting","zh":"7×24 人类威胁狩猎专家主动巡猎（OverWatch）","zh-tw":"7×24 人類威脅獵捕專家主動巡獵（OverWatch）","ja":"24時間365日 有人プロアクティブ脅威ハンティング"},"tooltip":{"en":"CrowdStrike Counter Adversary Operations hunters continuously search your telemetry for hands-on-keyboard intrusions that evade automated blocks.","zh":"CrowdStrike 反对手行动专家 7×24 持续检索无文件潜伏与人工键盘渗透（Hands-on-Keyboard）迹象。","zh-tw":"CrowdStrike 反對手行動專家 7×24 持續檢索無檔案潛伏與人工鍵盤滲透（Hands-on-Keyboard）跡象。","ja":"自動検知をすり抜ける高度な有人侵入（Hands-on-Keyboard攻撃）をCrowdStrike専門ハンターが常時探索。"},"go":{"status":"none"},"pro":{"status":"addon"},"enterprise":{"status":"included"},"elite":{"status":"included","note":{"en":"OverWatch Elite opt.","zh":"可升级专属狩猎顾问","zh-tw":"可升級專屬獵捕顧問","ja":"Elite昇格オプション可"}},"complete":{"status":"included"}},{"id":"fusion-soar","category":"edr_hunting","moduleCode":"Falcon Fusion SOAR","feature":{"en":"No-Code Automated Response Workflows (SOAR)","zh":"无代码安全编排与自动化响应工作流（SOAR）","zh-tw":"無程式碼安全編排與自動化應變工作流程（SOAR）","ja":"ノーコード自動応答ワークフロー (Fusion SOAR)"},"tooltip":{"en":"Trigger automated host containment, Slack/Teams/Webhook notifications, user lockouts and forensic collection on detection conditions.","zh":"按检测条件自动触发终端隔离、Teams/飞书/Webhook 告警通知、账号锁定及取证脚本采集。","zh-tw":"依偵測條件自動觸發終端隔離、Teams/Slack/Webhook 告警通知、帳號鎖定及鑑識腳本收集。","ja":"検知条件に応じて端末隔離・Teams/Slack通知・アカウント停止・証跡収集を自動実行。"},"go":{"status":"none"},"pro":{"status":"partial","note":{"en":"Alert routing only","zh":"仅基础通知编排","zh-tw":"僅基礎通知編排","ja":"通知連携のみ"}},"enterprise":{"status":"included"},"elite":{"status":"included"},"complete":{"status":"included","note":{"en":"+ Agentic MDR playbooks","zh":"+ 原厂 MDR 自动剧本","zh-tw":"+ 原廠 MDR 自動劇本","ja":"+ MDR専用プレイブック"}}},{"id":"siem-starter","category":"edr_hunting","moduleCode":"Falcon Next-Gen SIEM","feature":{"en":"Third-Party Log Ingestion & Next-Gen SIEM Correlation","zh":"第三方防火墙 / 云日志接入与下一代 SIEM 关联","zh-tw":"第三方防火牆 / 雲端日誌接入與次世代 SIEM 關聯","ja":"サードパーティログ取込＆次世代 SIEM 相関分析"},"tooltip":{"en":"Ingest firewall, M365, Okta and AWS logs into Falcon LogScale to correlate cross-domain attacks in one console (priced per GB/day).","zh":"将防火墙、M365、Entra ID 及公有云日志汇入 Falcon 平台统一关联跨域攻击（按每日 GB 容量计费）。","zh-tw":"將防火牆、M365、Entra ID 及公有雲日誌匯入 Falcon 平台統一關聯跨域攻擊（依每日 GB 容量計費）。","ja":"FW・M365・Entra ID・AWS等の外部ログを統合しクロスドメイン相関分析（1日あたりGB従量課金）。"},"go":{"status":"none"},"pro":{"status":"addon"},"enterprise":{"status":"addon","note":{"en":"Priced per GB/day","zh":"按 GB/天 增购","zh-tw":"依 GB/天 增購","ja":"GB/日 単位で追加"}},"elite":{"status":"addon","note":{"en":"Falcon Flex eligible","zh":"支持 Flex 额度抵扣","zh-tw":"支援 Flex 額度抵扣","ja":"Falcon Flex 枠適用可"}},"complete":{"status":"addon","note":{"en":"Managed NG-SIEM opt.","zh":"可选托管 SIEM 升级包","zh-tw":"可選託管 SIEM 升級包","ja":"Managed SIEM 追加可"}}},{"id":"charlotte-ai","category":"identity_ai","moduleCode":"Charlotte AI","feature":{"en":"Generative & Agentic AI Security Analyst","zh":"Charlotte AI 智能安全分析师与命令行解读","zh-tw":"Charlotte AI 智能網絡保安分析師與命令列解讀","ja":"Charlotte AI 生成AIセキュリティアナリスト"},"tooltip":{"en":"Eligible Insight XDR subscriptions receive the Charlotte AI Analyst role with 50 monthly credits included; full Agentic SOAR / unlimited usage licensed as add-on.","zh":"符合条件的 Insight XDR 订阅默认赠送 Charlotte AI 分析师角色及每月 50 点额度；高频自治编排可单独增购。","zh-tw":"符合條件的 Insight XDR 訂閱預設贈送 Charlotte AI 分析師角色及每月 50 點額度；高頻自治編排可單獨增購。","ja":"対象サブスクリプションには月50クレジットのCharlotte AIアナリスト権限が付与。本格運用は追加ライセンス。"},"go":{"status":"none"},"pro":{"status":"none"},"enterprise":{"status":"partial","note":{"en":"50 credits/mo incl.","zh":"含每月 50 点额度","zh-tw":"含每月 50 點額度","ja":"月50クレジット付属"}},"elite":{"status":"partial","note":{"en":"50 credits/mo + Flex","zh":"50 点/月 + 可扩容","zh-tw":"50 點/月 + 可擴充","ja":"月50枠＋Flex拡張可"}},"complete":{"status":"included","note":{"en":"AI-accelerated MDR","zh":"原厂 AI 智能体加速","zh-tw":"原廠 AI 智能體加速","ja":"MDR内でAIエージェント稼働"}}},{"id":"discover","category":"identity_ai","moduleCode":"Falcon Discover","feature":{"en":"IT Hygiene, Unmanaged Asset & Shadow App Inventory","zh":"IT 资产卫生、未装探针盲区设备与软件台账发现","zh-tw":"IT 資產衛生、未裝探針盲區裝置與軟件清冊發現","ja":"ITハイジーン・未管理端末＆シャドーIT資産棚卸"},"tooltip":{"en":"Passively maps rogue laptops/IoT on corporate subnets without agents, audits installed software licenses, and flags stale privileged logins.","zh":"无需额外扫描器即可发现内网未安装探针的盲区设备、盘点全网软件版本并审计异常管理员登录。","zh-tw":"無需額外掃描器即可發現內網未安裝探針的盲區裝置、盤點全網軟件版本並審計異常管理員登入。","ja":"スキャナ不要でセンサー未導入端末を可視化し、導入ソフト棚卸や特権アカウント利用状況を監査。"},"go":{"status":"none"},"pro":{"status":"addon"},"enterprise":{"status":"addon"},"elite":{"status":"included","note":{"en":"Core Elite module","zh":"Elite 核心内含模块","zh-tw":"Elite 核心內含模組","ja":"Elite 標準同梱"}},"complete":{"status":"addon"}},{"id":"identity","category":"identity_ai","moduleCode":"Next-Gen Identity","feature":{"en":"Active Directory & Entra ID Identity Threat Protection (ITDR)","zh":"Active Directory 与 Entra ID 实时身份威胁防护（ITDR）","zh-tw":"Active Directory 與 Entra ID 即時身分威脅防護（ITDR）","ja":"Active Directory / Entra ID アイデンティティ脅威防御 (ITDR)"},"tooltip":{"en":"Stops Kerberoasting, Pass-the-Hash, Golden Ticket, session hijacking and MFA bypass across hybrid AD, Entra ID and Okta.","zh":"实时拦截凭证窃取、Pass-the-Hash、黄金票据、会话劫持及混合 AD / Entra ID 横向提权，并触发二次 MFA 验证。","zh-tw":"即時攔截憑證竊取、Pass-the-Hash、黃金票據、工作階段劫持及混合 AD / Entra ID 橫向提權，並觸發二次 MFA 驗證。","ja":"ハイブリッドAD / Entra ID / Okta に対するパス・ザ・ハッシュ、MFAバイパス、不正横展開をリアルタイム遮断。"},"go":{"status":"none"},"pro":{"status":"addon"},"enterprise":{"status":"addon"},"elite":{"status":"included","note":{"en":"Bundled in Elite quote","zh":"Elite 方案常见内含","zh-tw":"Elite 方案常見內含","ja":"Elite 構成に同梱"}},"complete":{"status":"addon","note":{"en":"Unlocks $2M warranty","zh":"叠加后赔付额升至 $2M","zh-tw":"疊加後賠付額升至 $2M","ja":"追加で保証上限 $2M に倍増"}}},{"id":"spotlight","category":"identity_ai","moduleCode":"Exposure / Spotlight","feature":{"en":"Scanless CVE Vulnerability Prioritization (ExPRT.AI)","zh":"无扫描器实时漏洞评估与利用风险排序（ExPRT.AI）","zh-tw":"無掃描器即時漏洞評估與利用風險排序（ExPRT.AI）","ja":"スキャンレス脆弱性評価＆悪用優先度判定 (ExPRT.AI)"},"tooltip":{"en":"Continuously assesses OS and third-party app CVEs via the existing Falcon sensor—even on remote laptops off VPN—with zero network scan traffic.","zh":"复用现有单一探针持续评估系统与第三方软件 CVE 漏洞（出差脱网笔记本同样可见），按真实在野利用概率排序修复优先级。","zh-tw":"複用現有單一探針持續評估系統與第三方軟件 CVE 漏洞（出差脫網筆電同樣可見），依真實野外部署利用機率排序修補優先級。","ja":"既存センサーのみでVPN外の社外PCも含めOS/アプリのCVEを常時評価し、実悪用リスク順に対策優先度を提示。"},"go":{"status":"none"},"pro":{"status":"addon"},"enterprise":{"status":"addon"},"elite":{"status":"addon","note":{"en":"Often swapped via Flex","zh":"常通过 Flex 池配置","zh-tw":"常透過 Flex 池配置","ja":"Flex 枠で選択可能"}},"complete":{"status":"addon"}},{"id":"data-cloud","category":"identity_ai","moduleCode":"Data & Cloud CNAPP","feature":{"en":"Endpoint/GenAI DLP & Cloud Workload Protection (CNAPP)","zh":"终端 / 生成式 AI 数据防泄漏（DLP）与云工作负载防护","zh-tw":"終端 / 生成式 AI 數據外洩防護（DLP）與雲端工作負載防護","ja":"エンドポイント/生成AI DLP ＆ クラウド保護 (CNAPP)"},"tooltip":{"en":"Blocks sensitive source code/PII uploads to unauthorized GenAI prompts or USBs, and protects AWS/Azure/GCP VMs & Kubernetes containers.","zh":"管控敏感源码与客户数据向未授权生成式 AI 网页或外设上传，并保护 AWS/Azure/阿里云虚拟机与容器集群。","zh-tw":"管控敏感原始碼與客戶資料向未授權生成式 AI 網頁或外接裝置上傳，並保護 AWS/Azure/GCP 虛擬機與容器叢集。","ja":"未承認生成AIやUSBへの機密コード・個人情報流出を阻止し、AWS/Azure/GCP VM・コンテナを統合保護。"},"go":{"status":"none"},"pro":{"status":"addon"},"enterprise":{"status":"addon"},"elite":{"status":"addon"},"complete":{"status":"addon","note":{"en":"Managed Cloud MDR opt.","zh":"可选云工作负载 MDR","zh-tw":"可選雲端工作負載 MDR","ja":"Cloud MDR 拡張対応"}}},{"id":"remediation","category":"operations_licensing","moduleCode":"24/7 Hands-On Remediation","feature":{"en":"24/7 Alert Triage & Surgical Host Remediation Executed For You","zh":"7×24 告警研判与远程手术级清理恢复（无需客户值班）","zh-tw":"7×24 告警研判與遙距手術級清理還原（無需客戶值班）","ja":"24/7 アラート精査＆遠隔クリーンアップ復旧代行（自社当直不要）"},"tooltip":{"en":"Who actually logs in at 3:00 AM to isolate the host, remove scheduled tasks/registry persistence, and restore clean state?","zh":"凌晨 3 点突发入侵告警时，究竟由谁登录隔离主机、清除恶意计划任务与持久化后门并恢复干净状态？","zh-tw":"凌晨 3 點突發入侵告警時，究竟由誰登入隔離主機、清除惡意排程與持久化後門並還原乾淨狀態？","ja":"深夜3時の侵害発生時、誰が実際に端末を隔離し、レジストリ永続化や不正プロセスを完全除去して復旧させるか。"},"go":{"status":"none","note":{"en":"Customer IT owns","zh":"客户自行处理","zh-tw":"客戶自行處理","ja":"自社対応"}},"pro":{"status":"none","note":{"en":"Customer IT owns","zh":"客户自行处理","zh-tw":"客戶自行處理","ja":"自社対応"}},"enterprise":{"status":"addon","note":{"en":"Self or Brocent MDR","zh":"自建或配博迅托管","zh-tw":"自建或配博迅託管","ja":"自社運用またはBrocent委託"}},"elite":{"status":"addon","note":{"en":"Self or Brocent MDR","zh":"自建或配博迅托管","zh-tw":"自建或配博迅託管","ja":"自社運用またはBrocent委託"}},"complete":{"status":"included","note":{"en":"1-min median contain","zh":"原厂包办 · 中位 1 分钟遏制","zh-tw":"原廠包辦 · 中位 1 分鐘遏制","ja":"CS直轄完結・中央値1分隔離"}}},{"id":"warranty","category":"operations_licensing","moduleCode":"Breach Warranty","feature":{"en":"CrowdStrike Breach Prevention Financial Warranty","zh":"CrowdStrike 入侵防护财务赔付担保（Breach Warranty）","zh-tw":"CrowdStrike 入侵防護財務賠付擔保（Breach Warranty）","ja":"CrowdStrike 侵害防止金銭保証 (Breach Warranty)"},"tooltip":{"en":"Contractual incident response & breach expense coverage ($2,000 per covered endpoint, up to $1M standard or $2M with Identity Threat Protection; regional terms apply).","zh":"受保范围内若发生勒索或入侵事件，按每台受保终端 $2,000 核算应急处置与合规费用赔付，上限 100 万美元（含身份模块升至 200 万美元，适用地区条款）。","zh-tw":"受保範圍內若發生勒索或入侵事件，依每台受保終端 $2,000 核算應變處置與合規費用賠付，上限 100 萬美元（含身分模組升至 200 萬美元，適用地區條款）。","ja":"対象環境での侵害発生時、対象1台あたり$2,000換算で最大$1M（Identity併用時最大$2M）まで対応費用を補償（地域規約あり）。"},"go":{"status":"none"},"pro":{"status":"none"},"enterprise":{"status":"none"},"elite":{"status":"none"},"complete":{"status":"included","note":{"en":"Up to $1M ($2M w/ ID)","zh":"最高 $1M（叠身份 $2M）","zh-tw":"最高 $1M（疊身分 $2M）","ja":"最大 $1M（ID併用 $2M）"}}},{"id":"support","category":"operations_licensing","moduleCode":"Express / TAM Support","feature":{"en":"Vendor Technical Support & Deployment Guidance","zh":"原厂技术支持级别（Express Support / 专属 TAM）","zh-tw":"原廠技術支援級別（Express Support / 專屬 TAM）","ja":"メーカー技術サポート（Express Support / TAM）"},"tooltip":{"en":"CrowdStrike bundles Express Support into Go, Pro, and Enterprise self-service plans; on Falcon Elite and Falcon Complete MDR, Express/Essential/Elite support is scoped separately.","zh":"Go、Pro、Enterprise 自助版默认内含 Express 快速支持；Falcon Elite 与 Falcon Complete MDR 的原厂支持（Express 约 12%）按合同单独列项，博迅客户同时享有中英粤日双语一线工程师交付。","zh-tw":"Go、Pro、Enterprise 自助版預設內含 Express 快速支援；Falcon Elite 與 Falcon Complete MDR 的原廠支援（Express 約 12%）依合約單獨列項，博迅客戶同時享有中英粵日雙語一線工程師交付。","ja":"Go/Pro/Enterprise は Express Support 標準同梱。Elite / Complete MDR ではサポート枠（Express 12%等）が別明細。Brocent経由なら日英中バイリンガル導入支援を付帯可能。"},"go":{"status":"included","note":{"en":"Express bundled","zh":"内含 Express 支持","zh-tw":"內含 Express 支援","ja":"Express 標準同梱"}},"pro":{"status":"included","note":{"en":"Express bundled","zh":"内含 Express 支持","zh-tw":"內含 Express 支援","ja":"Express 標準同梱"}},"enterprise":{"status":"included","note":{"en":"Express bundled","zh":"内含 Express 支持","zh-tw":"內含 Express 支援","ja":"Express 標準同梱"}},"elite":{"status":"addon","note":{"en":"Essential / Elite tier","zh":"按企业级支持级别配比","zh-tw":"依企業級支援級別配比","ja":"Essential / Elite 別枠"}},"complete":{"status":"addon","note":{"en":"24/7 MDR incl.; Express +12%","zh":"含 7×24 MDR；Express 另计","zh-tw":"含 7×24 MDR；Express 另計","ja":"24/7 MDR込・Express +12%"}}},{"id":"fleet-scale","category":"operations_licensing","moduleCode":"Fleet Limit & OS","feature":{"en":"Fleet Size Limit & Supported Operating Systems","zh":"终端规模上限与跨平台操作系统覆盖","zh-tw":"終端規模上限與跨平台操作系統涵蓋","ja":"契約台数上限＆対応オペレーティングシステム"},"tooltip":{"en":"Windows, macOS, Linux (RHEL, Ubuntu, Debian, SLES, Amazon Linux) plus iOS/Android mobile coverage.","zh":"统一支持 Windows、macOS、主流 Linux 服务器发行版及 iOS/Android 移动终端。","zh-tw":"統一支援 Windows、macOS、主流 Linux 服務器發行版及 iOS/Android 行動終端。","ja":"Windows、macOS、主要 Linux ディストリビューション、iOS / Android に対応。"},"go":{"status":"partial","note":{"en":"Max 100 devices","zh":"最多 100 台（硬上限）","zh-tw":"最多 100 台（硬上限）","ja":"最大 100 台制限"}},"pro":{"status":"included","note":{"en":"Unlimited · Win/Mac/Linux","zh":"无上限 · Win/Mac/Linux","zh-tw":"無上限 · Win/Mac/Linux","ja":"無制限 · Win/Mac/Linux"}},"enterprise":{"status":"included","note":{"en":"Unlimited · Volume 250+","zh":"无上限 · 250 台起阶梯价","zh-tw":"無上限 · 250 台起階梯價","ja":"無制限 · 250台〜数量割引"}},"elite":{"status":"included","note":{"en":"Unlimited · Falcon Flex","zh":"无上限 · 支持 Flex 池","zh-tw":"無上限 · 支援 Flex 池","ja":"無制限 · Falcon Flex 対応"}},"complete":{"status":"included","note":{"en":"Any fleet (50–10,000+)","zh":"全规模（50–10,000+ 台）","zh-tw":"全規模（50–10,000+ 台）","ja":"規模不問 (50〜10,000台超)"}}},{"id":"billing-trial","category":"operations_licensing","moduleCode":"Billing & Trial","feature":{"en":"Billing Flexibility, Free Trial & Partner Local Invoicing","zh":"计费周期灵活性、免费试用与博迅多币种本地开票","zh-tw":"計費週期靈活性、免費試用與博迅多幣別在地開票","ja":"支払いサイクル・無料トライアル・現地通貨請求書対応"},"tooltip":{"en":"Monthly or Annual self-service checkout on Go/Pro/Enterprise; multi-year Deal-Registration pricing & local HKD/SGD/JPY/USD corporate invoicing across APAC entities via Brocent.","zh":"自助版支持月付或年付；通过博迅在香港、澳门、新加坡、日本及海外主体走项目报备（Deal Registration）采购可享阶梯折扣、多年锁价与 HKD / SGD / JPY / USD 本地对公结算。","zh-tw":"自助版支援月繳或年繳；透過博迅在香港、澳門、新加坡、日本及海外主體採項目報備（Deal Registration）採購可享階梯折扣、多年鎖價與 HKD / SGD / JPY / USD 在地對公結算。","ja":"Go/Pro/Enterprise は月払い・年払い対応。Brocent 経由の案件登録（Deal Registration）ならパートナー割引・複数年契約・JPY/HKD/SGD/USD 現地法人請求書発行に対応。"},"go":{"status":"included","note":{"en":"Annual / Monthly · 15d trial","zh":"年付/月付 · 15 天试用","zh-tw":"年繳/月繳 · 15 天試用","ja":"年/月払い · 15日試用"}},"pro":{"status":"included","note":{"en":"Annual / Monthly · 15d trial","zh":"年付/月付 · 15 天试用","zh-tw":"年繳/月繳 · 15 天試用","ja":"年/月払い · 15日試用"}},"enterprise":{"status":"included","note":{"en":"Annual / Monthly / Multi-yr","zh":"年/月付 · 渠道多年锁价","zh-tw":"年/月繳 · 通路多年鎖價","ja":"年/月払い · 複数年割引可"}},"elite":{"status":"partial","note":{"en":"1–3 yr annual contract","zh":"1–3 年期企业合同","zh-tw":"1–3 年期企業合約","ja":"1〜3年契約（年次請求）"}},"complete":{"status":"partial","note":{"en":"1–3 yr MDR contract","zh":"1–3 年期 MDR 服务合同","zh-tw":"1–3 年期 MDR 服務合約","ja":"1〜3年 MDR サービス契約"}}}],"models":[{"id":"go-pro","title":{"en":"Falcon Go / Pro (Self-Managed EPP)","zh":"Falcon Go / Pro（自助式基础防毒）","zh-tw":"Falcon Go / Pro（自助式基礎防毒）","ja":"Falcon Go / Pro（自社運用 EPP）"},"costAnchor":{"en":"$59.99–$99.99 / device / yr","zh":"$59.99–$99.99 / 台 / 年","zh-tw":"$59.99–$99.99 / 台 / 年","ja":"$59.99–$99.99 / 台 / 年"},"stages":{"prevent":{"actor":"sensor","label":{"en":"Auto IOA/ML block","zh":"探针自动拦截","zh-tw":"探針自動攔截","ja":"センサー自動遮断"}},"hunt":{"actor":"customer_gap","label":{"en":"Blind (No EDR telemetry)","zh":"无 EDR 遥测（盲区）","zh-tw":"無 EDR 遙測（盲區）","ja":"EDR非搭載（可視性なし）"}},"triage2am":{"actor":"customer_gap","label":{"en":"Unstaffed at night","zh":"夜间无人值守","zh-tw":"夜間無人值守","ja":"夜間監視なし"}},"remediate":{"actor":"customer_gap","label":{"en":"Manual IT re-image","zh":"IT 手工重装系统","zh-tw":"IT 手工重裝系統","ja":"自社ITが手動再構築"}}},"verdict":{"en":"Replaces legacy AV, but fails cyber-insurance EDR audits.","zh":"可替代传统杀毒，但不满足网络安全险与攻击回溯要求。","zh-tw":"可替代傳統防毒，但不滿足網絡保安保險與攻擊回溯要求。","ja":"従来型AVの代替には有効だが、サイバー保険のEDR要件は未達。"}},{"id":"enterprise-self","title":{"en":"Falcon Enterprise (Software Only)","zh":"Falcon Enterprise（仅买软件·客户自管）","zh-tw":"Falcon Enterprise（僅買軟件·客戶自管）","ja":"Falcon Enterprise（ライセンス単体・自社SOC）"},"costAnchor":{"en":"$184.99 / device / yr list","zh":"$184.99 / 台 / 年（目录价）","zh-tw":"$184.99 / 台 / 年（定價）","ja":"$184.99 / 台 / 年（定価）"},"stages":{"prevent":{"actor":"sensor","label":{"en":"Auto IOA/ML block","zh":"探针自动拦截","zh-tw":"探針自動攔截","ja":"センサー自動遮断"}},"hunt":{"actor":"cs_hunters","label":{"en":"24/7 OverWatch hunts","zh":"OverWatch 7×24 狩猎","zh-tw":"OverWatch 7×24 獵捕","ja":"OverWatch 24/7 探索"}},"triage2am":{"actor":"customer_gap","label":{"en":"Your team wakes up ⚠","zh":"需贵司人员半夜接警 ⚠","zh-tw":"需貴司人員半夜接警 ⚠","ja":"自社担当者が深夜対応 ⚠"}},"remediate":{"actor":"customer_gap","label":{"en":"Your team runs RTR","zh":"贵司自行敲 RTR 清理","zh-tw":"貴司自行敲 RTR 清理","ja":"自社でRTR隔離・復旧"}}},"verdict":{"en":"Ideal ONLY if you already staff an internal 24/7 SecOps team.","zh":"仅适合内部已配备 7×24 专职安全响应工程师的企业。","zh-tw":"僅適合內部已配備 7×24 專職網絡保安應變工程師的企業。","ja":"24時間対応可能な自社セキュリティ運用チームがある企業向け。"}},{"id":"enterprise-brocent","title":{"en":"Falcon Enterprise + Brocent 24×7 Managed SOC","zh":"Falcon Enterprise + 博迅 7×24 托管 SOC","zh-tw":"Falcon Enterprise + 博迅 7×24 託管 SOC","ja":"Falcon Enterprise ＋ Brocent 24×7 Managed SOC"},"costAnchor":{"en":"Deal-Reg license + SOC from $450/mo (+$8/asset)","zh":"报备折扣授权 + 博迅 SOC $450/月起（+$8/资产）","zh-tw":"項目報備折扣 + 博迅 SOC $450/月起（+$8/資產）","ja":"案件登録割引 ＋ Brocent SOC 月額$450〜（+$8/資産）"},"stages":{"prevent":{"actor":"sensor","label":{"en":"Tuned policies + exclusions","zh":"博迅调优策略与白名单","zh-tw":"博迅調優策略與白名單","ja":"ポリシー最適化・除外設定"}},"hunt":{"actor":"cs_hunters","label":{"en":"24/7 OverWatch + Multi-Intel","zh":"OverWatch + 多源威胁情报","zh-tw":"OverWatch + 多源威脅情報","ja":"OverWatch＋多層脅威インテリ"}},"triage2am":{"actor":"brocent_soc","label":{"en":"\u003c15m P1 · M365 + FW correlated","zh":"\u003c15 分钟 P1 · 联动 M365/防火墙","zh-tw":"\u003c15 分鐘 P1 · 聯動 M365/防火牆","ja":"P1 \u003c15分 · M365＋FW横断分析"}},"remediate":{"actor":"brocent_soc","label":{"en":"RTR + 5-min FW block + APAC onsite","zh":"RTR 隔离 + 5 分钟封禁 + 现场恢复","zh-tw":"RTR 隔離 + 5 分鐘封鎖 + 現場復原","ja":"RTR隔離＋5分FW遮断＋現地復旧"}}},"verdict":{"en":"Unifies Falcon EDR, Entra ID & perimeter firewalls with \u003c15 min P1 SLA and zero per-GB SIEM overages.","zh":"按资产透明计费（零流量超支），统一联动 Falcon 终端、M365 身份、边界防火墙与亚太 14 地现场恢复。","zh-tw":"按資產透明計費（零流量超支），統一聯動 Falcon 終端、M365 身分、邊界防火牆與亞太 14 地現場復原。","ja":"GB従量課金なしでFalcon端末・Entra ID・境界FWを統合監視し、P1 15分以内封じ込めとAPAC現地復旧を完結。"}},{"id":"complete-mdr","title":{"en":"Falcon Complete (CrowdStrike 24/7 MDR)","zh":"Falcon Complete（原厂 7×24 全托管 MDR）","zh-tw":"Falcon Complete（原廠 7×24 全託管 MDR）","ja":"Falcon Complete（CrowdStrike 直轄 24/7 MDR）"},"costAnchor":{"en":"UK G-Cloud £240/yr · Market $25–$45/mo","zh":"公开基准 £240/年 · 市场 $25–$45/月","zh-tw":"公開基準 £240/年 · 市場 $25–$45/月","ja":"公開基準 £240/年 · 実勢 $25–$45/月"},"stages":{"prevent":{"actor":"sensor","label":{"en":"CS-managed prevention","zh":"原厂代管防护策略","zh-tw":"原廠代管防護策略","ja":"CS管理の予防ポリシー"}},"hunt":{"actor":"cs_hunters","label":{"en":"24/7 OverWatch + AI agents","zh":"OverWatch + AI 智能体","zh-tw":"OverWatch + AI 智能體","ja":"OverWatch＋AIエージェント"}},"triage2am":{"actor":"cs_mdr","label":{"en":"24/7 CS MDR SOC triages","zh":"原厂 SOC 7×24 秒级接警","zh-tw":"原廠 SOC 7×24 秒級接警","ja":"CS直轄SOCが24/7即時精査"}},"remediate":{"actor":"cs_mdr","label":{"en":"1-min surgical clean + $1M–$2M","zh":"1 分钟手术清理 + 赔付担保","zh-tw":"1 分鐘手術清理 + 賠付擔保","ja":"中央値1分遠隔修復＋最大$2M保証"}}},"verdict":{"en":"Maximum turnkey protection with contractual breach warranty.","zh":"零自建 SOC 人力负担，自带最高 200 万美元入侵赔付契约。","zh-tw":"零自建 SOC 人力負擔，自帶最高 200 萬美元入侵賠付契約。","ja":"自社SOC構築不要で、最大200万ドルの侵害防止保証まで付帯する最高峰構成。"}}],"addons":[{"id":"spotlight","code":"Falcon Exposure Mgmt / Spotlight","unitBadge":{"en":"Per Endpoint","zh":"按终端数计费","zh-tw":"依終端數計費","ja":"エンドポイント単位"},"baseReq":{"en":"Adds to Pro / Enterprise","zh":"可叠加于 Pro / Enterprise","zh-tw":"可疊加於 Pro / Enterprise","ja":"Pro / Enterprise に追加可"},"title":{"en":"Scanless Vulnerability & External Surface Management","zh":"无扫描器实时漏洞评估与攻击面管理","zh-tw":"無掃描器即時漏洞評估與攻擊面管理","ja":"スキャンレス脆弱性管理＆外部攻撃面可視化"},"summary":{"en":"Uses existing sensor data + ExPRT.AI to rank actively exploited CVEs on office and off-VPN laptops without Nessus/Qualys scan windows.","zh":"直接利用现有探针实时盘点脱网出差电脑的 CVE 漏洞，通过 ExPRT.AI 聚焦真正在野利用的高危补丁。","zh-tw":"直接利用現有探針即時盤點脫網出差電腦的 CVE 漏洞，透過 ExPRT.AI 聚焦真正在野利用的高危安全補丁。","ja":"追加スキャナ不要で社外PCのCVEをリアルタイム検出し、ExPRT.AIで悪用リスク順にパッチ優先度を特定。"}},{"id":"identity","code":"Falcon Next-Gen Identity Security","unitBadge":{"en":"Per User / Identity Tier","zh":"按活跃身份阶梯计费","zh-tw":"依活躍身分階梯計費","ja":"保護対象ID数ティア制"},"baseReq":{"en":"Standalone or Add-on","zh":"可独立或叠加采购","zh-tw":"可獨立或疊加採購","ja":"単体またはアドオン契約"},"title":{"en":"Active Directory, Entra ID & Non-Human Identity ITDR","zh":"混合 AD、Entra ID 与服务账号实时身份防护","zh-tw":"混合 AD、Entra ID 與服務帳號即時身分防護","ja":"ハイブリッドAD・Entra ID・非人間ID 脅威防御"},"summary":{"en":"Detects stolen credentials, lateral movement and RDP/LDAP abuse in real time, enforcing step-up MFA on legacy apps—and doubles Complete warranty to $2M.","zh":"80% 现代入侵始于凭证盗用：实时拦截内网横向移动并对老旧系统强制触发二次 MFA，可使 Complete 赔付上限翻倍至 $2M。","zh-tw":"80% 現代入侵始於憑證盜用：即時攔截內網橫向移動並對老舊系統強制觸發二次 MFA，可使 Complete 賠付上限翻倍至 $2M。","ja":"侵害の8割を占める認証情報悪用や横展開を即時遮断しレガシー環境にもMFAを強制。Complete保証上限も$2Mへ倍増。"}},{"id":"discover","code":"Falcon Discover (IT Hygiene)","unitBadge":{"en":"Per Endpoint","zh":"按终端数计费","zh-tw":"依終端數計費","ja":"エンドポイント単位"},"baseReq":{"en":"Bundled in Elite / Add-on","zh":"Elite 内含 / 可单独增购","zh-tw":"Elite 內含 / 可單獨增購","ja":"Elite同梱 / 単体追加可"},"title":{"en":"Rogue Device Discovery, Software & Account Hygiene","zh":"盲区未纳管资产发现、软件合规与特权账号审计","zh-tw":"盲區未納管資產發現、軟件合規與特權帳號審計","ja":"未管理端末の発見・ソフトウェア資産＆特権監査"},"summary":{"en":"Finds unprotected machines on branch subnets where someone forgot to install the sensor, tracks unauthorized software and audits local admin sprawl.","zh":"被动揪出分支机构子网中漏装探针的“裸奔”电脑与服务器，盘点盗版/未授权软件并收敛本地管理员权限泛滥。","zh-tw":"被動揪出分支機構子網中漏裝探針的「裸奔」電腦與服務器，盤點未授權軟件並收斂本機管理員權限氾濫。","ja":"拠点ネットワーク内のセンサー未導入端末を受動検知し、未承認ソフトやローカル管理者権限の乱用を可視化。"}},{"id":"ng-siem","code":"Falcon Next-Gen SIEM","unitBadge":{"en":"Per GB / Day Ingested","zh":"按每日接入日志 GB 计费","zh-tw":"依每日接入日誌 GB 計費","ja":"1日あたり取込GB従量制"},"baseReq":{"en":"Adds to Enterprise / Complete","zh":"叠加于 Enterprise / Complete","zh-tw":"疊加於 Enterprise / Complete","ja":"Enterprise / Complete に追加"},"title":{"en":"AI-Native SOC Log Consolidation (Replaces Legacy SIEM)","zh":"AI 原生高速日志中心（替代昂贵传统 SIEM）","zh-tw":"AI 原生高速日誌中心（替代昂貴傳統 SIEM）","ja":"AIネイティブ次世代SIEM（従来型SIEMからの刷新）"},"summary":{"en":"Falcon sensor telemetry is already natively in the platform at zero ingest fee; pay only for third-party firewall, M365, Okta and cloud daily GB volume.","zh":"Falcon 自有终端遥测已在平台内免流量费关联；仅需为额外接入的防火墙、M365、VPN 等第三方日志按日均 GB 付费。","zh-tw":"Falcon 自有終端遙測已在平台內免流量費關聯；僅需為額外接入的防火牆、M365、VPN 等第三方日誌依日均 GB 付費。","ja":"Falconセンサーデータの取込課金はゼロ。Fortinet等のFWやM365・クラウド等の外部ログ容量（GB/日）のみで経済的に統合。"}},{"id":"cloud-cnapp","code":"Falcon Cloud Security (CNAPP)","unitBadge":{"en":"Per Cloud VM / Node / Pod","zh":"按云主机 / 容器节点计费","zh-tw":"依雲主機 / 容器節點計費","ja":"クラウドVM / コンテナ単位"},"baseReq":{"en":"Standalone or Add-on","zh":"可独立或通过 Flex 池配置","zh-tw":"可獨立或透過 Flex 池配置","ja":"単体または Flex 枠適用"},"title":{"en":"Unified Agent + Agentless Cloud & Kubernetes Protection","zh":"无代理 CSPM + 运行时容器与云服务器防护（CNAPP）","zh-tw":"無代理 CSPM + 執行階段容器與雲服務器防護（CNAPP）","ja":"エージェント＋エージェントレス統合クラウド保護"},"summary":{"en":"Combines agentless cloud posture scanning (AWS, Azure, GCP, Alibaba Cloud workloads) with runtime eBPF Linux container and Kubernetes breach prevention.","zh":"结合无代理云配置合规基线扫描与运行时 Linux eBPF 容器防护，一套控制台覆盖办公终端与生产云工作负载。","zh-tw":"結合無代理雲端配置合規基線掃描與執行階段 Linux eBPF 容器防護，一套主控台涵蓋辦公終端與生產雲工作負載。","ja":"AWS/Azure/GCPの設定不備検出（CSPM）とLinux eBPFランタイム保護を統合し、社内PCとクラウド本番環境を一元防御。"}},{"id":"data-it","code":"Falcon Data Protection & Falcon for IT","unitBadge":{"en":"Per Endpoint","zh":"按终端数计费","zh-tw":"依終端數計費","ja":"エンドポイント単位"},"baseReq":{"en":"Adds to Enterprise / Flex","zh":"叠加于 Enterprise / Flex","zh-tw":"疊加於 Enterprise / Flex","ja":"Enterprise / Flex に追加"},"title":{"en":"Endpoint/GenAI Data Loss Prevention & Live IT Querying","zh":"终端 / 生成式 AI 数据防泄漏与自然语言远程运维","zh-tw":"終端 / 生成式 AI 數據防洩漏與自然語言遙距運維","ja":"ブラウザ/生成AI情報漏洩防止（DLP）＆IT運用自動化"},"summary":{"en":"Tracks sensitive file lineage across USB, web browsers and Shadow AI prompts without heavy legacy DLP agents, plus live osquery-style fleet patching.","zh":"无需部署笨重卡顿的传统 DLP 客户端，复用同一探针追踪源码/财务文件流向，并支持跨全网终端秒级配置查询与修复。","zh-tw":"無需部署笨重卡頓的傳統 DLP 客戶端，複用同一探針追蹤原始碼/財務檔案流向，並支援跨全網終端秒級配置查詢與修補。","ja":"重厚な従来型DLPエージェントを追加せず単一センサーでUSB・Web・生成AIへの機密持出しを制御し、全端末へのライブクエリ修復も実現。"}}],"scenarios":[{"id":"smb-under-100","fleetTag":{"en":"15–100 Endpoints · Lean IT","zh":"15–100 台终端 · 精简 IT 团队","zh-tw":"15–100 台終端 · 精簡 IT 團隊","ja":"15〜100台 · 専任セキュリティ不在"},"recommendedSku":"Falcon Go","budgetAnchor":{"en":"$59.99 / device / yr list","zh":"目录价 $59.99 / 台 / 年","zh-tw":"定價 $59.99 / 台 / 年","ja":"定価 $59.99 / 台 / 年"},"title":{"en":"Replacing noisy legacy AV without hiring security staff","zh":"淘汰卡顿传统杀毒，追求轻量零折腾的防勒索基线","zh-tw":"淘汰卡頓傳統防毒，追求輕量零折騰的防勒索基線","ja":"重い従来型アンチウイルスを刷新し、手軽にランサム対策を固めたい"},"rationale":{"en":"Deploys in minutes with \u003c1% CPU overhead and USB control. Note: if you already license Microsoft 365 Business Premium, compare Defender for Business configuration first.","zh":"几分钟内静默装完，CPU 占用低于 1% 且自带 USB 封禁。提示：若贵司已购买 M365 商业高级版，建议先由博迅评估现有 Defender 策略调优性价比。","zh-tw":"幾分鐘內靜默裝完，CPU 佔用低於 1% 且自帶 USB 封鎖。提示：若貴司已購買 M365 商務進階版，建議先由博迅評估現有 Defender 策略調優性價比。","ja":"CPU負荷1%未満で数分で導入完了、USB制御も標準付属。※M365 Business Premium契約済みの場合はDefender最適化との費用対効果比較を推奨。"}},{"id":"cyber-insurance-edr","fleetTag":{"en":"50–500 Endpoints · ISO 27001 / SOC 2","zh":"50–500 台终端 · 网络安全险 / 等保 / ISO","zh-tw":"50–500 台終端 · 網絡保安保險 / ISO 27001","ja":"50〜500台 · サイバー保険 / ISO 27001監査"},"recommendedSku":"Falcon Enterprise","budgetAnchor":{"en":"$184.99 list · Partner discount at 250+","zh":"目录价 $184.99 · 250 台起享渠道折让","zh-tw":"定價 $184.99 · 250 台起享通路折讓","ja":"定価 $184.99 · 250台〜パートナー割引"},"title":{"en":"Passing cyber-insurance, client security questionnaires & EDR mandates","zh":"满足欧美总部审计、客户安全尽调问卷与网络安全险 EDR 硬指标","zh-tw":"滿足歐美總部審計、客戶網絡保安盡調問卷與網絡保安保險 EDR 硬指標","ja":"サイバー保険加入条件・取引先セキュリティ監査・EDR必須要件の達成"},"rationale":{"en":"Underwriters and Big-4 auditors specifically verify continuous EDR telemetry and proactive hunting—Falcon Enterprise is CrowdStrike's lowest tier that satisfies both.","zh":"保险核保人与四大审计师会明确核验“持续性 EDR 遥测 + 威胁狩猎”——Falcon Enterprise 是 CrowdStrike 满足该合规门槛的最低起始版本（Go/Pro 不含 EDR）。","zh-tw":"保險核保人與四大審計師會明確核驗「持續性 EDR 遙測 + 威脅獵捕」——Falcon Enterprise 是 CrowdStrike 滿足該合規門檻的最低起始版本（Go/Pro 不含 EDR）。","ja":"保険引受審査や監査法人が求める「連続EDRログ記録＋脅威ハンティング」を満たす最下限ティアが Falcon Enterprise です（Go/Proは対象外）。"}},{"id":"no-247-soc","fleetTag":{"en":"100–2,000+ Endpoints · 24/7 Turnkey","zh":"100–2,000+ 台终端 · 无 7×24 自建 SOC","zh-tw":"100–2,000+ 台終端 · 無 7×24 自建 SOC","ja":"100〜2,000台超 · 24/7 自社SOC不在"},"recommendedSku":"Falcon Complete MDR","budgetAnchor":{"en":"UK G-Cloud £240/yr · Market $25–$45/mo","zh":"公开基准 £240/年 · 商业报价 $25–$45/月","zh-tw":"公開基準 £240/年 · 商業報價 $25–$45/月","ja":"公開基準 £240/年 · 実勢 $25–$45/月"},"title":{"en":"Eliminating 2:00 AM alert fatigue with guaranteed surgical remediation","zh":"拒绝“买了顶尖软件却没人看告警”，需要 7×24 兜底恢复与财务担保","zh-tw":"拒絕「買了頂尖軟件卻沒人看告警」，需要 7×24 兜底還原與財務擔保","ja":"「EDRを入れたが深夜アラートを見る人がいない」課題を根絶したい"},"rationale":{"en":"Hiring three shifts of L3 SOC analysts costs >$350,000/yr. Falcon Complete gives you CrowdStrike's own responders with a 1-minute median containment SLA and up to $2M breach warranty.","zh":"自聘三班倒安全分析师年成本超 250 万元；选择 Falcon Complete 可直接由原厂专家在 1 分钟中位时间内完成隔离与后门清理，远低于自建 SOC 成本。","zh-tw":"自聘三班倒網絡保安分析師年成本逾 HK$250 萬；選擇 Falcon Complete 可直接由原廠專家在 1 分鐘中位時間內完成隔離與後門清理，遠低於自建 SOC 成本。","ja":"24時間3交代のアナリスト採用には年数千万円が必要。Falcon Completeなら原メーカーSOCが中央値1分で封じ込め・復旧まで完結し保証も付帯します。"}},{"id":"apac-cross-border","fleetTag":{"en":"Multi-Hub APAC · HK / SG / JP / MNC WFOE","zh":"跨国多分支 · 香港 / 新加坡 / 日本 / 外资在华分支","zh-tw":"跨國多據點 · 香港 / 新加坡 / 日本 / 外資在華分支","ja":"APAC多拠点展開 · 日本 / 香港 / シンガポール / 中国外資拠点"},"recommendedSku":"Enterprise / Flex + Brocent SOC","budgetAnchor":{"en":"HKD / SGD / JPY / TWD / USD Deal-Reg invoice","zh":"支持 HKD / SGD / JPY / TWD / USD 报备本地结算","zh-tw":"支援 HKD / SGD / JPY / TWD / USD 項目報備本地結算","ja":"JPY / HKD / SGD / TWD / USD 案件登録・現地請求対応"},"title":{"en":"Deploying across APAC hubs & navigating Mainland China WFOE compliance","zh":"亚太跨国办公室统一纳管、外资在华（WFOE）合规边界与混合终端治理","zh-tw":"亞太跨國辦公室統一納管、外資在華（WFOE）合規邊界與混合終端治理","ja":"APAC拠点への一括展開と中国本土（WFOE）法規制・ハイブリッド端末統合運用"},"rationale":{"en":"Brocent manages project Deal-Registration pricing, cleans retired/duplicate sensor IDs before renewal (saving 10%–18%), verifies Mainland China WFOE cross-ISP connectivity, or pairs domestic PRC Bitdefender/ESET with overseas Falcon under one 24×7 Managed SOC.","zh":"博迅为您办理原厂项目报备（Deal Registration）阶梯折让、续费前清理退役/重复探针（平均节省 10%–18% 座席），协助外资 WFOE 验证跨境通信与数据合规；若含国内主体需人民币 6% 增值税专票，可采用“境内 Bitdefender/ESET + 境外 Falcon + 博迅 7×24 托管 SOC”统一治理。","zh-tw":"博迅為您辦理原廠項目報備（Deal Registration）階梯折讓、續約前清理退役/重複探針（平均節省 10%–18% 席次），協助外資 WFOE 驗證跨境連線與數據合規；若含中國內地主體需人民幣 6% 增值稅專票，可採用「境內 Bitdefender/ESET + 境外 Falcon + 博迅 7×24 託管 SOC」統一治理。","ja":"メーカー案件登録（Deal Registration）による特別単価適用、更新前の退役・重複センサー整理（平均10〜18%削減）、中国外資拠点（WFOE）の通信・越境データ法規検証を支援。中国国内法人で人民元増値税発票が必要な場合はBitdefender/ESET＋Brocent 24×7 SOCでの統合監視も構築可能です。"}}],"regional":[{"id":"apac-deal-reg","badge":{"en":"01 · HK · SG · JP · TW · SEA · US/EU","zh":"01 · 香港 · 新加坡 · 日本 · 台湾 · 东南亚 · 欧美","zh-tw":"01 · 香港 · 新加坡 · 日本 · 台灣 · 東南亞 · 歐美","ja":"01 · 日本 · 香港 · シンガポール · 台湾 · 東南アジア · 欧米"},"tone":"emerald","title":{"en":"Authorized Deal-Registration Quoting & Local Entity Invoicing","zh":"亚太及海外直供：一案一报备（Deal Registration）与多币种结算","zh-tw":"亞太及海外直供：一案一報備（Deal Registration）與多幣種結算","ja":"APAC・グローバル供給：案件登録（Deal Registration）見積と現地通貨請求"},"summary":{"en":"CrowdStrike does not issue a static reseller discount sheet—every commercial order outside self-service web checkout is priced per project through Deal Registration based on endpoint volume, module mix, and 1–3 year term.","zh":"除官网小额自助刷卡外，CrowdStrike 商业渠道全球均无固定静态批发价目表，所有企业采购均实行“一项目一报备（Deal Registration）”机制，依据终端规模、模块组合与 1–3 年锁定期核定专属折扣。","zh-tw":"除官網小額自助刷卡外，CrowdStrike 商業渠道全球均無固定靜態批發價目表，所有企業採購均實行「一項目一報備（Deal Registration）」機制，依據終端規模、模組組合與 1–3 年鎖定期核定專屬折扣。","ja":"CrowdStrike の法人チャネル調達には一律の固定卸価格表が存在せず、セルフ決済枠を超える法人案件はすべて「案件登録（Deal Registration）」を通じて台数・モジュール構成・契約年数に応じた個別特別単価が算出されます。"},"bullets":{"en":["Direct local contracting & tax-compliant invoicing via Brocent regional entities in HKD, SGD, JPY, TWD, USD, or EUR","Pre-procurement & pre-renewal sensor hygiene audit removes retired laptops and duplicate VDI IDs (cutting 10%–18% seat waste)","Falcon Flex annual pool structuring for 250+ endpoints or multi-module Identity + Exposure + Next-Gen SIEM stacks"],"zh":["通过博迅香港、新加坡、日本及海外实体本地签约，合规开具 HKD / SGD / JPY / TWD / USD / EUR 商业账单","采购与续费前先行审计清理离职退役电脑与克隆虚拟机重复 Sensor ID，平均直接削减 10%–18% 冗余座席支出","250+ 台终端或叠加身份/漏洞/SIEM 多模块客户，支持规划 Falcon Flex 年度弹性预算池锁定多年折让"],"zh-tw":["透過博迅香港、新加坡、日本及海外實體本地簽約，合規開立 HKD / SGD / JPY / TWD / USD / EUR 商業發票","採購與續約前先行審計清理離職退役電腦與複製虛擬機重複 Sensor ID，平均直接削減 10%–18% 冗餘席次支出","250+ 台終端或疊加身分/漏洞/SIEM 多模組客戶，支援規劃 Falcon Flex 年度彈性預算池鎖定多年折讓"],"ja":["Brocent の日本・香港・シンガポール等の各国法人経由で JPY / HKD / SGD / TWD / USD / EUR による現地請求書を発行","新規導入・更新前に退職者PCや重複VDIセンサーIDを棚卸し、平均10〜18%の不要ライセンスコストを削減","250台以上または複数アドオン併用時は「Falcon Flex」年間コミット枠による大幅割引と複数年価格ロックを設計"]},"ctaLabel":{"en":"Request APAC Deal-Reg Quote →","zh":"提交终端规模获取报备报价 →","zh-tw":"提交終端規模獲取報備報價 →","ja":"台数を伝えて案件登録見積を依頼 →"},"ctaTarget":"contact"},{"id":"china-wfoe-boundary","badge":{"en":"02 · Mainland China Boundary · DSL & PIPL","zh":"02 · 中国大陆销售边界 · 数据安全法 / 个保法","zh-tw":"02 · 中國內地銷售邊界 · 數據安全法 / 個保法","ja":"02 · 中国本土の販売規制境界 · データ安全法 / 個保法"},"tone":"amber","title":{"en":"Mainland China Direct-Sale Restriction & MNC WFOE Rollout Rules","zh":"中国大陆不开展境内直接商业销售：外资在华（WFOE）延伸部署红线","zh-tw":"中國內地不開展境內直接商業銷售：外資在華（WFOE）延伸部署紅線","ja":"中国本土での国内直接販売非対応と、外資系中国拠点（WFOE）展開時の遵守事項"},"summary":{"en":"CrowdStrike maintains no domestic commercial sales entity, onshore authorized distributor, or ICP-hosted cloud node in Mainland China (Falcon tenants reside in US-1, US-2, EU-1, and GovCloud). Domestic PRC entities cannot purchase Falcon locally in CNY.","zh":"CrowdStrike 在中国大陆境内未设立商业销售实体、无境内总代，亦无中国大陆本地 ICP 云节点（全球云端仅设于美国 US-1/US-2、欧洲 EU-1 等境外数据中心），因此不支持向中国大陆纯内资主体直接销售或开具境内人民币增值税发票。","zh-tw":"CrowdStrike 在中國內地未設立商業銷售實體、無境內總代，亦無中國內地本地 ICP 雲節點（全球雲端僅設於美國 US-1/US-2、歐洲 EU-1 等境外數據中心），因此不支援向中國內地純內資主體直接銷售或開立境內人民幣增值稅發票。","ja":"CrowdStrike は中国本土に販売法人・国内ディストリビューター・中国国内ICPクラウド拠点を持たず（クラウド基盤は米国 US-1/US-2・欧州 EU-1 等のみ）、中国国内法人への人民元建て直接販売には対応していません。"},"bullets":{"en":["Foreign-headquartered MNCs commonly extend an overseas HK/SG/US/EU master tenant to cover Mainland China WFOE offices under unified global SecOps","Legal & compliance teams must assess PRC Data Security Law (DSL) & PIPL cross-border telemetry transfer (process hashes, IPs, filenames, usernames) and exclude CIIO / MLPS Level 3+ restricted workloads","Brocent pre-validates TCP 443 sensor-to-cloud stability across China Telecom / Unicom / Mobile links before fleet rollout"],"zh":["跨国企业在华外商独资/合资分支（WFOE）：通常由境外总部或香港/新加坡主体签署全球协议，将境内分支办公终端纳入统一租户管理","合规红线评估：鉴于探针需向美/欧云端实时回传进程哈希、IP、文件路径与账号元数据，须由法务按《数据安全法》《个人信息保护法》评估跨境传输合规，关键信息基础设施（CIIO）及强本地化等保三级以上系统严禁接入境外云","跨境网络预检：博迅提供中国大陆三大运营商至 Falcon 云端（TCP 443）连通性与企业代理网关预验证，规避探针失联或策略延迟"],"zh-tw":["跨國企業在華外商獨資/合資分支（WFOE）：通常由境外總部或香港/新加坡主體簽署全球協議，將境內分支辦公終端納入統一租戶管理","合規紅線評估：鑒於探針需向美/歐雲端實時回傳進程雜湊、IP、檔案路徑與帳號元數據，須由法務按《數據安全法》《個人信息保護法》評估跨境傳輸合規，關鍵信息基礎設施（CIIO）及強本地化等保三級以上系統嚴禁接入境外雲","跨境網絡預檢：博迅提供中國內地三大電訊商至 Falcon 雲端（TCP 443）連通性與企業代理網關預驗證，規避探針失聯或策略延遲"],"ja":["外資系企業の中国現地法人（WFOE）：海外本社や香港・シンガポール法人のグローバル包括契約配下として中国拠点端末を単一テナントへ統合する運用が一般的","越境データ法規チェック：プロセスハッシュ・IP・ファイル名・ユーザー名等のメタデータが米欧クラウドへ送信されるため、中国『データ安全法』『個人情報保護法』に基づく法務確認が必須（重要情報インフラCIIOや等保3級以上の国内閉域要件システムは対象外）","通信疎通テスト：展開前に中国主要ISP環境からFalconクラウド（TCP 443）への接続安定性・プロキシ経路をBrocentが事前検証"]},"ctaLabel":{"en":"Consult APAC Cross-Border Architect →","zh":"咨询外资 WFOE 跨境合规架构 →","zh-tw":"諮詢外資 WFOE 跨境合規架構 →","ja":"中国WFOE越境構成を相談する →"},"ctaTarget":"contact"},{"id":"prc-domestic-soc-bridge","badge":{"en":"03 · PRC CNY 6% VAT + Unified 24×7 SOC","zh":"03 · 中国大陆人民币 6% 专票替代 + 统一 SOC","zh-tw":"03 · 中國內地人民幣 6% 專票替代 + 統一 SOC","ja":"03 · 中国国内人民元発票対応代替EDR ＋ 統合SOC"},"tone":"teal","title":{"en":"Domestic PRC Alternatives (Bitdefender / ESET) + Brocent 24×7 Managed SOC","zh":"国内主体合规平替（Bitdefender / ESET）+ 博迅 7×24 托管 SOC 统一监控","zh-tw":"中國內地主體合規替代（Bitdefender / ESET）+ 博迅 7×24 託管 SOC 統一監控","ja":"中国国内正規調達（Bitdefender / ESET）＋ Brocent 24×7 SOC によるグローバル一元監視"},"summary":{"en":"Need domestic Mainland China CNY procurement with 6% VAT Special Fapiao—or running a dual-stack estate across PRC plants and overseas offices? Brocent supplies authorized Bitdefender & ESET locally and unifies every alert in our 24×7 Managed SOC.","zh":"针对需要在境内正规采购并获取人民币 6% 增值税专用发票的企业，或“境内工厂/研发中心 + 海外香港/新加坡分支”的双栈集团，博迅提供国际一线合规替代方案，并通过新上线的 7×24 托管 SOC 实现跨品牌统一接警处置。","zh-tw":"針對需要在中國內地正規採購並獲取人民幣 6% 增值稅專用發票的企業，或「境內工廠/研發中心 + 海外香港/新加坡分支」的雙棧集團，博迅提供國際一線合規替代方案，並透過新上線的 7×24 託管 SOC 實現跨品牌統一接警處置。","ja":"中国国内法人での人民元決済・6%増値税専用発票が必要な場合や、「中国工場＋海外拠点」のハイブリッド環境には、中国国内で正規供給可能な国際ブランド（Bitdefender / ESET）と Brocent 24×7 Managed SOC を組み合わせた統合運用が最適です。"},"bullets":{"en":["Bitdefender GravityZone ($38.50–$94.50/device/yr list) & ESET PROTECT ($47.50/yr+): authorized Mainland China supply with 6% CNY VAT Fapiao and offline/on-prem relay support","Unified Dual-Stack Governance: run Falcon overseas + Bitdefender in Mainland China while correlating both + M365 + FortiGate/H3C firewalls in one console","Brocent 24×7 Managed SOC starts at $450/mo + $8/asset/mo (30-min onboarding, \u003c15 min P1 human containment, zero per-GB SIEM billing surprises)"],"zh":["Bitdefender GravityZone（目录价 $38.50–$94.50/台/年）与 ESET PROTECT（$47.50/台/年起）：支持中国大陆合规授权采购、开具 6% 人民币增值税专票及内网/离线中继部署","跨国双栈统一治理：支持“海外分支用 CrowdStrike Falcon + 中国大陆用 Bitdefender”，所有告警与 M365 身份、FortiGate/H3C 防火墙统一接入博迅安全运营中心","博迅 7×24 托管 SOC 仅 $450/月基座 + $8/资产/月起（30 分钟标准接入、P1 级严重威胁 \u003c15 分钟人工遏制、按资产一口价零日志流量超支）"],"zh-tw":["Bitdefender GravityZone（定價 $38.50–$94.50/台/年）與 ESET PROTECT（$47.50/台/年起）：支援中國內地合規授權採購、開立 6% 人民幣增值稅專票及內網/離線中繼部署","跨國雙棧統一治理：支援「海外分支用 CrowdStrike Falcon + 中國內地用 Bitdefender」，所有告警與 M365 身分、FortiGate/H3C 防火牆統一接入博迅安全運營中心","博迅 7×24 託管 SOC 僅 $450/月基座 + $8/資產/月起（30 分鐘標準接入、P1 級嚴重威脅 \u003c15 分鐘人工遏制、按資產一口價零日誌流量超支）"],"ja":["Bitdefender GravityZone（定価 $38.50〜$94.50/台/年）＆ ESET PROTECT（$47.50/年〜）：中国国内正規調達・6%人民元増値税発票・閉域リレー構成に対応","グローバル二刀流統合：海外拠点の CrowdStrike Falcon と中国拠点の Bitdefender に加え、M365 や FortiGate/H3C FW ログを単一SOCで横断相関分析","Brocent 24×7 Managed SOC は月額基本 $450 ＋ $8/資産〜（最短30分導入、P1重大脅威 \u003c15分有人封じ込め、GB従量課金超過ゼロ）"]},"ctaLabel":{"en":"Explore Brocent 24×7 Managed SOC →","zh":"查看博迅 7×24 托管 SOC 方案与价格 →","zh-tw":"查看博迅 7×24 託管 SOC 方案與價格 →","ja":"Brocent 24×7 Managed SOC 詳細を見る →"},"ctaTarget":"soc"}],"faq":[{"q":{"en":"How much does CrowdStrike Falcon cost per device in 2026–2027 — annual vs. monthly billing?","zh":"CrowdStrike Falcon 每台设备最新目录价是多少？年付与月付差价有多大？","zh-tw":"CrowdStrike Falcon 每台裝置最新公開定價是多少？年繳與月繳價差有多大？","ja":"CrowdStrike Falcon の1台あたり最新料金は？年払いと月払いの差額は？"},"a":{"en":"On CrowdStrike's public US pricing schedule (verified January 2027, USD excl. tax), annual self-service billing costs $59.99/device/year for Falcon Go ($5.00/mo equivalent, capped at 100 devices), $99.99/device/year for Falcon Pro ($8.33/mo equivalent), and $184.99/device/year for Falcon Enterprise ($15.42/mo equivalent). Monthly billing is $7.99, $14.99, and $19.99 per device/month respectively, meaning annual billing saves 23% to 44%. For 100+ endpoints or multi-year commitments, Deal-Registration quotes through Brocent typically unlock volume discounts below public list.","zh":"根据 CrowdStrike 官网核实的最新公开目录价（美元不含税）：按年计费时，Falcon Go 为 $59.99/台/年（折合 $5.00/月，硬性限 100 台以内）、Falcon Pro 为 $99.99/台/年（折合 $8.33/月）、Falcon Enterprise 为 $184.99/台/年（折合 $15.42/月）。若按月付费则分别为 $7.99、$14.99 和 $19.99/台/月——选择年付可立省 23% 至 44%。对于 100 台以上或多年期采购，通过博迅（Brocent）办理项目报备（Deal Registration）通常可获得低于官网目录价的阶梯折扣。","zh-tw":"根據 CrowdStrike 官網核實的最新公開定價（美元不含稅）：採年繳計費時，Falcon Go 為 $59.99/台/年（折合 $5.00/月，硬性限 100 台以內）、Falcon Pro 為 $99.99/台/年（折合 $8.33/月）、Falcon Enterprise 為 $184.99/台/年（折合 $15.42/月）。若採月繳則分別為 $7.99、$14.99 及 $19.99/台/月——選擇年繳可節省 23% 至 44%。針對百台以上或多年期採購，透過博迅（Brocent）辦理項目報備（Deal Registration）通常可取得低於官網定價的量價折扣。","ja":"CrowdStrike 公式サイトの公開定価（米ドル・税抜）では、年払いの場合 Falcon Go が年額 $59.99/台（月換算 $5.00・上限100台）、Falcon Pro が年額 $99.99/台（月換算 $8.33）、Falcon Enterprise が年額 $184.99/台（月換算 $15.42）です。月払いではそれぞれ月額 $7.99・$14.99・$19.99/台となるため、年払いを選択すると 23%〜44% のコスト削減になります。100台以上または複数年契約では、Brocent 経由の案件登録（Deal Registration）見積により公開定価を下回る段階割引の適用が可能です。"}},{"q":{"en":"Do Falcon Go ($59.99) or Falcon Pro ($99.99) include EDR for cyber-insurance compliance?","zh":"买 Falcon Go（$59.99）或 Falcon Pro（$99.99）算不算拥有 EDR？能过网络安全险审核吗？","zh-tw":"買 Falcon Go（$59.99）或 Falcon Pro（$99.99）算不算擁有 EDR？能通過網絡保安保險審核嗎？","ja":"Falcon Go ($59.99) や Falcon Pro ($99.99) に EDR は含まれますか？サイバー保険要件を満たせますか？"},"a":{"en":"No. Both Falcon Go and Falcon Pro are Endpoint Protection Platform (EPP / Next-Gen Antivirus) bundles—they block malware and provide basic detection trees, but neither includes Falcon Insight XDR continuous endpoint telemetry, retrospective threat hunting, or full Real-Time Response. If an insurer, SOC 2 / ISO 27001 auditor, or enterprise client mandates EDR, Falcon Enterprise ($184.99/device/year list) is the minimum qualifying tier.","zh":"不算。这是企业选型时最关键的分水岭：Falcon Go 与 Falcon Pro 均属于终端防护（EPP / 新一代防毒）版本，虽然共用同一枚轻量探针拦截恶意程序，但均不包含 Falcon Insight XDR 持续遥测记录与深度回溯响应。如果贵司面临网络安全险核保、ISO 27001 / SOC 2 审计或集团总部强制要求部署 EDR，最低必须选择 Falcon Enterprise（目录价 $184.99/台/年）。","zh-tw":"不算。這是企業選型時最關鍵的分水嶺：Falcon Go 與 Falcon Pro 均屬於終端防護（EPP / 新一代防毒）版本，雖然共用同一枚輕量探針攔截惡意程式，但均不包含 Falcon Insight XDR 持續遙測記錄與深度回溯應變。若貴司面臨網絡保安保險核保、ISO 27001 / SOC 2 審計或集團總部強制要求部署 EDR，最低必須選擇 Falcon Enterprise（定價 $184.99/台/年）。","ja":"いいえ、含まれません。Falcon Go と Falcon Pro は次世代アンチウイルス（EPP）層にとどまり、継続的な証跡記録や遡及調査を行う「Falcon Insight XDR（EDR）」は非搭載です。サイバー保険の引受条件や ISO 27001 / SOC 2 監査、親会社・取引先から EDR 導入を求められている場合は、Falcon Enterprise（定価 $184.99/台/年）以上が必須となります。"}},{"q":{"en":"What is the difference between Falcon Enterprise, Falcon Complete MDR, and pairing Enterprise with Brocent 24×7 Managed SOC?","zh":"Falcon Enterprise、原厂 Complete MDR 与“Enterprise + 博迅 7×24 托管 SOC”三种方案怎么选？","zh-tw":"Falcon Enterprise、原廠 Complete MDR 與「Enterprise + 博迅 7×24 託管 SOC」三種方案怎麼選？","ja":"Falcon Enterprise 単体、Complete MDR、および「Enterprise＋Brocent 24×7 SOC」の違いと選び方は？"},"a":{"en":"In Falcon Enterprise ($184.99/yr), OverWatch hunts 24/7, but when an intrusion hits at 2:30 AM your own IT staff must wake up to isolate and clean the host. Falcon Complete MDR (~$25–$45/device/mo, UK G-Cloud £240/yr baseline) puts CrowdStrike's own responders on keyboard for 1-minute median containment and up to a $2M endpoint breach warranty. Pairing Falcon Enterprise with Brocent's 24×7 Managed SOC (from $450/mo + $8/asset/mo, \u003c15 min P1 SLA) extends 24/7 human containment beyond endpoints to correlate Microsoft 365 Entra ID, FortiGate/SonicWall/H3C firewalls, NAS servers, and APAC onsite recovery without per-GB SIEM overages.","zh":"核心区别在于“凌晨谁来动手处置”以及“防护视野是否跨出终端”：① 仅买 Falcon Enterprise 时，OverWatch 发现入侵后会发告警，但需贵司人员半夜起床敲命令隔离清理；② 原厂 Falcon Complete MDR（约 $25–$45/台/月）由 CrowdStrike 团队在 1 分钟中位时间内包办终端清理并附带最高 $200 万赔付担保；③ 若您希望同时把 Microsoft 365 账号异常登录、边界防火墙、服务器与多品牌终端统一纳管，选择“Falcon Enterprise + 博迅 7×24 托管 SOC（$450/月 + $8/资产/月起，P1 \u003c15 分钟遏制）”可在更优总预算下获得跨身份、网络与亚太 14 地现场恢复的全栈闭环。","zh-tw":"核心差別在於「凌晨誰來動手處置」以及「防護視野是否跨出終端」：① 僅買 Falcon Enterprise 時，OverWatch 發現入侵後會發告警，但需貴司人員半夜起床敲指令隔離清理；② 原廠 Falcon Complete MDR（約 $25–$45/台/月）由 CrowdStrike 團隊在 1 分鐘中位時間內包辦終端清理並附帶最高 $200 萬賠付擔保；③ 若您希望同時把 Microsoft 365 帳號異常登入、邊界防火牆、服務器與多品牌終端統一納管，選擇「Falcon Enterprise + 博迅 7×24 託管 SOC（$450/月 + $8/資產/月起，P1 \u003c15 分鐘遏制）」可在更優總預算下獲得跨身分、網絡與亞太 14 地現場復原的全棧閉環。","ja":"違いは「深夜の実動対応主体」と「監視対象の範囲」です。① Falcon Enterprise 単体は深夜検知時の隔離・復旧を自社人員が行います。② Falcon Complete MDR（実勢 $25〜$45/台/月）はメーカー直轄SOCが中央値1分で端末封じ込め・完全除去まで代行し最大$2M保証が付帯します。③「Falcon Enterprise ＋ Brocent 24×7 Managed SOC（月額$450＋$8/資産〜、P1 \u003c15分封じ込め）」は、エンドポイントだけでなく Microsoft 365 / Entra ID・境界ファイアウォール・サーバーまでGB従量課金なしで統合相関監視し、APAC現地オンサイト復旧までカバーしたい企業に最適です。"}},{"q":{"en":"Why is Falcon Elite no longer shown on CrowdStrike's US checkout page, and what is Falcon Flex?","zh":"为什么 CrowdStrike 官网自助页看不到 Falcon Elite 了？什么是 Falcon Flex？","zh-tw":"為什麼 CrowdStrike 官網自助頁看不到 Falcon Elite 了？什麼是 Falcon Flex？","ja":"公式サイトの料金表から Falcon Elite が消えた理由は？Falcon Flex とは何ですか？"},"a":{"en":"CrowdStrike streamlined its public web checkout to three self-service cards (Go, Pro, Enterprise) plus Falcon Complete MDR. Enterprise buyers who previously chose Falcon Elite (Enterprise + Discover IT Hygiene + Identity Protection) now procure either custom Deal-Registration bundles or a Falcon Flex agreement—a pre-committed annual spend pool that unlocks volume discounts across the 28+ module Falcon portfolio and lets you swap or activate modules (Cloud, Identity, Exposure, Next-Gen SIEM) without deploying any new agent.","zh":"CrowdStrike 将官网在线刷卡页精简为三档自助套餐（Go、Pro、Enterprise）与全托管 Complete。原先面向中大型企业的 Falcon Elite（Enterprise + Discover 资产卫生 + Identity 身份防护）现已全面转向线下项目报备定制，或采用最新的 Falcon Flex 弹性商业模式——企业预先锁定年度总授权池享受大客户折扣，可在全系 28+ 个模块（云安全、身份、暴露面、下一代 SIEM 等）间按年灵活调配激活，全程无需重装客户端。","zh-tw":"CrowdStrike 將官網線上刷卡頁精簡為三檔自助方案（Go、Pro、Enterprise）與全託管 Complete。原先面向中大型企業的 Falcon Elite（Enterprise + Discover 資產衛生 + Identity 身分防護）現已全面轉向線下項目報備客製，或採用最新的 Falcon Flex 彈性商業模式——企業預先鎖定年度總授權池享受大客戶折扣，可在全系 28+ 個模組（雲安全、身分、暴露面管理、下一代 SIEM 等）間按年靈活調配啟用，全程無需重裝客戶端。","ja":"CrowdStrike は Web 直販ページをセルフ購入可能な 3 プラン（Go・Pro・Enterprise）と Complete MDR に整理しました。従来の Falcon Elite（Enterprise＋Discover＋Identity）相当の構成は現在、案件登録による個別バンドル見積、または「Falcon Flex」契約（年間コミット枠内で Cloud・Identity・Exposure・Next-Gen SIEM など全モジュールを追加エージェント不要で自在に選択・年次入替できる柔軟な契約形態）として提供されています。"}},{"q":{"en":"How much does Falcon Complete MDR actually cost in public benchmarks?","zh":"Falcon Complete MDR 官网不公开标价，真实采购预算大概在什么水平？","zh-tw":"Falcon Complete MDR 官網不公開標價，真實採購預算大概在什麼水平？","ja":"「個別見積」となっている Falcon Complete MDR の実際の価格目安はいくらですか？"},"a":{"en":"While CrowdStrike marks Falcon Complete as 'Contact sales' on its commercial site, its official UK G-Cloud 15 public-sector pricing schedule lists Falcon Complete MDR at £240 per endpoint/year (£20/month, ~US$25/device/month) on a 2-year, 50-endpoint baseline with 7-day search retention, plus 12% for Express Support. Across commercial deployments stacking longer retention, Identity ITDR or Cloud workload MDR, effective pricing typically lands between US$25 and US$45 per device/month before 500+ endpoint volume tiers.","zh":"虽然商业官网显示“联系销售”，但 CrowdStrike 在英国政府数字采购平台（UK G-Cloud 15）备案的官方公开价目表给出了明确基准：50 台起、2 年期、含 7 天搜索留存的 Falcon Complete MDR 标准目录价为 £240/台/年（£20/月，折合约 US$25/台/月），Express 技术支持另按订阅额 12% 计收。在商业部署中，若叠加更长日志留存期、身份威胁（Identity）或云服务器模块，综合单价通常落在 US$25–$45/台/月区间；500 台以上规模可申请显著阶梯折让。","zh-tw":"雖然商業官網顯示「聯絡銷售」，但 CrowdStrike 在英國政府數碼採購平台（UK G-Cloud 15）備案的官方公開價目表給出了明確基準：50 台起、2 年期、含 7 天搜尋留存的 Falcon Complete MDR 標準定價為 £240/台/年（£20/月，折合約 US$25/台/月），Express 技術支援另按訂閱額 12% 計收。在商業部署中，若疊加更長日誌留存期、身分威脅（Identity）或雲服務器模組，綜合單價通常落在 US$25–$45/台/月區間；500 台以上規模可申請顯著階梯折讓。","ja":"商用Webサイトでは「要問合せ」ですが、CrowdStrike が英国政府調達基盤（UK G-Cloud 15）に提出した公式価格表では、50台〜・2年契約・7日間検索保持のベース構成で年額 £240/台（月額 £20、米ドル換算で約 $25/台/月）、Express Support 追加が契約額の +12% と明記されています。商用環境で長期ログ保持や Identity・Cloud MDR を組み合わせる場合の実勢予算は月額 US$25〜$45/台前後が目安となり、500台以上の規模ではボリューム割引が効きます。"}},{"q":{"en":"Is CrowdStrike Falcon allowed to be sold in Mainland China, and how do MNC WFOEs or domestic PRC firms deploy compliantly?","zh":"CrowdStrike 在中国大陆允许直接销售吗？外资在华分支（WFOE）与国内企业该如何合规选型？","zh-tw":"CrowdStrike 在中國內地允許直接銷售嗎？外資在華分支（WFOE）與內地企業該如何合規選型？","ja":"CrowdStrike は中国本土で直接購入できますか？外資系中国拠点（WFOE）や現地法人の対応策は？"},"a":{"en":"CrowdStrike does not operate a domestic commercial sales entity, onshore distributor, or local ICP cloud node in Mainland China, so it is not sold directly to domestic PRC entities in CNY. Two compliant architectures are standard: (1) Foreign-headquartered MNCs procure Falcon via their Hong Kong, Singapore, Japan, US, or EU entity and extend the global tenant to WFOE endpoints after verifying PRC Data Security Law (DSL) / PIPL cross-border metadata rules (excluding CIIO / MLPS Level 3+ systems) and testing cross-ISP TCP 443 connectivity; (2) Domestic PRC companies requiring 6% CNY VAT Special Fapiao—or dual-stack groups—deploy authorized Bitdefender GravityZone or ESET PROTECT in Mainland China and unify all alerts with overseas Falcon under Brocent's 24×7 Managed SOC.","zh":"CrowdStrike 在中国大陆境内未设商业销售公司、无境内授权总代，亦无本地 ICP 云节点（云端位于美/欧），因此不在中国大陆开展境内人民币直接商业销售。企业通常按主体性质采取两种合规路径：① 外资跨国企业在华分支（WFOE）：由境外总部或香港/新加坡主体统一采购全球授权并覆盖境内办公终端，上线前须结合《数据安全法》《个人信息保护法》评估安全遥测元数据出境合规（排除 CIIO 与强本地化等保三级以上系统），并由博迅验证三大运营商跨境 TCP 443 连通性；② 需境内签约及 6% 人民币增值税专票的主体：在中国大陆合规采购国际一线替代方案 Bitdefender GravityZone 或 ESET PROTECT，并通过博迅 7×24 托管 SOC 与海外分支统一关联监控。","zh-tw":"CrowdStrike 在中國內地未設商業銷售公司、無境內授權總代，亦無本地 ICP 雲節點（雲端位於美/歐），因此不在中國內地開展境內人民幣直接商業銷售。企業通常按主體性質採取兩種合規路徑：① 外資跨國企業在華分支（WFOE）：由境外總部或香港/新加坡主體統一採購全球授權並覆蓋境內辦公終端，上線前須結合《數據安全法》《個人信息保護法》評估安全遙測元數據出境合規（排除 CIIO 與強本地化等保三級以上系統），並由博迅驗證三大電訊商跨境 TCP 443 連通性；② 需境內簽約及 6% 人民幣增值稅專票的主體：在中國內地合規採購國際一線替代方案 Bitdefender GravityZone 或 ESET PROTECT，並透過博迅 7×24 託管 SOC 與海外分支統一關聯監控。","ja":"CrowdStrike は中国本土に販売法人・国内代理店・現地ICPクラウドを持たないため、中国国内法人への人民元建て直接販売は行われていません。実務では以下の2パターンで適法に運用します。① 外資系中国拠点（WFOE）：海外本社や香港・シンガポール・日本法人でグローバル契約を締結し、中国『データ安全法』『個人情報保護法』上の越境メタデータ送信要件（重要情報インフラCIIO・等保3級以上を除く）およびISP通信疎通を確認した上で展開。② 中国国内契約・6%人民元増値税発票が必要な法人：中国国内で正規供給される Bitdefender GravityZone または ESET PROTECT を採用し、海外拠点の Falcon と併せて Brocent 24×7 Managed SOC で一元監視します。"}},{"q":{"en":"Are cloud servers priced the same as laptops, and how does Brocent optimize our total renewal cost?","zh":"服务器与普通办公电脑同价吗？通过博迅报备采购与运维如何降低总拥有成本（TCO）？","zh-tw":"服務器與一般辦公電腦同價嗎？透過博迅報備採購與運維如何降低總擁有成本（TCO）？","ja":"サーバーもPCと同額ですか？Brocent経由で調達・運用するTCO削減メリットは？"},"a":{"en":"Standard Windows/macOS/Linux endpoints and physical/VM servers covered under Falcon Go, Pro, and Enterprise share the per-device endpoint license model, whereas dedicated Cloud Workload Protection (CNAPP container nodes, pods, and agentless CSPM) is licensed on workload units. Brocent lowers your total cost in three concrete ways: (1) auditing retired laptops and duplicate VDI sensor IDs before renewal (typically cutting 10%–18% wasted seats), (2) registering project Deal-Registration & multi-year volume breakpoints, and (3) issuing compliant local invoices in HKD, SGD, JPY, TWD, USD, or EUR with multilingual deployment across 14+ APAC hubs.","zh":"在基础终端防护（Go / Pro / Enterprise）框架下，常规 Windows / Linux 服务器与办公电脑共用按台授权机制；若启用云原生高级模块（Falcon Cloud Security 容器节点、Pod 及无代理 CSPM），则按云工作负载单元独立计价。博迅通过三重动作帮客户压降真实总成本：① 采购/续费前清理离职退役电脑与克隆虚拟机重复 Sensor ID（通常直接削减 10%–18% 僵尸座席浪费）；② 申请原厂项目报备（Deal Registration）阶梯折扣与多年锁价；③ 提供香港港币、新加坡新币、日本日元、新台币、美元或欧元本地合规发票结算，并配套亚太 14 地多语种工程交付。","zh-tw":"在基礎終端防護（Go / Pro / Enterprise）框架下，常規 Windows / Linux 服務器與辦公電腦共用按台授權機制；若啟用雲原生進階模組（Falcon Cloud Security 容器節點、Pod 及無代理 CSPM），則按雲端工作負載單元獨立計價。博迅透過三重動作幫客戶壓降真實總成本：① 採購/續約前清理離職退役電腦與複製虛擬機重複 Sensor ID（通常直接削減 10%–18% 殭屍席次浪費）；② 申請原廠項目報備（Deal Registration）階梯折扣與多年鎖價；③ 提供香港港幣、新加坡新幣、日本日圓、新台幣、美元或歐元本地合規發票結算，並配套亞太 14 地多語種工程交付。","ja":"通常の Windows / Linux サーバーは Go / Pro / Enterprise のデバイス単位ライセンスで保護可能ですが、コンテナやKubernetes、エージェントレスCSPMを含む Falcon Cloud Security（CNAPP）はワークロード単位の別体系となります。Brocent 経由で導入いただくことで、①更新前の退役PC・重複VDIセンサーIDの棚卸クレンジング（平均10〜18%の無駄ライセンス削減）、②メーカー案件登録（Deal Registration）による数量割引・複数年価格ロックの適用、③JPY・HKD・SGD・TWD・USD・EURでの現地法人請求書発行とAPAC14拠点バイリンガル展開支援を一括でご提供します。"}}],"ui":{"en":{"eyebrow":"CrowdStrike Falcon","seoTitle":"CrowdStrike Falcon Pricing 2027: Go, Pro, Enterprise & Complete MDR Comparison | Brocent","seoDescription":"Verified CrowdStrike Falcon pricing ($59.99 Go, $99.99 Pro, $184.99 Enterprise, £240/yr G-Cloud & $25–$45/mo Complete MDR), 20-row tier matrix, APAC Deal-Reg & China WFOE guide.","verifiedBadge":"Public Pricing Verified 2027-01-02 · USD Excl. Tax · Valid Through 2027-06-30 · UK G-Cloud 15 MDR Benchmark","h1":"CrowdStrike Falcon pricing & horizontal tier comparison","intro":"Every CrowdStrike bundle runs on the exact same lightweight Falcon sensor (\u003c1% CPU)—higher tiers activate EDR telemetry, 24/7 human threat hunting, identity protection, or turnkey SOC remediation in the cloud. Compare verified annual vs. monthly list rates, 100-device caps, 2:00 AM operational ownership, and APAC / Mainland China compliance boundaries side by side.","heroMetrics":[{"value":"$59.99/yr","label":"Falcon Go entry (≤100 cap)"},{"value":"$184.99/yr","label":"Enterprise EDR + XDR baseline"},{"value":"23%–44%","label":"Saved on annual vs. monthly"},{"value":"Up to $2M","label":"Complete MDR breach warranty"}],"heroJumpMatrix":"Compare 20 features across 5 tiers ↓","archCardEyebrow":"Single-Agent Cloud Escalation","archCardTitle":"One Falcon sensor — 5 progressive protection rings","archCardSub":"Zero re-deployment when upgrading from NGAV to XDR or 24/7 MDR","archSensorBadge":"Single Kernel/User Sensor · \u003c 1% CPU · Win / Mac / Linux / Mobile","archFooterLeft":"L1–L4: Self or Brocent 24×7 SOC","archFooterRight":"L5: CrowdStrike 24/7 surgical clean","platformHeading":"Falcon subscription tiers & live fleet budget estimator","platformSub":"Toggle annual vs. monthly billing and slide your endpoint count to inspect real list totals (USD excl. tax), the 100-device Go ceiling, and 250+ endpoint Deal-Registration discount thresholds.","managedHeading":"Turnkey 24/7 managed detection & response (Agentic MDR)","billingAnnual":"Annual Billing","billingAnnualSave":"Save 23%–44%","billingMonthly":"Monthly Billing","fleetCalcLabel":"Simulate Fleet Size","fleetDevicesUnit":"endpoints","fleetEstimateLabel":"Est. fleet list total","fleetCapExceeded":"Unavailable > 100 devices (auto-upgrade to Pro/Enterprise)","fleetVolumeHint":"Volume breakpoint reached (250+ endpoints): ask Brocent for project Deal-Registration discounting below public list.","trialStripBadge":"15-Day Free Trial · 30-Day Refund Window","trialStripText":"CrowdStrike provides a 15-day no-credit-card trial (Falcon Prevent + Device Control + Mobile + Express Support) and a 30-day refund guarantee on annual self-service orders.","perDeviceYear":"/ device / year","perDeviceMonth":"/ device / month","perDeviceMonthRange":"/ device / month","equivPerMonth":"eq. / mo billed annually","saveVsMonthly":"off monthly rate","custom":"Deal-Reg quote","popular":"EDR Baseline · Most Popular","includedLabel":"Key capabilities unlocked","boundaryLabel":"Operational boundary","getQuote":"Request Deal-Reg quote →","matrixEyebrow":"Horizontal Capability Matrix","matrixHeading":"Side-by-side comparison across all 5 CrowdStrike subscriptions","matrixSub":"CrowdStrike removed the detailed module matrix from its public checkout page in 2026. Below is the complete, module-verified technical breakdown across Go, Pro, Enterprise, channel-quoted Elite, and Falcon Complete MDR.","matrixDiffToggle":"Show differences only","matrixMobileCompareLabel":"Mobile side-by-side diff — select any two tiers:","matrixMobileVs":"VS","matrixCategories":{"all":"All Capabilities (20)","prevention":"Prevention & Firewall (5)","edr_hunting":"EDR, XDR & Hunting (5)","identity_ai":"Identity, Hygiene & AI (5)","operations_licensing":"24/7 MDR, Warranty & Terms (5)"},"statusLabels":{"included":"Included","partial":"Partial","addon":"Add-on","none":"Not included"},"swimlaneEyebrow":"Operational Reality Check","swimlaneHeading":"Buying the license vs. answering alerts at 2:00 AM","swimlaneSub":"Software licenses alone do not isolate a compromised finance laptop overnight. Compare who executes each stage of an active intrusion across self-managed Falcon, Brocent 24×7 Managed SOC, and Falcon Complete MDR.","swimlaneCols":{"model":"Operating Model","prevent":"01 · Automated Prevention","hunt":"02 · Threat Hunting","triage":"03 · 2:00 AM Alert Triage","remediate":"04 · Host Containment & Clean","verdict":"Governance Fit"},"addonsEyebrow":"Modular Expansion · Zero Extra Agents","addonsHeading":"High-impact Falcon add-on modules & Falcon Flex licensing","addonsSub":"Activate vulnerability, identity, SIEM, cloud and DLP modules instantly on your existing Falcon console without pushing a second agent to endpoints.","flexCalloutTitle":"250+ endpoints or stacking 2+ add-on modules? Ask about Falcon Flex.","flexCalloutBody":"Instead of locked per-SKU line items, Falcon Flex commits an annual spend pool via Deal Registration—letting you activate or swap Identity, Exposure Management, Cloud CNAPP, and Next-Gen SIEM modules as priorities shift.","scenariosEyebrow":"Procurement Decision Matrix","scenariosHeading":"Which CrowdStrike tier fits your fleet & compliance mandate?","scenariosSub":"Match your headcount, audit requirement, and internal SecOps staffing to the right tier without overbuying.","regionalEyebrow":"APAC Procurement & Mainland China Regulatory Guide","regionalHeading":"Deal-Registration quoting, Mainland China WFOE rules & PRC domestic alternatives","regionalSub":"Understand how CrowdStrike commercial quoting works across Asia-Pacific, where Mainland China's direct-sale and cross-border telemetry boundaries lie, and how dual-stack groups unify PRC and overseas endpoints under Brocent 24×7 Managed SOC.","peerCompareHeading":"Benchmarking CrowdStrike against peer endpoint platforms & 24×7 Managed SOC?","peerCompareSub":"Compare verified public list prices across Brocent's endpoint catalog, audit your M365 tenant, or add asset-based 24×7 Managed SOC with zero per-GB SIEM overages.","faqEyebrow":"CrowdStrike Licensing, China Compliance & MDR FAQ","faqHeading":"Seven procurement & compliance questions buyers ask before signing","ctaHeading":"Rolling out or renewing CrowdStrike Falcon across Asia-Pacific?","ctaBody":"Send us your endpoint count, server mix, and operating jurisdictions. Brocent audits stale/duplicate sensor seats, registers Deal-Registration volume pricing, invoices locally in HKD/SGD/JPY/TWD/USD/EUR, and provides 24×7 Managed SOC across APAC & hybrid PRC estates.","ctaSecondary":"Explore 24×7 Managed SOC ($450/mo+) →","ctaTertiary":"All Endpoint Security vendors →"},"zh":{"eyebrow":"CrowdStrike Falcon","seoTitle":"CrowdStrike Falcon 2027 最新价格与全版本横向对比（含中国合规选型）| 博迅","seoDescription":"核实 CrowdStrike 公开目录价（Go $59.99、Pro $99.99、Enterprise $184.99/台/年，含 Complete MDR 政府采购基准）、20 项模块对比矩阵、亚太报备机制及中国大陆合规指南。","verifiedBadge":"公开价格核实 2027-01-02 · 美元不含税（有效期至 2027-06-30）· 含英国 G-Cloud 15 政府采购公开基准","h1":"CrowdStrike Falcon 最新价格与五档订阅横向功能对比","intro":"CrowdStrike 全系订阅均运行在同一枚超轻量级 Falcon 探针之上（CPU 占用 \u003c1%）——升级版本无需重装软件，直接在云端解锁全量 EDR 遥测、7×24 专家威胁狩猎、身份防护或 MDR 闭环处置。一页看清年付/月付真实差价、100 台硬上限、“凌晨 2 点接警”责任边界，以及亚太项目报备与中国大陆外资合规红线。","heroMetrics":[{"value":"$59.99/年","label":"Falcon Go 入门价（限 100 台）"},{"value":"$184.99/年","label":"Enterprise 全量 EDR+XDR 基线"},{"value":"立省 23%–44%","label":"年付相比按月付费折让幅度"},{"value":"最高 $200 万","label":"Complete MDR 入侵赔付担保"}],"heroJumpMatrix":"查看 5 档订阅 × 20 项功能横向矩阵 ↓","archCardEyebrow":"单一探针 · 云端分级解锁架构","archCardTitle":"一枚 Falcon 探针 —— 五层递进防御能力环","archCardSub":"从基础防毒平滑演进至 XDR 与 7×24 专家响应，终端零重装","archSensorBadge":"单一内核/用户态轻量探针 · CPU \u003c 1% · Win / Mac / Linux / 移动端","archFooterLeft":"L1–L4：自管或博迅 7×24 SOC","archFooterRight":"L5：原厂 7×24 包办清理","platformHeading":"Falcon 订阅阶梯定价与企业终端规模实时测算器","platformSub":"一键切换“年付 / 月付”计费模式并拖动终端数量滑块，实时测算全公司目录总预算（美元不含税）、验证 Go 版 100 台硬性上限及 250+ 台项目报备折扣门槛。","managedHeading":"原厂 7×24 全托管检测与响应（Falcon Complete Agentic MDR）","billingAnnual":"按年计费","billingAnnualSave":"省 23%–44%","billingMonthly":"按月计费","fleetCalcLabel":"测算企业终端规模","fleetDevicesUnit":"台终端","fleetEstimateLabel":"当前规模目录总价估算","fleetCapExceeded":"超 100 台不可选（需自动升档至 Pro / Enterprise）","fleetVolumeHint":"已达 250+ 台批量阶梯门槛：联系博迅（Brocent）办理项目报备（Deal Registration）可申请低于官网目录价的多级折扣与多年锁价。","trialStripBadge":"15 天免信用卡试用 · 年付 30 天退款保障","trialStripText":"CrowdStrike 官方提供 15 天免费试用（含 Falcon Prevent + 外设管控 + 移动端防护 + Express 支持），且自助年付订单享 30 天内取消全额退款政策。","perDeviceYear":"/ 台设备 / 年","perDeviceMonth":"/ 台设备 / 月","perDeviceMonthRange":"/ 台设备 / 月","equivPerMonth":"年付折合每月","saveVsMonthly":"相比月付节省","custom":"项目报备报价","popular":"EDR 合规基线 · 最受欢迎","includedLabel":"该版本解锁核心能力","boundaryLabel":"能力与运维边界提醒","getQuote":"申请项目报备报价 →","matrixEyebrow":"五档订阅全维度横向对比","matrixHeading":"CrowdStrike 5 大订阅版本 × 20 项安全模块与服务深度拆解","matrixSub":"CrowdStrike 已于 2026 年起精简官网购买页底部的详细模块对照表。博迅安全顾问团队基于原厂技术规格书，为您完整还原 Go、Pro、Enterprise、报备定制 Elite 与 Complete MDR 的横向差异。","matrixDiffToggle":"仅高亮显示差异项","matrixMobileCompareLabel":"手机端双版本并排对比 —— 任选两档自由比对：","matrixMobileVs":"对比","matrixCategories":{"all":"全部对比维度 (20)","prevention":"基础防毒与防火墙 (5)","edr_hunting":"EDR / XDR 与威胁狩猎 (5)","identity_ai":"身份、资产卫生与 AI (5)","operations_licensing":"7×24 响应、赔付担保与条款 (5)"},"statusLabels":{"included":"默认包含","partial":"部分包含","addon":"可增购","none":"不支持"},"swimlaneEyebrow":"安全运营责任边界（RACI 泳道）","swimlaneHeading":"买齐软件授权 ≠ 凌晨 2:00 有人替您隔离中毒电脑","swimlaneSub":"超过 70% 的勒索加密发生在夜间与节假日。直观对比自管软件、叠加博迅 7×24 托管 SOC（$450/月起）与原厂 Complete MDR 四种模式下的真实响应闭环。","swimlaneCols":{"model":"订阅与运营模式","prevent":"01 · 端侧自动阻断","hunt":"02 · 潜伏威胁狩猎","triage":"03 · 凌晨 2 点告警研判","remediate":"04 · 断网隔离与后门清理","verdict":"适用治理场景"},"addonsEyebrow":"模块化横向扩展 · 无需加装第二个客户端","addonsHeading":"六大高频增购模块与 Falcon Flex 弹性授权池","addonsSub":"依托单一探针架构，漏洞评估、AD/Entra 身份防护、下一代 SIEM、云工作负载与 DLP 数据防泄漏均可在控制台一键激活。","flexCalloutTitle":"终端超 250 台，或计划叠加 2 个以上扩展模块？建议采用 Falcon Flex 弹性池。","flexCalloutBody":"无需按固定 SKU 锁死三年：Falcon Flex 允许企业通过项目报备预先锁定年度预算池，随业务演进在身份安全、暴露面管理、云原生 CNAPP 与下一代 SIEM 间按年自由调配模块。","scenariosEyebrow":"采购选型决策矩阵","scenariosHeading":"不同规模与合规要求，应该选哪一档 CrowdStrike？","scenariosSub":"对号入座您的终端体量、审计/保险硬指标与内部安全人力，避免买错版本或功能闲置。","regionalEyebrow":"亚太报备机制与中国大陆合规选型指南","regionalHeading":"一案一报备规则、中国大陆销售边界与跨国双栈 SOC 治理","regionalSub":"清晰厘清 CrowdStrike 在亚太各司法管辖区的项目报备定价机制、外资在华分支（WFOE）数据出境合规红线，以及国内主体人民币 6% 专票替代与博迅 7×24 托管 SOC 统一监控方案。","peerCompareHeading":"正在将 CrowdStrike 与同类终端安全产品及 7×24 托管 SOC 横向比选？","peerCompareSub":"一键对比博迅已核实的同类厂商公开价格、排查 M365 身份入口风险，或接入按资产一口价的博迅 7×24 托管 SOC。","faqEyebrow":"授权机制、中国合规与 MDR 常见问题","faqHeading":"签约前买家最高频询问的 7 个核心采购与合规问题","ctaHeading":"准备在亚太各办公室及跨国分支部署或续签终端安全与 7×24 SOC？","ctaBody":"告知您的办公终端与服务器数量及所在司法管辖区。博迅（Brocent）为您先行盘点清理僵尸重复席位、办理项目报备阶梯折让，支持 HKD/SGD/JPY/TWD/USD/EUR 本地结算（国内主体支持 Bitdefender/ESET 人民币 6% 专票双栈架构），并配套 7×24 托管 SOC 闭环响应。","ctaSecondary":"了解博迅 7×24 托管 SOC（$450/月起）→","ctaTertiary":"查看全部终端安全厂商对比 →"},"zh-tw":{"eyebrow":"CrowdStrike Falcon","seoTitle":"CrowdStrike Falcon 2027 最新價格與全版本橫向比較（含中港星合規選型）| 博迅","seoDescription":"核實 CrowdStrike 公開定價（Go $59.99、Pro $99.99、Enterprise $184.99/台/年，含 Complete MDR 政府採購基準）、20 項模組比較矩陣、亞太項目報備及中國內地合規指南。","verifiedBadge":"公開定價核實 2027-01-02 · 美元不含稅（有效期至 2027-06-30）· 含英國 G-Cloud 15 政府採購公開基準","h1":"CrowdStrike Falcon 最新價格與五檔訂閱橫向功能比較","intro":"CrowdStrike 全系列訂閱均運行在同一枚超輕量級 Falcon 探針之上（CPU 佔用 \u003c1%）——升級版本無需重裝軟件，直接在雲端解鎖全量 EDR 遙測、7×24 專家威脅獵捕、身分防護或 MDR 閉環處置。一頁看清年繳/月繳真實價差、100 台硬上限、「凌晨 2 點接警」責任邊界，以及亞太項目報備與中國內地外資合規紅線。","heroMetrics":[{"value":"$59.99/年","label":"Falcon Go 入門價（限 100 台）"},{"value":"$184.99/年","label":"Enterprise 全量 EDR+XDR 基線"},{"value":"立省 23%–44%","label":"年繳相比按月付費折讓幅度"},{"value":"最高 $200 萬","label":"Complete MDR 入侵賠付擔保"}],"heroJumpMatrix":"查看 5 檔訂閱 × 20 項功能橫向矩陣 ↓","archCardEyebrow":"單一探針 · 雲端分級解鎖架構","archCardTitle":"一枚 Falcon 探針 —— 五層遞進防禦能力環","archCardSub":"從基礎防毒平滑演進至 XDR 與 7×24 專家應變，終端零重裝","archSensorBadge":"單一內核/用戶態輕量探針 · CPU \u003c 1% · Win / Mac / Linux / 流動裝置","archFooterLeft":"L1–L4：自管或博迅 7×24 SOC","archFooterRight":"L5：原廠 7×24 包辦清理","platformHeading":"Falcon 訂閱階梯定價與企業終端規模實時測算器","platformSub":"一鍵切換「年繳 / 月繳」計費模式並拖動終端數量滑桿，實時測算全公司定價總預算（美元不含稅）、驗證 Go 版 100 台硬性上限及 250+ 台項目報備折扣門檻。","managedHeading":"原廠 7×24 全託管偵測與回應（Falcon Complete Agentic MDR）","billingAnnual":"按年計費","billingAnnualSave":"省 23%–44%","billingMonthly":"按月計費","fleetCalcLabel":"測算企業終端規模","fleetDevicesUnit":"台終端","fleetEstimateLabel":"目前規模定價總額估算","fleetCapExceeded":"超 100 台不可選（需自動升檔至 Pro / Enterprise）","fleetVolumeHint":"已達 250+ 台批量階梯門檻：聯絡博迅（Brocent）辦理項目報備（Deal Registration）可申請低於官網定價的多級折扣與多年鎖價。","trialStripBadge":"15 天免信用卡試用 · 年繳 30 天退款保障","trialStripText":"CrowdStrike 官方提供 15 天免費試用（含 Falcon Prevent + 外置裝置管控 + 流動裝置防護 + Express 支援），且自助年繳訂單享 30 天內取消全額退款政策。","perDeviceYear":"/ 台裝置 / 年","perDeviceMonth":"/ 台裝置 / 月","perDeviceMonthRange":"/ 台裝置 / 月","equivPerMonth":"年繳折合每月","saveVsMonthly":"相比月繳節省","custom":"項目報備報價","popular":"EDR 合規基線 · 最受歡迎","includedLabel":"該版本解鎖核心能力","boundaryLabel":"能力與運維邊界提醒","getQuote":"索取項目報備報價 →","matrixEyebrow":"五檔訂閱全維度橫向比較","matrixHeading":"CrowdStrike 5 大訂閱版本 × 20 項網絡保安模組與服務深度拆解","matrixSub":"CrowdStrike 已於 2026 年起精簡官網購買頁底部的詳細模組對照表。博迅資訊保安顧問團隊基於原廠技術規格書，為您完整還原 Go、Pro、Enterprise、報備客製 Elite 與 Complete MDR 的橫向差異。","matrixDiffToggle":"僅醒目顯示差異項目","matrixMobileCompareLabel":"手機端雙版本並排比較 —— 任選兩檔自由比對：","matrixMobileVs":"對比","matrixCategories":{"all":"全部比較維度 (20)","prevention":"基礎防毒與防火牆 (5)","edr_hunting":"EDR / XDR 與威脅獵捕 (5)","identity_ai":"身分、資產衛生與 AI (5)","operations_licensing":"7×24 應變、賠付擔保與條款 (5)"},"statusLabels":{"included":"預設包含","partial":"部分包含","addon":"可增購","none":"不支援"},"swimlaneEyebrow":"安全運營責任邊界（RACI 泳道）","swimlaneHeading":"買齊軟件授權 ≠ 凌晨 2:00 有人替您隔離中毒電腦","swimlaneSub":"超過 70% 的勒索加密發生在夜間與公眾假期。直觀對比自管軟件、疊加博迅 7×24 託管 SOC（$450/月起）與原廠 Complete MDR 四種模式下的真實應變閉環。","swimlaneCols":{"model":"訂閱與運營模式","prevent":"01 · 端側自動阻斷","hunt":"02 · 潛伏威脅獵捕","triage":"03 · 凌晨 2 點告警研判","remediate":"04 · 斷網隔離與後門清理","verdict":"適用治理場景"},"addonsEyebrow":"模組化橫向擴展 · 無需加裝第二個客戶端","addonsHeading":"六大高頻增購模組與 Falcon Flex 彈性授權池","addonsSub":"依託單一探針架構，漏洞評估、AD/Entra 身分防護、下一代 SIEM、雲端工作負載與 DLP 數據防洩漏均可在主控台一鍵啟用。","flexCalloutTitle":"終端超 250 台，或計劃疊加 2 個以上擴展模組？建議採用 Falcon Flex 彈性池。","flexCalloutBody":"無需按固定 SKU 鎖死三年：Falcon Flex 允許企業透過項目報備預先鎖定年度預算池，隨業務演進在身分安全、暴露面管理、雲原生 CNAPP 與下一代 SIEM 間按年自由調配模組。","scenariosEyebrow":"採購選型決策矩陣","scenariosHeading":"不同規模與合規要求，應該選哪一檔 CrowdStrike？","scenariosSub":"對號入座您的終端體量、審計/保險硬指標與內部網絡保安人力，避免買錯版本或功能閒置。","regionalEyebrow":"亞太報備機制與中國內地合規選型指南","regionalHeading":"一案一報備規則、中國內地銷售邊界與跨國雙棧 SOC 治理","regionalSub":"清晰釐清 CrowdStrike 在亞太各司法管轄區的項目報備定價機制、外資在華分支（WFOE）數據出境合規紅線，以及中國內地主體人民幣 6% 專票替代與博迅 7×24 託管 SOC 統一監控方案。","peerCompareHeading":"正在將 CrowdStrike 與同類終端保安產品及 7×24 託管 SOC 橫向比選？","peerCompareSub":"一鍵比較博迅已核實的同類廠商公開價格、排查 M365 身分入口風險，或接入按資產一口價的博迅 7×24 託管 SOC。","faqEyebrow":"授權機制、跨境合規與 MDR 常見問題","faqHeading":"簽約前買家最高頻詢問的 7 個核心採購與合規問題","ctaHeading":"準備在香港、新加坡、日本及跨國據點部署或續約終端保安與 7×24 SOC？","ctaBody":"告知您的辦公終端與服務器數量及所在司法管轄區。博迅（Brocent）為您先行盤點清理殭屍重複席次、辦理項目報備階梯折讓，支援 HKD/SGD/JPY/TWD/USD/EUR 本地開票結算（中國內地主體支援 Bitdefender/ESET 人民幣 6% 專票雙棧架構），並配套 7×24 託管 SOC 閉環應變。","ctaSecondary":"了解博迅 7×24 託管 SOC（$450/月起）→","ctaTertiary":"查看全部終端保安廠商比較 →"},"ja":{"eyebrow":"CrowdStrike Falcon","seoTitle":"CrowdStrike Falcon 料金 2027年最新：Go・Pro・Enterprise・Complete MDR 徹底比較 | Brocent","seoDescription":"最新確認の CrowdStrike Falcon 公開定価（Go $59.99・Pro $99.99・Enterprise $184.99/台/年、Complete MDR 英政府公開価格基準）、20項目比較表、APAC案件登録＆中国拠点コンプライアンス解説。","verifiedBadge":"2027-01-02 公開価格検証済 · 米ドル税抜（2027-06-30まで有効）＋ 英政府 G-Cloud 15 MDR公開価格基準","h1":"CrowdStrike Falcon 最新料金＆全5サブスクリプション横断機能比較","intro":"CrowdStrike の全プランは同一の超軽量 Falcon センサー（CPU負荷1%未満）上で動作し、上位ティアへの移行も再インストール不要で EDR テレメトリ、24/7 有人脅威ハンティング、ID保護、直轄SOCによる完全復旧代行をクラウド上で即時有効化できます。年払い/月払いの実質単価、100台上限、深夜アラートの責任分界、さらにAPAC案件登録と中国本土（WFOE）法規制対応まで一目で比較できます。","heroMetrics":[{"value":"$59.99/年","label":"Falcon Go 入門定価（上限100台）"},{"value":"$184.99/年","label":"Enterprise 本格EDR+XDR標準"},{"value":"23%〜44%減","label":"月払い対比の年払い割引率"},{"value":"最大 $200万","label":"Complete MDR 侵害防止保証上限"}],"heroJumpMatrix":"全5プラン × 20項目の横断比較表へ ↓","archCardEyebrow":"単一センサー・クラウド段階解放アーキテクチャ","archCardTitle":"1つの Falcon センサーで5段階の防御リングを解放","archCardSub":"次世代AVからXDR・24/7フルMDRへの昇格もエージェント入替ゼロ","archSensorBadge":"単一軽量センサー · CPU負荷 \u003c 1% · Win / Mac / Linux / モバイル","archFooterLeft":"L1–L4：自社またはBrocent 24×7 SOC","archFooterRight":"L5：直轄SOCが24/7完全復旧","platformHeading":"Falcon プラン別料金＆契約台数リアルタイム試算シミュレーター","platformSub":"「年払い／月払い」の切替とエンドポイント台数スライダーで、定価総額の目安（米ドル税抜）、Falcon Go の100台上限ルール、250台以上の案件登録割引ラインを即座に確認できます。","managedHeading":"メーカー直轄 24/7 フルマネージド検知＆対応（Falcon Complete Agentic MDR）","billingAnnual":"年払い（推奨）","billingAnnualSave":"23%〜44%お得","billingMonthly":"月払い","fleetCalcLabel":"導入エンドポイント台数を試算","fleetDevicesUnit":"台","fleetEstimateLabel":"選択台数での定価総額目安","fleetCapExceeded":"101台以上は選択不可（Pro / Enterprise への昇格が必要）","fleetVolumeHint":"250台以上のボリューム割引帯に該当：Brocent 経由の案件登録（Deal Registration）で公開定価を下回る段階割引・複数年価格ロックをご提示可能です。","trialStripBadge":"15日間無料トライアル · 年払い30日間返金保証","trialStripText":"CrowdStrike 公式の15日間無料トライアル（クレカ登録不要：Prevent＋デバイス制御＋モバイル＋Express Support）およびセルフ年払い契約の30日間全額返金保証に対応しています。","perDeviceYear":"/ 1台 / 年","perDeviceMonth":"/ 1台 / 月","perDeviceMonthRange":"/ 1台 / 月","equivPerMonth":"年払い時の月額換算","saveVsMonthly":"月払い比コスト削減","custom":"案件登録見積","popular":"EDR監査基準 · 人気No.1","includedLabel":"このプランで解放される主要機能","boundaryLabel":"運用スコープ・制限事項","getQuote":"案件登録見積を依頼 →","matrixEyebrow":"全サブスクリプション横断機能マトリクス","matrixHeading":"CrowdStrike 全5プラン × 20機能モジュール・運用条件の徹底比較","matrixSub":"公式サイトの購入画面から省略されたモジュール別詳細比較表を、メーカー仕様書に基づき完全復元。Go・Pro・Enterprise・チャネル見積制 Elite・Complete MDR の違いを網羅しています。","matrixDiffToggle":"プラン間の差分行のみ表示","matrixMobileCompareLabel":"モバイル2プラン並列比較 —— 比較したい2プランを選択：","matrixMobileVs":"VS","matrixCategories":{"all":"全項目を表示 (20)","prevention":"次世代AV＆FW管理 (5)","edr_hunting":"EDR / XDR＆ハンティング (5)","identity_ai":"ID保護・資産衛生＆AI (5)","operations_licensing":"24/7 MDR・保証＆契約条件 (5)"},"statusLabels":{"included":"標準搭載","partial":"一部対応","addon":"追加可","none":"非対応"},"swimlaneEyebrow":"深夜2時のインシデント責任分界点（RACI）","swimlaneHeading":"ライセンス購入 ≠ 深夜2時に誰かが感染PCを隔離してくれる","swimlaneSub":"ランサムウェア被害の7割以上は夜間・休日に進行します。自社運用、Brocent 24×7 Managed SOC（月額$450〜）併用、Falcon Complete MDR の4モデルで実動主体を比較しました。","swimlaneCols":{"model":"契約・運用モデル","prevent":"01 · 自動ブロック","hunt":"02 · 脅威ハンティング","triage":"03 · 深夜2時のアラート精査","remediate":"04 · 端末隔離＆完全復旧","verdict":"適した組織体制"},"addonsEyebrow":"追加エージェント不要のモジュール拡張","addonsHeading":"主要6アドオンモジュール＆「Falcon Flex」柔軟ライセンス契約","addonsSub":"既存の単一センサーのまま、脆弱性管理・AD/Entra ID防御・次世代SIEM・クラウド保護・生成AI DLPをコンソールから即座に追加できます。","flexCalloutTitle":"250台以上の導入、または複数アドオン併用なら「Falcon Flex」が最適","flexCalloutBody":"モジュールごとに個別固定契約する代わりに、案件登録を通じて年間コミット枠を高い割引率で確保し、Identity・Exposure・Cloud CNAPP・Next-Gen SIEM 等のモジュールを年次入替・柔軟配分できます。","scenariosEyebrow":"調達シナリオ別選定ガイド","scenariosHeading":"自社規模・監査要件に最適な CrowdStrike プランはどれか？","scenariosSub":"端末台数、サイバー保険・ISO監査要件、社内SOC人員の有無から最適解を導き出します。","regionalEyebrow":"APAC案件登録調達＆中国本土コンプライアンス指針","regionalHeading":"Deal Registration 見積ルール・中国WFOE法規制境界・ハイブリッドSOC統合","regionalSub":"APAC各国での案件登録制（Deal Registration）調達の仕組み、中国本土での直接販売制限および外資拠点（WFOE）越境データ法規の注意点、中国国内法人向け代替EDR＋Brocent 24×7 SOC 統合構成を整理しました。","peerCompareHeading":"他社エンドポイント製品や 24×7 Managed SOC とも比較検討中ですか？","peerCompareSub":"主要セキュリティ製品定価カタログとの横断比較、M365 テナント監査（US$450〜）、GB従量超過なしの 24×7 Managed SOC をご確認いただけます。","faqEyebrow":"CrowdStrike 価格・中国法規制・MDR FAQ","faqHeading":"導入・更新前に企業のIT責任者から寄せられる7つの重要質問","ctaHeading":"日本および香港・シンガポール・中国外資拠点など APAC 展開・更新をご検討中ですか？","ctaBody":"PC・サーバー台数と展開法域をお知らせください。更新前の退役・重複端末クレンジング、案件登録による数量割引の適用、JPY/HKD/SGD/TWD/USD/EURでの現地請求書発行（中国国内法人はBitdefender/ESET人民元6%増値税発票対応）、24×7 Managed SOC 統合監視まで Brocent が一括支援します。","ctaSecondary":"24×7 Managed SOC（月額$450〜）を見る →","ctaTertiary":"エンドポイント保護製品一覧へ →"}},"peers":{"bdSbs":{"name":"GravityZone Small Business Security","usd":38.5},"bdEdr":{"name":"GravityZone Business Security Enterprise (EDR)","usd":94.5},"esEntry":{"name":"ESET PROTECT Entry","usd":47.5},"m365Audit":"US$450"}}</script>
+  <template id="cs-logo-tpl"><svg width="64.0" height="64.0" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 144 144">
+  <!-- Generator: Adobe Illustrator 29.0.0, SVG Export Plug-In . SVG Version: 2.1.0 Build 186)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: #ec0000;
+      }
+
+      .st1 {
+        display: none;
+      }
+    </style>
+  </defs>
+  <g id="Layer_2" class="st1">
+    <rect class="st0" width="144" height="144"/>
+  </g>
+  <g id="Layer_1">
+    <g>
+      <path class="st0" d="M114.7,97.69c-2.33-.23-6.45-.81-11.62,1.8-5.16,2.6-7.19,2.72-9.73,2.44.74,1.36,2.25,3.23,7,3.57,4.74.33,7.01.48,4.52,6.39.06-1.79-.36-5.24-5.07-4.63-4.71.61-5.81,4.85-.76,6.96-1.64.33-5.12.53-7.61-5.98-1.72.75-4.38,2.25-9.2-1.47,1.68.61,3.75.65,3.75.65-4.28-2.04-8.36-5.84-10.98-9.42,2.07,1.54,4.36,3.08,6.68,3.37-2.73-3.34-9.06-10.01-16.8-16.87,4.98,3.25,10.98,8.39,20.81,7.23,9.83-1.16,16.43-3.41,29,5.96"/>
+      <path class="st0" d="M72.64,95.37c-6.16-2.67-7.48-3.21-15.41-5.22-7.92-2.01-15.72-6.2-20.93-12.74,3.67,2.69,11.18,8.11,18.88,7.52-1.17-1.71-3.33-3.05-5.91-4.4,2.92.7,11.73,2.95,23.37,14.84"/>
+      <path class="st0" d="M59.22,72.56c-1.59-4.56-4.46-10.39-18.05-19.07-6.62-4.37-16.34-9.86-29.14-23.85.91,3.77,4.96,13.58,25.34,26.31,6.69,4.57,15.33,7.39,21.86,16.6"/>
+      <path class="st0" d="M60.06,79.17c-1.67-3.86-5.03-8.81-18.2-15.87-6.07-3.4-16.45-8.64-25.78-18.59.85,3.59,5.18,11.48,23.82,21.34,5.16,2.84,13.89,5.51,20.17,13.12"/>
+      <path class="st0" d="M109.89,89.35c4.87.74,4.62,1.77,4.67,3.55-2.07-2.26-4.67-3.55-4.67-3.55M72.84,59.23c-25.67-7.35-35.88-16.62-43.78-26.32,3.61,11.17,12.21,15.17,21.4,22.67,9.19,7.5,9.71,11.53,12.42,15.96,6.03,9.87,6.99,11.5,12.97,15.81,7.05,4.68,15.58,1.51,24.94,2.98,9.36,1.47,17.09,8.6,18.77,11.34,1.96-3.5-2.72-8.54-3.99-9.81.68-4.58-10.16-6.6-14.27-8.17-.81-.31-2.8-.77-1.07-4.88,2.33-5.68,4.76-10.62-27.39-19.59"/>
+    </g>
+  </g>
+</svg></template>
+
+  <script>
+    const DATA = JSON.parse(document.getElementById("cs-payload").textContent);
+    const LOGO_SVG = document.getElementById("cs-logo-tpl").innerHTML;
+
+    const CURRENCY_META = {
+      USD: { symbol: "$", rate: 1, decimals: 2 },
+      CNY: { symbol: "CN¥", rate: 6.67, decimals: 0 },
+      EUR: { symbol: "€", rate: 0.9, decimals: 2 },
+      HKD: { symbol: "HK$", rate: 7.84, decimals: 0 },
+      SGD: { symbol: "S$", rate: 1.28, decimals: 2 },
+      JPY: { symbol: "¥", rate: 158, decimals: 0 },
+      TWD: { symbol: "NT$", rate: 33, decimals: 0 },
+    };
+
+    const DEFAULT_CUR = { en: "USD", zh: "CNY", "zh-tw": "HKD", ja: "JPY" };
+
+    const params = new URLSearchParams(location.search);
+    let state = {
+      locale: ["en", "zh", "zh-tw", "ja"].includes(params.get("lang")) ? params.get("lang") : "zh",
+      currency: "CNY",
+      billing: "annual", // "annual" | "monthly"
+      fleet: 50,
+      matrixCat: "all",
+      diffOnly: false,
+      mobA: "pro",
+      mobB: "enterprise",
+    };
+    state.currency = DEFAULT_CUR[state.locale] || "USD";
+
+    function cleanRound(val, dec) {
+      if (dec > 0) return Math.round(val * 100) / 100;
+      if (val >= 1000) return Math.round(val / 10) * 10;
+      if (val >= 100) return Math.round(val / 5) * 5;
+      return Math.round(val);
+    }
+
+    function fmt(usd, cur = state.currency) {
+      const m = CURRENCY_META[cur] || CURRENCY_META.USD;
+      const amt = cleanRound(usd * m.rate, m.decimals);
+      return m.symbol + amt.toLocaleString("en-US", { minimumFractionDigits: m.decimals, maximumFractionDigits: m.decimals });
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function isIdentical(row) {
+      const st = [row.go.status, row.pro.status, row.enterprise.status, row.elite.status, row.complete.status];
+      const nt = [row.go.note?.en, row.pro.note?.en, row.enterprise.note?.en, row.elite.note?.en, row.complete.note?.en];
+      return st.every((x) => x === st[0]) && nt.every((x) => x === nt[0]);
+    }
+
+    function statusMeta(st, c) {
+      if (st === "included") return { icon: "●", cls: "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/70", label: c.statusLabels.included };
+      if (st === "partial") return { icon: "◐", cls: "bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800/70", label: c.statusLabels.partial };
+      if (st === "addon") return { icon: "⊕", cls: "bg-zinc-100 text-zinc-700 border-zinc-300 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700", label: c.statusLabels.addon };
+      return { icon: "—", cls: "bg-transparent text-zinc-400 border-transparent dark:text-zinc-600", label: c.statusLabels.none };
+    }
+
+    function actorCls(actor) {
+      if (actor === "cs_mdr") return "bg-emerald-50 text-emerald-900 border-emerald-300 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800";
+      if (actor === "brocent_soc") return "bg-teal-50 text-teal-900 border-teal-300 dark:bg-teal-950/40 dark:text-teal-300 dark:border-teal-800";
+      if (actor === "cs_hunters") return "bg-blue-50 text-blue-900 border-blue-200 dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800";
+      if (actor === "customer_gap") return "bg-rose-50 text-rose-900 border-rose-300 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800";
+      return "bg-zinc-100 text-zinc-800 border-zinc-200 dark:bg-zinc-800 dark:text-zinc-200 dark:border-zinc-700";
+    }
+
+    function render() {
+      const L = state.locale;
+      const c = DATA.ui[L];
+      const prefix = L === "en" ? "" : "/" + L;
+      document.getElementById("route-indicator").textContent = "https://www.brocent.com" + prefix + "/pricing/crowdstrike";
+      document.getElementById("currency-select").value = state.currency;
+
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        const active = b.dataset.locale === L;
+        b.className = "lang-btn px-2.5 py-1 cursor-pointer transition-colors " +
+          (active ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950" : "text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white");
+      });
+
+      const crumbPricing = L === "zh" ? "价格" : L === "zh-tw" ? "價格" : L === "ja" ? "料金" : "Pricing";
+      const crumbEnd = L === "zh" ? "终端安全" : L === "zh-tw" ? "終端資安" : L === "ja" ? "エンドポイント保護" : "Endpoint Security";
+
+      const archRings = [
+        {
+          ring: "L5",
+          name: "Falcon Complete MDR",
+          unlock: L === "zh" ? "原厂 7×24 手术级清理 + $1M–$2M 赔付担保" : L === "zh-tw" ? "原廠 7×24 手術級清理 + $1M–$2M 賠付擔保" : L === "ja" ? "CS直轄24/7遠隔復旧 ＋ 最大$2M侵害保証" : "24/7 CS surgical remediation + $1M–$2M warranty",
+          priceTag: fmt(25) + "–" + fmt(45) + "/mo",
+          accent: "border-emerald-600/40 bg-emerald-50/70 dark:bg-emerald-950/30 dark:border-emerald-700/60",
+          pill: "bg-emerald-700 text-white",
+        },
+        {
+          ring: "L4",
+          name: "Falcon Elite / Flex",
+          unlock: L === "zh" ? "+ Discover 资产卫生 + AD/Entra 身份防护" : L === "zh-tw" ? "+ Discover 資產衛生 + AD/Entra 身分防護" : L === "ja" ? "+ Discover資産棚卸 + AD/Entra ID防御" : "+ Discover IT Hygiene + AD/Entra Identity ITDR",
+          priceTag: c.custom,
+          accent: "border-zinc-300 bg-white dark:bg-zinc-900 dark:border-zinc-700",
+          pill: "bg-zinc-800 text-white dark:bg-zinc-700",
+        },
+        {
+          ring: "L3",
+          name: "Falcon Enterprise ★",
+          unlock: L === "zh" ? "+ Insight XDR 遥测 + RTR 隔离 + OverWatch 狩猎" : L === "zh-tw" ? "+ Insight XDR 遙測 + RTR 隔離 + OverWatch 獵捕" : L === "ja" ? "+ Insight XDR + RTR遠隔隔離 + OverWatch" : "+ Insight XDR + RTR shell + 24/7 OverWatch hunting",
+          priceTag: fmt(184.99) + "/yr",
+          accent: "border-rose-400 bg-rose-50/70 dark:bg-rose-950/30 dark:border-rose-700",
+          pill: "bg-rose-600 text-white",
+        },
+        {
+          ring: "L2",
+          name: "Falcon Pro",
+          unlock: L === "zh" ? "+ 主机防火墙统管 + 90 天进程树情报（无台数上限）" : L === "zh-tw" ? "+ 主機防火牆統管 + 90 天行程樹情資（無台數上限）" : L === "ja" ? "+ ホストFW一元管理 + 90日検知ツリー（台数無制限）" : "+ Host Firewall Mgmt + 90d process tree (No cap)",
+          priceTag: fmt(99.99) + "/yr",
+          accent: "border-zinc-200 bg-white dark:bg-zinc-900 dark:border-zinc-800",
+          pill: "bg-zinc-200 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200",
+        },
+        {
+          ring: "L1",
+          name: "Falcon Go",
+          unlock: L === "zh" ? "Prevent AI 杀毒 + USB 外设管控 + 移动端（≤100 台）" : L === "zh-tw" ? "Prevent AI 防毒 + USB 外接管控 + 行動端（≤100 台）" : L === "ja" ? "Prevent AI防毒 + USB制御 + モバイル（上限100台）" : "Prevent NGAV + USB Device Control + Mobile (≤100)",
+          priceTag: fmt(59.99) + "/yr",
+          accent: "border-zinc-200 bg-white dark:bg-zinc-900 dark:border-zinc-800",
+          pill: "bg-zinc-200 text-zinc-800 dark:bg-zinc-800 dark:text-zinc-200",
+        },
+      ];
+
+      const platformTiers = DATA.products.filter((p) => p.group === "platform");
+      const completeTier = DATA.products.find((p) => p.id === "falcon-complete");
+
+      const tierCols = [
+        { key: "go", short: "Falcon Go", mobShort: "Falcon Go", sub: fmt(59.99) + "/yr", highlight: false },
+        { key: "pro", short: "Falcon Pro", mobShort: "Falcon Pro", sub: fmt(99.99) + "/yr", highlight: false },
+        { key: "enterprise", short: "Falcon Enterprise", mobShort: "Enterprise ★", sub: fmt(184.99) + "/yr", highlight: true },
+        { key: "elite", short: "Falcon Elite / Flex", mobShort: "Elite / Flex", sub: c.custom, highlight: false },
+        { key: "complete", short: "Falcon Complete", mobShort: "Complete MDR", sub: "24/7 MDR", highlight: false },
+      ];
+
+      const filteredRows = DATA.rows.filter((r) => {
+        const catOk = state.matrixCat === "all" || r.category === state.matrixCat;
+        const diffOk = !state.diffOnly || !isIdentical(r);
+        return catOk && diffOk;
+      });
+
+      const presets = [25, 50, 100, 150, 250, 500, 1000];
+      const yrSfx = L === "en" ? " / yr" : " / 年";
+      const moSfx = L === "en" ? " / mo" : " / 月";
+      const capSfx = L === "zh" || L === "zh-tw" ? "超 100 台上限" : L === "ja" ? "100台上限超過" : "> 100 cap";
+      const mdrMult = state.billing === "annual" ? 12 : 1;
+      const mdrSuffix = state.billing === "annual" ? yrSfx : moSfx;
+      const mdrFleetStr = fmt(25 * mdrMult * state.fleet) + "–" + fmt(45 * mdrMult * state.fleet) + mdrSuffix;
+
+      document.getElementById("app").innerHTML = `
+        <!-- BAND 1: ASYMMETRIC EXECUTIVE HERO -->
+        <section class="bg-paper dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+            <nav class="mb-5 text-xs font-mono uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
+              <a href="https://www.brocent.com${prefix}/pricing" class="hover:text-zinc-700 dark:hover:text-zinc-300">${esc(crumbPricing)}</a>
+              <span class="mx-2">/</span>
+              <a href="https://www.brocent.com${prefix}/pricing/endpoint-security" class="hover:text-zinc-700 dark:hover:text-zinc-300">${esc(crumbEnd)}</a>
+              <span class="mx-2">/</span>
+              <span class="font-semibold text-rose-700 dark:text-rose-400">${esc(c.eyebrow)}</span>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+              <div class="lg:col-span-7">
+                <div class="flex flex-wrap items-center gap-3 mb-5">
+                  <span class="inline-grid place-items-center w-11 h-11 border border-rose-200 dark:border-rose-800 bg-white dark:bg-zinc-900 shrink-0 p-1.5">
+                    <span class="w-7 h-7 inline-block">${LOGO_SVG}</span>
+                  </span>
+                  <span class="inline-flex items-center px-3 py-1.5 text-[11px] font-mono tracking-wide border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300">
+                    ${esc(c.verifiedBadge)}
+                  </span>
+                </div>
+
+                <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-zinc-900 dark:text-white leading-[1.14]">
+                  ${esc(c.h1)}
+                </h1>
+                <p class="mt-4 max-w-2xl text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                  ${esc(c.intro)}
+                </p>
+
+                <div class="mt-7 grid grid-cols-2 sm:grid-cols-4 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 dark:divide-zinc-800">
+                  ${c.heroMetrics.map((m) => `
+                    <div class="p-3.5 sm:p-4">
+                      <p class="font-mono text-base sm:text-lg font-bold text-zinc-900 dark:text-white tabular-nums">${esc(m.value)}</p>
+                      <p class="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400 leading-snug">${esc(m.label)}</p>
+                    </div>
+                  `).join("")}
+                </div>
+
+                <div class="mt-7 flex flex-wrap items-center gap-3.5">
+                  <a href="https://www.brocent.com${prefix}/contact?ref=pricing-crowdstrike" class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold bg-zinc-900 text-white hover:bg-rose-700 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors">
+                    ${esc(c.getQuote)}
+                  </a>
+                  <a href="#tier-comparison" class="inline-flex items-center justify-center px-5 py-3 text-sm font-medium border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:border-zinc-900 dark:hover:border-zinc-400 transition-colors">
+                    ${esc(c.heroJumpMatrix)}
+                  </a>
+                </div>
+              </div>
+
+              <!-- Right 5 Cols: 5-Ring Sensor Escalation Blueprint -->
+              <div class="lg:col-span-5">
+                <div class="border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-5 sm:p-6 shadow-sm">
+                  <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-zinc-200 dark:border-zinc-800">
+                    <div>
+                      <p class="text-[11px] font-mono uppercase tracking-widest font-semibold text-rose-700 dark:text-rose-400">${esc(c.archCardEyebrow)}</p>
+                      <h2 class="mt-0.5 text-sm sm:text-base font-bold text-zinc-900 dark:text-white">${esc(c.archCardTitle)}</h2>
+                    </div>
+                    <span class="font-mono text-[10px] px-2 py-1 border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 text-zinc-600 dark:text-zinc-300 shrink-0">L1 → L5</span>
+                  </div>
+                  <p class="mt-2.5 text-xs text-zinc-500 dark:text-zinc-400">${esc(c.archCardSub)}</p>
+
+                  <div class="mt-4 space-y-2">
+                    ${archRings.map((r) => `
+                      <div class="border px-3.5 py-2.5 ${r.accent}">
+                        <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                          <div class="flex items-center gap-2 min-w-0">
+                            <span class="font-mono text-[10px] font-bold px-1.5 py-0.5 shrink-0 ${r.pill}">${r.ring}</span>
+                            <span class="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-white">${esc(r.name)}</span>
+                          </div>
+                          <span class="font-mono text-[11px] font-semibold text-zinc-700 dark:text-zinc-200 tabular-nums shrink-0">${esc(r.priceTag)}</span>
+                        </div>
+                        <p class="mt-1 text-[11px] text-zinc-600 dark:text-zinc-300 leading-snug sm:pl-8">${esc(r.unlock)}</p>
+                      </div>
+                    `).join("")}
+                  </div>
+
+                  <div class="mt-3 bg-zinc-900 dark:bg-black text-white px-3.5 py-2.5 flex items-center gap-2">
+                    <span class="w-2 h-2 bg-rose-500 shrink-0"></span>
+                    <span class="font-mono text-[11px] text-zinc-200 leading-snug">${esc(c.archSensorBadge)}</span>
+                  </div>
+
+                  <div class="mt-3 pt-3 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-[11px]">
+                    <div class="text-zinc-500 dark:text-zinc-400">${esc(c.archFooterLeft)}</div>
+                    <div class="sm:text-right font-medium text-emerald-700 dark:text-emerald-400">${esc(c.archFooterRight)}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 2: INTERACTIVE BILLING TOGGLE + FLEET TCO SIMULATOR + TIER CARDS -->
+        <section class="bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <div class="max-w-3xl">
+              <p class="text-xs font-mono uppercase tracking-widest mb-2 font-semibold text-rose-700 dark:text-rose-400">01 · ${esc(c.eyebrow)}</p>
+              <h2 class="text-2xl sm:text-3xl font-semibold text-zinc-900 dark:text-white tracking-tight">${esc(c.platformHeading)}</h2>
+              <p class="mt-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">${esc(c.platformSub)}</p>
+            </div>
+
+            <!-- Control Deck -->
+            <div class="mt-8 border border-zinc-300 dark:border-zinc-700 bg-paper dark:bg-zinc-900 p-5 sm:p-6">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <div class="lg:col-span-5">
+                  <p class="text-[11px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                    ${L === "zh" ? "选择计费周期" : L === "zh-tw" ? "選擇計費週期" : L === "ja" ? "請求サイクル切替" : "Billing Cycle"}
+                  </p>
+                  <div class="inline-flex p-1 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 w-full sm:w-auto">
+                    <button type="button" data-act="billing" data-val="annual" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold cursor-pointer ${state.billing === "annual" ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950" : "text-zinc-600 dark:text-zinc-300"}">
+                      <span>${esc(c.billingAnnual)}</span>
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 bg-rose-600 text-white">${esc(c.billingAnnualSave)}</span>
+                    </button>
+                    <button type="button" data-act="billing" data-val="monthly" class="flex-1 sm:flex-initial inline-flex items-center justify-center px-4 py-2 text-xs font-semibold cursor-pointer ${state.billing === "monthly" ? "bg-zinc-900 text-white dark:bg-white dark:text-zinc-950" : "text-zinc-600 dark:text-zinc-300"}">
+                      ${esc(c.billingMonthly)}
+                    </button>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                  <div class="flex items-baseline justify-between gap-4 mb-2">
+                    <label for="fleet-range" class="text-[11px] font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400">${esc(c.fleetCalcLabel)}</label>
+                    <div class="font-mono text-base sm:text-lg font-bold text-zinc-900 dark:text-white tabular-nums">
+                      <span>${state.fleet.toLocaleString("en-US")}</span>
+                      <span class="text-xs font-normal text-zinc-500 dark:text-zinc-400 ml-1">${esc(c.fleetDevicesUnit)}</span>
+                    </div>
+                  </div>
+                  <input id="fleet-range" type="range" min="10" max="1000" step="5" value="${state.fleet}" class="w-full accent-rose-600 cursor-pointer h-2 bg-zinc-200 dark:bg-zinc-700" />
+                  <div class="mt-2.5 flex flex-wrap gap-1.5">
+                    ${presets.map((cnt) => `
+                      <button type="button" data-act="preset" data-val="${cnt}" class="font-mono text-[11px] px-2.5 py-1 border cursor-pointer ${state.fleet === cnt ? "border-rose-600 bg-rose-600 text-white font-semibold" : "border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-zinc-500"}">${cnt}</button>
+                    `).join("")}
+                  </div>
+                </div>
+              </div>
+
+              ${state.fleet >= 250 ? `
+                <div class="mt-4 pt-3.5 border-t border-teal-200 dark:border-teal-800/70 flex items-center gap-2.5 text-xs text-teal-800 dark:text-teal-300 font-medium">
+                  <span class="inline-block w-2 h-2 bg-teal-600 shrink-0"></span>
+                  <span>${esc(c.fleetVolumeHint)}</span>
+                </div>
+              ` : ""}
+            </div>
+
+            <!-- 4 Platform Cards -->
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+              ${platformTiers.map((p) => {
+                const hasNum = typeof p.price === "object" && p.price.usd != null;
+                const exceeded = p.maxDevices && state.fleet > p.maxDevices;
+                const unitUsd = state.billing === "monthly" && p.monthlyUsd ? p.monthlyUsd : (hasNum ? p.price.usd : 0);
+                const unitLabel = state.billing === "monthly" ? c.perDeviceMonth : c.perDeviceYear;
+                const fleetTotal = !hasNum ? c.custom : exceeded ? capSfx : fmt(unitUsd * state.fleet) + (state.billing === "monthly" ? moSfx : yrSfx);
+                return `
+                  <article class="flex flex-col border-2 p-5 sm:p-6 transition-all ${exceeded ? "opacity-60" : ""} ${p.highlight ? "border-rose-500 dark:border-rose-600 bg-rose-50/25 dark:bg-rose-950/20 shadow-sm" : "border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950"}">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2.5">
+                      <span class="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-300">${esc(p.tierBadge[L])}</span>
+                      ${p.highlight ? `<span class="shrink-0 text-[10px] font-semibold uppercase tracking-wide px-2 py-0.5 bg-rose-600 text-white">${esc(c.popular)}</span>` : ""}
+                    </div>
+                    <h3 class="text-lg font-bold text-zinc-900 dark:text-white">${esc(p.name)}</h3>
+                    <p class="mt-1 text-xs font-medium text-zinc-600 dark:text-zinc-300">${esc(p.devices[L])}</p>
+
+                    <div class="mt-4 pt-4 border-t border-zinc-200 dark:border-zinc-800">
+                      ${hasNum ? `
+                        <div class="flex items-baseline gap-1.5 flex-wrap">
+                          <span class="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white tabular-nums">${fmt(unitUsd)}</span>
+                          <span class="text-xs text-zinc-500 dark:text-zinc-400">${esc(unitLabel)}</span>
+                        </div>
+                        ${state.billing === "annual" ? `
+                          <p class="mt-1 text-[11px] font-mono text-emerald-700 dark:text-emerald-400">
+                            ≈ ${fmt(p.annualEquivMonthlyUsd)} ${esc(c.equivPerMonth)} · -${p.annualSavingsPct}% ${esc(c.saveVsMonthly)}
+                          </p>
+                        ` : ""}
+                      ` : `
+                        <p class="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white">${esc(c.custom)}</p>
+                        <p class="mt-1 text-[11px] font-mono text-zinc-500 dark:text-zinc-400">${esc(p.meta[L])}</p>
+                      `}
+
+                      <div class="mt-3 p-2.5 border border-zinc-200 dark:border-zinc-800 bg-paper dark:bg-zinc-900/80">
+                        <div class="flex items-center justify-between gap-2 text-[11px]">
+                          <span class="text-zinc-500 dark:text-zinc-400">${esc(c.fleetEstimateLabel)}</span>
+                          <span class="font-mono font-bold text-zinc-900 dark:text-white tabular-nums">${esc(fleetTotal)}</span>
+                        </div>
+                        ${exceeded ? `<p class="mt-1 text-[11px] font-semibold text-rose-700 dark:text-rose-400 leading-snug">${esc(c.fleetCapExceeded)}</p>` : ""}
+                      </div>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-zinc-200 dark:border-zinc-800 flex-1">
+                      <p class="text-[10px] font-mono uppercase tracking-widest text-zinc-400 dark:text-zinc-500 mb-2.5">${esc(c.includedLabel)}</p>
+                      <ul class="space-y-2 text-xs text-zinc-700 dark:text-zinc-200">
+                        ${p.includedHighlights[L].map((item) => `
+                          <li class="flex items-start gap-2 leading-snug">
+                            <span class="text-emerald-600 dark:text-emerald-400 font-bold mt-0.5 shrink-0">+</span>
+                            <span>${esc(item)}</span>
+                          </li>
+                        `).join("")}
+                      </ul>
+                    </div>
+
+                    <div class="mt-4 p-3 bg-zinc-50 dark:bg-zinc-900 border-l-2 border-amber-500 text-[11px] text-zinc-600 dark:text-zinc-300 leading-snug">
+                      <span class="font-mono uppercase text-[10px] font-bold text-amber-700 dark:text-amber-400 block mb-0.5">${esc(c.boundaryLabel)}</span>
+                      ${esc(p.boundaryNote[L])}
+                    </div>
+
+                    <a href="https://www.brocent.com${prefix}/contact?ref=pricing-crowdstrike&tier=${p.id}" class="mt-5 inline-flex items-center justify-center w-full px-4 py-2.5 text-xs font-semibold border transition-colors ${p.highlight ? "bg-rose-600 text-white border-rose-600 hover:bg-rose-700" : "bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border-zinc-300 dark:border-zinc-700 hover:border-zinc-900 dark:hover:border-zinc-400"}">
+                      ${esc(c.getQuote)}
+                    </a>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+
+            <!-- Distinguished Full-Width Executive Card: Falcon Complete (24/7 Agentic MDR) -->
+            <div class="mt-8 border-2 border-zinc-900 dark:border-zinc-700 bg-zinc-950 text-white p-6 sm:p-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5">
+                  <span class="font-mono text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 bg-emerald-600 text-white inline-block mb-3">
+                    ${esc(completeTier.tierBadge[L])}
+                  </span>
+                  <h3 class="text-xl sm:text-2xl font-bold text-white">${esc(completeTier.name)}</h3>
+                  <p class="mt-1 text-xs text-zinc-300">${esc(completeTier.devices[L])}</p>
+
+                  <div class="mt-5 pt-5 border-t border-zinc-800">
+                    <div class="flex items-baseline gap-2 flex-wrap">
+                      <span class="text-2xl sm:text-3xl font-bold text-white tabular-nums">${fmt(25)}–${fmt(45)}</span>
+                      <span class="text-xs text-zinc-300">${esc(c.perDeviceMonthRange)}</span>
+                    </div>
+                    <p class="mt-1.5 font-mono text-[11px] text-emerald-400">${esc(completeTier.meta[L])}</p>
+
+                    <div class="mt-4 p-3 border border-zinc-800 bg-zinc-900/90 flex items-center justify-between gap-2 text-xs">
+                      <span class="text-zinc-300">${esc(c.fleetEstimateLabel)}</span>
+                      <span class="font-mono font-bold text-emerald-400 tabular-nums">${esc(mdrFleetStr)}</span>
+                    </div>
+                  </div>
+
+                  <a href="https://www.brocent.com${prefix}/contact?ref=pricing-crowdstrike&tier=falcon-complete" class="mt-5 inline-flex items-center justify-center w-full sm:w-auto px-6 py-3 text-xs font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition-colors">
+                    ${esc(c.getQuote)}
+                  </a>
+                </div>
+
+                <div class="lg:col-span-7 space-y-5">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <div class="border border-zinc-800 bg-zinc-900 p-3">
+                      <p class="font-mono text-[10px] text-emerald-400 uppercase">Layer 01</p>
+                      <p class="mt-1 text-xs font-semibold text-white">${L === "zh" ? "确定性秒级自动遏制" : L === "zh-tw" ? "確定性秒級自動遏制" : L === "ja" ? "決定論的即時自動封じ込め" : "Deterministic Auto-Contain"}</p>
+                    </div>
+                    <div class="border border-zinc-800 bg-zinc-900 p-3">
+                      <p class="font-mono text-[10px] text-emerald-400 uppercase">Layer 02</p>
+                      <p class="mt-1 text-xs font-semibold text-white">${L === "zh" ? "自适应 AI 智能体研判" : L === "zh-tw" ? "自適應 AI 智能體研判" : L === "ja" ? "適応型AIエージェント調査" : "Adaptive AI Investigation"}</p>
+                    </div>
+                    <div class="border border-zinc-800 bg-zinc-900 p-3">
+                      <p class="font-mono text-[10px] text-emerald-400 uppercase">Layer 03</p>
+                      <p class="mt-1 text-xs font-semibold text-white">${L === "zh" ? "原厂专家手术级恢复" : L === "zh-tw" ? "原廠專家手術級還原" : L === "ja" ? "専任アナリスト完全復旧" : "24/7 Human Surgical Clean"}</p>
+                    </div>
+                  </div>
+
+                  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-zinc-200">
+                    ${completeTier.includedHighlights[L].map((item) => `
+                      <li class="flex items-start gap-2 leading-relaxed">
+                        <span class="text-emerald-400 font-bold shrink-0">+</span>
+                        <span>${esc(item)}</span>
+                      </li>
+                    `).join("")}
+                  </ul>
+
+                  <div class="p-3.5 border border-zinc-800 bg-zinc-900/70 text-[11px] text-zinc-300 leading-relaxed">
+                    <span class="font-mono text-[10px] uppercase text-amber-400 font-semibold mr-2">${esc(c.boundaryLabel)}:</span>
+                    ${esc(completeTier.boundaryNote[L])}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Trial & Sourcing Notes -->
+            <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-6 p-4 border border-zinc-200 dark:border-zinc-800 bg-paper dark:bg-zinc-900/60 flex items-start gap-3">
+                <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 shrink-0 mt-0.5">TRIAL</span>
+                <div>
+                  <p class="text-xs font-semibold text-zinc-900 dark:text-white">${esc(c.trialStripBadge)}</p>
+                  <p class="mt-1 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">${esc(c.trialStripText)}</p>
+                </div>
+              </div>
+              <div class="lg:col-span-6 p-4 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800/50 text-xs text-amber-900 dark:text-amber-300 leading-relaxed">
+                ${L === "zh"
+                  ? "页面所示为官方公开美元目录价（税前，核实截至 2026-12-25）。实际采购普遍存在数量阶梯、合作伙伴与多年期折扣——请咨询博迅（Brocent）销售顾问获取正式本地币种报价。"
+                  : L === "zh-tw"
+                    ? "頁面所示為官方公開美元定價（未稅，核實截至 2026-12-25）。實際採購普遍存在數量階梯、合作夥伴與多年期折扣——請洽詢博迅（Brocent）業務顧問取得正式當地貨幣報價。"
+                    : L === "ja"
+                      ? "表示価格は公開米ドル定価（税抜・2026-12-25確認）です。台数・パートナー経由・複数年契約による割引が適用可能です。正式見積はBrocent営業チームへお問い合わせください。"
+                      : "All figures are tax-exclusive public USD list prices / public procurement benchmarks verified 2026-12-25. Volume, partner and multi-year discounts are available — contact Brocent for a firm local-currency quote."}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 3: HORIZONTAL 20-ROW SUBSCRIPTION COMPARISON MATRIX -->
+        <section id="tier-comparison" class="bg-paper dark:bg-zinc-900/40 border-b border-zinc-200 dark:border-zinc-800 scroll-mt-20">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+              <div class="max-w-3xl">
+                <p class="text-xs font-mono uppercase tracking-widest mb-2 font-semibold text-rose-700 dark:text-rose-400">02 · ${esc(c.matrixEyebrow)}</p>
+                <h2 class="text-2xl sm:text-3xl font-semibold text-zinc-900 dark:text-white tracking-tight">${esc(c.matrixHeading)}</h2>
+                <p class="mt-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">${esc(c.matrixSub)}</p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-[11px] font-mono shrink-0">
+                ${["included", "partial", "addon", "none"].map((st) => {
+                  const m = statusMeta(st, c);
+                  return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 border ${m.cls}"><span>${m.icon}</span><span>${esc(m.label)}</span></span>`;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="mt-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div class="flex flex-wrap gap-1.5">
+                ${["all", "prevention", "edr_hunting", "identity_ai", "operations_licensing"].map((cat) => `
+                  <button type="button" data-act="matrixCat" data-val="${cat}" class="px-3.5 py-2 text-xs font-semibold border cursor-pointer ${state.matrixCat === cat ? "bg-zinc-900 text-white border-zinc-900 dark:bg-white dark:text-zinc-950 dark:border-white" : "bg-white dark:bg-zinc-950 text-zinc-600 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700 hover:border-zinc-500"}">
+                    ${esc(c.matrixCategories[cat])}
+                  </button>
+                `).join("")}
+              </div>
+
+              <label class="inline-flex items-center gap-2.5 text-xs font-semibold text-zinc-700 dark:text-zinc-200 cursor-pointer select-none">
+                <input type="checkbox" id="diff-toggle" ${state.diffOnly ? "checked" : ""} class="w-4 h-4 accent-rose-600" />
+                <span>${esc(c.matrixDiffToggle)}</span>
+              </label>
+            </div>
+
+            <!-- Mobile 2-Tier Side-by-Side Diff (< lg) -->
+            <div class="mt-6 lg:hidden border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950">
+              <div class="p-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900">
+                <p class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2.5">${esc(c.matrixMobileCompareLabel)}</p>
+                <div class="grid grid-cols-11 gap-1.5 items-center">
+                  <select id="mob-a" class="col-span-5 text-[11px] sm:text-xs font-semibold border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-white py-2 pl-2 pr-6">
+                    ${tierCols.map((tc) => `<option value="${tc.key}" ${state.mobA === tc.key ? "selected" : ""} class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">${esc(tc.mobShort)}</option>`).join("")}
+                  </select>
+                  <span class="col-span-1 text-center font-mono text-[10px] font-bold text-rose-600">${esc(c.matrixMobileVs)}</span>
+                  <select id="mob-b" class="col-span-5 text-[11px] sm:text-xs font-semibold border border-rose-400 dark:border-rose-700 bg-rose-50/40 dark:bg-zinc-950 text-zinc-900 dark:text-white py-2 pl-2 pr-6">
+                    ${tierCols.map((tc) => `<option value="${tc.key}" ${state.mobB === tc.key ? "selected" : ""} class="bg-white text-zinc-900 dark:bg-zinc-900 dark:text-white">${esc(tc.mobShort)}</option>`).join("")}
+                  </select>
+                </div>
+              </div>
+              <div class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                ${filteredRows.map((row) => {
+                  const ca = row[state.mobA];
+                  const cb = row[state.mobB];
+                  const ma = statusMeta(ca.status, c);
+                  const mb = statusMeta(cb.status, c);
+                  const labelA = tierCols.find((t) => t.key === state.mobA)?.short || "";
+                  const labelB = tierCols.find((t) => t.key === state.mobB)?.short || "";
+                  return `
+                    <div class="p-4">
+                      <span class="font-mono text-[10px] px-1.5 py-0.5 bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">${esc(row.moduleCode)}</span>
+                      <p class="mt-1 text-xs font-semibold text-zinc-900 dark:text-white">${esc(row.feature[L])}</p>
+                      <p class="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">${esc(row.tooltip[L])}</p>
+                      <div class="mt-3 grid grid-cols-2 gap-2.5">
+                        <div class="p-2.5 border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-zinc-900/50">
+                          <p class="font-mono text-[10px] font-semibold text-zinc-500 mb-1">${esc(labelA)}</p>
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-mono font-semibold border whitespace-nowrap ${ma.cls}">${ma.icon} ${esc(ma.label)}</span>
+                          ${ca.note ? `<p class="mt-1 text-[11px] text-zinc-600 dark:text-zinc-300 font-medium">${esc(ca.note[L])}</p>` : ""}
+                        </div>
+                        <div class="p-2.5 border border-rose-200 dark:border-rose-800/60 bg-rose-50/20 dark:bg-rose-950/15">
+                          <p class="font-mono text-[10px] font-semibold text-zinc-500 mb-1">${esc(labelB)}</p>
+                          <span class="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-mono font-semibold border whitespace-nowrap ${mb.cls}">${mb.icon} ${esc(mb.label)}</span>
+                          ${cb.note ? `<p class="mt-1 text-[11px] text-zinc-600 dark:text-zinc-300 font-medium">${esc(cb.note[L])}</p>` : ""}
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <!-- Desktop Full 6-Column Matrix (>= lg) -->
+            <div class="hidden lg:block mt-6 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 overflow-x-auto shadow-sm">
+              <table class="w-full text-left border-collapse min-w-[980px]">
+                <thead>
+                  <tr class="bg-zinc-900 text-white border-b border-zinc-800">
+                    <th class="py-4 px-5 w-[30%] font-mono text-xs uppercase tracking-wider text-zinc-300">
+                      ${L === "zh" ? "安全能力与原厂模块代号" : L === "zh-tw" ? "資安能力與原廠模組代號" : L === "ja" ? "セキュリティ機能・モジュール名" : "Capability & Falcon Module"}
+                    </th>
+                    ${tierCols.map((tc) => `
+                      <th class="py-4 px-3.5 w-[14%] align-top border-l border-zinc-800 ${tc.highlight ? "bg-rose-950/90" : ""}">
+                        <div class="flex items-center justify-between gap-1">
+                          <span class="text-xs font-bold text-white">${esc(tc.short)}</span>
+                          ${tc.highlight ? '<span class="text-[10px] font-mono px-1.5 py-0.5 bg-rose-600 text-white">EDR</span>' : ""}
+                        </div>
+                        <p class="mt-1 font-mono text-[11px] text-zinc-300 tabular-nums">${esc(tc.sub)}</p>
+                      </th>
+                    `).join("")}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800 text-xs">
+                  ${filteredRows.map((row) => `
+                    <tr class="hover:bg-paper dark:hover:bg-zinc-900/60 transition-colors">
+                      <td class="py-3.5 px-5 align-top">
+                        <span class="font-mono text-[10px] font-semibold px-1.5 py-0.5 bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300">${esc(row.moduleCode)}</span>
+                        <p class="mt-1 font-semibold text-zinc-900 dark:text-white text-[13px] leading-snug">${esc(row.feature[L])}</p>
+                        <p class="mt-1 text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">${esc(row.tooltip[L])}</p>
+                      </td>
+                      ${tierCols.map((tc) => {
+                        const cell = row[tc.key];
+                        const meta = statusMeta(cell.status, c);
+                        return `
+                          <td class="py-3.5 px-3.5 align-top border-l border-zinc-200 dark:border-zinc-800 ${tc.highlight ? "bg-rose-50/30 dark:bg-rose-950/15" : ""}">
+                            <span class="inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] font-mono font-semibold border ${meta.cls}">
+                              <span>${meta.icon}</span><span>${esc(meta.label)}</span>
+                            </span>
+                            ${cell.note ? `<p class="mt-1.5 text-[11px] text-zinc-600 dark:text-zinc-300 font-medium leading-snug">${esc(cell.note[L])}</p>` : ""}
+                          </td>
+                        `;
+                      }).join("")}
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 4: 2:00 AM OPERATIONAL SWIMLANES + 6 ADD-ONS & FALCON FLEX -->
+        <section class="bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <div class="max-w-3xl">
+              <p class="text-xs font-mono uppercase tracking-widest mb-2 font-semibold text-rose-700 dark:text-rose-400">03 · ${esc(c.swimlaneEyebrow)}</p>
+              <h2 class="text-2xl sm:text-3xl font-semibold text-zinc-900 dark:text-white tracking-tight">${esc(c.swimlaneHeading)}</h2>
+              <p class="mt-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">${esc(c.swimlaneSub)}</p>
+            </div>
+
+            <!-- Mobile Stacked Swimlanes -->
+            <div class="mt-8 md:hidden space-y-4">
+              ${DATA.models.map((m) => `
+                <div class="border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-4 space-y-3">
+                  <div class="border-b border-zinc-200 dark:border-zinc-800 pb-2.5">
+                    <h3 class="text-sm font-bold text-zinc-900 dark:text-white">${esc(m.title[L])}</h3>
+                    <p class="mt-0.5 font-mono text-[11px] text-zinc-500">${esc(m.costAnchor[L])}</p>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div>
+                      <p class="font-mono text-[10px] text-zinc-400 mb-1">${esc(c.swimlaneCols.prevent)}</p>
+                      <span class="inline-block w-full px-2 py-1 border text-[11px] font-medium ${actorCls(m.stages.prevent.actor)}">${esc(m.stages.prevent.label[L])}</span>
+                    </div>
+                    <div>
+                      <p class="font-mono text-[10px] text-zinc-400 mb-1">${esc(c.swimlaneCols.hunt)}</p>
+                      <span class="inline-block w-full px-2 py-1 border text-[11px] font-medium ${actorCls(m.stages.hunt.actor)}">${esc(m.stages.hunt.label[L])}</span>
+                    </div>
+                    <div>
+                      <p class="font-mono text-[10px] text-zinc-400 mb-1">${esc(c.swimlaneCols.triage)}</p>
+                      <span class="inline-block w-full px-2 py-1 border text-[11px] font-semibold ${actorCls(m.stages.triage2am.actor)}">${esc(m.stages.triage2am.label[L])}</span>
+                    </div>
+                    <div>
+                      <p class="font-mono text-[10px] text-zinc-400 mb-1">${esc(c.swimlaneCols.remediate)}</p>
+                      <span class="inline-block w-full px-2 py-1 border text-[11px] font-semibold ${actorCls(m.stages.remediate.actor)}">${esc(m.stages.remediate.label[L])}</span>
+                    </div>
+                  </div>
+                  <p class="pt-2 border-t border-zinc-200 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-300">${esc(m.verdict[L])}</p>
+                </div>
+              `).join("")}
+            </div>
+
+            <!-- Desktop Swimlane Table -->
+            <div class="hidden md:block mt-8 border border-zinc-300 dark:border-zinc-700 overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[880px] text-xs">
+                <thead>
+                  <tr class="bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-300 dark:border-zinc-700 font-mono text-[11px] uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
+                    <th class="py-3.5 px-4 w-[22%]">${esc(c.swimlaneCols.model)}</th>
+                    <th class="py-3.5 px-3 w-[14%]">${esc(c.swimlaneCols.prevent)}</th>
+                    <th class="py-3.5 px-3 w-[15%]">${esc(c.swimlaneCols.hunt)}</th>
+                    <th class="py-3.5 px-3 w-[16%]">${esc(c.swimlaneCols.triage)}</th>
+                    <th class="py-3.5 px-3 w-[16%]">${esc(c.swimlaneCols.remediate)}</th>
+                    <th class="py-3.5 px-4 w-[17%]">${esc(c.swimlaneCols.verdict)}</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
+                  ${DATA.models.map((m) => `
+                    <tr class="bg-white dark:bg-zinc-950 hover:bg-paper dark:hover:bg-zinc-900/50">
+                      <td class="py-4 px-4">
+                        <p class="font-bold text-zinc-900 dark:text-white text-[13px]">${esc(m.title[L])}</p>
+                        <p class="mt-0.5 font-mono text-[11px] text-zinc-500">${esc(m.costAnchor[L])}</p>
+                      </td>
+                      <td class="py-4 px-3"><span class="inline-block px-2.5 py-1.5 border font-medium ${actorCls(m.stages.prevent.actor)}">${esc(m.stages.prevent.label[L])}</span></td>
+                      <td class="py-4 px-3"><span class="inline-block px-2.5 py-1.5 border font-medium ${actorCls(m.stages.hunt.actor)}">${esc(m.stages.hunt.label[L])}</span></td>
+                      <td class="py-4 px-3"><span class="inline-block px-2.5 py-1.5 border font-semibold ${actorCls(m.stages.triage2am.actor)}">${esc(m.stages.triage2am.label[L])}</span></td>
+                      <td class="py-4 px-3"><span class="inline-block px-2.5 py-1.5 border font-semibold ${actorCls(m.stages.remediate.actor)}">${esc(m.stages.remediate.label[L])}</span></td>
+                      <td class="py-4 px-4 text-zinc-600 dark:text-zinc-300 leading-snug">${esc(m.verdict[L])}</td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 6 Add-Ons + Falcon Flex -->
+            <div class="mt-16 pt-14 border-t border-zinc-200 dark:border-zinc-800">
+              <div class="max-w-3xl">
+                <p class="text-xs font-mono uppercase tracking-widest mb-2 font-semibold text-teal-700 dark:text-teal-400">04 · ${esc(c.addonsEyebrow)}</p>
+                <h2 class="text-2xl sm:text-3xl font-semibold text-zinc-900 dark:text-white tracking-tight">${esc(c.addonsHeading)}</h2>
+                <p class="mt-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">${esc(c.addonsSub)}</p>
+              </div>
+
+              <div class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${DATA.addons.map((mod) => `
+                  <div class="border border-zinc-200 dark:border-zinc-800 bg-paper dark:bg-zinc-900/50 p-5 flex flex-col justify-between">
+                    <div>
+                      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-200 dark:border-zinc-800">
+                        <span class="font-mono text-[11px] font-bold text-rose-700 dark:text-rose-400">${esc(mod.code)}</span>
+                        <span class="font-mono text-[10px] px-2 py-0.5 bg-white dark:bg-zinc-950 border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300">${esc(mod.unitBadge[L])}</span>
+                      </div>
+                      <h3 class="mt-3.5 text-sm font-bold text-zinc-900 dark:text-white leading-snug">${esc(mod.title[L])}</h3>
+                      <p class="mt-2 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">${esc(mod.summary[L])}</p>
+                    </div>
+                    <p class="mt-4 pt-2.5 border-t border-zinc-200/70 dark:border-zinc-800 font-mono text-[11px] text-teal-800 dark:text-teal-400">${esc(mod.baseReq[L])}</p>
+                  </div>
+                `).join("")}
+              </div>
+
+              <div class="mt-6 border border-teal-700/40 dark:border-teal-700 bg-teal-50/50 dark:bg-teal-950/25 p-5 sm:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+                <div class="max-w-3xl">
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 bg-teal-700 text-white">FALCON FLEX</span>
+                    <h3 class="text-sm sm:text-base font-bold text-zinc-900 dark:text-white">${esc(c.flexCalloutTitle)}</h3>
+                  </div>
+                  <p class="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">${esc(c.flexCalloutBody)}</p>
+                </div>
+                <a href="https://www.brocent.com${prefix}/contact?ref=pricing-crowdstrike-flex" class="shrink-0 inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold bg-zinc-900 text-white hover:bg-teal-800 dark:bg-white dark:text-zinc-950 transition-colors">
+                  ${esc(c.getQuote)}
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 5: 4 BUYER DECISION SCENARIOS + LIVE PEER BENCHMARKS -->
+        <section class="bg-paper dark:bg-zinc-900/40 border-b border-zinc-200 dark:border-zinc-800">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <div class="max-w-3xl">
+              <p class="text-xs font-mono uppercase tracking-widest mb-2 font-semibold text-rose-700 dark:text-rose-400">05 · ${esc(c.scenariosEyebrow)}</p>
+              <h2 class="text-2xl sm:text-3xl font-semibold text-zinc-900 dark:text-white tracking-tight">${esc(c.scenariosHeading)}</h2>
+              <p class="mt-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">${esc(c.scenariosSub)}</p>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+              ${DATA.scenarios.map((sc) => `
+                <div class="border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 p-6 flex flex-col justify-between">
+                  <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-200 dark:border-zinc-800">
+                      <span class="font-mono text-[11px] font-semibold text-zinc-600 dark:text-zinc-300">${esc(sc.fleetTag[L])}</span>
+                      <span class="font-mono text-[11px] font-bold px-2.5 py-0.5 bg-rose-600 text-white">${esc(sc.recommendedSku)}</span>
+                    </div>
+                    <h3 class="mt-4 text-base font-bold text-zinc-900 dark:text-white leading-snug">${esc(sc.title[L])}</h3>
+                    <p class="mt-2.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">${esc(sc.rationale[L])}</p>
+                  </div>
+                  <div class="mt-5 pt-3 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between gap-3">
+                    <span class="font-mono text-xs font-semibold text-zinc-800 dark:text-zinc-200">${esc(sc.budgetAnchor[L])}</span>
+                    <a href="https://www.brocent.com${prefix}/${sc.id === "apac-cross-border" ? "services/security-operations-center-soc" : "contact?ref=pricing-crowdstrike"}" class="text-xs font-semibold text-rose-700 dark:text-rose-400 hover:underline">
+                      ${sc.id === "apac-cross-border"
+                        ? (L === "zh" ? "了解博迅 7×24 托管 SOC →" : L === "zh-tw" ? "了解博迅 7×24 託管 SOC →" : L === "ja" ? "Brocent 24×7 SOC を見る →" : "Explore 24×7 Managed SOC →")
+                        : esc(c.getQuote)}
+                    </a>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+
+            <!-- Cross-Vendor & 24x7 Managed SOC Benchmark Strip -->
+            <div class="mt-10 border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 p-6">
+              <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-5 border-b border-zinc-200 dark:border-zinc-800">
+                <div>
+                  <h3 class="text-base font-bold text-zinc-900 dark:text-white">${esc(c.peerCompareHeading)}</h3>
+                  <p class="mt-1 text-xs text-zinc-500 dark:text-zinc-400">${esc(c.peerCompareSub)}</p>
+                </div>
+                <a href="https://www.brocent.com${prefix}/pricing/endpoint-security" class="shrink-0 font-mono text-xs font-semibold text-rose-700 dark:text-rose-400 hover:underline">${esc(c.ctaTertiary)}</a>
+              </div>
+              <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
+                <a href="https://www.brocent.com${prefix}/pricing/bitdefender" class="p-3.5 border border-zinc-200 dark:border-zinc-800 hover:border-rose-400 block">
+                  <p class="font-mono text-[10px] uppercase text-zinc-400">Bitdefender · PRC CNY 6% OK</p>
+                  <p class="mt-1 font-semibold text-zinc-900 dark:text-white">${esc(DATA.peers.bdSbs.name)}</p>
+                  <p class="mt-1.5 font-mono font-bold text-sm text-zinc-900 dark:text-white">${fmt(DATA.peers.bdSbs.usd)} <span class="text-[11px] font-normal text-zinc-500">${esc(c.perDeviceYear)}</span></p>
+                </a>
+                <a href="https://www.brocent.com${prefix}/pricing/bitdefender" class="p-3.5 border border-zinc-200 dark:border-zinc-800 hover:border-rose-400 block">
+                  <p class="font-mono text-[10px] uppercase text-zinc-400">Bitdefender · Incl. EDR</p>
+                  <p class="mt-1 font-semibold text-zinc-900 dark:text-white">${esc(DATA.peers.bdEdr.name)}</p>
+                  <p class="mt-1.5 font-mono font-bold text-sm text-zinc-900 dark:text-white">${fmt(DATA.peers.bdEdr.usd)} <span class="text-[11px] font-normal text-zinc-500">${esc(c.perDeviceYear)}</span></p>
+                </a>
+                <a href="https://www.brocent.com${prefix}/pricing/eset" class="p-3.5 border border-zinc-200 dark:border-zinc-800 hover:border-rose-400 block">
+                  <p class="font-mono text-[10px] uppercase text-zinc-400">ESET · Multi-OS Cloud AV</p>
+                  <p class="mt-1 font-semibold text-zinc-900 dark:text-white">${esc(DATA.peers.esEntry.name)}</p>
+                  <p class="mt-1.5 font-mono font-bold text-sm text-zinc-900 dark:text-white">${fmt(DATA.peers.esEntry.usd)} <span class="text-[11px] font-normal text-zinc-500">${esc(c.perDeviceYear)}</span></p>
+                </a>
+                <a href="https://www.brocent.com${prefix}/pricing/microsoft-365-security-audit" class="p-3.5 border border-zinc-200 dark:border-zinc-800 hover:border-teal-600 block">
+                  <p class="font-mono text-[10px] uppercase text-teal-700 dark:text-teal-400">Brocent · Identity Audit</p>
+                  <p class="mt-1 font-semibold text-zinc-900 dark:text-white">${L === "zh" ? "Microsoft 365 租户安全审计" : L === "zh-tw" ? "Microsoft 365 租戶安全審計" : L === "ja" ? "Microsoft 365 セキュリティ監査" : "Microsoft 365 Security Audit"}</p>
+                  <p class="mt-1.5 font-mono font-bold text-sm text-teal-800 dark:text-teal-300">${L === "zh" ? fmt(450) + " 起（一口价）" : L === "zh-tw" ? fmt(450) + " 起（一口價）" : L === "ja" ? fmt(450) + "〜（定額監査）" : "From " + fmt(450) + " flat"}</p>
+                </a>
+                <a href="https://www.brocent.com${prefix}/services/security-operations-center-soc" class="p-3.5 border-2 border-teal-700/60 dark:border-teal-600 bg-teal-50/50 dark:bg-teal-950/30 hover:border-teal-700 block">
+                  <p class="font-mono text-[10px] font-bold uppercase text-teal-800 dark:text-teal-300">NEW · 24×7 Managed SOC</p>
+                  <p class="mt-1 font-semibold text-zinc-900 dark:text-white">${L === "zh" ? "博迅 7×24 托管 SOC（零流量费）" : L === "zh-tw" ? "博迅 7×24 託管 SOC（零流量費）" : L === "ja" ? "Brocent 24×7 SOC（GB超過なし）" : "Brocent 24×7 Managed SOC"}</p>
+                  <p class="mt-1.5 font-mono font-bold text-sm text-teal-900 dark:text-teal-200">${fmt(450)}${L === "zh" || L === "zh-tw" ? "/月起 · P1 <15m" : L === "ja" ? "/月〜 · P1 <15分" : "/mo+ · <15m P1 SLA"}</p>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 6: APAC DEAL-REGISTRATION, MAINLAND CHINA BOUNDARY & PRC ALTERNATIVES -->
+        <section id="china-apac-compliance" class="bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <div class="max-w-3xl">
+              <p class="text-xs font-mono uppercase tracking-widest mb-2 font-semibold text-teal-700 dark:text-teal-400">06 · ${esc(c.regionalEyebrow)}</p>
+              <h2 class="text-2xl sm:text-3xl font-semibold text-zinc-900 dark:text-white tracking-tight">${esc(c.regionalHeading)}</h2>
+              <p class="mt-2.5 text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">${esc(c.regionalSub)}</p>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-5">
+              ${DATA.regional.map((rc) => {
+                const borderCls = rc.tone === "amber"
+                  ? "border-amber-400/80 dark:border-amber-700 bg-amber-50/35 dark:bg-amber-950/20"
+                  : rc.tone === "teal"
+                    ? "border-teal-600/60 dark:border-teal-700 bg-teal-50/35 dark:bg-teal-950/20"
+                    : "border-zinc-300 dark:border-zinc-700 bg-paper dark:bg-zinc-900/50";
+                const badgeCls = rc.tone === "amber"
+                  ? "bg-amber-100 text-amber-950 border-amber-300 dark:bg-amber-950/60 dark:text-amber-200 dark:border-amber-800"
+                  : rc.tone === "teal"
+                    ? "bg-teal-700 text-white border-teal-700"
+                    : "bg-emerald-50 text-emerald-900 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-200 dark:border-emerald-800";
+                const href = rc.ctaTarget === "soc"
+                  ? "https://www.brocent.com" + prefix + "/services/security-operations-center-soc"
+                  : rc.ctaTarget === "bitdefender"
+                    ? "https://www.brocent.com" + prefix + "/pricing/bitdefender"
+                    : "https://www.brocent.com" + prefix + "/contact?ref=pricing-crowdstrike-" + rc.id;
+                return `
+                  <div class="border p-6 flex flex-col justify-between ${borderCls}">
+                    <div>
+                      <span class="inline-block font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 border ${badgeCls}">${esc(rc.badge[L])}</span>
+                      <h3 class="mt-4 text-base font-bold text-zinc-900 dark:text-white leading-snug">${esc(rc.title[L])}</h3>
+                      <p class="mt-2.5 text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">${esc(rc.summary[L])}</p>
+                      <ul class="mt-4 pt-3.5 border-t border-zinc-200/80 dark:border-zinc-800 space-y-2.5 text-xs text-zinc-700 dark:text-zinc-300">
+                        ${rc.bullets[L].map((b) => `<li class="flex items-start gap-2 leading-relaxed"><span class="font-mono text-rose-600 dark:text-rose-400 font-bold mt-0.5">▪</span><span>${esc(b)}</span></li>`).join("")}
+                      </ul>
+                    </div>
+                    <div class="mt-5 pt-3.5 border-t border-zinc-200/80 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+                      <a href="${href}" class="text-xs font-semibold text-zinc-900 dark:text-white hover:text-rose-700 dark:hover:text-rose-400 underline underline-offset-4">${esc(rc.ctaLabel[L])}</a>
+                      ${rc.id === "prc-domestic-soc-bridge" ? `<a href="https://www.brocent.com${prefix}/pricing/bitdefender" class="font-mono text-[11px] font-semibold text-teal-800 dark:text-teal-300 hover:underline">Bitdefender →</a>` : ""}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </section>
+
+        <!-- BAND 7: COLLAPSIBLE PROCUREMENT & COMPLIANCE FAQ -->
+        <section class="bg-paper dark:bg-zinc-900/40 border-b border-zinc-200 dark:border-zinc-800">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <p class="text-xs font-mono uppercase tracking-widest mb-2 font-semibold text-rose-700 dark:text-rose-400">07 · ${esc(c.faqEyebrow)}</p>
+            <h2 class="text-2xl sm:text-3xl font-semibold text-zinc-900 dark:text-white max-w-2xl tracking-tight">${esc(c.faqHeading)}</h2>
+            <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-4">
+              ${DATA.faq.map((item, idx) => `
+                <details ${idx < 2 || idx === 5 ? "open" : ""} class="group border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 open:bg-white dark:open:bg-zinc-900 self-start">
+                  <summary class="flex cursor-pointer list-none items-start justify-between gap-4 px-5 py-4 text-left text-sm font-semibold text-zinc-900 dark:text-white">
+                    <span>${esc(item.q[L])}</span>
+                    <span class="ml-2 shrink-0 font-mono text-base text-rose-600 transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <div class="px-5 pb-5 pt-2 text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-300 border-t border-zinc-200/70 dark:border-zinc-800">
+                    ${esc(item.a[L])}
+                  </div>
+                </details>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+
+        <!-- EXECUTIVE FOOTER CTA -->
+        <section class="bg-white dark:bg-zinc-950">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
+            <div class="p-8 sm:p-10 bg-zinc-950 text-white border border-zinc-800">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8">
+                  <p class="font-mono text-xs uppercase tracking-widest text-rose-400 mb-2">BROCENT · APAC ENDPOINT &amp; 24×7 MANAGED SOC PRACTICE</p>
+                  <h2 class="text-2xl sm:text-3xl font-semibold text-white">${esc(c.ctaHeading)}</h2>
+                  <p class="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed">${esc(c.ctaBody)}</p>
+                </div>
+                <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
+                  <a href="https://www.brocent.com${prefix}/contact?ref=pricing-crowdstrike-footer" class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition-colors">
+                    ${esc(c.getQuote)}
+                  </a>
+                  <a href="https://www.brocent.com${prefix}/services/security-operations-center-soc" class="inline-flex items-center justify-center px-6 py-3 text-sm font-medium text-teal-300 border border-teal-700/80 hover:bg-teal-950/60 transition-colors">
+                    ${esc(c.ctaSecondary)}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+
+      // Bind interactive listeners inside #app
+      document.getElementById("fleet-range")?.addEventListener("input", (e) => {
+        state.fleet = Number(e.target.value) || 50;
+        render();
+      });
+      document.getElementById("diff-toggle")?.addEventListener("change", (e) => {
+        state.diffOnly = e.target.checked;
+        render();
+      });
+      document.getElementById("mob-a")?.addEventListener("change", (e) => {
+        state.mobA = e.target.value;
+        render();
+      });
+      document.getElementById("mob-b")?.addEventListener("change", (e) => {
+        state.mobB = e.target.value;
+        render();
+      });
+    }
+
+    document.addEventListener("click", (e) => {
+      const langBtn = e.target.closest(".lang-btn");
+      if (langBtn) {
+        state.locale = langBtn.dataset.locale;
+        state.currency = DEFAULT_CUR[state.locale] || state.currency;
+        render();
+        return;
+      }
+      const actEl = e.target.closest("[data-act]");
+      if (actEl) {
+        const act = actEl.dataset.act;
+        const val = actEl.dataset.val;
+        if (act === "billing") state.billing = val;
+        if (act === "preset") state.fleet = Number(val);
+        if (act === "matrixCat") state.matrixCat = val;
+        render();
+      }
+    });
+
+    document.getElementById("currency-select")?.addEventListener("change", (e) => {
+      state.currency = e.target.value;
+      render();
+    });
+
+    document.getElementById("theme-toggle")?.addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+    });
+
+    render();
+  </script>
+</body>
+</html>
