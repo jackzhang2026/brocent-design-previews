@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>博迅企业商城 × 多参数服务选配融合预览 | BROCENT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FAF8F4;
+      --surface: #FFFFFF;
+      --surface-2: #F3EFE8;
+      --ink: #111827;
+      --ink-2: #374151;
+      --muted: #6B7280;
+      --line: #E5E0D5;
+      --line-2: #D1C9B8;
+      --teal: #0D5C63;
+      --teal-soft: rgba(13, 92, 99, 0.08);
+      --accent: #C2410C;
+      --accent-soft: rgba(194, 65, 12, 0.08);
+    }
+    html.dark {
+      --paper: #0B1017;
+      --surface: #121923;
+      --surface-2: #192330;
+      --ink: #F3F4F6;
+      --ink-2: #D1D5DB;
+      --muted: #9CA3AF;
+      --line: #243042;
+      --line-2: #334155;
+      --teal: #2DD4BF;
+      --teal-soft: rgba(45, 212, 191, 0.12);
+      --accent: #FB923C;
+      --accent-soft: rgba(251, 146, 60, 0.14);
+    }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Inter", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", system-ui, sans-serif;
+    }
+    .font-mono-num {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .ledger-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .ledger-card:hover {
+      border-color: var(--line-2);
+    }
+    .btn-teal {
+      background: #0D5C63;
+      color: #FFFFFF;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+    .btn-teal:hover { background: #09464B; }
+    html.dark .btn-teal { background: #0F766E; color: #FFFFFF; }
+    html.dark .btn-teal:hover { background: #115E59; }
+    .btn-accent {
+      background: #C2410C;
+      color: #FFFFFF;
+      font-weight: 700;
+      transition: background 0.15s ease;
+    }
+    .btn-accent:hover { background: #9A3412; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line-2);
+      font-weight: 600;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+    }
+    .stage-tab {
+      padding: 0.55rem 0.95rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+      color: var(--muted);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .stage-tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--teal);
+    }
+    .filter-pill {
+      padding: 0.375rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-2);
+      transition: all 0.15s ease;
+    }
+    .filter-pill.active {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .field-input {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--line-2);
+      padding: 0.45rem 0.65rem;
+      font-size: 0.8125rem;
+    }
+    .field-input:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+    .drawer-backdrop {
+      background: rgba(11, 16, 23, 0.52);
+      backdrop-filter: blur(2px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- SIMULATED GLOBAL BROCENT NAVBAR (Single Clean Top Bar — No Double Header!) -->
+  <header class="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--surface)]/95 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 bg-[#111827] dark:bg-white text-white dark:text-[#111827] font-extrabold text-sm inline-flex items-center justify-center">B</span>
+          <span class="font-extrabold tracking-tight text-base">BROCENT</span>
+          <span class="hidden md:inline-block text-[11px] font-mono-num px-2 py-0.5 bg-[var(--surface-2)] border border-[var(--line)] text-[var(--muted)]" data-t="navBadge">价格与企业商城 (/pricing)</span>
+        </div>
+        <nav class="hidden lg:flex items-center gap-1" role="tablist" aria-label="Touchpoint Switcher">
+          <button type="button" onclick="switchView('mall')" id="view-tab-mall" class="stage-tab active" data-t="tabMall">1. 企业商城主页 (/pricing)</button>
+          <button type="button" onclick="switchView('subpage')" id="view-tab-subpage" class="stage-tab" data-t="tabSubpage">2. 服务子页计算器联动 (/pricing/network-server-maintenance)</button>
+          <button type="button" onclick="switchView('checkout')" id="view-tab-checkout" class="stage-tab" data-t="tabCheckout">3. 统一报价单与结算台 (/pricing/checkout)</button>
+        </nav>
+      </div>
+
+      <!-- Unified Global Market/Currency + Language + Theme + Cart Button -->
+      <div class="flex items-center gap-2">
+        <select id="global-market" onchange="setMarket(this.value)" aria-label="Billing Region & Currency" class="field-input font-mono-num text-xs font-semibold h-9 pr-6">
+          <option value="HK">HK · HKD</option>
+          <option value="SG">SG · SGD</option>
+          <option value="CN">CN · RMB¥</option>
+          <option value="US">INTL · US$</option>
+          <option value="JP">JP · JPY¥</option>
+        </select>
+
+        <div class="hidden sm:inline-flex border border-[var(--line-2)] bg-[var(--surface)] h-9 items-center">
+          <button type="button" onclick="setLocale('zh')" data-loc="zh" class="loc-btn px-2.5 h-full text-xs font-semibold">简</button>
+          <button type="button" onclick="setLocale('zh-tw')" data-loc="zh-tw" class="loc-btn px-2.5 h-full text-xs font-semibold">繁</button>
+          <button type="button" onclick="setLocale('en')" data-loc="en" class="loc-btn px-2.5 h-full text-xs font-semibold">EN</button>
+          <button type="button" onclick="setLocale('ja')" data-loc="ja" class="loc-btn px-2.5 h-full text-xs font-semibold">日</button>
+        </div>
+
+        <button type="button" onclick="toggleDark()" class="btn-outline h-9 w-9 inline-flex items-center justify-center text-xs" title="Light / Dark">◐</button>
+
+        <button type="button" onclick="switchView('checkout')" class="btn-teal h-9 px-3.5 text-xs inline-flex items-center gap-2">
+          <span data-t="cartBtn">统一报价单</span>
+          <span id="nav-cart-count" class="font-mono-num px-1.5 py-0.5 text-[11px] bg-white/20">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Touchpoint Tabs -->
+    <div class="lg:hidden border-t border-[var(--line)] px-4 flex overflow-x-auto gap-1 bg-[var(--surface)]">
+      <button type="button" onclick="switchView('mall')" id="m-view-tab-mall" class="stage-tab active" data-t="tabMallShort">1. 企业商城 (/pricing)</button>
+      <button type="button" onclick="switchView('subpage')" id="m-view-tab-subpage" class="stage-tab" data-t="tabSubpageShort">2. 服务子页计算器</button>
+      <button type="button" onclick="switchView('checkout')" id="m-view-tab-checkout" class="stage-tab" data-t="tabCheckoutShort">3. 报价单与结算</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- =========================================================
+         VIEW 1: /pricing ENTERPRISE STOREFRONT WITH SERVICE DRAWERS
+         ========================================================= -->
+    <section id="view-mall" class="space-y-8">
+      <!-- Clean Ledger Hero -->
+      <div class="border-b border-[var(--line)] pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div class="space-y-2 max-w-3xl">
+          <div class="text-xs font-mono-num uppercase tracking-wider font-bold text-[var(--teal)]" data-t="heroEyebrow">BROCENT ENTERPRISE STORE &amp; SERVICE PRICING · 价格有效期至 2027-06-30</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-t="heroTitle">企业 IT 服务参数选配与正版软硬件统一采购目录</h1>
+          <p class="text-sm text-[var(--muted)] leading-relaxed" data-t="heroDesc">无需跳转多个孤立页面：博迅自有管理型服务（日常 IT 托管、7×24 SOC、网络与服务器按台维保、全球工时包、M365 安全审计与云备份）支持按实际参数精确试算并加入同一张报价单，与 Microsoft 365、Bitdefender、FortiGate 等标准产品合并结算或导出正式 PDF 报价书。</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" onclick="loadSampleBundle()" class="btn-outline px-3 py-2 text-xs" data-t="demoFillBtn">填入 30 人办公室参考组合</button>
+          <select onchange="setLocale(this.value)" id="mobile-loc-sel" aria-label="Language" class="sm:hidden field-input text-xs h-8">
+            <option value="zh">简体中文</option>
+            <option value="zh-tw">繁體中文</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-1.5" id="category-pills">
+          <button type="button" onclick="filterCat('all')" data-cat="all" class="filter-pill active" data-t="catAll">全部目录 (10)</button>
+          <button type="button" onclick="filterCat('service')" data-cat="service" class="filter-pill" data-t="catService">博迅可配置 IT 服务 (5)</button>
+          <button type="button" onclick="filterCat('cloud-sec')" data-cat="cloud-sec" class="filter-pill" data-t="catCloudSec">正版云办公与安全订阅 (3)</button>
+          <button type="button" onclick="filterCat('network-hw')" data-cat="network-hw" class="filter-pill" data-t="catNetHw">标准网络与存储整机 (2)</button>
+        </div>
+        <div class="text-xs font-mono-num text-[var(--muted)]" id="market-note-line"></div>
+      </div>
+
+      <!-- Two-Column Layout: Left Catalog Grid + Right Compact Live Quote Summary -->
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-8 space-y-6">
+          <!-- Group A: Brocent Configurable Multi-Parameter Services -->
+          <div id="group-services" class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold uppercase tracking-wider text-[var(--teal)]" data-t="secServicesTitle">博迅自有 IT 与安全服务 · 支持按规模参数精确选配</h2>
+              <span class="text-xs text-[var(--muted)]" data-t="secServicesHint">点击「配置参数并加入报价单」唤出右侧滑出抽屉</span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4" id="configurable-services-grid"></div>
+          </div>
+
+          <!-- Group B: Standard Fixed-Unit Software & Network Appliances (No DIY CPU/RAM!) -->
+          <div id="group-standard" class="space-y-3 pt-2">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-bold uppercase tracking-wider text-[var(--ink-2)]" data-t="secStdTitle">企业商城标准软硬件订阅与整机 · 固定规格直接加购</h2>
+              <span class="text-xs text-[var(--muted)]" data-t="secStdHint">原厂标准型号，按席位或台数直接加入同一报价单</span>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4" id="standard-products-grid"></div>
+          </div>
+        </div>
+
+        <!-- Right Sticky Unified Storefront Cart / Quote Summary -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-20 ledger-card p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[var(--line)] pb-3">
+            <div>
+              <div class="text-[11px] font-mono-num uppercase tracking-wider text-[var(--teal)] font-bold" data-t="bagEyebrow">SHARED STOREFRONT CART</div>
+              <h3 class="text-base font-extrabold" data-t="bagTitle">我的统一报价单 / 购物车</h3>
+            </div>
+            <button type="button" onclick="clearCart()" id="clear-cart-btn" class="text-xs text-[var(--muted)] hover:text-[var(--accent)] hidden" data-t="clearBtn">清空</button>
+          </div>
+
+          <div id="sidebar-cart-items" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+
+          <div class="border-t border-[var(--line)] pt-3 space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-[var(--muted)]" data-t="lblMonthly">月度持续服务小计 (不含税)</span>
+              <strong class="font-mono-num text-sm" id="sum-monthly">—</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[var(--muted)]" data-t="lblAnnual">年度订阅折合年费 (不含税)</span>
+              <strong class="font-mono-num text-sm" id="sum-annual">—</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[var(--muted)]" data-t="lblOneTime">一次性服务 / 标准设备 (不含税)</span>
+              <strong class="font-mono-num text-sm" id="sum-onetime">—</strong>
+            </div>
+          </div>
+
+          <div class="pt-1 space-y-2">
+            <button type="button" onclick="switchView('checkout')" class="btn-accent w-full py-2.5 px-4 text-xs sm:text-sm text-center" data-t="goCheckoutBtn">前往结算台 / 导出正式 PDF 报价单 →</button>
+            <p class="text-[11px] text-[var(--muted)] leading-relaxed" data-t="bagFoot">所有服务参数与价格均实时读取官网公开价目表（不含税），进入结算台后支持在线支付、对公转账开票或发送带公章排版的正式报价书。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: EXISTING SERVICE SUBPAGE CALCULATOR -> SHARED CART
+         ========================================================= -->
+    <section id="view-subpage" class="hidden space-y-6">
+      <div class="ledger-card p-4 bg-[var(--teal-soft)] border-[var(--teal)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="text-xs leading-relaxed">
+          <strong class="text-[var(--teal)]" data-t="subBannerLead">方式 A 在各独立服务子页的联动效果：</strong>
+          <span data-t="subBannerBody">保留官网各子页（如 /pricing/network-server-maintenance）原有的精细阶梯计算器；访客调好设备数量后，点击下方「加入统一报价单」即可直接写入商城同一个购物车，底部同步浮现商城报价栏。</span>
+        </div>
+        <button type="button" onclick="switchView('mall')" class="btn-outline px-3 py-1.5 text-xs shrink-0" data-t="backToMallBtn">← 返回商城总目录</button>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 ledger-card p-6 space-y-5">
+          <div class="border-b border-[var(--line)] pb-4 space-y-1">
+            <div class="text-[11px] font-mono-num uppercase text-[var(--teal)] font-bold">INFRASTRUCTURE OPERATIONS · /pricing/network-server-maintenance</div>
+            <h2 class="text-xl font-extrabold" data-t="subCalcTitle">网络、防火墙与服务器按台包月运维试算器</h2>
+            <p class="text-xs text-[var(--muted)]" data-t="subCalcSub">全球统一美元阶梯基准价（自动折算所选币种参考价），超出阶梯阈值的设备自动享受更低单价；合并月度最低消费 US$99（按季开票，年内设备数 ±5% 浮动免调价）。</p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4" id="subpage-netops-inputs"></div>
+        </div>
+
+        <div class="lg:col-span-5 ledger-card p-6 space-y-4">
+          <div class="text-xs font-mono-num uppercase text-[var(--muted)] font-bold" data-t="subBreakdownTitle">实时阶梯计价明细</div>
+          <div id="subpage-netops-breakdown" class="space-y-2 text-xs"></div>
+          <div class="border-t border-[var(--line)] pt-3 flex items-baseline justify-between">
+            <span class="text-xs font-semibold" data-t="subMonthlyTotal">月度运维费用合计（不含税）</span>
+            <strong class="text-2xl font-extrabold font-mono-num text-[var(--teal)]" id="subpage-netops-total"></strong>
+          </div>
+          <button type="button" onclick="addSubpageNetopsToCart()" class="btn-teal w-full py-3 text-sm" data-t="addToSharedBagBtn">+ 加入我的统一报价单 / 商城购物车</button>
+          <p id="subpage-added-toast" class="hidden text-xs font-semibold text-[var(--teal)] text-center" data-t="addedToast">✓ 已写入商城统一报价单，可继续前往其他服务页或商城叠加选购。</p>
+        </div>
+      </div>
+
+      <!-- Simulated StorefrontSubpageCartBar at bottom of every /pricing/* subpage -->
+      <div class="ledger-card p-4 border-2 border-[var(--teal)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="font-mono-num text-xs px-2 py-1 bg-[var(--teal-soft)] text-[var(--teal)] font-bold" id="subbar-count">0 项已选</span>
+          <span class="text-xs text-[var(--ink-2)]" id="subbar-summary"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="switchView('mall')" class="btn-outline px-3 py-2 text-xs" data-t="continueMallBtn">继续添加其他服务 / 软件</button>
+          <button type="button" onclick="switchView('checkout')" class="btn-accent px-4 py-2 text-xs" data-t="viewCheckoutBtn">查看统一报价单与结算 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: /pricing/checkout REAL PRICED CHECKOUT & PDF QUOTE
+         ========================================================= -->
+    <section id="view-checkout" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
+        <div>
+          <div class="text-[11px] font-mono-num uppercase tracking-wider text-[var(--teal)] font-bold">ENTERPRISE CHECKOUT &amp; FORMAL QUOTE · /pricing/checkout</div>
+          <h2 class="text-2xl font-extrabold" data-t="chkTitle">企业商城统一结算与正式报价单生成</h2>
+        </div>
+        <button type="button" onclick="switchView('mall')" class="btn-outline px-3.5 py-2 text-xs self-start" data-t="backAddMoreBtn">← 返回商城继续增减项目</button>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <!-- Line items table with REAL prices (never degraded to HK$0 / 按单报价!) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="ledger-card overflow-hidden">
+            <div class="px-5 py-3 bg-[var(--surface-2)] border-b border-[var(--line)] flex items-center justify-between text-xs font-bold">
+              <span data-t="chkListHeading">已选服务与标准产品清单（全部带精确参数与核定单价）</span>
+              <span class="font-mono-num text-[var(--teal)]" id="chk-entity-badge"></span>
+            </div>
+            <div id="checkout-items-list" class="divide-y divide-[var(--line)]"></div>
+          </div>
+
+          <div class="ledger-card p-4 text-xs text-[var(--muted)] space-y-1.5">
+            <div class="font-bold text-[var(--ink)]" data-t="commitTitle">博迅透明交付与退出保障承诺（写入标准服务协议）：</div>
+            <p data-t="commitBody">1. 架构文档、网络拓扑与全部管理员权限 100% 归客户所有，合约期满零锁定移交；2. 所有服务由博迅自有香港、新加坡、中国大陆及日本团队交付并开具本地合规税务发票；3. BerryOS 零入站远程运维底座在签约托管期内免费包含。</p>
+          </div>
+        </div>
+
+        <!-- Settlement & Formal Quote Dispatch Panel -->
+        <div class="lg:col-span-5 ledger-card p-6 space-y-5">
+          <div class="space-y-2.5 text-xs border-b border-[var(--line)] pb-4">
+            <div class="flex justify-between">
+              <span class="text-[var(--muted)]" data-t="lblMonthly">月度持续服务小计 (不含税)</span>
+              <strong class="font-mono-num text-sm" id="chk-monthly">—</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[var(--muted)]" data-t="lblAnnual">年度订阅折合年费 (不含税)</span>
+              <strong class="font-mono-num text-sm" id="chk-annual">—</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[var(--muted)]" data-t="lblOneTime">一次性服务 / 标准设备 (不含税)</span>
+              <strong class="font-mono-num text-sm" id="chk-onetime">—</strong>
+            </div>
+            <div class="flex justify-between text-[var(--muted)] pt-1">
+              <span id="chk-tax-label">预估税项</span>
+              <span class="font-mono-num" id="chk-tax-amount">—</span>
+            </div>
+            <div class="border-t border-[var(--line)] pt-3 flex items-baseline justify-between">
+              <span class="font-bold text-sm" data-t="chkFirstPayLabel">首期应付 / 正式报价单总额 (含税)</span>
+              <strong class="font-mono-num text-xl font-extrabold text-[var(--teal)]" id="chk-first-total">—</strong>
+            </div>
+          </div>
+
+          <!-- Settlement Mode Selector (Online Payment ENABLED because prices are real!) -->
+          <div class="space-y-2">
+            <label class="text-xs font-bold block" data-t="payModeHeading">选择办理方式</label>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <label class="ledger-card p-3 flex items-start gap-2 cursor-pointer">
+                <input type="radio" name="settle_mode" value="quote_invoice" checked class="mt-0.5 accent-[#0D5C63]" />
+                <div>
+                  <div class="font-bold" data-t="modeInvoice">获取盖章 PDF 报价单 / 对公转账</div>
+                  <div class="text-[11px] text-[var(--muted)]" data-t="modeInvoiceSub">即时发送中英双语正式报价单至企业邮箱，支持 PO 审批与本地币种开票</div>
+                </div>
+              </label>
+              <label class="ledger-card p-3 flex items-start gap-2 cursor-pointer">
+                <input type="radio" name="settle_mode" value="online_pay" class="mt-0.5 accent-[#0D5C63]" />
+                <div>
+                  <div class="font-bold" data-t="modeCard">企业信用卡 / 在线直付开通</div>
+                  <div class="text-[11px] text-[var(--muted)]" data-t="modeCardSub">所有已选项目均已核定精确价格，支持直接在线锁价开通</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Clean Business Contact Inputs (EMPTY by default — NO pre-filled fake customer email!) -->
+          <form onsubmit="submitFormalQuote(event)" class="space-y-3">
+            <div class="grid sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold mb-1" data-t="lblCompany">公司名称</label>
+                <input type="text" required placeholder="例如：Harbour Advisory Ltd" class="field-input w-full" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1" data-t="lblEmail">企业邮箱</label>
+                <input type="email" required placeholder="name@company.com" class="field-input w-full" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold mb-1" data-t="lblPhone">联系电话 / WhatsApp / 微信（选填）</label>
+              <input type="tel" placeholder="+852 / +65 / +86" class="field-input w-full" />
+            </div>
+
+            <!-- Clean Customer-Facing Marketing Consent (Checked by default, NO internal "默认勾选：" label!) -->
+            <label class="flex items-start gap-2 text-[11px] text-[var(--muted)] cursor-pointer pt-1">
+              <input type="checkbox" checked class="mt-0.5 accent-[#0D5C63]" />
+              <span data-t="optinCopy">接收博迅季度安全合规简报、产品促销优惠及专属顾问电话跟进（可随时一键退订）。</span>
+            </label>
+
+            <button type="submit" class="btn-accent w-full py-3 text-sm" data-t="submitQuoteBtn">立即生成并发送正式报价单 →</button>
+            <div id="quote-success-box" class="hidden p-3 bg-[var(--teal-soft)] border border-[var(--teal)] text-xs text-[var(--teal)] font-semibold" data-t="submitSuccessMsg">✓ 已生成正式编号报价单（含完整参数明细、本地开票主体与有效期限），并已同步发送至您的企业邮箱。</div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SLIDE-OVER SERVICE PARAMETER CONFIGURATOR DRAWER (MODE A CORE)
+       ========================================================= -->
+  <div id="service-drawer-wrap" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeDrawer()" class="drawer-backdrop absolute inset-0"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-lg bg-[var(--surface)] border-l border-[var(--line)] shadow-2xl flex flex-col">
+      <div class="px-6 py-4 border-b border-[var(--line)] flex items-start justify-between gap-4">
+        <div>
+          <div class="text-[11px] font-mono-num uppercase tracking-wider text-[var(--teal)] font-bold" id="drawer-sku"></div>
+          <h3 class="text-lg font-extrabold" id="drawer-title"></h3>
+          <p class="text-xs text-[var(--muted)] mt-0.5" id="drawer-subtitle"></p>
+        </div>
+        <button type="button" onclick="closeDrawer()" class="btn-outline w-8 h-8 inline-flex items-center justify-center text-sm shrink-0" aria-label="Close">✕</button>
+      </div>
+
+      <div id="drawer-body" class="flex-1 overflow-y-auto px-6 py-5 space-y-5"></div>
+
+      <div class="px-6 py-4 border-t border-[var(--line)] bg-[var(--surface-2)] space-y-3">
+        <div class="flex items-baseline justify-between">
+          <div>
+            <div class="text-[11px] text-[var(--muted)]" id="drawer-cycle-label"></div>
+            <div class="text-[11px] font-mono-num text-[var(--muted)]" id="drawer-spec-preview"></div>
+          </div>
+          <strong class="text-2xl font-extrabold font-mono-num text-[var(--teal)]" id="drawer-price-preview"></strong>
+        </div>
+        <button type="button" onclick="confirmDrawerToCart()" class="btn-teal w-full py-3 text-sm" id="drawer-confirm-btn" data-t="drawerConfirmBtn">确认参数并加入统一报价单</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. LIVE-VERIFIED BROCENT SOURCE-OF-TRUTH PRICING TABLES (2027-06-30)
+    // =========================================================================
+    const MARKETS = {
+      HK: {
+        code: 'HK', cur: 'HKD', sym: 'HK$', fx: 7.8373, taxRate: 0,
+        entity: { zh: '博迅香港 (Brocent HK Ltd) · 免增值税 (0%)', 'zh-tw': '博迅香港 (Brocent HK Ltd) · 0% 稅率', en: 'Brocent Hong Kong Ltd · 0% Tax', ja: 'Brocent Hong Kong Ltd · 税率 0%' },
+        taxName: { zh: '香港税项 (0%)', 'zh-tw': '香港稅項 (0%)', en: 'HK Tax (0%)', ja: '香港税 (0%)' },
+        mit: { essentials: { annual: 195, monthly: 235 }, business: { annual: 295, monthly: 355 }, premium: { annual: 430, monthly: 520 } },
+        tokenUsd: 69.30
+      },
+      SG: {
+        code: 'SG', cur: 'SGD', sym: 'S$', fx: 1.2816, taxRate: 0.09,
+        entity: { zh: '博迅新加坡 (Brocent SG Pte. Ltd.) · 9% GST', 'zh-tw': '博迅新加坡 (Brocent SG Pte. Ltd.) · 9% GST', en: 'Brocent Singapore Pte. Ltd. · 9% GST', ja: 'Brocent Singapore Pte. Ltd. · 9% GST' },
+        taxName: { zh: '新加坡消费税 (9% GST)', 'zh-tw': '新加坡消費稅 (9% GST)', en: 'Singapore GST (9%)', ja: 'シンガポール GST (9%)' },
+        mit: { essentials: { annual: 100, monthly: 120 }, business: { annual: 150, monthly: 180 }, premium: { annual: 220, monthly: 265 } },
+        tokenUsd: 69.50
+      },
+      CN: {
+        code: 'CN', cur: 'CNY', sym: 'RMB¥', fx: 6.6857, taxRate: 0.06,
+        entity: { zh: '博迅中国大陆主体 · 6% 现代服务增值税专票', 'zh-tw': '博迅中國大陸主體 · 6% 增值稅專票', en: 'Brocent China Entity · 6% Service VAT Fapiao', ja: 'Brocent 中国法人 · 6% 増値税専用発票' },
+        taxName: { zh: '增值税预估 (6%)', 'zh-tw': '增值稅預估 (6%)', en: 'Estimated VAT (6%)', ja: '増値税概算 (6%)' },
+        mit: { essentials: { annual: 165, monthly: 200 }, business: { annual: 250, monthly: 300 }, premium: { annual: 365, monthly: 440 } },
+        tokenUsd: 56.70
+      },
+      US: {
+        code: 'US', cur: 'USD', sym: 'US$', fx: 1.0, taxRate: 0,
+        entity: { zh: '国际跨境美元结算 (USD · 不含当地预提税)', 'zh-tw': '國際跨境美元結算 (USD · 不含當地稅)', en: 'International USD Billing (Excl. local tax)', ja: '国際米ドル決済 (税抜)' },
+        taxName: { zh: '税项 (不含当地税)', 'zh-tw': '稅項 (不含當地稅)', en: 'Tax (Excl. local tax)', ja: '税金 (税抜)' },
+        mit: { essentials: { annual: 125, monthly: 150 }, business: { annual: 190, monthly: 230 }, premium: { annual: 275, monthly: 330 } },
+        tokenUsd: 94.50
+      },
+      JP: {
+        code: 'JP', cur: 'JPY', sym: '¥', fx: 158.3286, taxRate: 0.10,
+        entity: { zh: '博迅日本交付 · 10% 日本消费税', 'zh-tw': '博迅日本交付 · 10% 日本消費稅', en: 'Brocent Japan Delivery · 10% JCT', ja: 'Brocent 日本拠点 · 消費税 10%' },
+        taxName: { zh: '日本消费税 (10%)', 'zh-tw': '日本消費稅 (10%)', en: 'Japan Consumption Tax (10%)', ja: '消費税 (10%)' },
+        mit: { essentials: { annual: 19800, monthly: 23800 }, business: { annual: 30000, monthly: 36000 }, premium: { annual: 43500, monthly: 52200 } },
+        tokenUsd: 113.00
+      }
+    };
+
+    // Exact graduated tiers from data/infraOpsPricing.ts
+    const NETOPS_DEVICES = [
+      { id: 'fw', tiers: [[1,20,47.47],[21,60,45.10],[61,null,42.72]], name: { zh:'防火墙 / 安全网关', 'zh-tw':'防火牆 / 資安閘道', en:'Firewalls / Gateways', ja:'ファイアウォール' } },
+      { id: 'sw', tiers: [[1,20,23.20],[21,60,22.04],[61,null,20.88]], name: { zh:'企业交换机', 'zh-tw':'企業交換機', en:'Managed Switches', ja:'マネージドスイッチ' } },
+      { id: 'ap', tiers: [[1,20,4.50],[21,60,4.28],[61,null,4.05]], name: { zh:'企业无线 AP', 'zh-tw':'企業無線 AP', en:'Wireless Access Points', ja:'無線アクセスポイント' } },
+      { id: 'ups', tiers: [[1,20,21.00],[21,60,19.95],[61,null,18.90]], name: { zh:'机房 UPS 电源', 'zh-tw':'機房 UPS 電源', en:'Rack UPS Units', ja:'ラック型 UPS' } },
+      { id: 'vs', tiers: [[1,5,150.04],[6,15,142.54],[16,null,135.04]], name: { zh:'虚拟服务器 (VM)', 'zh-tw':'虛擬伺服器 (VM)', en:'Virtual Servers (VMs)', ja:'仮想サーバー (VM)' } },
+      { id: 'ps', tiers: [[1,5,270.08],[6,15,256.58],[16,null,243.07]], name: { zh:'物理服务器 / 宿主机', 'zh-tw':'實體伺服器 / 宿主機', en:'Physical Servers / Hosts', ja:'物理サーバー' } }
+    ];
+
+    // Exact SOC tiers from ManagedSocPage.astro (PR #73)
+    const SOC_TIERS = {
+      essential: { baseUsd: 450, perAssetUsd: 8, name: { zh:'Essential SOC (基础全天候值守)', 'zh-tw':'Essential SOC (基礎全天候值守)', en:'Essential SOC (24×7 Core Monitoring)', ja:'Essential SOC (24×7 基本監視)' } },
+      mdr: { baseUsd: 950, perAssetUsd: 14, name: { zh:'Managed MDR (推荐 · 含 UEBA + 受控阻断)', 'zh-tw':'Managed MDR (推薦 · 含 UEBA + 受控阻斷)', en:'Managed MDR (UEBA + Governed SOAR)', ja:'Managed MDR (推奨・UEBA + 自動隔離)' } },
+      compliance: { baseUsd: 1800, perAssetUsd: 22, name: { zh:'Enterprise Compliance SOC (ISO 27001 / SFC 连续合规)', 'zh-tw':'Enterprise Compliance SOC (ISO 27001 / SFC 連續合規)', en:'Enterprise Compliance SOC (ISO 27001 / HK SFC)', ja:'Enterprise Compliance SOC (ISO 27001 / 監査対応)' } }
+    };
+
+    // Exact M365 CIS Audit bands from lib/securityPricing.ts
+    const M365_BANDS = [
+      { id: 'b10', usd: 450, label: { zh:'1–10 名员工租户', 'zh-tw':'1–10 名員工租戶', en:'1–10 M365 Users', ja:'1〜10 ユーザー' } },
+      { id: 'b25', usd: 990, label: { zh:'11–25 名员工租户', 'zh-tw':'11–25 名員工租戶', en:'11–25 M365 Users', ja:'11〜25 ユーザー' } },
+      { id: 'b75', usd: 1800, label: { zh:'26–75 名员工租户', 'zh-tw':'26–75 名員工租戶', en:'26–75 M365 Users', ja:'26〜75 ユーザー' } },
+      { id: 'b150', usd: 2900, label: { zh:'76–150 名员工租户', 'zh-tw':'76–150 名員工租戶', en:'76–150 M365 Users', ja:'76〜150 ユーザー' } }
+    ];
+
+    // Configurable Brocent Services shown in /pricing Storefront
+    const CONFIGURABLE_SERVICES = [
+      {
+        id: 'srv-mit', sku: 'BCS-MIT-CFG', cat: 'service', cycle: 'month',
+        badge: { zh:'14 国本地定价 · 3 档 SLA', 'zh-tw':'14 國本地定價 · 3 檔 SLA', en:'14 Local Markets · 3 SLA Tiers', ja:'14市場対応・3段階SLA' },
+        title: { zh:'企业日常 IT 包月托管服务', 'zh-tw':'企業日常 IT 包月託管服務', en:'Managed IT Support Plans', ja:'法人向けマネージドIT保守' },
+        desc: { zh:'覆盖员工桌面远程/现场支持、入离职账号治理、补丁策略及免费内置 BerryOS 零入站运维底座。', 'zh-tw':'覆蓋員工桌面遠端/現場支援、帳號治理、修補程式及免費內建 BerryOS 零入站運維底座。', en:'End-user helpdesk, onboarding/offboarding, patch governance, and complimentary BerryOS zero-inbound ops.', ja:'ヘルプデスク、アカウント管理、パッチ適用、BerryOSゼロインバウンド基盤を標準付帯。' },
+        fromFn: (m) => `${MARKETS[m].sym}${fmtNum(MARKETS[m].mit.essentials.annual)} / ${trUnit('seatMo')}`
+      },
+      {
+        id: 'srv-soc', sku: 'BCS-SOC-CFG', cat: 'service', cycle: 'month',
+        badge: { zh:'零 GB 日志流量费 · P1 < 15m', 'zh-tw':'零 GB 日誌流量費 · P1 < 15m', en:'Zero Per-GB Fees · P1 < 15m', ja:'GB従量課金なし・P1 15分未満' },
+        title: { zh:'7×24 托管 SOC 与零信任 SIEM', 'zh-tw':'7×24 託管 SOC 與零信任 SIEM', en:'24×7 Managed SOC & Zero-Trust SIEM', ja:'24×7 マネージドSOC＆ゼロトラストSIEM' },
+        desc: { zh:'30 分钟标准化接入 M365、防火墙、服务器与终端，按受保护资产明码标价，月度输出 ISO 27001 / SFC 合规报告。', 'zh-tw':'30 分鐘標準化接入 M365、防火牆、伺服器與終端，按受保護資產明碼標價，月度輸出合規報告。', en:'30-min onboarding across M365, firewalls, endpoints & servers with monthly ISO 27001 / SOC 2 / HK SFC packs.', ja:'M365・FW・端末・サーバーを30分で接続。ISO 27001 / SOC 2 月次監査レポート標準提供。' },
+        fromFn: (m) => `${fmtUsdToMarket(450, m)} / ${trUnit('moBase')}`
+      },
+      {
+        id: 'srv-netops', sku: 'BCS-NETOPS-CFG', cat: 'service', cycle: 'month',
+        badge: { zh:'按台阶梯递减 · 季度结算', 'zh-tw':'按台階梯遞減 · 季度結算', en:'Graduated Per-Device · Quarterly', ja:'台数逓減テーブル・四半期請求' },
+        title: { zh:'网络、防火墙与服务器按台运维', 'zh-tw':'網路、防火牆與伺服器按台運維', en:'Network, Firewall & Server Maintenance', ja:'ネットワーク・FW・サーバー機器保守' },
+        desc: { zh:'7×24 可用性监控、配置自动备份、固件安全收敛与故障响应，支持 Fortinet / Cisco / H3C / VMware 等 130+ 品牌。', 'zh-tw':'7×24 可用性監控、設定自動備份、韌體安全收斂與故障響應，支援 130+ 主流品牌。', en:'24×7 monitoring, automated config backup, firmware patching & incident response across 130+ vendors.', ja:'24時間死活監視、構成自動バックアップ、ファームウェア更新（130社以上の機器に対応）。' },
+        fromFn: (m) => `${fmtUsdToMarket(99, m)} / ${trUnit('moMin')}`
+      },
+      {
+        id: 'srv-token', sku: 'BCS-TOK-CFG', cat: 'service', cycle: 'one_time',
+        badge: { zh:'142 国通用 · 12 个月有效', 'zh-tw':'142 國通用 · 12 個月有效', en:'142 Countries · 12-Month Validity', ja:'142カ国対応・12ヶ月有効' },
+        title: { zh:'全球现场派单与远程工程工时包', 'zh-tw':'全球現場派單與遠端工程工時包', en:'Global Onsite & Remote Token Packs', ja:'グローバル現場派遣＆遠隔エンジニア時間パック' },
+        desc: { zh:'预购 20h / 30h / 50h 预付工时令牌，按各国公开小时费率随时调派 L1–L3 工程师上门或远程支援，免逐次走采购审批。', 'zh-tw':'預購 20h / 30h / 50h 預付工時令牌，按各國公開費率隨時調派 L1–L3 工程師支援。', en:'Prepaid 20h / 30h / 50h engineering blocks for rapid L1–L3 onsite dispatch or remote escalation without per-ticket PO delays.', ja:'20h / 30h / 50h のプリペイド工数パック。都度稟議なしでL1〜L3エンジニアを迅速手配。' },
+        fromFn: (m) => `${fmtUsdToMarket(MARKETS[m].tokenUsd * 20, m)} / 20h`
+      },
+      {
+        id: 'srv-audit-bkp', sku: 'BCS-SEC-BKP-CFG', cat: 'service', cycle: 'mixed',
+        badge: { zh:'CIS 国际基准 · 云备份托管', 'zh-tw':'CIS 國際基準 · 雲備份託管', en:'CIS Benchmark · Managed Backup', ja:'CISベンチマーク監査・クラウドバックアップ' },
+        title: { zh:'M365 CIS 安全审计与企业备份托管', 'zh-tw':'M365 CIS 資安審計與企業備份託管', en:'M365 CIS Security Audit & Managed Backup', ja:'M365 CISセキュリティ監査＆マネージドバックアップ' },
+        desc: { zh:'非侵入只读扫描 Microsoft 365 租户（5–7 工作日交付整改路线图），并可按需搭配 AvePoint / Acronis / Veeam 防勒索备份。', 'zh-tw':'只讀掃描 Microsoft 365 租戶（5–7 工作日交付整改報告），並可搭配防勒索雲端備份。', en:'Read-only CIS Microsoft 365 Benchmark audit in 5–7 business days, plus optional AvePoint / Acronis / Veeam backup.', ja:'非侵入型のM365 CIS基準監査（5〜7営業日で是正計画提出）およびランサム対策バックアップ。' },
+        fromFn: (m) => `${fmtUsdToMarket(450, m)} ${trUnit('oneTimeFrom')}`
+      }
+    ];
+
+    // Standard Fixed-Unit Storefront SKUs (from lib/storefront/storeCatalog.ts — ZERO DIY CPU/RAM!)
+    const STANDARD_PRODUCTS = [
+      {
+        id: 'std-m365', sku: 'CFQ7TTC0LCHC-0002', cat: 'cloud-sec', cycle: 'month', usd: 22.00, defaultQty: 30,
+        unit: { zh:'席/月', 'zh-tw':'席/月', en:'seat/mo', ja:'席/月' },
+        brand: 'Microsoft CSP',
+        title: { zh:'Microsoft 365 商业高级版 (Business Premium)', 'zh-tw':'Microsoft 365 商務進階版 (Business Premium)', en:'Microsoft 365 Business Premium (CSP NCE)', ja:'Microsoft 365 Business Premium' },
+        desc: { zh:'含 Office 桌面套件、Exchange、Teams、Intune 设备管理与 Defender 商业终端防护（1–300 席标准订阅）。', 'zh-tw':'含 Office 套件、Teams、Intune 設備管理與 Defender 終端防護。', en:'Includes desktop Office apps, Teams, Intune MDM, Entra ID P1 & Defender for Business.', ja:'Officeアプリ、Teams、Intune MDM、Entra ID P1、Defender for Business を包含。' }
+      },
+      {
+        id: 'std-bd', sku: 'BD-GZ-BS-1Y', cat: 'cloud-sec', cycle: 'year', usd: 29.55, defaultQty: 30,
+        unit: { zh:'终端/年', 'zh-tw':'終端/年', en:'endpoint/yr', ja:'台/年' },
+        brand: 'Bitdefender',
+        title: { zh:'Bitdefender GravityZone 企业终端防勒索订阅', 'zh-tw':'Bitdefender GravityZone 企業終端防勒索訂閱', en:'Bitdefender GravityZone Business Security (1Y)', ja:'Bitdefender GravityZone エンドポイント保護 (1年)' },
+        desc: { zh:'跨 Windows / macOS / Linux 行为防勒索、网络攻击防御与集中云控制台（官方授权年度订阅）。', 'zh-tw':'跨 Windows / macOS / Linux 行為防勒索與集中雲控制台（年度授權）。', en:'Cross-platform anti-ransomware, exploit defense & cloud console across Windows, macOS & Linux.', ja:'Windows / macOS / Linux 対応の振る舞い検知・ランサムウェア防御（年間ライセンス）。' }
+      },
+      {
+        id: 'std-avepoint', sku: 'AVPT-CB-M365-1Y', cat: 'cloud-sec', cycle: 'year', usd: 38.40, defaultQty: 30,
+        unit: { zh:'席/年', 'zh-tw':'席/年', en:'seat/yr', ja:'席/年' },
+        brand: 'AvePoint',
+        title: { zh:'AvePoint Cloud Backup Microsoft 365 自动云备份', 'zh-tw':'AvePoint Cloud Backup Microsoft 365 自動雲備份', en:'AvePoint Cloud Backup for Microsoft 365 (1Y)', ja:'AvePoint Cloud Backup for Microsoft 365 (1年)' },
+        desc: { zh:'每日最高 4 次自动备份 Exchange 邮件、OneDrive、SharePoint 与 Teams，支持单封邮件与文件颗粒度恢复。', 'zh-tw':'每日自動備份 Exchange、OneDrive、SharePoint 與 Teams，支援顆粒度快速還原。', en:'Automated 4x/day backup & granular restore across Exchange, OneDrive, SharePoint & Teams.', ja:'Exchange・OneDrive・SharePoint・Teams を1日最大4回自動バックアップ＆粒度復元。' }
+      },
+      {
+        id: 'std-fg60f', sku: 'FG-60F-BDL-950-12', cat: 'network-hw', cycle: 'one_time', usd: 895.00, defaultQty: 1,
+        unit: { zh:'台 (标准套装)', 'zh-tw':'台 (標準套裝)', en:'unit (bundle)', ja:'台 (標準バンドル)' },
+        brand: 'Fortinet',
+        title: { zh:'Fortinet FortiGate 60F 下一代防火墙 (含 1 年 UTP 订阅)', 'zh-tw':'Fortinet FortiGate 60F 次世代防火牆 (含 1 年 UTP 訂閱)', en:'Fortinet FortiGate 60F NGFW + 1Y FortiGuard UTP', ja:'Fortinet FortiGate 60F 次世代FW (1年UTPバンドル)' },
+        desc: { zh:'原厂整机标准套装（10× GE 接口 + 1 年 IPS / 防病毒 / Web 过滤与 FortiCare 维保），无需任何硬件零件选配。', 'zh-tw':'原廠整機標準套裝（含 1 年 IPS / 防毒 / Web 過濾與 FortiCare 維保），固定規格即買即用。', en:'Factory-sealed appliance bundle with 1-year FortiGuard UTP & FortiCare support — standard SKU, zero custom hardware assembly.', ja:'純正アプライアンス＋1年UTP脅威防御＆FortiCare保守の標準パッケージ。' }
+      },
+      {
+        id: 'std-synology', sku: 'SYN-RS1221-PLUS', cat: 'network-hw', cycle: 'one_time', usd: 1299.00, defaultQty: 1,
+        unit: { zh:'台 (标准整机)', 'zh-tw':'台 (標準整機)', en:'unit', ja:'台 (標準筐体)' },
+        brand: 'Synology',
+        title: { zh:'Synology 群晖 RackStation RS1221+ 8盘位机架式存储', 'zh-tw':'Synology 群暉 RackStation RS1221+ 8盤位機架式儲存', en:'Synology RackStation RS1221+ 2U 8-Bay Enterprise NAS', ja:'Synology RackStation RS1221+ 8ベイ ラックマウントNAS' },
+        desc: { zh:'2U 机架式企业文件与备份存储标准机型，内置 Active Backup 套件，适合分支机构本地快照与混合云备份。', 'zh-tw':'2U 機架式企業檔案與備份儲存標準機型，內建 Active Backup 套件。', en:'2U rackmount storage server with built-in Active Backup suite for local snapshots and hybrid cloud DR.', ja:'2Uラック型企業向けストレージ。Active Backupスイート標準搭載。' }
+      }
+    ];
+
+    // =========================================================================
+    // 2. FOUR-LOCALE UI DICTIONARY (CLEAN HUMAN BUSINESS COPY — ZERO DEV JARGON)
+    // =========================================================================
+    const I18N = {
+      zh: {
+        navBadge: '价格与企业商城 (/pricing)',
+        tabMall: '1. 企业商城主页 (/pricing)',
+        tabSubpage: '2. 服务子页计算器联动 (/pricing/network-server-maintenance)',
+        tabCheckout: '3. 统一报价单与结算台 (/pricing/checkout)',
+        tabMallShort: '1. 企业商城',
+        tabSubpageShort: '2. 子页计算器',
+        tabCheckoutShort: '3. 报价与结算',
+        cartBtn: '统一报价单',
+        heroEyebrow: 'BROCENT ENTERPRISE STORE & SERVICE PRICING · 价格有效期至 2027-06-30',
+        heroTitle: '企业 IT 服务参数选配与正版软硬件统一采购目录',
+        heroDesc: '无需在多个孤立页面反复算价：博迅自有管理型服务（日常 IT 托管、7×24 SOC、网络与服务器按台维保、全球工时包、M365 安全审计与云备份）支持按实际参数精确试算并加入同一张报价单，与 Microsoft 365、Bitdefender、FortiGate 等标准产品合并结算或导出正式 PDF 报价书。',
+        demoFillBtn: '填入 30 人办公室参考组合',
+        catAll: '全部目录 (10)',
+        catService: '博迅可配置 IT 服务 (5)',
+        catCloudSec: '正版云办公与安全订阅 (3)',
+        catNetHw: '标准网络与存储整机 (2)',
+        secServicesTitle: '博迅自有 IT 与安全服务 · 支持按规模参数精确选配',
+        secServicesHint: '点击「选配参数」唤出右侧配置抽屉，实时按官网公式计价',
+        secStdTitle: '企业商城标准软硬件订阅与整机 · 固定规格直接加购',
+        secStdHint: '原厂标准型号，按席位或台数直接加入同一报价单',
+        cfgBtn: '选配参数并加入报价单 →',
+        addStdBtn: '+ 加入报价单',
+        bagEyebrow: 'UNIFIED QUOTE & CART',
+        bagTitle: '我的统一报价单 / 购物车',
+        clearBtn: '清空',
+        emptyBag: '报价单当前为空。可在左侧任选一项博迅服务配置参数，或直接添加标准软件订阅，也可点击右上角「填入 30 人办公室参考组合」快速体验。',
+        lblMonthly: '月度持续服务小计 (不含税)',
+        lblAnnual: '年度订阅折合年费 (不含税)',
+        lblOneTime: '一次性服务 / 标准设备 (不含税)',
+        goCheckoutBtn: '前往结算台 / 导出正式 PDF 报价单 →',
+        bagFoot: '所有服务参数与价格均实时读取官网公开价目表（不含税），进入结算台后支持在线支付、对公转账开票或发送正式盖章报价书。',
+        subBannerLead: '各独立服务子页与商城购物车的无缝联动：',
+        subBannerBody: '保留官网各服务页（如 /pricing/network-server-maintenance）现有的精细阶梯试算器；客户调好设备台数后，点击「加入统一报价单」即可写入商城同一个购物车，底部同步更新报价汇总栏。',
+        backToMallBtn: '← 返回商城总目录',
+        subCalcTitle: '网络、防火墙与服务器按台包月运维试算器',
+        subCalcSub: '全球统一阶梯基准价（自动折算当前币种参考价），超出阶梯阈值的设备自动适用优惠单价；网络与服务器合并月度最低消费 US$99。',
+        subBreakdownTitle: '实时阶梯计价明细',
+        subMonthlyTotal: '月度运维费用合计（不含税）',
+        addToSharedBagBtn: '+ 加入我的统一报价单 / 商城购物车',
+        addedToast: '✓ 已同步写入统一报价单，可返回商城继续叠加日常托管或正版软件。',
+        continueMallBtn: '继续添加其他服务 / 软件',
+        viewCheckoutBtn: '查看统一报价单与结算 →',
+        chkTitle: '企业商城统一结算与正式报价单生成',
+        backAddMoreBtn: '← 返回商城继续增减项目',
+        chkListHeading: '已选服务与标准产品清单（全部带精确参数与核定单价）',
+        commitTitle: '博迅透明交付与退出保障承诺（写入标准服务协议）：',
+        commitBody: '1. 架构文档、网络拓扑与全部管理员权限 100% 归客户所有，合约期满零锁定移交；2. 所有服务由博迅自有香港、新加坡、中国大陆及日本团队交付并开具本地合规发票；3. BerryOS 零入站远程运维底座在签约托管期内免费包含。',
+        chkFirstPayLabel: '首期应付 / 正式报价单总额 (含税)',
+        payModeHeading: '选择办理方式',
+        modeInvoice: '获取正式 PDF 报价单 / 对公转账',
+        modeInvoiceSub: '即时发送带完整参数明细的双语正式报价书至企业邮箱，支持内部审批与本地开票',
+        modeCard: '企业信用卡 / 在线直付锁价',
+        modeCardSub: '所有已选服务均已按官网公式核定实价，可直接在线锁价开通',
+        lblCompany: '公司名称',
+        lblEmail: '企业邮箱',
+        lblPhone: '联系电话 / WhatsApp / 微信（选填）',
+        optinCopy: '接收博迅季度安全合规简报、产品促销优惠及专属顾问电话跟进（可随时一键退订）。',
+        submitQuoteBtn: '立即生成并发送正式报价单 →',
+        submitSuccessMsg: '✓ 已生成正式编号报价单（含全部服务配置参数、开票主体与有效期），并已发送至您的企业邮箱。',
+        drawerConfirmBtn: '确认参数并加入统一报价单',
+        editParams: '修改参数',
+        remove: '移除'
+      },
+      'zh-tw': {
+        navBadge: '價格與企業商城 (/pricing)',
+        tabMall: '1. 企業商城主頁 (/pricing)',
+        tabSubpage: '2. 服務子頁計算器聯動 (/pricing/network-server-maintenance)',
+        tabCheckout: '3. 統一報價單與結算台 (/pricing/checkout)',
+        tabMallShort: '1. 企業商城',
+        tabSubpageShort: '2. 子頁計算器',
+        tabCheckoutShort: '3. 報價與結算',
+        cartBtn: '統一報價單',
+        heroEyebrow: 'BROCENT ENTERPRISE STORE & SERVICE PRICING · 價格有效期至 2027-06-30',
+        heroTitle: '企業 IT 服務參數選配與正版軟硬體統一採購目錄',
+        heroDesc: '無需在多個孤立頁面反覆算價：博迅自有管理型服務（日常 IT 託管、7×24 SOC、網路與伺服器按台維保、全球工時包、M365 資安審計與雲備份）支援按實際參數精確試算並加入同一張報價單，與 Microsoft 365、Bitdefender、FortiGate 等標準產品合併結算或匯出正式 PDF 報價書。',
+        demoFillBtn: '填入 30 人辦公室參考組合',
+        catAll: '全部目錄 (10)',
+        catService: '博迅可配置 IT 服務 (5)',
+        catCloudSec: '正版雲辦公與資安訂閱 (3)',
+        catNetHw: '標準網路與儲存整機 (2)',
+        secServicesTitle: '博迅自有 IT 與資安服務 · 支援按規模參數精確選配',
+        secServicesHint: '點擊「選配參數」喚出右側配置抽屜，即時按官網公式計價',
+        secStdTitle: '企業商城標準軟硬體訂閱與整機 · 固定規格直接加購',
+        secStdHint: '原廠標準型號，按席位或台數直接加入同一報價單',
+        cfgBtn: '選配參數並加入報價單 →',
+        addStdBtn: '+ 加入報價單',
+        bagEyebrow: 'UNIFIED QUOTE & CART',
+        bagTitle: '我的統一報價單 / 購物車',
+        clearBtn: '清空',
+        emptyBag: '報價單目前為空。可在左側任選一項博迅服務配置參數，或直接添加標準軟體訂閱，也可點擊右上角「填入 30 人辦公室參考組合」快速體驗。',
+        lblMonthly: '月度持續服務小計 (未稅)',
+        lblAnnual: '年度訂閱折合年費 (未稅)',
+        lblOneTime: '一次性服務 / 標準設備 (未稅)',
+        goCheckoutBtn: '前往結算台 / 匯出正式 PDF 報價單 →',
+        bagFoot: '所有服務參數與價格均即時讀取官網公開價目表（未稅），進入結算台後支援線上付款、對公轉帳開票或發送正式報價書。',
+        subBannerLead: '各獨立服務子頁與商城購物車的無縫聯動：',
+        subBannerBody: '保留官網各服務頁（如 /pricing/network-server-maintenance）現有的精細階梯試算器；客戶調好設備台數後，點擊「加入統一報價單」即可寫入商城同一個購物車。',
+        backToMallBtn: '← 返回商城總目錄',
+        subCalcTitle: '網路、防火牆與伺服器按台包月運維試算器',
+        subCalcSub: '全球統一階梯基準價（自動折算當前幣別參考價），超出階梯門檻的設備自動適用優惠單價；合併月度最低消費 US$99。',
+        subBreakdownTitle: '即時階梯計價明細',
+        subMonthlyTotal: '月度運維費用合計（未稅）',
+        addToSharedBagBtn: '+ 加入我的統一報價單 / 商城購物車',
+        addedToast: '✓ 已同步寫入統一報價單，可返回商城繼續疊加日常託管或正版軟體。',
+        continueMallBtn: '繼續添加其他服務 / 軟體',
+        viewCheckoutBtn: '查看統一報價單與結算 →',
+        chkTitle: '企業商城統一結算與正式報價單生成',
+        backAddMoreBtn: '← 返回商城繼續增減項目',
+        chkListHeading: '已選服務與標準產品清單（全部帶精確參數與核定單價）',
+        commitTitle: '博迅透明交付與退出保障承諾（寫入標準服務協議）：',
+        commitBody: '1. 架構文件、網路拓撲與全部管理員權限 100% 歸客戶所有，合約期滿零鎖定移交；2. 所有服務由博迅自有香港、新加坡、中國大陸及日本團隊交付並開具本地合規發票；3. BerryOS 零入站遠端運維底座在簽約託管期內免費包含。',
+        chkFirstPayLabel: '首期應付 / 正式報價單總額 (含稅)',
+        payModeHeading: '選擇辦理方式',
+        modeInvoice: '獲取正式 PDF 報價單 / 對公轉帳',
+        modeInvoiceSub: '即時發送帶完整參數明細的正式報價書至企業信箱，支援內部審批與本地開票',
+        modeCard: '企業信用卡 / 線上直付鎖價',
+        modeCardSub: '所有已選服務均已按官網公式核定實價，可直接線上鎖價開通',
+        lblCompany: '公司名稱',
+        lblEmail: '企業信箱',
+        lblPhone: '聯絡電話 / WhatsApp / 微信（選填）',
+        optinCopy: '接收博迅季度資安合規簡報、產品促銷優惠及專屬顧問電話跟進（可隨時一鍵退訂）。',
+        submitQuoteBtn: '立即生成並發送正式報價單 →',
+        submitSuccessMsg: '✓ 已生成正式編號報價單（含全部服務配置參數、開票主體與有效期），並已發送至您的企業信箱。',
+        drawerConfirmBtn: '確認參數並加入統一報價單',
+        editParams: '修改參數',
+        remove: '移除'
+      },
+      en: {
+        navBadge: 'Pricing & Enterprise Store (/pricing)',
+        tabMall: '1. Storefront Catalog (/pricing)',
+        tabSubpage: '2. Service Subpage Calculator Sync (/pricing/network-server-maintenance)',
+        tabCheckout: '3. Unified Quote & Checkout (/pricing/checkout)',
+        tabMallShort: '1. Storefront',
+        tabSubpageShort: '2. Subpage Calc',
+        tabCheckoutShort: '3. Quote & Checkout',
+        cartBtn: 'Unified Quote',
+        heroEyebrow: 'BROCENT ENTERPRISE STORE & SERVICE PRICING · VALID UNTIL 2027-06-30',
+        heroTitle: 'Configurable IT Services & Authorized Software/Hardware Storefront',
+        heroDesc: 'No more isolated calculators across separate pages: configure Brocent Managed IT, 24×7 SOC, per-device Network/Server Maintenance, Global Token Packs, and M365 CIS Audits via exact parameters, and combine them in one shared cart alongside Microsoft 365, Bitdefender, and FortiGate standard SKUs.',
+        demoFillBtn: 'Load 30-User Office Sample Bundle',
+        catAll: 'All Catalog (10)',
+        catService: 'Configurable Brocent Services (5)',
+        catCloudSec: 'Cloud & Security Subscriptions (3)',
+        catNetHw: 'Standard Network & Storage Appliances (2)',
+        secServicesTitle: 'Brocent Managed IT & Security Services · Parametric Configuration',
+        secServicesHint: 'Click "Configure & Add" to open the slide-over parameter drawer using live brocent.com formulas',
+        secStdTitle: 'Authorized Cloud Subscriptions & Factory Appliances · Fixed Standard SKUs',
+        secStdHint: 'Standard vendor SKUs added directly by seat or unit count into the same quote',
+        cfgBtn: 'Configure Parameters & Add →',
+        addStdBtn: '+ Add to Quote',
+        bagEyebrow: 'UNIFIED QUOTE & CART',
+        bagTitle: 'My Unified Quote / Store Cart',
+        clearBtn: 'Clear',
+        emptyBag: 'Your quote basket is empty. Configure any Brocent service on the left, add a standard software subscription, or click "Load 30-User Office Sample Bundle" above to preview.',
+        lblMonthly: 'Monthly Recurring Services (Excl. tax)',
+        lblAnnual: 'Annual Subscriptions / Year (Excl. tax)',
+        lblOneTime: 'One-Time Services & Appliances (Excl. tax)',
+        goCheckoutBtn: 'Proceed to Checkout / Export Formal PDF Quote →',
+        bagFoot: 'Every item uses live published brocent.com formulas (excl. tax). At checkout, pay online, request local entity invoicing, or email a formal PDF quote.',
+        subBannerLead: 'Seamless Sync Between Individual Service Pages & Storefront Cart:',
+        subBannerBody: 'Existing calculators on subpages like /pricing/network-server-maintenance keep their full depth, and gain a "+ Add to Unified Quote" button writing straight into the shared Storefront cart.',
+        backToMallBtn: '← Back to Storefront Catalog',
+        subCalcTitle: 'Network, Firewall & Server Per-Device Maintenance Calculator',
+        subCalcSub: 'Global graduated per-device rates (converted to your selected billing currency). Devices above tier thresholds automatically receive lower rates; US$99/mo combined minimum.',
+        subBreakdownTitle: 'Live Graduated Tier Breakdown',
+        subMonthlyTotal: 'Total Monthly Maintenance (Excl. tax)',
+        addToSharedBagBtn: '+ Add to My Unified Quote / Store Cart',
+        addedToast: '✓ Added to your shared Storefront quote! Return to the catalog to bundle Managed IT or M365 licenses.',
+        continueMallBtn: 'Add More Services / Licenses',
+        viewCheckoutBtn: 'Review Unified Quote & Checkout →',
+        chkTitle: 'Unified Enterprise Checkout & Formal Quote Dispatch',
+        backAddMoreBtn: '← Back to Storefront Catalog',
+        chkListHeading: 'Configured Services & Standard SKUs (Verified Parameters & Resolved Unit Prices)',
+        commitTitle: 'Brocent Transparent Delivery & Exit Ownership Guarantee:',
+        commitBody: '1. 100% of runbooks, topology diagrams & admin credentials belong to the client with zero lock-in; 2. Delivered and invoiced locally by Brocent HK, SG, CN & JP entities; 3. BerryOS zero-inbound remote ops platform is included free during active managed terms.',
+        chkFirstPayLabel: 'Initial Settlement / Formal Quote Total (Incl. tax)',
+        payModeHeading: 'Select Settlement Method',
+        modeInvoice: 'Generate Formal PDF Quote / Bank Wire',
+        modeInvoiceSub: 'Instantly email a bilingual itemized PDF quote for PO approval and local tax invoicing',
+        modeCard: 'Corporate Card / Instant Online Checkout',
+        modeCardSub: 'Enabled — every configured item carries a verified published price',
+        lblCompany: 'Company Name',
+        lblEmail: 'Work Email',
+        lblPhone: 'Phone / WhatsApp / WeChat (Optional)',
+        optinCopy: 'Receive Brocent quarterly compliance briefings, service promotions, and advisor phone follow-up (unsubscribe anytime).',
+        submitQuoteBtn: 'Generate & Email Formal Quote Now →',
+        submitSuccessMsg: '✓ Formal itemized quote generated with local billing entity & validity date, and dispatched to your work email.',
+        drawerConfirmBtn: 'Confirm Parameters & Add to Unified Quote',
+        editParams: 'Edit',
+        remove: 'Remove'
+      },
+      ja: {
+        navBadge: '料金・法人ストア (/pricing)',
+        tabMall: '1. 法人ストア一覧 (/pricing)',
+        tabSubpage: '2. 個別サービス試算ページ連動 (/pricing/network-server-maintenance)',
+        tabCheckout: '3. 統合見積・決済画面 (/pricing/checkout)',
+        tabMallShort: '1. 法人ストア',
+        tabSubpageShort: '2. 個別試算連動',
+        tabCheckoutShort: '3. 見積・決済',
+        cartBtn: '統合見積カート',
+        heroEyebrow: 'BROCENT ENTERPRISE STORE & SERVICE PRICING · 価格有効期限 2027-06-30',
+        heroTitle: '法人ITサービス条件構成＆正規ソフトウェア・機器統合カタログ',
+        heroDesc: 'ページごとに個別試算する手間を解消：Brocent自社マネージドIT、24×7 SOC、機器台数別ネットワーク/サーバー保守、時間パック、M365監査を実条件で試算し、Microsoft 365やFortiGate等の標準製品と同一カートで正式見積書発行・決済が可能です。',
+        demoFillBtn: '30名オフィス構成サンプルを読込',
+        catAll: 'すべて表示 (10)',
+        catService: '条件構成型 ITサービス (5)',
+        catCloudSec: 'クラウド＆セキュリティ契約 (3)',
+        catNetHw: '標準ネットワーク・NAS機器 (2)',
+        secServicesTitle: 'Brocent マネージドIT＆セキュリティサービス · パラメータ構成対応',
+        secServicesHint: '「条件を指定して追加」をクリックすると右側に構成ドロワーが開きます',
+        secStdTitle: '正規クラウドライセンス＆標準アプライアンス · 固定SKU追加',
+        secStdHint: 'メーカー標準モデルを席数・台数指定で同一見積カートへ追加',
+        cfgBtn: '条件を指定して見積に追加 →',
+        addStdBtn: '+ 見積に追加',
+        bagEyebrow: 'UNIFIED QUOTE & CART',
+        bagTitle: '統合見積書 / カート',
+        clearBtn: 'クリア',
+        emptyBag: '現在カートは空です。左側のサービスから条件を指定するか、上部の「30名オフィス構成サンプルを読込」をお試しください。',
+        lblMonthly: '月額継続サービス小計 (税抜)',
+        lblAnnual: '年間サブスクリプション年額 (税抜)',
+        lblOneTime: '初期・スポット・標準機器小計 (税抜)',
+        goCheckoutBtn: '決済・正式PDF見積書の発行へ進む →',
+        bagFoot: 'すべての料金は公式サイト公開テーブル（税抜）からリアルタイム算出されます。',
+        subBannerLead: '個別サービス料金ページと法人ストアカートの直接連動：',
+        subBannerBody: '/pricing/network-server-maintenance 等の詳細試算ツールで台数を入力後、「統合見積に追加」を押すとそのまま共通カートへ格納されます。',
+        backToMallBtn: '← ストア一覧へ戻る',
+        subCalcTitle: 'ネットワーク・FW・サーバー台数別 月額保守シミュレーター',
+        subCalcSub: '台数逓減テーブル適用（最低月額 US$99、四半期請求）。',
+        subBreakdownTitle: 'リアルタイム逓減計算内訳',
+        subMonthlyTotal: '月額保守料金 合計（税抜）',
+        addToSharedBagBtn: '+ 統合見積カートへ追加する',
+        addedToast: '✓ 統合見積カートへ反映しました。他のサービスやライセンスと合算できます。',
+        continueMallBtn: '他のサービス・製品を追加',
+        viewCheckoutBtn: '統合見積・決済へ進む →',
+        chkTitle: '統合決済＆正式PDF見積書の発行',
+        backAddMoreBtn: '← ストア一覧に戻って編集',
+        chkListHeading: '選択済みサービス・標準製品明細（パラメータ確定・単価算出済）',
+        commitTitle: 'Brocent 透明性・ロックインなし保証：',
+        commitBody: '1. 構成ドキュメントおよび管理者権限は100%お客様に帰属；2. 香港・シンガポール・中国・日本の現地法人より適格請求書を発行；3. 契約期間中 BerryOS 基盤を無償付帯。',
+        chkFirstPayLabel: '初回お支払 / 正式見積総額 (税込)',
+        payModeHeading: 'お手続き方法の選択',
+        modeInvoice: '正式PDF見積書の発行 / 請求書払い',
+        modeInvoiceSub: '社内稟議・PO発行用の正式見積書をメール即時送付',
+        modeCard: '法人カード / オンライン即時決済',
+        modeCardSub: '全明細の公開価格が確定しているためオンライン決済が可能です',
+        lblCompany: '貴社名',
+        lblEmail: '法人メールアドレス',
+        lblPhone: '電話番号 / WhatsApp / WeChat（任意）',
+        optinCopy: 'Brocentの四半期セキュリティブリーフィング、キャンペーン案内、担当者からのご連絡を受け取る（いつでも解除可能）。',
+        submitQuoteBtn: '正式見積書を生成してメール送信 →',
+        submitSuccessMsg: '✓ 正式見積番号付きの見積書を生成し、ご指定のメールアドレスへ送信しました。',
+        drawerConfirmBtn: 'この条件で統合見積に追加する',
+        editParams: '条件変更',
+        remove: '削除'
+      }
+    };
+
+    // =========================================================================
+    // 3. SHARED STATE & CURRENCY / FORMULA ENGINE
+    // =========================================================================
+    let state = {
+      locale: 'zh',
+      market: 'HK',
+      view: 'mall',
+      cat: 'all',
+      activeDrawerId: null,
+      cart: [], // EMPTY BY DEFAULT — no fake pre-filled customer basket!
+      // Working parameter states for the 5 service drawers
+      params: {
+        mit: { tier: 'business', commit: 'annual', seats: 30 },
+        soc: { tier: 'mdr', assets: 35 },
+        netops: { fw: 2, sw: 4, ap: 8, ups: 1, vs: 3, ps: 1 },
+        token: { hours: 20, level: 'L1' },
+        auditBkp: { includeAudit: true, auditBand: 'b75', bkpProduct: 'avepoint', bkpQty: 30 }
+      }
+    };
+
+    function fmtNum(n, decimals = 0) {
+      return Number(n).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+
+    function usdToLocalNum(usd, m = state.market) {
+      const mk = MARKETS[m];
+      if (m === 'US') return Math.round(usd * 100) / 100;
+      if (m === 'SG') return Math.round(usd * mk.fx * 10) / 10;
+      return Math.round(usd * mk.fx);
+    }
+
+    function fmtLocal(localVal, m = state.market) {
+      const mk = MARKETS[m];
+      const dec = (m === 'US') ? (Number.isInteger(localVal) ? 0 : 2) : (m === 'SG' && !Number.isInteger(localVal) ? 1 : 0);
+      return mk.sym + fmtNum(localVal, dec);
+    }
+
+    function fmtUsdToMarket(usd, m = state.market) {
+      return fmtLocal(usdToLocalNum(usd, m), m);
+    }
+
+    function trUnit(key) {
+      const map = {
+        seatMo: { zh:'席/月', 'zh-tw':'席/月', en:'user/mo', ja:'席/月' },
+        moBase: { zh:'月起', 'zh-tw':'月起', en:'mo base', ja:'月〜' },
+        moMin: { zh:'月最低起点', 'zh-tw':'月最低起點', en:'mo min', ja:'月最低〜' },
+        oneTimeFrom: { zh:'一次性起', 'zh-tw':'一次性起', en:'one-time+', ja:'スポット〜' },
+        perMo: { zh:'/月', 'zh-tw':'/月', en:'/mo', ja:'/月' },
+        perYr: { zh:'/年', 'zh-tw':'/年', en:'/yr', ja:'/年' },
+        oneTime: { zh:'一次性', 'zh-tw':'一次性', en:'one-time', ja:'初期/スポット' }
+      };
+      return map[key][state.locale];
+    }
+
+    // Exact graduated calculation matching data/infraOpsPricing.ts
+    function calcNetopsUsd(counts) {
+      let sum = 0;
+      let totalDevices = 0;
+      const lines = [];
+      for (const dev of NETOPS_DEVICES) {
+        const n = Math.max(0, parseInt(counts[dev.id] || 0, 10));
+        if (n <= 0) continue;
+        totalDevices += n;
+        let sub = 0;
+        for (const [min, max, rate] of dev.tiers) {
+          const hi = max === null ? n : Math.min(n, max);
+          const k = Math.max(0, hi - min + 1);
+          if (k > 0) sub += k * rate;
+        }
+        sub = Math.round(sub * 100) / 100;
+        sum += sub;
+        lines.push({ id: dev.id, name: dev.name[state.locale], count: n, usd: sub });
+      }
+      sum = Math.round(sum * 100) / 100;
+      const topup = (totalDevices > 0 && sum < 99) ? Math.round((99 - sum) * 100) / 100 : 0;
+      const total = totalDevices > 0 ? Math.round((sum + topup) * 100) / 100 : 0;
+      return { lines, sum, topup, total, totalDevices };
+    }
+
+    // Compute exact cart item representation for each of the 5 configurable services
+    function buildConfiguredServiceItems(srvId) {
+      const loc = state.locale;
+      const m = state.market;
+      const mk = MARKETS[m];
+
+      if (srvId === 'srv-mit') {
+        const p = state.params.mit;
+        const unitLocal = mk.mit[p.tier][p.commit];
+        const totalLocal = unitLocal * p.seats;
+        const tierNames = {
+          essentials: { zh:'Essentials 基础版', 'zh-tw':'Essentials 基礎版', en:'Essentials', ja:'Essentials' },
+          business: { zh:'Business 商务版', 'zh-tw':'Business 商務版', en:'Business', ja:'Business' },
+          premium: { zh:'Premium 企业全包版', 'zh-tw':'Premium 企業全包版', en:'Premium', ja:'Premium' }
+        };
+        const commitNames = {
+          annual: { zh:'年约月付', 'zh-tw':'年約月付', en:'Annual commitment', ja:'年間契約・月払' },
+          monthly: { zh:'按月无合约', 'zh-tw':'按月無合約', en:'Monthly flexible', ja:'月次契約' }
+        };
+        return [{
+          uid: 'srv-mit', srvId: 'srv-mit', sku: `BCS-MIT-${p.tier.toUpperCase()}`,
+          cycle: 'month', nativeMarket: m, localAmount: totalLocal, usdAmount: totalLocal / mk.fx,
+          title: CONFIGURABLE_SERVICES[0].title[loc],
+          spec: `${tierNames[p.tier][loc]} · ${p.seats} ${ loc === 'en' ? 'users' : '席' } · ${commitNames[p.commit][loc]} (${mk.sym}${fmtNum(unitLocal)}/${loc === 'en' ? 'user/mo' : '席/月'})`
+        }];
+      }
+
+      if (srvId === 'srv-soc') {
+        const p = state.params.soc;
+        const t = SOC_TIERS[p.tier];
+        const usd = t.baseUsd + t.perAssetUsd * p.assets;
+        return [{
+          uid: 'srv-soc', srvId: 'srv-soc', sku: `BCS-SOC-${p.tier.toUpperCase()}`,
+          cycle: 'month', usdAmount: usd,
+          title: CONFIGURABLE_SERVICES[1].title[loc],
+          spec: `${t.name[loc]} · ${p.assets} ${loc === 'en' ? 'monitored assets' : '受保护资产'} (Base US$${t.baseUsd} + US$${t.perAssetUsd}×${p.assets})`
+        }];
+      }
+
+      if (srvId === 'srv-netops') {
+        const res = calcNetopsUsd(state.params.netops);
+        if (res.totalDevices <= 0) return [];
+        const summaryParts = res.lines.map(l => `${l.name}×${l.count}`).join(' + ');
+        return [{
+          uid: 'srv-netops', srvId: 'srv-netops', sku: 'BCS-NETOPS-GRAD',
+          cycle: 'month', usdAmount: res.total,
+          title: CONFIGURABLE_SERVICES[2].title[loc],
+          spec: `${res.totalDevices} ${loc === 'en' ? 'devices' : '台设备'}: ${summaryParts}${res.topup > 0 ? ' (US$99 min)' : ''}`
+        }];
+      }
+
+      if (srvId === 'srv-token') {
+        const p = state.params.token;
+        const ratio = p.level === 'L1' ? 1.0 : (p.level === 'L2' ? 1.1 : 1.25);
+        const hourlyUsd = Math.round(mk.tokenUsd * ratio * 100) / 100;
+        const totalUsd = Math.round(hourlyUsd * p.hours * 100) / 100;
+        const lvlLabel = {
+          L1: { zh:'L1 桌面/终端工程师', 'zh-tw':'L1 桌面/終端工程師', en:'L1 EUC Engineer', ja:'L1 EUCエンジニア' },
+          L2: { zh:'L2 系统/网络工程师', 'zh-tw':'L2 系統/網路工程師', en:'L2 Systems/Network Engineer', ja:'L2 NW/システムエンジニア' },
+          L3: { zh:'L3 资深架构专家', 'zh-tw':'L3 資深架構專家', en:'L3 Senior Architect', ja:'L3 シニアアーキテクト' }
+        };
+        return [{
+          uid: 'srv-token', srvId: 'srv-token', sku: `BCS-TOK-${p.hours}H-${p.level}`,
+          cycle: 'one_time', usdAmount: totalUsd,
+          title: CONFIGURABLE_SERVICES[3].title[loc],
+          spec: `${p.hours}h · ${lvlLabel[p.level][loc]} · ${MARKETS[m].code} (${fmtUsdToMarket(hourlyUsd, m)}/h)`
+        }];
+      }
+
+      if (srvId === 'srv-audit-bkp') {
+        const p = state.params.auditBkp;
+        const out = [];
+        if (p.includeAudit) {
+          const band = M365_BANDS.find(b => b.id === p.auditBand) || M365_BANDS[1];
+          out.push({
+            uid: 'srv-audit', srvId: 'srv-audit-bkp', sku: `BCS-CIS-M365-${band.id.toUpperCase()}`,
+            cycle: 'one_time', usdAmount: band.usd,
+            title: loc === 'en' ? 'Microsoft 365 CIS Benchmark Security Audit' : (loc === 'ja' ? 'Microsoft 365 CIS セキュリティ基準監査' : (loc === 'zh-tw' ? 'Microsoft 365 CIS 國際安全基準深度審計' : 'Microsoft 365 CIS 国际安全基准深度审计')),
+            spec: `${band.label[loc]} · 5–7 ${loc === 'en' ? 'business days report' : '工作日交付审计报告'}`
+          });
+        }
+        if (p.bkpProduct !== 'none' && p.bkpQty > 0) {
+          const bkpMeta = {
+            avepoint: { sku: 'AVPT-CB-M365-1Y', usd: 38.40, name: 'AvePoint Cloud Backup for M365' },
+            acronis: { sku: 'ACR-CP-STD-1Y', usd: 83.00, name: 'Acronis Cyber Protect Standard' },
+            veeam: { sku: 'VEEAM-VUL-1Y', usd: 156.00, name: 'Veeam Universal License (VUL)' }
+          }[p.bkpProduct];
+          const qty = p.bkpProduct === 'veeam' ? Math.max(10, p.bkpQty) : p.bkpQty;
+          out.push({
+            uid: 'srv-bkp', srvId: 'srv-audit-bkp', sku: bkpMeta.sku,
+            cycle: 'year', usdAmount: Math.round(bkpMeta.usd * qty * 100) / 100,
+            title: bkpMeta.name,
+            spec: `${qty} ${loc === 'en' ? 'workloads/seats × 1Y' : '席位/工作负载 × 1年'} (${fmtUsdToMarket(bkpMeta.usd, m)}/${loc === 'en' ? 'yr' : '年'})`
+          });
+        }
+        return out;
+      }
+      return [];
+    }
+
+    function itemDisplayLocalAmount(item) {
+      if (item.nativeMarket === state.market && typeof item.localAmount === 'number') {
+        return item.localAmount;
+      }
+      // If MIT item switched market, recalculate natively from PRICING_CARD!
+      if (item.uid === 'srv-mit') {
+        const p = state.params.mit;
+        return MARKETS[state.market].mit[p.tier][p.commit] * p.seats;
+      }
+      return usdToLocalNum(item.usdAmount, state.market);
+    }
+
+    // =========================================================================
+    // 4. RENDERING CATALOG, DRAWER, SUBPAGE CALCULATOR & CHECKOUT
+    // =========================================================================
+    function renderAll() {
+      const t = I18N[state.locale];
+      document.querySelectorAll('[data-t]').forEach(el => {
+        const k = el.getAttribute('data-t');
+        if (t[k]) el.textContent = t[k];
+      });
+
+      // Highlight locale buttons
+      document.querySelectorAll('.loc-btn').forEach(btn => {
+        const active = btn.getAttribute('data-loc') === state.locale;
+        btn.className = 'loc-btn px-2.5 h-full text-xs font-semibold ' + (active ? 'bg-[#0D5C63] text-white' : 'text-[var(--ink-2)] hover:bg-[var(--surface-2)]');
+      });
+      document.getElementById('mobile-loc-sel').value = state.locale;
+      document.getElementById('global-market').value = state.market;
+      document.getElementById('market-note-line').textContent = MARKETS[state.market].entity[state.locale];
+
+      renderCatalogCards();
+      renderSubpageCalculator();
+      renderCartAndCheckout();
+      if (state.activeDrawerId) renderDrawerContent(state.activeDrawerId);
+    }
+
+    function renderCatalogCards() {
+      const loc = state.locale;
+      const t = I18N[loc];
+      const showSrv = state.cat === 'all' || state.cat === 'service';
+      const showStd = state.cat === 'all' || state.cat === 'cloud-sec' || state.cat === 'network-hw';
+
+      document.getElementById('group-services').classList.toggle('hidden', !showSrv);
+      document.getElementById('group-standard').classList.toggle('hidden', !showStd);
+
+      const srvGrid = document.getElementById('configurable-services-grid');
+      srvGrid.innerHTML = CONFIGURABLE_SERVICES.map(s => {
+        const inCart = state.cart.some(c => c.srvId === s.id);
+        return `
+          <article class="ledger-card p-5 flex flex-col justify-between gap-4 ${inCart ? 'border-[var(--teal)] ring-1 ring-[var(--teal)]' : ''}">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono-num px-2 py-0.5 bg-[var(--teal-soft)] text-[var(--teal)] font-bold">${s.badge[loc]}</span>
+                <span class="text-[11px] font-mono-num text-[var(--muted)]">${s.sku}</span>
+              </div>
+              <h3 class="text-base font-extrabold leading-snug">${s.title[loc]}</h3>
+              <p class="text-xs text-[var(--muted)] leading-relaxed">${s.desc[loc]}</p>
+            </div>
+            <div class="pt-3 border-t border-[var(--line)] flex items-center justify-between gap-2">
+              <div class="font-mono-num text-sm font-extrabold text-[var(--ink)]">${s.fromFn(state.market)}</div>
+              <button type="button" onclick="openDrawer('${s.id}')" class="btn-teal px-3 py-2 text-xs">${t.cfgBtn}</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const stdGrid = document.getElementById('standard-products-grid');
+      const filteredStd = STANDARD_PRODUCTS.filter(p => state.cat === 'all' || state.cat === 'service' || p.cat === state.cat);
+      stdGrid.innerHTML = filteredStd.map(p => {
+        const existing = state.cart.find(c => c.uid === p.id);
+        const qty = existing ? existing.qty : p.defaultQty;
+        const unitPriceStr = fmtUsdToMarket(p.usd, state.market);
+        const cycleWord = p.cycle === 'month' ? trUnit('perMo') : (p.cycle === 'year' ? trUnit('perYr') : trUnit('oneTime'));
+        return `
+          <article class="ledger-card p-5 flex flex-col justify-between gap-4 ${existing ? 'border-[var(--teal)]' : ''}">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-mono-num px-2 py-0.5 bg-[var(--surface-2)] border border-[var(--line)] font-semibold">${p.brand}</span>
+                <span class="text-[11px] font-mono-num text-[var(--muted)]">${p.sku}</span>
+              </div>
+              <h3 class="text-base font-extrabold leading-snug">${p.title[loc]}</h3>
+              <p class="text-xs text-[var(--muted)] leading-relaxed">${p.desc[loc]}</p>
+            </div>
+            <div class="pt-3 border-t border-[var(--line)] flex items-center justify-between gap-2">
+              <div>
+                <div class="font-mono-num text-sm font-extrabold">${unitPriceStr} <span class="text-[11px] font-normal text-[var(--muted)]">/ ${p.unit[loc]}</span></div>
+                <div class="text-[10px] text-[var(--muted)]">${cycleWord}</div>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <input type="number" min="1" max="999" value="${qty}" id="qty-${p.id}" aria-label="Quantity" class="field-input font-mono-num w-16 text-center h-8" />
+                <button type="button" onclick="addStandardProduct('${p.id}')" class="btn-outline h-8 px-3 text-xs">${t.addStdBtn}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. SLIDE-OVER PARAMETER CONFIGURATOR DRAWER
+    // =========================================================================
+    function openDrawer(srvId) {
+      state.activeDrawerId = srvId;
+      document.getElementById('service-drawer-wrap').classList.remove('hidden');
+      renderDrawerContent(srvId);
+    }
+
+    function closeDrawer() {
+      state.activeDrawerId = null;
+      document.getElementById('service-drawer-wrap').classList.add('hidden');
+    }
+
+    function renderDrawerContent(srvId) {
+      const loc = state.locale;
+      const m = state.market;
+      const mk = MARKETS[m];
+      const srv = CONFIGURABLE_SERVICES.find(x => x.id === srvId);
+      document.getElementById('drawer-sku').textContent = srv.sku + ' · ' + mk.code + ' (' + mk.cur + ')';
+      document.getElementById('drawer-title').textContent = srv.title[loc];
+      document.getElementById('drawer-subtitle').textContent = srv.desc[loc];
+
+      const body = document.getElementById('drawer-body');
+
+      if (srvId === 'srv-mit') {
+        const p = state.params.mit;
+        const tiers = [
+          { id:'essentials', title: loc==='en'?'Essentials (Remote Helpdesk & Patching)':'Essentials 基础远程支持与补丁包', price: mk.mit.essentials[p.commit] },
+          { id:'business', title: loc==='en'?'Business (Recommended · Remote + Onsite SLA + M365 Admin)':'Business 商务标准版（推荐 · 含远程+现场支援与 M365 管理）', price: mk.mit.business[p.commit] },
+          { id:'premium', title: loc==='en'?'Premium (24×7 Critical SLA + Security Governance + vCIO)':'Premium 企业全包版（7×24 关键响应 + 安全基线与季度 vCIO）', price: mk.mit.premium[p.commit] }
+        ];
+        body.innerHTML = `
+          <div class="space-y-3">
+            <label class="block text-xs font-bold">${loc==='en'?'1. Select SLA Plan Tier':'1. 选择托管服务档位'}</label>
+            <div class="space-y-2">
+              ${tiers.map(tr => `
+                <label class="ledger-card p-3.5 flex items-center justify-between gap-3 cursor-pointer ${p.tier===tr.id?'border-[var(--teal)] bg-[var(--teal-soft)]':''}">
+                  <div class="flex items-center gap-2.5">
+                    <input type="radio" name="mit_tier" ${p.tier===tr.id?'checked':''} onchange="state.params.mit.tier='${tr.id}';renderDrawerContent('srv-mit')" class="accent-[#0D5C63]" />
+                    <span class="text-xs font-bold">${tr.title}</span>
+                  </div>
+                  <span class="font-mono-num text-xs font-extrabold whitespace-nowrap">${mk.sym}${fmtNum(tr.price)}/${trUnit('seatMo')}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">${loc==='en'?'2. Covered Headcount (Seats)':'2. 受保员工人数（席位）'}</label>
+              <input type="number" min="5" max="2000" value="${p.seats}" oninput="state.params.mit.seats=Math.max(1,parseInt(this.value||1,10));updateDrawerFooter('srv-mit')" class="field-input font-mono-num w-full" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">${loc==='en'?'3. Contract Commitment':'3. 计费合约周期'}</label>
+              <select onchange="state.params.mit.commit=this.value;renderDrawerContent('srv-mit')" class="field-input w-full">
+                <option value="annual" ${p.commit==='annual'?'selected':''}>${loc==='en'?'Annual (Best Rate, billed monthly)':'年约月付（标准优惠价）'}</option>
+                <option value="monthly" ${p.commit==='monthly'?'selected':''}>${loc==='en'?'Month-to-Month Flexible':'按月弹性无合约'}</option>
+              </select>
+            </div>
+          </div>
+          <div class="p-3 bg-[var(--surface-2)] border border-[var(--line)] text-[11px] text-[var(--muted)]">
+            ${loc==='en'?'Complimentary BerryOS zero-inbound endpoint & network monitoring is included at $0 license cost for all covered seats.':'签约席位均免费包含博迅自研 BerryOS 零入站远程监控与 BCS Beam 免插件安全远控授权。'}
+          </div>
+        `;
+      } else if (srvId === 'srv-soc') {
+        const p = state.params.soc;
+        body.innerHTML = `
+          <div class="space-y-3">
+            <label class="block text-xs font-bold">${loc==='en'?'1. Select 24×7 SOC Tier (Zero Per-GB Log Fees)':'1. 选择 7×24 SOC 值守等级（无按 GB 日志流量附加费）'}</label>
+            <div class="space-y-2">
+              ${Object.entries(SOC_TIERS).map(([k, v]) => `
+                <label class="ledger-card p-3.5 flex items-center justify-between gap-3 cursor-pointer ${p.tier===k?'border-[var(--teal)] bg-[var(--teal-soft)]':''}">
+                  <div class="flex items-center gap-2.5">
+                    <input type="radio" name="soc_tier" ${p.tier===k?'checked':''} onchange="state.params.soc.tier='${k}';renderDrawerContent('srv-soc')" class="accent-[#0D5C63]" />
+                    <span class="text-xs font-bold">${v.name[loc]}</span>
+                  </div>
+                  <span class="font-mono-num text-[11px] font-bold whitespace-nowrap">${fmtUsdToMarket(v.baseUsd,m)} + ${fmtUsdToMarket(v.perAssetUsd,m)}/asset</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1.5">${loc==='en'?'2. Protected Assets (Endpoints + Servers + Firewalls)':'2. 受保护资产总数（员工终端 + 服务器 + 防火墙网关）'}</label>
+            <input type="number" min="5" max="5000" value="${p.assets}" oninput="state.params.soc.assets=Math.max(1,parseInt(this.value||1,10));updateDrawerFooter('srv-soc')" class="field-input font-mono-num w-full" />
+          </div>
+        `;
+      } else if (srvId === 'srv-netops') {
+        const p = state.params.netops;
+        body.innerHTML = `
+          <div class="space-y-3">
+            <div class="text-xs font-bold">${loc==='en'?'Enter Device Counts (Graduated Tier Pricing Auto-Applied)':'输入需纳入 7×24 监控与维保的设备台数（自动执行阶梯递减计价）'}</div>
+            <div class="grid grid-cols-2 gap-3">
+              ${NETOPS_DEVICES.map(d => `
+                <div class="ledger-card p-3">
+                  <label class="block text-xs font-semibold mb-1">${d.name[loc]}</label>
+                  <div class="text-[10.5px] font-mono-num text-[var(--muted)] mb-2">${fmtUsdToMarket(d.tiers[0][2],m)}${trUnit('perMo')}</div>
+                  <input type="number" min="0" max="500" value="${p[d.id]}" oninput="state.params.netops['${d.id}']=Math.max(0,parseInt(this.value||0,10));updateDrawerFooter('srv-netops')" class="field-input font-mono-num w-full" />
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (srvId === 'srv-token') {
+        const p = state.params.token;
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold mb-2">${loc==='en'?'1. Select Prepaid Hours Block (12-Month Validity)':'1. 选择预付工时令牌包规格（12 个月有效期）'}</label>
+              <div class="grid grid-cols-3 gap-2">
+                ${[20,30,50].map(h => `
+                  <button type="button" onclick="state.params.token.hours=${h};renderDrawerContent('srv-token')" class="ledger-card py-2.5 text-xs font-mono-num font-bold ${p.hours===h?'border-[var(--teal)] bg-[var(--teal-soft)] text-[var(--teal)]':''}">${h} Hours</button>
+                `).join('')}
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-2">${loc==='en'?'2. Engineer Qualification Level':'2. 选择调派工程师级别'}</label>
+              <select onchange="state.params.token.level=this.value;updateDrawerFooter('srv-token')" class="field-input w-full">
+                <option value="L1" ${p.level==='L1'?'selected':''}>L1 · ${loc==='en'?'End-User Computing & Onsite Smart Hands (1.0×)':'桌面与现场支持工程师 (1.0× 基准费率)'}</option>
+                <option value="L2" ${p.level==='L2'?'selected':''}>L2 · ${loc==='en'?'Network & Server Systems Engineer (1.1×)':'网络与服务器系统工程师 (1.1×)'}</option>
+                <option value="L3" ${p.level==='L3'?'selected':''}>L3 · ${loc==='en'?'Senior Infrastructure / Security Architect (1.25×)':'资深基础设施与安全架构师 (1.25×)'}</option>
+              </select>
+            </div>
+          </div>
+        `;
+      } else if (srvId === 'srv-audit-bkp') {
+        const p = state.params.auditBkp;
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="ledger-card p-4 space-y-3">
+              <label class="flex items-center gap-2 text-xs font-bold cursor-pointer">
+                <input type="checkbox" ${p.includeAudit?'checked':''} onchange="state.params.auditBkp.includeAudit=this.checked;updateDrawerFooter('srv-audit-bkp')" class="accent-[#0D5C63]" />
+                <span>${loc==='en'?'Include Microsoft 365 CIS Benchmark Audit (One-Time Fixed Fee)':'包含 Microsoft 365 CIS 国际安全基准审计（一次性固定价）'}</span>
+              </label>
+              <select onchange="state.params.auditBkp.auditBand=this.value;updateDrawerFooter('srv-audit-bkp')" class="field-input w-full">
+                ${M365_BANDS.map(b => `<option value="${b.id}" ${p.auditBand===b.id?'selected':''}>${b.label[loc]} — ${fmtUsdToMarket(b.usd,m)}</option>`).join('')}
+              </select>
+            </div>
+            <div class="ledger-card p-4 space-y-3">
+              <label class="block text-xs font-bold">${loc==='en'?'Optional: Pair Annual Anti-Ransomware Backup Subscription':'可选搭配：企业云端或整机防勒索备份年度订阅'}</label>
+              <select onchange="state.params.auditBkp.bkpProduct=this.value;updateDrawerFooter('srv-audit-bkp')" class="field-input w-full">
+                <option value="avepoint" ${p.bkpProduct==='avepoint'?'selected':''}>AvePoint Cloud Backup for M365 (${fmtUsdToMarket(38.40,m)}/yr)</option>
+                <option value="acronis" ${p.bkpProduct==='acronis'?'selected':''}>Acronis Cyber Protect Standard (${fmtUsdToMarket(83.00,m)}/yr)</option>
+                <option value="veeam" ${p.bkpProduct==='veeam'?'selected':''}>Veeam Universal License VUL min 10 (${fmtUsdToMarket(156.00,m)}/yr)</option>
+                <option value="none" ${p.bkpProduct==='none'?'selected':''}>${loc==='en'?'Audit only (no backup license)':'仅需安全审计（暂不加购备份订阅）'}</option>
+              </select>
+              <div>
+                <label class="block text-[11px] text-[var(--muted)] mb-1">${loc==='en'?'Protected Seats / Workloads':'受保护席位或工作负载数量'}</label>
+                <input type="number" min="1" max="2000" value="${p.bkpQty}" oninput="state.params.auditBkp.bkpQty=Math.max(1,parseInt(this.value||1,10));updateDrawerFooter('srv-audit-bkp')" class="field-input font-mono-num w-full" />
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      updateDrawerFooter(srvId);
+    }
+
+    function updateDrawerFooter(srvId) {
+      const items = buildConfiguredServiceItems(srvId);
+      const totalLocal = items.reduce((acc, it) => acc + itemDisplayLocalAmount(it), 0);
+      document.getElementById('drawer-price-preview').textContent = items.length ? fmtLocal(totalLocal) : fmtLocal(0);
+      document.getElementById('drawer-spec-preview').textContent = items.map(i => i.spec).join(' + ');
+      const cycSet = new Set(items.map(i => i.cycle));
+      const cycText = cycSet.size > 1
+        ? (state.locale === 'en' ? 'Combined One-Time + Annual' : '一次性审计 + 年度备份组合')
+        : (items[0]?.cycle === 'month' ? trUnit('perMo') : (items[0]?.cycle === 'year' ? trUnit('perYr') : trUnit('oneTime')));
+      document.getElementById('drawer-cycle-label').textContent = cycText;
+    }
+
+    function confirmDrawerToCart() {
+      const srvId = state.activeDrawerId;
+      if (!srvId) return;
+      const built = buildConfiguredServiceItems(srvId);
+      state.cart = state.cart.filter(c => c.srvId !== srvId);
+      state.cart.push(...built);
+      closeDrawer();
+      renderAll();
+    }
+
+    function addStandardProduct(prodId) {
+      const p = STANDARD_PRODUCTS.find(x => x.id === prodId);
+      const qtyInput = document.getElementById('qty-' + prodId);
+      const qty = Math.max(1, parseInt(qtyInput ? qtyInput.value : p.defaultQty, 10));
+      state.cart = state.cart.filter(c => c.uid !== prodId);
+      state.cart.push({
+        uid: p.id, srvId: null, sku: p.sku, qty,
+        cycle: p.cycle, usdAmount: Math.round(p.usd * qty * 100) / 100,
+        title: p.title[state.locale],
+        spec: `${qty} × ${fmtUsdToMarket(p.usd, state.market)} / ${p.unit[state.locale]}`,
+        stdId: p.id
+      });
+      renderAll();
+    }
+
+    // =========================================================================
+    // 6. SUBPAGE CALCULATOR (VIEW 2) -> SHARED CART
+    // =========================================================================
+    function renderSubpageCalculator() {
+      const loc = state.locale;
+      const m = state.market;
+      const p = state.params.netops;
+      const wrap = document.getElementById('subpage-netops-inputs');
+      wrap.innerHTML = NETOPS_DEVICES.map(d => `
+        <div class="ledger-card p-3.5 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold">${d.name[loc]}</div>
+            <div class="text-[11px] font-mono-num text-[var(--muted)]">${fmtUsdToMarket(d.tiers[0][2],m)}${trUnit('perMo')}</div>
+          </div>
+          <input type="number" min="0" max="500" value="${p[d.id]}" oninput="state.params.netops['${d.id}']=Math.max(0,parseInt(this.value||0,10));renderSubpageBreakdownOnly()" class="field-input font-mono-num w-20 text-center" />
+        </div>
+      `).join('');
+      renderSubpageBreakdownOnly();
+    }
+
+    function renderSubpageBreakdownOnly() {
+      const res = calcNetopsUsd(state.params.netops);
+      const bd = document.getElementById('subpage-netops-breakdown');
+      if (res.totalDevices === 0) {
+        bd.innerHTML = `<div class="text-[var(--muted)]">${state.locale==='en'?'Enter at least 1 device to calculate.':'请输入至少 1 台设备查看阶梯明细。'}</div>`;
+      } else {
+        bd.innerHTML = res.lines.map(l => `
+          <div class="flex justify-between">
+            <span>${l.name} × ${l.count}</span>
+            <span class="font-mono-num font-semibold">${fmtUsdToMarket(l.usd)}</span>
+          </div>
+        `).join('') + (res.topup > 0 ? `
+          <div class="flex justify-between text-[var(--muted)]">
+            <span>${state.locale==='en'?'Minimum monthly fee adjustment (US$99)':'月度最低消费补齐 (US$99)'}</span>
+            <span class="font-mono-num">${fmtUsdToMarket(res.topup)}</span>
+          </div>
+        ` : '');
+      }
+      document.getElementById('subpage-netops-total').textContent = fmtUsdToMarket(res.total) + trUnit('perMo');
+    }
+
+    function addSubpageNetopsToCart() {
+      const built = buildConfiguredServiceItems('srv-netops');
+      if (!built.length) return;
+      state.cart = state.cart.filter(c => c.srvId !== 'srv-netops');
+      state.cart.push(...built);
+      const toast = document.getElementById('subpage-added-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3500);
+      renderCartAndCheckout();
+    }
+
+    // =========================================================================
+    // 7. SHARED CART & CHECKOUT TOTALS
+    // =========================================================================
+    function refreshCartLocalization() {
+      const loc = state.locale;
+      // Rebuild localized titles/specs dynamically when market or locale switches!
+      const rebuilt = [];
+      const seenSrv = new Set();
+      for (const item of state.cart) {
+        if (item.srvId) {
+          if (seenSrv.has(item.srvId)) continue;
+          seenSrv.add(item.srvId);
+          rebuilt.push(...buildConfiguredServiceItems(item.srvId));
+        } else if (item.stdId) {
+          const p = STANDARD_PRODUCTS.find(x => x.id === item.stdId);
+          rebuilt.push({
+            uid: p.id, srvId: null, stdId: p.id, sku: p.sku, qty: item.qty,
+            cycle: p.cycle, usdAmount: Math.round(p.usd * item.qty * 100) / 100,
+            title: p.title[loc],
+            spec: `${item.qty} × ${fmtUsdToMarket(p.usd, state.market)} / ${p.unit[loc]}`
+          });
+        }
+      }
+      state.cart = rebuilt;
+    }
+
+    function renderCartAndCheckout() {
+      refreshCartLocalization();
+      const loc = state.locale;
+      const t = I18N[loc];
+      const mk = MARKETS[state.market];
+
+      let monthlyLocal = 0, annualLocal = 0, oneTimeLocal = 0;
+      state.cart.forEach(item => {
+        const amt = itemDisplayLocalAmount(item);
+        if (item.cycle === 'month') monthlyLocal += amt;
+        else if (item.cycle === 'year') annualLocal += amt;
+        else oneTimeLocal += amt;
+      });
+
+      document.getElementById('nav-cart-count').textContent = state.cart.length;
+      document.getElementById('clear-cart-btn').classList.toggle('hidden', state.cart.length === 0);
+
+      // Sidebar list
+      const sb = document.getElementById('sidebar-cart-items');
+      if (state.cart.length === 0) {
+        sb.innerHTML = `<div class="p-4 bg-[var(--surface-2)] border border-dashed border-[var(--line-2)] text-xs text-[var(--muted)] leading-relaxed">${t.emptyBag}</div>`;
+      } else {
+        sb.innerHTML = state.cart.map(it => {
+          const amt = fmtLocal(itemDisplayLocalAmount(it));
+          const cyc = it.cycle === 'month' ? trUnit('perMo') : (it.cycle === 'year' ? trUnit('perYr') : '');
+          return `
+            <div class="p-3 bg-[var(--surface-2)] border border-[var(--line)] space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <div class="text-xs font-bold leading-snug">${it.title}</div>
+                <span class="font-mono-num text-xs font-extrabold whitespace-nowrap">${amt}${cyc}</span>
+              </div>
+              <div class="text-[11px] text-[var(--muted)]">${it.spec}</div>
+              <div class="pt-1 flex items-center gap-3 text-[11px]">
+                ${it.srvId ? `<button type="button" onclick="openDrawer('${it.srvId}')" class="text-[var(--teal)] font-semibold hover:underline">${t.editParams}</button>` : ''}
+                <button type="button" onclick="removeItem('${it.uid}')" class="text-[var(--muted)] hover:text-[var(--accent)]">${t.remove}</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const mStr = monthlyLocal > 0 ? fmtLocal(monthlyLocal) + trUnit('perMo') : '—';
+      const aStr = annualLocal > 0 ? fmtLocal(annualLocal) + trUnit('perYr') : '—';
+      const oStr = oneTimeLocal > 0 ? fmtLocal(oneTimeLocal) : '—';
+
+      document.getElementById('sum-monthly').textContent = mStr;
+      document.getElementById('sum-annual').textContent = aStr;
+      document.getElementById('sum-onetime').textContent = oStr;
+
+      // Subpage bottom cart bar
+      document.getElementById('subbar-count').textContent = `${state.cart.length} ${loc==='en'?'items':'项已选'}`;
+      document.getElementById('subbar-summary').textContent = `${t.lblMonthly}: ${mStr}  |  ${t.lblOneTime}: ${oStr}`;
+
+      // Checkout list & tax math
+      document.getElementById('chk-entity-badge').textContent = mk.entity[loc];
+      const chkList = document.getElementById('checkout-items-list');
+      if (state.cart.length === 0) {
+        chkList.innerHTML = `<div class="p-6 text-xs text-[var(--muted)]">${t.emptyBag}</div>`;
+      } else {
+        chkList.innerHTML = state.cart.map(it => {
+          const amt = fmtLocal(itemDisplayLocalAmount(it));
+          const cyc = it.cycle === 'month' ? trUnit('perMo') : (it.cycle === 'year' ? trUnit('perYr') : ` (${trUnit('oneTime')})`);
+          return `
+            <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="space-y-0.5">
+                <div class="flex items-center gap-2">
+                  <span class="font-mono-num text-[11px] px-1.5 py-0.5 bg-[var(--surface-2)] border border-[var(--line)]">${it.sku}</span>
+                  <strong class="text-sm">${it.title}</strong>
+                </div>
+                <div class="text-xs text-[var(--muted)]">${it.spec}</div>
+              </div>
+              <div class="flex items-center gap-3 self-end sm:self-center">
+                <strong class="font-mono-num text-sm font-extrabold">${amt}${cyc}</strong>
+                ${it.srvId ? `<button type="button" onclick="openDrawer('${it.srvId}')" class="text-xs text-[var(--teal)] font-semibold">${t.editParams}</button>` : ''}
+                <button type="button" onclick="removeItem('${it.uid}')" class="text-xs text-[var(--muted)] hover:text-[var(--accent)]">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const firstSettlementExTax = monthlyLocal + annualLocal + oneTimeLocal;
+      const taxVal = state.market === 'SG'
+        ? Math.round(firstSettlementExTax * mk.taxRate * 10) / 10
+        : Math.round(firstSettlementExTax * mk.taxRate);
+      const grandTotal = Math.round((firstSettlementExTax + taxVal) * 100) / 100;
+
+      document.getElementById('chk-monthly').textContent = mStr;
+      document.getElementById('chk-annual').textContent = aStr;
+      document.getElementById('chk-onetime').textContent = oStr;
+      document.getElementById('chk-tax-label').textContent = mk.taxName[loc];
+      document.getElementById('chk-tax-amount').textContent = firstSettlementExTax > 0 ? fmtLocal(taxVal) : '—';
+      document.getElementById('chk-first-total').textContent = firstSettlementExTax > 0 ? fmtLocal(grandTotal) : fmtLocal(0);
+    }
+
+    function removeItem(uid) {
+      state.cart = state.cart.filter(c => c.uid !== uid);
+      renderAll();
+    }
+
+    function clearCart() {
+      state.cart = [];
+      renderAll();
+    }
+
+    function loadSampleBundle() {
+      state.params.mit = { tier: 'business', commit: 'annual', seats: 30 };
+      state.params.soc = { tier: 'mdr', assets: 35 };
+      state.params.netops = { fw: 2, sw: 4, ap: 8, ups: 1, vs: 2, ps: 0 };
+      state.params.auditBkp = { includeAudit: true, auditBand: 'b75', bkpProduct: 'avepoint', bkpQty: 30 };
+      state.cart = [
+        ...buildConfiguredServiceItems('srv-mit'),
+        ...buildConfiguredServiceItems('srv-soc'),
+        ...buildConfiguredServiceItems('srv-netops'),
+        ...buildConfiguredServiceItems('srv-audit-bkp')
+      ];
+      // Also add 30 seats of M365 Business Premium + 1 FortiGate 60F standard bundle
+      const m365 = STANDARD_PRODUCTS[0];
+      const fg = STANDARD_PRODUCTS[3];
+      state.cart.push({
+        uid: m365.id, srvId: null, stdId: m365.id, sku: m365.sku, qty: 30,
+        cycle: m365.cycle, usdAmount: 22 * 30, title: m365.title[state.locale], spec: ''
+      });
+      state.cart.push({
+        uid: fg.id, srvId: null, stdId: fg.id, sku: fg.sku, qty: 1,
+        cycle: fg.cycle, usdAmount: 895, title: fg.title[state.locale], spec: ''
+      });
+      renderAll();
+    }
+
+    function switchView(v) {
+      state.view = v;
+      ['mall', 'subpage', 'checkout'].forEach(k => {
+        document.getElementById('view-' + k).classList.toggle('hidden', k !== v);
+        document.getElementById('view-tab-' + k).classList.toggle('active', k === v);
+        document.getElementById('m-view-tab-' + k).classList.toggle('active', k === v);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterCat(c) {
+      state.cat = c;
+      document.querySelectorAll('#category-pills .filter-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-cat') === c);
+      });
+      renderCatalogCards();
+    }
+
+    function setMarket(m) {
+      state.market = m;
+      renderAll();
+    }
+
+    function setLocale(l) {
+      state.locale = l;
+      renderAll();
+    }
+
+    function toggleDark() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    function submitFormalQuote(e) {
+      e.preventDefault();
+      document.getElementById('quote-success-box').classList.remove('hidden');
+    }
+
+    // Initialize clean empty-by-default production experience
+    renderAll();
+  </script>
+</body>
+</html>
