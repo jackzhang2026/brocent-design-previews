@@ -2,8 +2,8 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>博迅企业商城 · 手机版 V2 精修设计预览（Apple Store 级展台）</title>
+  <meta id="vp-meta" name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>博迅企业商城 · 全响应式首页与商品详情页预览（手机 + 电脑大屏）</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='8' fill='%230f172a'/%3E%3Ctext x='10' y='32' font-family='Inter,sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3EB%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,7 +30,7 @@
       --stage: #f6f5f8;
       --ink: #1d1d1f;
       --sub: #6e6e73;
-      --hairline: rgba(15, 23, 42, 0.065);
+      --hairline: rgba(15, 23, 42, 0.068);
     }
     html.dark {
       --canvas: #0b0d12;
@@ -38,46 +38,20 @@
       --stage: #f6f5f8;
       --ink: #f5f5f7;
       --sub: #9ca3af;
-      --hairline: rgba(255, 255, 255, 0.09);
+      --hairline: rgba(255, 255, 255, 0.095);
     }
     body {
-      background: #e8ecf2;
+      background: var(--canvas);
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
-    html.dark body {
-      background: #050608;
-    }
-    @media (max-width: 639px) {
-      body { background: var(--canvas); }
-      html.dark body { background: var(--canvas); }
-    }
-    .mobile-shell {
-      width: 100%;
-      max-width: 430px;
-      margin: 0 auto;
-      background: var(--canvas);
-      min-height: 100svh;
-    }
-    @media (min-width: 640px) {
-      .mobile-shell {
-        width: 390px;
-        min-height: 844px;
-        margin: 20px auto 40px;
-        border-radius: 38px;
-        box-shadow: 0 28px 70px -16px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(15, 23, 42, 0.08);
-        overflow: hidden;
-      }
-      html.dark .mobile-shell {
-        box-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.12);
-      }
-    }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
-    /* Seamless studio stage matching exact #F6F5F8 OEM 1200x900 renders */
+    /* Seamless studio stage matching exact #F6F5F8 1200x900 OEM renders */
     .studio-well {
       background-color: #f6f5f8;
     }
@@ -85,29 +59,21 @@
     /* Tactile iOS/macOS porcelain app icon jewel */
     .app-jewel {
       background: #ffffff;
-      border-radius: 18px;
+      border-radius: 20px;
       box-shadow:
-        0 12px 26px -6px rgba(15, 23, 42, 0.12),
-        0 2px 6px rgba(15, 23, 42, 0.05),
+        0 14px 30px -6px rgba(15, 23, 42, 0.13),
+        0 3px 8px rgba(15, 23, 42, 0.05),
         inset 0 0 0 1px rgba(15, 23, 42, 0.05);
     }
 
     /* Tactile AppleCare-style physical SLA entitlement card */
     .sla-pass {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0f172a 100%);
-      border-radius: 13px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 52%, #0b1120 100%);
+      border-radius: 16px;
       box-shadow:
-        0 14px 26px -8px rgba(15, 23, 42, 0.32),
-        0 3px 8px rgba(15, 23, 42, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    }
-    .sla-pass-silver {
-      background: linear-gradient(135deg, #ffffff 0%, #eef2f7 60%, #e2e8f0 100%);
-      border-radius: 13px;
-      box-shadow:
-        0 12px 24px -8px rgba(15, 23, 42, 0.16),
-        0 2px 6px rgba(15, 23, 42, 0.06),
-        inset 0 0 0 1px rgba(15, 23, 42, 0.08);
+        0 18px 34px -10px rgba(15, 23, 42, 0.36),
+        0 4px 10px rgba(15, 23, 42, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
 
     .store-card {
@@ -115,10 +81,17 @@
       border: 1px solid var(--hairline);
       border-radius: 20px;
       box-shadow: 0 2px 12px -2px rgba(15, 23, 42, 0.035);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    @media (min-width: 1024px) {
+      .store-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.09);
+        border-color: rgba(0, 113, 227, 0.24);
+      }
     }
     .store-card:active {
-      transform: scale(0.99);
+      transform: scale(0.992);
     }
 
     details > summary { list-style: none; }
@@ -126,521 +99,544 @@
   </style>
 </head>
 <body>
-  <!-- Desktop-only Subtle Preview Switcher (Hidden on real phones <640px so phone view is 100% native!) -->
-  <div class="hidden sm:flex max-w-md mx-auto pt-4 px-4 items-center justify-between text-xs text-slate-600 dark:text-slate-300">
-    <div class="flex items-center gap-2">
-      <a href="./index.html" class="font-semibold hover:text-slate-900 dark:hover:text-white">← 返回预览中心</a>
-      <span class="text-slate-300 dark:text-slate-700">|</span>
-      <span>390px 手机真机画布</span>
+  <!-- Subtle Preview Quick-Jump & Cross-Device Viewport Switcher Strip (Hidden inside ?embed=1) -->
+  <div id="preview-helper" class="z-50 bg-[#111520] text-slate-200 border-b border-white/10 px-3 sm:px-6 py-2">
+    <div class="max-w-[1280px] mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-full py-0.5">
+        <span class="shrink-0 font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-400/25">预览直达</span>
+        <button type="button" data-jump="home" class="jump-pill shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#0071e3] text-white transition cursor-pointer">商城首页</button>
+        <button type="button" data-jump="dell-r660xs" class="jump-pill shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 hover:bg-white/15 text-slate-200 transition cursor-pointer">Dell 服务器详情</button>
+        <button type="button" data-jump="fortigate-60f" class="jump-pill shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 hover:bg-white/15 text-slate-200 transition cursor-pointer">FortiGate 详情</button>
+        <button type="button" data-jump="m365-bp" class="jump-pill shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 hover:bg-white/15 text-slate-200 transition cursor-pointer">M365 详情</button>
+        <button type="button" data-jump="managed-it" class="jump-pill shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 hover:bg-white/15 text-slate-200 transition cursor-pointer">IT 托管详情</button>
+      </div>
+      <div class="flex items-center justify-between sm:justify-end gap-1.5 shrink-0">
+        <span id="vp-status-lbl" class="text-[10.5px] text-slate-400 sm:hidden">当前：手机原生视图</span>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-desk-zoom" hidden type="button" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 text-amber-300 border border-amber-400/30 cursor-pointer">
+            🔍 2× 放大看细节
+          </button>
+          <button id="btn-toggle-sim" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/35 transition cursor-pointer">
+            💻 预览电脑大屏排版
+          </button>
+        </div>
+      </div>
     </div>
-    <button id="desk-theme-toggle" type="button" class="px-3 py-1 rounded-full bg-white dark:bg-zinc-800 border border-slate-300/80 dark:border-zinc-700 font-medium shadow-2xs">
-      切换深色模式
-    </button>
   </div>
 
-  <!-- NATIVE MOBILE STOREFRONT CANVAS -->
-  <div class="mobile-shell relative">
-    <!-- 1. Option A Frosted Global Header (48px) -->
-    <header class="sticky top-0 z-40 h-12 bg-white/88 dark:bg-[#11131a]/88 backdrop-blur-xl border-b border-black/[0.06] dark:border-white/[0.08] px-3.5 flex items-center justify-between">
-      <a href="#top" class="flex items-center gap-2" aria-label="Brocent">
-        <svg class="w-7 h-7 shrink-0 dark:invert" viewBox="0 0 44 44" fill="none">
-          <rect width="44" height="44" rx="7" fill="#0f172a"/>
-          <text x="10" y="32" font-family="'Inter', sans-serif" font-weight="800" font-size="26" fill="white">B</text>
-        </svg>
-        <span class="font-mono text-[13px] font-bold tracking-[0.18em] text-[#0f172a] dark:text-white">BROCENT</span>
-      </a>
+  <!-- Cross-Device Simulation Stage (1360px Widescreen on Phone, OR 390x844 iPhone Frame on Desktop) -->
+  <div id="sim-stage" hidden class="w-full overflow-x-auto bg-[#dde2ea] dark:bg-[#05070b]">
+    <div id="sim-wrap" class="relative mx-auto overflow-hidden">
+      <iframe id="sim-frame" title="跨端真实断点预览" class="border-0 bg-white block"></iframe>
+    </div>
+  </div>
 
-      <div class="flex items-center gap-1.5">
-        <!-- 1-Tap Mobile Top Currency Pill (Synced with Global CurrencySwitcher) -->
-        <label class="relative inline-flex items-center">
-          <span class="sr-only">浏览币种</span>
-          <select id="top-cur" class="h-8 pl-2.5 pr-5 rounded-lg bg-black/[0.045] dark:bg-white/[0.08] font-mono text-[11px] font-semibold text-[#1d1d1f] dark:text-white appearance-none focus:outline-none">
-            <option value="HKD" selected>HKD</option>
-            <option value="CNY">CNY</option>
-            <option value="SGD">SGD</option>
-            <option value="USD">USD</option>
-            <option value="JPY">JPY</option>
-          </select>
-          <svg class="w-3 h-3 text-[#6e6e73] absolute right-1.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
-        </label>
+  <!-- MAIN RESPONSIVE APPLICATION VIEWPORT -->
+  <div id="app-viewport" class="min-h-screen flex flex-col">
+    <!-- 1. Option A Frosted Global Navigation (48px on Mobile, 64px Full Nav on Desktop lg:) -->
+    <header class="sticky top-0 z-40 h-12 lg:h-16 bg-white/88 dark:bg-[#11131a]/88 backdrop-blur-xl border-b border-black/[0.06] dark:border-white/[0.08]">
+      <div class="max-w-[1280px] mx-auto h-full px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-8">
+          <a href="#top" data-go-home class="flex items-center gap-2.5" aria-label="Brocent">
+            <svg class="w-7 h-7 lg:w-8 lg:h-8 shrink-0 dark:invert" viewBox="0 0 44 44" fill="none">
+              <rect width="44" height="44" rx="7" fill="#0f172a"/>
+              <text x="10" y="32" font-family="'Inter', sans-serif" font-weight="800" font-size="26" fill="white">B</text>
+            </svg>
+            <span class="font-mono text-[13px] lg:text-[14px] font-bold tracking-[0.18em] text-[#0f172a] dark:text-white">BROCENT</span>
+          </a>
 
-        <button id="mob-theme-btn" type="button" aria-label="切换深浅主题" class="sm:hidden w-8 h-8 rounded-lg inline-flex items-center justify-center text-[#6e6e73] dark:text-slate-300">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1.5m0 15V21m9-9h-1.5M4.5 12H3m15.36 6.36l-1.06-1.06M6.7 6.7L5.64 5.64m12.72 0l-1.06 1.06M6.7 17.3l-1.06 1.06M15.5 12a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0z"/></svg>
-        </button>
+          <!-- Desktop Primary Links (Visible on lg: widescreen) -->
+          <nav class="hidden lg:flex items-center gap-6 text-[13.5px] font-medium text-[#424245] dark:text-slate-300">
+            <a href="#top" data-go-home class="hover:text-[#0f172a] dark:hover:text-white transition">IT 服务</a>
+            <a href="#top" data-go-home class="hover:text-[#0f172a] dark:hover:text-white transition">行业方案</a>
+            <a href="#top" data-go-home class="text-[#0071e3] dark:text-sky-400 font-semibold">企业商城</a>
+            <a href="#contract-card" class="hover:text-[#0f172a] dark:hover:text-white transition">全球费率表</a>
+            <a href="#faq-sec" class="hover:text-[#0f172a] dark:hover:text-white transition">采购支持</a>
+          </nav>
+        </div>
 
-        <a href="#quote" class="h-8 px-3 rounded-lg bg-[#0f172a] dark:bg-white text-white dark:text-[#0f172a] text-xs font-semibold inline-flex items-center">
-          获取报价
-        </a>
+        <div class="flex items-center gap-1.5 lg:gap-2.5">
+          <!-- Unified Global Top Currency Switcher -->
+          <label class="relative inline-flex items-center">
+            <span class="sr-only">浏览币种</span>
+            <select id="top-cur" class="h-8 lg:h-9 pl-2.5 lg:pl-3 pr-5 lg:pr-6 rounded-lg bg-black/[0.045] dark:bg-white/[0.08] font-mono text-[11px] lg:text-xs font-semibold text-[#1d1d1f] dark:text-white appearance-none cursor-pointer focus:outline-none">
+              <option value="HKD" selected>HKD</option>
+              <option value="CNY">CNY</option>
+              <option value="SGD">SGD</option>
+              <option value="USD">USD</option>
+              <option value="JPY">JPY</option>
+            </select>
+            <svg class="w-3 h-3 text-[#6e6e73] absolute right-1.5 lg:right-2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+          </label>
 
-        <button type="button" aria-label="菜单" class="w-8 h-8 inline-flex items-center justify-center text-[#0f172a] dark:text-white">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
+          <!-- Theme Toggle -->
+          <button id="theme-btn" type="button" aria-label="切换深浅主题" class="w-8 h-8 lg:w-9 lg:h-9 rounded-lg hover:bg-black/[0.04] dark:hover:bg-white/[0.08] inline-flex items-center justify-center text-[#6e6e73] dark:text-slate-300 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1.5m0 15V21m9-9h-1.5M4.5 12H3m15.36 6.36l-1.06-1.06M6.7 6.7L5.64 5.64m12.72 0l-1.06 1.06M6.7 17.3l-1.06 1.06M15.5 12a3.5 3.5 0 11-7 0 3.5 3.5 0 017 0z"/></svg>
+          </button>
+
+          <!-- Desktop Shopping Bag in Header -->
+          <button id="header-bag-btn" type="button" aria-label="采购清单" class="hidden lg:inline-flex relative w-9 h-9 rounded-lg hover:bg-black/[0.04] dark:hover:bg-white/[0.08] items-center justify-center text-[#1d1d1f] dark:text-white transition">
+            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7.5h12l1 12.5H5L6 7.5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 7.5V5.5a3 3 0 016 0v2"/></svg>
+            <span id="desk-bag-badge" hidden class="absolute -top-0.5 -right-0.5 min-w-[17px] h-[17px] px-1 rounded-full bg-[#0071e3] text-white font-mono text-[10px] font-bold inline-flex items-center justify-center">0</span>
+          </button>
+
+          <a href="#contract-card" class="h-8 lg:h-9 px-3 lg:px-4 rounded-lg bg-[#0f172a] dark:bg-white text-white dark:text-[#0f172a] text-xs lg:text-[13px] font-semibold inline-flex items-center hover:opacity-90 transition">
+            获取报价
+          </a>
+
+          <button type="button" aria-label="菜单" class="lg:hidden w-8 h-8 inline-flex items-center justify-center text-[#0f172a] dark:text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main id="top" class="px-3.5 pt-4 pb-24 space-y-4">
-      <!-- 2. Apple-Store Editorial Masthead + Integrated Delivery & Spotlight Search -->
-      <section class="space-y-3">
-        <div class="flex items-start justify-between gap-3">
-          <h1 class="text-[21px] leading-[1.24] tracking-[-0.026em] font-bold text-[#1d1d1f] dark:text-white">
-            企业商城。<span class="font-medium text-[#6e6e73] dark:text-slate-400">一站直采全球硬件、正版云与技术服务。</span>
-          </h1>
-          <button id="bag-trigger" type="button" aria-label="采购清单" class="relative shrink-0 w-10 h-10 rounded-full bg-white dark:bg-[#191d28] border border-black/[0.07] dark:border-white/[0.1] shadow-2xs inline-flex items-center justify-center text-[#1d1d1f] dark:text-white">
-            <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7.5h12l1 12.5H5L6 7.5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 7.5V5.5a3 3 0 016 0v2"/></svg>
-            <span id="bag-badge" hidden class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#0071e3] text-white font-mono text-[10px] font-bold inline-flex items-center justify-center shadow-xs">0</span>
-          </button>
-        </div>
-
-        <!-- Unified 44px Elevated Capsule: Delivery Market + Search -->
-        <div class="h-11 rounded-[14px] bg-white dark:bg-[#151821] border border-black/[0.075] dark:border-white/[0.1] shadow-[0_2px_10px_rgba(15,23,42,0.035)] px-1.5 flex items-center gap-1.5 focus-within:border-[#0071e3] transition-colors">
-          <label class="relative shrink-0">
-            <span class="sr-only">交付国家或地区</span>
-            <select id="market-select" class="h-8 pl-2.5 pr-6 rounded-[10px] bg-[#f4f5f7] dark:bg-white/[0.08] text-xs font-semibold text-[#1d1d1f] dark:text-white appearance-none focus:outline-none">
-              <option value="HK" data-cur="HKD" data-entity="Brocent Hong Kong Limited" selected>香港交付</option>
-              <option value="CN" data-cur="CNY" data-entity="博迅（中国）信息科技有限公司">大陆交付</option>
-              <option value="SG" data-cur="SGD" data-entity="Brocent Singapore Pte. Ltd.">新加坡交付</option>
-              <option value="JP" data-cur="JPY" data-entity="博迅日本株式会社">日本交付</option>
-              <option value="US" data-cur="USD" data-entity="Brocent Inc.">美国交付</option>
-            </select>
-            <svg class="w-3 h-3 text-[#6e6e73] absolute right-1.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
-          </label>
-
-          <div class="relative flex-1 min-w-0 flex items-center">
-            <svg class="w-3.5 h-3.5 text-[#86868b] ml-1.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
-            <input id="search-input" type="search" placeholder="搜索型号或品牌（M365、R660）" class="w-full h-9 pl-2 pr-2 bg-transparent text-[12.5px] text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none" />
+    <!-- =================================================================== -->
+    <!-- VIEW A: STOREFRONT HUB (390px 2-Col Mobile ↔ 1280px 4-Col Desktop)   -->
+    <!-- =================================================================== -->
+    <main id="view-storefront" class="flex-1 max-w-[1280px] w-full mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 lg:pt-9 pb-24 lg:pb-20 space-y-4 lg:space-y-7">
+      <!-- Editorial Masthead + Integrated Delivery & Spotlight Search -->
+      <section class="space-y-3 lg:space-y-0 lg:flex lg:items-end lg:justify-between lg:gap-8">
+        <div class="space-y-1.5 max-w-2xl">
+          <div class="flex items-start justify-between gap-3">
+            <h1 class="text-[21px] sm:text-3xl lg:text-[34px] leading-[1.24] lg:leading-[1.16] tracking-[-0.026em] font-bold text-[#1d1d1f] dark:text-white">
+              企业商城。<span class="font-medium text-[#6e6e73] dark:text-slate-400">一站直采全球硬件、正版云与技术服务。</span>
+            </h1>
+            <button id="mob-bag-btn" type="button" aria-label="采购清单" class="lg:hidden relative shrink-0 w-10 h-10 rounded-full bg-white dark:bg-[#191d28] border border-black/[0.07] dark:border-white/[0.1] shadow-2xs inline-flex items-center justify-center text-[#1d1d1f] dark:text-white">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7.5h12l1 12.5H5L6 7.5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 7.5V5.5a3 3 0 016 0v2"/></svg>
+              <span id="bag-badge" hidden class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#0071e3] text-white font-mono text-[10px] font-bold inline-flex items-center justify-center shadow-xs">0</span>
+            </button>
+          </div>
+          <!-- Quiet Single-Line Contracting Entity & Service Trust Bar (Desktop under H1) -->
+          <div class="hidden lg:flex items-center gap-3 text-xs text-[#6e6e73] dark:text-slate-400 pt-1">
+            <span>匹配签约主体：<strong class="entity-label font-semibold text-[#1d1d1f] dark:text-slate-200">Brocent Hong Kong Limited</strong></span>
+            <span class="text-slate-300 dark:text-slate-700">|</span>
+            <span>142 国联保交付 · 11 国直属主体本地含税或跨境 0% 税率开票</span>
           </div>
         </div>
 
-        <!-- Quiet Single-Line Contracting Entity & Service Trust Bar -->
-        <div class="flex items-center justify-between text-[11px] text-[#6e6e73] dark:text-slate-400 px-0.5">
-          <span class="truncate">签约主体：<strong id="entity-label" class="font-medium text-[#1d1d1f] dark:text-slate-200">Brocent Hong Kong Limited</strong></span>
-          <span class="shrink-0">142 国联保 · 11 国开票</span>
+        <!-- Unified Elevated Capsule: Delivery Market + Search (Full width on mobile, 440px sleek bar on desktop) -->
+        <div class="w-full lg:w-[440px] shrink-0 space-y-2">
+          <div class="h-11 lg:h-12 rounded-[14px] bg-white dark:bg-[#151821] border border-black/[0.075] dark:border-white/[0.1] shadow-[0_2px_12px_rgba(15,23,42,0.04)] px-1.5 flex items-center gap-1.5 focus-within:border-[#0071e3] transition-colors">
+            <label class="relative shrink-0">
+              <span class="sr-only">交付国家或地区</span>
+              <select id="market-select" class="h-8 lg:h-9 pl-2.5 lg:pl-3 pr-6 rounded-[10px] bg-[#f4f5f7] dark:bg-white/[0.08] text-xs font-semibold text-[#1d1d1f] dark:text-white appearance-none cursor-pointer focus:outline-none">
+                <option value="HK" data-cur="HKD" data-entity="Brocent Hong Kong Limited" selected>香港交付</option>
+                <option value="CN" data-cur="CNY" data-entity="博迅（中国）信息科技有限公司">大陆交付</option>
+                <option value="SG" data-cur="SGD" data-entity="Brocent Singapore Pte. Ltd.">新加坡交付</option>
+                <option value="JP" data-cur="JPY" data-entity="博迅日本株式会社">日本交付</option>
+                <option value="US" data-cur="USD" data-entity="Brocent Inc.">美国交付</option>
+              </select>
+              <svg class="w-3 h-3 text-[#6e6e73] absolute right-1.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+            </label>
+
+            <div class="relative flex-1 min-w-0 flex items-center">
+              <svg class="w-3.5 h-3.5 lg:w-4 lg:h-4 text-[#86868b] ml-1.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/></svg>
+              <input id="search-input" type="search" placeholder="搜索型号或品牌（M365、R660）" class="w-full h-9 pl-2 pr-2 bg-transparent text-[12.5px] lg:text-[13px] text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="flex lg:hidden items-center justify-between text-[11px] text-[#6e6e73] dark:text-slate-400 px-0.5">
+            <span class="truncate">签约主体：<strong class="entity-label font-medium text-[#1d1d1f] dark:text-slate-200">Brocent Hong Kong Limited</strong></span>
+            <span class="shrink-0">142 国联保 · 11 国开票</span>
+          </div>
         </div>
       </section>
 
-      <!-- 3. Apple-Store Product Family Shelf (Cohesive Studio Miniatures, 1 Row = 78px) -->
+      <!-- Product Family Shelf (Horizontal swipe on mobile; Full 8-tile balanced grid on Desktop lg:) -->
       <section aria-label="商品分类">
-        <div id="dept-rail" class="flex items-stretch gap-2 overflow-x-auto no-scrollbar -mx-3.5 px-3.5 pb-0.5">
-          <!-- All -->
-          <button type="button" data-dept="all" class="dept-tile shrink-0 w-[72px] rounded-2xl bg-white dark:bg-[#151821] border-[1.5px] border-[#0071e3] shadow-2xs py-2 px-1.5 flex flex-col items-center justify-between gap-1.5 transition-all">
-            <div class="w-11 h-9 rounded-xl bg-[#0071e3]/[0.08] flex items-center justify-center text-[#0071e3]">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>
+        <div id="dept-rail" class="flex lg:grid lg:grid-cols-8 items-stretch gap-2 lg:gap-3 overflow-x-auto no-scrollbar -mx-3.5 px-3.5 lg:mx-0 lg:px-0 pb-0.5">
+          <button type="button" data-dept="all" class="dept-tile shrink-0 w-[72px] lg:w-auto rounded-2xl bg-white dark:bg-[#151821] border-[1.5px] border-[#0071e3] shadow-2xs py-2 lg:py-3 px-1.5 lg:px-2 flex flex-col items-center justify-between gap-1.5 lg:gap-2 transition-all cursor-pointer">
+            <div class="w-11 h-9 lg:w-14 lg:h-11 rounded-xl bg-[#0071e3]/[0.08] flex items-center justify-center text-[#0071e3]">
+              <svg class="w-5 h-5 lg:w-6 lg:h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg>
             </div>
-            <span class="text-[11px] font-semibold text-[#0071e3] dark:text-sky-400 leading-none">全部</span>
+            <span class="text-[11px] lg:text-xs font-semibold text-[#0071e3] dark:text-sky-400 leading-none">全部商品</span>
           </button>
 
-          <!-- Cloud Productivity (Multi-brand square icon pair, never single-vendor) -->
-          <button type="button" data-dept="cloud" class="dept-tile shrink-0 w-[76px] rounded-2xl bg-white dark:bg-[#151821] border border-black/[0.06] dark:border-white/[0.08] shadow-2xs py-2 px-1.5 flex flex-col items-center justify-between gap-1.5 transition-all">
-            <div class="w-12 h-9 rounded-xl studio-well flex items-center justify-center -space-x-1.5">
-              <span class="w-6 h-6 rounded-lg bg-white shadow-xs border border-black/[0.05] flex items-center justify-center p-1 z-10">
+          <button type="button" data-dept="cloud" class="dept-tile shrink-0 w-[76px] lg:w-auto rounded-2xl bg-white dark:bg-[#151821] border border-black/[0.06] dark:border-white/[0.08] hover:border-black/15 shadow-2xs py-2 lg:py-3 px-1.5 lg:px-2 flex flex-col items-center justify-between gap-1.5 lg:gap-2 transition-all cursor-pointer">
+            <div class="w-12 h-9 lg:w-16 lg:h-11 rounded-xl studio-well flex items-center justify-center -space-x-1.5">
+              <span class="w-6 h-6 lg:w-7 lg:h-7 rounded-lg bg-white shadow-xs border border-black/[0.05] flex items-center justify-center p-1 z-10">
                 <svg class="w-full h-full" viewBox="0 0 24 24" aria-hidden="true"><rect width="11.2" height="11.2" fill="#F25022"/><rect x="12.8" width="11.2" height="11.2" fill="#7FBA00"/><rect y="12.8" width="11.2" height="11.2" fill="#00A4EF"/><rect x="12.8" y="12.8" width="11.2" height="11.2" fill="#FFB900"/></svg>
               </span>
-              <span class="w-6 h-6 rounded-lg bg-white shadow-xs border border-black/[0.05] flex items-center justify-center p-1"><img src="./assets/logos/google.svg" alt="" class="w-full h-full object-contain"/></span>
+              <span class="w-6 h-6 lg:w-7 lg:h-7 rounded-lg bg-white shadow-xs border border-black/[0.05] flex items-center justify-center p-1"><img src="./assets/logos/google.svg" alt="" class="w-full h-full object-contain"/></span>
             </div>
-            <span class="text-[11px] font-medium text-[#1d1d1f] dark:text-slate-200 leading-none">办公云</span>
+            <span class="text-[11px] lg:text-xs font-medium text-[#1d1d1f] dark:text-slate-200 leading-none">办公云</span>
           </button>
 
-          <!-- Workstations & Laptops (Real OEM Studio Miniature) -->
-          <button type="button" data-dept="laptop" class="dept-tile shrink-0 w-[76px] rounded-2xl bg-white dark:bg-[#151821] border border-black/[0.06] dark:border-white/[0.08] shadow-2xs py-2 px-1.5 flex flex-col items-center justify-between gap-1.5 transition-all">
-            <div class="w-12 h-9 rounded-xl studio-well flex items-center justify-center overflow-hidden">
+          <button type="button" data-dept="laptop" class="dept-tile shrink-0 w-[76px] lg:w-auto rounded-2xl bg-white dark:bg-[#151821] border border-black/[0.06] dark:border-white/[0.08] hover:border-black/15 shadow-2xs py-2 lg:py-3 px-1.5 lg:px-2 flex flex-col items-center justify-between gap-1.5 lg:gap-2 transition-all cursor-pointer">
+            <div class="w-12 h-9 lg:w-16 lg:h-11 rounded-xl studio-well flex items-center justify-center overflow-hidden">
               <img src="./assets/oem/macbook-1-hero.webp" alt="" class="w-full h-full object-cover scale-125" />
             </div>
-            <span class="text-[11px] font-medium text-[#1d1d1f] dark:text-slate-200 leading-none">商用电脑</span>
+            <span class="text-[11px] lg:text-xs font-medium text-[#1d1d1f] dark:text-slate-200 leading-none">商用电脑</span>
           </button>
 
-          <!-- Servers & Storage -->
-          <button type="button" data-dept="server" class="dept-tile shrink-0 w-[76px] rounded-2xl bg-white dark:bg-[#151821] border border-black/[0.06] dark:border-white/[0.08] shadow-2xs py-2 px-1.5 flex flex-col items-center justify-between gap-1.5 transition-all">
-            <div class="w-12 h-9 rounded-xl studio-well flex items-center justify-center overflow-hidden">
+          <button type="button" data-dept="server" class="dept-tile shrink-0 w-[76px] lg:w-auto rounded-2xl bg-white dark:bg-[#151821] border border-black/[0.06] dark:border-white/[0.08] hover:border-black/15 shadow-2xs py-2 lg:py-3 px-1.5 lg:px-2 flex flex-col items-center justify-between gap-1.5 lg:gap-2 transition-all cursor-pointer">
+            <div class="w-12 h-9 lg:w-16 lg:h-11 rounded-xl studio-well flex items-center justify-center overflow-hidden">
               <img src="./assets/oem/poweredge-1-hero.webp" alt="" class="w-full h-full object-cover scale-125" />
             </div>
-            <span class="text-[11px] font-medium text-[#1d1d1f] dark:text-slate-200 leading-none">服务器存储</span>
+            <span class="text-[11px] lg:text-xs font-medium text-[#1d1d1f] dark:text-slate-200 leading-none">服务器存储</span>
           </button>
 
-          <!-- Network & Firewall -->
-          <button type="button" data-dept="network" class="dept-tile shrink-0 w-[76px] rounded-2xl bg-white dark:bg-[#151821] border border-black/[0.06] dark:border-white/[0.08] shadow-2xs py-2 px-1.5 flex flex-col items-center justify-between gap-1.5 transition-all">
-            <div class="w-12 h-9 rounded-xl studio-well flex items-center justify-center overflow-hidden">
+          <button type="button" data-dept="network" class="dept-tile shrink-0 w-[76px] lg:w-auto rounded-2xl bg-white dark:bg-[#151821] border border-black/[0.06] dark:border-white/[0.08] hover:border-black/15 shadow-2xs py-2 lg:py-3 px-1.5 lg:px-2 flex flex-col items-center justify-between gap-1.5 lg:gap-2 transition-all cursor-pointer">
+            <div class="w-12 h-9 lg:w-16 lg:h-11 rounded-xl studio-well flex items-center justify-center overflow-hidden">
               <img src="./assets/oem/fortigate-1-hero.webp" alt="" class="w-full h-full object-cover scale-125" />
             </div>
-            <span class="text-[11px] font-medium text-[#1d1d1f] dark:text-slate-200 leading-none">网络防火墙</span>
+            <span class="text-[11px] lg:text-xs font-medium text-[#1d1d1f] dark:text-slate-200 leading-none">网络防火墙</span>
           </button>
 
-          <!-- Endpoint Security (Multi-brand icon pair) -->
-          <button type="button" data-dept="security" class="dept-tile shrink-0 w-[76px] rounded-2xl bg-white dark:bg-[#151821] border border-black/[0.06] dark:border-white/[0.08] shadow-2xs py-2 px-1.5 flex flex-col items-center justify-between gap-1.5 transition-all">
-            <div class="w-12 h-9 rounded-xl studio-well flex items-center justify-center -space-x-1.5">
-              <span class="w-6 h-6 rounded-lg bg-white shadow-xs border border-black/[0.05] flex items-center justify-center p-1 z-10"><img src="./assets/logos/bitdefender-mark.svg" alt="" class="w-full h-full object-contain"/></span>
-              <span class="w-6 h-6 rounded-lg bg-white shadow-xs border border-black/[0.05] flex items-center justify-center p-1"><img src="./assets/logos/crowdstrike.svg" alt="" class="w-full h-full object-contain"/></span>
+          <button type="button" data-dept="security" class="dept-tile shrink-0 w-[76px] lg:w-auto rounded-2xl bg-white dark:bg-[#151821] border border-black/[0.06] dark:border-white/[0.08] hover:border-black/15 shadow-2xs py-2 lg:py-3 px-1.5 lg:px-2 flex flex-col items-center justify-between gap-1.5 lg:gap-2 transition-all cursor-pointer">
+            <div class="w-12 h-9 lg:w-16 lg:h-11 rounded-xl studio-well flex items-center justify-center -space-x-1.5">
+              <span class="w-6 h-6 lg:w-7 lg:h-7 rounded-lg bg-white shadow-xs border border-black/[0.05] flex items-center justify-center p-1 z-10"><img src="./assets/logos/bitdefender-mark.svg" alt="" class="w-full h-full object-contain"/></span>
+              <span class="w-6 h-6 lg:w-7 lg:h-7 rounded-lg bg-white shadow-xs border border-black/[0.05] flex items-center justify-center p-1"><img src="./assets/logos/crowdstrike.svg" alt="" class="w-full h-full object-contain"/></span>
             </div>
-            <span class="text-[11px] font-medium text-[#1d1d1f] dark:text-slate-200 leading-none">终端安全</span>
+            <span class="text-[11px] lg:text-xs font-medium text-[#1d1d1f] dark:text-slate-200 leading-none">终端安全</span>
           </button>
 
-          <!-- Identity & Backup (Multi-brand square icon pair) -->
-          <button type="button" data-dept="backup" class="dept-tile shrink-0 w-[76px] rounded-2xl bg-white dark:bg-[#151821] border border-black/[0.06] dark:border-white/[0.08] shadow-2xs py-2 px-1.5 flex flex-col items-center justify-between gap-1.5 transition-all">
-            <div class="w-12 h-9 rounded-xl studio-well flex items-center justify-center -space-x-1.5">
-              <span class="w-6 h-6 rounded-lg bg-white shadow-xs border border-black/[0.05] flex items-center justify-center p-1 z-10"><img src="./assets/logos/1password.svg" alt="" class="w-full h-full object-contain"/></span>
-              <span class="w-6 h-6 rounded-lg bg-white shadow-xs border border-black/[0.05] flex items-center justify-center p-1"><img src="./assets/logos/dropbox.svg" alt="" class="w-full h-full object-contain"/></span>
+          <button type="button" data-dept="backup" class="dept-tile shrink-0 w-[76px] lg:w-auto rounded-2xl bg-white dark:bg-[#151821] border border-black/[0.06] dark:border-white/[0.08] hover:border-black/15 shadow-2xs py-2 lg:py-3 px-1.5 lg:px-2 flex flex-col items-center justify-between gap-1.5 lg:gap-2 transition-all cursor-pointer">
+            <div class="w-12 h-9 lg:w-16 lg:h-11 rounded-xl studio-well flex items-center justify-center -space-x-1.5">
+              <span class="w-6 h-6 lg:w-7 lg:h-7 rounded-lg bg-white shadow-xs border border-black/[0.05] flex items-center justify-center p-1 z-10"><img src="./assets/logos/1password.svg" alt="" class="w-full h-full object-contain"/></span>
+              <span class="w-6 h-6 lg:w-7 lg:h-7 rounded-lg bg-white shadow-xs border border-black/[0.05] flex items-center justify-center p-1"><img src="./assets/logos/dropbox.svg" alt="" class="w-full h-full object-contain"/></span>
             </div>
-            <span class="text-[11px] font-medium text-[#1d1d1f] dark:text-slate-200 leading-none">灾备与身份</span>
+            <span class="text-[11px] lg:text-xs font-medium text-[#1d1d1f] dark:text-slate-200 leading-none">灾备与身份</span>
           </button>
 
-          <!-- Managed IT & Dispatch SLA (Tactile Titanium Pass) -->
-          <button type="button" data-dept="service" class="dept-tile shrink-0 w-[76px] rounded-2xl bg-white dark:bg-[#151821] border border-black/[0.06] dark:border-white/[0.08] shadow-2xs py-2 px-1.5 flex flex-col items-center justify-between gap-1.5 transition-all">
-            <div class="w-11 h-8 rounded-lg bg-[#0f172a] text-white flex items-center justify-center gap-1 shadow-xs">
-              <span class="font-extrabold text-[10px]">B</span>
-              <span class="font-mono text-[8.5px] text-sky-300">SLA</span>
+          <button type="button" data-dept="service" class="dept-tile shrink-0 w-[76px] lg:w-auto rounded-2xl bg-white dark:bg-[#151821] border border-black/[0.06] dark:border-white/[0.08] hover:border-black/15 shadow-2xs py-2 lg:py-3 px-1.5 lg:px-2 flex flex-col items-center justify-between gap-1.5 lg:gap-2 transition-all cursor-pointer">
+            <div class="w-11 h-8 lg:w-14 lg:h-10 rounded-lg bg-[#0f172a] text-white flex items-center justify-center gap-1 shadow-xs">
+              <span class="font-extrabold text-[10px] lg:text-xs">B</span>
+              <span class="font-mono text-[8.5px] lg:text-[10px] text-sky-300">SLA</span>
             </div>
-            <span class="text-[11px] font-medium text-[#1d1d1f] dark:text-slate-200 leading-none">托管与工时</span>
+            <span class="text-[11px] lg:text-xs font-medium text-[#1d1d1f] dark:text-slate-200 leading-none">托管与工时</span>
           </button>
         </div>
       </section>
 
-      <!-- 4. Museum-Grade Unified 2-Column Product Grid (Starts at y ≈ 278px — 4 Products Visible Above the Fold!) -->
-      <section aria-label="在售商品" class="space-y-2.5">
-        <div id="product-grid" class="grid grid-cols-2 gap-3">
-          <!-- 1. Microsoft 365 Business Premium -->
-          <article data-dept="cloud" data-search="microsoft 365 微软 商业高级版 csp intune" class="store-card overflow-hidden flex flex-col justify-between">
-            <div>
-              <div class="relative aspect-[4/3] studio-well flex items-center justify-center overflow-hidden">
-                <span class="absolute top-2.5 left-3 text-[10px] font-semibold tracking-tight text-[#6e6e73]">Microsoft</span>
-                <span class="absolute top-2.5 right-2.5 text-[9.5px] font-medium text-[#6e6e73] bg-white/90 px-1.5 py-0.5 rounded-md border border-black/[0.05]">CSP 直发</span>
-                <div class="app-jewel w-14 h-14 flex items-center justify-center p-3 mt-2">
-                  <svg class="w-full h-full" viewBox="0 0 24 24" role="img" aria-label="Microsoft 365"><rect width="11.2" height="11.2" fill="#F25022"/><rect x="12.8" width="11.2" height="11.2" fill="#7FBA00"/><rect y="12.8" width="11.2" height="11.2" fill="#00A4EF"/><rect x="12.8" y="12.8" width="11.2" height="11.2" fill="#FFB900"/></svg>
-                </div>
-              </div>
-              <div class="px-3 pt-2.5">
-                <p class="text-[10.5px] text-[#6e6e73] dark:text-slate-400 truncate">国际版 · 含 Intune 与安全</p>
-                <h2 class="mt-0.5 text-[13px] font-semibold tracking-[-0.01em] text-[#1d1d1f] dark:text-white leading-[1.34] line-clamp-2 min-h-[35px]">Microsoft 365 商业高级版</h2>
-              </div>
-            </div>
-            <div class="px-3 pb-3 pt-2 mt-1.5 flex items-end justify-between gap-1.5">
-              <div class="min-w-0">
-                <div class="text-[15.5px] font-bold tabular-nums tracking-[-0.02em] text-[#1d1d1f] dark:text-white leading-none" data-usd="21.5">HK$168</div>
-                <div class="mt-1 text-[10px] text-[#86868b] truncate">/ 席/月 · 未税</div>
-              </div>
-              <button type="button" data-title="M365 商业高级版" aria-label="加入采购清单" class="add-btn shrink-0 w-9 h-9 rounded-full bg-[#0071e3]/10 dark:bg-[#0071e3]/20 text-[#0071e3] dark:text-sky-400 hover:bg-[#0071e3] hover:text-white inline-flex items-center justify-center transition-all">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- 2. Fortinet FortiGate 60F (Real OEM Studio Render, 0% seam) -->
-          <article data-dept="network" data-search="fortinet fortigate 60f 飞塔 防火墙 utp" class="store-card overflow-hidden flex flex-col justify-between">
-            <div>
-              <div class="relative aspect-[4/3] studio-well overflow-hidden">
-                <img src="./assets/logos/fortinet.svg" alt="Fortinet" class="absolute top-3 left-3 h-2.5 w-auto object-contain opacity-80 z-10" />
-                <img src="./assets/oem/fortigate-1-hero.webp" alt="FortiGate 60F" class="w-full h-full object-cover" />
-              </div>
-              <div class="px-3 pt-2.5">
-                <p class="text-[10.5px] text-[#6e6e73] dark:text-slate-400 truncate">含 1 年 UTP 威胁防护订阅</p>
-                <h2 class="mt-0.5 text-[13px] font-semibold tracking-[-0.01em] text-[#1d1d1f] dark:text-white leading-[1.34] line-clamp-2 min-h-[35px]">FortiGate 60F 下一代防火墙</h2>
-              </div>
-            </div>
-            <div class="px-3 pb-3 pt-2 mt-1.5 flex items-end justify-between gap-1.5">
-              <div class="min-w-0">
-                <div class="text-[15.5px] font-bold tabular-nums tracking-[-0.02em] text-[#1d1d1f] dark:text-white leading-none" data-usd="895">HK$6,981</div>
-                <div class="mt-1 text-[10px] text-[#86868b] truncate">/ 台 · 未税</div>
-              </div>
-              <button type="button" data-title="FortiGate 60F" aria-label="加入采购清单" class="add-btn shrink-0 w-9 h-9 rounded-full bg-[#0071e3]/10 dark:bg-[#0071e3]/20 text-[#0071e3] dark:text-sky-400 hover:bg-[#0071e3] hover:text-white inline-flex items-center justify-center transition-all">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- 3. Dell PowerEdge R660xs 1U Server (Real OEM Studio Render, 0% seam) -->
-          <article data-dept="server" data-search="dell poweredge r660xs 戴尔 机架 服务器" class="store-card overflow-hidden flex flex-col justify-between">
-            <div>
-              <div class="relative aspect-[4/3] studio-well overflow-hidden">
-                <img src="./assets/logos/dell.svg" alt="Dell" class="absolute top-2.5 left-3 h-3.5 w-auto object-contain opacity-85 z-10" />
-                <img src="./assets/oem/poweredge-1-hero.webp" alt="Dell PowerEdge R660xs" class="w-full h-full object-cover" />
-              </div>
-              <div class="px-3 pt-2.5">
-                <p class="text-[10.5px] text-[#6e6e73] dark:text-slate-400 truncate">双路至强 · 3 年 ProSupport</p>
-                <h2 class="mt-0.5 text-[13px] font-semibold tracking-[-0.01em] text-[#1d1d1f] dark:text-white leading-[1.34] line-clamp-2 min-h-[35px]">Dell PowerEdge R660xs 1U 服务器</h2>
-              </div>
-            </div>
-            <div class="px-3 pb-3 pt-2 mt-1.5 flex items-end justify-between gap-1.5">
-              <div class="min-w-0">
-                <div class="text-[15.5px] font-bold tabular-nums tracking-[-0.02em] text-[#1d1d1f] dark:text-white leading-none" data-usd="3480">HK$27,144</div>
-                <div class="mt-1 text-[10px] text-[#86868b] truncate">/ 台 · 未税</div>
-              </div>
-              <button type="button" data-title="Dell PowerEdge R660xs" aria-label="加入采购清单" class="add-btn shrink-0 w-9 h-9 rounded-full bg-[#0071e3]/10 dark:bg-[#0071e3]/20 text-[#0071e3] dark:text-sky-400 hover:bg-[#0071e3] hover:text-white inline-flex items-center justify-center transition-all">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- 4. Brocent Managed IT Standard Plan (Tactile Titanium SLA Entitlement Card on Studio Stage) -->
-          <article data-dept="service" data-search="博迅 brocent it托管 包月 运维 sla" class="store-card overflow-hidden flex flex-col justify-between">
-            <div>
-              <div class="relative aspect-[4/3] studio-well flex items-center justify-center p-3.5">
-                <div class="sla-pass w-[124px] h-[76px] p-2.5 flex flex-col justify-between text-white">
-                  <div class="flex items-center justify-between">
-                    <span class="inline-flex items-center gap-1 font-mono text-[9px] font-bold tracking-wider">
-                      <span class="w-3.5 h-3.5 rounded-xs bg-white text-[#0f172a] inline-flex items-center justify-center font-black text-[9px]">B</span>
-                      <span>CARE</span>
-                    </span>
-                    <span class="font-mono text-[8px] text-sky-300 bg-sky-400/15 px-1.5 py-0.5 rounded">15m P1</span>
-                  </div>
-                  <div>
-                    <div class="text-[10.5px] font-semibold tracking-tight leading-tight">Managed IT SLA</div>
-                    <div class="font-mono text-[8px] text-slate-400 mt-0.5">142 COUNTRIES · L1-L3</div>
-                  </div>
-                </div>
-              </div>
-              <div class="px-3 pt-2.5">
-                <p class="text-[10.5px] text-[#6e6e73] dark:text-slate-400 truncate">15 分钟 P1 响应 · 多语服务台</p>
-                <h2 class="mt-0.5 text-[13px] font-semibold tracking-[-0.01em] text-[#1d1d1f] dark:text-white leading-[1.34] line-clamp-2 min-h-[35px]">企业 IT 包月托管 · 标准版</h2>
-              </div>
-            </div>
-            <div class="px-3 pb-3 pt-2 mt-1.5 flex items-end justify-between gap-1.5">
-              <div class="min-w-0">
-                <div class="text-[15.5px] font-bold tabular-nums tracking-[-0.02em] text-[#1d1d1f] dark:text-white leading-none" data-usd="25">HK$195</div>
-                <div class="mt-1 text-[10px] text-[#86868b] truncate">/ 席/月 · 未税</div>
-              </div>
-              <button type="button" data-title="企业 IT 包月标准版" aria-label="加入采购清单" class="add-btn shrink-0 w-9 h-9 rounded-full bg-[#0071e3]/10 dark:bg-[#0071e3]/20 text-[#0071e3] dark:text-sky-400 hover:bg-[#0071e3] hover:text-white inline-flex items-center justify-center transition-all">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- 5. Lenovo ThinkPad X1 Carbon Gen 12 (Real OEM Studio Render, 0% seam) -->
-          <article data-dept="laptop" data-search="lenovo thinkpad x1 carbon 联想 商用 笔记本" class="store-card overflow-hidden flex flex-col justify-between">
-            <div>
-              <div class="relative aspect-[4/3] studio-well overflow-hidden">
-                <img src="./assets/logos/lenovo.svg" alt="Lenovo" class="absolute top-1 left-3 w-7 h-7 object-contain opacity-90 z-10" />
-                <img src="./assets/oem/thinkpad-1-hero.webp" alt="ThinkPad X1 Carbon" class="w-full h-full object-cover" />
-              </div>
-              <div class="px-3 pt-2.5">
-                <p class="text-[10.5px] text-[#6e6e73] dark:text-slate-400 truncate">Ultra 7 · 32GB · 3 年全球上门</p>
-                <h2 class="mt-0.5 text-[13px] font-semibold tracking-[-0.01em] text-[#1d1d1f] dark:text-white leading-[1.34] line-clamp-2 min-h-[35px]">ThinkPad X1 Carbon 企业旗舰本</h2>
-              </div>
-            </div>
-            <div class="px-3 pb-3 pt-2 mt-1.5 flex items-end justify-between gap-1.5">
-              <div class="min-w-0">
-                <div class="text-[15.5px] font-bold tabular-nums tracking-[-0.02em] text-[#1d1d1f] dark:text-white leading-none" data-usd="1790">HK$13,962</div>
-                <div class="mt-1 text-[10px] text-[#86868b] truncate">/ 台 · 未税</div>
-              </div>
-              <button type="button" data-title="ThinkPad X1 Carbon" aria-label="加入采购清单" class="add-btn shrink-0 w-9 h-9 rounded-full bg-[#0071e3]/10 dark:bg-[#0071e3]/20 text-[#0071e3] dark:text-sky-400 hover:bg-[#0071e3] hover:text-white inline-flex items-center justify-center transition-all">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- 6. Apple MacBook Pro 14" M4 Pro (Real OEM Studio Render, 0% seam) -->
-          <article data-dept="laptop" data-search="apple macbook pro m4 苹果 笔记本 abm" class="store-card overflow-hidden flex flex-col justify-between">
-            <div>
-              <div class="relative aspect-[4/3] studio-well overflow-hidden">
-                <img src="./assets/logos/apple.svg" alt="Apple" class="absolute top-2.5 left-3 h-3.5 w-auto object-contain opacity-80 z-10" />
-                <img src="./assets/oem/macbook-1-hero.webp" alt="MacBook Pro 14" class="w-full h-full object-cover" />
-              </div>
-              <div class="px-3 pt-2.5">
-                <p class="text-[10.5px] text-[#6e6e73] dark:text-slate-400 truncate">预注册 ABM · 多国键盘可选</p>
-                <h2 class="mt-0.5 text-[13px] font-semibold tracking-[-0.01em] text-[#1d1d1f] dark:text-white leading-[1.34] line-clamp-2 min-h-[35px]">MacBook Pro 14" 企业定制版</h2>
-              </div>
-            </div>
-            <div class="px-3 pb-3 pt-2 mt-1.5 flex items-end justify-between gap-1.5">
-              <div class="min-w-0">
-                <div class="text-[15.5px] font-bold tabular-nums tracking-[-0.02em] text-[#1d1d1f] dark:text-white leading-none" data-usd="1999">HK$15,592</div>
-                <div class="mt-1 text-[10px] text-[#86868b] truncate">/ 台 · 未税</div>
-              </div>
-              <button type="button" data-title="MacBook Pro 14" aria-label="加入采购清单" class="add-btn shrink-0 w-9 h-9 rounded-full bg-[#0071e3]/10 dark:bg-[#0071e3]/20 text-[#0071e3] dark:text-sky-400 hover:bg-[#0071e3] hover:text-white inline-flex items-center justify-center transition-all">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- 7. Ubiquiti UniFi UDM Pro Max (Real OEM Studio Render, 0% seam) -->
-          <article data-dept="network" data-search="ubiquiti unifi udm pro max 网关 路由" class="store-card overflow-hidden flex flex-col justify-between">
-            <div>
-              <div class="relative aspect-[4/3] studio-well overflow-hidden">
-                <img src="./assets/logos/ubiquiti.svg" alt="Ubiquiti" class="absolute top-3 left-3 h-2.5 w-auto object-contain opacity-75 z-10" />
-                <img src="./assets/oem/unifi-1-hero.webp" alt="UniFi Dream Machine Pro Max" class="w-full h-full object-cover" />
-              </div>
-              <div class="px-3 pt-2.5">
-                <p class="text-[10.5px] text-[#6e6e73] dark:text-slate-400 truncate">双万兆 SFP+ · 5G 威胁防护</p>
-                <h2 class="mt-0.5 text-[13px] font-semibold tracking-[-0.01em] text-[#1d1d1f] dark:text-white leading-[1.34] line-clamp-2 min-h-[35px]">UniFi UDM Pro Max 核心网关</h2>
-              </div>
-            </div>
-            <div class="px-3 pb-3 pt-2 mt-1.5 flex items-end justify-between gap-1.5">
-              <div class="min-w-0">
-                <div class="text-[15.5px] font-bold tabular-nums tracking-[-0.02em] text-[#1d1d1f] dark:text-white leading-none" data-usd="599">HK$4,672</div>
-                <div class="mt-1 text-[10px] text-[#86868b] truncate">/ 台 · 未税</div>
-              </div>
-              <button type="button" data-title="UniFi UDM Pro Max" aria-label="加入采购清单" class="add-btn shrink-0 w-9 h-9 rounded-full bg-[#0071e3]/10 dark:bg-[#0071e3]/20 text-[#0071e3] dark:text-sky-400 hover:bg-[#0071e3] hover:text-white inline-flex items-center justify-center transition-all">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- 8. Bitdefender GravityZone (Porcelain App Jewel, single crisp mark) -->
-          <article data-dept="security" data-search="bitdefender gravityzone 终端安全 防毒 edr" class="store-card overflow-hidden flex flex-col justify-between">
-            <div>
-              <div class="relative aspect-[4/3] studio-well flex items-center justify-center overflow-hidden">
-                <span class="absolute top-2.5 left-3 text-[10px] font-semibold tracking-tight text-[#6e6e73]">Bitdefender</span>
-                <span class="absolute top-2.5 right-2.5 text-[9.5px] font-medium text-[#6e6e73] bg-white/90 px-1.5 py-0.5 rounded-md border border-black/[0.05]">云控制台</span>
-                <div class="app-jewel w-14 h-14 flex items-center justify-center p-3 mt-2">
-                  <img src="./assets/logos/bitdefender-mark.svg" alt="Bitdefender GravityZone" class="w-full h-full object-contain" />
-                </div>
-              </div>
-              <div class="px-3 pt-2.5">
-                <p class="text-[10.5px] text-[#6e6e73] dark:text-slate-400 truncate">防勒索 + 漏洞风险评估</p>
-                <h2 class="mt-0.5 text-[13px] font-semibold tracking-[-0.01em] text-[#1d1d1f] dark:text-white leading-[1.34] line-clamp-2 min-h-[35px]">Bitdefender GravityZone 商业安全</h2>
-              </div>
-            </div>
-            <div class="px-3 pb-3 pt-2 mt-1.5 flex items-end justify-between gap-1.5">
-              <div class="min-w-0">
-                <div class="text-[15.5px] font-bold tabular-nums tracking-[-0.02em] text-[#1d1d1f] dark:text-white leading-none" data-usd="29.6">HK$231</div>
-                <div class="mt-1 text-[10px] text-[#86868b] truncate">/ 终端/年 · 未税</div>
-              </div>
-              <button type="button" data-title="Bitdefender GravityZone" aria-label="加入采购清单" class="add-btn shrink-0 w-9 h-9 rounded-full bg-[#0071e3]/10 dark:bg-[#0071e3]/20 text-[#0071e3] dark:text-sky-400 hover:bg-[#0071e3] hover:text-white inline-flex items-center justify-center transition-all">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- 9. Synology RackStation NAS (Real OEM Studio Render, 0% seam) -->
-          <article data-dept="server" data-search="synology 群晖 nas 机架 存储 备份" class="store-card overflow-hidden flex flex-col justify-between">
-            <div>
-              <div class="relative aspect-[4/3] studio-well overflow-hidden">
-                <img src="./assets/logos/synology.svg" alt="Synology" class="absolute top-3 left-3 h-2.5 w-auto object-contain opacity-80 z-10" />
-                <img src="./assets/oem/synology-1-hero.webp" alt="Synology RackStation" class="w-full h-full object-cover" />
-              </div>
-              <div class="px-3 pt-2.5">
-                <p class="text-[10.5px] text-[#6e6e73] dark:text-slate-400 truncate">8 盘位 2U · 免授权整机备份</p>
-                <h2 class="mt-0.5 text-[13px] font-semibold tracking-[-0.01em] text-[#1d1d1f] dark:text-white leading-[1.34] line-clamp-2 min-h-[35px]">Synology RackStation 企业存储</h2>
-              </div>
-            </div>
-            <div class="px-3 pb-3 pt-2 mt-1.5 flex items-end justify-between gap-1.5">
-              <div class="min-w-0">
-                <div class="text-[15.5px] font-bold tabular-nums tracking-[-0.02em] text-[#1d1d1f] dark:text-white leading-none" data-usd="1420">HK$11,076</div>
-                <div class="mt-1 text-[10px] text-[#86868b] truncate">/ 台 · 未税</div>
-              </div>
-              <button type="button" data-title="Synology RackStation" aria-label="加入采购清单" class="add-btn shrink-0 w-9 h-9 rounded-full bg-[#0071e3]/10 dark:bg-[#0071e3]/20 text-[#0071e3] dark:text-sky-400 hover:bg-[#0071e3] hover:text-white inline-flex items-center justify-center transition-all">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- 10. Cisco Catalyst Switch Stack — Exception Status Example ("按单核价" only shown on RFQ exceptions!) -->
-          <article data-dept="network" data-search="cisco catalyst 思科 核心 交换机 poe" class="store-card overflow-hidden flex flex-col justify-between">
-            <div>
-              <div class="relative aspect-[4/3] studio-well overflow-hidden">
-                <img src="./assets/logos/cisco.svg" alt="Cisco" class="absolute top-2.5 left-3 h-3.5 w-auto object-contain opacity-85 z-10" />
-                <span class="absolute top-2.5 right-2.5 z-10 text-[9.5px] font-semibold text-amber-800 bg-amber-50/95 px-2 py-0.5 rounded-full border border-amber-200/80">按单核价</span>
-                <img src="./assets/oem/cisco-switch-1-hero.webp" alt="Cisco Catalyst" class="w-full h-full object-cover" />
-              </div>
-              <div class="px-3 pt-2.5">
-                <p class="text-[10.5px] text-[#6e6e73] dark:text-slate-400 truncate">24/48 口 PoE+ · 原厂维保</p>
-                <h2 class="mt-0.5 text-[13px] font-semibold tracking-[-0.01em] text-[#1d1d1f] dark:text-white leading-[1.34] line-clamp-2 min-h-[35px]">Cisco Catalyst 企业接入交换机</h2>
-              </div>
-            </div>
-            <div class="px-3 pb-3 pt-2 mt-1.5 flex items-end justify-between gap-1.5">
-              <div class="min-w-0">
-                <div class="text-[13px] font-semibold text-[#6e6e73] dark:text-slate-300 leading-none">项目配置锁价</div>
-                <div class="mt-1 text-[10px] text-[#86868b] truncate">7 天正式报价有效期</div>
-              </div>
-              <button type="button" data-title="Cisco Catalyst 询价" aria-label="加入询价清单" class="add-btn shrink-0 w-9 h-9 rounded-full bg-black/[0.05] dark:bg-white/[0.1] text-[#1d1d1f] dark:text-white hover:bg-[#0071e3] hover:text-white inline-flex items-center justify-center transition-all">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
-              </button>
-            </div>
-          </article>
+      <!-- Responsive Product Grid: 2 Cols on Mobile, 3 Cols on Tablet, 4 Cols on Widescreen Desktop -->
+      <section aria-label="在售商品" class="space-y-3">
+        <div id="product-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 lg:gap-5">
+          <!-- Rendered dynamically from PRODUCTS catalog so every card is clickable to its full PDP! -->
         </div>
       </section>
 
-      <!-- 5. Official Authorized Brand Strip (Moved below first screen of products, real SVG marks) -->
-      <section class="store-card p-3.5 space-y-2.5">
+      <!-- Official Authorized Brand Strip -->
+      <section class="store-card p-3.5 lg:p-5 space-y-2.5 lg:space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-xs font-semibold text-[#1d1d1f] dark:text-white">官方授权品牌馆</h2>
-          <button id="reset-brand" type="button" class="text-[11px] font-medium text-[#0071e3] dark:text-sky-400">查看全部</button>
+          <div class="flex items-center gap-2.5">
+            <h2 class="text-xs lg:text-sm font-semibold text-[#1d1d1f] dark:text-white">官方授权品牌馆</h2>
+            <span class="hidden sm:inline text-xs text-[#86868b]">点击品牌快速筛选在售硬件与软件订阅</span>
+          </div>
+          <button id="reset-brand" type="button" class="text-[11px] lg:text-xs font-medium text-[#0071e3] dark:text-sky-400 cursor-pointer">查看全部</button>
         </div>
-        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
-          <button type="button" data-brand="microsoft" class="brand-chip shrink-0 h-9 px-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] inline-flex items-center gap-2 text-xs font-medium text-[#1d1d1f] dark:text-slate-200"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><rect width="11.2" height="11.2" fill="#F25022"/><rect x="12.8" width="11.2" height="11.2" fill="#7FBA00"/><rect y="12.8" width="11.2" height="11.2" fill="#00A4EF"/><rect x="12.8" y="12.8" width="11.2" height="11.2" fill="#FFB900"/></svg><span>Microsoft</span></button>
-          <button type="button" data-brand="dell" class="brand-chip shrink-0 h-9 px-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] inline-flex items-center gap-2 text-xs font-medium text-[#1d1d1f] dark:text-slate-200"><img src="./assets/logos/dell.svg" alt="" class="h-3.5 w-auto"/><span>Dell</span></button>
-          <button type="button" data-brand="apple" class="brand-chip shrink-0 h-9 px-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] inline-flex items-center gap-2 text-xs font-medium text-[#1d1d1f] dark:text-slate-200"><img src="./assets/logos/apple.svg" alt="" class="h-3.5 w-auto dark:invert"/><span>Apple</span></button>
-          <button type="button" data-brand="lenovo" class="brand-chip shrink-0 h-9 px-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] inline-flex items-center gap-2 text-xs font-medium text-[#1d1d1f] dark:text-slate-200"><img src="./assets/logos/lenovo.svg" alt="" class="w-6 h-6 object-contain"/><span>Lenovo</span></button>
-          <button type="button" data-brand="fortinet" class="brand-chip shrink-0 h-9 px-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] inline-flex items-center gap-2 text-xs font-medium text-[#1d1d1f] dark:text-slate-200"><img src="./assets/logos/fortinet.svg" alt="" class="h-2.5 w-auto dark:invert"/><span>Fortinet</span></button>
-          <button type="button" data-brand="ubiquiti" class="brand-chip shrink-0 h-9 px-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] inline-flex items-center gap-2 text-xs font-medium text-[#1d1d1f] dark:text-slate-200"><img src="./assets/logos/ubiquiti.svg" alt="" class="h-3 w-auto dark:invert"/><span>UniFi</span></button>
-          <button type="button" data-brand="bitdefender" class="brand-chip shrink-0 h-9 px-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] inline-flex items-center gap-2 text-xs font-medium text-[#1d1d1f] dark:text-slate-200"><img src="./assets/logos/bitdefender-mark.svg" alt="" class="h-3.5 w-auto"/><span>Bitdefender</span></button>
-          <button type="button" data-brand="cisco" class="brand-chip shrink-0 h-9 px-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] inline-flex items-center gap-2 text-xs font-medium text-[#1d1d1f] dark:text-slate-200"><img src="./assets/logos/cisco.svg" alt="" class="h-3.5 w-auto dark:invert"/><span>Cisco</span></button>
-        </div>
-      </section>
-
-      <!-- 6. Approved Style 1 Contract Services & Global Rate Card (Integrated Seamlessly) -->
-      <section class="store-card p-4 space-y-3">
-        <div>
-          <p class="text-[11px] font-semibold text-[#0071e3] dark:text-sky-400">企业合同服务与全球费率表</p>
-          <h2 class="mt-0.5 text-[15px] font-bold tracking-tight text-[#1d1d1f] dark:text-white leading-snug">按人数签年度 IT 托管，或查询 142 国上门费率</h2>
-        </div>
-
-        <div class="divide-y divide-black/[0.06] dark:divide-white/[0.08] border-y border-black/[0.06] dark:border-white/[0.08]">
-          <a href="#top" class="py-3 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-[13px] font-semibold text-[#1d1d1f] dark:text-white">包月 IT 支持（三档 SLA）</div>
-              <div class="text-[11px] text-[#6e6e73] dark:text-slate-400">按人按月计价 · 不设最少人数</div>
-            </div>
-            <div class="text-right shrink-0">
-              <div class="text-[13.5px] font-bold tabular-nums text-[#1d1d1f] dark:text-white"><span data-usd="25">HK$195</span><span class="text-[10.5px] font-normal text-[#6e6e73]"> 起/人/月</span></div>
-              <div class="text-[11px] font-medium text-[#0071e3] dark:text-sky-400">查看方案 →</div>
-            </div>
-          </a>
-
-          <a href="#top" class="py-3 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-[13px] font-semibold text-[#1d1d1f] dark:text-white">预付工时令牌 &amp; 142 国上门费率</div>
-              <div class="text-[11px] text-[#6e6e73] dark:text-slate-400">远程与现场通用池，或月结后付</div>
-            </div>
-            <div class="text-right shrink-0">
-              <div class="text-[13.5px] font-bold tabular-nums text-[#1d1d1f] dark:text-white"><span data-usd="69.6">HK$543</span><span class="text-[10.5px] font-normal text-[#6e6e73]"> /小时起</span></div>
-              <div class="text-[11px] font-medium text-[#0071e3] dark:text-sky-400">各国费率表 →</div>
-            </div>
-          </a>
-
-          <a href="#top" class="py-3 flex items-center justify-between gap-3">
-            <div>
-              <div class="text-[13px] font-semibold text-[#1d1d1f] dark:text-white">亚太 IT 成本与响应时间测算器</div>
-              <div class="text-[11px] text-[#6e6e73] dark:text-slate-400">对比自建团队 vs 博迅托管总账</div>
-            </div>
-            <span class="text-[11px] font-medium text-[#0071e3] dark:text-sky-400 shrink-0">打开工具 →</span>
-          </a>
+        <div class="flex lg:grid lg:grid-cols-8 items-center gap-2 lg:gap-2.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-brand="microsoft" class="brand-chip shrink-0 h-9 lg:h-10 px-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] hover:bg-black/[0.06] inline-flex items-center justify-center gap-2 text-xs font-medium text-[#1d1d1f] dark:text-slate-200 transition cursor-pointer"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true"><rect width="11.2" height="11.2" fill="#F25022"/><rect x="12.8" width="11.2" height="11.2" fill="#7FBA00"/><rect y="12.8" width="11.2" height="11.2" fill="#00A4EF"/><rect x="12.8" y="12.8" width="11.2" height="11.2" fill="#FFB900"/></svg><span>Microsoft</span></button>
+          <button type="button" data-brand="dell" class="brand-chip shrink-0 h-9 lg:h-10 px-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] hover:bg-black/[0.06] inline-flex items-center justify-center gap-2 text-xs font-medium text-[#1d1d1f] dark:text-slate-200 transition cursor-pointer"><img src="./assets/logos/dell.svg" alt="" class="h-3.5 w-auto"/><span>Dell</span></button>
+          <button type="button" data-brand="apple" class="brand-chip shrink-0 h-9 lg:h-10 px-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] hover:bg-black/[0.06] inline-flex items-center justify-center gap-2 text-xs font-medium text-[#1d1d1f] dark:text-slate-200 transition cursor-pointer"><img src="./assets/logos/apple.svg" alt="" class="h-3.5 w-auto dark:invert"/><span>Apple</span></button>
+          <button type="button" data-brand="lenovo" aria-label="Lenovo" class="brand-chip shrink-0 h-9 lg:h-10 px-3.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] hover:bg-black/[0.06] inline-flex items-center justify-center transition cursor-pointer"><img src="./assets/logos/lenovo.svg" alt="Lenovo" class="w-11 h-7 object-contain"/></button>
+          <button type="button" data-brand="fortinet" class="brand-chip shrink-0 h-9 lg:h-10 px-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] hover:bg-black/[0.06] inline-flex items-center justify-center gap-2 text-xs font-medium text-[#1d1d1f] dark:text-slate-200 transition cursor-pointer"><img src="./assets/logos/fortinet.svg" alt="" class="h-2.5 w-auto dark:invert"/><span>Fortinet</span></button>
+          <button type="button" data-brand="ubiquiti" aria-label="UniFi" class="brand-chip shrink-0 h-9 lg:h-10 px-3.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] hover:bg-black/[0.06] inline-flex items-center justify-center transition cursor-pointer"><img src="./assets/logos/ubiquiti.svg" alt="UniFi" class="h-3.5 w-auto dark:invert"/></button>
+          <button type="button" data-brand="bitdefender" class="brand-chip shrink-0 h-9 lg:h-10 px-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] hover:bg-black/[0.06] inline-flex items-center justify-center gap-2 text-xs font-medium text-[#1d1d1f] dark:text-slate-200 transition cursor-pointer"><img src="./assets/logos/bitdefender-mark.svg" alt="" class="h-3.5 w-auto"/><span>Bitdefender</span></button>
+          <button type="button" data-brand="cisco" aria-label="Cisco" class="brand-chip shrink-0 h-9 lg:h-10 px-3.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] hover:bg-black/[0.06] inline-flex items-center justify-center transition cursor-pointer"><img src="./assets/logos/cisco.svg" alt="Cisco" class="h-4 w-auto dark:invert"/></button>
         </div>
       </section>
 
-      <!-- 7. Collapsible FAQ + Pricing Error Disclaimer -->
-      <section class="store-card px-4 py-3.5">
-        <h2 class="text-xs font-semibold text-[#6e6e73] dark:text-slate-400 pb-1">采购与计费常见问题</h2>
-        <details class="border-t border-black/[0.06] dark:border-white/[0.08] py-2.5 group">
-          <summary class="flex items-center justify-between text-[12.5px] font-semibold text-[#1d1d1f] dark:text-slate-100 cursor-pointer">
-            <span>是否支持本地含税专票与跨境 0% 税率签约？</span>
-            <span class="text-[#86868b] group-open:rotate-45 transition-transform text-base leading-none">+</span>
-          </summary>
-          <p class="pt-2 text-xs text-[#6e6e73] dark:text-slate-400 leading-relaxed">结算页将根据交付国家自动匹配博迅在当地或区域中心的直属主体；付款完成后可在线核对抬头自助申请法定电子税票。</p>
-        </details>
-        <details class="border-t border-black/[0.06] dark:border-white/[0.08] py-2.5 group">
-          <summary class="flex items-center justify-between text-[12.5px] font-semibold text-[#1d1d1f] dark:text-slate-100 cursor-pointer">
-            <span>生成正式报价单后价格锁定多久？</span>
-            <span class="text-[#86868b] group-open:rotate-45 transition-transform text-base leading-none">+</span>
-          </summary>
-          <p class="pt-2 text-xs text-[#6e6e73] dark:text-slate-400 leading-relaxed">结算页生成正式报价单并确认后，所选结算币种与汇率锁定 14 个自然日（定制核价硬件锁定 7 天）。</p>
-        </details>
+      <!-- Desktop 2-Column Bento Bottom Section (Stacked cleanly on Mobile, 7 + 5 Cols on Desktop lg:) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5 items-start">
+        <!-- Approved Style 1 Contract Services & Global Rate Entry Card -->
+        <section id="contract-card" class="lg:col-span-7 store-card p-4 lg:p-6 space-y-3">
+          <div>
+            <p class="text-[11px] lg:text-xs font-semibold text-[#0071e3] dark:text-sky-400">企业合同服务与全球费率表</p>
+            <h2 class="mt-0.5 text-[15px] lg:text-lg font-bold tracking-tight text-[#1d1d1f] dark:text-white leading-snug">按人数签年度 IT 托管，或查询 142 国上门费率</h2>
+          </div>
+
+          <div class="divide-y divide-black/[0.06] dark:divide-white/[0.08] border-y border-black/[0.06] dark:border-white/[0.08]">
+            <a href="#pdp" data-open-pdp="managed-it" class="py-3 lg:py-3.5 flex items-center justify-between gap-3 group">
+              <div>
+                <div class="text-[13px] lg:text-sm font-semibold text-[#1d1d1f] dark:text-white group-hover:text-[#0071e3] transition">包月 IT 支持（三档 SLA）</div>
+                <div class="text-[11px] lg:text-xs text-[#6e6e73] dark:text-slate-400">按人按月计价 · 不设最少人数 · 15 分钟 P1 响应</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-[13.5px] lg:text-[15px] font-bold tabular-nums text-[#1d1d1f] dark:text-white"><span data-usd="25">HK$195</span><span class="text-[10.5px] font-normal text-[#6e6e73]"> 起/人/月</span></div>
+                <div class="text-[11px] font-medium text-[#0071e3] dark:text-sky-400">查看详情 →</div>
+              </div>
+            </a>
+
+            <a href="#pdp" data-open-pdp="managed-it" class="py-3 lg:py-3.5 flex items-center justify-between gap-3 group">
+              <div>
+                <div class="text-[13px] lg:text-sm font-semibold text-[#1d1d1f] dark:text-white group-hover:text-[#0071e3] transition">预付工时令牌 &amp; 142 国上门费率</div>
+                <div class="text-[11px] lg:text-xs text-[#6e6e73] dark:text-slate-400">远程与现场通用池，支持各国本地币或跨境月结</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-[13.5px] lg:text-[15px] font-bold tabular-nums text-[#1d1d1f] dark:text-white"><span data-usd="69.6">HK$543</span><span class="text-[10.5px] font-normal text-[#6e6e73]"> /小时起</span></div>
+                <div class="text-[11px] font-medium text-[#0071e3] dark:text-sky-400">各国费率表 →</div>
+              </div>
+            </a>
+
+            <a href="#pdp" data-open-pdp="managed-it" class="py-3 lg:py-3.5 flex items-center justify-between gap-3 group">
+              <div>
+                <div class="text-[13px] lg:text-sm font-semibold text-[#1d1d1f] dark:text-white group-hover:text-[#0071e3] transition">亚太 IT 成本与响应时间测算器</div>
+                <div class="text-[11px] lg:text-xs text-[#6e6e73] dark:text-slate-400">对比自建专职 IT 团队 vs 博迅区域托管总拥有成本</div>
+              </div>
+              <span class="text-[11px] lg:text-xs font-medium text-[#0071e3] dark:text-sky-400 shrink-0">打开工具 →</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Collapsible FAQ + Pricing Error Disclaimer -->
+        <div id="faq-sec" class="lg:col-span-5 space-y-3">
+          <section class="store-card px-4 lg:px-5 py-3.5 lg:py-4">
+            <h2 class="text-xs lg:text-[13px] font-semibold text-[#6e6e73] dark:text-slate-400 pb-1.5">采购与计费常见问题</h2>
+            <details class="border-t border-black/[0.06] dark:border-white/[0.08] py-2.5 lg:py-3 group" open>
+              <summary class="flex items-center justify-between text-[12.5px] lg:text-[13px] font-semibold text-[#1d1d1f] dark:text-slate-100 cursor-pointer">
+                <span>是否支持本地含税专票与跨境 0% 税率签约？</span>
+                <span class="text-[#86868b] group-open:rotate-45 transition-transform text-base leading-none">+</span>
+              </summary>
+              <p class="pt-2 text-xs text-[#6e6e73] dark:text-slate-400 leading-relaxed">结算页将根据交付国家自动匹配博迅在当地或区域中心的直属主体；付款完成后可在线核对抬头自助申请法定电子税票。</p>
+            </details>
+            <details class="border-t border-black/[0.06] dark:border-white/[0.08] py-2.5 lg:py-3 group">
+              <summary class="flex items-center justify-between text-[12.5px] lg:text-[13px] font-semibold text-[#1d1d1f] dark:text-slate-100 cursor-pointer">
+                <span>生成正式报价单后价格锁定多久？</span>
+                <span class="text-[#86868b] group-open:rotate-45 transition-transform text-base leading-none">+</span>
+              </summary>
+              <p class="pt-2 text-xs text-[#6e6e73] dark:text-slate-400 leading-relaxed">结算页生成正式报价单并确认后，所选结算币种与汇率锁定 14 个自然日（定制核价硬件锁定 7 天）。</p>
+            </details>
+          </section>
+
+          <p class="px-1 text-[10.5px] lg:text-[11px] leading-relaxed text-[#86868b]">
+            价格免责声明：网页展示价格可能因原厂调价尚未同步或系统明显标价错误而存在偏差；在博迅正式确认订单生效前，如遇价格未及时更新或明显异常标价，博迅保留拒绝或取消订单并全额退款（或重新出具正式报价）的权利。
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- VIEW B: PRODUCT DETAIL PAGE (PDP — Mobile Native ↔ Desktop 12-Col)  -->
+    <!-- =================================================================== -->
+    <main id="view-pdp" hidden class="flex-1 max-w-[1280px] w-full mx-auto px-3.5 sm:px-6 lg:px-8 pt-3 lg:pt-7 pb-28 lg:pb-20 space-y-4 lg:space-y-10">
+      <!-- Compact Breadcrumb & Back Bar (Zero 300px marketing bloat above gallery!) -->
+      <nav aria-label="Breadcrumb" class="flex items-center justify-between gap-2 text-xs text-[#6e6e73] dark:text-slate-400">
+        <div class="flex items-center gap-1.5 min-w-0 truncate">
+          <button type="button" data-go-home class="inline-flex items-center gap-1 font-semibold text-[#0071e3] dark:text-sky-400 hover:underline shrink-0 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            <span>企业商城</span>
+          </button>
+          <span class="text-slate-300 dark:text-slate-700">/</span>
+          <span id="pdp-crumb-dept" class="shrink-0">服务器存储</span>
+          <span class="text-slate-300 dark:text-slate-700">/</span>
+          <span id="pdp-crumb-title" class="text-[#1d1d1f] dark:text-slate-200 font-medium truncate">Dell PowerEdge R660xs</span>
+        </div>
+        <span id="pdp-sku-pill" class="hidden sm:inline-flex shrink-0 font-mono text-[11px] px-2.5 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.07] text-[#6e6e73] dark:text-slate-300">SKU: DELL-R660XS-STD</span>
+      </nav>
+
+      <!-- Above-the-Fold 2-Column Flagship Stage: Left 7 Cols Sticky Gallery + Right 5 Cols Integrated Title & Buy Box -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 lg:gap-9 items-start">
+        <!-- LEFT 7 COLS: 4:3 Seamless #F6F5F8 Multi-Angle Studio Stage -->
+        <div class="lg:col-span-7 lg:sticky lg:top-20 space-y-3">
+          <div class="store-card p-3 sm:p-4 lg:p-6 space-y-2.5 lg:space-y-3">
+            <div id="pdp-stage" class="relative aspect-[4/3] w-full rounded-[16px] lg:rounded-[22px] studio-well overflow-hidden flex items-center justify-center transition-colors">
+              <!-- Populated dynamically with either seamless OEM render, SaaS interactive slide, or Titanium SLA card slide -->
+            </div>
+
+            <!-- Caption + Zoom Bar -->
+            <div class="flex items-center justify-between gap-2 px-0.5 text-[11px] lg:text-xs text-[#6e6e73] dark:text-slate-400">
+              <span id="pdp-slide-caption" class="truncate">原厂摄影棚实拍视角 · 1U 双路机架式服务器</span>
+              <button id="pdp-zoom-btn" type="button" class="shrink-0 inline-flex items-center gap-1 font-medium text-[#0071e3] dark:text-sky-400 hover:underline cursor-pointer">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5M11 8v6M8 11h6"/></svg>
+                <span>放大查看</span>
+              </button>
+            </div>
+
+            <!-- 4 Multi-Angle Thumbnails -->
+            <div id="pdp-thumbs" class="grid grid-cols-4 gap-2 lg:gap-3">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- 3-Column Quiet Enterprise Assurance Strip (Shown under sticky gallery on Desktop lg:, moved below Buy Box on Mobile so Title+Price appear on Screen 1!) -->
+          <div class="hidden lg:grid grid-cols-3 gap-3">
+            <div class="store-card p-3.5 text-center space-y-0.5">
+              <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white pdp-trust-1-t">原厂直发联保</div>
+              <div class="text-[11px] text-[#86868b] pdp-trust-1-s">序列号官网可查</div>
+            </div>
+            <div class="store-card p-3.5 text-center space-y-0.5">
+              <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">11 国直属签约</div>
+              <div class="text-[11px] text-[#86868b]">本地含税或跨境0%</div>
+            </div>
+            <div class="store-card p-3.5 text-center space-y-0.5">
+              <div class="text-xs font-semibold text-[#1d1d1f] dark:text-white">14 天正式锁价</div>
+              <div class="text-[11px] text-[#86868b]">支持公对公与在线付</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT 5 COLS: Apple-Store Integrated Title, Live Price & 3-Step Configurator -->
+        <div class="lg:col-span-5 space-y-3.5">
+          <div class="store-card p-4 sm:p-5 lg:p-6 space-y-4 lg:space-y-5">
+            <!-- Brand + Title + Live Price Header -->
+            <div class="space-y-1.5 lg:space-y-2 border-b border-black/[0.06] dark:border-white/[0.08] pb-3.5 lg:pb-4">
+              <div class="flex items-center justify-between gap-2">
+                <div id="pdp-brand-badge" class="inline-flex items-center gap-2 text-xs font-semibold text-[#6e6e73] dark:text-slate-300"></div>
+                <span id="pdp-badge-pill" class="text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-[#0071e3]/10 text-[#0071e3] dark:bg-sky-400/15 dark:text-sky-300 shrink-0">现货直发</span>
+              </div>
+              <h1 id="pdp-title" class="text-[19px] sm:text-2xl lg:text-[26px] font-bold tracking-[-0.022em] text-[#1d1d1f] dark:text-white leading-[1.22]">
+                Dell PowerEdge R660xs 1U 服务器
+              </h1>
+              <p id="pdp-lead" class="text-xs lg:text-[13px] text-[#6e6e73] dark:text-slate-400 leading-relaxed line-clamp-2 lg:line-clamp-none">
+                高密度双路第五代至强 1U 机架服务器，含 3 年 Dell ProSupport 下一工作日原厂上门维保。
+              </p>
+
+              <!-- Dynamic Unit Price Readout (Never splits mid-phrase!) -->
+              <div class="pt-1.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                <div class="flex items-baseline gap-1.5">
+                  <span id="pdp-unit-price" class="text-2xl lg:text-[28px] font-bold tabular-nums tracking-[-0.025em] text-[#1d1d1f] dark:text-white whitespace-nowrap">HK$27,144</span>
+                  <span id="pdp-unit-suffix" class="text-xs text-[#6e6e73] dark:text-slate-400 whitespace-nowrap">/ 台 · 未税</span>
+                </div>
+                <span id="pdp-validity" class="font-mono text-[10.5px] text-[#86868b] whitespace-nowrap">有效期至 2027-06-30</span>
+              </div>
+            </div>
+
+            <!-- Step 1: Configuration / Edition Selector -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-[#1d1d1f] dark:text-white">1. 选择版本或规格配置</label>
+                <span class="text-[11px] text-[#86868b]" id="pdp-variant-hint">点击切换实时核价</span>
+              </div>
+              <div id="pdp-variants" class="space-y-2">
+                <!-- Variant radio cards -->
+              </div>
+            </div>
+
+            <!-- Step 2: Payment & Settlement Schedule -->
+            <div class="space-y-2">
+              <label class="text-xs font-bold text-[#1d1d1f] dark:text-white">2. 结算与付款方式</label>
+              <div id="pdp-plans" class="grid grid-cols-2 gap-2">
+                <!-- Payment plan pills -->
+              </div>
+            </div>
+
+            <!-- Step 3: Delivery Region & Quantity Stepper -->
+            <div class="space-y-3 pt-1">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2.5">
+                <div>
+                  <label for="pdp-market" class="block text-[11px] font-medium text-[#6e6e73] dark:text-slate-400 mb-1">交付国家 / 地区</label>
+                  <div class="relative">
+                    <select id="pdp-market" class="w-full h-10 pl-3 pr-7 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.07] border border-black/[0.06] dark:border-white/[0.1] text-xs font-semibold text-[#1d1d1f] dark:text-white appearance-none cursor-pointer focus:outline-none focus:border-[#0071e3]">
+                      <option value="HK" data-cur="HKD" data-entity="Brocent Hong Kong Limited" selected>香港交付 (HKD)</option>
+                      <option value="CN" data-cur="CNY" data-entity="博迅（中国）信息科技有限公司">中国大陆交付 (CNY)</option>
+                      <option value="SG" data-cur="SGD" data-entity="Brocent Singapore Pte. Ltd.">新加坡交付 (SGD)</option>
+                      <option value="JP" data-cur="JPY" data-entity="博迅日本株式会社">日本交付 (JPY)</option>
+                      <option value="US" data-cur="USD" data-entity="Brocent Inc.">美国交付 (USD)</option>
+                    </select>
+                    <svg class="w-3.5 h-3.5 text-[#6e6e73] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-medium text-[#6e6e73] dark:text-slate-400 mb-1">采购数量</label>
+                  <div class="h-10 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.07] border border-black/[0.06] dark:border-white/[0.1] px-1.5 flex items-center justify-between">
+                    <button id="qty-minus" type="button" aria-label="减少数量" class="w-8 h-8 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.1] inline-flex items-center justify-center text-base font-semibold text-[#1d1d1f] dark:text-white cursor-pointer">−</button>
+                    <input id="pdp-qty" type="number" min="1" value="1" class="w-14 text-center bg-transparent font-mono text-sm font-bold text-[#1d1d1f] dark:text-white focus:outline-none" />
+                    <button id="qty-plus" type="button" aria-label="增加数量" class="w-8 h-8 rounded-lg hover:bg-black/[0.06] dark:hover:bg-white/[0.1] inline-flex items-center justify-center text-base font-semibold text-[#1d1d1f] dark:text-white cursor-pointer">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Matched Contracting Entity Summary Box -->
+              <div class="rounded-xl bg-[#f5f5f7]/90 dark:bg-white/[0.04] border border-black/[0.05] dark:border-white/[0.07] px-3.5 py-2.5 flex items-center justify-between gap-2 text-[11px]">
+                <span class="text-[#6e6e73] dark:text-slate-400 truncate">签约主体：<strong class="entity-label font-semibold text-[#1d1d1f] dark:text-slate-200">Brocent Hong Kong Limited</strong></span>
+                <span id="pdp-subtotal-hint" class="shrink-0 font-mono font-semibold text-[#1d1d1f] dark:text-white">小计 HK$27,144</span>
+              </div>
+
+              <!-- Primary & Secondary Conversion CTAs -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <button id="pdp-add-cart" type="button" class="h-11 rounded-xl bg-[#0071e3] hover:bg-[#0062c4] text-white text-[13px] font-semibold inline-flex items-center justify-center gap-1.5 shadow-xs transition cursor-pointer">
+                  <span>+ 加入采购清单</span>
+                </button>
+                <button id="pdp-quote-now" type="button" class="h-11 rounded-xl bg-[#0f172a] dark:bg-white text-white dark:text-[#0f172a] hover:opacity-90 text-[13px] font-semibold inline-flex items-center justify-center gap-1 transition cursor-pointer">
+                  <span>生成正式报价单</span>
+                  <span>→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile-Placed 3-Column Assurance Strip (Below Buy Box on Mobile <1024px) -->
+          <div class="grid lg:hidden grid-cols-3 gap-2">
+            <div class="store-card px-2 py-2.5 text-center space-y-0.5">
+              <div class="text-[11px] font-semibold text-[#1d1d1f] dark:text-white pdp-trust-1-t">原厂直发联保</div>
+              <div class="text-[10px] text-[#86868b] pdp-trust-1-s">序列号官网可查</div>
+            </div>
+            <div class="store-card px-2 py-2.5 text-center space-y-0.5">
+              <div class="text-[11px] font-semibold text-[#1d1d1f] dark:text-white">11 国直属签约</div>
+              <div class="text-[10px] text-[#86868b]">含税或跨境0%</div>
+            </div>
+            <div class="store-card px-2 py-2.5 text-center space-y-0.5">
+              <div class="text-[11px] font-semibold text-[#1d1d1f] dark:text-white">14 天正式锁价</div>
+              <div class="text-[10px] text-[#86868b]">公对公/在线付</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Below-the-Fold Clean Segmented Enterprise Spec & Commercial Governance Tabs (Zero 10-Screen Scroll Wall!) -->
+      <section class="store-card overflow-hidden">
+        <div class="border-b border-black/[0.06] dark:border-white/[0.08] px-4 lg:px-6 flex items-center gap-5 lg:gap-8 overflow-x-auto no-scrollbar">
+          <button type="button" data-tab="specs" class="pdp-tab shrink-0 py-3.5 text-xs lg:text-[13.5px] font-semibold text-[#0071e3] dark:text-sky-400 border-b-2 border-[#0071e3] cursor-pointer">技术规格与配置</button>
+          <button type="button" data-tab="scenarios" class="pdp-tab shrink-0 py-3.5 text-xs lg:text-[13.5px] font-medium text-[#6e6e73] dark:text-slate-400 border-b-2 border-transparent hover:text-[#1d1d1f] cursor-pointer">企业部署场景</button>
+          <button type="button" data-tab="governance" class="pdp-tab shrink-0 py-3.5 text-xs lg:text-[13.5px] font-medium text-[#6e6e73] dark:text-slate-400 border-b-2 border-transparent hover:text-[#1d1d1f] cursor-pointer">授权保修与开票规则</button>
+          <button type="button" data-tab="faq" class="pdp-tab shrink-0 py-3.5 text-xs lg:text-[13.5px] font-medium text-[#6e6e73] dark:text-slate-400 border-b-2 border-transparent hover:text-[#1d1d1f] cursor-pointer">常见采购问答</button>
+        </div>
+
+        <div id="pdp-tab-body" class="p-4 sm:p-5 lg:p-7">
+          <!-- Populated dynamically per active tab -->
+        </div>
       </section>
 
-      <p class="px-1 text-[10.5px] leading-relaxed text-[#86868b]">
+      <!-- Recommended Enterprise Pairings -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm lg:text-base font-bold text-[#1d1d1f] dark:text-white">常见配套采购推荐</h2>
+          <button type="button" data-go-home class="text-xs font-medium text-[#0071e3] dark:text-sky-400 hover:underline cursor-pointer">返回全部商品 →</button>
+        </div>
+        <div id="pdp-related" class="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-5">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <p class="px-1 text-[10.5px] lg:text-[11px] leading-relaxed text-[#86868b]">
         价格免责声明：网页展示价格可能因原厂调价尚未同步或系统明显标价错误而存在偏差；在博迅正式确认订单生效前，如遇价格未及时更新或明显异常标价，博迅保留拒绝或取消订单并全额退款（或重新出具正式报价）的权利。
       </p>
     </main>
 
-    <!-- Smart Floating Checkout Capsule (Hidden when 0 items, glides up smoothly on first add) -->
-    <div id="checkout-dock" hidden class="fixed sm:sticky bottom-4 inset-x-3.5 sm:mx-3.5 z-40 rounded-2xl bg-[#1d1d1f]/95 dark:bg-[#1e2330]/95 backdrop-blur-xl text-white border border-black/[0.08] dark:border-white/[0.14] px-4 py-3 shadow-[0_14px_34px_rgba(0,0,0,0.28)] flex items-center justify-between gap-3">
-      <div class="text-xs font-medium">
-        已选 <strong id="dock-qty" class="font-mono font-bold">0</strong> 项商品 <span id="dock-total" class="font-mono text-white/75 ml-1"></span>
+    <!-- Smart Floating Checkout / Cart Capsule -->
+    <div id="checkout-dock" hidden class="fixed bottom-4 inset-x-3.5 sm:inset-x-auto sm:right-6 sm:w-[380px] z-40 rounded-2xl bg-[#1d1d1f]/95 dark:bg-[#1e2330]/95 backdrop-blur-xl text-white border border-black/[0.08] dark:border-white/[0.14] px-4 py-3 shadow-[0_16px_38px_rgba(0,0,0,0.3)] flex items-center justify-between gap-3">
+      <div class="text-xs font-medium min-w-0 truncate">
+        已选 <strong id="dock-qty" class="font-mono font-bold">0</strong> 项 <span id="dock-total" class="font-mono text-white/80 ml-1"></span>
       </div>
-      <a href="#top" class="h-9 px-4 rounded-full bg-[#0071e3] text-white text-xs font-semibold inline-flex items-center gap-1 shadow-xs">
-        <span>去结算</span>
-        <span>→</span>
-      </a>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="dock-clear" type="button" class="text-[11px] text-white/60 hover:text-white px-1.5 py-1 cursor-pointer">清空</button>
+        <a href="#top" id="dock-checkout-btn" class="h-9 px-4 rounded-full bg-[#0071e3] hover:bg-[#0062c4] text-white text-xs font-semibold inline-flex items-center gap-1 shadow-xs transition">
+          <span>去结算</span>
+          <span>→</span>
+        </a>
+      </div>
     </div>
   </div>
 
+  <!-- Lightbox Modal for Hardware Studio Renders -->
+  <div id="lightbox" hidden class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md p-4 flex items-center justify-center">
+    <div class="relative max-w-3xl w-full rounded-3xl studio-well p-4 sm:p-6 shadow-2xl">
+      <button id="lightbox-close" type="button" aria-label="关闭大图" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/10 hover:bg-black/20 text-[#1d1d1f] inline-flex items-center justify-center font-bold cursor-pointer">✕</button>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[72vh] object-contain mx-auto" />
+      <p id="lightbox-cap" class="mt-2 text-center text-xs font-medium text-[#6e6e73]"></p>
+    </div>
+  </div>
+
+  <!-- Toast confirmation -->
+  <div id="toast" hidden class="fixed top-16 left-1/2 -translate-x-1/2 z-50 rounded-full bg-[#1d1d1f] text-white text-xs font-medium px-4 py-2 shadow-xl border border-white/10"></div>
+
   <script>
+    const RAW_PAGE_HTML = window.__EMBED_INIT ? "" : document.documentElement.outerHTML;
+    const MS_4COLOR_SVG = `<svg class="w-full h-full" viewBox="0 0 24 24" aria-hidden="true"><rect width="11.2" height="11.2" fill="#F25022"/><rect x="12.8" width="11.2" height="11.2" fill="#7FBA00"/><rect y="12.8" width="11.2" height="11.2" fill="#00A4EF"/><rect x="12.8" y="12.8" width="11.2" height="11.2" fill="#FFB900"/></svg>`;
+
     const FX = {
       HKD: { sym: "HK$", rate: 7.8 },
       CNY: { sym: "¥", rate: 7.24 },
@@ -649,49 +645,970 @@
       JPY: { sym: "¥", rate: 154 },
     };
 
-    const topCur = document.getElementById("top-cur");
-    const marketSel = document.getElementById("market-select");
-    const entityLbl = document.getElementById("entity-label");
-    let cartUsd = 0;
-    let cartItems = 0;
+    const DEPT_NAMES = {
+      cloud: "办公云",
+      laptop: "商用电脑",
+      server: "服务器存储",
+      network: "网络防火墙",
+      security: "终端安全",
+      backup: "灾备与身份",
+      service: "托管与工时",
+    };
 
-    const fmt = (usd, code) => {
+    // Complete 10-Product Flagship Catalog with Multi-Angle Galleries, Variants & Enterprise Specs
+    const PRODUCTS = [
+      {
+        id: "m365-bp",
+        dept: "cloud",
+        kind: "saas",
+        brand: "Microsoft",
+        tag: "CSP 直发",
+        specShort: "国际版 · 含 Intune 与安全",
+        title: "Microsoft 365 商业高级版",
+        lead: "面向 1–300 人企业的零信任办公与终端管理套件：融合 Office 桌面应用、Teams、Intune 设备管控与 Defender 防勒索保护。支持国际版 CSP 与世纪互联国内版分开合规签约。",
+        usd: 21.5,
+        unit: "/ 席/月 · 未税",
+        validUntil: "2027-02-28",
+        search: "microsoft 365 微软 商业高级版 csp intune 世纪互联",
+        jewelHtml: MS_4COLOR_SVG,
+        slides: [
+          { type: "jewel", label: "订阅展台", caption: "Microsoft 官方授权云解决方案提供商（CSP）租户直发开通", badge: "CSP 自动发放" },
+          { type: "m365-editions", label: "版本对照", caption: "国际版（港澳新海外租户，含 Windows 权限）与世纪互联版（大陆含 6% 专票）分列" },
+          { type: "m365-stack", label: "安全组件", caption: "内置 Intune 跨平台 MDM/MAM、Entra ID P1 条件访问与 Defender 商业防勒索" },
+          { type: "saas-flow", label: "开通账单", caption: "绑定现有企业域名租户免迁移 · 支持增减席位与多币种企业月结/年结" },
+        ],
+        variants: [
+          { id: "m365-intl-bp", sku: "CFQ7TTC0LCHC-0002", name: "商业高级版 · 国际版 CSP（海外/香港租户）", desc: "含 Office + Teams + Intune + Defender + Windows 商业升级权限 · 未税", usd: 21.5, unit: "/ 席/月 · 未税", defaultQty: 15 },
+          { id: "m365-cn-bp", sku: "M365-21V-BP-ANNUAL", name: "商业高级版 · 世纪互联国内版（含 6% 专票）", desc: "中国大陆数据中心驻留 · 含 Office + Intune + 安全组件（不含 Windows）", usd: 17.0, fixedCny: 123.05, unit: "/ 席/月 · 含6%税", defaultQty: 15 },
+          { id: "m365-intl-std", sku: "CFQ7TTC0LDPB-0001", name: "商业标准版 · 国际版 CSP", desc: "含桌面版 Office 三件套、Exchange 50GB 企业邮箱、Teams 与 1TB 云盘", usd: 13.68, unit: "/ 席/月 · 未税", defaultQty: 20 },
+          { id: "m365-intl-e3", sku: "CFQ7TTC0LF8R-0001", name: "Microsoft 365 企业版 E3 · 国际版 CSP", desc: "无 300 席上限 · 含 Windows 企业版 E3、100GB 邮箱与合规归档", usd: 38.1, unit: "/ 席/月 · 未税", defaultQty: 30 },
+        ],
+        plans: [
+          { id: "annual", title: "按年预付锁价", sub: "年度承诺基准最优价 · 中途可随时增购席位" },
+          { id: "monthly", title: "按年承诺按月结算", sub: "企业授信核准后按月对账开票" },
+        ],
+        specs: [
+          ["授权交付方式", "Microsoft 官方 CSP 伙伴后台直发至客户自有租户（无需交出全局管理员密码）"],
+          ["核心桌面与协作组件", "Word / Excel / PowerPoint / Outlook 桌面客户端（5 台设备/人）+ Teams + OneDrive 1TB"],
+          ["终端与身份安全组件", "Microsoft Intune 跨平台设备管理、Entra ID P1 条件访问、Defender for Business"],
+          ["国际版与国内版差异", "国际版部署于微软全球云（港澳新欧美访问更优，含 Windows 权限）；世纪互联版驻留境内并开具 6% 增值税专票"],
+        ],
+        scenarios: [
+          { title: "跨境团队统一身份与设备合规", desc: "新员工入职开箱即通过 Intune 自动下发策略、BitLocker 全盘加密与公司 Wi-Fi/VPN 证书。" },
+          { title: "替代零散个人版 Office 与第三方防毒", desc: "一套商业高级版同时合并正版桌面 Office、企业网盘、MDM 管控与 EDR 终端防勒索，总成本下降约 28%。" },
+        ],
+      },
+      {
+        id: "fortigate-60f",
+        dept: "network",
+        kind: "hardware",
+        brand: "Fortinet",
+        brandLogo: "./assets/logos/fortinet.svg",
+        brandLogoClass: "h-2.5",
+        specShort: "含 1 年 UTP 威胁防护订阅",
+        title: "FortiGate 60F 下一代防火墙",
+        lead: "全球分支与总部边界标杆 SD-WAN 下一代防火墙：搭载 SOC4 专用安全芯片，实现 10Gbps 防火墙吞吐与 IPS/防病毒/应用控制全开高速转发。",
+        usd: 895,
+        unit: "/ 台 · 未税",
+        validUntil: "2027-06-30",
+        search: "fortinet fortigate 60f 飞塔 防火墙 utp sd-wan",
+        heroImg: "./assets/oem/fortigate-1-hero.webp",
+        slides: [
+          { type: "img", src: "./assets/oem/fortigate-1-hero.webp", label: "整机主视", caption: "FortiGate 60F 无风扇静音桌面型全金属机身 · 适合 30–120 人职场边界" },
+          { type: "img", src: "./assets/oem/fortigate-2-ports.webp", label: "十口面板", caption: "双 WAN + DMZ + 7 个千兆内网交换与 FortiLink 接口，支持双宽带自动故障切换" },
+          { type: "img", src: "./assets/oem/fortigate-3-console.webp", label: "策略控制", caption: "FortiOS 可视化应用流控、SSL VPN / ZTNA 零信任接入与实时威胁阻断日志" },
+          { type: "img", src: "./assets/oem/fortigate-4-sdwan.webp", label: "全球组网", caption: "跨香港、大陆、新加坡、欧美分支机构加密组网与 SaaS 链路智能选路" },
+        ],
+        variants: [
+          { id: "fg60f-1y", sku: "FG-60F-BDL-950-12", name: "FortiGate 60F 硬件 + 1 年 UTP 威胁防护包", desc: "含主机 + 12 个月 24×7 FortiCare 原厂维保 + IPS/防病毒/Web 过滤订阅", usd: 895, unit: "/ 套 · 未税", defaultQty: 1 },
+          { id: "fg60f-3y", sku: "FG-60F-BDL-950-36", name: "FortiGate 60F 硬件 + 3 年 UTP 长期锁价包", desc: "三年免续费涨价风险 · 适合新建办公室三年摊销周期", usd: 1790, unit: "/ 套 · 未税", defaultQty: 1 },
+          { id: "fg60f-ha", sku: "FG-60F-HA-PAIR-12", name: "双机热备高可用组（2 × FG-60F + 1 年 UTP）", desc: "Active-Passive 秒级无感主备切换，消除核心网关单点故障", usd: 1740, unit: "/ 组 · 未税", defaultQty: 1 },
+        ],
+        plans: [
+          { id: "full", title: "100% 全款现货直发", sub: "款到即锁仓发货 · 同步注册原厂序列号至贵司名下" },
+          { id: "split", title: "50% 预付 · 50% 到货验收", sub: "适合多台采购或连同博迅工程师上门上架交付" },
+        ],
+        specs: [
+          ["防火墙 / 威胁防护吞吐", "10 Gbps 状态包转发 · 1.4 Gbps IPS · 700 Mbps 全开威胁防护（Threat Protection）"],
+          ["物理接口规格", "10 × GE RJ45（含 2 × WAN、1 × DMZ、2 × FortiLink、5 × Internal）"],
+          ["并发会话与 VPN", "70 万并发连接 · 200 条网关对网关 IPsec VPN 隧道"],
+          ["原厂保修与归属", "24×7 FortiCare 硬件先行更换（RMA）· 序列号 100% 登记在买方企业账户名下"],
+        ],
+        scenarios: [
+          { title: "50–120 人跨境办公职场主网关", desc: "双运营商宽带接入自动负载均衡，保障 Teams / Zoom 跨国音视频会议零卡顿。" },
+          { title: "总部与异地门店/工厂 SD-WAN 互联", desc: "取代昂贵 MPLS 专线，利用互联网宽带构建端到端高强度加密企业内网。" },
+        ],
+      },
+      {
+        id: "dell-r660xs",
+        dept: "server",
+        kind: "hardware",
+        brand: "Dell",
+        brandLogo: "./assets/logos/dell.svg",
+        brandLogoClass: "h-3.5",
+        specShort: "双路至强 · 3 年 ProSupport",
+        title: "Dell PowerEdge R660xs 1U 服务器",
+        lead: "高密度风冷 1U 双路企业级机架服务器：专为虚拟化集群、ERP 数据库与容器工作负载打造，标配 iDRAC9 企业级带外远程控制与 3 年原厂上门服务。",
+        usd: 3480,
+        unit: "/ 台 · 未税",
+        validUntil: "2027-06-30",
+        search: "dell poweredge r660xs 戴尔 机架 服务器 至强",
+        heroImg: "./assets/oem/poweredge-1-hero.webp",
+        slides: [
+          { type: "img", src: "./assets/oem/poweredge-1-hero.webp", label: "整机主视", caption: "Dell PowerEdge R660xs 1U 双路机架式主机 · 原厂导轨与理线架齐全" },
+          { type: "img", src: "./assets/oem/poweredge-2-front.webp", label: "前置盘位", caption: "8 × 2.5 英寸 SAS/SATA/NVMe 热插拔硬盘背板 + PERC H755 硬件 RAID 阵列卡" },
+          { type: "img", src: "./assets/oem/poweredge-3-rear.webp", label: "后置双电", caption: "双冗余热插拔铂金电源 + 双万兆 SFP28 + 独立 iDRAC9 远程带外管理口" },
+          { type: "img", src: "./assets/oem/poweredge-4-rack.webp", label: "机柜交付", caption: "支持全球主流 IDC 机房或企业机房直发，可选博迅工程师现场上架与虚拟化初始化" },
+        ],
+        variants: [
+          { id: "r660-std", sku: "PE-R660XS-2S-64G", name: "标准虚拟化配置（2×Xeon Silver · 64GB · 2×960G SSD）", desc: "2×至强 4510 (24核) · 64GB DDR5 ECC · 2×960GB 企业级读取密集 SSD · 双 800W 电源", usd: 3480, unit: "/ 台 · 未税", defaultQty: 1 },
+          { id: "r660-pro", sku: "PE-R660XS-2G-256G", name: "高密数据库配置（2×Xeon Gold · 256GB · 4×1.92T NVMe）", desc: "2×至强 5416S (32核) · 256GB DDR5 ECC · 4×1.92TB NVMe U.2 · 双万兆光口 + 双 1100W", usd: 6290, unit: "/ 台 · 未税", defaultQty: 2 },
+          { id: "r660-cto", sku: "PE-R660XS-CTO-RFQ", name: "按项目清单定制（CTO 内存/GPU/光纤卡选配）", desc: "提交具体配置单后 1 个工作日内出具 Dell 原厂锁价配置单（7 天有效）", usd: 0, isRfq: true, unit: "项目配置锁价", defaultQty: 1 },
+        ],
+        plans: [
+          { id: "full", title: "100% 全款原厂排产直发", sub: "Service Tag 原厂官网可查 · 享全球联保转移" },
+          { id: "split", title: "50% 定金 · 50% 到货签收", sub: "支持企业对公电汇及正式采购合同盖章流程" },
+        ],
+        specs: [
+          ["处理器与内存扩展", "支持 1–2 颗第四/五代英特尔至强可扩展处理器 · 16 个 DDR5 DIMM 插槽（最高 1TB ECC）"],
+          ["存储与阵列控制器", "最高 8 × 2.5\" SAS/SATA/NVMe 热插拔盘 + BOSS-N1 双 M.2 独立硬件 RAID 系统引导盘"],
+          ["远程管理与电源", "iDRAC9 Enterprise 远程 KVM 挂载镜像 · 800W / 1100W 热插拔钛金/铂金双冗余电源"],
+          ["原厂售后服务", "标配 3 年 Dell ProSupport 下一工作日现场备件更换（可升级 4 小时 7×24 Mission Critical）"],
+        ],
+        scenarios: [
+          { title: "VMware / Proxmox / Hyper-V 生产虚拟化双机集群", desc: "两台 R660xs 配合万兆交换机与群晖存储构建高可用计算底座，单机维护业务零中断。" },
+          { title: "分支机构本地 ERP / MES 与文件域控一体机", desc: "标准风冷设计无需液冷改造，低噪节能直接部署于工厂或区域中心标准 19 寸机柜。" },
+        ],
+      },
+      {
+        id: "managed-it",
+        dept: "service",
+        kind: "service",
+        brand: "Brocent",
+        specShort: "15 分钟 P1 响应 · 多语服务台",
+        title: "企业 IT 包月托管 · 标准版",
+        lead: "无需自建专职 IT 人手，即可获得博迅亚太与全球多语种工程师团队的日常服务台支持、终端入离职配置、网络监控与现场应急排障。",
+        usd: 25,
+        unit: "/ 席/月 · 未税",
+        validUntil: "2027-12-31",
+        search: "博迅 brocent it托管 包月 运维 sla 服务台",
+        slides: [
+          { type: "sla-card", label: "权益黑卡", caption: "按实际在职人数灵活计费 · 不设最低起签人数门槛，中英粤日四语工程师直接受理" },
+          { type: "sla-matrix", label: "响应时效", caption: "P1 严重故障 15 分钟内响应介入 · 远程无限次支持 + 142 国现场工程师派单协同" },
+          { type: "sla-deliverables", label: "交付台账", caption: "每月输出 IT 资产硬件/软件许可证清册、补丁合规率报告与工单耗时明细" },
+          { type: "saas-flow", label: "接管流程", caption: "5 个工作日完成现有网络、账号与供应商文档盘点交接，零停机平滑切换" },
+        ],
+        variants: [
+          { id: "mit-std", sku: "BCS-MIT-STD-SEAT", name: "标准版 · 5×9 无限次远程 + 15 分钟 P1 响应", desc: "含多语服务台、电脑入离职标准化配置、M365/网络日常变更与月度资产报表", usd: 25, unit: "/ 席/月 · 未税", defaultQty: 25 },
+          { id: "mit-pro", sku: "BCS-MIT-PRO-SEAT", name: "专业版 · 含季度现场巡检 + 终端补丁与安全基线", desc: "在标准版基础上增加自动化补丁编排、核心网络监控及定期工程师上门巡检", usd: 42, unit: "/ 席/月 · 未税", defaultQty: 25 },
+          { id: "mit-ent", sku: "BCS-MIT-ENT-247", name: "旗舰版 · 7×24 全天候值守 + 跨时区高管优先通道", desc: "覆盖周末及法定节假日紧急响应、服务器/防火墙维保联动与年度灾备演练", usd: 68, unit: "/ 席/月 · 未税", defaultQty: 30 },
+        ],
+        plans: [
+          { id: "annual", title: "年度框架协议（按季/按年付）", sub: "赠送首次全量 IT 资产盘点与网络拓扑建档" },
+          { id: "monthly", title: "按月灵活结算", sub: "随每月实际员工人数增减据实结算" },
+        ],
+        specs: [
+          ["服务受理时间与语言", "标准/专业版 5×9 本地工作时间（旗舰版 7×24）· 普通话 / 粤语 / 英语 / 日语原生支持"],
+          ["SLA 响应时效承诺", "P1 业务中断 ≤ 15 分钟 · P2 重要故障 ≤ 1 小时 · P3 日常请求 ≤ 4 工作小时"],
+          ["覆盖范围", "员工 Windows/Mac 终端、Microsoft 365/Google Workspace、企业 Wi-Fi/防火墙、打印机与会议室"],
+          ["现场支持联动", "覆盖亚太、欧美等 142 个国家/城市，可直接抵扣合同现场配额或按透明工时令牌派单"],
+        ],
+        scenarios: [
+          { title: "15–150 人跨国在华分支或出海办公室", desc: "免除招聘单点 IT 人员的请假离职真空风险，同时满足海外总部全英文安全合规对接。" },
+          { title: "已有内部 IT 经理但缺乏多地桌面与二三线专家备份", desc: "博迅承担一线日常工单与异地现场跑腿，释放内部 IT 聚焦核心数字化业务。" },
+        ],
+      },
+      {
+        id: "thinkpad-x1",
+        dept: "laptop",
+        kind: "hardware",
+        brand: "Lenovo",
+        brandLogo: "./assets/logos/lenovo.svg",
+        brandLogoClass: "w-7 h-7 -mt-1.5",
+        specShort: "Ultra 7 · 32GB · 3 年全球上门",
+        title: "ThinkPad X1 Carbon 企业旗舰本",
+        lead: "1.09kg 碳纤维超轻薄商务旗舰：搭载英特尔酷睿 Ultra vPro 商用平台、防眩光护眼屏与 3 年联想全球联保（含上门备件更换）。",
+        usd: 1790,
+        unit: "/ 台 · 未税",
+        validUntil: "2027-06-30",
+        search: "lenovo thinkpad x1 carbon 联想 商用 笔记本 ultra",
+        heroImg: "./assets/oem/thinkpad-1-hero.webp",
+        slides: [
+          { type: "img", src: "./assets/oem/thinkpad-1-hero.webp", label: "碳纤机身", caption: "ThinkPad X1 Carbon Gen 12 · 通过 MIL-STD-810H 12 项军标严苛耐用测试" },
+          { type: "img", src: "./assets/oem/thinkpad-2-front.webp", label: "防眩光屏", caption: "14 英寸 16:10 低蓝光高色域屏 + 物理防窥红外人脸识别摄像头与经典小红点键盘" },
+          { type: "img", src: "./assets/oem/thinkpad-3-ports-left.webp", label: "左侧雷电", caption: "2 × Thunderbolt 4 + USB-A 3.2，无需转接坞即可一线直连双 4K 显示器与供电" },
+          { type: "img", src: "./assets/oem/thinkpad-4-ports-right.webp", label: "右侧接口", caption: "原生保留全尺寸 HDMI 2.1 与耳麦接口，高管外出路演投影即插即用" },
+        ],
+        variants: [
+          { id: "x1-u7-32", sku: "TP-X1C12-U7-32-1T", name: "高管主力版（Ultra 7 · 32GB · 1TB SSD · Win11 专业版）", desc: "14\" 2.8K 防眩光 · 预装正版 Windows 11 Pro（支持 Autopilot 零接触入域）", usd: 1790, unit: "/ 台 · 未税", defaultQty: 2 },
+          { id: "x1-u5-16", sku: "TP-X1C12-U5-16-512", name: "商务标准版（Ultra 5 · 16GB · 512GB SSD · Win11 专业版）", desc: "14\" WUXGA 400nits 低功耗屏 · 长续航移动办公优选", usd: 1460, unit: "/ 台 · 未税", defaultQty: 5 },
+        ],
+        plans: [
+          { id: "full", title: "100% 全款现货直发", sub: "支持预刷企业镜像或 Autopilot 硬件哈希导入" },
+          { id: "split", title: "批量分批交付结算", sub: "10 台以上支持按入职批次分期送达各地员工手中" },
+        ],
+        specs: [
+          ["处理器与操作系统", "Intel Core Ultra 5 / Ultra 7 商用处理器 · 原厂 Windows 11 Pro 多语言商业授权"],
+          ["内存与硬盘", "16GB / 32GB LPDDR5x 高频板载内存 · 512GB / 1TB PCIe 4.0 Opal 硬件自加密 SSD"],
+          ["安全与扩展接口", "dTPM 2.0 安全芯片、电源键集成指纹 + IR 人脸 · 2×雷电4、2×USB-A、HDMI 2.1"],
+          ["键盘语种与保修", "可选美式英文 / 繁体 / 日文键盘 · 3 年 Premier Support 原厂上门保修"],
+        ],
+        scenarios: [
+          { title: "跨国高管与咨询顾问高频差旅", desc: "1.09kg 超轻机身搭配全接口与全球 IWS 国际联保，出差在外亦可获当地原厂备件支持。" },
+          { title: "Windows Autopilot 零接触新员工寄送", desc: "博迅出库前将设备硬件 Hash 注册至贵司 Intune，员工拆封联网登录企业邮箱即自动装齐软件。" },
+        ],
+      },
+      {
+        id: "macbook-pro-14",
+        dept: "laptop",
+        kind: "hardware",
+        brand: "Apple",
+        brandLogo: "./assets/logos/apple.svg",
+        brandLogoClass: "h-3.5",
+        specShort: "预注册 ABM · 多国键盘可选",
+        title: "MacBook Pro 14\" 企业定制版",
+        lead: "专为研发工程师、设计与高管团队直采的商用 MacBook Pro：出厂直绑企业 Apple Business Manager（ABM）机构账户，支持美式 US / 中文 / 日文键盘 CTO 定制。",
+        usd: 1999,
+        unit: "/ 台 · 未税",
+        validUntil: "2027-06-30",
+        search: "apple macbook pro m4 苹果 笔记本 abm",
+        heroImg: "./assets/oem/macbook-1-hero.webp",
+        slides: [
+          { type: "img", src: "./assets/oem/macbook-1-hero.webp", label: "深空主视", caption: "MacBook Pro 14 英寸深空黑 · Liquid 视网膜 XDR 屏幕，最高 24 小时电池续航" },
+          { type: "img", src: "./assets/oem/macbook-2-angle.webp", label: "多国键盘", caption: "支持指定 US 纯英文、中英、日文 JIS 或欧版键盘配列，满足外籍与研发员工习惯" },
+          { type: "img", src: "./assets/oem/macbook-3-ports.webp", label: "满血接口", caption: "3 × Thunderbolt 4/5、MagSafe 3 磁吸快充、HDMI 与 SDXC 卡槽" },
+          { type: "img", src: "./assets/oem/macbook-4-top.webp", label: "ABM纳管", caption: "授权企业渠道直绑 Apple Business Manager，无缝衔接 Jamf / Intune / Kandji" },
+        ],
+        variants: [
+          { id: "mbp14-m4p-24", sku: "MBP14-M4PRO-24-512", name: "M4 Pro 芯片 · 24GB 统一内存 · 512GB SSD", desc: "12 核 CPU + 16 核 GPU · 研发编译与多屏生产力主力机型 · 含 ABM 预注册", usd: 1999, unit: "/ 台 · 未税", defaultQty: 2 },
+          { id: "mbp14-m4p-48", sku: "MBP14-M4PRO-48-1TB", name: "M4 Pro 高配 · 48GB 统一内存 · 1TB SSD + AppleCare+", desc: "14 核 CPU + 20 核 GPU · 含 3 年 AppleCare+ 企业级意外损坏与优先上门保障", usd: 2690, unit: "/ 台 · 未税", defaultQty: 1 },
+        ],
+        plans: [
+          { id: "full", title: "100% 全款授权直发", sub: "发货同步推送设备序列号至贵司 ABM Organization ID" },
+          { id: "split", title: "CTO 定制排产（50% 定金）", sub: "特殊内存或外文键盘 CTO 定制约 7–12 工作日交付" },
+        ],
+        specs: [
+          ["芯片与内存", "Apple M4 / M4 Pro 芯片 · 24GB / 48GB 高带宽统一内存"],
+          ["企业设备监管（MDM）", "免费录入买方 Apple Business Manager（DEP），防止员工离职锁机或抹机逃逸监管"],
+          ["显示屏与音频", "14.2 英寸 Liquid Retina XDR（3024×1964，120Hz ProMotion）· 录音棚级三麦克风"],
+          ["可选延保服务", "可选配 3 年 AppleCare+ for Enterprise 企业专属支持池"],
+        ],
+        scenarios: [
+          { title: "AI 与全栈研发团队主力开发机", desc: "大统一内存本地流畅运行 Docker 容器集群与本地大模型调试，ABM 强制开启 FileVault 加密。" },
+          { title: "外资在华/亚太团队指定 US 纯英文键盘", desc: "解决零售渠道难以买到英文键盘与开具企业合规发票的痛点。" },
+        ],
+      },
+      {
+        id: "unifi-udm-pro-max",
+        dept: "network",
+        kind: "hardware",
+        brand: "UniFi",
+        brandLogo: "./assets/logos/ubiquiti.svg",
+        brandLogoClass: "h-2.5",
+        specShort: "双万兆 SFP+ · 5G 威胁防护",
+        title: "UniFi UDM Pro Max 核心网关",
+        lead: "免年费订阅的一体化万兆企业网关与 Wi-Fi 7 控制器：内置 5Gbps IPS/IDS 入侵防御吞吐、双盘位 NVR 监控阵列与双冗余控制器架构。",
+        usd: 599,
+        unit: "/ 台 · 未税",
+        validUntil: "2027-06-30",
+        search: "ubiquiti unifi udm pro max 网关 路由 wifi",
+        heroImg: "./assets/oem/unifi-1-hero.webp",
+        slides: [
+          { type: "img", src: "./assets/oem/unifi-1-hero.webp", label: "拉丝机身", caption: "UniFi Dream Machine Pro Max · 1.3 英寸触控状态屏 + CNC 铝合金拉丝面板" },
+          { type: "img", src: "./assets/oem/unifi-2-front.webp", label: "双盘万兆", caption: "双 3.5\" NVR 硬盘仓 + 8 × 千兆 LAN + 2.5GbE RJ45 WAN + 2 × 10G SFP+ 万兆光口" },
+          { type: "img", src: "./assets/oem/unifi-3-rear.webp", label: "冗余供电", caption: "内置交流电源 + USP-RPS 智能直流冗余电源接口，保障核心机房持续在线" },
+          { type: "img", src: "./assets/oem/unifi-4-u7pro.webp", label: "无线统管", caption: "零软件授权年费统一纳管上百台 UniFi 交换机、U7 Pro 吸顶 AP 与门禁安防" },
+        ],
+        variants: [
+          { id: "udm-pm", sku: "UBI-UDM-PRO-MAX", name: "UDM Pro Max 万兆核心网关主机", desc: "四核 2.0GHz · 16GB 内存 · 5Gbps IDS/IPS 吞吐 · 免后续软件授权年费", usd: 599, unit: "/ 台 · 未税", defaultQty: 1 },
+          { id: "udm-kit", sku: "UBI-UDM-PM-WIFI7-KIT", name: "100 人办公室核心组网套装（UDM Pro Max + 24口PoE + 3×U7 Pro）", desc: "含万兆网关 + Pro Max 24 PoE 交换机 + 3 台 Wi-Fi 7 三频吸顶 AP", usd: 1980, unit: "/ 套 · 未税", defaultQty: 1 },
+        ],
+        plans: [
+          { id: "full", title: "100% 全款现货直发", sub: "原厂全新封箱 · 支持加购博迅远程或上门组网调测" },
+          { id: "split", title: "连同弱电上架服务结算", sub: "50% 设备款先行备货，现场调测验收后结清尾款" },
+        ],
+        specs: [
+          ["安全路由吞吐能力", "开启 IDS/IPS 深度检测下高达 5 Gbps · 支持双宽带故障转移与策略路由"],
+          ["万兆与多千兆接口", "1 × 10G SFP+ WAN、1 × 2.5GbE WAN、1 × 10G SFP+ LAN、8 × GbE RJ45 LAN"],
+          ["控制器容量与授权", "可同时平稳纳管 100+ 台 UniFi 网络设备与 1000+ 并发客户端 · 终身免控制器订阅费"],
+          ["高可用（Shadow Mode）", "支持双机 Shadow Mode 影子热备模式，主机故障自动无感接管"],
+        ],
+        scenarios: [
+          { title: "成长型科技企业零年费高颜值机房", desc: "一套 Web / App 界面直观查看全公司无线漫游热力图、访客隔离 VLAN 与一键 WireGuard VPN。" },
+          { title: "多分支集中云端可视管理", desc: "IT 团队无需逐个办公室拨入公网 IP，即可统一推送 SSID 密码与固件安全更新。" },
+        ],
+      },
+      {
+        id: "bitdefender-gz",
+        dept: "security",
+        kind: "saas",
+        brand: "Bitdefender",
+        tag: "云控制台",
+        specShort: "防勒索 + 漏洞风险评估",
+        title: "Bitdefender GravityZone 商业安全",
+        lead: "连续多年 AV-Comparatives 满分轻量级企业终端防护：单客户端融合防病毒、反勒索自动回滚、网页钓鱼拦截与主机防火墙，CPU 占用极低且在中国大陆与全球网络均流畅同步。",
+        usd: 29.6,
+        unit: "/ 终端/年 · 未税",
+        validUntil: "2027-06-30",
+        search: "bitdefender gravityzone 终端安全 防毒 edr 杀毒",
+        jewelHtml: `<img src="./assets/logos/bitdefender-mark.svg" alt="Bitdefender" class="w-full h-full object-contain" />`,
+        slides: [
+          { type: "jewel", label: "订阅展台", caption: "Bitdefender GravityZone 企业云端控制台直开 · 同时覆盖 Windows / macOS / Linux 服务器", badge: "多平台通用" },
+          { type: "img", src: "./assets/oem/sw-ui-bitdefender-1.webp", label: "云控制台", caption: "GravityZone 统一可视化风险评分、隔离区审计与一键静默安装包导出" },
+          { type: "m365-stack", label: "反勒索栈", caption: "行为监控 + 勒索加密进程实时阻断 + 被篡改文件自动无损恢复，不依赖重型云沙箱" },
+          { type: "saas-flow", label: "跨国优势", caption: "大陆外企办公室与海外总部共用同一控制策略，无跨境节点失联或高昂最低起购门槛" },
+        ],
+        variants: [
+          { id: "bd-bs", sku: "BD-GZ-BUS-SEC-1Y", name: "Business Security 商业安全标准版（按年）", desc: "含机器学习防毒、反勒索自动恢复、Web 防钓鱼与设备外设管控 · 10 席起订", usd: 29.6, unit: "/ 终端/年 · 未税", defaultQty: 25 },
+          { id: "bd-ats", sku: "BD-GZ-ATS-EDR-1Y", name: "Advanced Business Security 进阶版（含云沙箱与补丁/邮件防护）", desc: "增加 HyperDetect 无文件攻击拦截与 Sandbox Analyzer 云沙箱深度分析", usd: 44.5, unit: "/ 终端/年 · 未税", defaultQty: 25 },
+          { id: "bd-mdr", sku: "BD-GZ-SOC-MANAGED", name: "Bitdefender EDR + 博迅 7×24 托管安全运营（Managed SOC）", desc: "由博迅安全团队全天候代管告警降噪、凌晨异常隔离与合规月报", usd: 89.0, unit: "/ 终端/年 · 未税", defaultQty: 30 },
+        ],
+        plans: [
+          { id: "annual", title: "1 年期电子授权直发", sub: "1–2 工作日开通独立企业云租户并发送激活书" },
+          { id: "3year", title: "3 年期锁价订阅", sub: "规避年度续费调价，简化财务采购审批频次" },
+        ],
+        specs: [
+          ["支持操作系统", "Windows 10/11、macOS（原生 Apple Silicon）、Windows Server 及主流 Linux 发行版（共享同一授权池）"],
+          ["部署与卸载管控", "支持 MSI / PKG 静默推送（兼容 Intune / Jamf / AD 组策略）及防员工私自卸载密码保护"],
+          ["大陆及亚太网络连通性", "全球 CDN 特征库高速分发，在中国大陆、港澳、东南亚均保持稳定在线与毫秒级响应"],
+          ["合规认证满足度", "满足 ISO 27001、SOC 2、等保 2.0 及跨国客户供应商安全审计对商业级终端防毒的硬性要求"],
+        ],
+        scenarios: [
+          { title: "外资在华子公司及跨境制造企业", desc: "解决部分欧美纯云 EDR 在大陆偶发节点不通或起购门槛过高的问题，兼具顶级检出率与极低内存占用。" },
+          { title: "PC 与文件服务器混合统一防护", desc: "服务器授权占比不超过池总量 30% 即可直接混用，无需单独购买昂贵的服务器专用包。" },
+        ],
+      },
+      {
+        id: "synology-rs",
+        dept: "server",
+        kind: "hardware",
+        brand: "Synology",
+        brandLogo: "./assets/logos/synology.svg",
+        brandLogoClass: "h-2.5",
+        specShort: "8 盘位 2U · 免授权整机备份",
+        title: "Synology RackStation 企业存储",
+        lead: "2U 8 盘位机架式企业私有云与灾备一体机：内置终身免费的 Active Backup 套件，无需按人头付年费即可整机备份全公司电脑、VMware 虚拟机与 Microsoft 365 邮箱云盘。",
+        usd: 1420,
+        unit: "/ 台 · 未税",
+        validUntil: "2027-06-30",
+        search: "synology 群晖 nas 机架 存储 备份 rackstation",
+        heroImg: "./assets/oem/synology-1-hero.webp",
+        slides: [
+          { type: "img", src: "./assets/oem/synology-1-hero.webp", label: "八盘主视", caption: "Synology RackStation RS1221+ / RP+ 紧凑型机架存储 · 短机身兼容标准与浅深机柜" },
+          { type: "img", src: "./assets/oem/synology-2-front.webp", label: "热插拔仓", caption: "8 × 3.5\"/2.5\" SATA 热插拔托架，支持 Btrfs 文件系统快照防勒索秒级回滚" },
+          { type: "img", src: "./assets/oem/synology-3-rear.webp", label: "万兆扩展", caption: "标配 4 × 1GbE 链路聚合网口 + PCIe 插槽可扩展双万兆 10GbE 光口/电口网卡" },
+          { type: "img", src: "./assets/oem/synology-4-angle.webp", label: "整机备份", caption: "内置 Active Backup for Microsoft 365，将全员邮件、SharePoint 与 Teams 落地本地归档" },
+        ],
+        variants: [
+          { id: "rs-bare", sku: "SYN-RS1221RP-PLUS", name: "RS1221RP+ 双冗余电源空机（含滑动导轨）", desc: "AMD Ryzen 四核 · 4GB ECC · 双热插拔冗余电源 · 不含硬盘", usd: 1420, unit: "/ 台 · 未税", defaultQty: 1 },
+          { id: "rs-64tb", sku: "SYN-RS1221RP-64TB-ENT", name: "RS1221RP+ 满配 64TB 企业级存储套装（含 16G ECC + 万兆卡）", desc: "含 4 × 16TB 原厂企业级硬盘（可组 RAID 5/6）+ 16GB ECC 内存 + 双口万兆网卡", usd: 3560, unit: "/ 套 · 未税", defaultQty: 1 },
+        ],
+        plans: [
+          { id: "full", title: "100% 全款现货直发", sub: "原厂正品联保 · 支持出库前代装内存网卡与烤机测试" },
+          { id: "split", title: "50% 预付 · 50% 上架联调", sub: "可选加购博迅 AD 权限集成与 3-2-1 异地不可变备份配置" },
+        ],
+        specs: [
+          ["处理器与 ECC 内存", "AMD Ryzen V1500B 四核 2.2 GHz · 标配 4GB DDR4 ECC（最高可扩展至 32GB ECC）"],
+          ["不可变防勒索快照", "支持 Btrfs WORM（一次写入多次读取）合规锁定快照，即使管理员凭据泄露亦无法在锁定期内删改备份"],
+          ["内置免授权企业套件", "Active Backup for Business（PC/服务器整机备份）、Active Backup for M365/Google Workspace、Synology Drive"],
+          ["质保周期", "3 年群晖原厂硬件质保（部分地区可扩展至 5 年 EW202 延保）"],
+        ],
+        scenarios: [
+          { title: "Microsoft 365 本地合规双备份", desc: "满足金融、制造与外企审计对云端邮件及文档必须保留本地离线副本（3-2-1 备份原则）的要求。" },
+          { title: "设计图纸与研发代码高速共享盘", desc: "接入企业 AD / Entra ID 精细控制部门文件夹读写权限与外发水印审计。" },
+        ],
+      },
+      {
+        id: "cisco-catalyst",
+        dept: "network",
+        kind: "hardware",
+        brand: "Cisco",
+        brandLogo: "./assets/logos/cisco.svg",
+        brandLogoClass: "h-3.5",
+        isRfq: true,
+        tag: "按单核价",
+        specShort: "24/48 口 PoE+ · 原厂维保",
+        title: "Cisco Catalyst 企业接入交换机",
+        lead: "跨国企业全球 IT 标准指定的 Catalyst 1200 / 1300 / 9200L 系列千兆及多千兆 PoE+ 接入与核心堆叠交换机，支持 SmartNet 原厂维保与项目特价报备锁价。",
+        usd: 0,
+        unit: "7 天正式报价有效期",
+        validUntil: "按单锁价 7 天",
+        search: "cisco catalyst 思科 核心 交换机 poe 9200",
+        heroImg: "./assets/oem/cisco-switch-1-hero.webp",
+        slides: [
+          { type: "img", src: "./assets/oem/cisco-switch-1-hero.webp", label: "家族主视", caption: "Cisco Catalyst 企业级 24 / 48 口千兆 PoE+ 与万兆上联机架交换机系列" },
+          { type: "img", src: "./assets/oem/cisco-switch-2-48p.webp", label: "满血供电", caption: "高功率 PoE+ 供电面板，单机稳定驱动全楼层 Wi-Fi AP、IP 话机与门禁摄像头" },
+          { type: "img", src: "./assets/oem/cisco-switch-3-rear.webp", label: "堆叠双电", caption: "Catalyst 9200L 支持后置 StackWise 80G 硬件堆叠背板与双热插拔模块电源" },
+          { type: "img", src: "./assets/oem/cisco-switch-4-rack.webp", label: "标准上架", caption: "完全兼容欧美日跨国总部统一网络配置模板、802.1X 准入与 SNMP/NetFlow 审计" },
+        ],
+        variants: [
+          { id: "c1300-24p", sku: "C1300-24P-4X", name: "Catalyst 1300-24P-4X（24口千兆 PoE+ · 4×10G SFP+ 万兆上联）", desc: "免强制 DNA 订阅年费 · 适合中大型办公室接入层（加入询价单获取当日渠道核定价）", usd: 0, isRfq: true, unit: "按单核价", defaultQty: 2 },
+          { id: "c1300-48p", sku: "C1300-48P-4X", name: "Catalyst 1300-48P-4X（48口千兆 PoE+ · 4×10G SFP+ 万兆上联）", desc: "375W PoE 供电预算 · 支持物理或虚拟堆叠", usd: 0, isRfq: true, unit: "按单核价", defaultQty: 2 },
+          { id: "c9200l-24p", sku: "C9200L-24P-4X-E", name: "Catalyst 9200L-24P-4X（含 DNA Essentials 3 年订阅 + SmartNet）", desc: "跨国集团总部强制合规型号 · 支持项目报备（Deal Reg）申请专属折扣", usd: 0, isRfq: true, unit: "项目报备核价", defaultQty: 2 },
+        ],
+        plans: [
+          { id: "rfq-lock", title: "提交配置获取 7 天锁价单", sub: "1 个工作日内匹配交付国原厂授权库存、交期与正式书面报价" },
+          { id: "deal-reg", title: "跨国项目原厂报备（Deal Reg）", sub: "批量职场建设可协助申请 Cisco 原厂项目特批折扣" },
+        ],
+        specs: [
+          ["为什么采用按单核价", "思科企业级型号随交付国家法规、SmartNet 服务等级（8×5×NBD 或 24×7×4）及原厂报备折扣浮动较大，实时核价更准确且优于固定目录挂牌价"],
+          ["万兆上联与堆叠能力", "全系精选 4 × 10G SFP+ 光口上联配置，彻底消除接入层到核心防火墙的千兆瓶颈"],
+          ["二三层企业网特性", "支持静态路由/RIP/OSPF（视型号）、802.1Q VLAN、802.1X 端口认证、风暴抑制与 DHCP Snooping"],
+          ["原厂维保登记", "SmartNet 维保合同直接绑定买方企业 CCO 账号与交付职场物理地址"],
+        ],
+        scenarios: [
+          { title: "外资总部指定 Global IT Standard 标准职场建设", desc: "严格按全球总部 BoM 型号采购当地合规行货，杜绝水货串货导致无法激活 SmartNet 保修的风险。" },
+          { title: "高密度工位 PoE 供电与语音数据 VLAN 隔离", desc: "一线同时承载桌面 IP 电话与办公电脑，自动划分 Voice VLAN 保障通话服务质量。" },
+        ],
+      },
+    ];
+
+    // State
+    let curCode = "HKD";
+    let marketCode = "HK";
+    let entityName = "Brocent Hong Kong Limited";
+    let activeDept = "all";
+    let currentPdpId = null;
+    let activeSlideIdx = 0;
+    let activeVariantIdx = 0;
+    let activePlanIdx = 0;
+    let activeTab = "specs";
+    let pdpQty = 1;
+
+    // Cart items: { key, title, qty, usd, fixedCny, isRfq }
+    const cart = [];
+
+    const fmtMoney = (usd, code, fixedCny) => {
+      if (fixedCny && code === "CNY") {
+        return `¥${Number(fixedCny).toLocaleString("en-US", { minimumFractionDigits: fixedCny % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
+      }
       const m = FX[code] || FX.HKD;
       const raw = usd * m.rate;
-      const val = code === "USD" ? (raw % 1 === 0 ? raw : raw.toFixed(2)) : Math.round(raw).toLocaleString("en-US");
+      const val = code === "USD"
+        ? (raw % 1 === 0 ? raw.toLocaleString("en-US") : raw.toFixed(2))
+        : Math.round(raw).toLocaleString("en-US");
       return `${m.sym}${val}`;
     };
 
-    const updatePrices = (code) => {
-      document.querySelectorAll("[data-usd]").forEach((el) => {
-        el.textContent = fmt(parseFloat(el.dataset.usd || "0"), code);
+    const showToast = (msg) => {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.hidden = false;
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
+    };
+
+    // Render Card Media Stage (Consistent across Storefront Grid & PDP Related Pairings)
+    const renderCardStage = (p) => {
+      if (p.kind === "hardware") {
+        return `
+          <div class="relative aspect-[4/3] studio-well overflow-hidden">
+            <img src="${p.brandLogo}" alt="${p.brand}" class="absolute top-2.5 left-3 ${p.brandLogoClass || 'h-3'} w-auto object-contain opacity-85 z-10" />
+            ${p.isRfq ? `<span class="absolute top-2.5 right-2.5 z-10 text-[9.5px] font-semibold text-amber-800 bg-amber-50/95 px-2 py-0.5 rounded-full border border-amber-200/80">${p.tag}</span>` : ""}
+            <img src="${p.heroImg}" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+          </div>`;
+      }
+      if (p.kind === "saas") {
+        return `
+          <div class="relative aspect-[4/3] studio-well flex items-center justify-center overflow-hidden">
+            <span class="absolute top-2.5 left-3 text-[10px] font-semibold tracking-tight text-[#6e6e73]">${p.brand}</span>
+            ${p.tag ? `<span class="absolute top-2.5 right-2.5 text-[9.5px] font-medium text-[#6e6e73] bg-white/90 px-1.5 py-0.5 rounded-md border border-black/[0.05]">${p.tag}</span>` : ""}
+            <div class="app-jewel w-14 h-14 lg:w-16 lg:h-16 flex items-center justify-center p-3 lg:p-3.5 mt-2 transition-transform duration-300 group-hover:scale-105">
+              ${p.jewelHtml}
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="relative aspect-[4/3] studio-well flex items-center justify-center p-3.5">
+          <div class="sla-pass w-[126px] h-[78px] lg:w-[144px] lg:h-[88px] p-2.5 lg:p-3 flex flex-col justify-between text-white transition-transform duration-300 group-hover:scale-105">
+            <div class="flex items-center justify-between">
+              <span class="inline-flex items-center gap-1 font-mono text-[9px] font-bold tracking-wider">
+                <span class="w-3.5 h-3.5 rounded-xs bg-white text-[#0f172a] inline-flex items-center justify-center font-black text-[9px]">B</span>
+                <span>CARE</span>
+              </span>
+              <span class="font-mono text-[8px] text-sky-300 bg-sky-400/15 px-1.5 py-0.5 rounded">15m P1</span>
+            </div>
+            <div>
+              <div class="text-[10.5px] lg:text-[11.5px] font-semibold tracking-tight leading-tight">Managed IT SLA</div>
+              <div class="font-mono text-[8px] text-slate-400 mt-0.5">142 COUNTRIES · L1-L3</div>
+            </div>
+          </div>
+        </div>`;
+    };
+
+    const renderCardHtml = (p) => {
+      const priceBlock = p.isRfq
+        ? `<div class="text-[13px] lg:text-sm font-semibold text-[#6e6e73] dark:text-slate-300 leading-none">项目配置锁价</div>
+           <div class="mt-1 text-[10px] lg:text-[11px] text-[#86868b] truncate">${p.unit}</div>`
+        : `<div class="text-[15.5px] lg:text-[17px] font-bold tabular-nums tracking-[-0.02em] text-[#1d1d1f] dark:text-white leading-none">${fmtMoney(p.usd, curCode)}</div>
+           <div class="mt-1 text-[10px] lg:text-[11px] text-[#86868b] truncate">${p.unit}</div>`;
+
+      return `
+        <article data-id="${p.id}" data-dept="${p.dept}" data-search="${p.search}" class="store-card group overflow-hidden flex flex-col justify-between cursor-pointer">
+          <div data-card-open="${p.id}">
+            ${renderCardStage(p)}
+            <div class="px-3 lg:px-4 pt-2.5 lg:pt-3">
+              <p class="text-[10.5px] lg:text-[11.5px] text-[#6e6e73] dark:text-slate-400 truncate">${p.specShort}</p>
+              <h2 class="mt-0.5 text-[13px] lg:text-[14.5px] font-semibold tracking-[-0.01em] text-[#1d1d1f] dark:text-white group-hover:text-[#0071e3] dark:group-hover:text-sky-400 transition-colors leading-[1.34] line-clamp-2 min-h-[35px] lg:min-h-[39px]">${p.title}</h2>
+            </div>
+          </div>
+          <div class="px-3 lg:px-4 pb-3 lg:pb-4 pt-2 mt-1.5 flex items-end justify-between gap-1.5">
+            <div class="min-w-0" data-card-open="${p.id}">
+              ${priceBlock}
+            </div>
+            <button type="button" data-quick-add="${p.id}" aria-label="快速加入采购清单" class="shrink-0 w-9 h-9 lg:w-9 lg:h-9 rounded-full ${p.isRfq ? 'bg-black/[0.05] dark:bg-white/[0.1] text-[#1d1d1f] dark:text-white' : 'bg-[#0071e3]/10 dark:bg-[#0071e3]/20 text-[#0071e3] dark:text-sky-400'} hover:bg-[#0071e3] hover:text-white inline-flex items-center justify-center transition-all cursor-pointer">
+              <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+        </article>`;
+    };
+
+    const renderStoreGrid = () => {
+      const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+      const grid = document.getElementById("product-grid");
+      const list = PRODUCTS.filter((p) => {
+        const deptOk = activeDept === "all" || p.dept === activeDept;
+        const qOk = !q || p.search.includes(q) || p.title.toLowerCase().includes(q);
+        return deptOk && qOk;
       });
-      if (cartItems > 0 && cartUsd > 0) {
-        document.getElementById("dock-total").textContent = `· ${fmt(cartUsd, code)}`;
+      grid.innerHTML = list.map(renderCardHtml).join("");
+    };
+
+    // Update cart badges & floating dock
+    const syncCartUI = () => {
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const totalUsd = cart.reduce((s, i) => s + (i.isRfq ? 0 : i.usd * i.qty), 0);
+      const hasRfq = cart.some((i) => i.isRfq);
+
+      const mobBadge = document.getElementById("bag-badge");
+      const deskBadge = document.getElementById("desk-bag-badge");
+      const dock = document.getElementById("checkout-dock");
+
+      if (totalQty <= 0) {
+        mobBadge.hidden = true;
+        deskBadge.hidden = true;
+        dock.hidden = true;
+      } else {
+        mobBadge.textContent = String(totalQty);
+        deskBadge.textContent = String(totalQty);
+        mobBadge.hidden = false;
+        deskBadge.hidden = false;
+        document.getElementById("dock-qty").textContent = String(totalQty);
+        const sumTxt = totalUsd > 0 ? `· ${fmtMoney(totalUsd, curCode)}${hasRfq ? " + 询价项" : ""}` : "· 含按单核价项";
+        document.getElementById("dock-total").textContent = sumTxt;
+        dock.hidden = false;
       }
     };
 
-    topCur.addEventListener("change", () => updatePrices(topCur.value));
-    marketSel.addEventListener("change", () => {
-      const opt = marketSel.selectedOptions[0];
-      if (!opt) return;
-      entityLbl.textContent = opt.dataset.entity || "";
-      topCur.value = opt.dataset.cur || "HKD";
-      updatePrices(topCur.value);
-    });
+    const addToCart = ({ key, title, qty, usd, fixedCny, isRfq }) => {
+      const existing = cart.find((c) => c.key === key);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ key, title, qty, usd, fixedCny, isRfq });
+      }
+      syncCartUI();
+    };
 
-    // Department shelf & search filtering
-    let activeDept = "all";
-    const searchInput = document.getElementById("search-input");
+    // =====================================================================
+    // PDP RENDERING ENGINE (Hardware / Cloud SaaS / Brocent SLA Services)
+    // =====================================================================
+    const renderPdpStageSlide = (p, slide) => {
+      const zoomBtn = document.getElementById("pdp-zoom-btn");
+      const stageEl = document.getElementById("pdp-stage");
+      const isRasterWell = slide.type === "img";
+      stageEl.className = isRasterWell
+        ? "relative aspect-[4/3] w-full rounded-[16px] lg:rounded-[22px] studio-well overflow-hidden flex items-center justify-center transition-colors"
+        : "relative aspect-[4/3] w-full rounded-[16px] lg:rounded-[22px] bg-[#f6f5f8] dark:bg-[#1a1f2c] overflow-hidden flex items-center justify-center transition-colors";
 
-    const applyFilters = () => {
-      const q = (searchInput.value || "").trim().toLowerCase();
-      document.querySelectorAll("#product-grid article").forEach((card) => {
-        const deptOk = activeDept === "all" || card.dataset.dept === activeDept;
-        const qOk = !q || (card.dataset.search || "").includes(q);
-        card.hidden = !(deptOk && qOk);
+      if (slide.type === "img") {
+        zoomBtn.hidden = false;
+        return `
+          ${p.brandLogo ? `<img src="${p.brandLogo}" alt="${p.brand}" class="absolute top-4 left-4 ${p.brandLogoClass || 'h-3.5'} w-auto object-contain opacity-80 z-10" />` : ""}
+          <img src="${slide.src}" alt="${slide.label}" class="w-full h-full object-cover cursor-zoom-in" id="pdp-main-img" />`;
+      }
+      zoomBtn.hidden = true;
+      if (slide.type === "jewel") {
+        return `
+          <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center select-none">
+            <span class="text-[11px] font-semibold tracking-wide text-[#6e6e73] dark:text-slate-400 mb-3">${p.brand} 官方企业授权订阅</span>
+            <div class="app-jewel w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center p-5 sm:p-6">
+              ${p.jewelHtml}
+            </div>
+            <span class="mt-4 text-[11px] font-medium text-[#1d1d1f] dark:text-slate-100 bg-white dark:bg-white/10 px-3 py-1 rounded-full shadow-2xs border border-black/[0.06] dark:border-white/10">${slide.badge || "企业租户直发"}</span>
+          </div>`;
+      }
+      if (slide.type === "m365-editions") {
+        return `
+          <div class="w-full h-full p-3 sm:p-6 flex flex-col justify-center gap-2 text-left text-[#1d1d1f] dark:text-white">
+            <div class="text-[11px] sm:text-xs font-bold text-[#6e6e73] dark:text-slate-400">国际版 CSP vs 世纪互联国内版 对照</div>
+            <div class="grid grid-cols-2 gap-2 sm:gap-3.5">
+              <div class="rounded-2xl bg-white dark:bg-[#232938] p-2.5 sm:p-4 border border-[#0071e3]/35 shadow-xs space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="text-[11px] sm:text-xs font-bold text-[#0071e3] dark:text-sky-400 whitespace-nowrap">国际版 CSP</span>
+                  <span class="font-mono text-[9.5px] bg-[#0071e3]/10 text-[#0071e3] dark:text-sky-300 px-1.5 py-0.5 rounded whitespace-nowrap">港澳/海外</span>
+                </div>
+                <div class="text-sm sm:text-base font-bold tabular-nums">${fmtMoney(21.5, curCode)}<span class="text-[10px] font-normal text-[#6e6e73] dark:text-slate-400 whitespace-nowrap"> /席/月</span></div>
+                <ul class="text-[10px] sm:text-xs text-[#6e6e73] dark:text-slate-300 space-y-0.5 pt-0.5 leading-snug">
+                  <li>✓ 微软全球云节点</li>
+                  <li>✓ 含 Windows 商业权限</li>
+                </ul>
+              </div>
+              <div class="rounded-2xl bg-white dark:bg-[#232938] p-2.5 sm:p-4 border border-black/[0.08] dark:border-white/10 shadow-xs space-y-1">
+                <div class="flex flex-wrap items-center justify-between gap-1">
+                  <span class="text-[11px] sm:text-xs font-bold text-[#1d1d1f] dark:text-white whitespace-nowrap">世纪互联版</span>
+                  <span class="font-mono text-[9.5px] bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300 px-1.5 py-0.5 rounded whitespace-nowrap">中国大陆</span>
+                </div>
+                <div class="text-sm sm:text-base font-bold tabular-nums">¥123.05<span class="text-[10px] font-normal text-[#6e6e73] dark:text-slate-400 whitespace-nowrap"> /席(含税)</span></div>
+                <ul class="text-[10px] sm:text-xs text-[#6e6e73] dark:text-slate-300 space-y-0.5 pt-0.5 leading-snug">
+                  <li>✓ 100% 境内数据驻留</li>
+                  <li>✓ 开具 6% 增值税专票</li>
+                </ul>
+              </div>
+            </div>
+          </div>`;
+      }
+      if (slide.type === "m365-stack") {
+        const items = p.id === "m365-bp"
+          ? [
+              ["Office 桌面与协作", "Word / Excel / PPT / Teams + 1TB"],
+              ["Intune 设备管理", "Win / Mac / 手机策略与远程擦除"],
+              ["Defender 防勒索", "端点威胁检测与防钓鱼附件扫描"],
+              ["Entra ID 零信任", "多因素与设备合规条件访问"],
+            ]
+          : [
+              ["机器学习反恶意软件", "AV-Comparatives 企业防护率榜首"],
+              ["勒索拦截与自动回滚", "阻断加密进程并无损还原文档"],
+              ["漏洞与配置风险扫描", "自动盘点未打补丁软件与弱口令"],
+              ["外设与网页访问控制", "管控 USB 读写及高危钓鱼站点"],
+            ];
+        return `
+          <div class="w-full h-full p-3 sm:p-6 flex flex-col justify-center gap-2 text-left text-[#1d1d1f] dark:text-white">
+            <div class="text-[11px] sm:text-xs font-bold text-[#6e6e73] dark:text-slate-400">包含核心能力模块</div>
+            <div class="grid grid-cols-2 gap-2 sm:gap-3">
+              ${items.map(([t, d]) => `
+                <div class="rounded-xl bg-white dark:bg-[#232938] p-2.5 sm:p-3.5 border border-black/[0.06] dark:border-white/10 shadow-2xs">
+                  <div class="text-[11px] sm:text-xs font-bold text-[#1d1d1f] dark:text-white">${t}</div>
+                  <div class="mt-0.5 text-[10px] sm:text-[11px] text-[#6e6e73] dark:text-slate-300 leading-snug">${d}</div>
+                </div>`).join("")}
+            </div>
+          </div>`;
+      }
+      if (slide.type === "sla-card") {
+        const v = p.variants[activeVariantIdx] || p.variants[0];
+        const tierBadge = activeVariantIdx === 2 ? "24×7 P1" : activeVariantIdx === 1 ? "PRO SLA" : "15m P1";
+        return `
+          <div class="w-full h-full flex flex-col items-center justify-center p-5 select-none">
+            <div class="sla-pass w-[228px] sm:w-[276px] h-[140px] sm:h-[168px] p-4 sm:p-5 flex flex-col justify-between text-white">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold tracking-wider">
+                  <span class="w-5 h-5 rounded bg-white text-[#0f172a] inline-flex items-center justify-center font-black text-xs">B</span>
+                  <span>BROCENT CARE</span>
+                </span>
+                <span class="font-mono text-[10px] text-sky-300 bg-sky-400/15 px-2 py-0.5 rounded-md border border-sky-300/20">${tierBadge}</span>
+              </div>
+              <div>
+                <div class="text-sm sm:text-base font-bold tracking-tight">${v.name.split("·")[0].trim()} · Managed IT</div>
+                <div class="font-mono text-[10px] text-slate-300 mt-1 whitespace-nowrap">142 COUNTRIES · ZH / EN / HK / JA</div>
+              </div>
+            </div>
+          </div>`;
+      }
+      if (slide.type === "sla-matrix") {
+        return `
+          <div class="w-full h-full p-3.5 sm:p-6 flex flex-col justify-center gap-2.5 text-left text-[#1d1d1f] dark:text-white">
+            <div class="text-[11px] sm:text-xs font-bold text-[#6e6e73] dark:text-slate-400">合同级 SLA 响应时效承诺</div>
+            <div class="grid grid-cols-3 gap-2 sm:gap-3">
+              <div class="rounded-xl bg-white dark:bg-[#232938] p-2.5 sm:p-3 border border-black/[0.06] dark:border-white/10 shadow-2xs">
+                <div class="font-mono text-sm sm:text-xl font-bold text-[#0071e3] dark:text-sky-400">≤ 15m</div>
+                <div class="mt-0.5 text-[10.5px] sm:text-[11px] font-semibold">P1 紧急中断</div>
+                <div class="mt-0.5 text-[9.5px] sm:text-[10px] text-[#6e6e73] dark:text-slate-300">断网宕机直通专家</div>
+              </div>
+              <div class="rounded-xl bg-white dark:bg-[#232938] p-2.5 sm:p-3 border border-black/[0.06] dark:border-white/10 shadow-2xs">
+                <div class="font-mono text-sm sm:text-xl font-bold text-[#1d1d1f] dark:text-white">≤ 1h</div>
+                <div class="mt-0.5 text-[10.5px] sm:text-[11px] font-semibold">P2 重要故障</div>
+                <div class="mt-0.5 text-[9.5px] sm:text-[10px] text-[#6e6e73] dark:text-slate-300">核心应用异常排障</div>
+              </div>
+              <div class="rounded-xl bg-white dark:bg-[#232938] p-2.5 sm:p-3 border border-black/[0.06] dark:border-white/10 shadow-2xs">
+                <div class="font-mono text-sm sm:text-xl font-bold text-[#1d1d1f] dark:text-white">142 国</div>
+                <div class="mt-0.5 text-[10.5px] sm:text-[11px] font-semibold">现场工程师</div>
+                <div class="mt-0.5 text-[9.5px] sm:text-[10px] text-[#6e6e73] dark:text-slate-300">无缝联动上门派单</div>
+              </div>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="w-full h-full p-3.5 sm:p-6 flex flex-col justify-center gap-2.5 text-left text-[#1d1d1f] dark:text-white">
+          <div class="text-[11px] sm:text-xs font-bold text-[#6e6e73] dark:text-slate-400">标准化企业交付闭环</div>
+          <div class="grid grid-cols-3 gap-2 sm:gap-3">
+            <div class="rounded-xl bg-white dark:bg-[#232938] p-2.5 sm:p-3 border border-black/[0.06] dark:border-white/10 shadow-2xs">
+              <div class="font-mono text-[9.5px] text-[#0071e3] dark:text-sky-400 font-bold">STEP 01</div>
+              <div class="mt-1 text-[11px] font-bold">签约锁汇</div>
+              <div class="mt-0.5 text-[9.5px] sm:text-[10px] text-[#6e6e73] dark:text-slate-300">匹配直属主体锁价14天</div>
+            </div>
+            <div class="rounded-xl bg-white dark:bg-[#232938] p-2.5 sm:p-3 border border-black/[0.06] dark:border-white/10 shadow-2xs">
+              <div class="font-mono text-[9.5px] text-[#0071e3] dark:text-sky-400 font-bold">STEP 02</div>
+              <div class="mt-1 text-[11px] font-bold">直发开通</div>
+              <div class="mt-0.5 text-[9.5px] sm:text-[10px] text-[#6e6e73] dark:text-slate-300">免交密码直达自有后台</div>
+            </div>
+            <div class="rounded-xl bg-white dark:bg-[#232938] p-2.5 sm:p-3 border border-black/[0.06] dark:border-white/10 shadow-2xs">
+              <div class="font-mono text-[9.5px] text-[#0071e3] dark:text-sky-400 font-bold">STEP 03</div>
+              <div class="mt-1 text-[11px] font-bold">自助开票</div>
+              <div class="mt-0.5 text-[9.5px] sm:text-[10px] text-[#6e6e73] dark:text-slate-300">在线申请法定电子税票</div>
+            </div>
+          </div>
+        </div>`;
+    };
+
+    const renderThumbPreview = (p, slide) => {
+      if (slide.type === "img") {
+        return `<img src="${slide.src}" alt="" class="w-full h-7 sm:h-9 object-contain mx-auto" />`;
+      }
+      if (slide.type === "jewel") {
+        return `<div class="w-6 h-6 sm:w-7 sm:h-7 mx-auto rounded-lg bg-white shadow-2xs p-1 flex items-center justify-center">${p.jewelHtml}</div>`;
+      }
+      if (slide.type === "sla-card") {
+        return `<div class="w-10 h-6 mx-auto rounded bg-[#0f172a] text-white font-mono text-[8px] font-bold flex items-center justify-center">B SLA</div>`;
+      }
+      return `<div class="w-8 h-6 mx-auto rounded-md bg-white dark:bg-white/10 border border-black/[0.07] dark:border-white/10 text-[#0071e3] dark:text-sky-300 font-mono text-[9px] font-bold flex items-center justify-center">SPEC</div>`;
+    };
+
+    const renderPdpTabContent = (p) => {
+      const box = document.getElementById("pdp-tab-body");
+      if (activeTab === "specs") {
+        box.innerHTML = `
+          <div class="divide-y divide-black/[0.06] dark:divide-white/[0.08]">
+            ${p.specs.map(([k, v]) => `
+              <div class="py-3 lg:py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 text-xs lg:text-[13.5px]">
+                <div class="sm:col-span-4 font-semibold text-[#1d1d1f] dark:text-slate-200">${k}</div>
+                <div class="sm:col-span-8 text-[#6e6e73] dark:text-slate-300 leading-relaxed">${v}</div>
+              </div>`).join("")}
+          </div>`;
+        return;
+      }
+      if (activeTab === "scenarios") {
+        box.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 lg:gap-5">
+            ${p.scenarios.map((s, idx) => `
+              <div class="rounded-2xl bg-[#f5f5f7] dark:bg-white/[0.04] p-4 lg:p-5 space-y-1.5">
+                <span class="font-mono text-[10px] font-bold text-[#0071e3] dark:text-sky-400">SCENARIO 0${idx + 1}</span>
+                <h3 class="text-[13.5px] lg:text-[15px] font-bold text-[#1d1d1f] dark:text-white">${s.title}</h3>
+                <p class="text-xs lg:text-[13px] text-[#6e6e73] dark:text-slate-300 leading-relaxed">${s.desc}</p>
+              </div>`).join("")}
+          </div>`;
+        return;
+      }
+      if (activeTab === "governance") {
+        const isHw = p.kind === "hardware";
+        const notes = isHw
+          ? [
+              "原厂直发与序列号归属：所有硬件均为交付国原厂正规企业渠道全新未拆封直发，Service Tag / 序列号 100% 登记在买方企业名下，享官方联保。",
+              "多国主体签约与开票：支持中国大陆（6%/13% 增值税专用发票）、中国香港、新加坡、日本、欧美等 11 国博迅直属法人主体本地签约或跨境免税结算。",
+              "正式报价单锁价机制：在结算页提交后可即时生成带公章效力的正式报价单（锁定所选币种价格 14 天；定制核价硬件锁定 7 天）。",
+              "选配工程师上门交付：结算时可一键勾选博迅工程师现场上架、网络策略割接或旧设备资产回收（ITAD）。",
+            ]
+          : [
+              "自有租户直发开通：云订阅与软件许可证直接发放至贵司自有管理后台（如 Microsoft 365 租户或 Bitdefender 企业控制台），全程无需交出管理员密码。",
+              "弹性增购与合规续期：订阅期内支持随时按需增购席位（按剩余月份折算），到期前 30 天自动发送续期提醒账单。",
+              "多币种结算与自助电子税票：支持人民币含税专票及港币、新币、美元、日元等本地企业对公转账或在线信用卡支付，付款后自助下载法定税票。",
+              "可选博迅托管运维联动：可与博迅企业 IT 包月托管或 7×24 Managed SOC 组合签约，实现软件采购与日常策略运维一站闭环。",
+            ];
+        box.innerHTML = `
+          <ul class="space-y-2.5 text-xs lg:text-[13.5px] text-[#6e6e73] dark:text-slate-300 leading-relaxed">
+            ${notes.map((n) => `<li class="flex items-start gap-2.5"><span class="mt-1 w-1.5 h-1.5 rounded-full bg-[#0071e3] shrink-0"></span><span>${n}</span></li>`).join("")}
+          </ul>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="divide-y divide-black/[0.06] dark:divide-white/[0.08] text-xs lg:text-[13.5px]">
+          <div class="py-3 space-y-1">
+            <div class="font-semibold text-[#1d1d1f] dark:text-white">Q1：我们公司总部在海外/香港，大陆和新加坡都有办公室，可以分开不同主体签约开票吗？</div>
+            <p class="text-[#6e6e73] dark:text-slate-300 leading-relaxed">可以。您既可以由总部统一与 Brocent Hong Kong Limited / Brocent Singapore Pte. Ltd. 以 HKD/USD/SGD 集中采购全球分发，也可以针对大陆职场切换为博迅中国主体以人民币签约并开具增值税专用发票。</p>
+          </div>
+          <div class="py-3 space-y-1">
+            <div class="font-semibold text-[#1d1d1f] dark:text-white">Q2：公司内部财务审批需要正式盖章报价单（Quotation / PI），必须先在线付款吗？</div>
+            <p class="text-[#6e6e73] dark:text-slate-300 leading-relaxed">无需先付款。将商品加入采购清单进入结算页后，可一键选择「生成正式报价单 / 对公转账」，系统即刻输出锁定汇率的正式 PDF 报价单供贵司内部走 OA 审批。</p>
+          </div>
+        </div>`;
+    };
+
+    const syncPdpBuyBox = () => {
+      const p = PRODUCTS.find((x) => x.id === currentPdpId);
+      if (!p) return;
+      const v = p.variants[activeVariantIdx] || p.variants[0];
+      const isRfq = Boolean(v.isRfq || p.isRfq);
+
+      document.getElementById("pdp-sku-pill").textContent = `SKU: ${v.sku}`;
+      const priceEl = document.getElementById("pdp-unit-price");
+      const suffixEl = document.getElementById("pdp-unit-suffix");
+      const subHint = document.getElementById("pdp-subtotal-hint");
+      const badgePill = document.getElementById("pdp-badge-pill");
+
+      if (isRfq) {
+        priceEl.textContent = "按单核价";
+        suffixEl.textContent = "· 1 个工作日内出具正式锁价单";
+        subHint.textContent = `${pdpQty} 件 · 待核价`;
+        badgePill.textContent = "项目配置锁价";
+        badgePill.className = "text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 shrink-0";
+      } else {
+        const unitFormatted = v.fixedCny && curCode === "CNY"
+          ? fmtMoney(v.usd, "CNY", v.fixedCny)
+          : fmtMoney(v.usd, curCode);
+        priceEl.textContent = unitFormatted;
+        suffixEl.textContent = v.unit;
+        const subFormatted = v.fixedCny && curCode === "CNY"
+          ? fmtMoney(v.usd * pdpQty, "CNY", v.fixedCny * pdpQty)
+          : fmtMoney(v.usd * pdpQty, curCode);
+        subHint.textContent = `小计 ${subFormatted}`;
+        badgePill.textContent = p.kind === "hardware" ? "原厂直发" : p.kind === "saas" ? "企业租户直开" : "SLA 合同保障";
+        badgePill.className = "text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-[#0071e3]/10 text-[#0071e3] dark:bg-sky-400/15 dark:text-sky-300 shrink-0";
+      }
+
+      document.getElementById("pdp-variants").innerHTML = p.variants.map((vr, idx) => {
+        const on = idx === activeVariantIdx;
+        const vrPrice = vr.isRfq
+          ? "按单核价"
+          : (vr.fixedCny && curCode === "CNY" ? fmtMoney(vr.usd, "CNY", vr.fixedCny) : fmtMoney(vr.usd, curCode));
+        return `
+          <button type="button" data-var-idx="${idx}" class="w-full text-left rounded-2xl p-3 lg:p-3.5 border transition-all cursor-pointer ${on ? 'border-[1.5px] border-[#0071e3] bg-[#0071e3]/[0.03] dark:bg-[#0071e3]/[0.1]' : 'border-black/[0.08] dark:border-white/[0.1] hover:border-black/20'}">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex-1 min-w-0 text-xs lg:text-[13px] font-semibold text-[#1d1d1f] dark:text-white leading-snug">${vr.name}</div>
+              <div class="shrink-0 pl-1 font-mono text-xs lg:text-[13px] font-bold tabular-nums whitespace-nowrap ${on ? 'text-[#0071e3] dark:text-sky-400' : 'text-[#1d1d1f] dark:text-slate-200'}">${vrPrice}</div>
+            </div>
+            <div class="mt-1 text-[11px] text-[#6e6e73] dark:text-slate-400 leading-snug">${vr.desc}</div>
+          </button>`;
+      }).join("");
+
+      document.getElementById("pdp-plans").innerHTML = p.plans.map((pl, idx) => {
+        const on = idx === activePlanIdx;
+        return `
+          <button type="button" data-plan-idx="${idx}" class="text-left rounded-xl p-2.5 lg:p-3 border transition-all cursor-pointer ${on ? 'border-[1.5px] border-[#0071e3] bg-[#0071e3]/[0.03] dark:bg-[#0071e3]/[0.1]' : 'border-black/[0.08] dark:border-white/[0.1]'}">
+            <div class="text-[11.5px] lg:text-xs font-semibold text-[#1d1d1f] dark:text-white">${pl.title}</div>
+            <div class="mt-0.5 text-[10px] lg:text-[10.5px] text-[#6e6e73] dark:text-slate-400 leading-snug">${pl.sub}</div>
+          </button>`;
+      }).join("");
+
+      const slide = p.slides[activeSlideIdx] || p.slides[0];
+      document.getElementById("pdp-stage").innerHTML = renderPdpStageSlide(p, slide);
+      document.getElementById("pdp-slide-caption").textContent = slide.caption;
+    };
+
+    const renderPdpThumbs = (p) => {
+      document.getElementById("pdp-thumbs").innerHTML = p.slides.map((sl, idx) => {
+        const on = idx === activeSlideIdx;
+        return `
+          <button type="button" data-slide-idx="${idx}" class="rounded-xl p-1.5 lg:p-2 ${sl.type === 'img' ? 'studio-well' : 'bg-[#f6f5f8] dark:bg-[#1a1f2c]'} border transition-all cursor-pointer flex flex-col items-center justify-between gap-1 ${on ? 'border-[1.5px] border-[#0071e3] ring-2 ring-[#0071e3]/15' : 'border-black/[0.06] dark:border-white/10 opacity-85 hover:opacity-100'}">
+            ${renderThumbPreview(p, sl)}
+            <span class="text-[10px] lg:text-[10.5px] font-medium ${sl.type === 'img' ? 'text-[#1d1d1f]' : 'text-[#1d1d1f] dark:text-slate-200'} whitespace-nowrap">${sl.label}</span>
+          </button>`;
+      }).join("");
+    };
+
+    const syncJumpPills = (target) => {
+      document.querySelectorAll(".jump-pill").forEach((b) => {
+        const on = b.dataset.jump === target;
+        b.className = on
+          ? "jump-pill shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#0071e3] text-white transition cursor-pointer"
+          : "jump-pill shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 hover:bg-white/15 text-slate-200 transition cursor-pointer";
       });
     };
+
+    const openPdp = (id) => {
+      const p = PRODUCTS.find((x) => x.id === id) || PRODUCTS[0];
+      currentPdpId = p.id;
+      activeSlideIdx = 0;
+      activeVariantIdx = 0;
+      activePlanIdx = 0;
+      activeTab = "specs";
+      pdpQty = p.variants[0]?.defaultQty || 1;
+      document.getElementById("pdp-qty").value = String(pdpQty);
+
+      document.getElementById("pdp-crumb-dept").textContent = DEPT_NAMES[p.dept] || "企业商城";
+      document.getElementById("pdp-crumb-title").textContent = p.title;
+      document.getElementById("pdp-title").textContent = p.title;
+      document.getElementById("pdp-lead").textContent = p.lead;
+      document.getElementById("pdp-validity").textContent = p.isRfq ? p.validUntil : `有效期至 ${p.validUntil}`;
+
+      const brandEl = document.getElementById("pdp-brand-badge");
+      if (p.id === "m365-bp") {
+        brandEl.innerHTML = `<span class="w-4 h-4 inline-block">${MS_4COLOR_SVG}</span><span>Microsoft 官方授权</span>`;
+      } else if (p.brandLogo) {
+        brandEl.innerHTML = `<img src="${p.brandLogo}" alt="${p.brand}" class="h-3.5 w-auto max-w-[72px] object-contain dark:invert" /><span>${p.brand} 企业直采</span>`;
+      } else {
+        brandEl.innerHTML = `<span class="w-4 h-4 rounded bg-[#0f172a] dark:bg-white text-white dark:text-[#0f172a] inline-flex items-center justify-center font-black text-[10px]">B</span><span>博迅自营技术服务</span>`;
+      }
+
+      const t1 = p.kind === "hardware" ? "原厂直发联保" : p.kind === "saas" ? "自有租户直发" : "15 分钟 P1 响应";
+      const s1 = p.kind === "hardware" ? "序列号官网可查" : p.kind === "saas" ? "免交管理员密码" : "中英粤日四语受理";
+      document.querySelectorAll(".pdp-trust-1-t").forEach((el) => { el.textContent = t1; });
+      document.querySelectorAll(".pdp-trust-1-s").forEach((el) => { el.textContent = s1; });
+
+      renderPdpThumbs(p);
+      syncPdpBuyBox();
+
+      document.querySelectorAll(".pdp-tab").forEach((tb) => {
+        const on = tb.dataset.tab === "specs";
+        tb.className = on
+          ? "pdp-tab shrink-0 py-3.5 text-xs lg:text-[13.5px] font-semibold text-[#0071e3] dark:text-sky-400 border-b-2 border-[#0071e3] cursor-pointer"
+          : "pdp-tab shrink-0 py-3.5 text-xs lg:text-[13.5px] font-medium text-[#6e6e73] dark:text-slate-400 border-b-2 border-transparent hover:text-[#1d1d1f] cursor-pointer";
+      });
+      renderPdpTabContent(p);
+
+      const related = PRODUCTS.filter((x) => x.id !== p.id).slice(0, 4);
+      document.getElementById("pdp-related").innerHTML = related.map(renderCardHtml).join("");
+
+      document.getElementById("view-storefront").hidden = true;
+      document.getElementById("view-pdp").hidden = false;
+      syncJumpPills(p.id);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    const goHome = () => {
+      currentPdpId = null;
+      document.getElementById("view-pdp").hidden = true;
+      document.getElementById("view-storefront").hidden = false;
+      syncJumpPills("home");
+      renderStoreGrid();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    const applyMarketOrCurrency = (newCur, newMarket, newEntity) => {
+      if (newCur) {
+        curCode = newCur;
+        document.getElementById("top-cur").value = curCode;
+      }
+      if (newMarket) {
+        marketCode = newMarket;
+        document.getElementById("market-select").value = marketCode;
+        document.getElementById("pdp-market").value = marketCode;
+      }
+      if (newEntity) {
+        entityName = newEntity;
+        document.querySelectorAll(".entity-label").forEach((el) => { el.textContent = entityName; });
+      }
+      document.querySelectorAll("[data-usd]").forEach((el) => {
+        el.textContent = fmtMoney(parseFloat(el.dataset.usd || "0"), curCode);
+      });
+      renderStoreGrid();
+      if (currentPdpId) {
+        syncPdpBuyBox();
+        const rel = PRODUCTS.filter((x) => x.id !== currentPdpId).slice(0, 4);
+        document.getElementById("pdp-related").innerHTML = rel.map(renderCardHtml).join("");
+      }
+      syncCartUI();
+    };
+
+    document.getElementById("top-cur").addEventListener("change", (e) => {
+      applyMarketOrCurrency(e.target.value, null, null);
+    });
+
+    const handleMarketSelect = (sel) => {
+      const opt = sel.selectedOptions[0];
+      if (!opt) return;
+      applyMarketOrCurrency(opt.dataset.cur || "HKD", opt.value, opt.dataset.entity || "");
+    };
+    document.getElementById("market-select").addEventListener("change", (e) => handleMarketSelect(e.target));
+    document.getElementById("pdp-market").addEventListener("change", (e) => handleMarketSelect(e.target));
 
     document.querySelectorAll(".dept-tile").forEach((tile) => {
       tile.addEventListener("click", () => {
@@ -705,65 +1622,341 @@
           const lbl = t.querySelector("span:last-child");
           if (lbl) {
             lbl.className = on
-              ? "text-[11px] font-semibold text-[#0071e3] dark:text-sky-400 leading-none"
-              : "text-[11px] font-medium text-[#1d1d1f] dark:text-slate-200 leading-none";
+              ? "text-[11px] lg:text-xs font-semibold text-[#0071e3] dark:text-sky-400 leading-none"
+              : "text-[11px] lg:text-xs font-medium text-[#1d1d1f] dark:text-slate-200 leading-none";
           }
         });
-        applyFilters();
+        renderStoreGrid();
       });
     });
 
-    searchInput.addEventListener("input", applyFilters);
+    document.getElementById("search-input").addEventListener("input", renderStoreGrid);
 
     document.querySelectorAll(".brand-chip").forEach((chip) => {
       chip.addEventListener("click", () => {
-        searchInput.value = chip.dataset.brand || "";
+        document.getElementById("search-input").value = chip.dataset.brand || "";
         activeDept = "all";
-        applyFilters();
+        renderStoreGrid();
         document.getElementById("product-grid").scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
     document.getElementById("reset-brand").addEventListener("click", () => {
-      searchInput.value = "";
-      applyFilters();
+      document.getElementById("search-input").value = "";
+      renderStoreGrid();
     });
 
-    // Quick-add micro-interaction
-    const bagBadge = document.getElementById("bag-badge");
-    const dock = document.getElementById("checkout-dock");
-    const dockQty = document.getElementById("dock-qty");
+    document.addEventListener("click", (e) => {
+      const qAdd = e.target.closest("[data-quick-add]");
+      if (qAdd) {
+        e.stopPropagation();
+        const p = PRODUCTS.find((x) => x.id === qAdd.dataset.quickAdd);
+        if (!p) return;
+        const v = p.variants[0];
+        addToCart({ key: v.id, title: p.title, qty: 1, usd: v.usd, fixedCny: v.fixedCny, isRfq: Boolean(v.isRfq || p.isRfq) });
+        const orig = qAdd.innerHTML;
+        const origCls = qAdd.className;
+        qAdd.className = "shrink-0 w-9 h-9 rounded-full bg-emerald-600 text-white inline-flex items-center justify-center transition-all scale-105";
+        qAdd.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
+        setTimeout(() => { qAdd.className = origCls; qAdd.innerHTML = orig; }, 900);
+        return;
+      }
 
-    document.querySelectorAll(".add-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const card = btn.closest("article");
-        const priceEl = card ? card.querySelector("[data-usd]") : null;
-        const usd = priceEl ? parseFloat(priceEl.dataset.usd || "0") : 0;
-        cartItems += 1;
-        cartUsd += usd;
-        bagBadge.textContent = String(cartItems);
-        bagBadge.hidden = false;
-        dockQty.textContent = String(cartItems);
-        dock.hidden = false;
-        updatePrices(topCur.value);
+      const cardOpen = e.target.closest("[data-card-open]");
+      if (cardOpen) {
+        openPdp(cardOpen.dataset.cardOpen);
+        return;
+      }
 
-        const origHtml = btn.innerHTML;
-        btn.className = "add-btn shrink-0 w-9 h-9 rounded-full bg-emerald-600 text-white inline-flex items-center justify-center transition-all scale-105";
-        btn.innerHTML = '<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>';
-        setTimeout(() => {
-          btn.className = "add-btn shrink-0 w-9 h-9 rounded-full bg-[#0071e3]/10 dark:bg-[#0071e3]/20 text-[#0071e3] dark:text-sky-400 hover:bg-[#0071e3] hover:text-white inline-flex items-center justify-center transition-all";
-          btn.innerHTML = origHtml;
-        }, 950);
-      });
+      const openPdpLink = e.target.closest("[data-open-pdp]");
+      if (openPdpLink) {
+        e.preventDefault();
+        openPdp(openPdpLink.dataset.openPdp);
+        return;
+      }
+
+      const homeBtn = e.target.closest("[data-go-home]");
+      if (homeBtn) {
+        e.preventDefault();
+        goHome();
+        return;
+      }
+
+      const jumpBtn = e.target.closest(".jump-pill");
+      if (jumpBtn) {
+        const target = jumpBtn.dataset.jump;
+        if (target === "home") goHome();
+        else openPdp(target);
+        return;
+      }
+
+      const slideBtn = e.target.closest("[data-slide-idx]");
+      if (slideBtn && currentPdpId) {
+        activeSlideIdx = parseInt(slideBtn.dataset.slideIdx || "0", 10);
+        const p = PRODUCTS.find((x) => x.id === currentPdpId);
+        renderPdpThumbs(p);
+        syncPdpBuyBox();
+        return;
+      }
+
+      const varBtn = e.target.closest("[data-var-idx]");
+      if (varBtn && currentPdpId) {
+        activeVariantIdx = parseInt(varBtn.dataset.varIdx || "0", 10);
+        const p = PRODUCTS.find((x) => x.id === currentPdpId);
+        const v = p.variants[activeVariantIdx];
+        if (v && v.fixedCny && curCode !== "CNY") {
+          applyMarketOrCurrency("CNY", "CN", "博迅（中国）信息科技有限公司");
+        }
+        pdpQty = v?.defaultQty || 1;
+        document.getElementById("pdp-qty").value = String(pdpQty);
+        syncPdpBuyBox();
+        return;
+      }
+
+      const planBtn = e.target.closest("[data-plan-idx]");
+      if (planBtn && currentPdpId) {
+        activePlanIdx = parseInt(planBtn.dataset.planIdx || "0", 10);
+        syncPdpBuyBox();
+        return;
+      }
+
+      const tabBtn = e.target.closest(".pdp-tab");
+      if (tabBtn && currentPdpId) {
+        activeTab = tabBtn.dataset.tab || "specs";
+        document.querySelectorAll(".pdp-tab").forEach((tb) => {
+          const on = tb === tabBtn;
+          tb.className = on
+            ? "pdp-tab shrink-0 py-3.5 text-xs lg:text-[13.5px] font-semibold text-[#0071e3] dark:text-sky-400 border-b-2 border-[#0071e3] cursor-pointer"
+            : "pdp-tab shrink-0 py-3.5 text-xs lg:text-[13.5px] font-medium text-[#6e6e73] dark:text-slate-400 border-b-2 border-transparent hover:text-[#1d1d1f] cursor-pointer";
+        });
+        const p = PRODUCTS.find((x) => x.id === currentPdpId);
+        renderPdpTabContent(p);
+        return;
+      }
     });
 
-    // Light / Dark theme toggle
-    const toggleTheme = () => {
-      const dark = document.documentElement.classList.toggle("dark");
-      const deskBtn = document.getElementById("desk-theme-toggle");
-      if (deskBtn) deskBtn.textContent = dark ? "切回浅色模式" : "切换深色模式";
+    document.getElementById("qty-minus").addEventListener("click", () => {
+      pdpQty = Math.max(1, pdpQty - 1);
+      document.getElementById("pdp-qty").value = String(pdpQty);
+      syncPdpBuyBox();
+    });
+    document.getElementById("qty-plus").addEventListener("click", () => {
+      pdpQty += 1;
+      document.getElementById("pdp-qty").value = String(pdpQty);
+      syncPdpBuyBox();
+    });
+    document.getElementById("pdp-qty").addEventListener("input", (e) => {
+      pdpQty = Math.max(1, parseInt(e.target.value || "1", 10) || 1);
+      syncPdpBuyBox();
+    });
+
+    document.getElementById("pdp-add-cart").addEventListener("click", () => {
+      const p = PRODUCTS.find((x) => x.id === currentPdpId);
+      if (!p) return;
+      const v = p.variants[activeVariantIdx] || p.variants[0];
+      addToCart({ key: v.id, title: v.name, qty: pdpQty, usd: v.usd, fixedCny: v.fixedCny, isRfq: Boolean(v.isRfq || p.isRfq) });
+      showToast(`已加入采购清单：${p.title} × ${pdpQty}`);
+    });
+
+    document.getElementById("pdp-quote-now").addEventListener("click", () => {
+      const p = PRODUCTS.find((x) => x.id === currentPdpId);
+      if (!p) return;
+      const v = p.variants[activeVariantIdx] || p.variants[0];
+      addToCart({ key: v.id, title: v.name, qty: pdpQty, usd: v.usd, fixedCny: v.fixedCny, isRfq: Boolean(v.isRfq || p.isRfq) });
+      showToast(`已按 ${entityName}（${curCode}）加入结算报价单`);
+    });
+
+    document.getElementById("dock-clear").addEventListener("click", () => {
+      cart.length = 0;
+      syncCartUI();
+    });
+
+    const openLightbox = () => {
+      if (!currentPdpId) return;
+      const p = PRODUCTS.find((x) => x.id === currentPdpId);
+      const sl = p?.slides[activeSlideIdx];
+      if (!sl || sl.type !== "img") return;
+      document.getElementById("lightbox-img").src = sl.src;
+      document.getElementById("lightbox-cap").textContent = `${p.title} · ${sl.caption}`;
+      document.getElementById("lightbox").hidden = false;
     };
-    document.getElementById("desk-theme-toggle")?.addEventListener("click", toggleTheme);
-    document.getElementById("mob-theme-btn")?.addEventListener("click", toggleTheme);
+    document.getElementById("pdp-zoom-btn").addEventListener("click", openLightbox);
+    document.getElementById("pdp-stage").addEventListener("click", (e) => {
+      if (e.target.id === "pdp-main-img") openLightbox();
+    });
+    document.getElementById("lightbox-close").addEventListener("click", () => {
+      document.getElementById("lightbox").hidden = true;
+    });
+    document.getElementById("lightbox").addEventListener("click", (e) => {
+      if (e.target.id === "lightbox") document.getElementById("lightbox").hidden = true;
+    });
+
+    document.getElementById("theme-btn").addEventListener("click", () => {
+      const dark = document.documentElement.classList.toggle("dark");
+      const frame = document.getElementById("sim-frame");
+      if (frame && frame.contentDocument) {
+        frame.contentDocument.documentElement.classList.toggle("dark", dark);
+      }
+    });
+
+    // Zero-Latency In-Memory srcdoc Cross-Device Real-Breakpoint Preview Engine:
+    // Works 100% deterministically in WeChat, iOS Safari, Android Chrome, Desktop, and Sandboxes without extra HTTP page fetches!
+    const simStage = document.getElementById("sim-stage");
+    const simWrap = document.getElementById("sim-wrap");
+    const simFrame = document.getElementById("sim-frame");
+    const appViewport = document.getElementById("app-viewport");
+    const btnToggleSim = document.getElementById("btn-toggle-sim");
+    const btnDeskZoom = document.getElementById("btn-desk-zoom");
+    const vpStatusLbl = document.getElementById("vp-status-lbl");
+
+    let simActive = false;
+    let deskZoom2x = false;
+
+    const refreshToggleLabel = () => {
+      const isDesktopHost = window.innerWidth >= 1024;
+      if (!simActive) {
+        btnToggleSim.textContent = isDesktopHost ? "📱 预览 390px 手机排版" : "💻 预览电脑大屏排版";
+        vpStatusLbl.textContent = "当前：手机原生视图";
+        btnDeskZoom.hidden = true;
+      } else {
+        btnToggleSim.textContent = isDesktopHost ? "💻 切回电脑全宽大屏" : "📱 切回手机原生视图";
+        vpStatusLbl.textContent = deskZoom2x ? "电脑大屏 (2× 局部可横滑)" : "电脑大屏 (1360px 全景)";
+        btnDeskZoom.hidden = isDesktopHost;
+      }
+    };
+
+    const layoutSimFrame = () => {
+      if (!simActive) return;
+      const isDesktopHost = window.innerWidth >= 1024;
+      if (isDesktopHost) {
+        simStage.className = "w-full py-6 bg-[#dde2ea] dark:bg-[#05070b]";
+        simWrap.style.cssText = "width:390px;height:844px;border-radius:36px;box-shadow:0 28px 70px -16px rgba(15,23,42,0.3),0 0 0 1px rgba(15,23,42,0.1);";
+        simFrame.style.cssText = "width:390px;height:844px;transform:none;";
+      } else {
+        simStage.className = "w-full overflow-x-auto bg-[#dde2ea] dark:bg-[#05070b]";
+        const availW = document.documentElement.clientWidth || window.innerWidth || 390;
+        const baseScale = availW / 1360;
+        const scale = deskZoom2x ? Math.min(0.62, baseScale * 1.95) : baseScale;
+        let docH = 1950;
+        try {
+          if (simFrame.contentDocument && simFrame.contentDocument.body) {
+            docH = Math.max(1100, simFrame.contentDocument.body.scrollHeight || 1950);
+          }
+        } catch (_) {}
+        const scaledW = Math.round(1360 * scale);
+        const scaledH = Math.round(docH * scale);
+        simWrap.style.cssText = `width:${scaledW}px;height:${scaledH}px;margin:0 auto;overflow:hidden;`;
+        simFrame.style.cssText = `width:1360px;height:${docH}px;transform:scale(${scale});transform-origin:top left;`;
+      }
+    };
+
+    const buildEmbedSrcdoc = () => {
+      const baseHref = window.location.href.split("#")[0];
+      const initPayload = JSON.stringify({
+        embed: true,
+        pdp: currentPdpId,
+        dark: document.documentElement.classList.contains("dark"),
+        cur: curCode,
+        market: marketCode,
+        entity: entityName,
+      });
+      const inject = `<base href="${baseHref}"><script>window.__EMBED_INIT=${initPayload};<\/script>`;
+      return "<!DOCTYPE html>" + RAW_PAGE_HTML.replace("<head>", "<head>" + inject);
+    };
+
+    btnToggleSim.addEventListener("click", () => {
+      simActive = !simActive;
+      deskZoom2x = false;
+      btnDeskZoom.textContent = "🔍 2× 放大看细节";
+      const helper = document.getElementById("preview-helper");
+      helper.classList.toggle("sticky", simActive);
+      helper.classList.toggle("top-0", simActive);
+      if (simActive) {
+        appViewport.hidden = true;
+        simStage.hidden = false;
+        simFrame.srcdoc = buildEmbedSrcdoc();
+        simFrame.onload = () => {
+          layoutSimFrame();
+          setTimeout(layoutSimFrame, 350);
+        };
+        layoutSimFrame();
+      } else {
+        simStage.hidden = true;
+        appViewport.hidden = false;
+        simFrame.removeAttribute("srcdoc");
+      }
+      refreshToggleLabel();
+    });
+
+    btnDeskZoom.addEventListener("click", () => {
+      deskZoom2x = !deskZoom2x;
+      btnDeskZoom.textContent = deskZoom2x ? "🔎 缩回全景宽屏" : "🔍 2× 放大看细节";
+      refreshToggleLabel();
+      layoutSimFrame();
+    });
+
+    window.addEventListener("resize", () => {
+      refreshToggleLabel();
+      if (simActive) layoutSimFrame();
+    });
+
+    window.__previewNav = (target) => {
+      if (target === "home") goHome();
+      else openPdp(target);
+      setTimeout(() => {
+        if (window.parent && window.parent !== window && window.parent.__onEmbedResize) {
+          window.parent.__onEmbedResize();
+        }
+      }, 120);
+    };
+    window.__onEmbedResize = layoutSimFrame;
+
+    document.querySelectorAll(".jump-pill").forEach((pill) => {
+      pill.addEventListener("click", (e) => {
+        if (!simActive) return;
+        e.stopImmediatePropagation();
+        const target = pill.dataset.jump;
+        if (target === "home") currentPdpId = null;
+        else currentPdpId = target;
+        syncJumpPills(target);
+        if (simFrame.contentWindow && simFrame.contentWindow.__previewNav) {
+          simFrame.contentWindow.__previewNav(target);
+          setTimeout(layoutSimFrame, 180);
+        } else {
+          simFrame.srcdoc = buildEmbedSrcdoc();
+        }
+      }, true);
+    });
+
+    const initFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const emb = window.__EMBED_INIT;
+      if (params.get("embed") === "1" || (emb && emb.embed)) {
+        document.getElementById("preview-helper").hidden = true;
+      }
+      if (emb && emb.dark) {
+        document.documentElement.classList.add("dark");
+      }
+      if (emb && emb.cur) {
+        curCode = emb.cur;
+        document.getElementById("top-cur").value = curCode;
+      }
+      if (emb && emb.market) {
+        marketCode = emb.market;
+        document.getElementById("market-select").value = marketCode;
+        document.getElementById("pdp-market").value = marketCode;
+      }
+      if (emb && emb.entity) {
+        entityName = emb.entity;
+        document.querySelectorAll(".entity-label").forEach((el) => { el.textContent = entityName; });
+      }
+      renderStoreGrid();
+      refreshToggleLabel();
+      const pdpParam = (emb && emb.pdp) || params.get("pdp");
+      if (pdpParam && PRODUCTS.some((p) => p.id === pdpParam)) {
+        openPdp(pdpParam);
+      }
+    };
+    initFromUrl();
   </script>
 </body>
 </html>
